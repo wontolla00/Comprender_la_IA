@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v167</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v168</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v167 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v168 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -24941,6 +24941,13 @@ def evaluar_solicitud(texto: str, request_id: str) -&gt; dict:
 <strong>💡 La asimetría que muchos no ven</strong>
     La función de anonimización del prompt debe ser agresiva (mejor falso positivo que falso negativo — prefiere anonimizar "Juan García" aunque resulte ser un nombre ficticio en el ejemplo). La función de anonimización de la respuesta debe ser conservadora (evita anonimizar "Recursive Language Model" como [NOMBRE_PERSONA]). Son dos problemas distintos que requieren dos estrategias distintas.
   </div>
+<div class="nota" id="cap12x-ingesta-2026-11">
+<strong>🔎 Matiz (2026-11) · La anonimización también tiene una ruta de ingesta, y los embeddings no son anónimos</strong>
+<p>Todo lo anterior protege la ruta de <em>consulta</em> (usuario → API). En un sistema RAG hay una segunda ruta: documentos → troceado → embeddings → almacén vectorial. Si los documentos llevan PII, el texto de los fragmentos y sus metadatos la llevan al indexarse, y el retrieval la devuelve después. El principio es el mismo que en el patrón pre-API: detectar y enmascarar <em>antes</em> del punto de no retorno, que aquí es indexar, no al servir la respuesta.</p>
+<p><strong>Un embedding no es un dato anonimizado.</strong> Morris y colaboradores (EMNLP 2023, <em>Text Embeddings Reveal (Almost) As Much As Text</em>) presentan Vec2Text, un método que reconstruye el texto a partir de su embedding: recuperó exactamente el 92 % de textos de 32 tokens y, en un conjunto de notas clínicas, nombres completos. Sus autores concluyen que los embeddings deben protegerse como el texto original. El proyecto OWASP GenAI recoge la inversión de embeddings y la fuga de contexto entre usuarios de una base vectorial compartida entre las debilidades de «Vector and Embedding Weaknesses» (LLM08:2025), y recomienda almacenes vectoriales con control de acceso por permisos, clasificación de los datos y registros detallados de las recuperaciones (ver <a href="#s105c">10.5c</a>).</p>
+<p><strong>Consecuencias prácticas.</strong> (1) Enmascarar antes de generar el embedding, no confiar en que «es solo un vector». (2) Dar al almacén vectorial los mismos controles de acceso que al texto fuente. (3) Registrar qué se recupera y para quién. El enmascarado puede costar calidad de recuperación, porque el fragmento enmascarado dice menos; es un compromiso probable que aquí no se ha medido.</p>
+<p><strong>Límites.</strong> El 92 % se midió con textos de 32 tokens y con capacidad de consultar el modelo de embeddings; los propios autores dicen que no exploraron el límite más allá de esa longitud y que recuperan solo parte de la información hacia los 128 tokens. Existe un estudio posterior de reproducibilidad del resultado que aquí no se ha contrastado. La página de OWASP no entra en el detalle de la PII: solo advierte de que recuperar desde embeddings con información sensible puede divulgar datos personales. Esta nota no sustituye una evaluación de impacto sobre datos reales.</p>
+</div>
 <hr class="sep"/>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo<span class="version-badge">2026-04</span></h3>

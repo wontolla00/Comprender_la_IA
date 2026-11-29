@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v168 — 29 noviembre 2026 · §12.x: la PII también tiene una ruta de ingesta; los embeddings no son anónimos
+
+- Nota nueva `cap12x-ingesta-2026-11` al final del bloque de PII de §12.x (antes del cierre del capítulo): la ruta documentos → troceado → embeddings → almacén vectorial, la inversión de embeddings (Morris et al., EMNLP 2023) y lo que recoge OWASP LLM08:2025, con tres consecuencias prácticas y límites.
+- Fuentes: Morris et al. (arXiv 2310.06816) y la página OWASP GenAI de LLM08:2025. Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-11-29 (e), CI-PV-1. Versión v167 → v168; copia de la v167 en `archivo/`.
+
 ## v167 — 29 noviembre 2026 · §10.4b: ejecución duradera, cuándo hace falta y cuándo no
 
 - Nota nueva `s104b-duradera-2026-11` al final de §10.4b (antes de 10.4c): qué pasa si el proceso se cae a mitad del loop; definición, tabla de cuatro situaciones (hace falta / no), trampas (reintentos al-menos-una-vez e idempotencia, no determinismo del LLM, código entre pasos, versionado, coste de repetición) y lo que no resuelve.
