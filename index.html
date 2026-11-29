@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v166</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v167</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v166 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v167 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -22320,6 +22320,23 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <strong>💡 La regla práctica</strong>
     Diseña las ocho salidas antes de escribir el prompt, no después de un incidente. Un agente que solo sabe parar cuando "termina" no tiene un criterio de parada: tiene una esperanza. Las ocho no son igual de frecuentes — en la mayoría de sistemas, tope de turnos, tope de presupuesto e interrupción humana cubren el 90% de los casos reales — pero las cinco restantes (objetivo cumplido, reloj de pared, sin progreso, umbral de errores, evento externo) son las que faltan cuando un agente se queda colgado de un modo que nadie previó.
   </div>
+<div class="nota" id="s104b-duradera-2026-11">
+<strong>🔎 Matiz (2026-11) · ¿Y si el proceso se cae a mitad del loop? Ejecución duradera: cuándo hace falta y cuándo no</strong>
+<p>Las ocho salidas de arriba describen cómo para el agente cuando <em>decide</em> parar. No cubren lo que pasa cuando lo para el entorno: un reinicio, un despliegue, una caída mientras espera tres días una aprobación. Para eso existe la <strong>ejecución duradera</strong>. Según un artículo de Kiran Prakash (Thoughtworks, publicado en martinfowler.com el 10 de noviembre de 2026), es un modelo en el que el runtime registra el resultado de cada paso que toca el exterior; tras un fallo, el programa se relanza desde el principio, devuelve los resultados registrados de los pasos ya completados y reconstruye su estado a partir de ese registro.</p>
+<table>
+<thead><tr><th>Situación</th><th>¿Hace falta?</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Una llamada, o un loop corto que se puede relanzar de cero sin coste ni efectos</td><td>Normalmente no</td><td>Reintentar basta; un proveedor del sector lo reconoce en su documentación (fuente interesada)</td></tr>
+<tr><td>Loop largo y caro</td><td>Probablemente sí</td><td>Relanzar de cero repite trabajo ya hecho y vuelve a pagar sus llamadas; con el registro, los pasos completados no se repiten (razonamiento, no medida)</td></tr>
+<tr><td>Espera humana de horas o días (ver <a href="#s107">10.7</a>)</td><td>Sí, o el estado de la espera tiene que vivir fuera del proceso</td><td>El artículo parte de este caso: un reinicio durante una espera de tres días no debe perder la tarea</td></tr>
+<tr><td>Herramientas con efecto externo (pedido, pago, correo)</td><td>Sí, pero no basta</td><td>La durabilidad no hace seguro un reintento: hace falta además una clave de idempotencia</td></tr>
+</tbody>
+</table>
+<p><strong>Trampas que el artículo y la literatura señalan.</strong> (1) Los reintentos son «al menos una vez»: el runtime no puede hacerlos seguros, y la clave de idempotencia tiene que ser la misma en todos los intentos y repeticiones. (2) Un LLM no es determinista: un preprint de arXiv (<em>Tracking State Footprints</em>, 2026) advierte de que relanzar una tarea muestrea una salida distinta y que sus llamadas a herramientas pueden repetir efectos externos; por eso el registro tiene que guardar también las salidas del modelo, no solo las de las herramientas. (3) El código entre pasos se vuelve a ejecutar en cada repetición, así que tiene que reconstruir el mismo estado. (4) Si cambias el código mientras hay tareas en marcha, la repetición corre código nuevo sobre un registro escrito por el antiguo: hay que versionar. (5) El coste de repetir crece con la longitud del registro.</p>
+<p><strong>Lo que no resuelve.</strong> El artículo lo dice sin rodeos: un registro persistente guarda lo que el agente vio, no lo que realmente ocurrió (un proveedor que acepta un pedido pero no responde); y el crecimiento de la memoria y la inyección de prompt no los arregla la ejecución duradera por sí misma. Ver <a href="#s104b">las ocho salidas</a> y, para los controles de entrada, <a href="#s103">10.3</a>.</p>
+<p><strong>Límites.</strong> Las fuentes son un artículo de un practicante, un preprint y el FAQ de un proveedor; no hay una comparación medida del beneficio. Los runtimes que cita el artículo (Temporal, Restate, Inngest, DBOS, Cloudflare Workflows) no se comparan ni se recomiendan aquí. Tampoco se resuelve aquí si basta con un <em>checkpointer</em> persistente de un framework de agentes: la documentación de LangGraph advierte de que los almacenes en memoria se pierden al reiniciar el proceso y recomienda uno persistente en producción, pero que eso equivalga o no a ejecución duradera es una afirmación que hacen los proveedores de runtimes duraderos, y hay que contrastarla con cada caso.</p>
+</div>
+
 <h2 id="s104c" data-nivel="profundidad">10.4c Admission control proactivo: negarse a empezar</h2>
 <p>Las ocho salidas de §10.4b son todas <strong>reactivas</strong>: vigilan una ejecución que ya está en marcha y la cortan cuando algo va mal. Eso basta cuando el peor caso de un incumplimiento es una respuesta tardía o parcial. No basta cuando el agente compite por un plazo duro en un bucle de control físico o casi-síncrono — un robot con VLA (§22.10), un sistema de percepción con ciclo de refresco fijo, cualquier caso donde "detectar el retraso y cortar" llega después de que el retraso ya causó daño. Ahí hace falta una salida más, que no vigila la ejecución sino la <strong>admisión</strong>: decidir <em>antes de empezar el turno</em> si va a caber en el tiempo que queda, y negarse a arrancarlo si no.</p>
 <p>El nombre viene de redes de telecomunicaciones: <em>call admission control</em> en redes celulares/ATM solo acepta una llamada nueva si la red puede garantizar su calidad de servicio sin degradar las llamadas ya en curso — la decisión se toma en el momento de admisión, no corrigiendo después. El mismo principio aplicado a un agente: estimar el coste del siguiente paso con una media móvil exponencial (EMA) del coste de los pasos anteriores del mismo tipo, y rechazar el paso si <code>tiempo_transcurrido + coste_estimado &gt; plazo</code>.</p>

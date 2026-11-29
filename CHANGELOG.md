@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v167 — 29 noviembre 2026 · §10.4b: ejecución duradera, cuándo hace falta y cuándo no
+
+- Nota nueva `s104b-duradera-2026-11` al final de §10.4b (antes de 10.4c): qué pasa si el proceso se cae a mitad del loop; definición, tabla de cuatro situaciones (hace falta / no), trampas (reintentos al-menos-una-vez e idempotencia, no determinismo del LLM, código entre pasos, versionado, coste de repetición) y lo que no resuelve.
+- Fuentes: artículo de Kiran Prakash (Thoughtworks, martinfowler.com, 10/11/2026), preprint arXiv 2610.03140, documentación de LangGraph y FAQ de un proveedor (marcado como fuente interesada). Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-11-29 (d), CI-DX-1. Versión v166 → v167; copia de la v166 en `archivo/`.
+
 ## v166 — 29 noviembre 2026 · §10.2: los cinco workflows de Anthropic entre «una llamada» y «un agente»
 
 - Nota nueva `s102-workflows-2026-11` al final de §10.2 (antes de 10.2b): distinción workflow / agente y tabla de cinco patrones (encadenamiento de prompts, enrutado, paralelización con sus dos variantes, orquestador-trabajadores, evaluador-optimizador) más el agente, cada uno con qué hace, cuándo usarlo según el artículo y su ejemplo; enlace con 10.3 y 10.4 y límites (artículo de 2024, sin medidas, patrones no prescriptivos, nota actual sobre el panorama de herramientas).
