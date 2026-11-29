@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v164</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v165</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v164 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v165 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -14715,6 +14715,28 @@ render();
 <strong>⚠️ Error típico de diagnóstico</strong>
     Cuando el sistema RAG produce respuestas incorrectas, el primer instinto suele ser "mejorar el prompt" o "usar un modelo mejor". Con frecuencia, el problema está antes: en el retrieval. Mide siempre Hit Rate@5 primero. Si es inferior a 0.80, el LLM no puede salvarte: está respondiendo sobre documentos que no son los correctos.
   </div>
+<div class="nota" id="s65-ejemplo-2026-11">
+<strong>🔎 Ejemplo (2026-11) · Las cuatro métricas sobre una misma consulta, calculadas a mano</strong>
+<p>Una consulta, K = 5 y tres documentos relevantes en el corpus (relevancia binaria: relevante o no). El sistema devuelve cinco resultados y solo dos son relevantes, en los puestos 2 y 3.</p>
+<table>
+<thead><tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Precision@5</td><td>2 relevantes entre los 5 devueltos</td><td>0,40</td></tr>
+<tr><td>Recall@5</td><td>2 de los 3 relevantes</td><td>0,67</td></tr>
+<tr><td>RR (Reciprocal Rank)</td><td>primer relevante en el puesto 2: 1/2</td><td>0,50</td></tr>
+<tr><td>DCG@5</td><td>cada relevante suma 1/log₂(puesto + 1): 0,631 (puesto 2) + 0,500 (puesto 3)</td><td>1,13</td></tr>
+<tr><td>nDCG@5</td><td>DCG dividido por el DCG ideal, el de los tres relevantes arriba: 1 + 0,631 + 0,500 = 2,131</td><td>0,53</td></tr>
+</tbody>
+</table>
+<p>Ahora los mismos dos documentos relevantes en los puestos 1 y 2. Precision@5 (0,40) y Recall@5 (0,67) no cambian, porque solo cuentan cuántos relevantes hay entre los cinco y no en qué orden. El RR sube a 1,00 y el nDCG@5 a 0,77 (1,631 / 2,131). Por eso un buen Recall no garantiza un buen ranking.</p>
+<ul>
+<li><strong>Techo de Precision@K.</strong> Con solo tres relevantes, Precision@5 no puede pasar de 0,60 aunque el sistema sea perfecto.</li>
+<li><strong>MRR</strong> es la media del RR sobre muchas consultas y solo mira el primer relevante: un RR de 1,00 no dice nada de dónde van los demás.</li>
+<li><strong>nDCG</strong> admite relevancia graduada (por ejemplo 2 para el documento que responde directamente y 1 para el que solo da contexto), no solo 0 o 1.</li>
+<li><strong>Qué medir dónde.</strong> Recall@K con un K grande (decenas) sobre los candidatos del recuperador; nDCG sobre el orden final tras el reranker. Si el documento relevante no entra en los candidatos, ningún reranker lo rescata; ampliar los candidatos sube el Recall, pero añade latencia y coste de reranking.</li>
+</ul>
+<p><strong>Límites.</strong> Cifras inventadas para el cálculo, una sola consulta, sin significado estadístico. Si el conjunto de juicios de relevancia es incompleto (hay relevantes sin marcar), Recall y nDCG bajan sin que el sistema falle: ver el ground truth en §13.12.</p>
+</div>
 <h3 id="s65a">6.5a El techo del oráculo: la medida que decide si el retrieval es tu problema</h3>
 <p>Las cuatro métricas anteriores miden lo mismo desde ángulos distintos: <strong>si el fragmento correcto llega</strong>. Ninguna responde a la pregunta anterior, que es la que decide dónde invertir: <strong>¿podría el modelo responder si le llegara?</strong> Sin esa segunda cifra, un Hit Rate del 100% es perfectamente compatible con un sistema que falla la mitad de las veces, y no tendrás forma de saber por qué.</p>
 <p>La medida es barata y no necesita juez. Pasa al modelo <em>únicamente</em> el fragmento correcto —sin buscador, sin distractores, sin compresión— y hazle la pregunta. Lo que salga es el techo del sistema: <strong>lo que falta hasta el 100% no lo puede arreglar ninguna capa de recuperación</strong>, porque en esa condición no hay recuperación que arreglar.</p>

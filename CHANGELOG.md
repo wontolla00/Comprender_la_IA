@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v165 — 29 noviembre 2026 · §6.5: las cuatro métricas de retrieval sobre una consulta, a mano
+
+- Nota nueva `s65-ejemplo-2026-11` al final de §6.5 (antes de 6.5a): una consulta con K = 5 y tres relevantes; Precision@5 0,40, Recall@5 0,67, RR 0,50, DCG@5 1,13 y nDCG@5 0,53; el mismo conjunto con los relevantes en los puestos 1 y 2 (RR 1,00, nDCG@5 0,77) para ver que Precision y Recall no ven el orden. Añade el techo de Precision@K, el límite del MRR, la relevancia graduada de nDCG y dónde medir cada una (Recall@K sobre candidatos, nDCG tras el reranker).
+- Motivo: el manual ya definía las cuatro métricas en una tabla, pero sin un ejemplo resuelto. Cifras propias; el post de origen no se cita.
+- Origen: Triaje, entrada 2026-11-29 (a), CI-RM-1 (didáctico, decidido por el autor). Versión v164 → v165; copia de la v164 en `archivo/`.
+
 ## v164 — 27 noviembre 2026 · §6.6: GraphRAG agéntico entrenado con refuerzo (Graph-R1)
 
 - Nota nueva `s66-graphr1-2026-11` al final de §6.6 (tras el bloque interactivo, antes del recuadro de resultado del capítulo): la recuperación como política que se aprende (Luo et al., ICML 2026, arXiv:2507.21892); agente de varios turnos sobre un hipergrafo, entrenado con GRPO y una recompensa de formato más F1 de la respuesta final; montaje (Qwen2.5 de 1,5B, 3B y 7B, 4 GPU A100 de 80 GB, hipergrafo construido con GPT-4o-mini, seis conjuntos estándar, 5.120 ejemplos de entrenamiento y 128 de prueba por conjunto); resultado con el modelo de 7B (unos 57 de F1 frente a 32 del RAG estándar y 46 de Search-R1) y la observación de los autores de que los GraphRAG solo con prompts suelen quedar por debajo del RAG estándar; límites (benchmarks públicos, muestras pequeñas sin intervalos, dos valores distintos para el 7B en el propio texto, evaluación de generación con rúbricas de un LLM) y enlace con 8.0b y 6.6b.
