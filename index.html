@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v165</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v166</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v165 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v166 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -21836,6 +21836,23 @@ renderQuestion();
 <strong>⚠️ El sesgo de la pregunta inversa</strong>
     Las preguntas de la tabla anterior están formuladas para detectar cuándo un agente es necesario. La pregunta más útil, en la práctica, es la inversa: ¿qué tendría que ocurrir para que esta arquitectura agentica fracase silenciosamente en producción? La respuesta casi siempre involucra entropía acumulada (sección 10.3). Si no puedes describir, antes de construir, qué fracasos esperar y cómo detectarlos, no estás listo para añadir agentes — estás listo para sufrirlos.
   </div>
+<div class="nota" id="s102-workflows-2026-11">
+<strong>🔎 Matiz (2026-11) · Entre una llamada y un agente hay peldaños: los cinco workflows de Anthropic</strong>
+<p>La tabla de arriba salta de «una llamada» o «un pipeline» a «un agente». Anthropic (<em>Building effective agents</em>, 19 de diciembre de 2024) llena ese hueco con una distinción y cinco patrones. Un <strong>workflow</strong> orquesta LLM y herramientas por caminos de código predefinidos; un <strong>agente</strong> deja que el LLM dirija su propio proceso y su uso de herramientas. Su recomendación coincide con la de 10.2: buscar la solución más simple y añadir complejidad solo cuando mejore los resultados de forma demostrable, y para muchas aplicaciones basta una llamada bien optimizada con recuperación y ejemplos en contexto.</p>
+<table>
+<thead><tr><th>Patrón</th><th>Qué hace</th><th>Cuándo, según el artículo</th><th>Ejemplo del artículo</th></tr></thead>
+<tbody>
+<tr><td>Encadenamiento de prompts</td><td>Cada llamada procesa la salida de la anterior; se pueden poner comprobaciones de código entre pasos</td><td>La tarea se descompone limpiamente en subtareas fijas; se cambia latencia por precisión</td><td>Escribir un esquema, comprobar que cumple unos criterios y redactar el documento</td></tr>
+<tr><td>Enrutado</td><td>Clasifica la entrada y la envía a una tarea especializada</td><td>Hay categorías distintas que se tratan mejor por separado y la clasificación es fiable (un LLM o un clasificador clásico)</td><td>Consultas de atención al cliente a flujos distintos; preguntas fáciles a un modelo pequeño y difíciles a uno mayor</td></tr>
+<tr><td>Paralelización</td><td>Varias llamadas a la vez con las salidas agregadas por código: <em>seccionado</em> (subtareas independientes) o <em>votación</em> (la misma tarea varias veces)</td><td>Para ganar velocidad, o para ganar confianza con varias perspectivas o intentos</td><td>Un modelo responde y otro filtra contenido inapropiado; revisar código con varios prompts</td></tr>
+<tr><td>Orquestador-trabajadores</td><td>Un LLM central descompone la tarea de forma dinámica, la delega en otros LLM y sintetiza los resultados</td><td>No se pueden prever las subtareas; frente a la paralelización, no están predefinidas, las decide el orquestador según la entrada</td><td>Cambios en varios ficheros de código; búsqueda en varias fuentes</td></tr>
+<tr><td>Evaluador-optimizador</td><td>Un LLM genera y otro evalúa y da <em>feedback</em>, en bucle</td><td>Hay criterios de evaluación claros y la respuesta mejora de forma demostrable con ese <em>feedback</em> (y el LLM es capaz de darlo)</td><td>Traducción literaria; búsquedas complejas en varias rondas</td></tr>
+<tr><td>Agente</td><td>Un LLM que usa herramientas en bucle sobre el <em>feedback</em> del entorno, puede parar a pedir información o juicio humano y suele llevar una condición de parada (por ejemplo, un máximo de iteraciones)</td><td>Problemas abiertos donde no se puede prever el número de pasos ni fijar un camino, y en entornos de confianza</td><td>Un agente de código para SWE-bench; el uso de un ordenador</td></tr>
+</tbody>
+</table>
+<p>Cómo encaja con el resto del capítulo: cuando el camino es conocido, un workflow basta y es más predecible; el agente se reserva para cuando no se puede prever. El propio artículo avisa de que la autonomía supone más coste y errores que se acumulan, y recomienda pruebas extensas en entornos aislados y con guardarraíles (ver <a href="#s103">10.3</a> y <a href="#s104">10.4</a>).</p>
+<p><strong>Límites.</strong> Es un artículo de ingeniería de Anthropic de diciembre de 2024: describe lo visto con clientes y no aporta medidas que comparen los patrones. Sus propios autores dicen que no son prescriptivos, que se combinan y que hay que medir y añadir complejidad solo si mejora los resultados, y una nota actual del artículo advierte de que buena parte del panorama de herramientas ha cambiado desde entonces. El «enrutado» del artículo clasifica entradas hacia tareas especializadas: no es el routing de herramientas de 10.4 ni la elección de modelo.</p>
+</div>
 <h3 id="s102b">10.2b Complicado vs. complejo: el eje que la tabla anterior no cubre</h3>
 <p>La tabla de 10.2 asume implícitamente que el problema tiene una relación causa-efecto estable, aunque sea difícil de ver, y que basta con elegir bien la herramienta y las decisiones intermedias. Eso es cierto para una clase de problemas — optimizar rutas, clasificar tickets, fijar un precio dinámico — donde un error es detectable, atribuible y corregible. Llamemos a esto un problema <em>complicado</em>: la relación causa-efecto no cambia porque la observes.</p>
 <p>Hay una clase distinta de problema donde la relación causa-efecto se modifica con la propia intervención, y donde el objetivo a optimizar no es un hecho técnico sino una elección entre partes interesadas con criterios legítimos y a menudo incompatibles: qué priorizar en una reestructuración, cómo repartir presupuesto entre áreas, qué política de riesgo aplicar en la concesión de crédito. Llamemos a esto un problema <em>complejo</em>. Aquí no hay un estado final óptimo esperando a ser calculado — el sistema sigue respondiendo a la intervención mientras la observas.</p>

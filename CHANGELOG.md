@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v166 — 29 noviembre 2026 · §10.2: los cinco workflows de Anthropic entre «una llamada» y «un agente»
+
+- Nota nueva `s102-workflows-2026-11` al final de §10.2 (antes de 10.2b): distinción workflow / agente y tabla de cinco patrones (encadenamiento de prompts, enrutado, paralelización con sus dos variantes, orquestador-trabajadores, evaluador-optimizador) más el agente, cada uno con qué hace, cuándo usarlo según el artículo y su ejemplo; enlace con 10.3 y 10.4 y límites (artículo de 2024, sin medidas, patrones no prescriptivos, nota actual sobre el panorama de herramientas).
+- Fuente: PDF de «Building effective agents» (Anthropic, 19 de diciembre de 2024; 15 páginas), aportado por el autor y leído entero.
+- Origen: Triaje, entrada 2026-11-29 (c), CI-WF-1. Versión v165 → v166; copia de la v165 en `archivo/`.
+
 ## v165 — 29 noviembre 2026 · §6.5: las cuatro métricas de retrieval sobre una consulta, a mano
 
 - Nota nueva `s65-ejemplo-2026-11` al final de §6.5 (antes de 6.5a): una consulta con K = 5 y tres relevantes; Precision@5 0,40, Recall@5 0,67, RR 0,50, DCG@5 1,13 y nDCG@5 0,53; el mismo conjunto con los relevantes en los puestos 1 y 2 (RR 1,00, nDCG@5 0,77) para ver que Precision y Recall no ven el orden. Añade el techo de Precision@K, el límite del MRR, la relevancia graduada de nDCG y dónde medir cada una (Recall@K sobre candidatos, nDCG tras el reranker).

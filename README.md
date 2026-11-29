@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v165** (noviembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v166** (noviembre 2026)
 
 ---
 
@@ -117,6 +117,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v161** | §3.4: METEOR 1.5 (Meteor Universal, WMT 2014) y el apéndice A de BERTScore sobre errores de hecho, con los textos completos leídos. |
 | **v162** | §10.2: fila previa «¿se resuelve sin LLM?» en la tabla del agente mínimo viable y nota sobre cartografiar el flujo antes de automatizar. |
 | **v163** | §13.15.2: nota sobre la validación en la migración de código heredado con IA (Google, IBM, MITRE, COBOL-Coder), con los cinco PDF leídos. |
+| **v166** | §10.2: nota con los cinco workflows de Anthropic (encadenamiento, enrutado, paralelización, orquestador-trabajadores, evaluador-optimizador) y el agente, con el PDF leído. |
 | **v165** | §6.5: nota con un ejemplo resuelto de Precision@5, Recall@5, RR, DCG y nDCG@5 sobre una misma consulta. |
 | **v164** | §6.6: nota sobre GraphRAG agéntico entrenado con refuerzo (Graph-R1, ICML 2026), con el PDF leído y sus límites. |
 | **v160** | §3.4: BERTScore, METEOR y perplejidad (qué hace cada una, qué no ve y cuándo tiene sentido), con fuentes primarias. |
