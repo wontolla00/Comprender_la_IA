@@ -6,6 +6,7 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nota nueva `s65-ejemplo-2026-11` al final de §6.5 (antes de 6.5a): una consulta con K = 5 y tres relevantes; Precision@5 0,40, Recall@5 0,67, RR 0,50, DCG@5 1,13 y nDCG@5 0,53; el mismo conjunto con los relevantes en los puestos 1 y 2 (RR 1,00, nDCG@5 0,77) para ver que Precision y Recall no ven el orden. Añade el techo de Precision@K, el límite del MRR, la relevancia graduada de nDCG y dónde medir cada una (Recall@K sobre candidatos, nDCG tras el reranker).
 - Motivo: el manual ya definía las cuatro métricas en una tabla, pero sin un ejemplo resuelto. Cifras propias; el post de origen no se cita.
+- Corrección en la misma versión: la fila de MRR de la tabla de §6.5 decía «posición media del primer resultado relevante»; pasa a «media, sobre las consultas, del inverso del puesto del primer resultado relevante (1/puesto)». Corregido por escrito, sin cambio de versión.
 - Origen: Triaje, entrada 2026-11-29 (a), CI-RM-1 (didáctico, decidido por el autor). Versión v164 → v165; copia de la v164 en `archivo/`.
 
 ## v164 — 27 noviembre 2026 · §6.6: GraphRAG agéntico entrenado con refuerzo (Graph-R1)

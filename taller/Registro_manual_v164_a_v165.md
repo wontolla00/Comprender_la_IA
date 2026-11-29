@@ -15,5 +15,5 @@
 
 ## Decisiones y pendiente menor
 - Cifras propias; el post no se cita en el manual.
-- Sin tocar, a decisión del autor: la fila de MRR de la tabla de §6.5 dice «posición media del primer resultado relevante», que no es lo que mide (es la media de 1/puesto sobre las consultas). La nota nueva define el RR correctamente.
+- Corregida el 29/11/2026 a petición del autor, sin cambio de versión: la fila de MRR de la tabla de §6.5 decía «posición media del primer resultado relevante», que no es lo que mide; ahora dice «media, sobre las consultas, del inverso del puesto del primer resultado relevante (1/puesto)», coherente con la nota nueva.
 - Sin push.
