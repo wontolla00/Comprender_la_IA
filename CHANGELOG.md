@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v169 — 30 noviembre 2026 · §13.16: un benchmark de agentes puntúa a la vez el modelo y su harness
+
+- Nota nueva `s1316-harness-2026-11` en §13.16 (tras la nota de evaluación de agentes, antes del cierre del capítulo): la puntuación de un benchmark de agentes es el resultado conjunto de modelo y harness; órdenes de magnitud con el modelo fijo (LangChain; Zhang et al., arXiv 2605.23950), qué hacer (declarar el harness, medir ambos juntos, «ficha de harness» de siete capas) y límites. No afirma que un modelo anterior con buen harness supere a uno puntero.
+- Fuentes: entrada de LangChain «Improving Deep Agents with harness engineering» (17/02/2026) y arXiv 2605.23950 (7/05/2026, artículo de posición). Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-11-30 (a), CI-HB-1. Versión v168 → v169; copia de la v168 en `archivo/`.
+
 ## v168 — 29 noviembre 2026 · §12.x: la PII también tiene una ruta de ingesta; los embeddings no son anónimos
 
 - Nota nueva `cap12x-ingesta-2026-11` al final del bloque de PII de §12.x (antes del cierre del capítulo): la ruta documentos → troceado → embeddings → almacén vectorial, la inversión de embeddings (Morris et al., EMNLP 2023) y lo que recoge OWASP LLM08:2025, con tres consecuencias prácticas y límites.
