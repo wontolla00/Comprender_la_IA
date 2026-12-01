@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v170 — 1 diciembre 2026 · §20.3: descargar la tarea no es rendir el juicio
+
+- Nota nueva `s203-descarga-2026-12` en §20.3 (tras la nota de Strömberg et al., antes del remite a «Tres domesticaciones»): distinción entre descarga y rendición cognitivas; Shaw y Nave (preprint, diseño y límites; cifras que circulan sin comprobar y por eso no reproducidas) y Shen y Tamkin (ensayo aleatorizado, 52 ingenieros, 50 % frente a 67 % = 17 puntos porcentuales, no «17 % menos»; subgrupos post hoc; autores de Anthropic). Enlaces a §13.10.2, §14.2b y §20.6. El par «ciclo de crecimiento» / «espiral de dependencia» solo como nombres, con Fortune marcada como entrevista.
+- Fuentes: arXiv 2601.20245 y su resumen; página de Anthropic sobre el estudio; resumen del preprint de Shaw y Nave (SSRN 6097646); entrevista de Fortune (19/08/2026), leída en PDF. Ningún post se cita. Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-12-01 (a), CI-CS-1. Versión v169 → v170; copia de la v169 en `archivo/`.
+
 ## v169 — 30 noviembre 2026 · §13.16: un benchmark de agentes puntúa a la vez el modelo y su harness
 
 - Nota nueva `s1316-harness-2026-11` en §13.16 (tras la nota de evaluación de agentes, antes del cierre del capítulo): la puntuación de un benchmark de agentes es el resultado conjunto de modelo y harness; órdenes de magnitud con el modelo fijo (LangChain; Zhang et al., arXiv 2605.23950), qué hacer (declarar el harness, medir ambos juntos, «ficha de harness» de siete capas) y límites. No afirma que un modelo anterior con buen harness supere a uno puntero.
