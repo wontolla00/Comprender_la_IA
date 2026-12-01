@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v170</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v171</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v170 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v171 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -26606,6 +26606,14 @@ Y una distinción que complementa la consistencia de arriba: <em>pass@k</em> es 
 <div class="warning">
 <strong>⚠️ Por qué "clarificar responsabilidades" no basta</strong>
   La respuesta habitual — redactar una política que declare quién es responsable — falla por la razón que documenta el recuadro de automation bias: la responsabilidad <em>declarada</em> no modifica el comportamiento de validación. Un responsable formal que aprueba el 100% de las recomendaciones no está ejerciendo un derecho de decisión: está prestando su firma a una decisión que ocurrió en otro sitio. La asignación de autoridad solo es real si es <strong>verificable contra la traza</strong>.
+</div>
+<div class="nota" id="s142b-crumple-2026-12">
+<strong>🔎 Matiz (2026-12) · Quien responde sin poder decidir: la «zona de deformación moral»</strong>
+<p><b>El concepto.</b> Madeleine Clare Elish, «Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction» (<em>Engaging Science, Technology, and Society</em> 5, 2019, pp. 40–60; versión previa presentada en We Robot 2016), llama así a lo que ocurre cuando la responsabilidad de un fallo se atribuye a un humano que tenía un control limitado sobre el sistema automatizado. Como la zona de deformación de un coche, la persona más cercana al sistema absorbe el impacto y protege la integridad del sistema, y la imagen de la tecnología, a costa de su propia reputación y de su situación legal. Su idea de fondo es que el control se ha distribuido entre humano y máquina, pero la responsabilidad no se ha repartido en proporción.</p>
+<p><b>Los casos.</b> Elish analiza Three Mile Island (1979) y el vuelo Air France 447 (2009) y aplica el marco al atropello mortal de Uber en Tempe (2018). Añade un contraejemplo, el Therac-25, donde el fallo era de software y la culpa recayó en el fabricante, de modo que la atribución al operador no es automática. De los casos saca dos condiciones: un suceso muy publicitado cuya culpa se asigna pronto, y un operador que, siendo la persona más cercana, no tenía ni la información ni la autoridad suficientes para corregir el fallo. Señala además que el piloto automático se certifica como software, cuando en la práctica funciona como un sistema de interacción entre persona, programa y máquina; con esa certificación, la única avería posible es el piloto. Describe también el problema del traspaso: se pide a la persona que entre en el último momento a una situación de emergencia, algo que las personas hacen mal, y la pericia se atrofia cuanto más automatiza el sistema.</p>
+<p><b>Una actualización a la IA.</b> Kroll, Smart, Geiger y Jacobs, «Unsafe at any AUC» (<em>Harvard Data Science Review</em> 8(3), 2026), recogen el mismo patrón en sistemas de IA. Entre los modos de fallo que catalogan están «componentes seguros no implican sistemas seguros» (certificar el modelo sustituye al gobierno del sistema y los benchmarks se tratan como seguridad) y el «traspaso» (colocar a una persona en el bucle traslada la responsabilidad a los usuarios). Mencionan, entre otros casos, que la conductora de seguridad de Uber fue acusada de homicidio por negligencia; según MIT Technology Review, la empresa quedó exonerada de responsabilidad penal un año después, y el desenlace final de la causa contra la conductora no consta en las fuentes leídas.</p>
+<p><b>Cómo se relaciona con la matriz de arriba.</b> Es la cara opuesta de «nadie decidió». La dilución reparte la responsabilidad entre muchas manos hasta que no la tiene nadie; la zona de deformación la concentra en una sola persona que no decidía. En los dos casos la fila «Responder» queda vacía de contenido, y por eso la regla «responsabilidad declarada no basta» tiene un segundo filo: nombrar a un responsable no es suficiente si ese nombre no tiene lo que hace falta para responder. <em>Lectura de este manual, no de Elish:</em> quien figure en «Responder» necesita (1) información, es decir, acceso a la traza de lo que el sistema hizo y por qué, (2) autoridad real, con poder de veto y no solo de firma, y (3) una retoma practicada, no solo declarada, como pide la fila «Retomar». Y enlaza con §13.15 y §13.16: si lo que se evalúa y se certifica es el modelo o el arnés, y no la interacción entre persona y sistema, el humano queda como el único componente que puede fallar sobre el papel.</p>
+<p><b>Límites.</b> Elish trabaja con análisis de casos y una teoría de las percepciones culturales de la culpa; no es un estudio empírico sobre cuántas veces ocurre ni una teoría jurídica de la responsabilidad. No sostiene que exigir responsabilidad al operador sea siempre injusto: sostiene que «error humano» suele querer decir error del operador y no de quienes diseñaron el sistema. Sus casos son de aviación y centrales nucleares, con la distancia que eso supone respecto de un asistente de IA en una empresa. El análisis del caso de Air France 447 es una lectura suya: el informe oficial del BEA también cita las respuestas de la tripulación entre los factores. El concepto describe quién absorbe el impacto cuando hay un fallo; no explica por qué los hay.</p>
 </div>
 <h3>La matriz de derechos de decisión</h3>
 <p>Para cada sistema de IA que participa en decisiones, y cruzando con los niveles de criticidad del Cap. 11, la organización debe poder responder cuatro preguntas con nombres propios — no con departamentos:</p>

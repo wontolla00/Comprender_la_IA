@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v170** (noviembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v171** (noviembre 2026)
 
 ---
 
@@ -117,6 +117,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v161** | §3.4: METEOR 1.5 (Meteor Universal, WMT 2014) y el apéndice A de BERTScore sobre errores de hecho, con los textos completos leídos. |
 | **v162** | §10.2: fila previa «¿se resuelve sin LLM?» en la tabla del agente mínimo viable y nota sobre cartografiar el flujo antes de automatizar. |
 | **v163** | §13.15.2: nota sobre la validación en la migración de código heredado con IA (Google, IBM, MITRE, COBOL-Coder), con los cinco PDF leídos. |
+| **v171** | §14.2b: nota sobre la «zona de deformación moral» (Elish; Kroll et al.): quien responde sin poder decidir, qué necesita el titular de «Responder» y límites. |
 | **v170** | §20.3: nota sobre la diferencia entre descargar una tarea y rendir el juicio (Shaw y Nave; Shen y Tamkin: 50 % frente a 67 %, es decir 17 puntos, y sus límites). |
 | **v169** | §13.16: nota sobre benchmarks de agentes: la puntuación es modelo más harness (cifras con el modelo fijo, qué declarar y límites). |
 | **v168** | §12.x: nota sobre la ruta de ingesta de la PII (troceado, embeddings, almacén vectorial) y por qué un embedding no es un dato anonimizado (Vec2Text, OWASP LLM08:2025). |

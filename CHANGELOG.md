@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v171 — 1 diciembre 2026 · §14.2b: quien responde sin poder decidir (zona de deformación moral)
+
+- Nota nueva `s142b-crumple-2026-12` en §14.2b (tras el aviso «Por qué "clarificar responsabilidades" no basta», antes de la matriz): el concepto de Elish (2019), sus casos (Three Mile Island, Air France 447, Uber en Tempe) y el contraejemplo del Therac-25 con las dos condiciones; la actualización a IA de Kroll et al. (HDSR, 2026); su relación con «nadie decidió» (cara opuesta) y con la fila «Responder» (información, autoridad real, retoma practicada, marcado como lectura del manual); enlace con §13.15 y §13.16; límites.
+- Fuentes: Elish, ESTS 5 (2019) 40–60 y preprint de We Robot 2016; Kroll, Smart, Geiger y Jacobs, HDSR 8(3) (2026); MIT Technology Review (Uber). PDF leídos. Ningún post se cita. Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-12-01 (b), CI-MC-1. Versión v170 → v171; copia de la v170 en `archivo/`.
+
 ## v170 — 1 diciembre 2026 · §20.3: descargar la tarea no es rendir el juicio
 
 - Nota nueva `s203-descarga-2026-12` en §20.3 (tras la nota de Strömberg et al., antes del remite a «Tres domesticaciones»): distinción entre descarga y rendición cognitivas; Shaw y Nave (preprint, diseño y límites; cifras que circulan sin comprobar y por eso no reproducidas) y Shen y Tamkin (ensayo aleatorizado, 52 ingenieros, 50 % frente a 67 % = 17 puntos porcentuales, no «17 % menos»; subgrupos post hoc; autores de Anthropic). Enlaces a §13.10.2, §14.2b y §20.6. El par «ciclo de crecimiento» / «espiral de dependencia» solo como nombres, con Fortune marcada como entrevista.

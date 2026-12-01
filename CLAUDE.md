@@ -39,6 +39,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Workflows de Anthropic (29/11/2026)**: CI-WF-1 HECHO en v166 (nota `s102-workflows-2026-11` en §10.2). Entrada `2026-11-29 (c)` del Triaje. Detalle en `taller/Registro_manual_v165_a_v166.md`.
 - **Ejecución duradera (29/11/2026)**: CI-DX-1 HECHO en v167 (nota `s104b-duradera-2026-11` en §10.4b). Entrada `2026-11-29 (d)` del Triaje. Detalle en `taller/Registro_manual_v166_a_v167.md`.
 - **PII en la ingesta (29/11/2026)**: CI-PV-1 HECHO en v168 (nota `cap12x-ingesta-2026-11` en §12.x). Entrada `2026-11-29 (e)` del Triaje. Detalle en `taller/Registro_manual_v167_a_v168.md`.
+- **Zona de deformación moral (01/12/2026)**: CI-MC-1 HECHO en v171 (nota `s142b-crumple-2026-12` en §14.2b). Entrada `2026-12-01 (b)` del Triaje. Detalle en `taller/Registro_manual_v170_a_v171.md`.
 - **Descargar vs rendirse (01/12/2026)**: CI-CS-1 HECHO en v170 (nota `s203-descarga-2026-12` en §20.3). Entrada `2026-12-01 (a)` del Triaje. Detalle en `taller/Registro_manual_v169_a_v170.md`.
 - **Benchmarks de agentes y harness (30/11/2026)**: CI-HB-1 HECHO en v169 (nota `s1316-harness-2026-11` en §13.16). Entrada `2026-11-30 (a)` del Triaje. Detalle en `taller/Registro_manual_v168_a_v169.md`.
 - **Código heredado con IA (26/11/2026)**: CI-LG-1 HECHO en v163 (nota `s13152-heredado-2026-11` en §13.15.2). Entrada `2026-11-25 (b)` del Triaje. Detalle en `taller/Registro_manual_v162_a_v163.md`.
