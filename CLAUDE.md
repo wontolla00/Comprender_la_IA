@@ -39,6 +39,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Workflows de Anthropic (29/11/2026)**: CI-WF-1 HECHO en v166 (nota `s102-workflows-2026-11` en §10.2). Entrada `2026-11-29 (c)` del Triaje. Detalle en `taller/Registro_manual_v165_a_v166.md`.
 - **Ejecución duradera (29/11/2026)**: CI-DX-1 HECHO en v167 (nota `s104b-duradera-2026-11` en §10.4b). Entrada `2026-11-29 (d)` del Triaje. Detalle en `taller/Registro_manual_v166_a_v167.md`.
 - **PII en la ingesta (29/11/2026)**: CI-PV-1 HECHO en v168 (nota `cap12x-ingesta-2026-11` en §12.x). Entrada `2026-11-29 (e)` del Triaje. Detalle en `taller/Registro_manual_v167_a_v168.md`.
+- **Corrección de la nota de contexto (02/12/2026)**: v178 reescribe la columna de riesgos y los límites de `s1096-cuatro-maniobras-2026-12` tras la lectura completa de ambos artículos. Detalle en `taller/Registro_manual_v177_a_v178.md`.
 - **Ingeniería de contexto (02/12/2026)**: v177 añade en §10.9.6 la nota `s1096-cuatro-maniobras-2026-12` (CI-CE-1). Detalle en `taller/Registro_manual_v176_a_v177.md`.
 - **Fuga de datos (02/12/2026)**: v176 añade §13.2b (CI-FL-1) con la nota `cap132b-fuga-2026-12`. Detalle en `taller/Registro_manual_v175_a_v176.md`.
 - **Figura-síntesis Cap. 0 (02/12/2026)**: v175 la amplía a 11 pasos (posición y softmax). Detalle en `taller/Registro_manual_v174_a_v175.md`.

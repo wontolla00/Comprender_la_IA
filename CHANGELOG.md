@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v178 — 2 diciembre 2026 · Corrección de la nota de §10.9.6 tras leer los dos artículos a texto completo
+
+- La columna final de la tabla pasa de «riesgo que suele omitirse» a «riesgos (fuente o manual)»: Anthropic sí advierte de que una compactación agresiva puede perder contexto sutil y recomienda cómo ajustarla; LangChain sí menciona la dificultad de seleccionar memorias, la sobrecarga de herramientas, la dificultad de resumir decisiones concretas y el coste en tokens de los multiagente (hasta 15 veces un chat, citando a Anthropic). Lo que sigue siendo aportación del manual se rotula como tal.
+- Corrección de un error de la v177: la nota decía que ninguna de las fuentes orienta sobre la elección; Anthropic sí indica cuándo conviene cada técnica y cita una mejora de los multiagente en investigación compleja. Lo que no hay es una comparación cuantitativa entre las cuatro maniobras.
+- «Aislar» incluye ahora los entornos aislados y los campos de estado de LangChain.
+- Fuentes: los PDF de ambas páginas guardados el 02/12/2026 (LangChain, 12 pp.; Anthropic, 11 pp.), leídos enteros. Versión v177 → v178; copia de la v177 en `archivo/`.
+
 ## v177 — 2 diciembre 2026 · §10.9.6: cuatro maniobras para gestionar la ventana de contexto
 
 - Nota nueva `s1096-cuatro-maniobras-2026-12` al final de §10.9.6: tabla de las cuatro maniobras (escribir, seleccionar, comprimir, aislar; LangChain, 2025) con el nombre de Anthropic (2025), qué hacen, dónde las trata el manual y el riesgo que suele omitirse. Recoge el presupuesto de atención y la recuperación «justo a tiempo».
