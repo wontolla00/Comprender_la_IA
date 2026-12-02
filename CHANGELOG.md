@@ -2,6 +2,11 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v179 — 2 diciembre 2026 · §12.4b: estudio independiente sobre modelos de decisión tipada
+
+- Párrafo nuevo al final de §12.4b: un estudio controlado con modelos abiertos (Rastogi, arXiv 2611.15592, noviembre de 2026) que no evalúa Jev. Con el mismo modelo base, datos y receta, la complejidad de la cabeza no cambió la precisión en dominio, responder todas las preguntas de un texto en un solo prompt igualó la precisión por pregunta con inferencia 1,6 veces más rápida, y el tamaño del modelo base fue lo que más pesó. Declara que solo se leyó el resumen y que este no informa de calibración ni de coste y latencia frente a LLM, por lo que no respalda las cifras de proveedor.
+- Origen: Triaje `2026-12-02 (h)` (artículo largo de @Mr_Buzzoni sobre Jev y Kimi K3, observado), CI-JV-1. Versión v178 → v179; copia de la v178 en `archivo/`. Sin nombrar proyectos propios.
+
 ## v178 — 2 diciembre 2026 · Corrección de la nota de §10.9.6 tras leer los dos artículos a texto completo
 
 - La columna final de la tabla pasa de «riesgo que suele omitirse» a «riesgos (fuente o manual)»: Anthropic sí advierte de que una compactación agresiva puede perder contexto sutil y recomienda cómo ajustarla; LangChain sí menciona la dificultad de seleccionar memorias, la sobrecarga de herramientas, la dificultad de resumir decisiones concretas y el coste en tokens de los multiagente (hasta 15 veces un chat, citando a Anthropic). Lo que sigue siendo aportación del manual se rotula como tal.
