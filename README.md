@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v176** (noviembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v177** (noviembre 2026)
 
 ---
 
@@ -117,6 +117,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v161** | §3.4: METEOR 1.5 (Meteor Universal, WMT 2014) y el apéndice A de BERTScore sobre errores de hecho, con los textos completos leídos. |
 | **v162** | §10.2: fila previa «¿se resuelve sin LLM?» en la tabla del agente mínimo viable y nota sobre cartografiar el flujo antes de automatizar. |
 | **v163** | §13.15.2: nota sobre la validación en la migración de código heredado con IA (Google, IBM, MITRE, COBOL-Coder), con los cinco PDF leídos. |
+| **v177** | §10.9.6: nota con las cuatro maniobras de ingeniería de contexto (escribir, seleccionar, comprimir, aislar) y su mapa en el manual. |
 | **v176** | §13.2b: fuga de datos en la evaluación (golden dataset, fine-tuning, componentes entrenados), con tabla de mecanismos y nota que separa lo establecido de la adaptación propia. |
 | **v175** | Figura-síntesis del Cap. 0: añade los pasos de posición y softmax (11 pasos) y aclara RoPE y temperatura. |
 | **v174** | §0.1.4: tabla de familias de redes previas al Transformer (MLP, CNN, recurrentes, autoencoder, GAN) con nota de límites. |

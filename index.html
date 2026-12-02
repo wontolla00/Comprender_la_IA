@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v176</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v177</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v176 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v177 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -24443,6 +24443,18 @@ meta["budget_exceeded"]    # True</pre>
 <strong>📐 Cómo distinguir los dos fallos sin adivinar</strong>
     Los dos fallos anteriores predicen lo mismo —el sistema recupera bien y responde mal— pero responden distinto a una prueba de dos minutos: <strong>varía el número de fragmentos recuperados y mira si el acierto se mueve</strong>. Si al triplicar el material recuperado el acierto empeora, es presupuesto: la ventana se está llenando. Si el acierto <em>no se mueve en absoluto</em>, no es presupuesto ni colocación — el material añadido no estorba, y eso descarta las dos causas de esta sección a la vez. Entonces el sospechoso está <em>entre</em> la recuperación y la generación: un compresor, el prompt, o un componente sin declarar (§13.15). Medido en un laboratorio de evaluación RAG propio sobre 38 casos: pasar de 5 a 20 fragmentos triplicó el contexto de generación —de ~7.400 a ~24.900 caracteres— y movió el acierto un solo caso, por debajo del ruido del propio sistema. En ese laboratorio la causa acabó siendo la tercera opción: un compresor de contexto sin declarar (§13.15), ni presupuesto ni colocación.
   </div>
+<div class="nota" id="s1096-cuatro-maniobras-2026-12"><strong>🔎 Matiz (2026-12) · Cuatro maniobras para gestionar la ventana y dónde las trata este manual</strong>
+<p>LangChain (julio de 2025) agrupa las técnicas de ingeniería de contexto en cuatro: escribir, seleccionar, comprimir y aislar. Anthropic (septiembre de 2025) trata el contexto como un recurso finito con rendimientos decrecientes, describe el <em>context rot</em> y un «presupuesto de atención» que cada token consume, y nombra para tareas largas la compactación, las notas estructuradas y las arquitecturas de subagentes, además de la recuperación «justo a tiempo». La tabla sitúa cada maniobra en el manual.</p>
+<div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;">Maniobra (LangChain)</th><th style="padding:8px 12px;text-align:left;">Cómo la llama Anthropic</th><th style="padding:8px 12px;text-align:left;">Qué hace</th><th style="padding:8px 12px;text-align:left;">Dónde la trata el manual</th><th style="padding:8px 12px;text-align:left;">Riesgo que suele omitirse</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Escribir</td><td style="padding:8px 12px;vertical-align:top;">Notas estructuradas (memoria agéntica)</td><td style="padding:8px 12px;vertical-align:top;">Guardar notas fuera de la ventana para recuperarlas después.</td><td style="padding:8px 12px;vertical-align:top;"><a href="#s1093">§10.9.3</a> (puerta de promoción), <a href="#s611">§6.11</a></td><td style="padding:8px 12px;vertical-align:top;">Lo escrito puede ser erróneo o caducar y contaminar respuestas futuras.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Seleccionar</td><td style="padding:8px 12px;vertical-align:top;">Recuperación, incluida la «justo a tiempo»: referencias ligeras que se cargan al ejecutar</td><td style="padding:8px 12px;vertical-align:top;">Traer a la ventana solo lo relevante para el paso actual.</td><td style="padding:8px 12px;vertical-align:top;"><a href="#s1096">§10.9.6</a> (recuperar sin presupuesto; recuperar bien y colocar mal)</td><td style="padding:8px 12px;vertical-align:top;">Recuperar de más o colocar mal, aunque la recuperación sea correcta.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Comprimir</td><td style="padding:8px 12px;vertical-align:top;">Compactación (limpiar resultados de herramientas es su forma más ligera)</td><td style="padding:8px 12px;vertical-align:top;">Resumir lo antiguo y continuar con el resumen.</td><td style="padding:8px 12px;vertical-align:top;"><a href="#s1096">§10.9.6</a> (mantenimiento: compresión proactiva)</td><td style="padding:8px 12px;vertical-align:top;">Lo que el resumen no recoge deja de estar en la ventana: la pérdida es irreversible.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Aislar</td><td style="padding:8px 12px;vertical-align:top;">Arquitecturas de subagentes: cada uno trabaja en una ventana limpia y devuelve un resumen</td><td style="padding:8px 12px;vertical-align:top;">Dar a cada tarea independiente su propio contexto.</td><td style="padding:8px 12px;vertical-align:top;"><a href="#s103b">§10.3b</a> (degradación de contexto en profundidad)</td><td style="padding:8px 12px;vertical-align:top;">Cada subagente ve una versión reducida del objetivo: se gana limpieza de ventana y se arriesga la coherencia global.</td></tr>
+</tbody></table></div>
+<p><strong>Límites.</strong> Es un mapa de prácticas descritas por un equipo de herramientas y por un proveedor de modelos; no compara su eficacia, y el orden de la tabla no es un orden de preferencia. La columna de riesgos es de este manual. Para el fenómeno de degradación con la longitud, ver <a href="#s55">§5.5</a>.</p>
+</div>
 <h3 id="s1097">10.9.7 Tres cosas que el discurso de memory engineering da por supuestas <span class="badge-propuesta">★ Propuesta del autor</span></h3>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ Lo que falta en casi todas las guías de memoria para agentes</strong>

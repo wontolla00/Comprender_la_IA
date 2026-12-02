@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v177 — 2 diciembre 2026 · §10.9.6: cuatro maniobras para gestionar la ventana de contexto
+
+- Nota nueva `s1096-cuatro-maniobras-2026-12` al final de §10.9.6: tabla de las cuatro maniobras (escribir, seleccionar, comprimir, aislar; LangChain, 2025) con el nombre de Anthropic (2025), qué hacen, dónde las trata el manual y el riesgo que suele omitirse. Recoge el presupuesto de atención y la recuperación «justo a tiempo».
+- La nota declara sus límites: mapa de prácticas, sin comparación de eficacia; la columna de riesgos es del manual.
+- Fuentes: LangChain, «Context engineering for agents» (2 de julio de 2025); Anthropic, «Effective context engineering for AI agents» (29 de septiembre de 2025); ambas leídas por resumen de página, no a texto completo.
+- Origen: Triaje `2026-12-02 (f)` (infografía y post de AI Coach John, ProITbridge, descartados como fuente), CI-CE-1. Versión v176 → v177; copia de la v176 en `archivo/`. Sin nombrar proyectos propios.
+
 ## v176 — 2 diciembre 2026 · §13.2b: fuga de datos en la evaluación
 
 - Subsección nueva `cap132b` (§13.2b) tras §13.2: qué es la fuga de datos, tabla de cinco mecanismos (fuga del objetivo, contaminación entre entrenamiento y prueba, fuga de grupo, fuga temporal, contaminación del benchmark) con su versión en evaluación de LLM y RAG y cómo evitarla, advertencia de que un hueco validación-producción no prueba una fuga, tres preguntas de control y el patrón `Pipeline` de scikit-learn. Entrada en el índice y remisión desde §5.7.5.
