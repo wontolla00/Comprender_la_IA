@@ -39,6 +39,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Workflows de Anthropic (29/11/2026)**: CI-WF-1 HECHO en v166 (nota `s102-workflows-2026-11` en §10.2). Entrada `2026-11-29 (c)` del Triaje. Detalle en `taller/Registro_manual_v165_a_v166.md`.
 - **Ejecución duradera (29/11/2026)**: CI-DX-1 HECHO en v167 (nota `s104b-duradera-2026-11` en §10.4b). Entrada `2026-11-29 (d)` del Triaje. Detalle en `taller/Registro_manual_v166_a_v167.md`.
 - **PII en la ingesta (29/11/2026)**: CI-PV-1 HECHO en v168 (nota `cap12x-ingesta-2026-11` en §12.x). Entrada `2026-11-29 (e)` del Triaje. Detalle en `taller/Registro_manual_v167_a_v168.md`.
+- **Figura-síntesis Cap. 0 (02/12/2026)**: v175 la amplía a 11 pasos (posición y softmax). Detalle en `taller/Registro_manual_v174_a_v175.md`.
 - **Familias de redes (02/12/2026)**: v174 añade en §0.1.4 la tabla de arquitecturas previas (nota `s014-familias-2026-12`); cierra la parte opcional de CI-AR-1.
 - **Redes recurrentes (02/12/2026)**: CI-AR-1 HECHO en v173 (§0.1.3b con dos ejemplos interactivos y la nota `s013b-recurrentes-2026-12`). Entrada `2026-12-02 (c)` del Triaje. Detalle en `taller/Registro_manual_v172_a_v173.md`.
 - **¿Uno o varios agentes? (02/12/2026)**: CI-MA-1 HECHO en v172 (nota `s102-cuando-varios-2026-12` en §10.2, párrafo en §10.3 y errata en la tabla de anti-patrones). Entrada `2026-12-02 (a)` del Triaje. Detalle en `taller/Registro_manual_v171_a_v172.md`.

@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v175 — 2 diciembre 2026 · Figura-síntesis del Cap. 0: pasos de posición y softmax
+
+- La figura «pipeline completo de inferencia» pasa de 9 a 11 pasos: se añaden «Posición» (se suma al embedding o, con RoPE, rota Q y K; remite a §0.1.4 y §5.5d) y «Softmax» (remite a §0.2.5 y §0.3.3; la nota al pie recuerda que la temperatura actúa antes); «Logits» queda como paso propio. Reajustadas las barras PREFILL y DECODE y el bucle.
+- La nota al pie aclara que, con RoPE, la posición no se suma al embedding y que la temperatura reescala los logits antes de la softmax.
+- Origen: Triaje `2026-12-02 (d)` (post de Sangram Birje, descartado como fuente; mejora menor). Ningún post se cita. Versión v174 → v175; copia de la v174 en `archivo/`.
+
 ## v174 — 2 diciembre 2026 · §0.1.4: tabla de familias de redes previas al Transformer
 
 - Tabla nueva al final de §0.1.4 (MLP, CNN, RNN/LSTM/GRU, autoencoder, GAN, Transformer): idea central, qué aprovecha, usos típicos y límite principal, con enlaces a §0.1.3b y §0.1.5.
