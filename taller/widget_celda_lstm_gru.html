@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La celda LSTM, paso a paso</title>
+<style>
+:root{
+ --bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;
+ --accent:#4f46e5;--accent-l:#eef2ff;--ok:#15803d;--ok-l:#dcfce7;
+ --bad:#b91c1c;--bad-l:#fee2e2;--border:#e2e8f0;
+ --c1:#2563eb;--c2:#c2410c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+ background:var(--bg);color:var(--text);line-height:1.5;
+ padding:14px;font-size:15px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{
+ outline:3px solid var(--accent);outline-offset:2px
+}
+.mono,.formula,.num{
+ font-family:'Cascadia Mono',Consolas,'Courier New',monospace;
+ font-variant-numeric:tabular-nums
+}
+header{margin-bottom:12px}
+h1{font-size:1.35rem;line-height:1.3;margin-bottom:4px}
+.subtitle{font-size:.87rem;color:var(--muted)}
+.panel{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:10px;padding:16px;margin-bottom:12px
+}
+.section-title{
+ font-size:.91rem;font-weight:700;margin-bottom:10px
+}
+.modebar,.steps,.actions,.quick{
+ display:flex;flex-wrap:wrap;gap:7px
+}
+.modebar{margin-bottom:12px}
+.tab,.stepbtn,.actionbtn,.quick button{
+ border:2px solid var(--border);background:white;color:var(--text);
+ border-radius:7px;padding:9px 13px;min-height:42px;
+ font-size:.86rem;font-weight:600;transition:background .15s,border-color .15s
+}
+.tab[aria-selected="true"],.stepbtn[aria-current="step"]{
+ background:var(--accent);border-color:var(--accent);color:white
+}
+.tab{flex:1}
+.controls{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 18px
+}
+.control{min-width:0}
+.control label{
+ display:block;font-size:.81rem;font-weight:600;margin-bottom:5px
+}
+.control .rangehead{
+ display:flex;justify-content:space-between;align-items:center;gap:6px
+}
+output{font-family:'Cascadia Mono',Consolas,monospace;color:var(--accent);font-size:.83rem}
+input[type=range]{width:100%;accent-color:var(--accent);display:block;min-height:30px}
+.control small{display:block;color:var(--muted);font-size:.72rem}
+.control.disabled{opacity:.35}
+.control.disabled input{pointer-events:none}
+.quick{margin-top:13px}
+.quick button{font-size:.77rem;padding:7px 10px;min-height:40px}
+.quick button:hover,.actionbtn:hover{border-color:var(--accent);background:var(--accent-l)}
+.quick-label{font-size:.77rem;color:var(--muted);font-weight:600;margin:13px 0 6px}
+.steps{margin-bottom:12px}
+.stepbtn{flex:1;min-width:110px;padding:8px 7px;font-size:.79rem}
+.diagram-wrap{
+ overflow-x:auto;overflow-y:hidden;border:1px solid var(--border);
+ border-radius:8px;background:#fff;margin-bottom:12px
+}
+svg.diagram{display:block;width:100%;min-width:590px;height:auto}
+svg text{font-family:'Segoe UI',system-ui,sans-serif;fill:var(--text)}
+svg .small{font-size:11px}
+svg .label{font-size:13px;font-weight:600}
+svg .value{font-size:13px;font-family:Consolas,monospace;font-weight:700}
+svg .node{fill:#fff;stroke:var(--border);stroke-width:1.5}
+svg .memory{stroke:var(--c1);fill:none;stroke-width:3}
+svg .write{stroke:var(--c2);fill:none;stroke-width:3}
+svg .result{stroke:var(--accent);fill:none;stroke-width:2.5}
+svg .past-fill{fill:var(--c1)}
+svg .new-fill{fill:var(--c2)}
+svg .result-fill{fill:var(--accent)}
+svg .muted-part{opacity:.35}
+svg .active-part{opacity:1}
+svg .arrow{stroke-width:1.7;fill:none}
+.formula{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:8px;padding:12px;margin-bottom:5px;
+ overflow-x:auto;white-space:nowrap;font-size:.83rem;line-height:1.85
+}
+.formula .blue{color:var(--c1);font-weight:700}
+.formula .orange{color:var(--c2);font-weight:700}
+.formula .purple{color:var(--accent);font-weight:700}
+.precision{font-size:.7rem;color:var(--muted);margin:0 0 10px 2px}
+.cards{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:8px;margin:12px 0
+}
+.card{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:8px;padding:10px;min-width:0
+}
+.card .tag{
+ font-size:.67rem;text-transform:uppercase;letter-spacing:.035em;
+ color:var(--muted);font-weight:700
+}
+.card .number{
+ font-size:1.23rem;font-weight:700;line-height:1.5;
+ font-family:'Cascadia Mono',Consolas,monospace;
+ overflow-wrap:anywhere
+}
+.card .detail{font-size:.7rem;color:var(--muted)}
+.info{
+ border-left:4px solid var(--accent);background:var(--accent-l);
+ border-radius:4px;padding:12px 14px;font-size:.86rem;margin-top:10px
+}
+.info.ok{border-color:var(--ok);background:var(--ok-l)}
+.info.bad{border-color:var(--bad);background:var(--bad-l)}
+.info p+p{margin-top:8px}
+.info strong{font-weight:700}
+.composition{margin:12px 0}
+.composition-title{font-size:.8rem;font-weight:700;margin-bottom:7px}
+.bar{
+ display:flex;width:100%;height:24px;border-radius:5px;
+ overflow:hidden;background:var(--bg);border:1px solid var(--border)
+}
+.barpart{height:100%;min-width:0;transition:width .15s}
+.barpart.past{background:var(--c1)}
+.barpart.new{background:var(--c2)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:.74rem}
+.legend span{display:flex;align-items:center;gap:5px}
+.swatch{width:12px;height:12px;border-radius:2px;display:inline-block}
+.actions{justify-content:space-between;margin-top:12px}
+.actionbtn{min-width:105px}
+.actionbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.actionbtn.primary:hover{background:#3730a3}
+.actionbtn:disabled{opacity:.4;cursor:not-allowed}
+details{
+ border:1px solid var(--border);border-radius:8px;
+ background:#fff;margin-top:10px;padding:10px 12px
+}
+summary{cursor:pointer;font-size:.83rem;font-weight:700;min-height:25px}
+details table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:.73rem}
+details p{font-size:.79rem;margin-top:8px}
+footer{
+ text-align:center;color:var(--muted);font-size:.74rem;
+ line-height:1.5;margin:13px 4px 2px
+}
+[hidden]{display:none!important}
+@media(max-width:650px){
+ body{padding:10px}
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:12px}
+ h1{font-size:1.2rem}
+}
+@media(max-width:390px){
+ .controls{grid-template-columns:1fr}
+ .stepbtn{min-width:calc(50% - 5px)}
+ .actions{gap:6px}
+ .actionbtn{flex:1;min-width:0;padding:8px 5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>La celda LSTM, paso a paso</h1>
+ <p class="subtitle">Cómo se conserva, se escribe y se lee la memoria en una unidad recurrente.</p>
+</header>
+
+<div class="modebar" role="tablist" aria-label="Arquitectura recurrente">
+ <button class="tab" id="tab-lstm" role="tab" aria-selected="true" aria-controls="main-panel">LSTM</button>
+ <button class="tab" id="tab-gru" role="tab" aria-selected="false" aria-controls="main-panel">GRU</button>
+</div>
+
+<section class="panel" aria-label="Controles de entrada y sesgos">
+ <div class="section-title">Controles de entrada y sesgos</div>
+ <div class="controls" id="controls" aria-live="polite"></div>
+ <div id="quick-area">
+  <div class="quick-label">Ajustes rápidos · modifican únicamente el sesgo indicado</div>
+  <div class="quick">
+   <button type="button" data-quick="remember">Recordar todo</button>
+   <button type="button" data-quick="forget">Olvidar todo</button>
+   <button type="button" data-quick="ignore">Ignorar la entrada</button>
+   <button type="button" data-quick="silence">Silenciar la salida</button>
+   <button type="button" data-quick="reset">Valores iniciales</button>
+  </div>
+ </div>
+ <div id="gru-note" class="info" hidden>
+  <strong>Convención usada:</strong> z pondera el estado anterior, y la puerta de reinicio se aplica al estado anterior antes de multiplicar por el peso, como en el artículo original de 2014. Algunas bibliotecas intercambian z y 1 − z, o aplican el reinicio después del producto; los resultados numéricos difieren.
+ </div>
+</section>
+
+<nav class="steps" id="steps" aria-label="Pasos de la explicación">
+ <button class="stepbtn" data-step="0" aria-current="step">01 Las cuatro señales</button>
+ <button class="stepbtn" data-step="1">02 Olvidar y escribir</button>
+ <button class="stepbtn" data-step="2">03 Leer</button>
+ <button class="stepbtn" data-step="3">04 Resumen</button>
+</nav>
+
+<main class="panel" id="main-panel" aria-live="polite">
+ <div class="section-title" id="step-title">01 · Las cuatro señales</div>
+ <div class="diagram-wrap">
+  <svg id="diagram" class="diagram" viewBox="0 0 720 300" role="img" aria-labelledby="svg-title svg-desc">
+   <title id="svg-title">Diagrama de la celda</title>
+   <desc id="svg-desc">Diagrama de la actualización de la memoria.</desc>
+  </svg>
+ </div>
+ <div class="section-title">Cálculo del paso</div>
+ <div class="formula" id="formula" aria-live="polite"></div>
+ <div class="precision" id="precision"></div>
+ <div class="cards" id="cards" aria-live="polite"></div>
+ <div class="composition" id="composition">
+  <div class="composition-title">Composición de la memoria nueva</div>
+  <div class="bar" role="img" id="memory-bar" aria-label="Composición de la memoria">
+   <div class="barpart past" id="past-bar"></div>
+   <div class="barpart new" id="new-bar"></div>
+  </div>
+  <div class="legend">
+   <span><i class="swatch" style="background:var(--c1)"></i>Pasado conservado: f · c₋₁</span>
+   <span><i class="swatch" style="background:var(--c2)"></i>Contenido escrito: i · g</span>
+  </div>
+  <p class="precision" id="bar-values"></p>
+ </div>
+ <div class="info" id="explanation" aria-live="polite"></div>
+ <div id="historical" class="info" hidden>
+  La puerta de olvido no estaba en la LSTM original de 1997; la añadieron Gers, Schmidhuber y Cummins en 2000. Casi todas las implementaciones actuales la incluyen.
+ </div>
+ <div class="actions">
+  <button type="button" class="actionbtn" id="prev">← Anterior</button>
+  <button type="button" class="actionbtn primary" id="next">Siguiente →</button>
+  <button type="button" class="actionbtn" id="restart">↺ Reiniciar</button>
+ </div>
+</main>
+
+<details>
+ <summary>Pesos usados</summary>
+ <p>Pesos fijos escritos a mano. No son entrenados ni editables.</p>
+ <table>
+  <thead><tr><th>Puerta LSTM</th><th>Wₓ</th><th>Wₕ</th></tr></thead>
+  <tbody>
+   <tr><td>f · olvido</td><td>0,6</td><td>0,5</td></tr>
+   <tr><td>i · entrada</td><td>0,9</td><td>−0,3</td></tr>
+   <tr><td>g · candidato</td><td>1,1</td><td>0,4</td></tr>
+   <tr><td>o · salida</td><td>0,4</td><td>0,8</td></tr>
+  </tbody>
+ </table>
+ <table>
+  <thead><tr><th>Puerta GRU</th><th>Uₓ</th><th>Uₕ</th></tr></thead>
+  <tbody>
+   <tr><td>z · actualización</td><td>0,7</td><td>0,5</td></tr>
+   <tr><td>r · reinicio</td><td>0,5</td><td>0,9</td></tr>
+   <tr><td>n · candidato</td><td>1,0</td><td>0,6</td></tr>
+  </tbody>
+ </table>
+</details>
+
+<details>
+ <summary>Referencias</summary>
+ <p>Hochreiter, S. y Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8).</p>
+ <p>Gers, F. A., Schmidhuber, J. y Cummins, F. (2000). Learning to Forget: Continual Prediction with LSTM. Neural Computation, 12(10).</p>
+ <p>Cho, K. et al. (2014). Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. EMNLP 2014.</p>
+</details>
+
+<footer>
+ Ejemplo numérico propio con una sola unidad y pesos fijos escritos a mano. Una LSTM real trabaja con vectores de cientos de dimensiones y matrices de pesos aprendidas con datos; aquí solo se enseña la mecánica de las puertas, no cómo se aprenden.
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+function f(n,d){
+ d=d===undefined?3:d;
+ let r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);
+ if(Object.is(r,-0))r=0;
+ return String(r).replace('.',',').replace('-','−');
+}
+function par(n){return n<0?'('+f(n)+')':f(n)}
+function sig(z){return 1/(1+Math.exp(-z))}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function near(a,b){return Math.abs(a-b)<1e-3}
+
+const initial={
+ x:.8,h:.3,c0:.6,
+ bf:.2,bi:0,bg:-.1,bo:.1,
+ bz:0,br:.1,bn:-.1
+};
+let state=Object.assign({},initial);
+let mode="lstm";
+let step=0;
+
+const controlDefs=[
+ {key:"x",label:"x — entrada",min:-2,max:2,step:.05,mode:"both"},
+ {key:"h",label:"h₋₁ — estado oculto anterior",min:-1,max:1,step:.05,mode:"both"},
+ {key:"c0",label:"c₋₁ — memoria anterior",min:-2,max:2,step:.05,mode:"lstm"},
+ {key:"bf",label:"b_f — sesgo de olvido",min:-6,max:6,step:.1,mode:"lstm"},
+ {key:"bi",label:"b_i — sesgo de entrada",min:-6,max:6,step:.1,mode:"lstm"},
+ {key:"bg",label:"b_g — sesgo del candidato",min:-6,max:6,step:.1,mode:"lstm"},
+ {key:"bo",label:"b_o — sesgo de salida",min:-6,max:6,step:.1,mode:"lstm"},
+ {key:"bz",label:"b_z — sesgo de actualización",min:-6,max:6,step:.1,mode:"gru"},
+ {key:"br",label:"b_r — sesgo de reinicio",min:-6,max:6,step:.1,mode:"gru"},
+ {key:"bn",label:"b_n — sesgo del candidato",min:-6,max:6,step:.1,mode:"gru"}
+];
+
+const controls=document.getElementById("controls");
+const steps=document.getElementById("steps");
+const diagram=document.getElementById("diagram");
+
+function buildControls(){
+ controls.innerHTML="";
+ controlDefs.forEach(function(def){
+  const wrap=document.createElement("div");
+  wrap.className="control";
+  wrap.id="wrap-"+def.key;
+  const label=document.createElement("label");
+  label.htmlFor="range-"+def.key;
+  label.textContent=def.label;
+  const head=document.createElement("div");
+  head.className="rangehead";
+  const out=document.createElement("output");
+  out.id="out-"+def.key;
+  out.htmlFor="range-"+def.key;
+  out.textContent=f(state[def.key]);
+  const input=document.createElement("input");
+  input.type="range";
+  input.id="range-"+def.key;
+  input.min=def.min;
+  input.max=def.max;
+  input.step=def.step;
+  input.value=state[def.key];
+  input.addEventListener("input",function(){
+   state[def.key]=Number(input.value);
+   out.textContent=f(state[def.key]);
+   render();
+  });
+  head.appendChild(out);
+  wrap.appendChild(label);
+  wrap.appendChild(head);
+  wrap.appendChild(input);
+  controls.appendChild(wrap);
+ });
+ updateControlVisibility();
+}
+function updateControlVisibility(){
+ controlDefs.forEach(function(def){
+  const active=def.mode==="both"||def.mode===mode;
+  const wrap=document.getElementById("wrap-"+def.key);
+  wrap.hidden=!active;
+  wrap.classList.toggle("disabled",!active);
+ });
+ document.getElementById("quick-area").hidden=mode!=="lstm";
+ document.getElementById("gru-note").hidden=mode!=="gru";
+ document.getElementById("tab-lstm").setAttribute("aria-selected",mode==="lstm"?"true":"false");
+ document.getElementById("tab-gru").setAttribute("aria-selected",mode==="gru"?"true":"false");
+}
+function syncInputs(){
+ controlDefs.forEach(function(def){
+  const el=document.getElementById("range-"+def.key);
+  const out=document.getElementById("out-"+def.key);
+  el.value=state[def.key];
+  out.textContent=f(state[def.key]);
+ });
+}
+function lstm(){
+ const x=state.x,h=state.h,c0=state.c0;
+ const zf=.6*x+.5*h+state.bf;
+ const zi=.9*x-.3*h+state.bi;
+ const zg=1.1*x+.4*h+state.bg;
+ const zo=.4*x+.8*h+state.bo;
+ const ff=sig(zf),ii=sig(zi),gg=Math.tanh(zg),oo=sig(zo);
+ const old=ff*c0,added=ii*gg;
+ const c=old+added;
+ const tc=Math.tanh(c);
+ const hout=oo*tc;
+ return {zf:zf,zi:zi,zg:zg,zo:zo,f:ff,i:ii,g:gg,o:oo,old:old,added:added,c:c,tc:tc,h:hout};
+}
+function gru(){
+ const x=state.x,h=state.h;
+ const zz0=.7*x+.5*h+state.bz;
+ const rr0=.5*x+.9*h+state.br;
+ const z=sig(zz0),r=sig(rr0),rh=r*h;
+ const zn=1*x+.6*rh+state.bn;
+ const n=Math.tanh(zn);
+ const kept=z*h,added=(1-z)*n;
+ const hout=kept+added;
+ return {zz0:zz0,rr0:rr0,z:z,r:r,rh:rh,zn:zn,n:n,kept:kept,added:added,h:hout};
+}
+function setSteps(){
+ const names=mode==="lstm"?
+ ["01 Las cuatro señales","02 Olvidar y escribir","03 Leer","04 Resumen"]:
+ ["01 Las dos puertas","02 Mezclar","03 Resultado","04 Resumen"];
+ steps.innerHTML="";
+ names.forEach(function(name,i){
+  const b=document.createElement("button");
+  b.className="stepbtn";
+  b.type="button";
+  b.dataset.step=i;
+  b.textContent=name;
+  if(i===step)b.setAttribute("aria-current","step");
+  b.addEventListener("click",function(){step=i;render()});
+  steps.appendChild(b);
+ });
+}
+function card(label,value,detail){
+ return '<div class="card"><div class="tag">'+label+'</div><div class="number">'+f(value)+'</div><div class="detail">'+detail+'</div></div>';
+}
+function setCards(items){
+ document.getElementById("cards").innerHTML=items.map(function(a){
+  return card(a[0],a[1],a[2]||"");
+ }).join("");
+}
+function line(text){return '<div>'+text+'</div>'}
+function formulaL(v){
+ const x=par(state.x),h=par(state.h);
+ if(step===0)return [
+  line('z<sub>f</sub> = 0,6 · '+x+' + 0,5 · '+h+' + '+par(state.bf)+' = '+f(v.zf)),
+  line('z<sub>i</sub> = 0,9 · '+x+' − 0,3 · '+h+' + '+par(state.bi)+' = '+f(v.zi)),
+  line('z<sub>g</sub> = 1,1 · '+x+' + 0,4 · '+h+' + '+par(state.bg)+' = '+f(v.zg)),
+  line('z<sub>o</sub> = 0,4 · '+x+' + 0,8 · '+h+' + '+par(state.bo)+' = '+f(v.zo)),
+  line('f = σ(z<sub>f</sub>) = <span class="blue">'+f(v.f)+'</span> · i = σ(z<sub>i</sub>) = <span class="orange">'+f(v.i)+'</span>'),
+  line('g = tanh(z<sub>g</sub>) = <span class="orange">'+f(v.g)+'</span> · o = σ(z<sub>o</sub>) = <span class="purple">'+f(v.o)+'</span>')
+ ].join("");
+ if(step===1)return [
+  line('<span class="blue">f · c₋₁</span> = '+f(v.f)+' · '+par(state.c0)+' = '+f(v.old)),
+  line('<span class="orange">i · g</span> = '+f(v.i)+' · '+par(v.g)+' = '+f(v.added)),
+  line('c = f · c₋₁ + i · g = '+f(v.old)+' + '+par(v.added)+' = <span class="purple">'+f(v.c)+'</span>')
+ ].join("");
+ if(step===2)return [
+  line('tanh(c) = tanh('+par(v.c)+') = '+f(v.tc)),
+  line('h = o · tanh(c) = '+f(v.o)+' · '+par(v.tc)+' = <span class="purple">'+f(v.h)+'</span>')
+ ].join("");
+ return line('c = f · c₋₁ + i · g = '+f(v.old)+' + '+par(v.added)+' = <span class="purple">'+f(v.c)+'</span>')+
+ line('h = o · tanh(c) = '+f(v.o)+' · '+par(v.tc)+' = <span class="purple">'+f(v.h)+'</span>');
+}
+function formulaG(v){
+ if(step===0)return [
+  line('z = σ(0,7 · '+par(state.x)+' + 0,5 · '+par(state.h)+' + '+par(state.bz)+') = <span class="blue">'+f(v.z)+'</span>'),
+  line('r = σ(0,5 · '+par(state.x)+' + 0,9 · '+par(state.h)+' + '+par(state.br)+') = <span class="orange">'+f(v.r)+'</span>'),
+  line('r · h₋₁ = '+f(v.r)+' · '+par(state.h)+' = '+f(v.rh))
+ ].join("");
+ if(step===1)return [
+  line('n = tanh(1,0 · x + 0,6 · (r · h₋₁) + b<sub>n</sub>)'),
+  line('n = tanh('+f(state.x)+' + 0,6 · '+par(v.rh)+' + '+par(state.bn)+') = '+f(v.n)),
+  line('h = z · h₋₁ + (1 − z) · n'),
+  line('h = '+f(v.kept)+' + '+par(v.added)+' = <span class="purple">'+f(v.h)+'</span>')
+ ].join("");
+ return line('h = z · h₋₁ + (1 − z) · n')+
+ line('h = '+f(v.z)+' · '+par(state.h)+' + '+f(1-v.z)+' · '+par(v.n))+
+ line('h = <span class="purple">'+f(v.h)+'</span>');
+}
+function updatePrecision(){
+ const box=document.getElementById("precision");
+ box.textContent="Los cálculos usan la precisión completa; los valores mostrados se redondean a 3 decimales.";
+}
+function barUpdate(a,b){
+ const total=Math.abs(a)+Math.abs(b);
+ const pa=total===0?0:100*Math.abs(a)/total;
+ const pb=total===0?0:100*Math.abs(b)/total;
+ document.getElementById("past-bar").style.width=pa+"%";
+ document.getElementById("new-bar").style.width=pb+"%";
+ document.getElementById("memory-bar").setAttribute("aria-label",
+ "Composición: pasado conservado "+f(a)+", contenido escrito "+f(b));
+ document.getElementById("bar-values").textContent=
+ "Pasado conservado: "+f(a)+" · Contenido escrito: "+f(b)+
+ " · La barra representa la proporción de las magnitudes absolutas.";
+}
+function svgDefs(){
+ return '<defs>'+
+ '<marker id="arrblue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#2563eb" stroke-width="1.2"/></marker>'+
+ '<marker id="arrorange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#c2410c" stroke-width="1.2"/></marker>'+
+ '<marker id="arrpurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#4f46e5" stroke-width="1.2"/></marker>'+
+ '</defs>';
+}
+function gateBox(x,y,name,value,level,color,active){
+ const pct=clamp(level,0,1)*100;
+ return '<g class="'+(active?"active-part":"muted-part")+'">'+
+ '<rect class="node" x="'+x+'" y="'+y+'" width="112" height="72" rx="7"/>'+
+ '<text class="label" x="'+(x+10)+'" y="'+(y+18)+'">'+name+'</text>'+
+ '<text class="value" x="'+(x+10)+'" y="'+(y+37)+'">'+f(value)+'</text>'+
+ '<rect x="'+(x+10)+'" y="'+(y+45)+'" width="92" height="8" rx="3" fill="#e2e8f0"/>'+
+ '<rect x="'+(x+10)+'" y="'+(y+45)+'" width="'+(92*pct/100)+'" height="8" rx="3" fill="'+color+'"/>'+
+ '<text class="small" x="'+(x+10)+'" y="'+(y+66)+'">'+(name.charAt(0)==="g"?"rango −1 a 1":"rango 0 a 1")+'</text>'+
+ '</g>';
+}
+function renderLsvg(v){
+ const active=step;
+ let s=svgDefs();
+ s+='<text x="360" y="18" class="label" text-anchor="middle">memoria de la celda</text>';
+ s+='<g class="'+(active===1||active===3?"active-part":"muted-part")+'">';
+ s+='<path d="M35 55 H235" class="memory" marker-end="url(#arrblue)"/>';
+ s+='<text x="35" y="43" class="small" fill="#2563eb">c₋₁ = '+f(state.c0)+'</text>';
+ s+='<circle cx="250" cy="55" r="16" fill="#fff" stroke="#2563eb" stroke-width="2"/>';
+ s+='<text x="250" y="60" class="label" text-anchor="middle">×</text>';
+ s+='<text x="250" y="34" class="small" text-anchor="middle">f</text>';
+ s+='<path d="M266 55 H385" class="memory"/>';
+ s+='<circle cx="405" cy="55" r="16" fill="#fff" stroke="#4f46e5" stroke-width="2"/>';
+ s+='<text x="405" y="60" class="label" text-anchor="middle">+</text>';
+ s+='<text x="405" y="34" class="small" text-anchor="middle">suma</text>';
+ s+='<path d="M421 55 H665" class="result" marker-end="url(#arrpurple)"/>';
+ s+='<text x="665" y="43" class="small" text-anchor="end">c = '+f(v.c)+'</text>';
+ s+='</g>';
+ s+='<g class="'+(active===0?"active-part":"muted-part")+'">';
+ s+='<rect class="node" x="5" y="105" width="63" height="32" rx="6"/><text class="label" x="36" y="126" text-anchor="middle">x = '+f(state.x)+'</text>';
+ s+='<rect class="node" x="5" y="150" width="63" height="32" rx="6"/><text class="label" x="36" y="171" text-anchor="middle">h₋₁ = '+f(state.h)+'</text>';
+ s+='<path d="M68 121 L105 121 M68 166 L105 166" stroke="#64748b" fill="none"/>';
+ s+='</g>';
+ s+=gateBox(105,100,"f · olvido",v.f,v.f,"#2563eb",active===0||active===1||active===3);
+ s+=gateBox(245,100,"i · entrada",v.i,v.i,"#c2410c",active===0||active===1||active===3);
+ s+=gateBox(385,100,"g · candidato",v.g,(v.g+1)/2,"#c2410c",active===0||active===1||active===3);
+ s+=gateBox(525,100,"o · salida",v.o,v.o,"#4f46e5",active===0||active===2||active===3);
+ s+='<g class="'+(active===1?"active-part":"muted-part")+'">';
+ s+='<path d="M301 172 V200 H371 V88 H405 V72" class="write" marker-end="url(#arrorange)"/>';
+ s+='<text x="349" y="194" class="small" text-anchor="middle">i · g = '+f(v.added)+'</text>';
+ s+='<text x="250" y="86" class="small" text-anchor="middle">f · c₋₁ = '+f(v.old)+'</text>';
+ s+='</g>';
+ s+='<g class="'+(active===2?"active-part":"muted-part")+'">';
+ s+='<path d="M665 55 V218 H595" class="result" marker-end="url(#arrpurple)"/>';
+ s+='<rect class="node" x="475" y="202" width="120" height="34" rx="6"/>';
+ s+='<text class="label" x="535" y="224" text-anchor="middle">tanh(c) = '+f(v.tc)+'</text>';
+ s+='<path d="M595 219 H625" class="result"/><circle cx="638" cy="219" r="13" fill="#fff" stroke="#4f46e5" stroke-width="2"/>';
+ s+='<text class="label" x="638" y="224" text-anchor="middle">×</text>';
+ s+='<path d="M651 219 H690" class="result" marker-end="url(#arrpurple)"/>';
+ s+='<text x="690" y="207" class="small" text-anchor="end">h = '+f(v.h)+'</text>';
+ s+='<path d="M581 172 V190 H638 V206" class="result"/>';
+ s+='<text x="560" y="184" class="small">o = '+f(v.o)+'</text>';
+ s+='</g>';
+ s+='<text x="360" y="276" class="small" text-anchor="middle">Azul: pasado · Naranja: contenido nuevo · Violeta: resultado</text>';
+ return s;
+}
+function renderGsvg(v){
+ const active=step;
+ let s=svgDefs();
+ s+='<text x="360" y="19" class="label" text-anchor="middle">mezcla del estado oculto</text>';
+ s+='<g class="'+(active===0||active===1||active===3?"active-part":"muted-part")+'">';
+ s+='<rect class="node" x="10" y="80" width="100" height="38" rx="6"/><text class="label" x="60" y="104" text-anchor="middle">h₋₁ = '+f(state.h)+'</text>';
+ s+='<path d="M110 99 H185" class="memory" marker-end="url(#arrblue)"/>';
+ s+='<rect class="node" x="185" y="78" width="90" height="42" rx="7"/><text class="label" x="230" y="96" text-anchor="middle">× z</text><text class="small" x="230" y="111" text-anchor="middle">'+f(v.z)+'</text>';
+ s+='<path d="M275 99 H465" class="memory" marker-end="url(#arrblue)"/>';
+ s+='<text x="370" y="86" class="small" text-anchor="middle">z · h₋₁ = '+f(v.kept)+'</text>';
+ s+='</g>';
+ s+='<g class="'+(active===0||active===1?"active-part":"muted-part")+'">';
+ s+='<rect class="node" x="10" y="165" width="100" height="35" rx="6"/><text class="label" x="60" y="187" text-anchor="middle">r = '+f(v.r)+'</text>';
+ s+='<path d="M110 182 H165 V135" class="write"/>';
+ s+='<rect class="node" x="165" y="120" width="115" height="42" rx="7"/><text class="label" x="222" y="138" text-anchor="middle">r · h₋₁</text><text class="small" x="222" y="153" text-anchor="middle">'+f(v.rh)+'</text>';
+ s+='<path d="M280 141 H335 V182 H390" class="write" marker-end="url(#arrorange)"/>';
+ s+='<rect class="node" x="390" y="164" width="100" height="38" rx="6"/><text class="label" x="440" y="180" text-anchor="middle">n = '+f(v.n)+'</text><text class="small" x="440" y="194" text-anchor="middle">candidato</text>';
+ s+='<path d="M490 183 H510 V125" class="write" marker-end="url(#arrorange)"/>';
+ s+='<text x="330" y="211" class="small" text-anchor="middle">r decide qué parte del pasado ve n</text>';
+ s+='</g>';
+ s+='<g class="'+(active===1||active===2||active===3?"active-part":"muted-part")+'">';
+ s+='<circle cx="530" cy="99" r="19" fill="#fff" stroke="#4f46e5" stroke-width="2"/><text class="label" x="530" y="104" text-anchor="middle">+</text>';
+ s+='<path d="M465 99 H511 M510 125 V99 H511" class="result"/>';
+ s+='<path d="M490 183 H530 V118" class="write"/>';
+ s+='<path d="M549 99 H670" class="result" marker-end="url(#arrpurple)"/>';
+ s+='<text x="670" y="85" class="small" text-anchor="end">h = '+f(v.h)+'</text>';
+ s+='<text x="530" y="145" class="small" text-anchor="middle">h = z·h₋₁ + (1−z)·n</text>';
+ s+='</g>';
+ s+='<text x="360" y="260" class="small" text-anchor="middle">Azul: estado anterior · Naranja: candidato · Violeta: estado nuevo</text>';
+ s+='<text x="360" y="280" class="small" text-anchor="middle">La GRU no mantiene una memoria de celda c separada.</text>';
+ return s;
+}
+function updateSvg(v){
+ const content=mode==="lstm"?renderLsvg(v):renderGsvg(v);
+ diagram.innerHTML=svgDefs()+
+ '<title id="svg-title">'+(mode==="lstm"?"Celda LSTM":"Unidad GRU")+' · paso '+(step+1)+'</title>'+
+ '<desc id="svg-desc">'+(mode==="lstm"?
+ "Entrada "+f(state.x)+", estado anterior "+f(state.h)+", memoria anterior "+f(state.c0)+". Puertas f "+f(v.f)+", i "+f(v.i)+", g "+f(v.g)+", o "+f(v.o)+". Memoria nueva "+f(v.c)+" y salida "+f(v.h)+".":
+ "Entrada "+f(state.x)+", estado anterior "+f(state.h)+". Puerta z "+f(v.z)+", puerta r "+f(v.r)+", candidato n "+f(v.n)+", estado nuevo "+f(v.h)+". No existe memoria de celda separada.")+
+ '</desc>'+content;
+}
+function render(){
+ updateControlVisibility();
+ setSteps();
+ const v=mode==="lstm"?lstm():gru();
+ const title=mode==="lstm"?
+ ["01 · Las cuatro señales","02 · Olvidar y escribir","03 · Leer","04 · Resumen"]:
+ ["01 · Las dos puertas","02 · Mezclar","03 · Resultado","04 · Resumen"];
+ document.getElementById("step-title").textContent=title[step];
+ const historical=document.getElementById("historical");
+ historical.hidden=!(mode==="lstm"&&step===1);
+ const composition=document.getElementById("composition");
+ if(mode==="lstm"){
+  document.getElementById("formula").innerHTML=formulaL(v);
+  document.getElementById("precision").textContent="Los cálculos usan la precisión completa; los valores se muestran redondeados a 3 decimales.";
+  if(step===0)setCards([["z_f",v.zf,"preactivación"],["z_i",v.zi,"preactivación"],["z_g",v.zg,"preactivación"],["z_o",v.zo,"preactivación"]]);
+  if(step===1)setCards([["Pasado",v.old,"f · c₋₁"],["Nuevo",v.added,"i · g"],["f",v.f,"puerta de olvido"],["c",v.c,"memoria nueva"]]);
+  if(step===2)setCards([["c",v.c,"memoria nueva"],["tanh(c)",v.tc,"memoria comprimida"],["o",v.o,"puerta de salida"],["h",v.h,"salida"]]);
+  if(step===3)setCards([["c₋₁",state.c0,"memoria anterior"],["c",v.c,"memoria nueva"],["h",v.h,"salida"],["f",v.f,"puerta de olvido"]]);
+  composition.hidden=false;
+  barUpdate(v.old,v.added);
+  updateSvg(v);
+  const texts=[
+   "Con la misma entrada, la celda calcula cuatro señales. Tres son puertas (valores entre 0 y 1): f decide cuánto del pasado se conserva, i cuánto de lo nuevo se escribe y o cuánto de la memoria se muestra hacia fuera. La cuarta, g, es el contenido candidato (entre −1 y 1). Cada señal usa sus propios pesos.",
+   "La memoria nueva suma dos términos: lo que se conserva del pasado (f·c₋₁, en azul) y lo que se escribe ahora (i·g, en naranja). Si f está cerca de 1 y i cerca de 0, la memoria casi no cambia; si f está cerca de 0, se borra el pasado. Prueba los ajustes rápidos «Recordar todo» y «Olvidar todo» y mira cómo cambia la barra de composición.",
+   "La celda no muestra su memoria entera: la comprime con tanh (para dejarla entre −1 y 1) y la puerta o decide cuánta sale. Esa salida es h, que es lo que ve el resto de la red y lo que entra en el paso siguiente. Con «Silenciar la salida» la memoria puede seguir intacta mientras h es casi cero.",
+   "Con estos valores, la memoria pasa de "+f(state.c0)+" a "+f(v.c)+" y la salida es "+f(v.h)+". Dos de las ideas de la LSTM son visibles aquí: la memoria se actualiza sumando, no sobrescribiendo, y es la puerta de olvido la que decide si el pasado dura."
+  ];
+  document.getElementById("explanation").textContent=texts[step];
+ }else{
+  document.getElementById("formula").innerHTML=formulaG(v);
+  document.getElementById("precision").textContent="Los cálculos usan la precisión completa; los valores se muestran redondeados a 3 decimales.";
+  if(step===0)setCards([["z",v.z,"actualización"],["r",v.r,"reinicio"],["r · h₋₁",v.rh,"estado filtrado"],["h₋₁",state.h,"estado anterior"]]);
+  if(step===1)setCards([["z",v.z,"peso del pasado"],["1 − z",1-v.z,"peso del candidato"],["n",v.n,"candidato"],["h",v.h,"mezcla"]]);
+  if(step===2)setCards([["Estado anterior",state.h,"h₋₁"],["Candidato",v.n,"n"],["z",v.z,"puerta de actualización"],["h",v.h,"estado nuevo"]]);
+  if(step===3)setCards([["h₋₁",state.h,"estado anterior"],["z",v.z,"puerta de actualización"],["n",v.n,"candidato"],["h",v.h,"estado nuevo"]]);
+  composition.hidden=true;
+  updateSvg(v);
+  const texts=[
+   "La GRU usa dos puertas en lugar de tres. La puerta de actualización z decide cuánto del estado anterior se conserva; la de reinicio r decide cuánto de ese estado anterior ve el candidato n.",
+   "El estado nuevo es una media ponderada entre el estado anterior (peso z) y el candidato n (peso 1 − z). Es una sola mezcla, a diferencia de la LSTM, que lleva una memoria aparte.",
+   "El candidato n se combina con el estado anterior mediante la puerta z. El resultado es el nuevo estado oculto h, que puede utilizarse en el paso siguiente.",
+   "Con estos valores, el estado anterior "+f(state.h)+" se combina con el candidato "+f(v.n)+". El nuevo estado es "+f(v.h)+". La GRU realiza esta actualización sin una memoria de celda separada."
+  ];
+  document.getElementById("explanation").textContent=texts[step];
+ }
+ document.getElementById("prev").disabled=step===0;
+ document.getElementById("next").disabled=step===3;
+}
+function reset(){
+ state=Object.assign({},initial);
+ step=0;
+ syncInputs();
+ render();
+}
+document.getElementById("tab-lstm").addEventListener("click",function(){
+ mode="lstm";step=0;render();
+});
+document.getElementById("tab-gru").addEventListener("click",function(){
+ mode="gru";step=0;render();
+});
+document.getElementById("prev").addEventListener("click",function(){
+ if(step>0){step--;render()}
+});
+document.getElementById("next").addEventListener("click",function(){
+ if(step<3){step++;render()}
+});
+document.getElementById("restart").addEventListener("click",reset);
+document.querySelectorAll("[data-quick]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  const q=btn.dataset.quick;
+  if(q==="remember")state.bf=6;
+  if(q==="forget")state.bf=-6;
+  if(q==="ignore")state.bi=-6;
+  if(q==="silence")state.bo=-6;
+  if(q==="reset"){reset();return}
+  syncInputs();
+  render();
+ });
+});
+
+function selfTest(){
+ const saved=Object.assign({},state);
+ state=Object.assign({},initial);
+ let v=lstm();
+ console.assert(near(v.zf,.83)&&near(v.zi,.63)&&near(v.zg,.9)&&near(v.zo,.66),"LSTM: preactivaciones iniciales");
+ console.assert(near(v.f,.6964)&&near(v.i,.6525)&&near(v.g,.7163)&&near(v.o,.6593),"LSTM: puertas iniciales");
+ console.assert(near(v.c,.8852)&&near(v.h,.4674),"LSTM: memoria y salida iniciales");
+ state.bf=-6;v=lstm();
+ console.assert(near(v.f,.0046)&&near(v.c,.4702)&&near(v.h,.2890),"LSTM: olvido");
+ state.bf=6;v=lstm();
+ console.assert(near(v.f,.9987)&&near(v.c,1.0666)&&near(v.h,.5196),"LSTM: recordar");
+ state=Object.assign({},initial,{x:0,h:0,c0:0});
+ v=lstm();
+ console.assert(near(v.f,.5498)&&near(v.i,.5)&&near(v.g,-.0997)&&near(v.o,.525),"LSTM: entradas nulas, puertas");
+ console.assert(near(v.c,-.0498)&&near(v.h,-.0261),"LSTM: entradas nulas, estados");
+ state=Object.assign({},initial);
+ v=gru();
+ console.assert(near(v.z,.6704)&&near(v.r,.6835)&&near(v.rh,.2051),"GRU: puertas y reinicio");
+ console.assert(near(v.n,.6767)&&near(v.h,.4242),"GRU: candidato y estado");
+ state=saved;
+}
+buildControls();
+selfTest();
+render();
+})();
+</script>
+</body>
+</html>

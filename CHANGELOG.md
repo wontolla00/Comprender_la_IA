@@ -2,6 +2,15 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v173 — 2 diciembre 2026 · §0.1.3b: redes recurrentes (RNN, LSTM y GRU) con dos ejemplos interactivos
+
+- Subsección nueva `s013b` (§0.1.3b, antes de 0.1.4): qué es una RNN, por qué olvida (gradiente que se desvanece o crece), qué añade la LSTM (celda de memoria y puertas) y qué simplifica la GRU. Entrada nueva en el índice.
+- Dos ejemplos interactivos propios, de una sola unidad y pesos escritos a mano: «Por qué una RNN simple olvida» (sensibilidad Sₜ frente a la ruta directa de la LSTM, escala lineal y logarítmica, ajustes rápidos) y «La celda LSTM, paso a paso» con la GRU como variante (cuatro pasos, sesgos de −6 a 6). Valores comprobados contra un cálculo independiente; sin errores de consola; sin desbordes a 390 px.
+- Nota `s013b-recurrentes-2026-12`: límites de los ejemplos (una unidad; la línea azul es una aproximación de la ruta directa; una puerta cerca de 1 no garantiza dependencias largas), convención de la GRU (la de Cho et al., 2014; las bibliotecas difieren) y lo que dice, y no demuestra aquí, el artículo del Transformer sobre la recurrencia.
+- La puerta de olvido se atribuye a Gers, Schmidhuber y Cummins (2000), no al artículo de 1997.
+- Fuentes: Hochreiter y Schmidhuber (1997); Gers, Schmidhuber y Cummins (2000); Cho et al. (2014); Bengio, Simard y Frasconi (1994); Pascanu, Mikolov y Bengio (2013); Vaswani et al. (2017). Resúmenes de arXiv de Vaswani, Pascanu y Cho consultados; los artículos de 1994, 1997 y 2000 no se releyeron (se cita lo que se sabe de ellos; ver registro). Ningún post se cita. Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-12-02 (c), CI-AR-1. Versión v172 → v173; copia de la v172 en `archivo/`. Fuentes de los ejemplos en `taller/widget_rnn_olvido.html` y `taller/widget_celda_lstm_gru.html`.
+
 ## v172 — 2 diciembre 2026 · §10.2: ¿uno o varios agentes? (más §10.3 y una errata)
 
 - Nota nueva `s102-cuando-varios-2026-12` en §10.2 (tras la nota de los cinco workflows, antes de 10.2b): criterios para elegir entre uno y varios agentes a partir de seis fuentes (punto de partida, cuándo compensan varios, cómo dividir, umbral, comparación a igual presupuesto, coste), con la lectura del manual y los límites.

@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por qué una RNN simple olvida</title>
+<style>
+:root{
+--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;
+--accent:#4f46e5;--accent-l:#eef2ff;--ok:#15803d;--ok-l:#dcfce7;
+--bad:#b91c1c;--bad-l:#fee2e2;--border:#e2e8f0;
+--c1:#2563eb;--c2:#c2410c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+background:var(--bg);color:var(--text);line-height:1.5;
+padding:14px;font-size:15px
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{
+outline:3px solid var(--accent);outline-offset:2px
+}
+h2{font-size:17px;margin-bottom:10px}
+h3{font-size:13px;margin:14px 0 7px}
+p{margin:6px 0}
+small,.muted{color:var(--muted)}
+.mono,output,.number,.formula{
+font-family:'Cascadia Mono',Consolas,'Courier New',monospace;
+font-variant-numeric:tabular-nums
+}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+nav button{
+border:2px solid var(--border);background:white;color:var(--text);
+border-radius:7px;padding:7px 12px;min-height:40px;font-size:12px
+}
+nav button[aria-current="step"]{
+background:var(--accent);border-color:var(--accent);color:white
+}
+.panel{
+background:var(--card);border:1px solid var(--border);
+border-radius:10px;padding:16px;margin-bottom:12px
+}
+.panel-intro{font-size:13px;color:var(--muted)}
+.controls{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;margin-top:14px
+}
+.control{min-width:0}
+.control label{display:block;font-size:12px;font-weight:650;margin-bottom:4px}
+.control output{display:block;color:var(--accent);font-size:14px;font-weight:700}
+input[type=range]{width:100%;min-height:26px;accent-color:var(--accent)}
+.button-group{display:flex;flex-wrap:wrap;gap:7px}
+.choice,.scale-button{
+min-height:40px;padding:7px 11px;background:white;
+border:1px solid var(--border);border-radius:7px;
+font-size:12px;color:var(--text)
+}
+.choice.active,.scale-button.active{
+background:var(--accent);border-color:var(--accent);color:white
+}
+.info{
+background:var(--accent-l);border-left:4px solid var(--accent);
+border-radius:5px;padding:11px 13px;font-size:13px;margin:10px 0
+}
+.info.ok{background:var(--ok-l);border-color:var(--ok)}
+.info.bad{background:var(--bad-l);border-color:var(--bad)}
+.formula{
+background:var(--bg);border:1px solid var(--border);
+border-radius:8px;padding:11px;margin:10px 0;
+overflow-x:auto;font-size:13px;white-space:nowrap
+}
+.cards{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;margin:12px 0
+}
+.card{
+background:var(--bg);border:1px solid var(--border);
+border-radius:8px;padding:10px;min-width:0
+}
+.card-label{
+font-size:10px;text-transform:uppercase;letter-spacing:.04em;
+color:var(--muted);font-weight:650
+}
+.card-value{
+font-family:'Cascadia Mono',Consolas,monospace;
+font-size:19px;font-weight:700;overflow-wrap:anywhere;margin-top:3px
+}
+.blue{color:var(--c1)}
+.orange{color:var(--c2)}
+.purple{color:var(--accent)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:9px 0}
+.legend-item{display:flex;align-items:center;gap:6px}
+.swatch{width:11px;height:11px;border-radius:2px;display:inline-block}
+.swatch.blue{background:var(--c1)}
+.swatch.orange{background:var(--c2)}
+.swatch.purple{background:var(--accent)}
+.svgwrap{max-width:100%;overflow-x:auto;margin:9px 0}
+svg{display:block;max-width:100%;height:auto}
+.svgwide{min-width:690px}
+.svgchart{width:100%;min-width:340px}
+.chart-note{font-size:11px;color:var(--muted);margin-top:5px}
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{
+border-collapse:collapse;width:100%;min-width:610px;
+font-size:12px;text-align:right;font-variant-numeric:tabular-nums
+}
+th,td{padding:8px 7px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{background:var(--bg);color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+tbody tr:nth-child(even){background:#fafbfc}
+.bottom{
+display:flex;justify-content:space-between;align-items:center;
+gap:8px;margin:12px 0
+}
+.bottom button{
+min-height:42px;padding:8px 13px;border:1px solid var(--border);
+border-radius:7px;background:white;font-size:13px
+}
+.bottom .primary{background:var(--accent);border-color:var(--accent);color:white}
+.bottom button:disabled{opacity:.4;cursor:not-allowed}
+footer{font-size:11px;color:var(--muted);padding:4px 2px}
+details{margin-top:10px;font-size:12px}
+summary{cursor:pointer;font-weight:650;padding:7px 0}
+details ul{padding-left:19px}
+details li{margin:6px 0}
+.tag{
+display:inline-block;padding:3px 7px;border-radius:4px;
+background:var(--bg);border:1px solid var(--border);
+font-size:10px;color:var(--muted);margin-bottom:5px
+}
+@media(max-width:600px){
+body{padding:10px;font-size:14px}
+.panel{padding:12px}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card-value{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navegación por los paneles">
+<button type="button" data-step="0" aria-current="step">1 · Parámetros</button>
+<button type="button" data-step="1">2 · Estado oculto</button>
+<button type="button" data-step="2">3 · Sensibilidad</button>
+</nav>
+
+<!-- CONTROLES -->
+<section class="panel" id="parameters">
+<div class="tag">MODELO · 1 UNIDAD · 8 PASOS</div>
+<h2>Configura la memoria recurrente</h2>
+<p class="panel-intro">
+Modifica los pesos y observa qué información conserva el estado oculto y cómo cambia su sensibilidad respecto al primer paso.
+</p>
+
+<div class="controls">
+<div class="control">
+<label for="wh">Peso recurrente · wₕ</label>
+<output id="whValue" for="wh">0,9</output>
+<input id="wh" type="range" min="-1.5" max="1.5" step="0.05" value="0.9">
+</div>
+<div class="control">
+<label for="wx">Peso de entrada · wₓ</label>
+<output id="wxValue" for="wx">1</output>
+<input id="wx" type="range" min="0" max="2" step="0.05" value="1">
+</div>
+<div class="control">
+<label for="bias">Sesgo · b</label>
+<output id="biasValue" for="bias">0</output>
+<input id="bias" type="range" min="-1" max="1" step="0.05" value="0">
+</div>
+<div class="control">
+<label for="forget">Olvido LSTM · f</label>
+<output id="forgetValue" for="forget">0,9</output>
+<input id="forget" type="range" min="0.1" max="1" step="0.01" value="0.9">
+</div>
+</div>
+
+<h3>Escenarios preparados</h3>
+<div class="button-group" aria-label="Escenarios preparados">
+<button type="button" class="choice active" data-preset="initial">Valores iniciales</button>
+<button type="button" class="choice" data-preset="short">Memoria corta</button>
+<button type="button" class="choice" data-preset="growth">Crece y se satura</button>
+<button type="button" class="choice" data-preset="alternate">Signo alterno</button>
+</div>
+
+<h3>Patrón de entrada</h3>
+<div class="button-group" aria-label="Patrón de entrada">
+<button type="button" class="choice active" data-pattern="pulse" aria-pressed="true">Pulso inicial</button>
+<button type="button" class="choice" data-pattern="constant" aria-pressed="false">Entrada constante</button>
+</div>
+
+<div class="formula">
+hₜ = tanh(wₓ · xₜ + wₕ · hₜ₋₁ + b)
+</div>
+<p class="muted" style="font-size:12px">
+Pulso inicial: x₁ = 1 y x₂…x₈ = 0. Entrada constante: x₁…x₈ = 1. Siempre h₀ = 0.
+</p>
+</section>
+
+<!-- ESTADO -->
+<section class="panel" id="statePanel">
+<div class="tag">PANEL 1 · PROPAGACIÓN</div>
+<h2>El estado oculto a lo largo del tiempo</h2>
+<p class="panel-intro">Cada paso recibe la entrada nueva y el estado que llega del paso anterior.</p>
+
+<div class="cards" aria-live="polite">
+<div class="card">
+<div class="card-label">Primer estado · h₁</div>
+<div class="card-value purple" id="h1Value">0,762</div>
+</div>
+<div class="card">
+<div class="card-label">Último estado · h₈</div>
+<div class="card-value purple" id="h8Value">0,240</div>
+</div>
+<div class="card">
+<div class="card-label">Entrada final · x₈</div>
+<div class="card-value orange" id="x8Value">0</div>
+</div>
+</div>
+
+<div class="legend">
+<span class="legend-item"><i class="swatch blue"></i>Estado recibido del pasado</span>
+<span class="legend-item"><i class="swatch orange"></i>Entrada nueva</span>
+<span class="legend-item"><i class="swatch purple"></i>Estado resultante</span>
+</div>
+
+<div class="svgwrap">
+<svg id="sequence" class="svgwide" viewBox="0 0 760 145" role="img" aria-labelledby="seqTitle seqDesc">
+<title id="seqTitle">Despliegue de la RNN en ocho pasos</title>
+<desc id="seqDesc">Ocho celdas muestran la entrada y el estado oculto de cada paso.</desc>
+</svg>
+</div>
+
+<h3>Magnitud del estado oculto</h3>
+<div class="svgwrap">
+<svg id="hiddenChart" class="svgchart" viewBox="0 0 700 205" role="img" aria-labelledby="hiddenTitle hiddenDesc">
+<title id="hiddenTitle">Gráfico del estado oculto</title>
+<desc id="hiddenDesc">Ocho barras con signo, con eje vertical entre menos uno y uno y eje horizontal temporal.</desc>
+</svg>
+</div>
+<div class="chart-note">El eje horizontal representa los pasos temporales. El eje vertical representa hₜ, entre −1 y 1.</div>
+
+<div class="formula" id="stateEquation" aria-live="polite">
+h₈ = tanh(wₓ · x₈ + wₕ · h₇ + b)
+</div>
+</section>
+
+<!-- SENSIBILIDAD -->
+<section class="panel" id="sensitivityPanel">
+<div class="tag">PANEL 2 · PROPAGACIÓN DEL GRADIENTE</div>
+<h2>Cuánto pesa el primer estado en los posteriores</h2>
+<p class="panel-intro">
+La sensibilidad mide cuánto cambia el estado actual ante un pequeño cambio en h₁, manteniendo fijos los parámetros.
+</p>
+
+<div class="formula">
+S₁ = 1<br>
+Sₜ = Sₜ₋₁ · [wₕ · (1 − hₜ²)]<br>
+Rₜ = f^(t−1)
+</div>
+
+<div class="cards" aria-live="polite">
+<div class="card">
+<div class="card-label">Sensibilidad RNN · S₈</div>
+<div class="card-value orange" id="s8Value">0,134</div>
+</div>
+<div class="card">
+<div class="card-label">Influencia absoluta</div>
+<div class="card-value orange" id="influenceValue">13,4 %</div>
+</div>
+<div class="card">
+<div class="card-label">Ruta LSTM · R₈</div>
+<div class="card-value blue" id="r8Value">0,478</div>
+</div>
+</div>
+
+<h3>Representación de la sensibilidad</h3>
+<div class="button-group" aria-label="Escala del gráfico">
+<button type="button" class="scale-button active" data-scale="linear" aria-pressed="true">Lineal</button>
+<button type="button" class="scale-button" data-scale="log" aria-pressed="false">Logarítmica</button>
+</div>
+
+<div class="legend">
+<span class="legend-item"><i class="swatch orange"></i>RNN simple · Sₜ</span>
+<span class="legend-item"><i class="swatch blue"></i>Ruta directa LSTM · Rₜ</span>
+</div>
+
+<div class="svgwrap">
+<svg id="sensitivityChart" class="svgchart" viewBox="0 0 700 280" role="img" aria-labelledby="sensTitle sensDesc">
+<title id="sensTitle">Comparación de sensibilidad RNN y LSTM</title>
+<desc id="sensDesc">Dos series de ocho barras comparan la sensibilidad de la RNN y la ruta directa de memoria de la LSTM.</desc>
+</svg>
+</div>
+<div class="chart-note" id="scaleNote" aria-live="polite">
+Escala lineal: las barras muestran valores con signo y comparten el eje cero.
+</div>
+
+<div class="info">
+La serie azul muestra, de forma simplificada, lo que ocurre en la ruta directa de la memoria de una LSTM: ∂cₜ/∂cₜ₋₁ = fₜ. Si la puerta de olvido se mantiene cerca de 1, esa ruta conserva casi toda su influencia. Es una aproximación didáctica: ignora las rutas que pasan por h y por las otras puertas, y una puerta real no es constante.
+</div>
+</section>
+
+<!-- TABLA -->
+<section class="panel" id="tablePanel">
+<div class="tag">DATOS · OCHO PASOS</div>
+<h2>Resultados numéricos</h2>
+<p class="panel-intro">Los valores se calculan con precisión completa y se redondean únicamente al mostrarlos.</p>
+<div class="tablewrap" aria-live="polite">
+<table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>t = 1</th><th>t = 2</th><th>t = 3</th><th>t = 4</th>
+<th>t = 5</th><th>t = 6</th><th>t = 7</th><th>t = 8</th>
+</tr>
+</thead>
+<tbody id="resultsTable">
+<tr><td>hₜ</td><td>0,762</td><td>0,595</td><td>0,490</td><td>0,414</td><td>0,356</td><td>0,310</td><td>0,272</td><td>0,240</td></tr>
+<tr><td>Sₜ</td><td>1</td><td>0,581</td><td>0,398</td><td>0,297</td><td>0,233</td><td>0,190</td><td>0,158</td><td>0,134</td></tr>
+<tr><td>Rₜ</td><td>1</td><td>0,9</td><td>0,81</td><td>0,729</td><td>0,656</td><td>0,590</td><td>0,531</td><td>0,478</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- INTERPRETACIÓN -->
+<section class="panel" id="interpretationPanel">
+<div class="tag">LECTURA DEL EXPERIMENTO</div>
+<h2>¿Qué está ocurriendo?</h2>
+
+<div class="info">
+La RNN simple recuerda mediante su estado oculto: cada hₜ mezcla la entrada actual con el estado anterior a través de una tanh. Para que el entrenamiento pueda atribuir un error al pasado, necesita la sensibilidad Sₜ = ∂hₜ/∂h₁, que es un producto de factores wₕ · (1 − hₖ²), uno por paso.
+</div>
+
+<div class="info" id="dynamicInfo" aria-live="polite">
+Con estos valores, el primer estado conserva 13,4 % de su influencia al llegar al octavo paso.
+</div>
+
+<h3>Factores de la regla de la cadena</h3>
+<div class="formula" id="factorFormula" aria-live="polite"></div>
+<p class="chart-note" id="precisionNote">
+Los factores se muestran redondeados; el producto se calcula con los decimales completos.
+</p>
+</section>
+
+<div class="bottom">
+<button type="button" id="previous">← Anterior</button>
+<button type="button" id="reset">↺ Reiniciar</button>
+<button type="button" class="primary" id="next">Siguiente →</button>
+</div>
+
+<footer>
+<p>
+Ejemplo numérico propio con una sola unidad, pesos fijos escritos a mano y 8 pasos. Los resultados describen este caso concreto, no el comportamiento de redes reales entrenadas, que tienen muchas dimensiones y otras arquitecturas.
+</p>
+<p style="margin-top:5px">
+Es un juguete didáctico, no una red entrenada. No reproduce el entrenamiento completo, las interacciones entre múltiples unidades ni todas las rutas de memoria de una LSTM.
+</p>
+
+<details>
+<summary>Referencias académicas</summary>
+<ul>
+<li>Bengio, Y., Simard, P. y Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. <i>IEEE Transactions on Neural Networks</i>, 5(2).</li>
+<li>Pascanu, R., Mikolov, T. y Bengio, Y. (2013). On the difficulty of training recurrent neural networks. ICML 2013.</li>
+<li>Hochreiter, S. y Schmidhuber, J. (1997). Long Short-Term Memory. <i>Neural Computation</i>, 9(8).</li>
+</ul>
+</details>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* FORMATO NUMÉRICO */
+
+function f(n, d){
+  d = d === undefined ? 3 : d;
+  let r = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+  if (Object.is(r, -0)) r = 0;
+  return String(r).replace('.', ',').replace('-', '−');
+}
+function par(n){ return n < 0 ? '(' + f(n) + ')' : f(n); }
+
+function clean(n,d){
+  return f(n,d).replace(/,(\d*?[1-9])0+$/,',$1').replace(/,0+$/,'');
+}
+function percentage(n){
+  return clean(n*100,2)+' %';
+}
+function scientific(n){
+  if(n===0)return '0';
+  return n.toExponential(2).replace('.',',').replace('e-','e−');
+}
+
+/* ESTADO */
+
+const $=id=>document.getElementById(id);
+
+const controls={
+ wh:$('wh'),
+ wx:$('wx'),
+ bias:$('bias'),
+ forget:$('forget')
+};
+
+let pattern='pulse';
+let scale='linear';
+let currentStep=0;
+let result=null;
+
+const presets={
+ initial:{wh:.9,wx:1,b:0,pattern:'pulse'},
+ short:{wh:.5,wx:1,b:0,pattern:'pulse'},
+ growth:{wh:1.5,wx:.2,b:0,pattern:'pulse'},
+ alternate:{wh:-.9,wx:1,b:0,pattern:'pulse'}
+};
+
+/* CÁLCULO DEL MODELO */
+
+function parameters(){
+ return {
+  wh:Number(controls.wh.value),
+  wx:Number(controls.wx.value),
+  b:Number(controls.bias.value),
+  forget:Number(controls.forget.value),
+  pattern:pattern
+ };
+}
+
+function calculate(p){
+ const h=[];
+ const x=[];
+ const S=[1];
+ const R=[1];
+ const factors=[];
+ let previous=0;
+
+ for(let t=1;t<=8;t++){
+  const xt=(p.pattern==='constant'||t===1)?1:0;
+  const z=p.wx*xt+p.wh*previous+p.b;
+  const ht=Math.tanh(z);
+
+  x.push(xt);
+  h.push(ht);
+
+  if(t>1){
+   const factor=p.wh*(1-ht*ht);
+   factors.push(factor);
+   S.push(S[t-2]*factor);
+  }
+
+  if(t>1){
+   R.push(R[t-2]*p.forget);
+  }
+
+  previous=ht;
+ }
+
+ return {h,x,S,R,factors};
+}
+
+/* UTILIDADES SVG */
+
+function text(x,y,value,size,color,anchor){
+ return '<text x="'+x+'" y="'+y+'" font-size="'+size+
+ '" fill="'+color+'" text-anchor="'+(anchor||'middle')+
+ '" font-family="Segoe UI,Arial,sans-serif">'+value+'</text>';
+}
+
+function line(x1,y1,x2,y2,color,width,dash){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+
+ '" stroke="'+color+'" stroke-width="'+(width||1)+
+ '"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+}
+
+/* DESPLIEGUE TEMPORAL */
+
+function drawSequence(d){
+ let out='';
+
+ for(let i=0;i<8;i++){
+  const x=8+i*94;
+  const previous=i===0?'h₀ = 0':'hₜ₋₁';
+  const h=clean(d.h[i],3);
+  const input=clean(d.x[i],0);
+
+  out+='<rect x="'+x+'" y="17" width="72" height="103" rx="8" fill="#ffffff" stroke="#e2e8f0"/>';
+  out+=text(x+36,34,'PASO '+(i+1),10,'#64748b');
+  out+=text(x+36,55,previous,10,'#2563eb');
+  out+=text(x+36,79,'hₜ = '+h,11,'#4f46e5');
+  out+=text(x+36,103,'xₜ = '+input,11,'#c2410c');
+
+  if(i<7){
+   out+='<path d="M'+(x+73)+' 68 h17 m-5 -4 l5 4 -5 4" fill="none" stroke="#2563eb" stroke-width="1.7"/>';
+  }
+ }
+
+ $('sequence').innerHTML=
+ '<title id="seqTitle">Despliegue de la RNN en ocho pasos</title>'+
+ '<desc id="seqDesc">'+d.h.map((v,i)=>
+ 'Paso '+(i+1)+': estado anterior '+(i===0?'cero':clean(d.h[i-1],6))+
+ ', entrada '+clean(d.x[i],0)+', estado resultante '+clean(v,6)
+ ).join('. ')+'.</desc>'+out;
+}
+
+/* GRÁFICO DEL ESTADO OCULTO */
+
+function drawHidden(d){
+ const top=20;
+ const bottom=164;
+ const zero=(top+bottom)/2;
+ const factor=(bottom-top)/2;
+ let out='';
+
+ out+=line(42,top,42,bottom,'#94a3b8');
+ out+=line(42,zero,680,zero,'#64748b',1.3);
+
+ [1,0,-1].forEach(v=>{
+  const y=zero-v*factor;
+  out+=line(42,y,680,y,'#e2e8f0',1,'3 4');
+  out+=text(32,y+4,clean(v,0),10,'#64748b','end');
+ });
+
+ for(let i=0;i<8;i++){
+  const x=82+i*76;
+  const v=d.h[i];
+  const height=Math.abs(v)*factor;
+  const y=v>=0?zero-height:zero;
+
+  out+='<rect x="'+(x-17)+'" y="'+y+'" width="34" height="'+Math.max(height,1)+
+  '" rx="3" fill="#4f46e5"/>';
+
+  const labelY=v>=0?Math.max(12,y-6):Math.min(177,y+height+13);
+  out+=text(x,labelY,clean(v,3),10,'#4f46e5');
+  out+=text(x,190,String(i+1),10,'#64748b');
+ }
+ out+=text(360,204,'Paso temporal',10,'#64748b');
+
+ $('hiddenChart').innerHTML=
+ '<title id="hiddenTitle">Gráfico del estado oculto</title>'+
+ '<desc id="hiddenDesc">'+d.h.map((v,i)=>
+ 'Paso '+(i+1)+': estado '+clean(v,6)
+ ).join('. ')+'. Eje vertical entre menos uno y uno, con eje cero visible.</desc>'+out;
+}
+
+/* GRÁFICO DE SENSIBILIDAD */
+
+function drawSensitivity(d){
+ const top=38;
+ const bottom=222;
+ const left=48;
+ const right=680;
+ const height=bottom-top;
+ const zero=(top+bottom)/2;
+ const maxAbs=Math.max(1,...d.S.map(Math.abs),...d.R.map(Math.abs))*1.12;
+ const logMax=Math.max(0,Math.log10(Math.max(1,...d.S.map(Math.abs),...d.R.map(Math.abs))));
+ const logMin=-4;
+ let out='';
+
+ if(scale==='linear'){
+  out+=line(left,top,left,bottom,'#94a3b8');
+  out+=line(left,zero,right,zero,'#64748b',1.4);
+  [maxAbs,0,-maxAbs].forEach(v=>{
+   const y=zero-v/maxAbs*(height/2);
+   out+=line(left,y,right,y,'#e2e8f0',1,'3 4');
+   out+=text(38,y+4,clean(v,2),9,'#64748b','end');
+  });
+ }else{
+  out+=line(left,top,left,bottom,'#94a3b8');
+  [1,.01,.0001].forEach(v=>{
+   const y=top+(logMax-Math.log10(v))/(logMax-logMin)*height;
+   out+=line(left,y,right,y,'#e2e8f0',1,'3 4');
+   out+=text(38,y+4,clean(v,4),9,'#64748b','end');
+  });
+ }
+
+ for(let i=0;i<8;i++){
+  const center=83+i*77;
+  const values=[
+   {v:d.S[i],color:'#c2410c',dx:-11},
+   {v:d.R[i],color:'#2563eb',dx:11}
+  ];
+
+  values.forEach(item=>{
+   const v=item.v;
+   const bx=center+item.dx-9;
+   let y,h;
+
+   if(scale==='linear'){
+    h=Math.abs(v)/maxAbs*(height/2);
+    y=v>=0?zero-h:zero;
+   }else{
+    const magnitude=Math.max(1e-4,Math.abs(v));
+    const base=bottom;
+    y=top+(logMax-Math.log10(magnitude))/(logMax-logMin)*height;
+    h=Math.max(2,base-y);
+   }
+
+   out+='<rect x="'+bx+'" y="'+y+'" width="18" height="'+Math.max(2,h)+
+   '" rx="2" fill="'+item.color+'"/>';
+
+   if(scale==='linear'){
+    const labelY=v>=0?y-5:y+h+12;
+    out+=text(bx+9,Math.max(12,Math.min(240,labelY)),clean(v,3),9,item.color);
+   }else{
+    out+=text(bx+9,Math.max(12,y-12),v<0?'−':'+',10,item.color);
+    out+=text(bx+9,Math.min(246,y+1),Math.abs(v)<.001?scientific(v):clean(v,3),8,item.color);
+   }
+  });
+
+  out+=text(center,248,String(i+1),10,'#64748b');
+ }
+
+ out+=text(365,270,'Paso temporal',10,'#64748b');
+
+ $('sensitivityChart').innerHTML=
+ '<title id="sensTitle">Comparación de sensibilidad RNN y LSTM</title>'+
+ '<desc id="sensDesc">'+
+ 'Escala '+(scale==='linear'?'lineal con eje cero':'logarítmica de valores absolutos, suelo de diez a la menos cuatro')+
+ '. '+d.S.map((v,i)=>
+ 'Paso '+(i+1)+': sensibilidad RNN '+clean(v,7)+
+ ' y ruta directa LSTM '+clean(d.R[i],7)
+ ).join('. ')+'.</desc>'+out;
+
+ $('scaleNote').textContent=scale==='linear'
+ ?'Escala lineal: las barras muestran valores con signo y comparten el eje cero.'
+ :'Escala logarítmica: se representa el valor absoluto con un suelo de 1e-4. El signo se indica sobre cada barra.';
+}
+
+/* TABLA */
+
+function drawTable(d){
+ const rows=[
+  {name:'hₜ',values:d.h},
+  {name:'Sₜ',values:d.S},
+  {name:'Rₜ',values:d.R}
+ ];
+
+ let html='';
+ rows.forEach(row=>{
+  html+='<tr><td>'+row.name+'</td>';
+  row.values.forEach(v=>{
+   html+='<td class="mono">'+clean(v,6)+'</td>';
+  });
+  html+='</tr>';
+ });
+ $('resultsTable').innerHTML=html;
+}
+
+/* INTERPRETACIÓN */
+
+function drawInterpretation(d){
+ const s=d.S[7];
+ const magnitude=Math.abs(s);
+ let message='';
+
+ if(magnitude<.05){
+  message='Con estos valores, el primer estado pesa solo '+percentage(magnitude)+
+  ' sobre el octavo: la información del principio casi no llega al final. En una secuencia más larga el efecto sería mayor.';
+ }else if(magnitude<=1){
+  message='Con estos valores, el primer estado conserva '+percentage(magnitude)+
+  ' de su influencia al llegar al octavo paso. En una secuencia más larga el producto seguiría encogiéndose mientras cada factor sea menor que 1 en valor absoluto.';
+ }else{
+  message='Con estos valores la sensibilidad crece. Con esta tanh, la saturación suele frenarlo al cabo de unos pasos.';
+ }
+
+ const growing=d.factors
+  .map((v,i)=>({factor:v,step:i+2}))
+  .filter(item=>Math.abs(item.factor)>1);
+
+ if(growing.length){
+  message+=' En el paso '+growing[0].step+
+  ' el factor supera 1, de modo que la sensibilidad crece temporalmente.';
+ }
+
+ $('dynamicInfo').textContent=message;
+
+ $('factorFormula').textContent=
+ d.factors.map((v,i)=>
+ 'k='+ (i+2)+': '+clean(v,6)
+ ).join('   ·   ');
+
+ $('precisionNote').textContent=
+ 'Los factores se muestran con seis decimales. S₈ se calcula con los decimales completos, sin multiplicar los valores redondeados.';
+}
+
+/* ACTUALIZACIÓN */
+
+function render(){
+ const p=parameters();
+ result=calculate(p);
+
+ $('whValue').textContent=clean(p.wh,2);
+ $('wxValue').textContent=clean(p.wx,2);
+ $('biasValue').textContent=clean(p.b,2);
+ $('forgetValue').textContent=clean(p.forget,2);
+
+ $('h1Value').textContent=clean(result.h[0],3);
+ $('h8Value').textContent=clean(result.h[7],3);
+ $('x8Value').textContent=clean(result.x[7],0);
+
+ $('s8Value').textContent=clean(result.S[7],6);
+ $('influenceValue').textContent=percentage(Math.abs(result.S[7]));
+ $('r8Value').textContent=clean(result.R[7],6);
+
+ drawSequence(result);
+ drawHidden(result);
+ drawSensitivity(result);
+ drawTable(result);
+ drawInterpretation(result);
+
+ $('stateEquation').textContent=
+ 'h₈ = tanh('+clean(p.wx*result.x[7],6)+
+ ' + '+clean(p.wh*result.h[6],6)+
+ ' + '+clean(p.b,6)+') = '+clean(result.h[7],6);
+}
+
+/* SELECTORES */
+
+function updatePatternButtons(){
+ document.querySelectorAll('[data-pattern]').forEach(button=>{
+  const active=button.dataset.pattern===pattern;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+
+function updateScaleButtons(){
+ document.querySelectorAll('[data-scale]').forEach(button=>{
+  const active=button.dataset.scale===scale;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+
+function updatePresetButtons(name){
+ document.querySelectorAll('[data-preset]').forEach(button=>{
+  button.classList.toggle('active',button.dataset.preset===name);
+ });
+}
+
+function applyPreset(name){
+ const p=presets[name];
+ controls.wh.value=p.wh;
+ controls.wx.value=p.wx;
+ controls.bias.value=p.b;
+ pattern=p.pattern;
+ updatePatternButtons();
+ updatePresetButtons(name);
+ render();
+}
+
+function reset(){
+ controls.wh.value=.9;
+ controls.wx.value=1;
+ controls.bias.value=0;
+ controls.forget.value=.9;
+ pattern='pulse';
+ scale='linear';
+ updatePatternButtons();
+ updateScaleButtons();
+ updatePresetButtons('initial');
+ render();
+}
+
+/* EVENTOS DE CONTROLES */
+
+Object.keys(controls).forEach(key=>{
+ controls[key].addEventListener('input',()=>{
+  updatePresetButtons('');
+  render();
+ });
+});
+
+document.querySelectorAll('[data-preset]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  applyPreset(button.dataset.preset);
+ });
+});
+
+document.querySelectorAll('[data-pattern]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  pattern=button.dataset.pattern;
+  updatePatternButtons();
+  updatePresetButtons('');
+  render();
+ });
+});
+
+document.querySelectorAll('[data-scale]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  scale=button.dataset.scale;
+  updateScaleButtons();
+  render();
+ });
+});
+
+/* NAVEGACIÓN */
+
+const steps=[
+ $('parameters'),
+ $('statePanel'),
+ $('sensitivityPanel')
+];
+
+const navButtons=Array.from(document.querySelectorAll('[data-step]'));
+
+function updateNavigation(){
+ $('previous').disabled=currentStep===0;
+ $('next').disabled=currentStep===2;
+
+ navButtons.forEach((button,index)=>{
+  if(index===currentStep){
+   button.setAttribute('aria-current','step');
+  }else{
+   button.removeAttribute('aria-current');
+  }
+ });
+}
+
+function goToStep(index){
+ currentStep=Math.max(0,Math.min(2,index));
+ updateNavigation();
+ window.scrollTo({
+  top:Math.max(0,steps[currentStep].offsetTop-8),
+  behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
+ });
+}
+
+navButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  goToStep(Number(button.dataset.step));
+ });
+});
+
+$('previous').addEventListener('click',()=>goToStep(currentStep-1));
+$('next').addEventListener('click',()=>goToStep(currentStep+1));
+$('reset').addEventListener('click',()=>{
+ reset();
+ goToStep(0);
+});
+
+/* AUTOCOMPROBACIÓN */
+
+function closeEnough(a,b){
+ return Math.abs(a-b)<1e-3;
+}
+
+function selfTest(){
+ const tests=[
+ {
+  name:'Valores iniciales',
+  wx:1,wh:.9,pattern:'pulse',
+  h:[.7616,.5950,.4896,.4142,.3564,.3102,.2721,.2401],
+  S:[1,.5813,.3978,.2966,.2330,.1895,.1580,.1340]
+ },
+ {
+  name:'Memoria corta',
+  wx:1,wh:.5,pattern:'pulse',
+  h:[.7616,.3634,.1797,.0896,.0448,.0224,.0112,.0056],
+  S:[1,.4340,.2100,.1041,.0520,.0260,.0130,.0065]
+ },
+ {
+  name:'Crece y se satura',
+  wx:.2,wh:1.5,pattern:'pulse',
+  h:[.1974,.2877,.4066,.5441,.6730,.7655,.8172,.8414],
+  S:[1,1.3758,1.7225,1.8189,1.4928,.9270,.4619,.2024]
+ },
+ {
+  name:'Signo alterno',
+  wx:1,wh:-.9,pattern:'pulse',
+  h:[.7616,-.5950,.4896,-.4142,.3564,-.3102,.2721,-.2401],
+  S:[1,-.5813,.3978,-.2966,.2330,-.1895,.1580,-.1340]
+ },
+ {
+  name:'Entrada constante',
+  wx:1,wh:.9,pattern:'constant',
+  h:[.7616,.9336,.9508,.9523,.9524,.9524,.9524,.9524],
+  S:[1,.1156,.0100,.0008,.0001,0,0,0]
+ }
+ ];
+
+ tests.forEach(test=>{
+  const calculated=calculate({
+   wx:test.wx,
+   wh:test.wh,
+   b:0,
+   forget:.9,
+   pattern:test.pattern
+  });
+
+  calculated.h.forEach((v,i)=>{
+   console.assert(
+    closeEnough(v,test.h[i]),
+    test.name+' · h['+(i+1)+']',
+    v,test.h[i]
+   );
+  });
+
+  calculated.S.forEach((v,i)=>{
+   console.assert(
+    closeEnough(v,test.S[i]),
+    test.name+' · S['+(i+1)+']',
+    v,test.S[i]
+   );
+  });
+ });
+
+ const lstmTests=[
+  {f:.9,values:[1,.9,.81,.729,.6561,.5905,.5314,.4783]},
+  {f:.5,values:[1,.5,.25,.125,.0625,.0313,.0156,.0078]}
+ ];
+
+ lstmTests.forEach(test=>{
+  test.values.forEach((expected,i)=>{
+   const actual=Math.pow(test.f,i);
+   console.assert(
+    closeEnough(actual,expected),
+    'LSTM f='+test.f+' · R['+(i+1)+']',
+    actual,expected
+   );
+  });
+ });
+}
+
+/* INICIALIZACIÓN */
+
+selfTest();
+reset();
+updateNavigation();
+
+})();
+</script>
+</body>
+</html>

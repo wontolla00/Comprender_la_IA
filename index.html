@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v172</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v173</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v172 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v173 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1231,6 +1231,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 <div class="toc-item"><a href="#cap0">Cap. 0 — Cómo funciona un LLM (fundamentos)</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· 60 min</span></div><div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s011">· 0.1.1 La ilusión del conocimiento</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s012">· 0.1.2 El conocimiento como distribución estadística</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s013">· 0.1.3 Fluidez sin comprensión</a></div>
+<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s013b">· 0.1.3b Antes del Transformer: redes recurrentes (RNN, LSTM y GRU)</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s014">· 0.1.4 La arquitectura Transformer</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s015">· 0.1.5 El mecanismo de atención</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s021">· 0.2.1 El lenguaje como secuencia de unidades</a></div>
@@ -3080,6 +3081,1655 @@ render();
 &lt;/body&gt;
 &lt;/html&gt;" style="width:100%;height:1100px;border:none;display:block;" title="Retropropagación paso a paso"></iframe>
 </div>
+<h3 id="s013b">0.1.3b Antes del Transformer: redes recurrentes (RNN, LSTM y GRU)</h3>
+<p>Hasta 2017, la forma habitual de procesar texto con una red neuronal era leerlo en orden, una palabra tras otra, con una <span class="gt">red neuronal recurrente (RNN)<span class="tt">Red que procesa una secuencia paso a paso y mantiene un estado interno que resume lo leído hasta ese momento. En cada paso combina la entrada nueva con el estado anterior.</span></span>. En cada paso, la red combina la entrada nueva con un resumen de lo leído hasta entonces, el <span class="gt">estado oculto<span class="tt">Conjunto de números que una red recurrente actualiza en cada paso. Es toda su memoria: lo que no queda en él no puede usarse después.</span></span>, y produce un estado nuevo. Ese estado es toda su memoria: lo que no quede en él no se puede recuperar después. En la versión más simple, con una sola unidad, se actualiza así: <code>hₜ = tanh(wₓ · xₜ + wₕ · hₜ₋₁ + b)</code>.</p>
+<p>El problema aparece al entrenar. Para corregir un error usando algo que la red leyó muchos pasos antes, la corrección tiene que recorrer hacia atrás el mismo camino (la retropropagación de arriba), y cada paso multiplica la señal por un factor. Si esos factores son menores que 1 en valor absoluto, la señal se encoge paso a paso y el pasado deja de influir (el gradiente se desvanece); si son mayores que 1, puede crecer. Bengio, Simard y Frasconi (1994) y Pascanu, Mikolov y Bengio (2013) analizan los dos problemas. El primer ejemplo interactivo lo muestra con una sola unidad y ocho pasos.</p>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
+<div style="background:rgba(99,102,241,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(99,102,241,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">🎮 INTERACTIVO</span>
+<span style="font-size:.8rem;color:var(--muted)">Mueve los pesos y mira cuánto pesa el primer estado ocho pasos después</span>
+</div>
+<iframe loading="lazy" srcdoc="
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Por qué una RNN simple olvida&lt;/title&gt;
+&lt;style&gt;
+:root{
+--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;
+--accent:#4f46e5;--accent-l:#eef2ff;--ok:#15803d;--ok-l:#dcfce7;
+--bad:#b91c1c;--bad-l:#fee2e2;--border:#e2e8f0;
+--c1:#2563eb;--c2:#c2410c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+background:var(--bg);color:var(--text);line-height:1.5;
+padding:14px;font-size:15px
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{
+outline:3px solid var(--accent);outline-offset:2px
+}
+h2{font-size:17px;margin-bottom:10px}
+h3{font-size:13px;margin:14px 0 7px}
+p{margin:6px 0}
+small,.muted{color:var(--muted)}
+.mono,output,.number,.formula{
+font-family:'Cascadia Mono',Consolas,'Courier New',monospace;
+font-variant-numeric:tabular-nums
+}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+nav button{
+border:2px solid var(--border);background:white;color:var(--text);
+border-radius:7px;padding:7px 12px;min-height:40px;font-size:12px
+}
+nav button[aria-current=&quot;step&quot;]{
+background:var(--accent);border-color:var(--accent);color:white
+}
+.panel{
+background:var(--card);border:1px solid var(--border);
+border-radius:10px;padding:16px;margin-bottom:12px
+}
+.panel-intro{font-size:13px;color:var(--muted)}
+.controls{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;margin-top:14px
+}
+.control{min-width:0}
+.control label{display:block;font-size:12px;font-weight:650;margin-bottom:4px}
+.control output{display:block;color:var(--accent);font-size:14px;font-weight:700}
+input[type=range]{width:100%;min-height:26px;accent-color:var(--accent)}
+.button-group{display:flex;flex-wrap:wrap;gap:7px}
+.choice,.scale-button{
+min-height:40px;padding:7px 11px;background:white;
+border:1px solid var(--border);border-radius:7px;
+font-size:12px;color:var(--text)
+}
+.choice.active,.scale-button.active{
+background:var(--accent);border-color:var(--accent);color:white
+}
+.info{
+background:var(--accent-l);border-left:4px solid var(--accent);
+border-radius:5px;padding:11px 13px;font-size:13px;margin:10px 0
+}
+.info.ok{background:var(--ok-l);border-color:var(--ok)}
+.info.bad{background:var(--bad-l);border-color:var(--bad)}
+.formula{
+background:var(--bg);border:1px solid var(--border);
+border-radius:8px;padding:11px;margin:10px 0;
+overflow-x:auto;font-size:13px;white-space:nowrap
+}
+.cards{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;margin:12px 0
+}
+.card{
+background:var(--bg);border:1px solid var(--border);
+border-radius:8px;padding:10px;min-width:0
+}
+.card-label{
+font-size:10px;text-transform:uppercase;letter-spacing:.04em;
+color:var(--muted);font-weight:650
+}
+.card-value{
+font-family:'Cascadia Mono',Consolas,monospace;
+font-size:19px;font-weight:700;overflow-wrap:anywhere;margin-top:3px
+}
+.blue{color:var(--c1)}
+.orange{color:var(--c2)}
+.purple{color:var(--accent)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:9px 0}
+.legend-item{display:flex;align-items:center;gap:6px}
+.swatch{width:11px;height:11px;border-radius:2px;display:inline-block}
+.swatch.blue{background:var(--c1)}
+.swatch.orange{background:var(--c2)}
+.swatch.purple{background:var(--accent)}
+.svgwrap{max-width:100%;overflow-x:auto;margin:9px 0}
+svg{display:block;max-width:100%;height:auto}
+.svgwide{min-width:690px}
+.svgchart{width:100%;min-width:340px}
+.chart-note{font-size:11px;color:var(--muted);margin-top:5px}
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{
+border-collapse:collapse;width:100%;min-width:610px;
+font-size:12px;text-align:right;font-variant-numeric:tabular-nums
+}
+th,td{padding:8px 7px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{background:var(--bg);color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+tbody tr:nth-child(even){background:#fafbfc}
+.bottom{
+display:flex;justify-content:space-between;align-items:center;
+gap:8px;margin:12px 0
+}
+.bottom button{
+min-height:42px;padding:8px 13px;border:1px solid var(--border);
+border-radius:7px;background:white;font-size:13px
+}
+.bottom .primary{background:var(--accent);border-color:var(--accent);color:white}
+.bottom button:disabled{opacity:.4;cursor:not-allowed}
+footer{font-size:11px;color:var(--muted);padding:4px 2px}
+details{margin-top:10px;font-size:12px}
+summary{cursor:pointer;font-weight:650;padding:7px 0}
+details ul{padding-left:19px}
+details li{margin:6px 0}
+.tag{
+display:inline-block;padding:3px 7px;border-radius:4px;
+background:var(--bg);border:1px solid var(--border);
+font-size:10px;color:var(--muted);margin-bottom:5px
+}
+@media(max-width:600px){
+body{padding:10px;font-size:14px}
+.panel{padding:12px}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card-value{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;nav aria-label=&quot;Navegación por los paneles&quot;&gt;
+&lt;button type=&quot;button&quot; data-step=&quot;0&quot; aria-current=&quot;step&quot;&gt;1 · Parámetros&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-step=&quot;1&quot;&gt;2 · Estado oculto&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-step=&quot;2&quot;&gt;3 · Sensibilidad&lt;/button&gt;
+&lt;/nav&gt;
+
+&lt;!-- CONTROLES --&gt;
+&lt;section class=&quot;panel&quot; id=&quot;parameters&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;MODELO · 1 UNIDAD · 8 PASOS&lt;/div&gt;
+&lt;h2&gt;Configura la memoria recurrente&lt;/h2&gt;
+&lt;p class=&quot;panel-intro&quot;&gt;
+Modifica los pesos y observa qué información conserva el estado oculto y cómo cambia su sensibilidad respecto al primer paso.
+&lt;/p&gt;
+
+&lt;div class=&quot;controls&quot;&gt;
+&lt;div class=&quot;control&quot;&gt;
+&lt;label for=&quot;wh&quot;&gt;Peso recurrente · wₕ&lt;/label&gt;
+&lt;output id=&quot;whValue&quot; for=&quot;wh&quot;&gt;0,9&lt;/output&gt;
+&lt;input id=&quot;wh&quot; type=&quot;range&quot; min=&quot;-1.5&quot; max=&quot;1.5&quot; step=&quot;0.05&quot; value=&quot;0.9&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;control&quot;&gt;
+&lt;label for=&quot;wx&quot;&gt;Peso de entrada · wₓ&lt;/label&gt;
+&lt;output id=&quot;wxValue&quot; for=&quot;wx&quot;&gt;1&lt;/output&gt;
+&lt;input id=&quot;wx&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;2&quot; step=&quot;0.05&quot; value=&quot;1&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;control&quot;&gt;
+&lt;label for=&quot;bias&quot;&gt;Sesgo · b&lt;/label&gt;
+&lt;output id=&quot;biasValue&quot; for=&quot;bias&quot;&gt;0&lt;/output&gt;
+&lt;input id=&quot;bias&quot; type=&quot;range&quot; min=&quot;-1&quot; max=&quot;1&quot; step=&quot;0.05&quot; value=&quot;0&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;control&quot;&gt;
+&lt;label for=&quot;forget&quot;&gt;Olvido LSTM · f&lt;/label&gt;
+&lt;output id=&quot;forgetValue&quot; for=&quot;forget&quot;&gt;0,9&lt;/output&gt;
+&lt;input id=&quot;forget&quot; type=&quot;range&quot; min=&quot;0.1&quot; max=&quot;1&quot; step=&quot;0.01&quot; value=&quot;0.9&quot;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;Escenarios preparados&lt;/h3&gt;
+&lt;div class=&quot;button-group&quot; aria-label=&quot;Escenarios preparados&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;choice active&quot; data-preset=&quot;initial&quot;&gt;Valores iniciales&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;choice&quot; data-preset=&quot;short&quot;&gt;Memoria corta&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;choice&quot; data-preset=&quot;growth&quot;&gt;Crece y se satura&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;choice&quot; data-preset=&quot;alternate&quot;&gt;Signo alterno&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;Patrón de entrada&lt;/h3&gt;
+&lt;div class=&quot;button-group&quot; aria-label=&quot;Patrón de entrada&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;choice active&quot; data-pattern=&quot;pulse&quot; aria-pressed=&quot;true&quot;&gt;Pulso inicial&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;choice&quot; data-pattern=&quot;constant&quot; aria-pressed=&quot;false&quot;&gt;Entrada constante&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;formula&quot;&gt;
+hₜ = tanh(wₓ · xₜ + wₕ · hₜ₋₁ + b)
+&lt;/div&gt;
+&lt;p class=&quot;muted&quot; style=&quot;font-size:12px&quot;&gt;
+Pulso inicial: x₁ = 1 y x₂…x₈ = 0. Entrada constante: x₁…x₈ = 1. Siempre h₀ = 0.
+&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;!-- ESTADO --&gt;
+&lt;section class=&quot;panel&quot; id=&quot;statePanel&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;PANEL 1 · PROPAGACIÓN&lt;/div&gt;
+&lt;h2&gt;El estado oculto a lo largo del tiempo&lt;/h2&gt;
+&lt;p class=&quot;panel-intro&quot;&gt;Cada paso recibe la entrada nueva y el estado que llega del paso anterior.&lt;/p&gt;
+
+&lt;div class=&quot;cards&quot; aria-live=&quot;polite&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;card-label&quot;&gt;Primer estado · h₁&lt;/div&gt;
+&lt;div class=&quot;card-value purple&quot; id=&quot;h1Value&quot;&gt;0,762&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;card-label&quot;&gt;Último estado · h₈&lt;/div&gt;
+&lt;div class=&quot;card-value purple&quot; id=&quot;h8Value&quot;&gt;0,240&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;card-label&quot;&gt;Entrada final · x₈&lt;/div&gt;
+&lt;div class=&quot;card-value orange&quot; id=&quot;x8Value&quot;&gt;0&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;legend&quot;&gt;
+&lt;span class=&quot;legend-item&quot;&gt;&lt;i class=&quot;swatch blue&quot;&gt;&lt;/i&gt;Estado recibido del pasado&lt;/span&gt;
+&lt;span class=&quot;legend-item&quot;&gt;&lt;i class=&quot;swatch orange&quot;&gt;&lt;/i&gt;Entrada nueva&lt;/span&gt;
+&lt;span class=&quot;legend-item&quot;&gt;&lt;i class=&quot;swatch purple&quot;&gt;&lt;/i&gt;Estado resultante&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;svgwrap&quot;&gt;
+&lt;svg id=&quot;sequence&quot; class=&quot;svgwide&quot; viewBox=&quot;0 0 760 145&quot; role=&quot;img&quot; aria-labelledby=&quot;seqTitle seqDesc&quot;&gt;
+&lt;title id=&quot;seqTitle&quot;&gt;Despliegue de la RNN en ocho pasos&lt;/title&gt;
+&lt;desc id=&quot;seqDesc&quot;&gt;Ocho celdas muestran la entrada y el estado oculto de cada paso.&lt;/desc&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;Magnitud del estado oculto&lt;/h3&gt;
+&lt;div class=&quot;svgwrap&quot;&gt;
+&lt;svg id=&quot;hiddenChart&quot; class=&quot;svgchart&quot; viewBox=&quot;0 0 700 205&quot; role=&quot;img&quot; aria-labelledby=&quot;hiddenTitle hiddenDesc&quot;&gt;
+&lt;title id=&quot;hiddenTitle&quot;&gt;Gráfico del estado oculto&lt;/title&gt;
+&lt;desc id=&quot;hiddenDesc&quot;&gt;Ocho barras con signo, con eje vertical entre menos uno y uno y eje horizontal temporal.&lt;/desc&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;chart-note&quot;&gt;El eje horizontal representa los pasos temporales. El eje vertical representa hₜ, entre −1 y 1.&lt;/div&gt;
+
+&lt;div class=&quot;formula&quot; id=&quot;stateEquation&quot; aria-live=&quot;polite&quot;&gt;
+h₈ = tanh(wₓ · x₈ + wₕ · h₇ + b)
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- SENSIBILIDAD --&gt;
+&lt;section class=&quot;panel&quot; id=&quot;sensitivityPanel&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;PANEL 2 · PROPAGACIÓN DEL GRADIENTE&lt;/div&gt;
+&lt;h2&gt;Cuánto pesa el primer estado en los posteriores&lt;/h2&gt;
+&lt;p class=&quot;panel-intro&quot;&gt;
+La sensibilidad mide cuánto cambia el estado actual ante un pequeño cambio en h₁, manteniendo fijos los parámetros.
+&lt;/p&gt;
+
+&lt;div class=&quot;formula&quot;&gt;
+S₁ = 1&lt;br&gt;
+Sₜ = Sₜ₋₁ · [wₕ · (1 − hₜ²)]&lt;br&gt;
+Rₜ = f^(t−1)
+&lt;/div&gt;
+
+&lt;div class=&quot;cards&quot; aria-live=&quot;polite&quot;&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;card-label&quot;&gt;Sensibilidad RNN · S₈&lt;/div&gt;
+&lt;div class=&quot;card-value orange&quot; id=&quot;s8Value&quot;&gt;0,134&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;card-label&quot;&gt;Influencia absoluta&lt;/div&gt;
+&lt;div class=&quot;card-value orange&quot; id=&quot;influenceValue&quot;&gt;13,4 %&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div class=&quot;card-label&quot;&gt;Ruta LSTM · R₈&lt;/div&gt;
+&lt;div class=&quot;card-value blue&quot; id=&quot;r8Value&quot;&gt;0,478&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;Representación de la sensibilidad&lt;/h3&gt;
+&lt;div class=&quot;button-group&quot; aria-label=&quot;Escala del gráfico&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;scale-button active&quot; data-scale=&quot;linear&quot; aria-pressed=&quot;true&quot;&gt;Lineal&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;scale-button&quot; data-scale=&quot;log&quot; aria-pressed=&quot;false&quot;&gt;Logarítmica&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;legend&quot;&gt;
+&lt;span class=&quot;legend-item&quot;&gt;&lt;i class=&quot;swatch orange&quot;&gt;&lt;/i&gt;RNN simple · Sₜ&lt;/span&gt;
+&lt;span class=&quot;legend-item&quot;&gt;&lt;i class=&quot;swatch blue&quot;&gt;&lt;/i&gt;Ruta directa LSTM · Rₜ&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;svgwrap&quot;&gt;
+&lt;svg id=&quot;sensitivityChart&quot; class=&quot;svgchart&quot; viewBox=&quot;0 0 700 280&quot; role=&quot;img&quot; aria-labelledby=&quot;sensTitle sensDesc&quot;&gt;
+&lt;title id=&quot;sensTitle&quot;&gt;Comparación de sensibilidad RNN y LSTM&lt;/title&gt;
+&lt;desc id=&quot;sensDesc&quot;&gt;Dos series de ocho barras comparan la sensibilidad de la RNN y la ruta directa de memoria de la LSTM.&lt;/desc&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;chart-note&quot; id=&quot;scaleNote&quot; aria-live=&quot;polite&quot;&gt;
+Escala lineal: las barras muestran valores con signo y comparten el eje cero.
+&lt;/div&gt;
+
+&lt;div class=&quot;info&quot;&gt;
+La serie azul muestra, de forma simplificada, lo que ocurre en la ruta directa de la memoria de una LSTM: ∂cₜ/∂cₜ₋₁ = fₜ. Si la puerta de olvido se mantiene cerca de 1, esa ruta conserva casi toda su influencia. Es una aproximación didáctica: ignora las rutas que pasan por h y por las otras puertas, y una puerta real no es constante.
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- TABLA --&gt;
+&lt;section class=&quot;panel&quot; id=&quot;tablePanel&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;DATOS · OCHO PASOS&lt;/div&gt;
+&lt;h2&gt;Resultados numéricos&lt;/h2&gt;
+&lt;p class=&quot;panel-intro&quot;&gt;Los valores se calculan con precisión completa y se redondean únicamente al mostrarlos.&lt;/p&gt;
+&lt;div class=&quot;tablewrap&quot; aria-live=&quot;polite&quot;&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Magnitud&lt;/th&gt;
+&lt;th&gt;t = 1&lt;/th&gt;&lt;th&gt;t = 2&lt;/th&gt;&lt;th&gt;t = 3&lt;/th&gt;&lt;th&gt;t = 4&lt;/th&gt;
+&lt;th&gt;t = 5&lt;/th&gt;&lt;th&gt;t = 6&lt;/th&gt;&lt;th&gt;t = 7&lt;/th&gt;&lt;th&gt;t = 8&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody id=&quot;resultsTable&quot;&gt;
+&lt;tr&gt;&lt;td&gt;hₜ&lt;/td&gt;&lt;td&gt;0,762&lt;/td&gt;&lt;td&gt;0,595&lt;/td&gt;&lt;td&gt;0,490&lt;/td&gt;&lt;td&gt;0,414&lt;/td&gt;&lt;td&gt;0,356&lt;/td&gt;&lt;td&gt;0,310&lt;/td&gt;&lt;td&gt;0,272&lt;/td&gt;&lt;td&gt;0,240&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Sₜ&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;0,581&lt;/td&gt;&lt;td&gt;0,398&lt;/td&gt;&lt;td&gt;0,297&lt;/td&gt;&lt;td&gt;0,233&lt;/td&gt;&lt;td&gt;0,190&lt;/td&gt;&lt;td&gt;0,158&lt;/td&gt;&lt;td&gt;0,134&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rₜ&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;0,9&lt;/td&gt;&lt;td&gt;0,81&lt;/td&gt;&lt;td&gt;0,729&lt;/td&gt;&lt;td&gt;0,656&lt;/td&gt;&lt;td&gt;0,590&lt;/td&gt;&lt;td&gt;0,531&lt;/td&gt;&lt;td&gt;0,478&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- INTERPRETACIÓN --&gt;
+&lt;section class=&quot;panel&quot; id=&quot;interpretationPanel&quot;&gt;
+&lt;div class=&quot;tag&quot;&gt;LECTURA DEL EXPERIMENTO&lt;/div&gt;
+&lt;h2&gt;¿Qué está ocurriendo?&lt;/h2&gt;
+
+&lt;div class=&quot;info&quot;&gt;
+La RNN simple recuerda mediante su estado oculto: cada hₜ mezcla la entrada actual con el estado anterior a través de una tanh. Para que el entrenamiento pueda atribuir un error al pasado, necesita la sensibilidad Sₜ = ∂hₜ/∂h₁, que es un producto de factores wₕ · (1 − hₖ²), uno por paso.
+&lt;/div&gt;
+
+&lt;div class=&quot;info&quot; id=&quot;dynamicInfo&quot; aria-live=&quot;polite&quot;&gt;
+Con estos valores, el primer estado conserva 13,4 % de su influencia al llegar al octavo paso.
+&lt;/div&gt;
+
+&lt;h3&gt;Factores de la regla de la cadena&lt;/h3&gt;
+&lt;div class=&quot;formula&quot; id=&quot;factorFormula&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;chart-note&quot; id=&quot;precisionNote&quot;&gt;
+Los factores se muestran redondeados; el producto se calcula con los decimales completos.
+&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;div class=&quot;bottom&quot;&gt;
+&lt;button type=&quot;button&quot; id=&quot;previous&quot;&gt;← Anterior&lt;/button&gt;
+&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;↺ Reiniciar&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;primary&quot; id=&quot;next&quot;&gt;Siguiente →&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;footer&gt;
+&lt;p&gt;
+Ejemplo numérico propio con una sola unidad, pesos fijos escritos a mano y 8 pasos. Los resultados describen este caso concreto, no el comportamiento de redes reales entrenadas, que tienen muchas dimensiones y otras arquitecturas.
+&lt;/p&gt;
+&lt;p style=&quot;margin-top:5px&quot;&gt;
+Es un juguete didáctico, no una red entrenada. No reproduce el entrenamiento completo, las interacciones entre múltiples unidades ni todas las rutas de memoria de una LSTM.
+&lt;/p&gt;
+
+&lt;details&gt;
+&lt;summary&gt;Referencias académicas&lt;/summary&gt;
+&lt;ul&gt;
+&lt;li&gt;Bengio, Y., Simard, P. y Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. &lt;i&gt;IEEE Transactions on Neural Networks&lt;/i&gt;, 5(2).&lt;/li&gt;
+&lt;li&gt;Pascanu, R., Mikolov, T. y Bengio, Y. (2013). On the difficulty of training recurrent neural networks. ICML 2013.&lt;/li&gt;
+&lt;li&gt;Hochreiter, S. y Schmidhuber, J. (1997). Long Short-Term Memory. &lt;i&gt;Neural Computation&lt;/i&gt;, 9(8).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+
+/* FORMATO NUMÉRICO */
+
+function f(n, d){
+  d = d === undefined ? 3 : d;
+  let r = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+  if (Object.is(r, -0)) r = 0;
+  return String(r).replace('.', ',').replace('-', '−');
+}
+function par(n){ return n &lt; 0 ? '(' + f(n) + ')' : f(n); }
+
+function clean(n,d){
+  return f(n,d).replace(/,(\d*?[1-9])0+$/,',$1').replace(/,0+$/,'');
+}
+function percentage(n){
+  return clean(n*100,2)+' %';
+}
+function scientific(n){
+  if(n===0)return '0';
+  return n.toExponential(2).replace('.',',').replace('e-','e−');
+}
+
+/* ESTADO */
+
+const $=id=&gt;document.getElementById(id);
+
+const controls={
+ wh:$('wh'),
+ wx:$('wx'),
+ bias:$('bias'),
+ forget:$('forget')
+};
+
+let pattern='pulse';
+let scale='linear';
+let currentStep=0;
+let result=null;
+
+const presets={
+ initial:{wh:.9,wx:1,b:0,pattern:'pulse'},
+ short:{wh:.5,wx:1,b:0,pattern:'pulse'},
+ growth:{wh:1.5,wx:.2,b:0,pattern:'pulse'},
+ alternate:{wh:-.9,wx:1,b:0,pattern:'pulse'}
+};
+
+/* CÁLCULO DEL MODELO */
+
+function parameters(){
+ return {
+  wh:Number(controls.wh.value),
+  wx:Number(controls.wx.value),
+  b:Number(controls.bias.value),
+  forget:Number(controls.forget.value),
+  pattern:pattern
+ };
+}
+
+function calculate(p){
+ const h=[];
+ const x=[];
+ const S=[1];
+ const R=[1];
+ const factors=[];
+ let previous=0;
+
+ for(let t=1;t&lt;=8;t++){
+  const xt=(p.pattern==='constant'||t===1)?1:0;
+  const z=p.wx*xt+p.wh*previous+p.b;
+  const ht=Math.tanh(z);
+
+  x.push(xt);
+  h.push(ht);
+
+  if(t&gt;1){
+   const factor=p.wh*(1-ht*ht);
+   factors.push(factor);
+   S.push(S[t-2]*factor);
+  }
+
+  if(t&gt;1){
+   R.push(R[t-2]*p.forget);
+  }
+
+  previous=ht;
+ }
+
+ return {h,x,S,R,factors};
+}
+
+/* UTILIDADES SVG */
+
+function text(x,y,value,size,color,anchor){
+ return '&lt;text x=&quot;'+x+'&quot; y=&quot;'+y+'&quot; font-size=&quot;'+size+
+ '&quot; fill=&quot;'+color+'&quot; text-anchor=&quot;'+(anchor||'middle')+
+ '&quot; font-family=&quot;Segoe UI,Arial,sans-serif&quot;&gt;'+value+'&lt;/text&gt;';
+}
+
+function line(x1,y1,x2,y2,color,width,dash){
+ return '&lt;line x1=&quot;'+x1+'&quot; y1=&quot;'+y1+'&quot; x2=&quot;'+x2+'&quot; y2=&quot;'+y2+
+ '&quot; stroke=&quot;'+color+'&quot; stroke-width=&quot;'+(width||1)+
+ '&quot;'+(dash?' stroke-dasharray=&quot;'+dash+'&quot;':'')+'/&gt;';
+}
+
+/* DESPLIEGUE TEMPORAL */
+
+function drawSequence(d){
+ let out='';
+
+ for(let i=0;i&lt;8;i++){
+  const x=8+i*94;
+  const previous=i===0?'h₀ = 0':'hₜ₋₁';
+  const h=clean(d.h[i],3);
+  const input=clean(d.x[i],0);
+
+  out+='&lt;rect x=&quot;'+x+'&quot; y=&quot;17&quot; width=&quot;72&quot; height=&quot;103&quot; rx=&quot;8&quot; fill=&quot;#ffffff&quot; stroke=&quot;#e2e8f0&quot;/&gt;';
+  out+=text(x+36,34,'PASO '+(i+1),10,'#64748b');
+  out+=text(x+36,55,previous,10,'#2563eb');
+  out+=text(x+36,79,'hₜ = '+h,11,'#4f46e5');
+  out+=text(x+36,103,'xₜ = '+input,11,'#c2410c');
+
+  if(i&lt;7){
+   out+='&lt;path d=&quot;M'+(x+73)+' 68 h17 m-5 -4 l5 4 -5 4&quot; fill=&quot;none&quot; stroke=&quot;#2563eb&quot; stroke-width=&quot;1.7&quot;/&gt;';
+  }
+ }
+
+ $('sequence').innerHTML=
+ '&lt;title id=&quot;seqTitle&quot;&gt;Despliegue de la RNN en ocho pasos&lt;/title&gt;'+
+ '&lt;desc id=&quot;seqDesc&quot;&gt;'+d.h.map((v,i)=&gt;
+ 'Paso '+(i+1)+': estado anterior '+(i===0?'cero':clean(d.h[i-1],6))+
+ ', entrada '+clean(d.x[i],0)+', estado resultante '+clean(v,6)
+ ).join('. ')+'.&lt;/desc&gt;'+out;
+}
+
+/* GRÁFICO DEL ESTADO OCULTO */
+
+function drawHidden(d){
+ const top=20;
+ const bottom=164;
+ const zero=(top+bottom)/2;
+ const factor=(bottom-top)/2;
+ let out='';
+
+ out+=line(42,top,42,bottom,'#94a3b8');
+ out+=line(42,zero,680,zero,'#64748b',1.3);
+
+ [1,0,-1].forEach(v=&gt;{
+  const y=zero-v*factor;
+  out+=line(42,y,680,y,'#e2e8f0',1,'3 4');
+  out+=text(32,y+4,clean(v,0),10,'#64748b','end');
+ });
+
+ for(let i=0;i&lt;8;i++){
+  const x=82+i*76;
+  const v=d.h[i];
+  const height=Math.abs(v)*factor;
+  const y=v&gt;=0?zero-height:zero;
+
+  out+='&lt;rect x=&quot;'+(x-17)+'&quot; y=&quot;'+y+'&quot; width=&quot;34&quot; height=&quot;'+Math.max(height,1)+
+  '&quot; rx=&quot;3&quot; fill=&quot;#4f46e5&quot;/&gt;';
+
+  const labelY=v&gt;=0?Math.max(12,y-6):Math.min(177,y+height+13);
+  out+=text(x,labelY,clean(v,3),10,'#4f46e5');
+  out+=text(x,190,String(i+1),10,'#64748b');
+ }
+ out+=text(360,204,'Paso temporal',10,'#64748b');
+
+ $('hiddenChart').innerHTML=
+ '&lt;title id=&quot;hiddenTitle&quot;&gt;Gráfico del estado oculto&lt;/title&gt;'+
+ '&lt;desc id=&quot;hiddenDesc&quot;&gt;'+d.h.map((v,i)=&gt;
+ 'Paso '+(i+1)+': estado '+clean(v,6)
+ ).join('. ')+'. Eje vertical entre menos uno y uno, con eje cero visible.&lt;/desc&gt;'+out;
+}
+
+/* GRÁFICO DE SENSIBILIDAD */
+
+function drawSensitivity(d){
+ const top=38;
+ const bottom=222;
+ const left=48;
+ const right=680;
+ const height=bottom-top;
+ const zero=(top+bottom)/2;
+ const maxAbs=Math.max(1,...d.S.map(Math.abs),...d.R.map(Math.abs))*1.12;
+ const logMax=Math.max(0,Math.log10(Math.max(1,...d.S.map(Math.abs),...d.R.map(Math.abs))));
+ const logMin=-4;
+ let out='';
+
+ if(scale==='linear'){
+  out+=line(left,top,left,bottom,'#94a3b8');
+  out+=line(left,zero,right,zero,'#64748b',1.4);
+  [maxAbs,0,-maxAbs].forEach(v=&gt;{
+   const y=zero-v/maxAbs*(height/2);
+   out+=line(left,y,right,y,'#e2e8f0',1,'3 4');
+   out+=text(38,y+4,clean(v,2),9,'#64748b','end');
+  });
+ }else{
+  out+=line(left,top,left,bottom,'#94a3b8');
+  [1,.01,.0001].forEach(v=&gt;{
+   const y=top+(logMax-Math.log10(v))/(logMax-logMin)*height;
+   out+=line(left,y,right,y,'#e2e8f0',1,'3 4');
+   out+=text(38,y+4,clean(v,4),9,'#64748b','end');
+  });
+ }
+
+ for(let i=0;i&lt;8;i++){
+  const center=83+i*77;
+  const values=[
+   {v:d.S[i],color:'#c2410c',dx:-11},
+   {v:d.R[i],color:'#2563eb',dx:11}
+  ];
+
+  values.forEach(item=&gt;{
+   const v=item.v;
+   const bx=center+item.dx-9;
+   let y,h;
+
+   if(scale==='linear'){
+    h=Math.abs(v)/maxAbs*(height/2);
+    y=v&gt;=0?zero-h:zero;
+   }else{
+    const magnitude=Math.max(1e-4,Math.abs(v));
+    const base=bottom;
+    y=top+(logMax-Math.log10(magnitude))/(logMax-logMin)*height;
+    h=Math.max(2,base-y);
+   }
+
+   out+='&lt;rect x=&quot;'+bx+'&quot; y=&quot;'+y+'&quot; width=&quot;18&quot; height=&quot;'+Math.max(2,h)+
+   '&quot; rx=&quot;2&quot; fill=&quot;'+item.color+'&quot;/&gt;';
+
+   if(scale==='linear'){
+    const labelY=v&gt;=0?y-5:y+h+12;
+    out+=text(bx+9,Math.max(12,Math.min(240,labelY)),clean(v,3),9,item.color);
+   }else{
+    out+=text(bx+9,Math.max(12,y-12),v&lt;0?'−':'+',10,item.color);
+    out+=text(bx+9,Math.min(246,y+1),Math.abs(v)&lt;.001?scientific(v):clean(v,3),8,item.color);
+   }
+  });
+
+  out+=text(center,248,String(i+1),10,'#64748b');
+ }
+
+ out+=text(365,270,'Paso temporal',10,'#64748b');
+
+ $('sensitivityChart').innerHTML=
+ '&lt;title id=&quot;sensTitle&quot;&gt;Comparación de sensibilidad RNN y LSTM&lt;/title&gt;'+
+ '&lt;desc id=&quot;sensDesc&quot;&gt;'+
+ 'Escala '+(scale==='linear'?'lineal con eje cero':'logarítmica de valores absolutos, suelo de diez a la menos cuatro')+
+ '. '+d.S.map((v,i)=&gt;
+ 'Paso '+(i+1)+': sensibilidad RNN '+clean(v,7)+
+ ' y ruta directa LSTM '+clean(d.R[i],7)
+ ).join('. ')+'.&lt;/desc&gt;'+out;
+
+ $('scaleNote').textContent=scale==='linear'
+ ?'Escala lineal: las barras muestran valores con signo y comparten el eje cero.'
+ :'Escala logarítmica: se representa el valor absoluto con un suelo de 1e-4. El signo se indica sobre cada barra.';
+}
+
+/* TABLA */
+
+function drawTable(d){
+ const rows=[
+  {name:'hₜ',values:d.h},
+  {name:'Sₜ',values:d.S},
+  {name:'Rₜ',values:d.R}
+ ];
+
+ let html='';
+ rows.forEach(row=&gt;{
+  html+='&lt;tr&gt;&lt;td&gt;'+row.name+'&lt;/td&gt;';
+  row.values.forEach(v=&gt;{
+   html+='&lt;td class=&quot;mono&quot;&gt;'+clean(v,6)+'&lt;/td&gt;';
+  });
+  html+='&lt;/tr&gt;';
+ });
+ $('resultsTable').innerHTML=html;
+}
+
+/* INTERPRETACIÓN */
+
+function drawInterpretation(d){
+ const s=d.S[7];
+ const magnitude=Math.abs(s);
+ let message='';
+
+ if(magnitude&lt;.05){
+  message='Con estos valores, el primer estado pesa solo '+percentage(magnitude)+
+  ' sobre el octavo: la información del principio casi no llega al final. En una secuencia más larga el efecto sería mayor.';
+ }else if(magnitude&lt;=1){
+  message='Con estos valores, el primer estado conserva '+percentage(magnitude)+
+  ' de su influencia al llegar al octavo paso. En una secuencia más larga el producto seguiría encogiéndose mientras cada factor sea menor que 1 en valor absoluto.';
+ }else{
+  message='Con estos valores la sensibilidad crece. Con esta tanh, la saturación suele frenarlo al cabo de unos pasos.';
+ }
+
+ const growing=d.factors
+  .map((v,i)=&gt;({factor:v,step:i+2}))
+  .filter(item=&gt;Math.abs(item.factor)&gt;1);
+
+ if(growing.length){
+  message+=' En el paso '+growing[0].step+
+  ' el factor supera 1, de modo que la sensibilidad crece temporalmente.';
+ }
+
+ $('dynamicInfo').textContent=message;
+
+ $('factorFormula').textContent=
+ d.factors.map((v,i)=&gt;
+ 'k='+ (i+2)+': '+clean(v,6)
+ ).join('   ·   ');
+
+ $('precisionNote').textContent=
+ 'Los factores se muestran con seis decimales. S₈ se calcula con los decimales completos, sin multiplicar los valores redondeados.';
+}
+
+/* ACTUALIZACIÓN */
+
+function render(){
+ const p=parameters();
+ result=calculate(p);
+
+ $('whValue').textContent=clean(p.wh,2);
+ $('wxValue').textContent=clean(p.wx,2);
+ $('biasValue').textContent=clean(p.b,2);
+ $('forgetValue').textContent=clean(p.forget,2);
+
+ $('h1Value').textContent=clean(result.h[0],3);
+ $('h8Value').textContent=clean(result.h[7],3);
+ $('x8Value').textContent=clean(result.x[7],0);
+
+ $('s8Value').textContent=clean(result.S[7],6);
+ $('influenceValue').textContent=percentage(Math.abs(result.S[7]));
+ $('r8Value').textContent=clean(result.R[7],6);
+
+ drawSequence(result);
+ drawHidden(result);
+ drawSensitivity(result);
+ drawTable(result);
+ drawInterpretation(result);
+
+ $('stateEquation').textContent=
+ 'h₈ = tanh('+clean(p.wx*result.x[7],6)+
+ ' + '+clean(p.wh*result.h[6],6)+
+ ' + '+clean(p.b,6)+') = '+clean(result.h[7],6);
+}
+
+/* SELECTORES */
+
+function updatePatternButtons(){
+ document.querySelectorAll('[data-pattern]').forEach(button=&gt;{
+  const active=button.dataset.pattern===pattern;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+
+function updateScaleButtons(){
+ document.querySelectorAll('[data-scale]').forEach(button=&gt;{
+  const active=button.dataset.scale===scale;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+
+function updatePresetButtons(name){
+ document.querySelectorAll('[data-preset]').forEach(button=&gt;{
+  button.classList.toggle('active',button.dataset.preset===name);
+ });
+}
+
+function applyPreset(name){
+ const p=presets[name];
+ controls.wh.value=p.wh;
+ controls.wx.value=p.wx;
+ controls.bias.value=p.b;
+ pattern=p.pattern;
+ updatePatternButtons();
+ updatePresetButtons(name);
+ render();
+}
+
+function reset(){
+ controls.wh.value=.9;
+ controls.wx.value=1;
+ controls.bias.value=0;
+ controls.forget.value=.9;
+ pattern='pulse';
+ scale='linear';
+ updatePatternButtons();
+ updateScaleButtons();
+ updatePresetButtons('initial');
+ render();
+}
+
+/* EVENTOS DE CONTROLES */
+
+Object.keys(controls).forEach(key=&gt;{
+ controls[key].addEventListener('input',()=&gt;{
+  updatePresetButtons('');
+  render();
+ });
+});
+
+document.querySelectorAll('[data-preset]').forEach(button=&gt;{
+ button.addEventListener('click',()=&gt;{
+  applyPreset(button.dataset.preset);
+ });
+});
+
+document.querySelectorAll('[data-pattern]').forEach(button=&gt;{
+ button.addEventListener('click',()=&gt;{
+  pattern=button.dataset.pattern;
+  updatePatternButtons();
+  updatePresetButtons('');
+  render();
+ });
+});
+
+document.querySelectorAll('[data-scale]').forEach(button=&gt;{
+ button.addEventListener('click',()=&gt;{
+  scale=button.dataset.scale;
+  updateScaleButtons();
+  render();
+ });
+});
+
+/* NAVEGACIÓN */
+
+const steps=[
+ $('parameters'),
+ $('statePanel'),
+ $('sensitivityPanel')
+];
+
+const navButtons=Array.from(document.querySelectorAll('[data-step]'));
+
+function updateNavigation(){
+ $('previous').disabled=currentStep===0;
+ $('next').disabled=currentStep===2;
+
+ navButtons.forEach((button,index)=&gt;{
+  if(index===currentStep){
+   button.setAttribute('aria-current','step');
+  }else{
+   button.removeAttribute('aria-current');
+  }
+ });
+}
+
+function goToStep(index){
+ currentStep=Math.max(0,Math.min(2,index));
+ updateNavigation();
+ window.scrollTo({
+  top:Math.max(0,steps[currentStep].offsetTop-8),
+  behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
+ });
+}
+
+navButtons.forEach(button=&gt;{
+ button.addEventListener('click',()=&gt;{
+  goToStep(Number(button.dataset.step));
+ });
+});
+
+$('previous').addEventListener('click',()=&gt;goToStep(currentStep-1));
+$('next').addEventListener('click',()=&gt;goToStep(currentStep+1));
+$('reset').addEventListener('click',()=&gt;{
+ reset();
+ goToStep(0);
+});
+
+/* AUTOCOMPROBACIÓN */
+
+function closeEnough(a,b){
+ return Math.abs(a-b)&lt;1e-3;
+}
+
+function selfTest(){
+ const tests=[
+ {
+  name:'Valores iniciales',
+  wx:1,wh:.9,pattern:'pulse',
+  h:[.7616,.5950,.4896,.4142,.3564,.3102,.2721,.2401],
+  S:[1,.5813,.3978,.2966,.2330,.1895,.1580,.1340]
+ },
+ {
+  name:'Memoria corta',
+  wx:1,wh:.5,pattern:'pulse',
+  h:[.7616,.3634,.1797,.0896,.0448,.0224,.0112,.0056],
+  S:[1,.4340,.2100,.1041,.0520,.0260,.0130,.0065]
+ },
+ {
+  name:'Crece y se satura',
+  wx:.2,wh:1.5,pattern:'pulse',
+  h:[.1974,.2877,.4066,.5441,.6730,.7655,.8172,.8414],
+  S:[1,1.3758,1.7225,1.8189,1.4928,.9270,.4619,.2024]
+ },
+ {
+  name:'Signo alterno',
+  wx:1,wh:-.9,pattern:'pulse',
+  h:[.7616,-.5950,.4896,-.4142,.3564,-.3102,.2721,-.2401],
+  S:[1,-.5813,.3978,-.2966,.2330,-.1895,.1580,-.1340]
+ },
+ {
+  name:'Entrada constante',
+  wx:1,wh:.9,pattern:'constant',
+  h:[.7616,.9336,.9508,.9523,.9524,.9524,.9524,.9524],
+  S:[1,.1156,.0100,.0008,.0001,0,0,0]
+ }
+ ];
+
+ tests.forEach(test=&gt;{
+  const calculated=calculate({
+   wx:test.wx,
+   wh:test.wh,
+   b:0,
+   forget:.9,
+   pattern:test.pattern
+  });
+
+  calculated.h.forEach((v,i)=&gt;{
+   console.assert(
+    closeEnough(v,test.h[i]),
+    test.name+' · h['+(i+1)+']',
+    v,test.h[i]
+   );
+  });
+
+  calculated.S.forEach((v,i)=&gt;{
+   console.assert(
+    closeEnough(v,test.S[i]),
+    test.name+' · S['+(i+1)+']',
+    v,test.S[i]
+   );
+  });
+ });
+
+ const lstmTests=[
+  {f:.9,values:[1,.9,.81,.729,.6561,.5905,.5314,.4783]},
+  {f:.5,values:[1,.5,.25,.125,.0625,.0313,.0156,.0078]}
+ ];
+
+ lstmTests.forEach(test=&gt;{
+  test.values.forEach((expected,i)=&gt;{
+   const actual=Math.pow(test.f,i);
+   console.assert(
+    closeEnough(actual,expected),
+    'LSTM f='+test.f+' · R['+(i+1)+']',
+    actual,expected
+   );
+  });
+ });
+}
+
+/* INICIALIZACIÓN */
+
+selfTest();
+reset();
+updateNavigation();
+
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:1500px;border:none;display:block;" title="Por qué una RNN simple olvida"></iframe>
+</div>
+<p>La <span class="gt">LSTM<span class="tt">Long Short-Term Memory (memoria larga a corto plazo). Red recurrente con una celda de memoria y puertas que deciden qué se conserva, qué se escribe y qué se muestra.</span></span> (Hochreiter y Schmidhuber, 1997) ataca ese problema con una celda de memoria aparte, <code>c</code>, que se actualiza <em>sumando</em> en lugar de reescribirse entera. Tres <span class="gt">puertas<span class="tt">Valores entre 0 y 1, calculados a partir de la entrada y del estado anterior, que multiplican a otra cantidad para dejar pasar más o menos de ella.</span></span> regulan la celda: la de olvido decide cuánto del pasado se conserva, la de entrada cuánto de lo nuevo se escribe y la de salida cuánto de la memoria se muestra hacia fuera. La puerta de olvido no estaba en la versión de 1997: la añadieron Gers, Schmidhuber y Cummins (2000). La <span class="gt">GRU<span class="tt">Gated Recurrent Unit. Variante más simple de la LSTM, con dos puertas y sin celda de memoria separada.</span></span> (Cho et al., 2014) simplifica el esquema: dos puertas y ninguna celda aparte. El segundo ejemplo interactivo calcula una celda paso a paso.</p>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
+<div style="background:rgba(99,102,241,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(99,102,241,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">🎮 INTERACTIVO</span>
+<span style="font-size:.8rem;color:var(--muted)">Cambia los sesgos y observa cómo se conserva, se escribe y se lee la memoria</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;La celda LSTM, paso a paso&lt;/title&gt;
+&lt;style&gt;
+:root{
+ --bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;
+ --accent:#4f46e5;--accent-l:#eef2ff;--ok:#15803d;--ok-l:#dcfce7;
+ --bad:#b91c1c;--bad-l:#fee2e2;--border:#e2e8f0;
+ --c1:#2563eb;--c2:#c2410c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+ background:var(--bg);color:var(--text);line-height:1.5;
+ padding:14px;font-size:15px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{
+ outline:3px solid var(--accent);outline-offset:2px
+}
+.mono,.formula,.num{
+ font-family:'Cascadia Mono',Consolas,'Courier New',monospace;
+ font-variant-numeric:tabular-nums
+}
+header{margin-bottom:12px}
+h1{font-size:1.35rem;line-height:1.3;margin-bottom:4px}
+.subtitle{font-size:.87rem;color:var(--muted)}
+.panel{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:10px;padding:16px;margin-bottom:12px
+}
+.section-title{
+ font-size:.91rem;font-weight:700;margin-bottom:10px
+}
+.modebar,.steps,.actions,.quick{
+ display:flex;flex-wrap:wrap;gap:7px
+}
+.modebar{margin-bottom:12px}
+.tab,.stepbtn,.actionbtn,.quick button{
+ border:2px solid var(--border);background:white;color:var(--text);
+ border-radius:7px;padding:9px 13px;min-height:42px;
+ font-size:.86rem;font-weight:600;transition:background .15s,border-color .15s
+}
+.tab[aria-selected=&quot;true&quot;],.stepbtn[aria-current=&quot;step&quot;]{
+ background:var(--accent);border-color:var(--accent);color:white
+}
+.tab{flex:1}
+.controls{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 18px
+}
+.control{min-width:0}
+.control label{
+ display:block;font-size:.81rem;font-weight:600;margin-bottom:5px
+}
+.control .rangehead{
+ display:flex;justify-content:space-between;align-items:center;gap:6px
+}
+output{font-family:'Cascadia Mono',Consolas,monospace;color:var(--accent);font-size:.83rem}
+input[type=range]{width:100%;accent-color:var(--accent);display:block;min-height:30px}
+.control small{display:block;color:var(--muted);font-size:.72rem}
+.control.disabled{opacity:.35}
+.control.disabled input{pointer-events:none}
+.quick{margin-top:13px}
+.quick button{font-size:.77rem;padding:7px 10px;min-height:40px}
+.quick button:hover,.actionbtn:hover{border-color:var(--accent);background:var(--accent-l)}
+.quick-label{font-size:.77rem;color:var(--muted);font-weight:600;margin:13px 0 6px}
+.steps{margin-bottom:12px}
+.stepbtn{flex:1;min-width:110px;padding:8px 7px;font-size:.79rem}
+.diagram-wrap{
+ overflow-x:auto;overflow-y:hidden;border:1px solid var(--border);
+ border-radius:8px;background:#fff;margin-bottom:12px
+}
+svg.diagram{display:block;width:100%;min-width:590px;height:auto}
+svg text{font-family:'Segoe UI',system-ui,sans-serif;fill:var(--text)}
+svg .small{font-size:11px}
+svg .label{font-size:13px;font-weight:600}
+svg .value{font-size:13px;font-family:Consolas,monospace;font-weight:700}
+svg .node{fill:#fff;stroke:var(--border);stroke-width:1.5}
+svg .memory{stroke:var(--c1);fill:none;stroke-width:3}
+svg .write{stroke:var(--c2);fill:none;stroke-width:3}
+svg .result{stroke:var(--accent);fill:none;stroke-width:2.5}
+svg .past-fill{fill:var(--c1)}
+svg .new-fill{fill:var(--c2)}
+svg .result-fill{fill:var(--accent)}
+svg .muted-part{opacity:.35}
+svg .active-part{opacity:1}
+svg .arrow{stroke-width:1.7;fill:none}
+.formula{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:8px;padding:12px;margin-bottom:5px;
+ overflow-x:auto;white-space:nowrap;font-size:.83rem;line-height:1.85
+}
+.formula .blue{color:var(--c1);font-weight:700}
+.formula .orange{color:var(--c2);font-weight:700}
+.formula .purple{color:var(--accent);font-weight:700}
+.precision{font-size:.7rem;color:var(--muted);margin:0 0 10px 2px}
+.cards{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:8px;margin:12px 0
+}
+.card{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:8px;padding:10px;min-width:0
+}
+.card .tag{
+ font-size:.67rem;text-transform:uppercase;letter-spacing:.035em;
+ color:var(--muted);font-weight:700
+}
+.card .number{
+ font-size:1.23rem;font-weight:700;line-height:1.5;
+ font-family:'Cascadia Mono',Consolas,monospace;
+ overflow-wrap:anywhere
+}
+.card .detail{font-size:.7rem;color:var(--muted)}
+.info{
+ border-left:4px solid var(--accent);background:var(--accent-l);
+ border-radius:4px;padding:12px 14px;font-size:.86rem;margin-top:10px
+}
+.info.ok{border-color:var(--ok);background:var(--ok-l)}
+.info.bad{border-color:var(--bad);background:var(--bad-l)}
+.info p+p{margin-top:8px}
+.info strong{font-weight:700}
+.composition{margin:12px 0}
+.composition-title{font-size:.8rem;font-weight:700;margin-bottom:7px}
+.bar{
+ display:flex;width:100%;height:24px;border-radius:5px;
+ overflow:hidden;background:var(--bg);border:1px solid var(--border)
+}
+.barpart{height:100%;min-width:0;transition:width .15s}
+.barpart.past{background:var(--c1)}
+.barpart.new{background:var(--c2)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;font-size:.74rem}
+.legend span{display:flex;align-items:center;gap:5px}
+.swatch{width:12px;height:12px;border-radius:2px;display:inline-block}
+.actions{justify-content:space-between;margin-top:12px}
+.actionbtn{min-width:105px}
+.actionbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.actionbtn.primary:hover{background:#3730a3}
+.actionbtn:disabled{opacity:.4;cursor:not-allowed}
+details{
+ border:1px solid var(--border);border-radius:8px;
+ background:#fff;margin-top:10px;padding:10px 12px
+}
+summary{cursor:pointer;font-size:.83rem;font-weight:700;min-height:25px}
+details table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:.73rem}
+details p{font-size:.79rem;margin-top:8px}
+footer{
+ text-align:center;color:var(--muted);font-size:.74rem;
+ line-height:1.5;margin:13px 4px 2px
+}
+[hidden]{display:none!important}
+@media(max-width:650px){
+ body{padding:10px}
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:12px}
+ h1{font-size:1.2rem}
+}
+@media(max-width:390px){
+ .controls{grid-template-columns:1fr}
+ .stepbtn{min-width:calc(50% - 5px)}
+ .actions{gap:6px}
+ .actionbtn{flex:1;min-width:0;padding:8px 5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+ &lt;h1&gt;La celda LSTM, paso a paso&lt;/h1&gt;
+ &lt;p class=&quot;subtitle&quot;&gt;Cómo se conserva, se escribe y se lee la memoria en una unidad recurrente.&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;modebar&quot; role=&quot;tablist&quot; aria-label=&quot;Arquitectura recurrente&quot;&gt;
+ &lt;button class=&quot;tab&quot; id=&quot;tab-lstm&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;main-panel&quot;&gt;LSTM&lt;/button&gt;
+ &lt;button class=&quot;tab&quot; id=&quot;tab-gru&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;main-panel&quot;&gt;GRU&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;section class=&quot;panel&quot; aria-label=&quot;Controles de entrada y sesgos&quot;&gt;
+ &lt;div class=&quot;section-title&quot;&gt;Controles de entrada y sesgos&lt;/div&gt;
+ &lt;div class=&quot;controls&quot; id=&quot;controls&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+ &lt;div id=&quot;quick-area&quot;&gt;
+  &lt;div class=&quot;quick-label&quot;&gt;Ajustes rápidos · modifican únicamente el sesgo indicado&lt;/div&gt;
+  &lt;div class=&quot;quick&quot;&gt;
+   &lt;button type=&quot;button&quot; data-quick=&quot;remember&quot;&gt;Recordar todo&lt;/button&gt;
+   &lt;button type=&quot;button&quot; data-quick=&quot;forget&quot;&gt;Olvidar todo&lt;/button&gt;
+   &lt;button type=&quot;button&quot; data-quick=&quot;ignore&quot;&gt;Ignorar la entrada&lt;/button&gt;
+   &lt;button type=&quot;button&quot; data-quick=&quot;silence&quot;&gt;Silenciar la salida&lt;/button&gt;
+   &lt;button type=&quot;button&quot; data-quick=&quot;reset&quot;&gt;Valores iniciales&lt;/button&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div id=&quot;gru-note&quot; class=&quot;info&quot; hidden&gt;
+  &lt;strong&gt;Convención usada:&lt;/strong&gt; z pondera el estado anterior, y la puerta de reinicio se aplica al estado anterior antes de multiplicar por el peso, como en el artículo original de 2014. Algunas bibliotecas intercambian z y 1 − z, o aplican el reinicio después del producto; los resultados numéricos difieren.
+ &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;nav class=&quot;steps&quot; id=&quot;steps&quot; aria-label=&quot;Pasos de la explicación&quot;&gt;
+ &lt;button class=&quot;stepbtn&quot; data-step=&quot;0&quot; aria-current=&quot;step&quot;&gt;01 Las cuatro señales&lt;/button&gt;
+ &lt;button class=&quot;stepbtn&quot; data-step=&quot;1&quot;&gt;02 Olvidar y escribir&lt;/button&gt;
+ &lt;button class=&quot;stepbtn&quot; data-step=&quot;2&quot;&gt;03 Leer&lt;/button&gt;
+ &lt;button class=&quot;stepbtn&quot; data-step=&quot;3&quot;&gt;04 Resumen&lt;/button&gt;
+&lt;/nav&gt;
+
+&lt;main class=&quot;panel&quot; id=&quot;main-panel&quot; aria-live=&quot;polite&quot;&gt;
+ &lt;div class=&quot;section-title&quot; id=&quot;step-title&quot;&gt;01 · Las cuatro señales&lt;/div&gt;
+ &lt;div class=&quot;diagram-wrap&quot;&gt;
+  &lt;svg id=&quot;diagram&quot; class=&quot;diagram&quot; viewBox=&quot;0 0 720 300&quot; role=&quot;img&quot; aria-labelledby=&quot;svg-title svg-desc&quot;&gt;
+   &lt;title id=&quot;svg-title&quot;&gt;Diagrama de la celda&lt;/title&gt;
+   &lt;desc id=&quot;svg-desc&quot;&gt;Diagrama de la actualización de la memoria.&lt;/desc&gt;
+  &lt;/svg&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;section-title&quot;&gt;Cálculo del paso&lt;/div&gt;
+ &lt;div class=&quot;formula&quot; id=&quot;formula&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+ &lt;div class=&quot;precision&quot; id=&quot;precision&quot;&gt;&lt;/div&gt;
+ &lt;div class=&quot;cards&quot; id=&quot;cards&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+ &lt;div class=&quot;composition&quot; id=&quot;composition&quot;&gt;
+  &lt;div class=&quot;composition-title&quot;&gt;Composición de la memoria nueva&lt;/div&gt;
+  &lt;div class=&quot;bar&quot; role=&quot;img&quot; id=&quot;memory-bar&quot; aria-label=&quot;Composición de la memoria&quot;&gt;
+   &lt;div class=&quot;barpart past&quot; id=&quot;past-bar&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;barpart new&quot; id=&quot;new-bar&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;legend&quot;&gt;
+   &lt;span&gt;&lt;i class=&quot;swatch&quot; style=&quot;background:var(--c1)&quot;&gt;&lt;/i&gt;Pasado conservado: f · c₋₁&lt;/span&gt;
+   &lt;span&gt;&lt;i class=&quot;swatch&quot; style=&quot;background:var(--c2)&quot;&gt;&lt;/i&gt;Contenido escrito: i · g&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;precision&quot; id=&quot;bar-values&quot;&gt;&lt;/p&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;info&quot; id=&quot;explanation&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+ &lt;div id=&quot;historical&quot; class=&quot;info&quot; hidden&gt;
+  La puerta de olvido no estaba en la LSTM original de 1997; la añadieron Gers, Schmidhuber y Cummins en 2000. Casi todas las implementaciones actuales la incluyen.
+ &lt;/div&gt;
+ &lt;div class=&quot;actions&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;actionbtn&quot; id=&quot;prev&quot;&gt;← Anterior&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;actionbtn primary&quot; id=&quot;next&quot;&gt;Siguiente →&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;actionbtn&quot; id=&quot;restart&quot;&gt;↺ Reiniciar&lt;/button&gt;
+ &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;details&gt;
+ &lt;summary&gt;Pesos usados&lt;/summary&gt;
+ &lt;p&gt;Pesos fijos escritos a mano. No son entrenados ni editables.&lt;/p&gt;
+ &lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Puerta LSTM&lt;/th&gt;&lt;th&gt;Wₓ&lt;/th&gt;&lt;th&gt;Wₕ&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+   &lt;tr&gt;&lt;td&gt;f · olvido&lt;/td&gt;&lt;td&gt;0,6&lt;/td&gt;&lt;td&gt;0,5&lt;/td&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;td&gt;i · entrada&lt;/td&gt;&lt;td&gt;0,9&lt;/td&gt;&lt;td&gt;−0,3&lt;/td&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;td&gt;g · candidato&lt;/td&gt;&lt;td&gt;1,1&lt;/td&gt;&lt;td&gt;0,4&lt;/td&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;td&gt;o · salida&lt;/td&gt;&lt;td&gt;0,4&lt;/td&gt;&lt;td&gt;0,8&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+ &lt;/table&gt;
+ &lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Puerta GRU&lt;/th&gt;&lt;th&gt;Uₓ&lt;/th&gt;&lt;th&gt;Uₕ&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+   &lt;tr&gt;&lt;td&gt;z · actualización&lt;/td&gt;&lt;td&gt;0,7&lt;/td&gt;&lt;td&gt;0,5&lt;/td&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;td&gt;r · reinicio&lt;/td&gt;&lt;td&gt;0,5&lt;/td&gt;&lt;td&gt;0,9&lt;/td&gt;&lt;/tr&gt;
+   &lt;tr&gt;&lt;td&gt;n · candidato&lt;/td&gt;&lt;td&gt;1,0&lt;/td&gt;&lt;td&gt;0,6&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+ &lt;/table&gt;
+&lt;/details&gt;
+
+&lt;details&gt;
+ &lt;summary&gt;Referencias&lt;/summary&gt;
+ &lt;p&gt;Hochreiter, S. y Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8).&lt;/p&gt;
+ &lt;p&gt;Gers, F. A., Schmidhuber, J. y Cummins, F. (2000). Learning to Forget: Continual Prediction with LSTM. Neural Computation, 12(10).&lt;/p&gt;
+ &lt;p&gt;Cho, K. et al. (2014). Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation. EMNLP 2014.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;footer&gt;
+ Ejemplo numérico propio con una sola unidad y pesos fijos escritos a mano. Una LSTM real trabaja con vectores de cientos de dimensiones y matrices de pesos aprendidas con datos; aquí solo se enseña la mecánica de las puertas, no cómo se aprenden.
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function(){
+&quot;use strict&quot;;
+
+function f(n,d){
+ d=d===undefined?3:d;
+ let r=Math.round(n*Math.pow(10,d))/Math.pow(10,d);
+ if(Object.is(r,-0))r=0;
+ return String(r).replace('.',',').replace('-','−');
+}
+function par(n){return n&lt;0?'('+f(n)+')':f(n)}
+function sig(z){return 1/(1+Math.exp(-z))}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function near(a,b){return Math.abs(a-b)&lt;1e-3}
+
+const initial={
+ x:.8,h:.3,c0:.6,
+ bf:.2,bi:0,bg:-.1,bo:.1,
+ bz:0,br:.1,bn:-.1
+};
+let state=Object.assign({},initial);
+let mode=&quot;lstm&quot;;
+let step=0;
+
+const controlDefs=[
+ {key:&quot;x&quot;,label:&quot;x — entrada&quot;,min:-2,max:2,step:.05,mode:&quot;both&quot;},
+ {key:&quot;h&quot;,label:&quot;h₋₁ — estado oculto anterior&quot;,min:-1,max:1,step:.05,mode:&quot;both&quot;},
+ {key:&quot;c0&quot;,label:&quot;c₋₁ — memoria anterior&quot;,min:-2,max:2,step:.05,mode:&quot;lstm&quot;},
+ {key:&quot;bf&quot;,label:&quot;b_f — sesgo de olvido&quot;,min:-6,max:6,step:.1,mode:&quot;lstm&quot;},
+ {key:&quot;bi&quot;,label:&quot;b_i — sesgo de entrada&quot;,min:-6,max:6,step:.1,mode:&quot;lstm&quot;},
+ {key:&quot;bg&quot;,label:&quot;b_g — sesgo del candidato&quot;,min:-6,max:6,step:.1,mode:&quot;lstm&quot;},
+ {key:&quot;bo&quot;,label:&quot;b_o — sesgo de salida&quot;,min:-6,max:6,step:.1,mode:&quot;lstm&quot;},
+ {key:&quot;bz&quot;,label:&quot;b_z — sesgo de actualización&quot;,min:-6,max:6,step:.1,mode:&quot;gru&quot;},
+ {key:&quot;br&quot;,label:&quot;b_r — sesgo de reinicio&quot;,min:-6,max:6,step:.1,mode:&quot;gru&quot;},
+ {key:&quot;bn&quot;,label:&quot;b_n — sesgo del candidato&quot;,min:-6,max:6,step:.1,mode:&quot;gru&quot;}
+];
+
+const controls=document.getElementById(&quot;controls&quot;);
+const steps=document.getElementById(&quot;steps&quot;);
+const diagram=document.getElementById(&quot;diagram&quot;);
+
+function buildControls(){
+ controls.innerHTML=&quot;&quot;;
+ controlDefs.forEach(function(def){
+  const wrap=document.createElement(&quot;div&quot;);
+  wrap.className=&quot;control&quot;;
+  wrap.id=&quot;wrap-&quot;+def.key;
+  const label=document.createElement(&quot;label&quot;);
+  label.htmlFor=&quot;range-&quot;+def.key;
+  label.textContent=def.label;
+  const head=document.createElement(&quot;div&quot;);
+  head.className=&quot;rangehead&quot;;
+  const out=document.createElement(&quot;output&quot;);
+  out.id=&quot;out-&quot;+def.key;
+  out.htmlFor=&quot;range-&quot;+def.key;
+  out.textContent=f(state[def.key]);
+  const input=document.createElement(&quot;input&quot;);
+  input.type=&quot;range&quot;;
+  input.id=&quot;range-&quot;+def.key;
+  input.min=def.min;
+  input.max=def.max;
+  input.step=def.step;
+  input.value=state[def.key];
+  input.addEventListener(&quot;input&quot;,function(){
+   state[def.key]=Number(input.value);
+   out.textContent=f(state[def.key]);
+   render();
+  });
+  head.appendChild(out);
+  wrap.appendChild(label);
+  wrap.appendChild(head);
+  wrap.appendChild(input);
+  controls.appendChild(wrap);
+ });
+ updateControlVisibility();
+}
+function updateControlVisibility(){
+ controlDefs.forEach(function(def){
+  const active=def.mode===&quot;both&quot;||def.mode===mode;
+  const wrap=document.getElementById(&quot;wrap-&quot;+def.key);
+  wrap.hidden=!active;
+  wrap.classList.toggle(&quot;disabled&quot;,!active);
+ });
+ document.getElementById(&quot;quick-area&quot;).hidden=mode!==&quot;lstm&quot;;
+ document.getElementById(&quot;gru-note&quot;).hidden=mode!==&quot;gru&quot;;
+ document.getElementById(&quot;tab-lstm&quot;).setAttribute(&quot;aria-selected&quot;,mode===&quot;lstm&quot;?&quot;true&quot;:&quot;false&quot;);
+ document.getElementById(&quot;tab-gru&quot;).setAttribute(&quot;aria-selected&quot;,mode===&quot;gru&quot;?&quot;true&quot;:&quot;false&quot;);
+}
+function syncInputs(){
+ controlDefs.forEach(function(def){
+  const el=document.getElementById(&quot;range-&quot;+def.key);
+  const out=document.getElementById(&quot;out-&quot;+def.key);
+  el.value=state[def.key];
+  out.textContent=f(state[def.key]);
+ });
+}
+function lstm(){
+ const x=state.x,h=state.h,c0=state.c0;
+ const zf=.6*x+.5*h+state.bf;
+ const zi=.9*x-.3*h+state.bi;
+ const zg=1.1*x+.4*h+state.bg;
+ const zo=.4*x+.8*h+state.bo;
+ const ff=sig(zf),ii=sig(zi),gg=Math.tanh(zg),oo=sig(zo);
+ const old=ff*c0,added=ii*gg;
+ const c=old+added;
+ const tc=Math.tanh(c);
+ const hout=oo*tc;
+ return {zf:zf,zi:zi,zg:zg,zo:zo,f:ff,i:ii,g:gg,o:oo,old:old,added:added,c:c,tc:tc,h:hout};
+}
+function gru(){
+ const x=state.x,h=state.h;
+ const zz0=.7*x+.5*h+state.bz;
+ const rr0=.5*x+.9*h+state.br;
+ const z=sig(zz0),r=sig(rr0),rh=r*h;
+ const zn=1*x+.6*rh+state.bn;
+ const n=Math.tanh(zn);
+ const kept=z*h,added=(1-z)*n;
+ const hout=kept+added;
+ return {zz0:zz0,rr0:rr0,z:z,r:r,rh:rh,zn:zn,n:n,kept:kept,added:added,h:hout};
+}
+function setSteps(){
+ const names=mode===&quot;lstm&quot;?
+ [&quot;01 Las cuatro señales&quot;,&quot;02 Olvidar y escribir&quot;,&quot;03 Leer&quot;,&quot;04 Resumen&quot;]:
+ [&quot;01 Las dos puertas&quot;,&quot;02 Mezclar&quot;,&quot;03 Resultado&quot;,&quot;04 Resumen&quot;];
+ steps.innerHTML=&quot;&quot;;
+ names.forEach(function(name,i){
+  const b=document.createElement(&quot;button&quot;);
+  b.className=&quot;stepbtn&quot;;
+  b.type=&quot;button&quot;;
+  b.dataset.step=i;
+  b.textContent=name;
+  if(i===step)b.setAttribute(&quot;aria-current&quot;,&quot;step&quot;);
+  b.addEventListener(&quot;click&quot;,function(){step=i;render()});
+  steps.appendChild(b);
+ });
+}
+function card(label,value,detail){
+ return '&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;tag&quot;&gt;'+label+'&lt;/div&gt;&lt;div class=&quot;number&quot;&gt;'+f(value)+'&lt;/div&gt;&lt;div class=&quot;detail&quot;&gt;'+detail+'&lt;/div&gt;&lt;/div&gt;';
+}
+function setCards(items){
+ document.getElementById(&quot;cards&quot;).innerHTML=items.map(function(a){
+  return card(a[0],a[1],a[2]||&quot;&quot;);
+ }).join(&quot;&quot;);
+}
+function line(text){return '&lt;div&gt;'+text+'&lt;/div&gt;'}
+function formulaL(v){
+ const x=par(state.x),h=par(state.h);
+ if(step===0)return [
+  line('z&lt;sub&gt;f&lt;/sub&gt; = 0,6 · '+x+' + 0,5 · '+h+' + '+par(state.bf)+' = '+f(v.zf)),
+  line('z&lt;sub&gt;i&lt;/sub&gt; = 0,9 · '+x+' − 0,3 · '+h+' + '+par(state.bi)+' = '+f(v.zi)),
+  line('z&lt;sub&gt;g&lt;/sub&gt; = 1,1 · '+x+' + 0,4 · '+h+' + '+par(state.bg)+' = '+f(v.zg)),
+  line('z&lt;sub&gt;o&lt;/sub&gt; = 0,4 · '+x+' + 0,8 · '+h+' + '+par(state.bo)+' = '+f(v.zo)),
+  line('f = σ(z&lt;sub&gt;f&lt;/sub&gt;) = &lt;span class=&quot;blue&quot;&gt;'+f(v.f)+'&lt;/span&gt; · i = σ(z&lt;sub&gt;i&lt;/sub&gt;) = &lt;span class=&quot;orange&quot;&gt;'+f(v.i)+'&lt;/span&gt;'),
+  line('g = tanh(z&lt;sub&gt;g&lt;/sub&gt;) = &lt;span class=&quot;orange&quot;&gt;'+f(v.g)+'&lt;/span&gt; · o = σ(z&lt;sub&gt;o&lt;/sub&gt;) = &lt;span class=&quot;purple&quot;&gt;'+f(v.o)+'&lt;/span&gt;')
+ ].join(&quot;&quot;);
+ if(step===1)return [
+  line('&lt;span class=&quot;blue&quot;&gt;f · c₋₁&lt;/span&gt; = '+f(v.f)+' · '+par(state.c0)+' = '+f(v.old)),
+  line('&lt;span class=&quot;orange&quot;&gt;i · g&lt;/span&gt; = '+f(v.i)+' · '+par(v.g)+' = '+f(v.added)),
+  line('c = f · c₋₁ + i · g = '+f(v.old)+' + '+par(v.added)+' = &lt;span class=&quot;purple&quot;&gt;'+f(v.c)+'&lt;/span&gt;')
+ ].join(&quot;&quot;);
+ if(step===2)return [
+  line('tanh(c) = tanh('+par(v.c)+') = '+f(v.tc)),
+  line('h = o · tanh(c) = '+f(v.o)+' · '+par(v.tc)+' = &lt;span class=&quot;purple&quot;&gt;'+f(v.h)+'&lt;/span&gt;')
+ ].join(&quot;&quot;);
+ return line('c = f · c₋₁ + i · g = '+f(v.old)+' + '+par(v.added)+' = &lt;span class=&quot;purple&quot;&gt;'+f(v.c)+'&lt;/span&gt;')+
+ line('h = o · tanh(c) = '+f(v.o)+' · '+par(v.tc)+' = &lt;span class=&quot;purple&quot;&gt;'+f(v.h)+'&lt;/span&gt;');
+}
+function formulaG(v){
+ if(step===0)return [
+  line('z = σ(0,7 · '+par(state.x)+' + 0,5 · '+par(state.h)+' + '+par(state.bz)+') = &lt;span class=&quot;blue&quot;&gt;'+f(v.z)+'&lt;/span&gt;'),
+  line('r = σ(0,5 · '+par(state.x)+' + 0,9 · '+par(state.h)+' + '+par(state.br)+') = &lt;span class=&quot;orange&quot;&gt;'+f(v.r)+'&lt;/span&gt;'),
+  line('r · h₋₁ = '+f(v.r)+' · '+par(state.h)+' = '+f(v.rh))
+ ].join(&quot;&quot;);
+ if(step===1)return [
+  line('n = tanh(1,0 · x + 0,6 · (r · h₋₁) + b&lt;sub&gt;n&lt;/sub&gt;)'),
+  line('n = tanh('+f(state.x)+' + 0,6 · '+par(v.rh)+' + '+par(state.bn)+') = '+f(v.n)),
+  line('h = z · h₋₁ + (1 − z) · n'),
+  line('h = '+f(v.kept)+' + '+par(v.added)+' = &lt;span class=&quot;purple&quot;&gt;'+f(v.h)+'&lt;/span&gt;')
+ ].join(&quot;&quot;);
+ return line('h = z · h₋₁ + (1 − z) · n')+
+ line('h = '+f(v.z)+' · '+par(state.h)+' + '+f(1-v.z)+' · '+par(v.n))+
+ line('h = &lt;span class=&quot;purple&quot;&gt;'+f(v.h)+'&lt;/span&gt;');
+}
+function updatePrecision(){
+ const box=document.getElementById(&quot;precision&quot;);
+ box.textContent=&quot;Los cálculos usan la precisión completa; los valores mostrados se redondean a 3 decimales.&quot;;
+}
+function barUpdate(a,b){
+ const total=Math.abs(a)+Math.abs(b);
+ const pa=total===0?0:100*Math.abs(a)/total;
+ const pb=total===0?0:100*Math.abs(b)/total;
+ document.getElementById(&quot;past-bar&quot;).style.width=pa+&quot;%&quot;;
+ document.getElementById(&quot;new-bar&quot;).style.width=pb+&quot;%&quot;;
+ document.getElementById(&quot;memory-bar&quot;).setAttribute(&quot;aria-label&quot;,
+ &quot;Composición: pasado conservado &quot;+f(a)+&quot;, contenido escrito &quot;+f(b));
+ document.getElementById(&quot;bar-values&quot;).textContent=
+ &quot;Pasado conservado: &quot;+f(a)+&quot; · Contenido escrito: &quot;+f(b)+
+ &quot; · La barra representa la proporción de las magnitudes absolutas.&quot;;
+}
+function svgDefs(){
+ return '&lt;defs&gt;'+
+ '&lt;marker id=&quot;arrblue&quot; markerWidth=&quot;8&quot; markerHeight=&quot;8&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0 L6 3 L0 6&quot; fill=&quot;none&quot; stroke=&quot;#2563eb&quot; stroke-width=&quot;1.2&quot;/&gt;&lt;/marker&gt;'+
+ '&lt;marker id=&quot;arrorange&quot; markerWidth=&quot;8&quot; markerHeight=&quot;8&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0 L6 3 L0 6&quot; fill=&quot;none&quot; stroke=&quot;#c2410c&quot; stroke-width=&quot;1.2&quot;/&gt;&lt;/marker&gt;'+
+ '&lt;marker id=&quot;arrpurple&quot; markerWidth=&quot;8&quot; markerHeight=&quot;8&quot; refX=&quot;6&quot; refY=&quot;3&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0 L6 3 L0 6&quot; fill=&quot;none&quot; stroke=&quot;#4f46e5&quot; stroke-width=&quot;1.2&quot;/&gt;&lt;/marker&gt;'+
+ '&lt;/defs&gt;';
+}
+function gateBox(x,y,name,value,level,color,active){
+ const pct=clamp(level,0,1)*100;
+ return '&lt;g class=&quot;'+(active?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;'+
+ '&lt;rect class=&quot;node&quot; x=&quot;'+x+'&quot; y=&quot;'+y+'&quot; width=&quot;112&quot; height=&quot;72&quot; rx=&quot;7&quot;/&gt;'+
+ '&lt;text class=&quot;label&quot; x=&quot;'+(x+10)+'&quot; y=&quot;'+(y+18)+'&quot;&gt;'+name+'&lt;/text&gt;'+
+ '&lt;text class=&quot;value&quot; x=&quot;'+(x+10)+'&quot; y=&quot;'+(y+37)+'&quot;&gt;'+f(value)+'&lt;/text&gt;'+
+ '&lt;rect x=&quot;'+(x+10)+'&quot; y=&quot;'+(y+45)+'&quot; width=&quot;92&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;#e2e8f0&quot;/&gt;'+
+ '&lt;rect x=&quot;'+(x+10)+'&quot; y=&quot;'+(y+45)+'&quot; width=&quot;'+(92*pct/100)+'&quot; height=&quot;8&quot; rx=&quot;3&quot; fill=&quot;'+color+'&quot;/&gt;'+
+ '&lt;text class=&quot;small&quot; x=&quot;'+(x+10)+'&quot; y=&quot;'+(y+66)+'&quot;&gt;'+(name.charAt(0)===&quot;g&quot;?&quot;rango −1 a 1&quot;:&quot;rango 0 a 1&quot;)+'&lt;/text&gt;'+
+ '&lt;/g&gt;';
+}
+function renderLsvg(v){
+ const active=step;
+ let s=svgDefs();
+ s+='&lt;text x=&quot;360&quot; y=&quot;18&quot; class=&quot;label&quot; text-anchor=&quot;middle&quot;&gt;memoria de la celda&lt;/text&gt;';
+ s+='&lt;g class=&quot;'+(active===1||active===3?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;path d=&quot;M35 55 H235&quot; class=&quot;memory&quot; marker-end=&quot;url(#arrblue)&quot;/&gt;';
+ s+='&lt;text x=&quot;35&quot; y=&quot;43&quot; class=&quot;small&quot; fill=&quot;#2563eb&quot;&gt;c₋₁ = '+f(state.c0)+'&lt;/text&gt;';
+ s+='&lt;circle cx=&quot;250&quot; cy=&quot;55&quot; r=&quot;16&quot; fill=&quot;#fff&quot; stroke=&quot;#2563eb&quot; stroke-width=&quot;2&quot;/&gt;';
+ s+='&lt;text x=&quot;250&quot; y=&quot;60&quot; class=&quot;label&quot; text-anchor=&quot;middle&quot;&gt;×&lt;/text&gt;';
+ s+='&lt;text x=&quot;250&quot; y=&quot;34&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;f&lt;/text&gt;';
+ s+='&lt;path d=&quot;M266 55 H385&quot; class=&quot;memory&quot;/&gt;';
+ s+='&lt;circle cx=&quot;405&quot; cy=&quot;55&quot; r=&quot;16&quot; fill=&quot;#fff&quot; stroke=&quot;#4f46e5&quot; stroke-width=&quot;2&quot;/&gt;';
+ s+='&lt;text x=&quot;405&quot; y=&quot;60&quot; class=&quot;label&quot; text-anchor=&quot;middle&quot;&gt;+&lt;/text&gt;';
+ s+='&lt;text x=&quot;405&quot; y=&quot;34&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;suma&lt;/text&gt;';
+ s+='&lt;path d=&quot;M421 55 H665&quot; class=&quot;result&quot; marker-end=&quot;url(#arrpurple)&quot;/&gt;';
+ s+='&lt;text x=&quot;665&quot; y=&quot;43&quot; class=&quot;small&quot; text-anchor=&quot;end&quot;&gt;c = '+f(v.c)+'&lt;/text&gt;';
+ s+='&lt;/g&gt;';
+ s+='&lt;g class=&quot;'+(active===0?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;5&quot; y=&quot;105&quot; width=&quot;63&quot; height=&quot;32&quot; rx=&quot;6&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;36&quot; y=&quot;126&quot; text-anchor=&quot;middle&quot;&gt;x = '+f(state.x)+'&lt;/text&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;5&quot; y=&quot;150&quot; width=&quot;63&quot; height=&quot;32&quot; rx=&quot;6&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;36&quot; y=&quot;171&quot; text-anchor=&quot;middle&quot;&gt;h₋₁ = '+f(state.h)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M68 121 L105 121 M68 166 L105 166&quot; stroke=&quot;#64748b&quot; fill=&quot;none&quot;/&gt;';
+ s+='&lt;/g&gt;';
+ s+=gateBox(105,100,&quot;f · olvido&quot;,v.f,v.f,&quot;#2563eb&quot;,active===0||active===1||active===3);
+ s+=gateBox(245,100,&quot;i · entrada&quot;,v.i,v.i,&quot;#c2410c&quot;,active===0||active===1||active===3);
+ s+=gateBox(385,100,&quot;g · candidato&quot;,v.g,(v.g+1)/2,&quot;#c2410c&quot;,active===0||active===1||active===3);
+ s+=gateBox(525,100,&quot;o · salida&quot;,v.o,v.o,&quot;#4f46e5&quot;,active===0||active===2||active===3);
+ s+='&lt;g class=&quot;'+(active===1?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;path d=&quot;M301 172 V200 H371 V88 H405 V72&quot; class=&quot;write&quot; marker-end=&quot;url(#arrorange)&quot;/&gt;';
+ s+='&lt;text x=&quot;349&quot; y=&quot;194&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;i · g = '+f(v.added)+'&lt;/text&gt;';
+ s+='&lt;text x=&quot;250&quot; y=&quot;86&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;f · c₋₁ = '+f(v.old)+'&lt;/text&gt;';
+ s+='&lt;/g&gt;';
+ s+='&lt;g class=&quot;'+(active===2?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;path d=&quot;M665 55 V218 H595&quot; class=&quot;result&quot; marker-end=&quot;url(#arrpurple)&quot;/&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;475&quot; y=&quot;202&quot; width=&quot;120&quot; height=&quot;34&quot; rx=&quot;6&quot;/&gt;';
+ s+='&lt;text class=&quot;label&quot; x=&quot;535&quot; y=&quot;224&quot; text-anchor=&quot;middle&quot;&gt;tanh(c) = '+f(v.tc)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M595 219 H625&quot; class=&quot;result&quot;/&gt;&lt;circle cx=&quot;638&quot; cy=&quot;219&quot; r=&quot;13&quot; fill=&quot;#fff&quot; stroke=&quot;#4f46e5&quot; stroke-width=&quot;2&quot;/&gt;';
+ s+='&lt;text class=&quot;label&quot; x=&quot;638&quot; y=&quot;224&quot; text-anchor=&quot;middle&quot;&gt;×&lt;/text&gt;';
+ s+='&lt;path d=&quot;M651 219 H690&quot; class=&quot;result&quot; marker-end=&quot;url(#arrpurple)&quot;/&gt;';
+ s+='&lt;text x=&quot;690&quot; y=&quot;207&quot; class=&quot;small&quot; text-anchor=&quot;end&quot;&gt;h = '+f(v.h)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M581 172 V190 H638 V206&quot; class=&quot;result&quot;/&gt;';
+ s+='&lt;text x=&quot;560&quot; y=&quot;184&quot; class=&quot;small&quot;&gt;o = '+f(v.o)+'&lt;/text&gt;';
+ s+='&lt;/g&gt;';
+ s+='&lt;text x=&quot;360&quot; y=&quot;276&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;Azul: pasado · Naranja: contenido nuevo · Violeta: resultado&lt;/text&gt;';
+ return s;
+}
+function renderGsvg(v){
+ const active=step;
+ let s=svgDefs();
+ s+='&lt;text x=&quot;360&quot; y=&quot;19&quot; class=&quot;label&quot; text-anchor=&quot;middle&quot;&gt;mezcla del estado oculto&lt;/text&gt;';
+ s+='&lt;g class=&quot;'+(active===0||active===1||active===3?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;10&quot; y=&quot;80&quot; width=&quot;100&quot; height=&quot;38&quot; rx=&quot;6&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;60&quot; y=&quot;104&quot; text-anchor=&quot;middle&quot;&gt;h₋₁ = '+f(state.h)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M110 99 H185&quot; class=&quot;memory&quot; marker-end=&quot;url(#arrblue)&quot;/&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;185&quot; y=&quot;78&quot; width=&quot;90&quot; height=&quot;42&quot; rx=&quot;7&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;230&quot; y=&quot;96&quot; text-anchor=&quot;middle&quot;&gt;× z&lt;/text&gt;&lt;text class=&quot;small&quot; x=&quot;230&quot; y=&quot;111&quot; text-anchor=&quot;middle&quot;&gt;'+f(v.z)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M275 99 H465&quot; class=&quot;memory&quot; marker-end=&quot;url(#arrblue)&quot;/&gt;';
+ s+='&lt;text x=&quot;370&quot; y=&quot;86&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;z · h₋₁ = '+f(v.kept)+'&lt;/text&gt;';
+ s+='&lt;/g&gt;';
+ s+='&lt;g class=&quot;'+(active===0||active===1?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;10&quot; y=&quot;165&quot; width=&quot;100&quot; height=&quot;35&quot; rx=&quot;6&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;60&quot; y=&quot;187&quot; text-anchor=&quot;middle&quot;&gt;r = '+f(v.r)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M110 182 H165 V135&quot; class=&quot;write&quot;/&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;165&quot; y=&quot;120&quot; width=&quot;115&quot; height=&quot;42&quot; rx=&quot;7&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;222&quot; y=&quot;138&quot; text-anchor=&quot;middle&quot;&gt;r · h₋₁&lt;/text&gt;&lt;text class=&quot;small&quot; x=&quot;222&quot; y=&quot;153&quot; text-anchor=&quot;middle&quot;&gt;'+f(v.rh)+'&lt;/text&gt;';
+ s+='&lt;path d=&quot;M280 141 H335 V182 H390&quot; class=&quot;write&quot; marker-end=&quot;url(#arrorange)&quot;/&gt;';
+ s+='&lt;rect class=&quot;node&quot; x=&quot;390&quot; y=&quot;164&quot; width=&quot;100&quot; height=&quot;38&quot; rx=&quot;6&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;440&quot; y=&quot;180&quot; text-anchor=&quot;middle&quot;&gt;n = '+f(v.n)+'&lt;/text&gt;&lt;text class=&quot;small&quot; x=&quot;440&quot; y=&quot;194&quot; text-anchor=&quot;middle&quot;&gt;candidato&lt;/text&gt;';
+ s+='&lt;path d=&quot;M490 183 H510 V125&quot; class=&quot;write&quot; marker-end=&quot;url(#arrorange)&quot;/&gt;';
+ s+='&lt;text x=&quot;330&quot; y=&quot;211&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;r decide qué parte del pasado ve n&lt;/text&gt;';
+ s+='&lt;/g&gt;';
+ s+='&lt;g class=&quot;'+(active===1||active===2||active===3?&quot;active-part&quot;:&quot;muted-part&quot;)+'&quot;&gt;';
+ s+='&lt;circle cx=&quot;530&quot; cy=&quot;99&quot; r=&quot;19&quot; fill=&quot;#fff&quot; stroke=&quot;#4f46e5&quot; stroke-width=&quot;2&quot;/&gt;&lt;text class=&quot;label&quot; x=&quot;530&quot; y=&quot;104&quot; text-anchor=&quot;middle&quot;&gt;+&lt;/text&gt;';
+ s+='&lt;path d=&quot;M465 99 H511 M510 125 V99 H511&quot; class=&quot;result&quot;/&gt;';
+ s+='&lt;path d=&quot;M490 183 H530 V118&quot; class=&quot;write&quot;/&gt;';
+ s+='&lt;path d=&quot;M549 99 H670&quot; class=&quot;result&quot; marker-end=&quot;url(#arrpurple)&quot;/&gt;';
+ s+='&lt;text x=&quot;670&quot; y=&quot;85&quot; class=&quot;small&quot; text-anchor=&quot;end&quot;&gt;h = '+f(v.h)+'&lt;/text&gt;';
+ s+='&lt;text x=&quot;530&quot; y=&quot;145&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;h = z·h₋₁ + (1−z)·n&lt;/text&gt;';
+ s+='&lt;/g&gt;';
+ s+='&lt;text x=&quot;360&quot; y=&quot;260&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;Azul: estado anterior · Naranja: candidato · Violeta: estado nuevo&lt;/text&gt;';
+ s+='&lt;text x=&quot;360&quot; y=&quot;280&quot; class=&quot;small&quot; text-anchor=&quot;middle&quot;&gt;La GRU no mantiene una memoria de celda c separada.&lt;/text&gt;';
+ return s;
+}
+function updateSvg(v){
+ const content=mode===&quot;lstm&quot;?renderLsvg(v):renderGsvg(v);
+ diagram.innerHTML=svgDefs()+
+ '&lt;title id=&quot;svg-title&quot;&gt;'+(mode===&quot;lstm&quot;?&quot;Celda LSTM&quot;:&quot;Unidad GRU&quot;)+' · paso '+(step+1)+'&lt;/title&gt;'+
+ '&lt;desc id=&quot;svg-desc&quot;&gt;'+(mode===&quot;lstm&quot;?
+ &quot;Entrada &quot;+f(state.x)+&quot;, estado anterior &quot;+f(state.h)+&quot;, memoria anterior &quot;+f(state.c0)+&quot;. Puertas f &quot;+f(v.f)+&quot;, i &quot;+f(v.i)+&quot;, g &quot;+f(v.g)+&quot;, o &quot;+f(v.o)+&quot;. Memoria nueva &quot;+f(v.c)+&quot; y salida &quot;+f(v.h)+&quot;.&quot;:
+ &quot;Entrada &quot;+f(state.x)+&quot;, estado anterior &quot;+f(state.h)+&quot;. Puerta z &quot;+f(v.z)+&quot;, puerta r &quot;+f(v.r)+&quot;, candidato n &quot;+f(v.n)+&quot;, estado nuevo &quot;+f(v.h)+&quot;. No existe memoria de celda separada.&quot;)+
+ '&lt;/desc&gt;'+content;
+}
+function render(){
+ updateControlVisibility();
+ setSteps();
+ const v=mode===&quot;lstm&quot;?lstm():gru();
+ const title=mode===&quot;lstm&quot;?
+ [&quot;01 · Las cuatro señales&quot;,&quot;02 · Olvidar y escribir&quot;,&quot;03 · Leer&quot;,&quot;04 · Resumen&quot;]:
+ [&quot;01 · Las dos puertas&quot;,&quot;02 · Mezclar&quot;,&quot;03 · Resultado&quot;,&quot;04 · Resumen&quot;];
+ document.getElementById(&quot;step-title&quot;).textContent=title[step];
+ const historical=document.getElementById(&quot;historical&quot;);
+ historical.hidden=!(mode===&quot;lstm&quot;&amp;&amp;step===1);
+ const composition=document.getElementById(&quot;composition&quot;);
+ if(mode===&quot;lstm&quot;){
+  document.getElementById(&quot;formula&quot;).innerHTML=formulaL(v);
+  document.getElementById(&quot;precision&quot;).textContent=&quot;Los cálculos usan la precisión completa; los valores se muestran redondeados a 3 decimales.&quot;;
+  if(step===0)setCards([[&quot;z_f&quot;,v.zf,&quot;preactivación&quot;],[&quot;z_i&quot;,v.zi,&quot;preactivación&quot;],[&quot;z_g&quot;,v.zg,&quot;preactivación&quot;],[&quot;z_o&quot;,v.zo,&quot;preactivación&quot;]]);
+  if(step===1)setCards([[&quot;Pasado&quot;,v.old,&quot;f · c₋₁&quot;],[&quot;Nuevo&quot;,v.added,&quot;i · g&quot;],[&quot;f&quot;,v.f,&quot;puerta de olvido&quot;],[&quot;c&quot;,v.c,&quot;memoria nueva&quot;]]);
+  if(step===2)setCards([[&quot;c&quot;,v.c,&quot;memoria nueva&quot;],[&quot;tanh(c)&quot;,v.tc,&quot;memoria comprimida&quot;],[&quot;o&quot;,v.o,&quot;puerta de salida&quot;],[&quot;h&quot;,v.h,&quot;salida&quot;]]);
+  if(step===3)setCards([[&quot;c₋₁&quot;,state.c0,&quot;memoria anterior&quot;],[&quot;c&quot;,v.c,&quot;memoria nueva&quot;],[&quot;h&quot;,v.h,&quot;salida&quot;],[&quot;f&quot;,v.f,&quot;puerta de olvido&quot;]]);
+  composition.hidden=false;
+  barUpdate(v.old,v.added);
+  updateSvg(v);
+  const texts=[
+   &quot;Con la misma entrada, la celda calcula cuatro señales. Tres son puertas (valores entre 0 y 1): f decide cuánto del pasado se conserva, i cuánto de lo nuevo se escribe y o cuánto de la memoria se muestra hacia fuera. La cuarta, g, es el contenido candidato (entre −1 y 1). Cada señal usa sus propios pesos.&quot;,
+   &quot;La memoria nueva suma dos términos: lo que se conserva del pasado (f·c₋₁, en azul) y lo que se escribe ahora (i·g, en naranja). Si f está cerca de 1 y i cerca de 0, la memoria casi no cambia; si f está cerca de 0, se borra el pasado. Prueba los ajustes rápidos «Recordar todo» y «Olvidar todo» y mira cómo cambia la barra de composición.&quot;,
+   &quot;La celda no muestra su memoria entera: la comprime con tanh (para dejarla entre −1 y 1) y la puerta o decide cuánta sale. Esa salida es h, que es lo que ve el resto de la red y lo que entra en el paso siguiente. Con «Silenciar la salida» la memoria puede seguir intacta mientras h es casi cero.&quot;,
+   &quot;Con estos valores, la memoria pasa de &quot;+f(state.c0)+&quot; a &quot;+f(v.c)+&quot; y la salida es &quot;+f(v.h)+&quot;. Dos de las ideas de la LSTM son visibles aquí: la memoria se actualiza sumando, no sobrescribiendo, y es la puerta de olvido la que decide si el pasado dura.&quot;
+  ];
+  document.getElementById(&quot;explanation&quot;).textContent=texts[step];
+ }else{
+  document.getElementById(&quot;formula&quot;).innerHTML=formulaG(v);
+  document.getElementById(&quot;precision&quot;).textContent=&quot;Los cálculos usan la precisión completa; los valores se muestran redondeados a 3 decimales.&quot;;
+  if(step===0)setCards([[&quot;z&quot;,v.z,&quot;actualización&quot;],[&quot;r&quot;,v.r,&quot;reinicio&quot;],[&quot;r · h₋₁&quot;,v.rh,&quot;estado filtrado&quot;],[&quot;h₋₁&quot;,state.h,&quot;estado anterior&quot;]]);
+  if(step===1)setCards([[&quot;z&quot;,v.z,&quot;peso del pasado&quot;],[&quot;1 − z&quot;,1-v.z,&quot;peso del candidato&quot;],[&quot;n&quot;,v.n,&quot;candidato&quot;],[&quot;h&quot;,v.h,&quot;mezcla&quot;]]);
+  if(step===2)setCards([[&quot;Estado anterior&quot;,state.h,&quot;h₋₁&quot;],[&quot;Candidato&quot;,v.n,&quot;n&quot;],[&quot;z&quot;,v.z,&quot;puerta de actualización&quot;],[&quot;h&quot;,v.h,&quot;estado nuevo&quot;]]);
+  if(step===3)setCards([[&quot;h₋₁&quot;,state.h,&quot;estado anterior&quot;],[&quot;z&quot;,v.z,&quot;puerta de actualización&quot;],[&quot;n&quot;,v.n,&quot;candidato&quot;],[&quot;h&quot;,v.h,&quot;estado nuevo&quot;]]);
+  composition.hidden=true;
+  updateSvg(v);
+  const texts=[
+   &quot;La GRU usa dos puertas en lugar de tres. La puerta de actualización z decide cuánto del estado anterior se conserva; la de reinicio r decide cuánto de ese estado anterior ve el candidato n.&quot;,
+   &quot;El estado nuevo es una media ponderada entre el estado anterior (peso z) y el candidato n (peso 1 − z). Es una sola mezcla, a diferencia de la LSTM, que lleva una memoria aparte.&quot;,
+   &quot;El candidato n se combina con el estado anterior mediante la puerta z. El resultado es el nuevo estado oculto h, que puede utilizarse en el paso siguiente.&quot;,
+   &quot;Con estos valores, el estado anterior &quot;+f(state.h)+&quot; se combina con el candidato &quot;+f(v.n)+&quot;. El nuevo estado es &quot;+f(v.h)+&quot;. La GRU realiza esta actualización sin una memoria de celda separada.&quot;
+  ];
+  document.getElementById(&quot;explanation&quot;).textContent=texts[step];
+ }
+ document.getElementById(&quot;prev&quot;).disabled=step===0;
+ document.getElementById(&quot;next&quot;).disabled=step===3;
+}
+function reset(){
+ state=Object.assign({},initial);
+ step=0;
+ syncInputs();
+ render();
+}
+document.getElementById(&quot;tab-lstm&quot;).addEventListener(&quot;click&quot;,function(){
+ mode=&quot;lstm&quot;;step=0;render();
+});
+document.getElementById(&quot;tab-gru&quot;).addEventListener(&quot;click&quot;,function(){
+ mode=&quot;gru&quot;;step=0;render();
+});
+document.getElementById(&quot;prev&quot;).addEventListener(&quot;click&quot;,function(){
+ if(step&gt;0){step--;render()}
+});
+document.getElementById(&quot;next&quot;).addEventListener(&quot;click&quot;,function(){
+ if(step&lt;3){step++;render()}
+});
+document.getElementById(&quot;restart&quot;).addEventListener(&quot;click&quot;,reset);
+document.querySelectorAll(&quot;[data-quick]&quot;).forEach(function(btn){
+ btn.addEventListener(&quot;click&quot;,function(){
+  const q=btn.dataset.quick;
+  if(q===&quot;remember&quot;)state.bf=6;
+  if(q===&quot;forget&quot;)state.bf=-6;
+  if(q===&quot;ignore&quot;)state.bi=-6;
+  if(q===&quot;silence&quot;)state.bo=-6;
+  if(q===&quot;reset&quot;){reset();return}
+  syncInputs();
+  render();
+ });
+});
+
+function selfTest(){
+ const saved=Object.assign({},state);
+ state=Object.assign({},initial);
+ let v=lstm();
+ console.assert(near(v.zf,.83)&amp;&amp;near(v.zi,.63)&amp;&amp;near(v.zg,.9)&amp;&amp;near(v.zo,.66),&quot;LSTM: preactivaciones iniciales&quot;);
+ console.assert(near(v.f,.6964)&amp;&amp;near(v.i,.6525)&amp;&amp;near(v.g,.7163)&amp;&amp;near(v.o,.6593),&quot;LSTM: puertas iniciales&quot;);
+ console.assert(near(v.c,.8852)&amp;&amp;near(v.h,.4674),&quot;LSTM: memoria y salida iniciales&quot;);
+ state.bf=-6;v=lstm();
+ console.assert(near(v.f,.0046)&amp;&amp;near(v.c,.4702)&amp;&amp;near(v.h,.2890),&quot;LSTM: olvido&quot;);
+ state.bf=6;v=lstm();
+ console.assert(near(v.f,.9987)&amp;&amp;near(v.c,1.0666)&amp;&amp;near(v.h,.5196),&quot;LSTM: recordar&quot;);
+ state=Object.assign({},initial,{x:0,h:0,c0:0});
+ v=lstm();
+ console.assert(near(v.f,.5498)&amp;&amp;near(v.i,.5)&amp;&amp;near(v.g,-.0997)&amp;&amp;near(v.o,.525),&quot;LSTM: entradas nulas, puertas&quot;);
+ console.assert(near(v.c,-.0498)&amp;&amp;near(v.h,-.0261),&quot;LSTM: entradas nulas, estados&quot;);
+ state=Object.assign({},initial);
+ v=gru();
+ console.assert(near(v.z,.6704)&amp;&amp;near(v.r,.6835)&amp;&amp;near(v.rh,.2051),&quot;GRU: puertas y reinicio&quot;);
+ console.assert(near(v.n,.6767)&amp;&amp;near(v.h,.4242),&quot;GRU: candidato y estado&quot;);
+ state=saved;
+}
+buildControls();
+selfTest();
+render();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" style="width:100%;height:1500px;border:none;display:block;" title="La celda LSTM, paso a paso"></iframe>
+</div>
+<div class="nota" id="s013b-recurrentes-2026-12"><strong>🔎 Matiz (2026-12) · Qué enseñan estos ejemplos y qué no</strong> Los dos son ejemplos numéricos propios, con una sola unidad y pesos escritos a mano: muestran la mecánica, no el comportamiento de redes entrenadas, que trabajan con vectores de cientos de dimensiones y pesos aprendidos con datos. La línea azul del primer ejemplo es una aproximación didáctica: sigue solo la ruta directa de la memoria de la LSTM (∂cₜ/∂cₜ₋₁ = fₜ) e ignora las demás, y una puerta real no es constante. Que la puerta de olvido esté cerca de 1 ayuda a conservar la señal, pero no garantiza que la red aprenda dependencias largas. En la GRU hay dos convenciones y las bibliotecas no coinciden (qué puerta pondera el estado anterior, y si el reinicio se aplica antes o después del producto por el peso); el ejemplo usa la del artículo de 2014. Por qué el Transformer terminó desplazándolas en lenguaje: su artículo de 2017 lo presenta como un modelo basado solo en atención, sin recurrencia ni convoluciones, más paralelizable y con un entrenamiento mucho más corto que los anteriores (Vaswani et al., 2017); eso es lo que dicen sus autores, no una comparación hecha aquí.</div>
 <h3 id="s014">0.1.4 La arquitectura Transformer</h3>
 <p>En 2017, Google publicó "Attention Is All You Need" e introdujo la arquitectura <span class="gt">Transformer<span class="tt">Arquitectura de red neuronal basada en el mecanismo de atención (Vaswani et al., 2017). Fundamento de todos los LLM modernos.</span></span>. Esta arquitectura se basa en el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span>, que permite al modelo procesar todas las palabras de un texto simultáneamente y ponderar la influencia de cada una sobre las demás. La arquitectura Transformer, combinada con el entrenamiento a gran escala, es la base de todos los modelos de lenguaje modernos: GPT, Claude, Gemini, Llama y muchos otros.</p>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
