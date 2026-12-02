@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v174 — 2 diciembre 2026 · §0.1.4: tabla de familias de redes previas al Transformer
+
+- Tabla nueva al final de §0.1.4 (MLP, CNN, RNN/LSTM/GRU, autoencoder, GAN, Transformer): idea central, qué aprovecha, usos típicos y límite principal, con enlaces a §0.1.3b y §0.1.5.
+- Nota `s014-familias-2026-12`: la tabla es una simplificación de las versiones clásicas; las familias conviven y existen variantes que difuminan los límites.
+- Fuentes: Goodfellow et al. (2014) para las GAN; Vaswani et al. (2017) para el Transformer; el resto son descripciones de conocimiento general, sin cifras ni fechas no verificadas. Los artículos originales no se releyeron para esta tabla.
+- Origen: decisión del autor sobre CI-AR-1 (opcional). Versión v173 → v174; copia de la v173 en `archivo/`.
+
 ## v173 — 2 diciembre 2026 · §0.1.3b: redes recurrentes (RNN, LSTM y GRU) con dos ejemplos interactivos
 
 - Subsección nueva `s013b` (§0.1.3b, antes de 0.1.4): qué es una RNN, por qué olvida (gradiente que se desvanece o crece), qué añade la LSTM (celda de memoria y puertas) y qué simplifica la GRU. Entrada nueva en el índice.

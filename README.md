@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v173** (noviembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v174** (noviembre 2026)
 
 ---
 
@@ -117,6 +117,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v161** | §3.4: METEOR 1.5 (Meteor Universal, WMT 2014) y el apéndice A de BERTScore sobre errores de hecho, con los textos completos leídos. |
 | **v162** | §10.2: fila previa «¿se resuelve sin LLM?» en la tabla del agente mínimo viable y nota sobre cartografiar el flujo antes de automatizar. |
 | **v163** | §13.15.2: nota sobre la validación en la migración de código heredado con IA (Google, IBM, MITRE, COBOL-Coder), con los cinco PDF leídos. |
+| **v174** | §0.1.4: tabla de familias de redes previas al Transformer (MLP, CNN, recurrentes, autoencoder, GAN) con nota de límites. |
 | **v173** | §0.1.3b: redes recurrentes (RNN, LSTM y GRU): por qué una RNN simple olvida y qué añaden las puertas, con dos ejemplos interactivos propios y una nota de límites. |
 | **v172** | §10.2: nota «¿uno o varios agentes?» (seis fuentes: criterios y límites); §10.3: amplificación de errores medida (Kim et al.); errata en la tabla de anti-patrones (tokens, no latencia). |
 | **v171** | §14.2b: nota sobre la «zona de deformación moral» (Elish; Kroll et al.): quien responde sin poder decidir, qué necesita el titular de «Responder» y límites. |
