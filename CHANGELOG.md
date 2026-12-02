@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v176 — 2 diciembre 2026 · §13.2b: fuga de datos en la evaluación
+
+- Subsección nueva `cap132b` (§13.2b) tras §13.2: qué es la fuga de datos, tabla de cinco mecanismos (fuga del objetivo, contaminación entre entrenamiento y prueba, fuga de grupo, fuga temporal, contaminación del benchmark) con su versión en evaluación de LLM y RAG y cómo evitarla, advertencia de que un hueco validación-producción no prueba una fuga, tres preguntas de control y el patrón `Pipeline` de scikit-learn. Entrada en el índice y remisión desde §5.7.5.
+- Nota `cap132b-fuga-2026-12`: separa lo establecido (definición y patrón de scikit-learn; Kapoor y Narayanan, 2023: 294 artículos, 17 disciplinas, ocho tipos) de la adaptación propia a LLM y RAG, que se declara extrapolación del manual.
+- Origen: Triaje `2026-12-02 (e)` (infografía de DataInterview, descartada como fuente), CI-FL-1. Se omiten sus cifras (0,97 → 0,61), que contradicen su propia fórmula. Versión v175 → v176; copia de la v175 en `archivo/`. Sin nombrar proyectos propios.
+
 ## v175 — 2 diciembre 2026 · Figura-síntesis del Cap. 0: pasos de posición y softmax
 
 - La figura «pipeline completo de inferencia» pasa de 9 a 11 pasos: se añaden «Posición» (se suma al embedding o, con RoPE, rota Q y K; remite a §0.1.4 y §5.5d) y «Softmax» (remite a §0.2.5 y §0.3.3; la nota al pie recuerda que la temperatura actúa antes); «Logits» queda como paso propio. Reajustadas las barras PREFILL y DECODE y el bucle.
