@@ -2,6 +2,14 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v172 — 2 diciembre 2026 · §10.2: ¿uno o varios agentes? (más §10.3 y una errata)
+
+- Nota nueva `s102-cuando-varios-2026-12` en §10.2 (tras la nota de los cinco workflows, antes de 10.2b): criterios para elegir entre uno y varios agentes a partir de seis fuentes (punto de partida, cuándo compensan varios, cómo dividir, umbral, comparación a igual presupuesto, coste), con la lectura del manual y los límites.
+- Párrafo nuevo en §10.3 (tras el aviso sobre errores independientes): amplificación de errores medida por Kim et al. (1,0 con un agente; 4,4 con orquestador; 7,8 con debate; 17,2 con agentes independientes), con la cautela de los autores (no significativa tras controlar, p = 0,658) y sin tocar la fórmula, que sigue siendo una intuición.
+- **Fe de erratas.** La tabla de anti-patrones (anti-patrón 1) decía «3-10× más latencia y coste». La cifra coincide con la que da Anthropic (23/01/2026), que se refiere a **tokens**; de la latencia solo dice que suele ser mayor, sin cifra, y el manual no daba fuente para la latencia. Corregido a «3-10× más tokens y coste (Anthropic, sus pruebas); la latencia suele ser mayor, sin cifra».
+- Fuentes: guía de OpenAI sobre agentes; Anthropic, «Building multi-agent systems: when and how to use them» (23/01/2026) y «How we built our multi-agent research system»; Kim et al., arXiv 2512.08296 (v3); Tran y Kiela, arXiv 2604.02460 (v2); Jwalapuram et al., arXiv 2606.13003 (v2). PDF leídos. Ningún post se cita. Sin nombrar proyectos propios.
+- Origen: Triaje, entrada 2026-12-02 (a), CI-MA-1. Versión v171 → v172; copia de la v171 en `archivo/`.
+
 ## v171 — 1 diciembre 2026 · §14.2b: quien responde sin poder decidir (zona de deformación moral)
 
 - Nota nueva `s142b-crumple-2026-12` en §14.2b (tras el aviso «Por qué "clarificar responsabilidades" no basta», antes de la matriz): el concepto de Elish (2019), sus casos (Three Mile Island, Air France 447, Uber en Tempe) y el contraejemplo del Therac-25 con las dos condiciones; la actualización a IA de Kroll et al. (HDSR, 2026); su relación con «nadie decidió» (cara opuesta) y con la fila «Responder» (información, autoridad real, retoma practicada, marcado como lectura del manual); enlace con §13.15 y §13.16; límites.

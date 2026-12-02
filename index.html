@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v171</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v172</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1112,7 +1112,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v171 · oct 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v172 · oct 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -21853,6 +21853,23 @@ renderQuestion();
 <p>Cómo encaja con el resto del capítulo: cuando el camino es conocido, un workflow basta y es más predecible; el agente se reserva para cuando no se puede prever. El propio artículo avisa de que la autonomía supone más coste y errores que se acumulan, y recomienda pruebas extensas en entornos aislados y con guardarraíles (ver <a href="#s103">10.3</a> y <a href="#s104">10.4</a>).</p>
 <p><strong>Límites.</strong> Es un artículo de ingeniería de Anthropic de diciembre de 2024: describe lo visto con clientes y no aporta medidas que comparen los patrones. Sus propios autores dicen que no son prescriptivos, que se combinan y que hay que medir y añadir complejidad solo si mejora los resultados, y una nota actual del artículo advierte de que buena parte del panorama de herramientas ha cambiado desde entonces. El «enrutado» del artículo clasifica entradas hacia tareas especializadas: no es el routing de herramientas de 10.4 ni la elección de modelo.</p>
 </div>
+<div class="nota" id="s102-cuando-varios-2026-12">
+<strong>🔎 Matiz (2026-12) · ¿Uno o varios agentes? Seis fuentes, y lo que ninguna prueba</strong>
+<p>La última fila de la tabla («Considera arquitectura multi-agente. Con mucha precaución») avisa de que hay que ir con cuidado, pero no dice cuándo compensa. Seis fuentes leídas en diciembre de 2026 permiten dar criterios. Son de dos clases de fuerza distinta: tres de proveedores de modelos (la guía de OpenAI sobre agentes y dos textos de Anthropic: su artículo de enero de 2026 sobre cuándo usar varios agentes y la descripción de su sistema de investigación) y tres estudios (Kim et al., Tran y Kiela, y Jwalapuram et al.).</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Qué dicen las fuentes</th></tr></thead>
+<tbody>
+<tr><td>¿Cuál es el punto de partida?</td><td>Un solo agente. OpenAI recomienda maximizar primero las capacidades de un solo agente. Anthropic (23/01/2026) pide empezar por lo más simple que funcione y cuenta equipos que invirtieron meses en arquitecturas multiagente y lograron lo mismo mejorando las instrucciones de un solo agente.</td></tr>
+<tr><td>¿Cuándo compensan varios?</td><td>Anthropic: cuando el contexto se contamina con información irrelevante, cuando el trabajo se puede paralelizar y cuando la especialización mejora la elección de herramientas; fuera de esos casos, el coste de coordinar suele superar el beneficio. OpenAI: cuando las instrucciones acumulan muchas ramas condicionales o hay muchas herramientas, o muy parecidas entre sí.</td></tr>
+<tr><td>¿Cómo se divide?</td><td>Por el contexto que necesita cada parte, no por tipo de trabajo. Anthropic describe el reparto en planificador, implementador, probador y revisor como un «teléfono escacharrado» en el que cada traspaso pierde información. Kim et al. lo ven en datos con presupuesto igualado: una tarea descomponible (finanzas) gana hasta un 80,8 %, y una secuencial (planificación en Minecraft) pierde entre un 39 % y un 70 %.</td></tr>
+<tr><td>¿Hay un umbral?</td><td>Kim et al.: cuando el agente único ya supera un 45 % de éxito, añadir agentes rinde cada vez menos. Es el resultado más sólido de su estudio, aunque sale de seis benchmarks distintos y dos de ellos usan solo 20 casos.</td></tr>
+<tr><td>¿Y a igual presupuesto?</td><td>Tran y Kiela: con el mismo presupuesto de tokens de razonamiento, un solo agente iguala o supera al multiagente en razonamiento multisalto; el multiagente se acerca cuando el contexto del agente único está muy degradado. Jwalapuram et al.: los sistemas multiagente generados automáticamente rara vez superan a un solo agente con autoconsistencia y cuestan hasta diez veces más. Lo que ganó fue una orquestación determinista diseñada a mano (de un 57,0 % a un 96,5 % en su benchmark sintético), que es un flujo de trabajo y no un conjunto de agentes autónomos.</td></tr>
+<tr><td>¿Cuánto cuesta?</td><td>Anthropic habla de 3 a 10 veces más tokens que un solo agente en tareas equivalentes (según sus pruebas, sin metodología) y de unas 15 veces más que un chat en su sistema de investigación, donde el uso de tokens explica por sí solo el 80 % de la varianza en BrowseComp.</td></tr>
+</tbody>
+</table>
+<p><strong>Cómo leerlo.</strong> Buena parte de la ventaja que se atribuye al multiagente es cómputo adicional, y por eso la comparación honesta se hace con el mismo presupuesto. Antes del multiagente hay un peldaño que suele bastar: un flujo de trabajo con código determinista (ver la nota anterior sobre los cinco workflows y <a href="#s103">10.3</a>). Si se decide dividir, el primer criterio es el contexto, y el segundo, que exista un punto de verificación claro (→ <a href="#s105b">10.5b</a>, <a href="#s106">10.6</a>).</p>
+<p><strong>Límites.</strong> Ninguna fuente prueba que una arquitectura sea mejor en general: miden benchmarks, presupuestos y modelos distintos. Tres son de proveedores de modelos, con cifras de pruebas internas, y Anthropic admite que sus umbrales cambiarán con los modelos y que técnicas como la compactación del contexto reducen uno de los casos. Tran y Kiela trabajan solo con texto y sin herramientas; el benchmark de Jwalapuram et al. lo diseñaron sus autores y solo prueban modelos de OpenAI y de Google. El criterio resultante (contexto primero, presupuesto igual, flujo determinista antes que enjambre) es una lectura de este manual, no un resultado medido.</p>
+</div>
 <h3 id="s102b">10.2b Complicado vs. complejo: el eje que la tabla anterior no cubre</h3>
 <p>La tabla de 10.2 asume implícitamente que el problema tiene una relación causa-efecto estable, aunque sea difícil de ver, y que basta con elegir bien la herramienta y las decisiones intermedias. Eso es cierto para una clase de problemas — optimizar rutas, clasificar tickets, fijar un precio dinámico — donde un error es detectable, atribuible y corregible. Llamemos a esto un problema <em>complicado</em>: la relación causa-efecto no cambia porque la observes.</p>
 <p>Hay una clase distinta de problema donde la relación causa-efecto se modifica con la propia intervención, y donde el objetivo a optimizar no es un hecho técnico sino una elección entre partes interesadas con criterios legítimos y a menudo incompatibles: qué priorizar en una reestructuración, cómo repartir presupuesto entre áreas, qué política de riesgo aplicar en la concesión de crédito. Llamemos a esto un problema <em>complejo</em>. Aquí no hay un estado final óptimo esperando a ser calculado — el sistema sigue respondiendo a la intervención mientras la observas.</p>
@@ -21871,6 +21888,7 @@ renderQuestion();
 <strong>⚠️ Antes de leer esta fórmula: un límite importante</strong>
     El modelo matemático que sigue asume que los errores de cada agente son <strong>eventos independientes</strong>. En la práctica, no lo son. Un agente que toma una decisión equivocada en el paso 2 condiciona y sesga la decisión del paso 3 —el siguiente agente recibe una premisa falsa y construye sobre ella. Los errores se correlacionan y pueden amplificarse de forma no lineal. La fórmula es útil para desarrollar la intuición, no para hacer predicciones de fiabilidad en producción.
   </div>
+<p><strong>Una medida, con sus límites.</strong> Kim et al. (<em>Towards a Science of Scaling Agent Systems</em>, arXiv 2512.08296; 260 configuraciones con presupuesto de tokens igualado) miden cuánto se amplifica un error según la arquitectura: 1,0 con un solo agente, 4,4 con un orquestador que supervisa, 7,8 con agentes que debaten entre sí y 17,2 con agentes independientes sin comunicación. Es una medida del fenómeno que este capítulo llama entropía acumulada, con una cautela de los propios autores: tras controlar las demás métricas de coordinación, el efecto de la amplificación no es estadísticamente significativo (p = 0,658), y atribuyen las diferencias entre arquitecturas sobre todo a la eficiencia y al sobrecoste. Se lee como un patrón descriptivo, no como una ley; la fórmula multiplicativa de más abajo sigue siendo una intuición, no un modelo validado.</p>
 <div class="callout">
 <strong>🧪 La matemática de la entropía acumulada — modelo simplificado (errores independientes)</strong>
 <span class="tag" style="background:var(--purple-light);color:var(--purple);margin-left:6px;">★ intuición pedagógica</span><br/>
@@ -33508,7 +33526,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--red);">1</td>
 <td style="padding:7px 12px;font-weight:700;">Construir multi-agente sin validar que un agente no basta</td>
-<td style="padding:7px 12px;color:var(--muted);">3-10× más latencia y coste; fallos en cascada</td>
+<td style="padding:7px 12px;color:var(--muted);">3-10× más tokens y coste (Anthropic, sus pruebas); la latencia suele ser mayor, sin cifra; fallos en cascada</td>
 <td style="padding:7px 12px;">Se necesitan &gt;3 agentes para una tarea que un humano resuelve en 1 paso</td>
 <td style="padding:7px 12px;"><a href="#cap102" style="color:var(--accent);">10.2</a></td>
 </tr>
