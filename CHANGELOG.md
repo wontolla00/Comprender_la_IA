@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v180 — 3 diciembre 2026 · Corrección visual de la figura del Cap. 0
+
+La comprobación visual en navegador de lo añadido entre v173 y v179 mostró dos solapamientos en la figura de 11 pasos del Cap. 0: la referencia del paso 3 («§0.2.4 · Mód. 1») chocaba con la etiqueta PREFILL y el texto del paso 5 desbordaba su recuadro y pisaba «§5.5c». Se acorta la referencia del paso 3 a «§0.2.4» y el texto del paso 5 a «Prefill: contexto en paralelo, llena el KV cache». Sin cambios de contenido. Tablas, notas, widgets de §0.1.3b y entradas del índice se vieron correctos.
+
 ## v179 — 2 diciembre 2026 · §12.4b: estudio independiente sobre modelos de decisión tipada
 
 - Párrafo nuevo al final de §12.4b: un estudio controlado con modelos abiertos (Rastogi, arXiv 2611.15592, noviembre de 2026) que no evalúa Jev. Con el mismo modelo base, datos y receta, la complejidad de la cabeza no cambió la precisión en dominio, responder todas las preguntas de un texto en un solo prompt igualó la precisión por pregunta con inferencia 1,6 veces más rápida, y el tamaño del modelo base fue lo que más pesó. Declara que solo se leyó el resumen y que este no informa de calibración ni de coste y latencia frente a LLM, por lo que no respalda las cifras de proveedor.
