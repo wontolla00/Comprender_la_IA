@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v182 — 3 diciembre 2026 · §20.3: precisión sobre Kosmyna et al.
+
+En el apartado de Kosmyna et al. de §20.3 se añade el estado del preprint (v2 del 31/12/2025; 54 participantes en las sesiones 1 a 3 y 18 en la cuarta; el resumen no da porcentajes), el dato que el texto sí cuantifica sobre las citas (sesión 1: 15 de 18 con LLM frente a 2 de 18 en los otros grupos; tarea de escritura) y el aviso de que otra cifra circulante («12 % frente a 89 %», recogida en un informe oficial francés de 2026) no se encontró en el texto leído. La advertencia sobre el 55 % no cambia. El informe no se cita como evidencia. Detalle en `taller/Registro_manual_v181_a_v182.md`.
+
 ## v181 — 3 diciembre 2026 · Tablas legibles en pantallas estrechas
 
 En pantallas de hasta 768 px, 103 tablas del manual (anteriores a v173, más las nuevas de §13.2b y de la nota de §10.9.6) sobresalían del ancho y la página ganaba desplazamiento horizontal. Se añade una regla de estilo para anchos de hasta 768 px: cada tabla se desplaza horizontalmente dentro de su propio recuadro. Comprobado a 390 px: el desplazamiento horizontal de la página desaparece (de 591 a 390 px) y las tablas se desplazan por separado; en escritorio no cambia nada. Sin cambios de contenido.
