@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v181 — 3 diciembre 2026 · Tablas legibles en pantallas estrechas
+
+En pantallas de hasta 768 px, 103 tablas del manual (anteriores a v173, más las nuevas de §13.2b y de la nota de §10.9.6) sobresalían del ancho y la página ganaba desplazamiento horizontal. Se añade una regla de estilo para anchos de hasta 768 px: cada tabla se desplaza horizontalmente dentro de su propio recuadro. Comprobado a 390 px: el desplazamiento horizontal de la página desaparece (de 591 a 390 px) y las tablas se desplazan por separado; en escritorio no cambia nada. Sin cambios de contenido.
+
 ## v180 — 3 diciembre 2026 · Corrección visual de la figura del Cap. 0
 
 La comprobación visual en navegador de lo añadido entre v173 y v179 mostró dos solapamientos en la figura de 11 pasos del Cap. 0: la referencia del paso 3 («§0.2.4 · Mód. 1») chocaba con la etiqueta PREFILL y el texto del paso 5 desbordaba su recuadro y pisaba «§5.5c». Se acorta la referencia del paso 3 a «§0.2.4» y el texto del paso 5 a «Prefill: contexto en paralelo, llena el KV cache». Sin cambios de contenido. Tablas, notas, widgets de §0.1.3b y entradas del índice se vieron correctos.
