@@ -16,3 +16,4 @@
 
 ## Adenda 02/12/2026 (tarde)
 - Tabla de casos de uso de Jev contrastada con fuentes de terceros: confirmadas Browser Use (~7 s, 0,0039 $), 1kpapers (1.018 artículos, ~0,08 $, 256 ms) y compactación ~1M a 86K tokens (una sesión, cifra publicada). Sin encontrar: Riley Brown, awlevin, jev-trader, ruta Zúrich–Londres, 3,99 $ del LLM, LangChain y Pydantic AI. Detalle en el Triaje `2026-12-02 (h)`.
+- 03/12/2026: el autor tampoco localizó en ninguna fuente las cifras no encontradas de la tabla; constan como no localizadas por ninguno de los dos.
