@@ -3717,6 +3717,8 @@ El incidente ya está tratado en §10.10.4 con METR/Redwood y el informe de Open
 
 **Sin verificar.** Autor, fecha y artículo completo; todas las cifras (30 tareas, 4 agentes, 57 → 86 en un lote), que son del propio equipo; la arquitectura más allá de la figura; el código de Auditra.
 
+**Cierre (03/12/2026).** Artículo completo no localizado tras repetir la búsqueda; las fuentes parecidas (HAL, Anthropic, WorkOS, LangChain) respaldan ideas generales pero no las cifras de Qwestly (30 tareas, 4 agentes, 57 → 86), que siguen sin respaldo independiente ni refutación. El autor decide olvidarlo: CI-EH-1 cerrado, sin cambios en el manual.
+
 ### 2026-11-29 (c) — Infografía y post «6 agent design patterns» (AI Coach John, ProITbridge; pie «Source: Anthropic, Building effective agents, Dec 2024») y artículo de Anthropic
 
 **Veredicto: Integrar en pequeño.** `[Manual: CI-WF-1, HECHO en v166 — §10.2]` `[Empreinte: nada]` `[HyperRAG: nada]` `[Auditra: nada]` `[Corpus: nada]`
