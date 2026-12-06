@@ -40,6 +40,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Ejecución duradera (29/11/2026)**: CI-DX-1 HECHO en v167 (nota `s104b-duradera-2026-11` en §10.4b). Entrada `2026-11-29 (d)` del Triaje. Detalle en `taller/Registro_manual_v166_a_v167.md`.
 - **PII en la ingesta (29/11/2026)**: CI-PV-1 HECHO en v168 (nota `cap12x-ingesta-2026-11` en §12.x). Entrada `2026-11-29 (e)` del Triaje. Detalle en `taller/Registro_manual_v167_a_v168.md`.
 - **Kosmyna en §20.3 (03/12/2026)**: v182 precisa el estado del preprint y avisa de una cifra circulante («12 % frente a 89 %») no hallada en el texto (CI-KM-1). Detalle en `taller/Registro_manual_v181_a_v182.md`.
+- **OWASP LLM en §21.8 (06/12/2026)**: v183 completa los identificadores LLM04–LLM10 contra el README oficial del proyecto, reordena la tabla y corrige la fecha de publicación de la lista (4/8/2026; el 1/9 era el comunicado de prensa) (CI-OW-1). Detalle en `taller/Registro_manual_v182_a_v183.md`.
 - **Tablas en móvil (03/12/2026)**: v181 añade una regla de estilo para que las tablas se desplacen dentro de su recuadro en pantallas de hasta 768 px (CI-MV-1). Detalle en `taller/Registro_manual_v180_a_v181.md`.
 - **Corrección visual (03/12/2026)**: v180 acorta dos etiquetas de la figura de 11 pasos del Cap. 0 que se solapaban. Detalle en `taller/Registro_manual_v179_a_v180.md`.
 - **Modelos de decisión tipada (02/12/2026)**: v179 añade en §12.4b el estudio independiente de Rastogi (CI-JV-1). Detalle en `taller/Registro_manual_v178_a_v179.md`.

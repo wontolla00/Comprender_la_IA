@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v183 — 6 diciembre 2026 · §21.8: identificadores OWASP LLM04–LLM10 y fecha de la lista
+
+En §21.8, la tabla del OWASP Top 10 para aplicaciones LLM (2026) pasa a llevar los diez identificadores (LLM01–LLM10) en el orden oficial: Supply Chain (LLM04), Data and Model Poisoning (LLM05), Unbounded Consumption (LLM06), Misinformation (LLM07), Hidden Context Exposure (LLM08), Vector and Embedding Weaknesses (LLM09) e Improper Output Handling (LLM10). Se contrastaron con el README del proyecto OWASP GenAI Security Project; hasta v182 la tabla fijaba solo LLM01–LLM03 porque las fuentes secundarias discrepaban. Se corrige también la fecha: la lista se publicó el 4 de agosto de 2026 (el 1 de septiembre, que figuraba en el matiz y en la bibliografía, corresponde a un comunicado de prensa posterior). Las posiciones respecto a 2025 siguen apoyadas en fuentes secundarias y se dice así. CI-OW-1.
+
 ## v182 — 3 diciembre 2026 · §20.3: precisión sobre Kosmyna et al.
 
 En el apartado de Kosmyna et al. de §20.3 se añade el estado del preprint (v2 del 31/12/2025; 54 participantes en las sesiones 1 a 3 y 18 en la cuarta; el resumen no da porcentajes), el dato que el texto sí cuantifica sobre las citas (sesión 1: 15 de 18 con LLM frente a 2 de 18 en los otros grupos; tarea de escritura) y el aviso de que otra cifra circulante («12 % frente a 89 %», recogida en un informe oficial francés de 2026) no se encontró en el texto leído. La advertencia sobre el 55 % no cambia. El informe no se cita como evidencia. Detalle en `taller/Registro_manual_v181_a_v182.md`.

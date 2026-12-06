@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v182</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v183</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1113,7 +1113,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v182 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v183 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -32844,18 +32844,18 @@ updateAttackConfig();
 <tr><td><strong>LLM01</strong> Prompt Injection</td><td>Directa e indirecta</td><td>21.1–21.2, <a href="#s214">21.4</a>, <a href="#s217">21.7</a>, <a href="#s1313">§13.13</a></td></tr>
 <tr><td><strong>LLM02</strong> Sensitive Information Disclosure</td><td>Fuga de datos personales o confidenciales en la salida</td><td><a href="#s215">21.5</a>, <a href="#s105c">§10.5c</a> (aislamiento multi-tenant), anonimización pre-API (glosario)</td></tr>
 <tr><td><strong>LLM03</strong> Excessive Agency <em>(sube del puesto 6 al 3)</em></td><td>Demasiadas herramientas, permisos o autonomía</td><td><a href="#s216">21.6</a>, <a href="#s217">21.7</a>, Cap. 10.2 (agente mínimo viable), Cap. 14</td></tr>
-<tr><td>Supply Chain</td><td>Modelos, datasets, plugins y servidores de terceros comprometidos</td><td><a href="#s216">21.6</a> (servidores MCP), Cap. 15 (versionado de modelos)</td></tr>
-<tr><td>Data and Model Poisoning</td><td>Envenenamiento del entrenamiento, del fine-tuning o del corpus</td><td>21.2 (Caso 1, Tay), <a href="#s214">21.4.1</a>, Cap. 5.7 (fine-tuning)</td></tr>
-<tr><td>Improper Output Handling</td><td>Usar la salida del LLM sin validar (XSS, SQL, comandos, URLs)</td><td><a href="#s215">21.5.1</a>, Cap. 12 (Capa 3 del sándwich)</td></tr>
-<tr><td>Hidden Context Exposure <em>(nueva en 2026; sustituye a System Prompt Leakage)</em></td><td>Exposición del contexto que el usuario no ve: system prompt y secretos incluidos en él, pero también documentos recuperados, memoria, estado de la aplicación, esquemas y respuestas de herramientas</td><td>21.2 (Caso 3); regla: nunca pongas credenciales ni lógica de autorización en el prompt (<a href="#s105c">§10.5c</a>); Cap. 6 (qué entra en el contexto)</td></tr>
-<tr><td>Vector and Embedding Weaknesses</td><td>Acceso indebido entre tenants en el vector store, inversión de embeddings, envenenamiento del índice</td><td><a href="#s105c">§10.5c</a>, Cap. 6</td></tr>
-<tr><td>Misinformation</td><td>Alucinaciones presentadas como hechos</td><td>Cap. 0.4, Cap. 3, Cap. 13 (faithfulness)</td></tr>
-<tr><td>Unbounded Consumption</td><td>Denegación de servicio y "denial of wallet" por consumo de tokens</td><td>Cap. 12.4 (circuit breaker), Apéndice de costes y latencia</td></tr>
+<tr><td><strong>LLM04</strong> Supply Chain</td><td>Modelos, datasets, plugins y servidores de terceros comprometidos</td><td><a href="#s216">21.6</a> (servidores MCP), Cap. 15 (versionado de modelos)</td></tr>
+<tr><td><strong>LLM05</strong> Data and Model Poisoning</td><td>Envenenamiento del entrenamiento, del fine-tuning o del corpus</td><td>21.2 (Caso 1, Tay), <a href="#s214">21.4.1</a>, Cap. 5.7 (fine-tuning)</td></tr>
+<tr><td><strong>LLM06</strong> Unbounded Consumption</td><td>Denegación de servicio y "denial of wallet" por consumo de tokens</td><td>Cap. 12.4 (circuit breaker), Apéndice de costes y latencia</td></tr>
+<tr><td><strong>LLM07</strong> Misinformation</td><td>Alucinaciones presentadas como hechos</td><td>Cap. 0.4, Cap. 3, Cap. 13 (faithfulness)</td></tr>
+<tr><td><strong>LLM08</strong> Hidden Context Exposure <em>(renombrada y ampliada desde System Prompt Leakage, LLM07:2025)</em></td><td>Exposición del contexto que el usuario no ve: system prompt y secretos incluidos en él, pero también documentos recuperados, memoria, estado de la aplicación, esquemas y respuestas de herramientas</td><td>21.2 (Caso 3); regla: nunca pongas credenciales ni lógica de autorización en el prompt (<a href="#s105c">§10.5c</a>); Cap. 6 (qué entra en el contexto)</td></tr>
+<tr><td><strong>LLM09</strong> Vector and Embedding Weaknesses</td><td>Acceso indebido entre tenants en el vector store, inversión de embeddings, envenenamiento del índice</td><td><a href="#s105c">§10.5c</a>, Cap. 6</td></tr>
+<tr><td><strong>LLM10</strong> Improper Output Handling</td><td>Usar la salida del LLM sin validar (XSS, SQL, comandos, URLs)</td><td><a href="#s215">21.5.1</a>, Cap. 12 (Capa 3 del sándwich)</td></tr>
 </tbody>
 </table>
 <div class="nota">
-<strong>🔎 Matiz (2026-10) · Qué está verificado de esta lista</strong>
-    La edición 2026 existe: el proyecto OWASP GenAI Security Project la presentó el 1 de septiembre de 2026 (con reordenación de prioridades y el nuevo <em>Agent Control Standard</em>), y el anuncio oficial sitúa <em>Excessive Agency</em> en el tercer puesto. El texto completo de la lista se contrastó en fuentes secundarias (nota de investigación de la Cloud Security Alliance, Akamai y Cyber Security News), que coinciden en los puestos 1–3 y en que <em>Hidden Context Exposure</em> reemplaza a <em>System Prompt Leakage</em>, pero <b>discrepan en la numeración de LLM04–LLM10</b>. Por eso esta tabla fija el identificador solo donde hay coincidencia y deja el resto por nombre, sin orden. Para un cuestionario de seguridad o una licitación, cita siempre la lista oficial en genai.owasp.org y completa los identificadores desde ahí.
+<strong>🔎 Matiz (2026-12) · Qué está verificado de esta lista</strong>
+    La edición 2026 existe: el README del proyecto OWASP GenAI Security Project la da como versión vigente, publicada el 4 de agosto de 2026, y lista los diez identificadores LLM01–LLM10 con los nombres y el orden de esta tabla (contrastado el 6/12/2026; hasta v182 la tabla fijaba solo LLM01–LLM03 porque las fuentes secundarias discrepaban en LLM04–LLM10). Un comunicado de prensa posterior, de septiembre de 2026, anunció además el nuevo <em>Agent Control Standard</em>, y el anuncio oficial sitúa <em>Excessive Agency</em> en el tercer puesto. Los cambios de posición respecto a 2025 («sube del puesto 6 al 3») y que <em>Hidden Context Exposure</em> renombre y amplíe a <em>System Prompt Leakage</em> proceden de fuentes secundarias; no se ha leído el texto de cada entrada. Para un cuestionario de seguridad o una licitación, cita siempre la lista oficial en genai.owasp.org.
 </div>
 <h3 id="s218-agentico">Y la lista para agentes: OWASP Top 10 for Agentic Applications 2026</h3>
 <p>Cuando el sistema no solo responde sino que planifica, recuerda y actúa con herramientas, la lista LLM de arriba se queda corta, y OWASP publicó una segunda, específica de agentes. Úsala junto a la anterior, no en su lugar.</p>
@@ -33039,7 +33039,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <li>Invariant Labs (2025). MCP Security Notification: Tool Poisoning Attacks (abril) y GitHub MCP Exploited: Accessing private repositories via MCP (mayo). <em>invariantlabs.ai</em>.</li>
 <li>Aim Labs (2025). EchoLeak — CVE-2025-32711, Microsoft 365 Copilot. <em>MSRC, junio de 2025</em>.</li>
 <li>OpenAI Alignment (2026). Self-replicating prompt injections exist. <em>alignment.openai.com, misalignment reports, 25 de septiembre de 2026</em>. — Cohen, Bitton y Nassi (2024). Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications (Morris II). <em>arXiv:2403.02817</em>.</li>
-<li>OWASP GenAI Security Project (2026). <em>OWASP GenAI LLM Top 10 2026</em> (anuncio del 1 de septiembre de 2026). <em>genai.owasp.org</em>. Edición anterior: OWASP Top 10 for LLM Applications 2025. — MITRE ATLAS, <em>atlas.mitre.org</em>. — NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations.</li>
+<li>OWASP GenAI Security Project (2026). <em>OWASP GenAI LLM Top 10 2026</em> (publicada el 4 de agosto de 2026; comunicado de prensa de septiembre de 2026). <em>genai.owasp.org</em>. Edición anterior: OWASP Top 10 for LLM Applications 2025. — MITRE ATLAS, <em>atlas.mitre.org</em>. — NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations.</li>
 <li>Reglamento UE 2024/1689 (AI Act). <em>EUR-Lex, digital-strategy.ec.europa.eu</em>.</li>
 </ul>
 <div class="callout" style="border-left:3px solid #6366f1;background:rgba(99,102,241,.06);padding:16px 20px;margin:32px 0;">
