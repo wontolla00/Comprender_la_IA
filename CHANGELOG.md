@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v184 — 6 diciembre 2026 · §10.9.8: nota sobre cómo mide Uber la utilidad de un skill
+
+Nota nueva al final de §10.9.8 con lo verificado en el blog de ingeniería de Uber (skills generados desde un `spec.md`, comparación con y sin skill con juez a ciegas, fallos registrados por los propios agentes, coste de las definiciones de herramientas MCP y recortes por script y subagente). Se declara que son cifras de Uber sobre su sistema y que la página se leyó mediante resumen automático. No se traslada la cifra «1,4 M → 900 tokens» (solo figura en el texto alternativo de una figura, como estimación). Origen: Triaje `2026-12-06 (g)`, CI-UB-1. Versión v183 → v184; copia de la v183 en `archivo/`.
+
 ## v183 — 6 diciembre 2026 · §21.8: identificadores OWASP LLM04–LLM10 y fecha de la lista
 
 En §21.8, la tabla del OWASP Top 10 para aplicaciones LLM (2026) pasa a llevar los diez identificadores (LLM01–LLM10) en el orden oficial: Supply Chain (LLM04), Data and Model Poisoning (LLM05), Unbounded Consumption (LLM06), Misinformation (LLM07), Hidden Context Exposure (LLM08), Vector and Embedding Weaknesses (LLM09) e Improper Output Handling (LLM10). Se contrastaron con el README del proyecto OWASP GenAI Security Project; hasta v182 la tabla fijaba solo LLM01–LLM03 porque las fuentes secundarias discrepaban. Se corrige también la fecha: la lista se publicó el 4 de agosto de 2026 (el 1 de septiembre, que figuraba en el matiz y en la bibliografía, corresponde a un comunicado de prensa posterior). Las posiciones respecto a 2025 siguen apoyadas en fuentes secundarias y se dice así. CI-OW-1.

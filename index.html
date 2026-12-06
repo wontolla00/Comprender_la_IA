@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v183</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v184</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1113,7 +1113,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v183 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v184 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -24513,6 +24513,12 @@ meta["budget_exceeded"]    # True</pre>
 <p><b>Qué es la fuente.</b> La Agencia Española de Protección de Datos publicó en febrero de 2026 <em>Inteligencia artificial agéntica desde la perspectiva de protección de datos</em> (76 páginas), dirigida a responsables y encargados del tratamiento. Es, según ella misma, un estudio introductorio sin pretensión de ser exhaustivo (p. 74): mezcla obligaciones del RGPD con medidas que la organización «podría» adoptar. Aquí se cita como orientación de la AEPD, no como requisito legal.</p>
 <p><b>Qué dice de la memoria.</b> Distingue la memoria de trabajo (corta y larga) de la <em>memoria de gestión</em>, es decir, los registros de actividad, que pueden ser una medida de protección o un riesgo según cómo se usen (pp. 22-27). Pide que lo almacenado sea lo mínimo necesario para operar y que el diseño permita ejercer los derechos del RGPD, incluida la supresión (pp. 26-27). Entre sus medidas (pp. 62-63): poder catalogar, buscar y borrar el contenido de la memoria, con trazabilidad de los accesos; compartimentarla por tratamiento, caso o persona usuaria; fijar plazos de retención por categoría; una política de «no log» a nivel de componente (el modelo de inferencia no guarda el contenido de los prompts, que sí puede registrarse en el log de cada tratamiento); poder desactivar la memoria persistente, por defecto o por la persona usuaria, algo que la propia guía distingue de pedirle al agente que ignore lo ya guardado (nota 45); y limpiar periódicamente la memoria de largo plazo (entradas sin uso, credenciales innecesarias, contenido dañino).</p>
 <p><b>Límites.</b> Las medidas son una lista no exhaustiva y casi todas van en condicional. La guía trata el tratamiento de datos personales por una organización; no sustituye el análisis de cada caso ni la opinión del delegado de protección de datos.</p>
+</div>
+<div class="nota" id="s1098-uber-2026-12">
+<strong>🔎 Matiz (2026-12) · Cómo mide Uber si un skill sirve</strong>
+<p><b>Qué es la fuente.</b> Entrada del blog de ingeniería de Uber, <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener">«How Uber Evals 1 Million Agent Skill Invocations a Month»</a> (noviembre de 2026). Describe la práctica de una empresa sobre su propio sistema: no hay revisión externa ni datos reproducibles. Uber declara más de 5.000 skills en su repositorio compartido y más de un millón de invocaciones en un mes, con varios agentes (Claude Code, Codex y OpenCode).</p>
+<p><b>Qué hace.</b> (1) Cada skill parte de un <code>spec.md</code> (objetivo, salidas, acciones de herramienta exigidas o prohibidas); una herramienta de autoría genera de ahí el <code>SKILL.md</code> y sus casos de prueba, y los regenera cuando cambia el modelo o el agente. (2) Repite las mismas tareas con y sin el skill y un juez a ciegas elige la mejor respuesta. En el skill de consulta al almacén de datos, sin skill hubo un 13 % más de llamadas a herramientas, seis veces más errores de herramienta y un 31 % más de tiempo, y la respuesta con skill ganó el 87 % de las comparaciones a ciegas. Es un skill concreto, no una media de la biblioteca. (3) Los agentes registran sus propios fallos («papercuts»): miles en tres meses y cientos corregidos, sin cifras exactas. (4) Con más de 100 herramientas MCP, sus definiciones ocupaban entre 50.000 y 70.000 tokens antes de la primera instrucción. Mover las llamadas repetidas a scripts que invocan las herramientas a través de una pasarela redujo el coste por invocación un 46 % en un skill de tracing (con un subagente y un modelo más barato) y un 32 % en uno de búsqueda (script ejecutado al cargar el skill).</p>
+<p><b>Límites.</b> Las cifras son de Uber, por skill, sin protocolo del juez ni intervalos de confianza; que un recorte de coste funcione en un skill no garantiza que funcione en otro. Uber dice que, al mejorar los modelos, algunas instrucciones dejan de hacer falta y prueba a quitarlas, pero no da resultados de esa prueba. La página se leyó mediante un resumen automático, no a texto completo: conviene contrastar las cifras con el original antes de reutilizarlas.</p>
 </div>
 <h2 id="s10mcp">10.10 Interoperabilidad entre agentes: MCP, A2A y la cuestión de la identidad</h2>
 <div class="callout">
