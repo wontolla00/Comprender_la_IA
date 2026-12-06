@@ -3803,7 +3803,7 @@ El incidente ya está tratado en §10.10.4 con METR/Redwood y el informe de Open
 
 ### 2026-12-01 (a) — Post de EDF «Deux livrables qui se ressemblent» y entrevista de Fortune a Arvind Narayanan; textos de Osmani sobre «cognitive surrender»
 
-**Veredicto: Integrar en pequeño** (el post, solo, se habría observado; el hueco real apareció al contrastar con el manual y verificar los estudios que lo sostienen). `[Manual: CI-CS-1, HECHO en v170 — §20.3]` `[Empreinte: nada]` `[HyperRAG: nada]` `[Auditra: nada]` `[Corpus: puente posible, decisión del autor]`
+**Veredicto: Integrar en pequeño** (el post, solo, se habría observado; el hueco real apareció al contrastar con el manual y verificar los estudios que lo sostienen). `[Manual: CI-CS-1, HECHO en v170 — §20.3]` `[Empreinte: nada]` `[HyperRAG: nada]` `[Auditra: nada]` `[Corpus: nota puente escrita el 2026-12-06 en 10_epigenetica, decisión del autor pendiente]`
 
 **Fuente.** Post francés con imagen (contexto EDF Commerce DSIN) pegado el 30/11/2026; después, el texto y el PDF de Fortune (19/08/2026) con la pareja «growth cycle» / «dependence spiral», y los textos de Osmani (comprehension debt, 13/04/2026; cognitive surrender, 05/05/2026; «Don't Outsource the Learning», 16/05/2026).
 
@@ -3817,7 +3817,7 @@ El incidente ya está tratado en §10.10.4 con METR/Redwood y el informe de Open
 
 ### 2026-12-01 (b) — «Moral crumple zone»: Elish (2019), Kroll et al. (2026), Fortune y MIT Technology Review
 
-**Veredicto: Integrar en pequeño.** `[Manual: CI-MC-1, HECHO en v171 — §14.2b]` `[Empreinte: nada]` `[HyperRAG: nada]` `[Auditra: nada]` `[Corpus: puente posible, decisión del autor]`
+**Veredicto: Integrar en pequeño.** `[Manual: CI-MC-1, HECHO en v171 — §14.2b]` `[Empreinte: nada]` `[HyperRAG: nada]` `[Auditra: nada]` `[Corpus: nota puente escrita el 2026-12-06 en 10_epigenetica, decisión del autor pendiente]`
 
 **Fuente.** El concepto aparece en la entrevista de Fortune a Narayanan (19/08/2026) y en el post de EDF; se pidió explorarlo y se leyeron los primarios: Elish (ESTS 2019 y preprint de We Robot 2016), Kroll, Smart, Geiger y Jacobs (HDSR 2026), MIT Technology Review y el State of AI Ethics Report (2020).
 
@@ -3960,3 +3960,13 @@ El incidente ya está tratado en §10.10.4 con METR/Redwood y el informe de Open
 **Sin verificar.** Solo se leyó el primer tramo del PDF del preprint (unos 100.000 de ~444.000 caracteres). Del informe se leyeron el resumen operativo y los apartados de riesgos y de formación docente, y se buscó por palabras clave; no se leyeron los anexos ni las revisiones de literatura (una «sin IA» y otra «con IA»). Datos de TALIS 2024 (14 % de docentes franceses con IA, 9 % formados): coinciden con Education International, pero la media de la OCDE del 41 % que dan el informe y esa fuente choca con el «uno de cada tres» del informe oficial de la OCDE; sin resolver. «Francia, país de la OCDE con docentes menos formados» (Digital Education Outlook 2026): no verificado. Resto de recomendaciones y cifras: no contrastadas.
 
 **Aplicado.** Párrafo en el apartado de Kosmyna de §20.3 (v182). Las recomendaciones del informe quedan en «observar», sin pendiente.
+
+### 2026-12-06 (a) — Notas puente escritas (Shen y Tamkin + Shaw y Nave; Elish + Kroll et al.)
+
+**Veredicto: Observar (corpus).** Escritas por petición del autor («la 1, e incluye también la de Elish y Kroll») dos notas marginales en `10_epigenetica/`: `Shen_Tamkin_Shaw_Nave_y_las_tres_domesticaciones_nota_puente.md` y `Elish_Kroll_y_las_tres_domesticaciones_nota_puente.md`. No se tocó ningún texto vigente; ambas llevan propuesta (a)/(b)/(c) sin aplicar. `[Manual: nada]` `[Empreinte: nada]` `[HyperRAG: nada]` `[Auditra: nada]` `[Corpus: decisión del autor pendiente en ambas notas]`
+
+**Verificado.** Shen y Tamkin (arXiv 2601.20245v2): 52 analizados (26/26), 14 preguntas y 27 puntos, diferencia de 4,15 puntos (d = 0,738; p = 0,010), tiempo sin diferencia significativa (p = 0,391), seis patrones (24 personas; 24–39 % frente a 65–86 %). Autores de Anthropic, declarado. Shaw y Nave (SSRN 6097646, versión v20260111): tres experimentos preregistrados, 45,8 % sin IA, 71,0 % con IA acertada, 31,5 % con IA errónea; confianza 77,0 % frente a 65,3 %. Elish (ESTS 5, 2019, 40–60): Three Mile Island, AF447, Uber/Tesla; Therac-25 como contraejemplo; límite propio: percepciones culturales de culpa, no doctrina legal. Kroll et al. (HDSR 8(3), 2026): Chernóbil y el operador de seguridad de Uber son de ellos, no de Elish.
+
+**No cuadra / corrección al Triaje.** (1) Shen y Tamkin dicen «17 %» sobre 27 puntos, pero 4,15/27 = 15,4 % del total; en el texto leído no figuran las medias de grupo, así que el «50 % frente a 67 %» de la entrada `2026-12-01 (a)` queda sin verificar contra el artículo. (2) Shaw y Nave declaran 1.372 participantes y 9.593 ensayos; los participantes por experimento, tal como se leyeron, suman 1.294. Sin reconciliar. (3) Uber: ni Elish (2018, «puede estar ante cargos») ni Kroll et al. (acusado de homicidio por negligencia) recogen el desenlace.
+
+**Sin verificar.** Todas las cifras vienen de resúmenes automáticos del texto completo, no de lectura directa. La página de SSRN no se pudo abrir (el PDF es una copia alojada en un servidor universitario). No se ha comprobado revisión por pares de Shaw y Nave. Fuentes primarias de los casos (Kemeny, BEA, NTSB): no leídas.
