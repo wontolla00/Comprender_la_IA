@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v185 — 6 diciembre 2026 · §0.4.6: nota sobre cómo se mide la alucinación
+
+Nota nueva en §0.4.6 con cinco pruebas públicas (Vectara, HalluHard, RIKER, AA-Omniscience, FaithBench): qué mide cada una, cómo cuenta y lo que dice en su fecha. Se aclara que las cifras no se pueden comparar entre pruebas. Solo entran cifras comprobadas en la fuente primaria. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v184 → v185; copia de la v184 en `archivo/`.
+
 ## v184 — 6 diciembre 2026 · §10.9.8: nota sobre cómo mide Uber la utilidad de un skill
 
 Nota nueva al final de §10.9.8 con lo verificado en el blog de ingeniería de Uber (skills generados desde un `spec.md`, comparación con y sin skill con juez a ciegas, fallos registrados por los propios agentes, coste de las definiciones de herramientas MCP y recortes por script y subagente). Se declara que son cifras de Uber sobre su sistema y que la página se leyó mediante resumen automático. No se traslada la cifra «1,4 M → 900 tokens» (solo figura en el texto alternativo de una figura, como estimación). Origen: Triaje `2026-12-06 (g)`, CI-UB-1. Versión v183 → v184; copia de la v183 en `archivo/`.

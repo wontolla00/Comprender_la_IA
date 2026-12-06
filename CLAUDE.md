@@ -42,6 +42,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Kosmyna en §20.3 (03/12/2026)**: v182 precisa el estado del preprint y avisa de una cifra circulante («12 % frente a 89 %») no hallada en el texto (CI-KM-1). Detalle en `taller/Registro_manual_v181_a_v182.md`.
 - **OWASP LLM en §21.8 (06/12/2026)**: v183 completa los identificadores LLM04–LLM10 contra el README oficial del proyecto, reordena la tabla y corrige la fecha de publicación de la lista (4/8/2026; el 1/9 era el comunicado de prensa) (CI-OW-1). Detalle en `taller/Registro_manual_v182_a_v183.md`.
 - **Skills de Uber en §10.9.8 (06/12/2026)**: v184 añade una nota con lo verificado en el blog de ingeniería de Uber sobre evaluación de skills (CI-UB-1). Detalle en `taller/Registro_manual_v183_a_v184.md`.
+- **Medir la alucinación en §0.4.6 (06/12/2026)**: v185 añade una nota con cinco pruebas públicas y lo que mide cada una (CI-HB-1). Detalle en `taller/Registro_manual_v184_a_v185.md`.
 - **Tablas en móvil (03/12/2026)**: v181 añade una regla de estilo para que las tablas se desplacen dentro de su recuadro en pantallas de hasta 768 px (CI-MV-1). Detalle en `taller/Registro_manual_v180_a_v181.md`.
 - **Corrección visual (03/12/2026)**: v180 acorta dos etiquetas de la figura de 11 pasos del Cap. 0 que se solapaban. Detalle en `taller/Registro_manual_v179_a_v180.md`.
 - **Modelos de decisión tipada (02/12/2026)**: v179 añade en §12.4b el estudio independiente de Rastogi (CI-JV-1). Detalle en `taller/Registro_manual_v178_a_v179.md`.

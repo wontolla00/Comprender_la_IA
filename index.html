@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v184</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v185</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1113,7 +1113,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v184 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v185 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -7365,6 +7365,22 @@ renderCrit(); showCrit(crits[0]);
 <p style="font-size:.85em;color:var(--muted);margin-top:.3rem;">Figura-síntesis del módulo: cada paso remite a la sección donde se explica. Las dos fases — prefill y decode — tienen economías físicas distintas (§5.7d). La posición se muestra como paso aparte porque conviene no olvidarla, pero en los LLM actuales con RoPE no se suma al embedding: actúa dentro de la atención, en cada capa (§5.5d). La temperatura reescala los logits antes de la softmax.</p>
 </div>
 <hr class="sep"/>
+<div class="nota" id="s046-medidas-2026-12">
+<strong>🔎 Matiz (2026-12) · Cuánto alucinan los modelos depende de qué se mide</strong>
+<p><b>Qué es.</b> No existe un porcentaje único de alucinación: cada prueba pública cuenta una cosa distinta y sus resultados no se pueden sumar ni comparar entre sí. Esta nota recoge cinco, con lo que mide cada una y lo que dice en la fecha indicada.</p>
+<table>
+<thead><tr><th>Prueba</th><th>Qué mide y cómo cuenta</th><th>Lo que dice</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noopener">Vectara</a> (ranking)</td><td>Resúmenes de un documento dado. Tasa = 100 menos la consistencia factual, que puntúa el modelo evaluador HHEM-2.3 por resumen.</td><td>Ranking actualizado el 22/10/2026 (copia consultada el 10/11). Familia GPT-5.4: de 3,1 % (nano) a 8,3 % (pro). GPT-5.2: de 8,4 % a 10,8 % al pasar de razonamiento bajo a alto. Claude Opus 5.5: 9,9 %. Gemini 4 Argon: 12,1 %, frente a 7,0 % de Gemini 2.5 Pro.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2602.01031" target="_blank" rel="noopener">HalluHard</a> (Fan et al., arXiv 2602.01031, feb. 2026)</td><td>Conversaciones de varios turnos en derecho, investigación, medicina y programación. Afirmaciones sin respaldo, contadas por afirmación (cinco por respuesta en derecho, investigación y medicina) y por respuesta en programación.</td><td>Opus 4.5, el mejor de los evaluados, alucina en más del 30 % de los casos con búsqueda web y en un 60 % sin ella.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2603.08274" target="_blank" rel="noopener">RIKER</a> (Roig, arXiv 2603.08274, mar. 2026)</td><td>Preguntas sobre documentos sintéticos, con una tasa de fabricación (responder lo que el documento no dice), según la longitud del contexto.</td><td>La mejor tasa es del 1,19 % a 32K tokens, los modelos de primer nivel están entre el 5 y el 7 %, y la fabricación casi se triplica a 128K.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2511.13029" target="_blank" rel="noopener">AA-Omniscience</a> (Artificial Analysis, arXiv 2511.13029, nov. 2025)</td><td>6.000 preguntas de conocimiento sin documento. Tasa de alucinación = incorrectas entre (incorrectas + parciales + no intentadas); el índice resta los fallos a los aciertos.</td><td>Un modelo que se abstiene más puede salir mejor sin saber más. En la copia consultada, el índice más alto (46) era el de Opus 5.5 en máximo esfuerzo; sin fecha de página.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2410.13210" target="_blank" rel="noopener">FaithBench</a> (Bao et al., NAACL 2025)</td><td>Alucinaciones en resúmenes de 10 modelos, anotadas por personas.</td><td>Los mejores detectores automáticos de alucinación aciertan cerca del 50 %: juzgar si hay alucinación es también difícil (véase §13.8).</td></tr>
+</tbody>
+</table>
+<p><b>Qué se desprende.</b> Con el documento a la vista el error baja, pero no desaparece (de un 1 % a un 12 % según prueba, modelo y longitud) y crece con el contexto. Sin documento ni web es mucho mayor, y la búsqueda web lo reduce sin eliminarlo. Cada cifra depende de la unidad (resumen, afirmación o respuesta), del tipo de pregunta y de quién juzga, de modo que un titular «de 3 % a 94 %» mezcla medidas distintas.</p>
+<p><b>Límites.</b> Dos de los rankings (Vectara, Artificial Analysis) los mantienen empresas con producto en el sector, y los puntúan modelos evaluadores. Las cifras cambian con cada modelo nuevo. Las páginas se leyeron mediante resumen automático y los artículos de arXiv por su resumen, no a texto completo. No se comprobaron FACTS Grounding ni Context Rot, que también se citan a menudo.</p>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
 <p>Entiendes qué es un LLM desde dentro: predicción estadística, tokenización, no-determinismo y alucinaciones estructurales. Tienes el modelo mental para diagnosticar fallos en producción. Ahora puedes abordar el Capítulo 1 con base sólida.</p>

@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v184** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v185** (diciembre 2026)
 
 ---
 
@@ -120,6 +120,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v182** | §20.3: estado del preprint de Kosmyna (v2, participantes), dato de citas de la sesión 1 y aviso sobre una cifra circulante no hallada en el texto |
 | **v183** | §21.8: identificadores OWASP LLM04–LLM10 contrastados con el README oficial; tabla en el orden oficial; fecha de publicación corregida (4/8/2026) |
 | **v184** | §10.9.8: nota sobre cómo mide Uber la utilidad de un skill (comparación con y sin skill, fallos registrados por los agentes, coste de definiciones MCP) |
+| **v185** | §0.4.6: nota sobre cómo se mide la alucinación (Vectara, HalluHard, RIKER, AA-Omniscience, FaithBench) |
 | **v181** | Tablas con desplazamiento horizontal propio en pantallas de hasta 768 px (regla de estilo); sin cambios de contenido |
 | **v180** | Corrección visual de la figura de 11 pasos del Cap. 0 (etiquetas que se solapaban); sin cambios de contenido |
 | **v179** | §12.4b: párrafo con un estudio independiente sobre modelos de decisión tipada (modelos abiertos; no evalúa Jev), con sus límites. |
