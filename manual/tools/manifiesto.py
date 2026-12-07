@@ -17,27 +17,30 @@ MIXTO = {"9.1","6.10","13.3","3.4","5.7f","8.8"}
 # decisiones del autor (documento de respuestas + encargo v2)
 OVERRIDE = {
   "4.5": ("se parte por dentro", "autor: núcleo corto (qué te afecta) + calendario y actualización al volátil", ["una sola fuente de verdad del AI Act en volatil/ai-act"]),
-  "A.1": ("núcleo", "autor: la fórmula es matemática, no caduca (los precios sí, A.2)", ["opcional: partir fórmula (núcleo) y cifras (volátil)"]),
+  "A.1": ("núcleo", "autor: la fórmula es matemática, no caduca (los precios sí, A.2)", ["leída: la calculadora y el ejemplo llevan precios y modelos con fecha (consultado 23/10/2026): marcar data-vida en esos tramos; no separar el widget de su CSS/JS"]),
   "3.5": ("núcleo", "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles", ["marcar data-vida en frases volátiles"]),
   "5.5": ("núcleo", "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles", ["marcar data-vida en frases volátiles"]),
   "15.3": ("núcleo", "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles", ["marcar data-vida en frases volátiles"]),
   "3.2": ("núcleo", "autor: definición canónica (par 3.2↔13.1)", []),
   "13.1": ("núcleo", "autor: puente corto hacia 3.2 con su ángulo de producción", ["cambiar el título repetido y acortar (edición: aprobación aparte)"]),
   "21.1": ("núcleo", "reparto Cap. 21 del encargo", []), "21.3": ("núcleo", "reparto Cap. 21 del encargo", []),
-  "21.4": ("núcleo", "reparto Cap. 21 (pueden tener incidentes/CVE con fecha: esos párrafos al volátil)", ["leer y marcar con data-vida los párrafos con fecha y nombre"]),
-  "21.5": ("núcleo", "reparto Cap. 21 (pueden tener incidentes/CVE con fecha)", ["leer y marcar con data-vida los párrafos con fecha y nombre"]),
-  "21.6": ("núcleo", "reparto Cap. 21 (pueden tener incidentes/CVE con fecha)", ["leer y marcar con data-vida los párrafos con fecha y nombre"]),
+  "21.4": ("núcleo", "leída completa: mecanismo y límites, sin hechos con fecha que mover", []),
+  "21.5": ("se parte por dentro", "leída: principio (tríada letal, canales) al núcleo; Caso 4 EchoLeak y dos recuadros «Matiz» fechados al volátil", ["marcar data-vida en 3 bloques; enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»"]),
+  "21.6": ("núcleo", "leída completa: taxonomía de ataques estable (las demostraciones de 2025 son citas)", []),
   "21.7": ("núcleo", "reparto Cap. 21 del encargo", []), "21.9": ("núcleo", "reparto Cap. 21 del encargo", []), "21.10": ("núcleo", "reparto Cap. 21 del encargo", []),
   "21.11": ("volátil", "reparto Cap. 21: fusionar con el AI Act del Cap. 16 (fuente única)", []),
   "22.1": ("núcleo", "reparto Cap. 22 del encargo", []), "22.5": ("núcleo", "reparto Cap. 22 del encargo", []), "22.8": ("núcleo", "reparto Cap. 22 del encargo", []), "22.9": ("núcleo", "reparto Cap. 22 del encargo", []),
-  "22.3": ("se parte por dentro", "reparto Cap. 22: pipeline STT/TTS y fallos al núcleo; Whisper y herramientas al volátil", ["leer y marcar data-vida"]),
-  "22.10": ("núcleo", "provisional: Physical AI, volátil o profundidad (decide el autor)", ["decisión del autor pendiente"]),
+  "22.3": ("se parte por dentro", "leída: Whisper, tabla WER, precios y proveedores TTS al volátil; la «Lección del mundo real» (latencia percibida y streaming) al núcleo", ["marcar data-vida; el texto no tiene un apartado de pipeline STT/TTS genérico: lo estable es solo la lección"]),
+  "22.10": ("volátil", "autor: Physical AI, tema de frontera; va al volátil y conserva data-nivel=profundidad", []),
+  "5.7f": ("núcleo", "leída completa: leyes de escalado (Kaplan, Chinchilla) y su lectura práctica; sin datos que caduquen", []),
+  "8.8": ("se parte por dentro", "leída: técnicas (compresión, caching, caché semántica) al núcleo; solo el bloque «proxies transparentes» (categoría reciente) al volátil", ["el caching de prefijo ya está en 15.4b/c: dejar el enlace, no mover"]),
+  "16.x": ("núcleo", "leída: técnica de detección de proxies; además contiene el «Laboratorio de errores — Módulo 3» (no es regulación)", ["la unidad arrastra el laboratorio del Módulo 3 tras el pie de navegación del Cap. 16: no debe viajar con el volátil", "las referencias a los artículos 10 y 26.4 del AI Act enlazan a volatil/ai-act"]),
 }
-LEER = {"8.8", "5.7f", "21.4", "21.5", "21.6", "22.3", "22.10"}
-DESTINO = {"A.2": "precios-costes", "A.3": "precios-costes", "8.8": "precios-costes", "15.4b": "precios-costes", "15.4c": "precios-costes", "D.1": "precios-costes",
-  "2.4b": "modelos", "9.5": "modelos", "9.7b": "modelos", "5.7b": "modelos", "5.7c": "modelos", "5.7d": "modelos", "5.7e": "modelos", "5.7f": "modelos", "5.7g": "modelos",
-  "22.2": "modelos-multimodales", "22.4": "modelos-multimodales", "22.6": "modelos-multimodales", "22.7": "modelos-multimodales", "22.3": "modelos-multimodales",
-  "15.6": "herramientas", "13.11": "herramientas", "13.14": "herramientas", "D.2": "herramientas", "21.2": "ciberseguridad-casos", "21.8": "ciberseguridad-casos", "21.12": "ciberseguridad-casos",
+LEER = set()
+DESTINO = {"A.2": "precios-costes", "A.3": "precios-costes", "8.8": "herramientas", "15.4b": "precios-costes", "15.4c": "precios-costes", "D.1": "precios-costes",
+  "2.4b": "modelos", "9.5": "modelos", "9.7b": "modelos", "5.7b": "modelos", "5.7c": "modelos", "5.7d": "modelos", "5.7e": "modelos", "5.7g": "modelos",
+  "22.10": "modelos-multimodales", "22.2": "modelos-multimodales", "22.4": "modelos-multimodales", "22.6": "modelos-multimodales", "22.7": "modelos-multimodales", "22.3": "modelos-multimodales",
+  "15.6": "herramientas", "13.11": "herramientas", "13.14": "herramientas", "D.2": "herramientas", "21.5": "ciberseguridad-casos", "21.2": "ciberseguridad-casos", "21.8": "ciberseguridad-casos", "21.12": "ciberseguridad-casos",
   "4.5": "ai-act", "21.11": "ai-act", "R.4": "ai-act"}
 unidades = []; cur_cap = None; cur_cap_n = None; pend = None
 for nom in orden:
@@ -102,7 +105,8 @@ for u in unidades:
     elif rapido: etiqueta = "volátil"; razon.append("sello «caduca rápido»")
     else: etiqueta = "núcleo"; razon.append("por defecto")
     if n in LEER: pendiente.append("leer el cuerpo y partir si mezcla principio y dato con fecha")
-    if etiqueta in ("volátil", "se parte por dentro") and not u["sellos"]: pendiente.append("proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)")
+    if etiqueta == "volátil" and not u["sellos"]: pendiente.append("sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)")
+    if etiqueta == "se parte por dentro": pendiente.append("sello «caduca rápido · revisión pendiente» solo en el fragmento volátil")
     if rapido and etiqueta == "núcleo" and n not in OVERRIDE: avisos.append("tiene sello «caduca rápido» pero se deja en núcleo")
     if etiqueta == "núcleo" and u["senal_volatil"] >= 15 and u["palabras"] > 150: avisos.append(f"densidad de señales volátiles alta ({u['senal_volatil']}/1000): el autor la deja en núcleo; anotar para data-vida")
     if u["nivel_lectura"] == "profundidad": razon.append("data-nivel=profundidad")
@@ -153,6 +157,14 @@ L = ["# F5 · Manifiesto de partición núcleo / volátil (propuesta, sin mover 
      "## Unidades con aviso (para decidir)\n", "| N.º | Unidad | Etiqueta propuesta | Aviso |", "|---|---|---|---|"]
 for u in salida:
     for a in u["avisos"]: L.append(f'| {u["numero"] or "—"} | {u["titulo"][:55]} ({u["capitulo"]}) | {u["etiqueta"]} | {a} |')
+L += ["\n## Resultado de la lectura completa (tramos concretos)\n",
+ "- **21.4** (808 pal.): núcleo entera. **21.6** (449): núcleo entera (las demostraciones de Invariant Labs, 2025, son citas dentro de una taxonomía estable).",
+ "- **21.5** (1.352): se parte. Núcleo: tríada letal y tabla de canales. Volátil: «Caso 4 — EchoLeak» (CVE-2025-32711, jun. 2025), «Matiz (2026-10) La inyección que se copia» y «Matiz (2026-11) la guía de la AEPD». Decisión menor abierta: la «Lección de diseño» del Caso 4 es un principio y podría quedarse en núcleo.",
+ "- **22.3** (700): se parte. Volátil: 22.3.1 Whisper entera (modelos, tabla WER, Matiz, Faster-Whisper), arquitecturas y precios TTS, tabla de elección. Núcleo: «🔴 Lección del mundo real» (latencia percibida y streaming). No hay en el texto un apartado de pipeline STT/TTS genérico que mover al núcleo, solo esa lección.",
+ "- **22.10** (969): volátil con data-nivel=profundidad (decisión del autor); sin lectura adicional.",
+ "- **8.8** (1.470): se parte, mayoría núcleo. Volátil: solo «Caching como capa externa: proxies transparentes» y su nota. El caching de prefijo ya está en 15.4b/c (tabla Anthropic ~90 % / OpenAI ~50 %): se deja con enlace. La caché semántica (con el caso de HyperRAG y el matiz 2026-12) es diseño: núcleo. El bloque «Laboratorio de errores — Prompt engineering» (casos P-1 a P-4) cae dentro de esta unidad por posición.",
+ "- **5.7f** (647): núcleo (era del volátil en la lista del encargo; se retira). **16.x** (2.182): núcleo, pero la unidad arrastra el «Laboratorio de errores — Módulo 3» (casos 3-1 y 3-2, con código Ollama) tras el pie de navegación del Cap. 16: al partir hay que separarlo del volátil. **A.1** (476): núcleo; los precios de la calculadora y del ejemplo llevan `data-vida`.",
+ ]
 L += ["\n## Pendiente antes de mover (lectura del cuerpo, sellos y data-vida)\n", "| N.º | Unidad | Etiqueta | Pendiente |", "|---|---|---|---|"]
 for u in salida:
     for x in u["pendiente"]: L.append(f'| {u["numero"] or "—"} | {u["titulo"][:50]} | {u["etiqueta"]} | {x} |')

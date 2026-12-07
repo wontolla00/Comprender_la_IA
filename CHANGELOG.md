@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 1c) — 7 diciembre 2026 · lectura completa y veredictos (sin mover ni marcar nada)
+
+Leídas completas 21.4, 21.5, 21.6, 22.3, 8.8, 5.7f, A.1 y 16.x. Veredictos: 21.4 y 21.6 núcleo; 21.5 se parte (Caso 4 EchoLeak y dos «Matiz» fechados al volátil); 22.3 casi todo volátil, salvo la «Lección del mundo real»; 22.10 volátil con `data-nivel="profundidad"`; 8.8 núcleo con solo el bloque de proxies transparentes al volátil (el caching de prefijo ya está en 15.4b/c: enlace, no copia); 5.7f pasa a núcleo; A.1 núcleo con `data-vida` en los tramos con precios; 16.x núcleo (arrastra el «Laboratorio de errores — Módulo 3», a separar al mover). Sellos nuevos solo en lo que se mueve, con `caduca rápido · revisión pendiente` (sin mes inventado). Manifiesto: núcleo 254 · volátil 36 · se parte 8. Siguiente: aprobación del autor antes de marcar `data-vida` y mover fragmentos.
+
 ## Refactor sistema · F5 (parte 1b) — 7 diciembre 2026 · manifiesto con las decisiones del autor (sin mover nada)
 
 El manifiesto aplica el encargo v2 y las respuestas del autor: «Módulos 0–5» = capítulos 0–20 menos lo volátil; Cap. 21/22 partidos según el reparto; 4.5 se parte por dentro; el Checkpoint del Módulo 3 pasa a núcleo fuera del Cap. 16; A.1 a núcleo; 3.5, 5.5 y 15.3 se quedan en núcleo con `data-vida`; los pares duplicados solo se enlazan; archivos de `volatil/` por tema (la fecha va dentro, no en el nombre). Resultado: núcleo 255 unidades (212.586 palabras ≈ 17,7 h), volátil 37 (30.562), se parten 6 (4.175). Listados en el informe: lecturas pendientes, sellos que habría que añadir (cambio de contenido, requiere aprobación) y destino sugerido por tema. No se ha movido ningún fragmento.

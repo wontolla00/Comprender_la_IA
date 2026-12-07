@@ -2,14 +2,14 @@
  "resumen": {
   "unidades": 298,
   "por_etiqueta": {
-   "núcleo": 255,
-   "volátil": 37,
-   "se parte por dentro": 6
+   "núcleo": 254,
+   "volátil": 36,
+   "se parte por dentro": 8
   },
   "palabras_por_etiqueta": {
-   "núcleo": 212586,
-   "volátil": 30562,
-   "se parte por dentro": 4175
+   "núcleo": 210912,
+   "volátil": 29414,
+   "se parte por dentro": 6997
   }
  },
  "unidades": [
@@ -1027,7 +1027,7 @@
    "senal_volatil": 1.8,
    "destino": null,
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
    "etiqueta": "se parte por dentro",
    "razon": "lista del encargo",
@@ -1233,7 +1233,8 @@
    "senal_volatil": 17.7,
    "destino": "ai-act",
    "pendiente": [
-    "una sola fuente de verdad del AI Act en volatil/ai-act"
+    "una sola fuente de verdad del AI Act en volatil/ai-act",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
    "etiqueta": "se parte por dentro",
    "razon": "autor: núcleo corto (qué te afecta) + calendario y actualización al volátil",
@@ -1749,13 +1750,10 @@
    "autor": 0,
    "ai_act": 0,
    "senal_volatil": 1.5,
-   "destino": "modelos",
-   "pendiente": [
-    "leer el cuerpo y partir si mezcla principio y dato con fecha",
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
-   ],
-   "etiqueta": "volátil",
-   "razon": "lista del encargo",
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "leída completa: leyes de escalado (Kaplan, Chinchilla) y su lectura práctica; sin datos que caduquen",
    "avisos": []
   },
   {
@@ -2136,7 +2134,7 @@
    "senal_volatil": 12.5,
    "destino": null,
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
    "etiqueta": "se parte por dentro",
    "razon": "lista del encargo",
@@ -2683,13 +2681,13 @@
    "autor": 0,
    "ai_act": 0,
    "senal_volatil": 2.7,
-   "destino": "precios-costes",
+   "destino": "herramientas",
    "pendiente": [
-    "leer el cuerpo y partir si mezcla principio y dato con fecha",
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "el caching de prefijo ya está en 15.4b/c: dejar el enlace, no mover",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
-   "etiqueta": "volátil",
-   "razon": "lista del encargo",
+   "etiqueta": "se parte por dentro",
+   "razon": "leída: técnicas (compresión, caching, caché semántica) al núcleo; solo el bloque «proxies transparentes» (categoría reciente) al volátil",
    "avisos": []
   },
   {
@@ -2781,7 +2779,9 @@
    "ai_act": 0,
    "senal_volatil": 30.9,
    "destino": null,
-   "pendiente": [],
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
    "etiqueta": "se parte por dentro",
    "razon": "lista del encargo",
    "avisos": []
@@ -3902,7 +3902,7 @@
    "senal_volatil": 8.4,
    "destino": null,
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
    "etiqueta": "se parte por dentro",
    "razon": "lista del encargo",
@@ -4128,7 +4128,7 @@
    "senal_volatil": 0.9,
    "destino": "herramientas",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo; data-nivel=profundidad",
@@ -4196,7 +4196,7 @@
    "senal_volatil": 1.4,
    "destino": "herramientas",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo; data-nivel=profundidad",
@@ -4582,7 +4582,7 @@
    "senal_volatil": 19.4,
    "destino": "precios-costes",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo; data-nivel=profundidad",
@@ -4606,7 +4606,7 @@
    "senal_volatil": 1.5,
    "destino": "precios-costes",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo; data-nivel=profundidad",
@@ -4652,7 +4652,7 @@
    "senal_volatil": 2.9,
    "destino": "herramientas",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -4676,7 +4676,7 @@
    "senal_volatil": 3.0,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "cabecera del Cap. 16 (AI Act en la práctica)",
@@ -4728,7 +4728,7 @@
    "senal_volatil": 4.3,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "Cap. 16 (regulación)",
@@ -4752,7 +4752,7 @@
    "senal_volatil": 0.0,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "Cap. 16 (regulación)",
@@ -4776,7 +4776,7 @@
    "senal_volatil": 18.9,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "Cap. 16 (regulación)",
@@ -4800,7 +4800,7 @@
    "senal_volatil": 5.9,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "Cap. 16 (regulación)",
@@ -4848,7 +4848,7 @@
    "senal_volatil": 0.0,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "Cap. 16 (regulación); data-nivel=profundidad",
@@ -4872,7 +4872,7 @@
    "senal_volatil": 0.0,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "Cap. 16 (regulación)",
@@ -5676,7 +5676,7 @@
    "senal_volatil": 1.8,
    "destino": "ciberseguridad-casos",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -5721,12 +5721,9 @@
    "ai_act": 0,
    "senal_volatil": 0.0,
    "destino": null,
-   "pendiente": [
-    "leer y marcar con data-vida los párrafos con fecha y nombre",
-    "leer el cuerpo y partir si mezcla principio y dato con fecha"
-   ],
+   "pendiente": [],
    "etiqueta": "núcleo",
-   "razon": "reparto Cap. 21 (pueden tener incidentes/CVE con fecha: esos párrafos al volátil)",
+   "razon": "leída completa: mecanismo y límites, sin hechos con fecha que mover",
    "avisos": []
   },
   {
@@ -5745,13 +5742,13 @@
    "autor": 0,
    "ai_act": 0,
    "senal_volatil": 5.9,
-   "destino": null,
+   "destino": "ciberseguridad-casos",
    "pendiente": [
-    "leer y marcar con data-vida los párrafos con fecha y nombre",
-    "leer el cuerpo y partir si mezcla principio y dato con fecha"
+    "marcar data-vida en 3 bloques; enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
-   "etiqueta": "núcleo",
-   "razon": "reparto Cap. 21 (pueden tener incidentes/CVE con fecha)",
+   "etiqueta": "se parte por dentro",
+   "razon": "leída: principio (tríada letal, canales) al núcleo; Caso 4 EchoLeak y dos recuadros «Matiz» fechados al volátil",
    "avisos": []
   },
   {
@@ -5771,12 +5768,9 @@
    "ai_act": 0,
    "senal_volatil": 0.0,
    "destino": null,
-   "pendiente": [
-    "leer y marcar con data-vida los párrafos con fecha y nombre",
-    "leer el cuerpo y partir si mezcla principio y dato con fecha"
-   ],
+   "pendiente": [],
    "etiqueta": "núcleo",
-   "razon": "reparto Cap. 21 (pueden tener incidentes/CVE con fecha)",
+   "razon": "leída completa: taxonomía de ataques estable (las demostraciones de 2025 son citas)",
    "avisos": []
   },
   {
@@ -5819,7 +5813,7 @@
    "senal_volatil": 10.8,
    "destino": "ciberseguridad-casos",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -5889,7 +5883,7 @@
    "senal_volatil": 4.2,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "reparto Cap. 21: fusionar con el AI Act del Cap. 16 (fuente única)",
@@ -5913,7 +5907,7 @@
    "senal_volatil": 13.1,
    "destino": "ciberseguridad-casos",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo; data-nivel=profundidad",
@@ -5989,7 +5983,7 @@
    "senal_volatil": 30.0,
    "destino": "modelos-multimodales",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -6013,12 +6007,11 @@
    "senal_volatil": 12.9,
    "destino": "modelos-multimodales",
    "pendiente": [
-    "leer y marcar data-vida",
-    "leer el cuerpo y partir si mezcla principio y dato con fecha",
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "marcar data-vida; el texto no tiene un apartado de pipeline STT/TTS genérico: lo estable es solo la lección",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
    "etiqueta": "se parte por dentro",
-   "razon": "reparto Cap. 22: pipeline STT/TTS y fallos al núcleo; Whisper y herramientas al volátil",
+   "razon": "leída: Whisper, tabla WER, precios y proveedores TTS al volátil; la «Lección del mundo real» (latencia percibida y streaming) al núcleo",
    "avisos": []
   },
   {
@@ -6039,7 +6032,7 @@
    "senal_volatil": 6.7,
    "destino": "modelos-multimodales",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -6111,7 +6104,7 @@
    "senal_volatil": 53.0,
    "destino": "modelos-multimodales",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -6179,13 +6172,12 @@
    "autor": 0,
    "ai_act": 0,
    "senal_volatil": 7.2,
-   "destino": null,
+   "destino": "modelos-multimodales",
    "pendiente": [
-    "decisión del autor pendiente",
-    "leer el cuerpo y partir si mezcla principio y dato con fecha"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
-   "etiqueta": "núcleo",
-   "razon": "provisional: Physical AI, volátil o profundidad (decide el autor); data-nivel=profundidad",
+   "etiqueta": "volátil",
+   "razon": "autor: Physical AI, tema de frontera; va al volátil y conserva data-nivel=profundidad; data-nivel=profundidad",
    "avisos": []
   },
   {
@@ -6232,7 +6224,7 @@
    "senal_volatil": 48.3,
    "destino": null,
    "pendiente": [
-    "opcional: partir fórmula (núcleo) y cifras (volátil)"
+    "leída: la calculadora y el ejemplo llevan precios y modelos con fecha (consultado 23/10/2026): marcar data-vida en esos tramos; no separar el widget de su CSS/JS"
    ],
    "etiqueta": "núcleo",
    "razon": "autor: la fórmula es matemática, no caduca (los precios sí, A.2)",
@@ -6594,7 +6586,7 @@
    "senal_volatil": 0.0,
    "destino": "ai-act",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -6854,7 +6846,7 @@
    "senal_volatil": 17.3,
    "destino": "precios-costes",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
@@ -6878,7 +6870,7 @@
    "senal_volatil": 10.8,
    "destino": "herramientas",
    "pendiente": [
-    "proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)"
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
    ],
    "etiqueta": "volátil",
    "razon": "lista del encargo",
