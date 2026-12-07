@@ -1114,3 +1114,12 @@ h2:where(.h1) { font-size: 1.9rem; margin: 0 0 10px; color: #0f172a; line-height
 .panel-progreso { font-size: .8rem; color: var(--muted); margin: -.8rem 0 1.4rem; }
 .panel-progreso button { font: inherit; margin-left: .5rem; padding: 2px 10px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
 .panel-progreso button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── F6 · enlaces sin estilo propio en modo oscuro ───────────────────────────
+   El azul por defecto del navegador (#0000ee) casi no se lee sobre fondo oscuro: enlace «← Comprender la IA» de la barra de las páginas
+   volátiles, «Rabanser, Kapoor et al.» y «§13.11» en 13.16. :where() deja la especificidad a la de `a`: cualquier regla propia del manual
+   (clases, widgets, parches) sigue ganando. Mismos colores que ya usa el parche de contraste de widgets. */
+:where(body.dark) a:where(:not([class])) { color: #8ec5ff; }
+:where(body.dark) a:where(:not([class])):visited { color: #c4b5fd; }
+body.dark .topbar-title a { color: #8ec5ff; }
+body.dark .topbar-title a:visited { color: #c4b5fd; }

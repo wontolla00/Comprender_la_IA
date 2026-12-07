@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F6 (contraste de enlaces en modo oscuro) — 7 diciembre 2026
+
+- **Un solo defecto, una sola regla** al final de `manual/src/css/base.css`: los enlaces sin clase salían en el azul por defecto del navegador sobre fondo oscuro. Afectaba al enlace «← Comprender la IA» de las páginas volátiles, a «Rabanser, Kapoor et al.» (13.16) y a «§13.11» (callout de 13.16). Contraste medido en oscuro: 8,07:1 en los tres. En claro no cambia nada (9,4 / 9,4 / 7,7).
+- **Sin cambios de texto.** Solo CSS; baseline regenerado y nueve tests en verde.
+- **Pendiente de F6:** la lista de comprobación visual en navegador (`manual/informes/f6-pendientes.md`).
+
 ## Refactor sistema · F5 (parte 2, revisión de redacción del autor, 07/12/2026)
 
 Cambios de redacción pedidos por el autor al leer los textos nuevos:
