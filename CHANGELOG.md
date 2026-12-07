@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v189 — 7 diciembre 2026 · §8.8: para quién es una respuesta cacheada
+
+Nota nueva `s88-cache-ambito-2026-12` tras el caso de la caché semántica: la clave debe cubrir todo lo que determina la respuesta, incluida la persona. Documenta un fallo de HyperRAG reproducido con dobles de prueba (la respuesta generada con memoria de un usuario se servía a otro y sobrevivía al borrado) y su corrección, y plantea cuatro preguntas de diseño, marcadas como razonamiento y no como incidentes. Origen: Triaje `2026-12-07 (a)`, CI-GW-1 (el fallo es HR-GW-1). Versión v188 → v189; copia de la v188 en `archivo/`.
+
 ## v188 — 7 diciembre 2026 · §0.4.6: Context Rot y matiz de RIKER en la nota de medidas de alucinación
 
 Se añade Context Rot (Chroma, 2025) a la nota de §0.4.6 y se matiza RIKER con los resultados de Qwen3 del artículo original: la fabricación no crece con el contexto en todos los modelos. La nota pasa a recoger siete pruebas e informes. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v187 → v188; copia de la v187 en `archivo/`.

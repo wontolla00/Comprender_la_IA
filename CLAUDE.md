@@ -46,6 +46,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Corrección de la nota de alucinación (07/12/2026)**: v186 corrige AA-Omniscience (v1.1, 3.000 preguntas) y HalluHard (con y sin web). Detalle en `taller/Registro_manual_v185_a_v186.md`.
 - **FACTS Grounding en §0.4.6 (07/12/2026)**: v187 añade una fila con las puntuaciones de Kaggle (14/11/2026). Detalle en `taller/Registro_manual_v186_a_v187.md`.
 - **Context Rot y RIKER en §0.4.6 (07/12/2026)**: v188 añade Context Rot y matiza RIKER con los datos de Qwen3. Detalle en `taller/Registro_manual_v187_a_v188.md`.
+- **Ámbito de la caché semántica (07/12/2026)**: v189 añade en §8.8 la nota `s88-cache-ambito-2026-12` (CI-GW-1). Detalle en `taller/Registro_manual_v188_a_v189.md`.
 - **Tablas en móvil (03/12/2026)**: v181 añade una regla de estilo para que las tablas se desplacen dentro de su recuadro en pantallas de hasta 768 px (CI-MV-1). Detalle en `taller/Registro_manual_v180_a_v181.md`.
 - **Corrección visual (03/12/2026)**: v180 acorta dos etiquetas de la figura de 11 pasos del Cap. 0 que se solapaban. Detalle en `taller/Registro_manual_v179_a_v180.md`.
 - **Modelos de decisión tipada (02/12/2026)**: v179 añade en §12.4b el estudio independiente de Rastogi (CI-JV-1). Detalle en `taller/Registro_manual_v178_a_v179.md`.

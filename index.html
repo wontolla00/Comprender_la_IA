@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v188</title>
+<title>Comprender la IA — Edición 2026 · rev. octubre 2026 · v189</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1113,7 +1113,7 @@ body.dark .exec-mode dt{color:#cbd5e1;}
 </head>
 <body>
 <div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v188 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v189 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20684,6 +20684,18 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 </tbody>
 </table>
 <p>Sin corrección, una pregunta de sentido opuesto a otra ya cacheada habría devuelto la respuesta contraria, con éxito HTTP y sin ningún error visible. La corrección no sube el umbral — no existe un valor que distinga esto de forma fiable solo por similitud coseno, y subirlo además hunde la tasa de aciertos legítimos. Añade una guarda léxica aparte: si una de las dos consultas contiene un marcador de negación explícito ("no", "not", "nunca", "tampoco"...) y la otra no, el hit se descarta sin importar cuán alta sea la similitud. Alcance declarado explícitamente en el propio código, no sobrevendido: la guarda cierra la negación léxica explícita, no antónimos sin negación ("barato" / "caro") — eso exigiría un verificador semántico más caro (cross-encoder/NLI), no una guarda léxica.</p>
+</div>
+<div class="nota" id="s88-cache-ambito-2026-12">
+<strong>🔎 Matiz (2026-12) · La caché también necesita saber para quién es la respuesta</strong>
+<p>La clave de una caché de respuestas tiene que cubrir todo lo que determina la respuesta. En §13.15, Caso 1, faltaban parámetros de recuperación; aquí falta la persona. Si la respuesta depende de quién pregunta (sus permisos, su organización, sus datos o una memoria de conversaciones anteriores), dos preguntas con las mismas palabras no son la misma pregunta, y ningún umbral de similitud lo ve.</p>
+<p>Ocurrió otra vez en HyperRAG. Con la memoria de usuario activada (viene apagada), lo recordado entra en el prompt, pero la clave de la caché seguía siendo <code>(top_k, capas activas)</code>. Reproducido el 7 de diciembre de 2026 con dobles de prueba, sin modelo real: la respuesta generada con la memoria de un usuario se servía a otro, a una consulta sin sesión y al mismo usuario después de borrar su memoria. Añadir el identificador de usuario a la clave separa a unos usuarios de otros, pero no resuelve el borrado, porque la memoria cambia. La corrección es no leer ni escribir la caché en un turno que usa memoria; el precio es que esos turnos llaman siempre al modelo.</p>
+<p>Preguntas que conviene hacerse antes de activar una caché de respuestas (razonamiento de diseño, no incidentes observados):</p>
+<ul>
+<li><strong>¿Qué entra en el prompt además de la pregunta?</strong> Todo eso va en la clave, o ese turno no se cachea.</li>
+<li><strong>¿Llega el borrado a la caché?</strong> Un dato borrado de su origen puede seguir dentro de una respuesta guardada.</li>
+<li><strong>¿Pasa un acierto por los controles de salida?</strong> Una respuesta cacheada sigue siendo una salida: si se devuelve antes del filtro, un filtro endurecido ayer no la ve.</li>
+<li><strong>¿Se enmascaran los datos personales antes de buscar en la caché?</strong> Si «el saldo de Ana» y «el saldo de Benito» se convierten ambos en «el saldo de [PERSONA]», las dos preguntas pasan a ser la misma.</li>
+</ul>
 </div>
 <div class="lab-errores" id="lab-cap8-prompt">
 <div class="lab-header">🔴 Laboratorio de errores — Prompt engineering en producción</div>
