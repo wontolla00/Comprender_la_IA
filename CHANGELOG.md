@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v186 — 7 diciembre 2026 · §0.4.6: corrección de la nota de medidas de alucinación
+
+Corrección escrita de la nota de v185 tras leer las fuentes de AA-Omniscience y HalluHard. AA-Omniscience es ahora la v1.1 (3.000 preguntas, no 6.000): Opus 5.5 marca 48 de índice y 50 % de alucinación, y no el 46 que figuraba en v185, copia sin fecha. HalluHard: Opus 4.5 es el mejor solo con búsqueda web; sin ella la media va de 53,8 % a 85,1 %. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v185 → v186; copia de la v185 en `archivo/`.
+
 ## v185 — 6 diciembre 2026 · §0.4.6: nota sobre cómo se mide la alucinación
 
 Nota nueva en §0.4.6 con cinco pruebas públicas (Vectara, HalluHard, RIKER, AA-Omniscience, FaithBench): qué mide cada una, cómo cuenta y lo que dice en su fecha. Se aclara que las cifras no se pueden comparar entre pruebas. Solo entran cifras comprobadas en la fuente primaria. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v184 → v185; copia de la v184 en `archivo/`.
