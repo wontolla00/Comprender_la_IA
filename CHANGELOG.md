@@ -2,6 +2,18 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (arreglo de marcado, Cap. 13) — 7 diciembre 2026 · el recuadro «Resultado de este capítulo» ya no engulle 13.14.6, 13.15 y 13.16
+
+**Es un fallo de marcado de v189, no una decisión de diseño.** En `index.html` v189 el `<div class="resultado-final">` se abría al final de 13.14 (antes del `<h3 id="s13146">`) y se cerraba en «Resultado de este capítulo», de modo que 13.14.6, 13.15 y 13.16 (335 etiquetas) quedaban dentro de un recuadro que en los demás capítulos solo contiene el h3 y un párrafo. Detectado al intentar mover 13.14 a `volatil/herramientas`.
+
+- **Qué se cambió (un solo traslado, dos fragmentos):** la apertura `<div class="resultado-final">` pasa de `0311_html_s1314.html` (−1 línea) a `0313_html_s1316.html` (+1 línea, justo antes de `<h3>✅ Resultado de este capítulo</h3>`). No se añade ni se quita ningún `</div>`.
+- **Corrección de mi diagnóstico previo:** había dicho que el `</div>` de la cabecera del Cap. 14 era sobrante. Era incorrecto: ese `</div>` cierra el `chapter-header c14` de `0313`. El fallo era una sola apertura mal colocada; por eso el arreglo mueve una apertura y no cierra ni quita otros `</div>`.
+- **Ya no es byte a byte v189**, y es lo esperado. `tests/baseline/index.f5.sha256` se regenera con este commit.
+- **Verificación del DOM** (`tests/verif_dom_resultado_final.py`, navegador): 4271 elementos con la misma firma y profundidad antes y después; la única diferencia son 339 elementos (13.14.6, 13.15, 13.16) que salen del recuadro; el recuadro pasa de 74 hijos / 342 descendientes a `['H3','P']` / 3. Capturas en claro y oscuro enviadas al autor.
+- **Efecto visible:** el borde y el fondo de `resultado-final` rodean ahora solo «Resultado de este capítulo», como en los demás capítulos; 13.14.6, 13.15 y 13.16 se ven sin recuadro. **El autor debe mirar las capturas y la clase `resultado-final` antes de aprobar.**
+- **Test nuevo:** `tests/test_fragmentos_equilibrados.py` ahora parsea con pila las páginas volátiles construidas (la anidación mal cerrada que contar no detecta) y falla si un `.resultado-final` contiene más de 40 etiquetas. Comprobado: falla con el marcado v189 original y pasa con el arreglo.
+- **Informe** `manual/informes/f5-fragmentos-desequilibrados.md` (`--informe`): de los 97 fragmentos del núcleo con `<div>`/`<details>` desequilibrado, 95 son cabecera de capítulo, 2 son contenedores partidos en la frontera de fragmento y 0 quedan sin compensar. **Límite:** el balance neto no detecta el fallo de 13.14 (había un `<div>` abierto de más y un `</div>` de más); no sustituye a la revisión editorial de los recuadros.
+
 ## Refactor sistema · F5 (parte 2, tema herramientas) — 7 diciembre 2026 · quinto tema volátil; 13.14 no se mueve
 
 `manual/tools/f5_partir_herramientas.py` crea `manual/src/volatil/herramientas/`. Al volátil: el bloque «proxies transparentes» de 8.8 (bajo un `<h2 id="s88-proxies">` estructural «8.8 (continuación) Caching como capa externa: proxies transparentes»; el laboratorio de errores del Cap. 8, que vive en el mismo fragmento, se queda), 13.11 (`data-nivel="profundidad"` y la etiqueta «★ Propuesta del autor» intactos; su separador final se queda), 15.6 hasta su separador (el «Resultado de este capítulo», la navegación y la cabecera del Cap. 16 del mismo fragmento se quedan) y D.2 (sin su separador). Núcleo: un párrafo de enlace en cada hueco.
