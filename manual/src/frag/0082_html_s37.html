@@ -1,0 +1,43 @@
+<h2 id="s37">3.7 Umbrales y acciones: el diseño de guardarraíles</h2>
+<p>En tus sistemas de calidad tienes umbrales y acciones: si el null rate supera el 5%, bloqueas la carga. Si la distribución cambia más de 2 desviaciones estándar, lanzas una alerta. En sistemas IA, el mismo principio aplica pero sobre dimensiones de calidad probabilísticas.</p>
+<table>
+<thead><tr><th>Situación</th><th>Umbral orientativo</th><th>Acción recomendada</th></tr></thead>
+<tbody>
+<tr><td>Faithfulness score &lt; 0.7</td><td>Alto riesgo de alucinación</td><td>No mostrar la respuesta. Escalar a humano o pedir reformulación.</td></tr>
+<tr><td>Context recall &lt; 0.5</td><td>El retrieval no encuentra los documentos relevantes</td><td>Revisar chunking y modelo de embedding. El problema está arriba del pipeline.</td></tr>
+<tr><td>Calidad muy inferior en un segmento de usuarios</td><td>Brecha &gt; 15% vs. media</td><td>Investigar si el corpus cubre bien ese segmento. Posible sesgo.</td></tr>
+<tr><td>Preguntas sin respuesta por falta de cobertura</td><td>&gt; 20% del total</td><td>Ampliar el corpus. No es un problema del LLM, es un problema de datos.</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>⬠ El pentágono del modelo efectivo: manda el lado más bajo</strong>
+    Del modelado de datos clásico llega un marco que aplica igual de bien a un golden dataset o a un pipeline RAG completo: un modelo <em>correcto</em> todavía puede ser un <em>mal</em> modelo. Cinco dimensiones a evaluar por separado: <strong>validez semántica</strong> (¿representa fielmente el dominio?), <strong>operatividad técnica</strong> (¿funciona con el rendimiento requerido?), <strong>instrumentalidad organizacional</strong> (¿el equipo puede usarlo y mantenerlo?), <strong>sostenibilidad evolutiva</strong> (¿sobrevive al cambio de requisitos?) y <strong>confianza y control</strong> (¿es auditable, gobernable?). La regla de decisión es la que importa: <em>manda el lado más bajo, no el promedio</em> — promediar es la forma más eficiente de aprobar un mal modelo. Un RAG con faithfulness excelente pero que nadie del equipo sabe re-indexar tiene un pentágono con un lado hundido, y ese lado define su valor real. Aplica esta regla a la tabla de umbrales de arriba: los umbrales se evalúan en AND, no en promedio ponderado.</div>
+<hr class="sep"/>
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 3</div>
+<div class="lr-title">Evaluación de LLM: la trampa del benchmark contaminado y la métrica equivocada</div>
+<div class="lr-body">Un equipo de product ML usó ROUGE-L como métrica principal para evaluar un sistema de resumen. El modelo con mejor ROUGE-L en evaluación offline producía resúmenes que los usuarios rechazaban el 40% de las veces — copiaba frases textuales del documento de forma mecánica, maximizando la superposición n-gram con la referencia sin capturar la esencia. El equipo con el ROUGE-L más bajo era el favorito de los usuarios porque sintetizaba con lenguaje propio.<br/><br/>Segundo problema: descubrieron que tres de los veinte documentos de evaluación estaban en el corpus de entrenamiento del modelo base, inflando artificialmente las métricas en un 15%.</div>
+<div class="lr-lesson"><strong>Lección:</strong> (1) Las métricas automáticas de superposición de n-gramas (ROUGE, BLEU) miden similitud superficial, no calidad. Complétalas siempre con evaluación humana o con un LLM-as-judge bien calibrado. (2) La contaminación de datos de evaluación invalida los resultados — verifica siempre que tu test set no esté en el corpus de entrenamiento del modelo que evalúas.</div>
+</div>
+<div class="callout concept">
+<h4 id="ca-oraculo">📐 Concepto del autor: imitar al oráculo no es evaluar bien <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>Cuando calibras un LLM-as-judge (o cualquier evaluador automático) contra una referencia — un golden dataset, un sistema de reglas, un humano experto — una alta concordancia con esa referencia (recall, exact match, κ) demuestra que el evaluador <strong>imita</strong> bien a la referencia. No demuestra que la referencia mida <strong>calidad real</strong>.</p>
+<p>La pregunta a responder antes de celebrar un 95%+ de concordancia es: ¿la referencia es un <strong>piso</strong> (reglas básicas que cualquier sistema decente debería superar) o un <strong>techo</strong> (juicio experto con información que el evaluador automático no tiene)? Si es un piso, imitarla al 96% no es un logro — es casi tan limitado como las reglas. Si es un techo, sí lo es. La métrica de concordancia no distingue entre ambos casos; solo la inspección cualitativa de los desacuerdos lo hace.</p>
+<p>Consecuencia práctica para tu pipeline de evaluación (→ 13.2, 13.3): si comparas arquitecturas de evaluador (heurística vs. LLM único vs. comité/debate multi-agente) contra una misma referencia, comprueba que todas reciben la <strong>misma señal de supervisión</strong>. Un evaluador calibrado directamente contra el oráculo y otro que genera consenso sin acceso a él no compiten en igualdad de condiciones — y el que pierde podría estar detectando justamente los casos donde el oráculo se equivoca, no los que peor evalúa.</p>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
+<p>Puedes liderar la conversación de calidad en un proyecto de IA. Sabes qué medir (las cuatro dimensiones), con qué (golden dataset + métricas como RAGAS), cuándo actuar (umbrales sobre faithfulness, recall, equidad) y dónde el problema suele estar (el corpus, antes que el LLM). Tu experiencia en calidad del dato no es bagaje del pasado: es tu ventaja competitiva en este dominio.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap2">
+<div class="nav-dir">← Anterior</div>
+<div data-lab-ref="3"></div>
+<div class="nav-title">Cap. 2 · De esquemas a espacios vectoriales</div>
+</a>
+</div>
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAPÍTULO 4 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="chapter-header cap4" id="cap4">
+<div class="chapter-tag">Capítulo 4 · Módulo 1</div>

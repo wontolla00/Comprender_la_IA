@@ -1,0 +1,57 @@
+<h2 id="s87b">8.7b El prompt como deuda técnica: la caducidad que no depende de ti <span class="badge-propuesta">★ Propuesta del autor</span></h2>
+<p>§8.7 trata el prompt como artefacto versionado: hash junto a la respuesta, staging, revisión, registro del porqué. Todo eso protege contra un tipo de cambio — el que <em>tú</em> haces. Falta el otro, que no controlas: <strong>el prompt puede quedarse obsoleto sin que nadie lo toque</strong>, porque cambió el modelo debajo.</p>
+<p>Es deuda técnica en el sentido estricto del término. Un préstamo tomado contra una capacidad que el modelo no tenía, con intereses que se pagan cuando esa capacidad llega y el andamiaje sigue puesto.</p>
+<h3 id="s87b1">8.7b.1 Dos relojes distintos</h3>
+<p>La distinción que hace operativa toda esta sección, y que casi nunca se hace explícita, es que <strong>no todas las instrucciones envejecen por el mismo motivo</strong>:</p>
+<table>
+<thead><tr><th></th><th>Declaración descriptiva</th><th>Instrucción prescriptiva</th></tr></thead>
+<tbody>
+<tr><td><strong>Qué dice</strong></td><td>Qué <em>es</em> algo: "este importe es neto", "esta métrica salió de una heurística"</td><td>Cómo <em>hacer</em> algo: "primero analiza el esquema, luego escribe la consulta, luego valídala"</td></tr>
+<tr><td><strong>Envejece con</strong></td><td>El mundo. Caduca cuando cambia la regla de negocio, el esquema o el proceso.</td><td>El modelo. Caduca cuando el modelo aprende a hacer solo lo que le estabas dictando.</td></tr>
+<tr><td><strong>Quién lo detecta</strong></td><td>El dueño del dominio, normalmente cuando ya falló algo</td><td>Nadie, salvo que se mida — el sistema sigue funcionando, solo que peor de lo que podría</td></tr>
+<tr><td><strong>Qué hacer al migrar de modelo</strong></td><td>Conservar. La procedencia no depende del modelo.</td><td>Revisar una por una. Puede que sobre la mitad.</td></tr>
+</tbody>
+</table>
+<p>Esto importa porque el consejo que circula — <em>"borra tu fichero de memoria, tus skills y tus hooks"</em> — mezcla las dos categorías. Como corrección de un exceso concreto es razonable. Generalizado, te lleva por delante la procedencia junto con el andamiaje, y la procedencia es lo que §2.5.4 y §4.7b dicen que hay que conservar.</p>
+<h3 id="s87b2">8.7b.2 Por qué el mismo prompt rinde distinto en otro modelo</h3>
+<p>Cualquiera que haya industrializado un caso de uso con LLM y lo haya monitorizado ha visto variaciones, a veces grandes, al cambiar de modelo sin tocar nada más. Dos causas principales:</p>
+<ul>
+<li><strong>La capacidad de planificación cambia.</strong> Un modelo que antes necesitaba que le dictaras los pasos hoy puede decidirlos mejor que tu procedimiento. Seguir imponiéndoselo lo <em>limita</em>: le prohíbes la estrategia que habría elegido. Éste es el caso en que una instrucción no solo sobra, sino que resta.</li>
+<li><strong>La interpretación de las instrucciones cambia.</strong> "Sé conciso", "no inventes", "responde en formato JSON" no significan lo mismo entre familias de modelos, ni siquiera entre versiones. La diferencia es invisible en uso conversacional y se vuelve decisiva cuando se exige precisión y reproducibilidad.</li>
+</ul>
+<p>Y hay un tercer factor que suele confundirse con los anteriores: <strong>no consumes un modelo, consumes un modelo dentro de un arnés</strong> — herramientas disponibles, número de reintentos, orquestación, ventana efectiva. Un cambio en el arnés modifica lo que el modelo <em>puede hacer</em>; un cambio de modelo modifica <em>cómo interpreta lo que le pides</em>. Son fenómenos distintos y mezclarlos hace imposible atribuir una regresión a su causa. Al migrar, conviene mover uno de los dos a la vez.</p>
+<div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚠ Cambiar de modelo no es una migración de no-regresión</strong>
+<p>Los tests de no-regresión comprueban que nada empeoró respecto al comportamiento anterior. Es la pregunta equivocada. El escenario que importa es el contrario: el sistema pasa todos los tests <em>y aun así</em> está rindiendo por debajo de lo que el modelo nuevo permitiría, porque tus instrucciones lo están conteniendo. Ninguna suite de no-regresión detecta eso, por construcción: mide contra el pasado, y el pasado es justamente lo que hay que cuestionar.</p>
+</div>
+<h3 id="s87b3">8.7b.3 El inventario de instrucciones con procedencia</h3>
+<p>La versión utilizable del consejo "borra tus instrucciones" no es borrar a ciegas: es <strong>marcar cada instrucción con el modelo y la fecha en que se comprobó que hacía falta</strong>, y revisarla cuando cambie el modelo. Mismo principio de §4.7b — un artefacto que no dice de dónde viene no se puede auditar:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font-size:.8rem;overflow-x:auto;"># prompts/sql_generation.yaml
+id: sql_generation
+tuned_for:   "modelo-X-2025-06"    # contra qué se ajustó
+verified_on: "2026-03-14"          # última vez que se midió que aporta
+why:         "sin el paso explícito de validación, 18% de consultas
+              con JOIN incorrecto sobre el golden dataset"
+sunset_check: "reevaluar en cada cambio de familia de modelo"</pre>
+<p>El campo que hace el trabajo es <code>why</code>, y tiene que contener un <strong>número</strong>, no una intención. "Sin esto el modelo se lía" no es revisable dentro de seis meses; "18% de consultas con JOIN incorrecto sobre el golden dataset" sí — se vuelve a medir y se ve si sigue siendo 18% o ya es 2%. Una instrucción cuya justificación no se puede volver a medir no se podrá retirar nunca, porque nadie sabrá si quitarla es seguro. Es exactamente el mismo criterio de §2.5.4: la declaración que no tiene una prueba detrás es documentación, y la documentación no se retira, se acumula.</p>
+<h3 id="s87b4">8.7b.4 Protocolo de migración de modelo</h3>
+<ol>
+<li><strong>Congela el arnés.</strong> Mismas herramientas, misma orquestación, mismos reintentos. Solo cambia el modelo. Si mueves las dos cosas a la vez, cualquier diferencia es inatribuible.</li>
+<li><strong>Baseline con las instrucciones actuales.</strong> El golden dataset de §3.3 sobre el modelo nuevo, sin tocar nada. Esto es lo que un test de no-regresión te daría — y es solo el punto de partida.</li>
+<li><strong>Ablación, instrucción por instrucción.</strong> Para cada bloque prescriptivo del prompt: quítalo y vuelve a medir. Si la métrica no empeora, el bloque ya no aporta y es deuda pura. Es tedioso y es el único paso que produce información real.</li>
+<li><strong>Prueba la versión mínima.</strong> Solo objetivo y restricciones duras, sin procedimiento. En modelos con planificación fuerte suele ganar, y cuando gana el ahorro es doble: mejor calidad y menos tokens por llamada.</li>
+<li><strong>Documenta lo retirado, no solo lo que queda.</strong> Anota qué instrucción se eliminó, contra qué modelo y con qué número. Sin ese registro, el próximo incidente hará que alguien la vuelva a añadir "por si acaso", y habrás pagado la deuda dos veces.</li>
+<li><strong>Vuelve a fijar <code>tuned_for</code> y <code>verified_on</code>.</strong> Si no, la migración siguiente empieza otra vez a ciegas.</li>
+</ol>
+<div class="callout concept">
+<h4>🧭 El coste de no hacerlo, y por qué se ignora</h4>
+<p>Es deuda que <strong>no genera síntomas</strong>. Un prompt obsoleto no lanza errores, no dispara alertas, no aparece en un postmortem. Simplemente hace que el sistema rinda por debajo de su techo, indefinidamente, mientras todos los indicadores siguen en verde. Es la forma más difícil de deuda de justificar ante un comité — y por eso se acumula justo en los sistemas mejor gobernados, donde nadie toca lo que funciona.</p>
+<p>La contrapartida sana es no dramatizar: la mayoría de las instrucciones no cuestan casi nada, y una ablación completa en cada actualización menor sería su propia forma de despilfarro. El criterio razonable es <strong>revisión completa al cambiar de familia de modelo</strong>, y revisión de los bloques procedimentales más largos en cada salto de versión mayor.</p>
+<p><em>Referencia cruzada: §3.3 (golden dataset), §4.4 (catálogo de modelos y versiones), §5.5b (nota de actualización: medir antes de rediseñar), §8.4 (protocolo de evaluación de prompts), §8.7 (versionado y hash), §15 (MLOps).</em></p>
+</div>
+<div class="callout" style="border-color:var(--green);background:var(--green-light,rgba(22,163,74,.06));">
+<strong>📌 Respaldo empírico externo, agosto 2026</strong>
+    Esta sección se escribió como propuesta del autor, sin más respaldo que el razonamiento expuesto. Un estudio a gran escala la confirma: Chakrabarti, "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding" (arXiv:2608.11095, ago. 2026), rastrea 247.694 ciclos de vida de instrucciones en 1.867 repositorios reales con ficheros CLAUDE.md/AGENTS.md/copilot-instructions.md, y mide exactamente el mecanismo que este apartado describía por intuición: el hazard de eliminación de una instrucción <strong>cae</strong> con su edad (pendiente log-hazard -0,032/commit) — lo contrario de lo que predice "la instrucción caducó", y consistente con que el mantenedor pierde la razón por la que se añadió. Los ficheros crecen sin límite (+226% de media sobre su propio ciclo de vida) precisamente porque añadir cuesta O(1) y borrar con seguridad exige reconstruir un porqué que ya no está. Cuando se limpia, casi siempre es por reescritura total (76,8% de las "muertes"), y el crecimiento se reanuda después, más rápido que antes.
+    <br/><br/>
+    El remedio que el estudio valida experimentalmente es, en esencia, el mismo mecanismo del campo <code>why</code> de arriba: instrucciones anotadas con el razonamiento que las motivó, nunca vistas por el modelo ejecutor, solo por el siguiente mantenedor, eliminan el 99,3% del exceso de tamaño en el experimento controlado del paper y mejoran hasta un 23,1% el seguimiento de instrucciones en prompts reales (según el resumen del artículo). La condición que hace el remedio funcionar es la misma que exige el campo <code>why</code> de este apartado: la justificación tiene que poder volver a comprobarse — "18% de JOIN incorrecto" se puede remedir; "por si acaso" no.
+  </div>

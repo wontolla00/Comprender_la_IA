@@ -1,0 +1,23 @@
+<h2>C.5 Tool use y agentes</h2>
+<table>
+<thead><tr><th>Recurso</th><th>Qué aporta</th><th>Cuándo usarlo</th><th>Límite / advertencia</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>OpenAI Function Calling Best Practices</strong> (documentación oficial, actualizada 2024-2025)</td>
+<td>Patrones de routing, definición de schemas, fallback, y seguridad. El estándar que otros proveedores han adaptado.</td>
+<td>Punto de partida para cualquier implementación de tool use. Aplica a otros proveedores con adaptaciones mínimas.</td>
+<td>Vendor-specific en algunos patrones. Para sistemas multi-proveedor o open-weight, complementar con documentación de Anthropic (tool use) y LangChain.</td>
+</tr>
+<tr>
+<td><strong>LangGraph</strong> (LangChain)</td>
+<td>Estado explícito, ciclos, debugging visual. El framework más maduro para pipelines de agentes complejos con control preciso del flujo.</td>
+<td>Pipelines con validación intermedia, ciclos de retry, o múltiples rutas de decisión.</td>
+<td>Curva de aprendizaje más pronunciada que alternativas. Overhead para casos simples donde un agente lineal basta.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Recursos en español</strong>
+    La mayoría de los papers y documentación técnica están en inglés. Para comprensión en español: el blog oficial de Hugging Face publica traducciones de los papers más relevantes; la comunidad de LangChain en español (Discord + forum) es activa; y los canales de YouTube de Midudev y Dotcsv cubren implementaciones prácticas de las técnicas de este apéndice. Para noticias y análisis crítico, The Batch de deeplearning.ai tiene versión en español.
+  </div>
+</div>

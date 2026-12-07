@@ -1,0 +1,25 @@
+
+<p>Una pregunta que te harán frecuentemente. La respuesta corta: no son mutuamente excluyentes, pero cada una tiene un perfil de uso distinto. En la práctica, RAG es el punto de partida correcto en la mayoría de los casos. El contexto largo y RAFT son alternativas válidas en circunstancias específicas.</p>
+<table>
+<thead><tr><th>Criterio</th><th>RAG</th><th>Fine-tuning</th><th>Contexto largo</th><th>RAFT</th></tr></thead>
+<tbody>
+<tr><td>Datos cambian con frecuencia</td><td>✅ Actualización inmediata</td><td>❌ Reentrenamiento costoso</td><td>❌ Re-inyección costosa</td><td>❌ Re-entrena con nuevos datos</td></tr>
+<tr><td>Trazabilidad de fuente</td><td>✅ Citas verificables</td><td>❌ Conocimiento "fundido"</td><td>❌ No hay trazabilidad por fragmento</td><td>❌ Conocimiento "fundido"</td></tr>
+<tr><td>Auditabilidad del output</td><td>Alta</td><td>Baja</td><td>Muy baja (opaca)</td><td>Baja</td></tr>
+<tr><td>Corpus pequeño y estático</td><td>⚠️ Funciona pero puede ser excesivo</td><td>✅ Ideal</td><td>✅ Si cabe en la ventana</td><td>✅ Ideal</td></tr>
+<tr><td>Coste por consulta</td><td>Bajo</td><td>Bajo</td><td>Alto (todos los tokens siempre)</td><td>Bajo</td></tr>
+<tr><td>Tiempo al mercado</td><td>✅ Días o semanas</td><td>❌ Semanas o meses</td><td>✅ Días</td><td>❌ Semanas (entrenamiento)</td></tr>
+<tr><td>Resistencia al ruido del retrieval</td><td>⚠️ El LLM puede desorientarse con chunks irrelevantes</td><td>Sin retrieval</td><td>⚠️ Degradación si la info está en el centro</td><td>✅ Entrenado específicamente para ignorar ruido</td></tr>
+<tr><td>Necesitas tono o estilo específico</td><td>⚠️ Limitado por instrucción</td><td>✅ Modela el comportamiento</td><td>⚠️ Limitado</td><td>✅ Modela también el comportamiento</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 RAFT: una opción válida para corpus estáticos, no una estrategia universal</strong>
+    RAFT (Retrieval-Augmented Fine-Tuning, Zhang et al., UC Berkeley / Microsoft, 2024) combina RAG y fine-tuning: el modelo se entrena específicamente sobre pares (pregunta, corpus con fragmentos relevantes <em>y</em> distractores, respuesta correcta). El resultado es un modelo que sabe ignorar el ruido que el retrieval trae inevitablemente, y citar correctamente las fuentes.<br/><br/>
+<strong>Cuándo tiene sentido considerar RAFT:</strong> corpus de dominio muy estable (manuales técnicos fijos, normativas consolidadas, bases de conocimiento corporativo sin actualizaciones frecuentes) donde RAG estándar produce errores sistemáticos por terminología específica y el equipo tiene capacidad real de ejecutar y mantener un pipeline de fine-tuning. La adopción industrial de RAFT en 2025 sigue siendo limitada — la complejidad operativa y el coste de mantenimiento son barreras reales. No sirve para conocimiento dinámico y no sustituye un retrieval deficiente.
+  </div>
+<div class="warning">
+<strong>⚠️ El contexto largo no es una alternativa general a RAG</strong>
+    Los modelos con ventanas de 1M tokens pueden parecer la solución más simple: mete todos los documentos y olvídate del retrieval. Pero tiene dos limitaciones críticas que lo hacen inadecuado para la mayoría de los sistemas en producción: (1) la precisión en tareas multi-paso se degrada notablemente a partir de ~64K–80K tokens (ver Cap. 5.5), y (2) no hay trazabilidad — no puedes saber qué fragmento influyó en la respuesta ni auditar el proceso. Úsalo solo para corpus pequeños, estáticos y cuando el análisis global es más importante que la precisión factual exacta.
+  </div>
+<hr class="sep"/>

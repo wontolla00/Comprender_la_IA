@@ -1,0 +1,32 @@
+<h2 id="s194">19.4 Cómo responder las preguntas de entrevista que más importan</h2>
+<p>Estas son las preguntas que los equipos técnicos de IA realmente hacen, y cómo responderlas desde tu experiencia en datos:</p>
+<table>
+<thead><tr><th>Pregunta</th><th>Lo que buscan</th><th>Cómo responder desde datos</th></tr></thead>
+<tbody>
+<tr>
+<td>"Diseña un sistema RAG para [caso de uso]"</td>
+<td>Que sepas tomar decisiones de arquitectura, no solo listar componentes</td>
+<td>Empieza por el corpus y el tipo de consultas (tu experiencia en modelado de datos). Justifica cada componente (embedding, chunking, BD vectorial) con criterios técnicos concretos, no con preferencias.</td>
+</tr>
+<tr>
+<td>"El sistema RAG da respuestas incorrectas. ¿Cómo lo diagnosticas?"</td>
+<td>Que tengas un proceso de diagnóstico sistemático, no que "pruebes cosas"</td>
+<td>Protocolo de diagnóstico del Cap. 7: primero inspecciono los fragmentos recuperados, luego mido Hit Rate@5, luego aislo si el problema es retrieval o generación. Es exactamente como diagnosticarías un pipeline de datos roto.</td>
+</tr>
+<tr>
+<td>"¿Cómo garantizas la calidad de un sistema de IA en producción?"</td>
+<td>Que entiendas que la calidad no es un evento puntual sino un proceso continuo</td>
+<td>Golden dataset + métricas RAGAS + monitorización continua con umbrales de alerta. Es tu mismo esquema de data quality monitoring, con las métricas adaptadas.</td>
+</tr>
+<tr>
+<td>"¿Qué cambias en el prompt de un modelo de razonamiento como o3 vs. GPT-4o?"</td>
+<td>Que estés al día con los modelos actuales y entiendas sus diferencias</td>
+<td>Con modelos de razonamiento nativo, no pido "piensa paso a paso" (lo hace internamente), prefiero prompts más directos y no uso few-shot si no es necesario (puede anclar el razonamiento). Ver Cap. 9.</td>
+</tr>
+<tr>
+<td>"¿Cómo aplicarías el AI Act a este sistema?"</td>
+<td>Que puedas hablar de gobernanza sin que sea un tema exclusivamente de Legal</td>
+<td>Clasifica el sistema por nivel de riesgo con el test del Cap. 11. Si es alto riesgo (RRHH, crédito, salud), lista las obligaciones concretas. Demuestra que entiendes la diferencia entre proveedor y deployer.</td>
+</tr>
+</tbody>
+</table>

@@ -1,0 +1,24 @@
+<style>
+#ragw72{--bg:#f8fafc;--card:#fff;--border:#cbd5e1;--text:#1e293b;--muted:#64748b;--accent:#2563eb;--accent-light:#dbeafe;
+ font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:18px}
+#ragw72 h1{font-size:1.1rem;color:var(--text);margin:0}
+#ragw72 .sub{color:var(--muted);font-size:.85rem;margin:6px 0 12px}
+#ragw72 .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+@media(max-width:900px){#ragw72 .layout{grid-template-columns:1fr}}
+#ragw72 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+#ragw72 .phases{display:flex;flex-direction:column;gap:18px}
+#ragw72 .phase{border:1.5px solid var(--border);border-radius:12px;padding:12px}
+#ragw72 .phase.offline{border-color:#93c5fd;background:#f0f7ff}
+#ragw72 .phase.online{border-color:#86efac;background:#f0fdf4}
+#ragw72 .phase h2{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+#ragw72 .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ragw72 .node{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;min-width:86px;text-align:center;cursor:pointer;transition:.18s}
+#ragw72 .node:hover{border-color:var(--accent);transform:translateY(-2px)}
+#ragw72 .node.active{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+#ragw72 .node .ico{font-size:1.1rem}#ragw72 .node b{display:block;font-size:.78rem}#ragw72 .node span{font-size:.68rem;color:var(--muted)}
+#ragw72 .arrow{color:var(--muted);font-weight:700}
+#ragw72 .controls{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+#ragw72 .btn{border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:8px;font-size:.8rem;cursor:pointer}
+#ragw72 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+#ragw72 .code{font-family:'IBM Plex Mono',monospace;background:#0f172a;color:#e2e8f0;padding:8px;border-radius:8px;font-size:.76rem;margin-top:8px}
+</style>

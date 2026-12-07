@@ -1,0 +1,96 @@
+<h2 id="s14">1.4 El chunking: el particionado que más importa<span class="version-badge">2025-11</span></h2>
+<div id="w-chunking" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#1c1917,#292524,#1c1917);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">✂️ Estrategias de chunking — el mismo documento, cinco cortes distintos</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">Selecciona una estrategia para ver cómo divide el documento ejemplo y cuándo usarla.</p>
+<div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;">
+<button id="chk2-btn-0" onclick="chk2Show(0)" style="background:rgba(234,88,12,.8);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">Tamaño fijo</button>
+<button id="chk2-btn-1" onclick="chk2Show(1)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">Semántico</button>
+<button id="chk2-btn-2" onclick="chk2Show(2)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">Jerárquico (padre→hijo)</button>
+<button id="chk2-btn-3" onclick="chk2Show(3)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">Contextual</button>
+<button id="chk2-btn-4" onclick="chk2Show(4)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">Late chunking</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+<div>
+<div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">Documento ejemplo</div>
+<!-- TAB 0: Tamaño fijo -->
+<div id="chk2-doc-0" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.75rem;line-height:1.8;font-family:monospace;color:rgba(255,255,255,.85);min-height:160px;white-space:pre-wrap;"><span style="background:rgba(234,88,12,.35);border-radius:2px;padding:1px 2px;">Art. 1. El presente reglamento establece las normas de seguridad aplicables a los sistemas de</span><span style="background:rgba(37,99,235,.35);border-radius:2px;padding:1px 2px;"> inteligencia artificial.
+
+Art. 2. Los proveedores que comercialicen sistemas de IA de alto riesgo deberán</span><span style="background:rgba(16,185,129,.35);border-radius:2px;padding:1px 2px;"> mantener documentación técnica actualizada.
+
+Art. 3. Los organismos notificados evaluarán la conformidad de los</span><span style="background:rgba(251,191,36,.35);border-radius:2px;padding:1px 2px;"> sistemas antes de su puesta en el mercado.</span></div>
+<!-- TAB 1: Semántico -->
+<div id="chk2-doc-1" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.75rem;line-height:1.8;font-family:monospace;color:rgba(255,255,255,.85);min-height:160px;white-space:pre-wrap;"><span style="background:rgba(8,145,178,.35);border-radius:2px;padding:1px 2px;">Art. 1. El presente reglamento establece las normas de seguridad aplicables a los sistemas de inteligencia artificial.</span>
+<span style="background:rgba(16,185,129,.35);border-radius:2px;padding:1px 2px;">Art. 2. Los proveedores que comercialicen sistemas de IA de alto riesgo deberán mantener documentación técnica actualizada.</span>
+<span style="background:rgba(167,139,250,.35);border-radius:2px;padding:1px 2px;">Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas antes de su puesta en el mercado.</span></div>
+<!-- TAB 2: Jerárquico -->
+<div id="chk2-doc-2" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.75rem;line-height:1.8;font-family:monospace;color:rgba(255,255,255,.85);min-height:160px;white-space:pre-wrap;"><span style="background:rgba(124,58,237,.5);border-radius:2px;padding:1px 2px;font-weight:bold;">[PADRE] Art. 1 — Normas de seguridad de IA</span>
+<span style="background:rgba(124,58,237,.25);border-radius:2px;padding:1px 2px;">  [HIJO 1a] El presente reglamento establece
+  [HIJO 1b] aplicables a los sistemas de IA</span>
+<span style="background:rgba(16,185,129,.5);border-radius:2px;padding:1px 2px;font-weight:bold;">[PADRE] Art. 2 — Obligaciones de proveedores</span>
+<span style="background:rgba(16,185,129,.25);border-radius:2px;padding:1px 2px;">  [HIJO 2a] Los proveedores de IA de alto riesgo
+  [HIJO 2b] documentación técnica actualizada</span></div>
+<!-- TAB 3: Contextual -->
+<div id="chk2-doc-3" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.75rem;line-height:1.8;font-family:monospace;color:rgba(255,255,255,.85);min-height:160px;white-space:pre-wrap;"><span style="background:rgba(5,150,105,.35);border-radius:2px;padding:1px 2px;">[Contexto: Reglamento europeo de IA, sección de obligaciones generales]
+Art. 1. El presente reglamento establece las normas de seguridad aplicables a los sistemas de inteligencia artificial.</span>
+<span style="background:rgba(8,145,178,.35);border-radius:2px;padding:1px 2px;">[Contexto: Reglamento europeo de IA, obligaciones de proveedores de alto riesgo]
+Art. 2. Los proveedores que comercialicen sistemas de IA de alto riesgo deberán mantener documentación técnica actualizada.</span></div>
+<!-- TAB 4: Late chunking -->
+<div id="chk2-doc-4" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.75rem;line-height:1.8;font-family:monospace;color:rgba(255,255,255,.85);min-height:160px;white-space:pre-wrap;"><span style="color:rgba(244,114,182,.9);font-weight:bold;">① Se embebe el documento COMPLETO (un solo pase)</span>
+<span style="background:rgba(190,24,93,.22);border-radius:2px;padding:1px 2px;">Art. 1. El presente reglamento establece las normas de seguridad aplicables a los sistemas de inteligencia artificial.
+Art. 2. Los proveedores que comercialicen sistemas de IA de alto riesgo deberán mantener documentación técnica actualizada.
+Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas antes de su puesta en el mercado.</span>
+<span style="color:rgba(244,114,182,.9);font-weight:bold;">② Y DESPUÉS se agrupan los vectores por fragmento</span>
+<span style="background:rgba(190,24,93,.4);border-radius:2px;padding:1px 2px;">[VEC 1] Art. 1 — sabe que existen los Art. 2 y 3</span>
+<span style="background:rgba(8,145,178,.35);border-radius:2px;padding:1px 2px;">[VEC 2] Art. 2 — “los proveedores” resuelto vía documento</span>
+<span style="background:rgba(16,185,129,.35);border-radius:2px;padding:1px 2px;">[VEC 3] Art. 3 — “los sistemas” desambiguado</span></div>
+</div>
+<div>
+<div style="font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;">Análisis y cuándo usar</div>
+<!-- INFO 0 -->
+<div id="chk2-info-0" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
+<strong style="color:#fb923c;">Tamaño fijo (fixed-size)</strong><br/><br/>
+            Divide el texto cada N tokens con overlap configurable. Simple y rápido.<br/><br/>
+<strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">mínima complejidad, coste cero, reproducible.</span><br/>
+<strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">corta frases a mitad, rompe contexto semántico.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">corpus homogéneo, velocidad de indexación prioritaria, como baseline.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Parámetro clave:</strong> <span style="color:rgba(255,255,255,.8);">tamaño (256-512 tokens) y overlap (10-15%).</span>
+</div>
+<!-- INFO 1 -->
+<div id="chk2-info-1" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
+<strong style="color:#22d3ee;">Semántico</strong><br/><br/>
+            Detecta cambios de tema midiendo la distancia coseno entre embeddings de frases consecutivas. Cuando la similitud cae bajo el umbral, corta.<br/><br/>
+<strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">cada chunk es una unidad semántica coherente.</span><br/>
+<strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">más lento, requiere embedding durante la indexación, chunks de tamaño variable.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">corpus con estructura argumental clara (artículos, secciones, párrafos temáticos).</span>
+</div>
+<!-- INFO 2 -->
+<div id="chk2-info-2" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
+<strong style="color:#c4b5fd;">Jerárquico (padre→hijo)</strong><br/><br/>
+            Genera dos niveles: el padre (resumen de la sección) y los hijos (fragmentos detallados). El retrieval busca en los hijos; el LLM recibe el padre como contexto.<br/><br/>
+<strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">el modelo recibe el fragmento exacto + contexto superior.</span><br/>
+<strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">doble almacenamiento, lógica de retrieval más compleja.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">documentos estructurados (normas, manuales, contratos) donde el fragmento necesita el contexto de su sección.</span>
+</div>
+<!-- INFO 3 -->
+<div id="chk2-info-3" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
+<strong style="color:#34d399;">Contextual (Anthropic, 2024)</strong><br/><br/>
+            El LLM genera una descripción contextual para cada chunk ANTES de embedizarlo. El embedding incluye semántica del chunk + su posición en el documento.<br/><br/>
+<strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">reduce la tasa de fallo de recuperación un 35% (top-20) en los benchmarks de Anthropic — 49% combinado con BM25 contextual, 67% añadiendo re-ranking.</span><br/>
+<strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">coste de indexación muy alto (un LLM call por chunk). Solo viable con prompt caching.</span><br/><br/>
+<span style="color:#fcd34d;">⚠ Matiz:</span> <span style="color:rgba(255,255,255,.7);">esas cifras son <em>reducción de la tasa de fallo</em> sobre la tasa base, no puntos de recall ganados. Partiendo de un 5% de fallo, un 35% de reducción son ≈2 puntos, no 35.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">el contexto del fragmento es fundamental para su interpretación y el presupuesto lo permite.</span>
+</div>
+<!-- INFO 4 -->
+<div id="chk2-info-4" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
+<strong style="color:#f9a8d4;">Late chunking (Günther et al., 2024)</strong><br/><br/>
+            Invierte el orden de las operaciones: primero embebe el documento entero con un encoder de contexto largo, y <em>después</em> agrupa los vectores de token en fragmentos. Cada vector de chunk arrastra el contexto de todo el documento — sin una sola llamada a un LLM.<br/><br/>
+<strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">resuelve la ambigüedad del fragmento aislado (pronombres, términos definidos antes, referencias cruzadas) a coste de <em>embedding</em>, no de LLM: uno o dos órdenes de magnitud más barato que el contextual.</span><br/>
+<strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">exige un embedder de contexto largo (Jina v3, Voyage 3, Cohere Embed v4, nomic-embed-v1.5). Con un encoder de 512 tokens no se puede hacer. El beneficio decae en documentos cortos o de secciones independientes.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">documentos largos con dependencias entre secciones — contratos, papers, manuales técnicos, normativa donde los primeros artículos definen términos que se usan cien páginas después.</span><br/><br/>
+<strong style="color:rgba(255,255,255,.75);">Referencia:</strong> <span style="color:rgba(255,255,255,.8);">arXiv 2409.04701. Implementación de referencia: <code style="background:rgba(255,255,255,.12);padding:1px 4px;border-radius:3px;">jina-ai/late-chunking</code>. Interacciona con la elección de modelo de embedding — ver §2.5.</span>
+</div>
+</div>
+</div>
+</div>
+</div>

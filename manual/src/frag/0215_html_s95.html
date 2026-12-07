@@ -1,0 +1,19 @@
+<h2 id="s95">9.5 Guía de selección: ¿qué modelo para qué tarea? <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
+<table>
+<thead><tr><th>Tarea</th><th>Modelo recomendado</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Extracción de entidades de documentos</td><td>GPT-4o / Claude 3.5 Sonnet</td><td>Tarea simple, latencia importante, coste bajo</td></tr>
+<tr><td>Análisis de contrato con 50 cláusulas complejas</td><td>o3 / Claude 3.7 + extended thinking</td><td>Razonamiento multi-paso, precisión crítica</td></tr>
+<tr><td>Generación de resúmenes ejecutivos</td><td>GPT-4o-mini / Claude 3.5 Haiku</td><td>Alta frecuencia, coste muy bajo</td></tr>
+<tr><td>Detección de anomalías en logs de sistema</td><td>o1 / Gemini 2.0 Flash Thinking</td><td>Patrones complejos, razonamiento causal</td></tr>
+<tr><td>Chatbot de atención al cliente</td><td>GPT-4o-mini / Claude 3.5 Haiku</td><td>Latencia crítica, volumen alto, tarea conversacional</td></tr>
+<tr><td>Optimización de consultas SQL complejas</td><td>o3-mini</td><td>Razonamiento lógico, coste razonable vs. o3 completo</td></tr>
+</tbody>
+</table>
+<hr class="sep"/>
+<div class="callout">
+<strong>🧵 Hasta aquí, el manual práctico. Lo que sigue es el "por qué"</strong>
+    Con las secciones 9.1 a 9.5 tienes lo que necesitas para trabajar con modelos de razonamiento: sabes identificarlos, cuándo usarlos, cómo no promtearlos, y qué modelo elegir para cada tarea. Puedes parar aquí y aplicarlo.<br/><br/>
+    Las secciones siguientes responden una pregunta diferente: <em>¿por qué se comportan así?</em> Entender el mecanismo de entrenamiento explica los límites que ninguna tabla de selección puede anticipar — y es imprescindible antes de usar estos modelos como nodos en un pipeline agentico, donde los errores dejan de ser locales y empiezan a propagarse.
+  </div>
+<div class="expands">🔄 <strong>Ampliando Cap. 1 y 5:</strong> ya viste que los modelos se entrenan con datos y que el alineamiento redistribuye probabilidades. Esta sección detalla los mecanismos específicos — RLHF, RLVR, Constitutional AI — con la profundidad que necesitas para tomar decisiones de arquitectura informadas.</div>

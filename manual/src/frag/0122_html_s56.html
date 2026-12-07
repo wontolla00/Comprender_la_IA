@@ -1,0 +1,9 @@
+<h2 id="s56">5.6 Knowledge cutoff: lo que el modelo no puede saber</h2>
+<p>El entrenamiento de un LLM tiene una fecha de corte: todo lo ocurrido después de esa fecha no existe para el modelo. Pero la implicación práctica es más sutil que un simple "no sabe lo reciente":</p>
+<ul>
+<li>El modelo puede inventar respuestas plausibles sobre eventos posteriores al cutoff, con total confianza.</li>
+<li>Los eventos que ocurrieron justo antes del cutoff están infrarrepresentados (el corpus no había tenido tiempo de "digerir" esa información).</li>
+<li>El modelo no sabe cuándo fue entrenado con precisión, y puede equivocarse sobre su propio knowledge cutoff.</li>
+</ul>
+<p>Solución: RAG para conocimiento que cambia; instrucción explícita de la fecha actual en el prompt de sistema para tareas que dependen del tiempo.</p>
+<hr class="sep"/>

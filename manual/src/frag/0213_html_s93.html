@@ -1,0 +1,37 @@
+<h2 id="s93">9.3 Las reglas de prompting que cambian</h2>
+<p>Esta es la parte más importante del capítulo. Las técnicas del Capítulo 8 se aplican de forma diferente —o directamente no aplican— en modelos de razonamiento.</p>
+<table>
+<thead><tr><th>Técnica</th><th>Modelo estándar</th><th>Modelo de razonamiento</th></tr></thead>
+<tbody>
+<tr>
+<td>"Piensa paso a paso"</td>
+<td class="badge ok" style="font-weight:normal;">✅ Muy efectivo</td>
+<td>⚠️ Contraproducente. El modelo ya razona internamente. Pedírselo externamente duplica el trabajo y puede empeorar el resultado.</td>
+</tr>
+<tr>
+<td>Chain-of-Thought detallado</td>
+<td class="badge ok" style="font-weight:normal;">✅ Mejora calidad</td>
+<td>⚠️ Innecesario o perjudicial. El razonamiento es interno.</td>
+</tr>
+<tr>
+<td>Prompts breves y directos</td>
+<td>⚠️ Puede ser ambiguo</td>
+<td class="badge ok" style="font-weight:normal;">✅ Preferible. El modelo infiere lo que necesita.</td>
+</tr>
+<tr>
+<td>Few-shot con ejemplos</td>
+<td class="badge ok" style="font-weight:normal;">✅ Muy efectivo</td>
+<td>⚠️ Menos necesario. Puede incluso anclar el razonamiento a los ejemplos en lugar de explorar el espacio de soluciones.</td>
+</tr>
+<tr>
+<td>Restricciones de formato explícitas</td>
+<td class="badge ok" style="font-weight:normal;">✅ Necesarias</td>
+<td class="badge ok" style="font-weight:normal;">✅ Siguen siendo necesarias y efectivas.</td>
+</tr>
+<tr>
+<td>Temperatura alta</td>
+<td>✅ Para creatividad</td>
+<td>⚠️ o1/o3 no exponen el parámetro de temperatura. El razonamiento interno ya gestiona la exploración.</td>
+</tr>
+</tbody>
+</table>

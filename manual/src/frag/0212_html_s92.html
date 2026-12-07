@@ -1,0 +1,31 @@
+<h2 id="s92">9.2 En qué son superiores: el perfil de tareas</h2>
+<p>Los modelos de razonamiento no son mejores en todo. Son significativamente superiores en un perfil específico de tareas y no aportan ventaja (o son más lentos y caros) en el resto.</p>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Donde el razonamiento <span>brilla</span></h4>
+<ul>
+<li>Problemas matemáticos y lógica formal</li>
+<li>Código complejo con múltiples dependencias</li>
+<li>Análisis de documentos legales o técnicos densos</li>
+<li>Razonamiento multi-paso donde el orden importa</li>
+<li>Detección de contradicciones en texto largo</li>
+<li>Planificación de proyectos con restricciones</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Donde el razonamiento <span>no añade valor</span></h4>
+<ul>
+<li>Tareas simples de extracción o clasificación</li>
+<li>Generación de texto creativo</li>
+<li>Traducción</li>
+<li>Resúmenes de documentos cortos</li>
+<li>Chatbots conversacionales de bajo riesgo</li>
+<li>Cualquier tarea donde la latencia es crítica</li>
+</ul>
+</div>
+</div>
+<div class="callout">
+<strong>💡 La regla de coste-beneficio</strong>
+    Los modelos de razonamiento suelen ser varias veces más lentos y caros que sus equivalentes estándar (rango orientativo de 3 a 10× según modelo y tarea). La regla práctica: úsalos solo cuando la calidad del razonamiento es el factor limitante, no la velocidad ni el coste. Para muchas tareas de un pipeline de datos, un modelo estándar bien prompeado es suficiente y más eficiente.
+  </div>
+<p id="mthilo9">Un caso real de este filtro en acción: el equipo de Meridian evaluó un modelo de razonamiento extendido para el cálculo de tarifas complejas con múltiples franjas horarias, y lo descartó con una razón concreta — el problema no es de razonamiento, es determinista: una tabla de reglas tarifarias que el código aplica sin ambigüedad. Pagar 3-10× más por latencia y tokens para que un modelo “razone” lo que una función resuelve en microsegundos es el falso positivo típico de necesidad de razonamiento. La pregunta correcta no era “¿puede el modelo calcularlo?” sino “¿existe un algoritmo cerrado?”. Si existe, el LLM sobra en esa capa.</p>

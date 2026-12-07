@@ -1,0 +1,19 @@
+<h2 id="s166b" data-nivel="profundidad">16.6b El Data Act y la portabilidad de datos: lo que el AI Act no regula</h2>
+<div class="callout">
+<strong>🧵 Por qué este reglamento es distinto a todo lo demás en este capítulo</strong>
+    El AI Act, el NIST AI RMF y el resto de la tabla de 16.6 regulan el <em>riesgo</em> de un sistema de IA. El Data Act regula algo distinto y anterior: quién es dueño de los datos que genera un producto conectado o un servicio cloud, y qué tan fácil —o difícil— es llevárselos a otro proveedor. Es relevante para cualquier sistema RAG porque casi todos dependen de al menos un proveedor cloud para almacenamiento, vector store o cómputo de embeddings.</div>
+<h3 id="s166b1">16.6b.1 Qué obliga, en la práctica</h3>
+<p>El Data Act (Reglamento UE 2023/2854) es aplicable desde el 12 de septiembre de 2025. Sus dos obligaciones con más impacto en arquitectura de sistemas:</p>
+<table>
+<thead><tr><th>Obligación</th><th>En qué consiste</th><th>Calendario</th></tr></thead>
+<tbody>
+<tr><td>Portabilidad de datos</td><td>El usuario de un servicio cloud tiene derecho a exportar sus datos en un formato estructurado y de uso común, y a que el proveedor facilite la migración a otro proveedor o a infraestructura propia</td><td>Aplicable desde sept. 2025</td></tr>
+<tr><td>Eliminación de fees de cambio de proveedor (switching fees)</td><td>Los proveedores cloud deben eliminar progresivamente las tarifas que cobran por cambiar de proveedor (egress fees y similares), hasta su desaparición completa</td><td>Eliminación por fases hasta enero/septiembre de 2027</td></tr>
+</tbody>
+</table>
+<div class="callout-normativo">
+<strong>⚠️ Verifica el calendario vigente</strong><br/>
+    Las fechas exactas de cada fase de eliminación de fees y los detalles de implementación técnica (formatos de exportación exigidos, excepciones por proveedor) pueden precisarse o modificarse mediante actos de ejecución posteriores. Verifica el texto consolidado y la guía de la Comisión Europea vigente antes de planificar una migración o negociar un contrato cloud basándote en este calendario.
+  </div>
+<h3 id="s166b2">16.6b.2 Implicación de arquitectura: diseñar para poder salir</h3>
+<p>Para un sistema RAG como los que describe este manual, la implicación práctica del Data Act no es de cumplimiento legal directo en la mayoría de los casos (aplica sobre todo a proveedores de servicios cloud, no a quien los consume) sino de <strong>diseño de arquitectura defensivo</strong>: si tu vector store, tu pipeline de embeddings o tu almacenamiento de documentos están atados a APIs propietarias de un único proveedor cloud, el Data Act no te protege automáticamente — protege tu derecho a pedir la portabilidad, pero solo si tu propio formato de datos es exportable. Esto refuerza algo que el Cap. 6 ya recomienda por razones puramente técnicas: usar formatos de exportación estándar para chunks y embeddings, evitar el lock-in en el formato de índice de un único proveedor de vector store, y mantener una capa de abstracción (como la separación por capas de FusionEngine de este manual) entre el motor de retrieval y el proveedor cloud subyacente. Un sistema diseñado así no solo es más portable: es más fácil de auditar y de migrar si el proveedor cambia condiciones, sube precios, o si surge una obligación regulatoria de soberanía de datos (multicloud soberano) en tu sector.</p>

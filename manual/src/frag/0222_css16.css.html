@@ -1,0 +1,365 @@
+<style>
+    #ragag14 {
+      --bg: #0e1a2b;
+      --card: #13253a;
+      --line: #1e3350;
+      --txt: #e8f0f8;
+      --mut: #9fb3c8;
+      --ok: #7ee2a8;
+      --bad: #ff5d5d;
+      --acc: #4cc9f0;
+      --warn: #ff9e4a;
+      font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      max-width: 1060px;
+      margin: 24px auto;
+      box-sizing: border-box;
+    }
+    #ragag14 *, #ragag14 *::before, #ragag14 *::after {
+      box-sizing: border-box;
+    }
+    #ragag14 .rag-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    #ragag14 .rag-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+    #ragag14 .rag-sub {
+      margin: 4px 0 0 0;
+      font-size: 0.9rem;
+      color: var(--mut);
+    }
+    #ragag14 .rag-badge {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--mut);
+    }
+    #ragag14 .rag-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    #ragag14 .rag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    #ragag14 .rag-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--mut);
+      margin-right: 4px;
+    }
+    #ragag14 button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--txt);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    #ragag14 button:hover:not(:disabled) {
+      border-color: var(--acc);
+      background: #172b44;
+    }
+    #ragag14 button:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px;
+    }
+    #ragag14 button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #ragag14 button[aria-pressed="true"] {
+      background: #173654;
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+    #ragag14 .rag-btn-primary {
+      background: #143856;
+      border-color: var(--acc);
+      color: var(--txt);
+    }
+    #ragag14 select {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--txt);
+    }
+    #ragag14 select:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px;
+    }
+    #ragag14 .rag-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    #ragag14 .rag-metric-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 14px;
+    }
+    #ragag14 .rag-metric-lbl {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+    #ragag14 .rag-metric-val {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--txt);
+      margin-top: 2px;
+    }
+    #ragag14 .rag-metric-note {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+    #ragag14 .rag-diagram-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    #ragag14 svg {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+    }
+    #ragag14 .node-rect {
+      fill: var(--bg);
+      stroke: var(--line);
+      stroke-width: 2;
+      transition: stroke 0.2s, fill 0.2s;
+    }
+    #ragag14 .node-active .node-rect {
+      stroke: var(--acc);
+      stroke-width: 3;
+      fill: #15314d;
+    }
+    #ragag14 .node-loop .node-rect {
+      stroke: var(--warn);
+      stroke-width: 3;
+      fill: #2d231a;
+    }
+    #ragag14 .node-ok .node-rect {
+      stroke: var(--ok);
+      stroke-width: 3;
+      fill: #133129;
+    }
+    #ragag14 .node-bad .node-rect {
+      stroke: var(--bad);
+      stroke-width: 3;
+      fill: #331922;
+    }
+    #ragag14 .edge-path {
+      fill: none;
+      stroke: #3b587c;
+      stroke-width: 2;
+    }
+    #ragag14 .edge-loop {
+      fill: none;
+      stroke: var(--warn);
+      stroke-width: 2.2;
+      stroke-dasharray: 6 4;
+    }
+    #ragag14 .edge-active {
+      stroke: var(--acc);
+      stroke-width: 3;
+    }
+    #ragag14 .edge-loop-active {
+      stroke: var(--warn);
+      stroke-width: 3.5;
+      stroke-dasharray: none;
+    }
+    #ragag14 .svg-txt {
+      fill: var(--txt);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    #ragag14 .svg-sub {
+      fill: var(--mut);
+      font-size: 12px;
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    #ragag14 .svg-warn {
+      fill: var(--warn);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    #ragag14 .rag-panels {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    #ragag14 .rag-panels.two-cols {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    #ragag14 .rag-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    #ragag14 .rag-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    #ragag14 .rag-panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+    #ragag14 .rag-step-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--acc);
+    }
+    #ragag14 .rag-field {
+      margin-bottom: 10px;
+    }
+    #ragag14 .rag-field:last-child {
+      margin-bottom: 0;
+    }
+    #ragag14 .rag-field-lbl {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mut);
+      margin-bottom: 3px;
+    }
+    #ragag14 .rag-field-val {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--txt);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    #ragag14 .rag-verdict-ok {
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    #ragag14 .rag-verdict-warn {
+      border-color: var(--warn);
+      color: var(--warn);
+      font-weight: 600;
+    }
+    #ragag14 .rag-verdict-bad {
+      border-color: var(--bad);
+      color: var(--bad);
+      font-weight: 600;
+    }
+    #ragag14 .rag-exit-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.84rem;
+      color: var(--mut);
+    }
+    #ragag14 .rag-exit-bar strong {
+      color: var(--txt);
+    }
+    #ragag14 .rag-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    #ragag14 .rag-guide-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    #ragag14 .rag-guide-title {
+      margin: 0 0 8px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+    #ragag14 .rag-guide-title.use-ok {
+      color: var(--ok);
+    }
+    #ragag14 .rag-guide-title.use-no {
+      color: var(--warn);
+    }
+    #ragag14 .rag-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--txt);
+      font-size: 0.88rem;
+    }
+    #ragag14 .rag-list li {
+      margin-bottom: 5px;
+      color: var(--txt);
+    }
+    #ragag14 .rag-list li:last-child {
+      margin-bottom: 0;
+    }
+    #ragag14 :is(h3,h4,strong,li){color:var(--txt)}
+    #ragag14 :is(h3,h4){font-style:normal;font-family:inherit;letter-spacing:normal;text-transform:none}
+    #ragag14 .rag-guide-title.use-ok{color:var(--ok)}
+    #ragag14 .rag-guide-title.use-no{color:var(--warn)}
+    #ragag14 .rag-hidden {
+      display: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ragag14 .node-rect,
+      #ragag14 button {
+        transition: none;
+      }
+    }
+  </style>

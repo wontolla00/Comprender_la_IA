@@ -1,0 +1,11 @@
+<h2 id="s41">4.1 El linaje en sistemas de IA: más complejo, no diferente<span class="version-badge">2025-11</span></h2>
+<p>En tu trabajo, el linaje del dato responde a: ¿de dónde viene este valor, qué transformaciones ha sufrido y quién lo tocó? Es la cadena de custodia del dato. En sistemas IA, la misma pregunta existe pero la respuesta tiene más capas.</p>
+<p>Cuando un sistema RAG produce una respuesta, la cadena completa es:</p>
+<ol>
+<li>El usuario formuló la pregunta X</li>
+<li>El sistema convirtió X en un embedding con el modelo M, versión V</li>
+<li>El retrieval encontró los fragmentos F1, F2, F3 del corpus C, versión C.v2</li>
+<li>Esos fragmentos provienen de los documentos D1 (actualizado el día T), D2 (versión 3.1)</li>
+<li>El LLM L, con la configuración K (temperatura 0.3, prompt P) generó la respuesta R</li>
+</ol>
+<p>Esa es la cadena de linaje completa. Si cambias cualquier eslabón —el modelo de embedding, la versión del corpus, el prompt del sistema— la respuesta puede cambiar aunque la pregunta sea idéntica. <strong>La reproducibilidad en IA requiere fijar explícitamente cada eslabón de la cadena.</strong></p>

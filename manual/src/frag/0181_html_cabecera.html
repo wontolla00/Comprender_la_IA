@@ -1,0 +1,174 @@
+
+</section>
+<h3 id="s6133">6.13.3 El patrón de reconstrucción de prompt por turno</h3>
+<p>La diferencia arquitectural más importante entre RAG y un sistema de memoria es <strong>quién construye el prompt</strong> y <strong>cuándo</strong>. En RAG estándar, el prompt se acumula: se añade el historial de la conversación y el resultado del retrieval, y con el tiempo crece hasta hacer el sistema más lento y menos preciso. En un sistema de memoria, el prompt se <strong>reconstruye desde cero en cada turno</strong>:</p>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0;font-family:var(--ff-mono);font-size:.82rem;line-height:1.8;">
+<div style="color:var(--accent);font-weight:700;margin-bottom:12px;">// Bucle de memoria — cada turno</div>
+<div>1. Añadir mensaje del usuario → <span style="color:var(--muted);">memoria de traza</span></div>
+<div>2. Reconstruir prompt desde memoria durable:</div>
+<div style="padding-left:20px;">· Políticas activas <span style="color:var(--muted);">(lookup exacto, slot fijo)</span></div>
+<div style="padding-left:20px;">· Preferencias del usuario <span style="color:var(--muted);">(lookup exacto, slot fijo)</span></div>
+<div style="padding-left:20px;">· Hechos relevantes a esta query <span style="color:var(--muted);">(híbrido, slot variable)</span></div>
+<div style="padding-left:20px;">· Episodios relevantes <span style="color:var(--muted);">(híbrido, slot variable)</span></div>
+<div style="padding-left:20px;">· Resumen de los últimos N turnos <span style="color:var(--muted);">(compresión, al final)</span></div>
+<div>3. Llamar al modelo</div>
+<div>4. Añadir respuesta → <span style="color:var(--muted);">memoria de traza</span></div>
+<div>5. Extraer candidatos → <span style="color:var(--muted);">puerta de promoción</span></div>
+</div>
+<p>La clave está en el paso 2: el transcript de la conversación <strong>no se incluye en el prompt</strong>. Se sustituye por un resumen comprimido de los últimos turnos y por memoria estructurada. El sistema no acumula contexto — lo reconstruye. Esto hace que el tamaño del prompt sea predecible y acotado independientemente de cuánto dure la conversación.</p>
+<div class="callout">
+<strong>💡 Por qué el prompt no crece con conversaciones largas</strong>
+    El tamaño del prompt en un sistema de memoria bien diseñado es función del número de hechos y episodios relevantes a la query actual, no de la longitud de la conversación. Una conversación de 200 turnos produce el mismo tamaño de prompt que una de 10, porque el transcript no entra en el prompt — entra comprimido en memoria episódica. Esta es la solución al problema de "lost in the middle" a largo plazo: no ventanas de contexto más grandes, sino no meter el transcript en el contexto.
+  </div>
+<h3 id="ca-puerta-promocion">6.13.4 La puerta de promoción: el componente más crítico <span class="epi-tag epi-autor">Concepto del autor</span></h3>
+<p>El componente que distingue un sistema de memoria fiable de uno que se envenena a sí mismo es la <strong>puerta de promoción</strong> — el mecanismo que decide qué observaciones de una conversación se convierten en memoria durable y cuáles permanecen como ruido efímero.</p>
+<p>Sin puerta de promoción, cualquier cosa que el modelo diga se convierte en un candidato a memoria. El sistema aprende de sus propios errores como si fueran hechos verificados, acumula afirmaciones contradictorias, y empieza a comportarse de forma inconsistente a medida que la memoria se contamina.</p>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0;">
+<div style="font-weight:700;font-size:.88rem;margin-bottom:14px;">Reglas mínimas por tipo de memoria para la puerta de promoción</div>
+<div style="display:grid;gap:10px;">
+<div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
+<span style="color:var(--accent);font-weight:700;">Preferencias</span> — umbral de confianza ≥ 0.5, clave de preferencia no vacía. En producción: requiere confirmación explícita del usuario o repetición en al menos 2 turnos independientes.
+      </div>
+<div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
+<span style="color:var(--green);font-weight:700;">Hechos</span> — requiere run_id de procedencia y confianza ≥ 0.7. Los hechos que contradicen un hecho existente no crean un nuevo registro: abren un flujo de superación donde el antiguo se marca como superseded_by. (Es el disparador por contradicción entre memorias; el que actúa cuando cambia la <em>fuente</em> es otro: <a href="#s6137">§6.13.7</a>.)
+      </div>
+<div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
+<span style="color:var(--purple);font-weight:700;">Episodios</span> — se promueven solo en el cierre de una tarea completada. No se promueven conversaciones parciales ni intentos fallidos.
+      </div>
+<div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
+<span style="color:var(--red);font-weight:700;">Políticas</span> — nunca se auto-promueven. Requieren autoría explícita por un operador autorizado.
+      </div>
+</div>
+</div>
+<div class="warning">
+<strong>⚠️ Antipatrón: calcular el status desde el caller</strong>
+    Si la función que promueve memoria acepta un parámetro <code>status</code> del llamador, en algún momento alguien pasará <code>status="active"</code> desde un lugar inesperado. El status debe calcularse dentro de la puerta de promoción a partir del tipo y el scope del registro, nunca aceptarse como parámetro externo.
+  </div>
+<h4>Dos filosofías de puerta en producción</h4>
+<p>Dos arquitecturas de producción documentadas en 2026 ilustran los dos extremos del diseño de esta puerta:</p>
+<p><strong>Selección semántica vía LLM (Claude Code).</strong> Cuatro tipos de memoria (usuario, feedback, proyecto, referencia), un índice ligero siempre cargado en contexto (<code>MEMORY.md</code>) y el contenido completo bajo demanda. Lo notable es lo que <em>no</em> usa: ni embeddings ni ranking vectorial. La selección de qué memoria aplicar la hace el propio LLM como clasificación semántica acotada — justificable porque, para un conjunto de candidatos pequeño (cientos, no millones), un selector LLM es más preciso y más auditable que un pipeline de similitud completo. Es la misma lección de §6.4 en miniatura: por debajo de cierto tamaño de corpus, la maquinaria aproximada sobra.</p>
+<p><strong>Gating determinista por reglas nombradas.</strong> El polo opuesto: sustituir el scoring continuo por reglas explícitas y auditables — "una decisión con consecuencias duraderas se captura", "un problema que costó 30+ minutos o 2+ hipótesis fallidas se captura" — organizadas en capas con tiempos de vida distintos. Renuncia al matiz del scoring a cambio de algo que el scoring por modelo no puede dar: cada promoción es explicable con el nombre de la regla que la disparó. Para memoria sujeta a auditoría (§4.2), esa propiedad no es estética.</p>
+<p>Precisión sobre conjuntos pequeños contra auditabilidad de la decisión: ninguna de las dos filosofías responde, sin embargo, una pregunta más incómoda — ¿qué hacer con lo que se consideró y se <em>descartó</em>? Ambas puertas, la semántica y la determinista, solo dejan pasar lo que se confirmó. La sección 6.13.6 trata exactamente ese punto ciego, y la respuesta exige invertir la lógica de la puerta: conservar algo <em>porque</em> es incierto, no a pesar de ello.</p>
+<h3 id="s6135">6.13.5 Cuándo necesitas un sistema de memoria (y cuándo no)</h3>
+<div style="margin:16px 0;display:grid;gap:10px;">
+<div style="background:var(--green-light);border:1px solid var(--green);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--green);">RAG es suficiente</strong> cuando el sistema responde preguntas puntuales sobre un corpus fijo, no necesita recordar nada entre sesiones, y el usuario empieza desde cero en cada conversación. La mayoría de los asistentes de documentación interna entran aquí.
+    </div>
+<div style="background:var(--yellow-light);border:1px solid var(--yellow);border-radius:8px;padding:14px 16px;">
+<strong style="color:#854d0e;">RAG + memoria de preferencias y políticas</strong> cuando el sistema se usa recurrentemente por los mismos usuarios y el comportamiento tiene que ser consistente entre sesiones. Añadir solo estos dos tipos ya resuelve la mayoría del "el sistema parece que no me recuerda".
+    </div>
+<div style="background:var(--red-light);border:1px solid var(--red);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--red);">Sistema de memoria completo</strong> cuando el agente trabaja en tareas multi-sesión, necesita aprender de conversaciones anteriores, opera en nombre de múltiples tenants con políticas diferenciadas, o tiene que demostrar qué sabía y cuándo para una auditoría. A partir de aquí la arquitectura del Cap. 10 y Cap. 12 es necesaria — no opcional.
+    </div>
+</div>
+<h3 id="s6136">6.13.6 El límite de la puerta de promoción: la deliberación que no cabe en un campo</h3>
+<div class="callout-autor">
+<strong>★ Concepto del autor</strong><br/>
+    Esta sección extiende la arquitectura de Daly con una observación sobre sistemas de información anteriores. El patrón "el sistema guardó la respuesta, perdió la deliberación" está documentado en ERP, sistemas de historia clínica electrónica y en el caso Boeing MCAS. La propuesta de doble vía de promoción es una extensión operativa, no un cambio de arquitectura.
+  </div>
+<p>La puerta de promoción de la sección 6.13.4 resuelve un problema concreto: evitar que las alucinaciones del agente contaminen la memoria factual. El umbral de confianza ≥0.7 para <code>fact_memory</code> es correcto para ese objetivo. Pero reproduce, sin quererlo, el patrón estructural que ha producido los fallos más graves en tres generaciones de sistemas de información:</p>
+<div style="margin:20px 0;display:grid;gap:10px;">
+<div style="background:var(--card-bg);border-left:4px solid var(--red);padding:14px 18px;border-radius:0 8px 8px 0;">
+<strong>ERP</strong> — guardó el proceso. Perdió la negociación que lo produjo. Los acuerdos de excepción que justificaban las reglas de negocio desaparecieron, no por decisión, sino porque ningún campo del modelo de datos tenía sitio para "acordamos esto porque la alternativa era peor".
+    </div>
+<div style="background:var(--card-bg);border-left:4px solid var(--yellow);padding:14px 18px;border-radius:0 8px 8px 0;">
+<strong>Historia clínica electrónica</strong> — guardó los datos clínicos. Perdió el razonamiento diagnóstico. El resultado documentado: más del 50% del texto en las notas clínicas es duplicado, porque los médicos rellenan campos estructurados que no capturan la incertidumbre diagnóstica real y compensan escribiendo el razonamiento como texto libre que nadie recupera sistemáticamente.
+    </div>
+<div style="background:var(--card-bg);border-left:4px solid var(--red);border-left-width:4px;padding:14px 18px;border-radius:0 8px 8px 0;">
+<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad. La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
+    </div>
+</div>
+<p>En los tres casos el sistema estaba optimizado para recuperar respuestas. La duda que no cabía en un campo desapareció, no por decisión explícita, sino por incentivo estructural: era más fácil no registrarla.</p>
+<p>La arquitectura de Daly da la plomería. Lo que no da es un lugar donde la deliberación de baja confianza sea un ciudadano de primera clase.</p>
+<h4>La propuesta: doble vía de promoción</h4>
+<p>No hace falta una sexta tabla. Hace falta una segunda política de promoción dentro de las tablas existentes. La distinción es entre dos preguntas que la puerta debería hacer, no una:</p>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:20px 0;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.84rem;">
+<div>
+<div style="color:var(--accent);font-weight:700;font-family:var(--ff-mono);font-size:.78rem;margin-bottom:8px;">Vía 1 — Conocimiento</div>
+<div style="color:var(--muted);margin-bottom:8px;">Confianza &gt;0.7, fuente clara</div>
+<div style="background:var(--bg);border-radius:6px;padding:10px;">Promover a <code>fact_memory</code> como <code>status = active</code>. Para responder la siguiente consulta.</div>
+</div>
+<div>
+<div style="color:var(--purple);font-weight:700;font-family:var(--ff-mono);font-size:.78rem;margin-bottom:8px;">Vía 2 — Deliberación</div>
+<div style="color:var(--muted);margin-bottom:8px;">Confianza &lt;0.7, pero etiquetado como <code>rejected_alternative</code>, <code>competing_hypothesis</code> o <code>accepted_risk</code></div>
+<div style="background:var(--bg);border-radius:6px;padding:10px;">No promover para responder consultas. Promover para que sea recuperable cuando alguien pregunte <em>"¿por qué?"</em>.</div>
+</div>
+</div>
+</div>
+<p>La pregunta operativa que esto añade a la puerta no es solo "¿es esto suficientemente cierto para actuar sobre ello?" sino también: <strong>"¿es esto suficientemente incierto como para que nos arrepintamos de olvidarlo?"</strong></p>
+<h4>Los tres cambios de schema — mínimos y concretos</h4>
+<div style="margin:16px 0;display:grid;gap:10px;font-size:.84rem;">
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<div style="font-family:var(--ff-mono);color:var(--accent);font-size:.8rem;font-weight:700;margin-bottom:6px;">1. episodic_memory</div>
+      Añadir <code>contested_assumption</code> (texto, obligatorio en post-mortems) y <code>uncertainty_level</code> (0-1). Este es el campo de tensión: donde quedan los supuestos que se discutieron y se decidió aceptar o rechazar. En un post-mortem, este campo es el artefacto primario — no el resumen del resultado.
+    </div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<div style="font-family:var(--ff-mono);color:var(--purple);font-size:.8rem;font-weight:700;margin-bottom:6px;">2. fact_memory</div>
+      Mantener <code>status = provisional</code> de forma permanente para los registros de deliberación — nunca auto-promover a <code>active</code>, nunca expirar. La diferencia con el modelo de Daly: en su diseño, <code>provisional</code> es un estado transitorio. Aquí es un estado terminal para una categoría específica de conocimiento: lo que se sabía con suficiente claridad para registrarlo, pero no con suficiente certeza para actuar sobre ello sin advertencia explícita.
+    </div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<div style="font-family:var(--ff-mono);color:var(--muted);font-size:.8rem;font-weight:700;margin-bottom:6px;">3. trace_memory</div>
+      Para decisiones de alto riesgo, invertir la jerarquía: la narrativa de excepción es el artefacto primario, el extracto estructurado el derivado. En el modelo de Daly, la traza captura eventos estructurados y el texto es documentación. En decisiones donde la incertidumbre es el dato relevante, el texto que describe por qué se tomó la decisión a pesar de la duda es más valioso que el log estructurado de qué se hizo.
+    </div>
+</div>
+<div class="warning">
+<strong>⚠️ El límite de este enfoque: la deliberación que no se articula</strong>
+    La doble vía de promoción captura la deliberación que el agente expresa explícitamente como incertidumbre. No captura la deliberación que se suprime antes de articularse — por presión organizacional, por incentivos que penalizan expresar duda, o porque el sistema no ofrece un lugar donde registrarla sin costo. En Boeing, parte de la deliberación sobre el límite de autoridad de MCAS nunca entró en ningún sistema porque hacerlo habría implicado escalar formalmente una decisión que era más cómodo no escalar. Ningún campo de base de datos resuelve ese problema. Lo que resuelve es el caso en que la duda existe, se articula, y el sistema la descarta porque no tiene umbral de confianza suficiente para la vía 1.
+  </div>
+<h4>El gemelo procedimental: qué hacer con el límite</h4>
+<p>El límite técnico de la doble vía de promoción define su alcance pero no lo invalida. La respuesta correcta no es solo mejorar el schema — es añadir un gemelo procedimental que desplace el punto de fricción:</p>
+<div style="margin:16px 0;display:grid;gap:10px;font-size:.84rem;">
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--accent);">Articulación obligatoria, no almacenamiento opcional</strong><br/>
+<code>contested_assumption</code> no puede ser un campo opcional en una revisión de diseño o caso de seguridad. Si el campo está vacío, la escritura falla. El punto de fricción se desplaza de "escribir toma tiempo" a "el silencio bloquea el envío". Esa inversión es la que hace que el campo se rellene.
+    </div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--accent);">Captura ambiental, no voluntaria</strong><br/>
+      Si la deliberación real ocurre en reuniones, el agente tiene que estar en la reunión — no para transcribirlo todo, sino para detectar cuando se mencionan alternativas y preguntar: "Discutisteis tres enfoques. ¿Cuál rechazasteis y por qué?" Si esperas a que alguien abra un formulario, ya perdiste la deliberación.
+    </div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--accent);">Medir la ausencia, no solo la presencia</strong><br/>
+      El indicador más útil no es cuántos registros de deliberación tienes, sino <code>silence_rate</code>: cuántas decisiones de alto riesgo se despacharon con <code>uncertainty_level = null</code>. Ese número dice más sobre los fallos futuros del sistema que cualquier métrica de latencia o faithfulness. → Ver Cap. 13.9 para la implementación de esta métrica.
+    </div>
+</div>
+<h4>El problema de generación: cuando el espacio de alternativas colapsa antes de llegar al sistema</h4>
+<p>Hay un límite más profundo que el de la articulación. La doble vía de promoción asume que el conjunto de alternativas consideradas existe cuando el agente lo ve. En los tres casos históricos, el problema fue diferente y más grave:</p>
+<div style="background:var(--card-bg);border-left:4px solid var(--red);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:.84rem;line-height:1.8;">
+    En ERP, el conjunto de alternativas colapsó a <code>{proceso_aprobado}</code> antes de que el sistema lo viera.<br/>
+    En EHR, colapsó a <code>{código_facturable}</code> antes de que la nota se escribiera.<br/>
+    En Boeing, colapsó a <code>{certificar}</code> antes de la revisión de seguridad.<br/><br/>
+    En cada caso, el sistema de información era perfecto. Y estaba ciego.
+  </div>
+<p>Cuando la presión organizacional o los incentivos de producto colapsan el espacio de alternativas antes de que el agente lo genere, ningún schema lo recupera. La instrumentación define el límite inferior de lo que es recuperable dado el conjunto de alternativas que llegó al sistema. El límite superior es sociotécnico — depende de si la organización tiene los mecanismos para que ese conjunto no se colapse antes de llegar al sistema.</p>
+<p>Esta distinción es importante para el diseño: los tres cambios de schema de la sección anterior resuelven el problema de la deliberación que existe pero no persiste. No resuelven el problema de la deliberación que se suprime antes de existir como texto. Construir los dos en paralelo — schema técnico y procedimiento organizativo — es lo que diferencia un sistema de memoria fiable de uno que reproduce los mismos patrones de fallo a mayor velocidad.</p>
+<div class="callout">
+<strong>→ Conexión con el Cap. 20</strong>
+    El patrón "el sistema guardó la respuesta, perdió la deliberación" es la dimensión epistemológica de este problema. El Cap. 20 lo desarrolla desde la perspectiva de los efectos cognitivos de los sistemas de IA a escala — qué ocurre cuando el patrón se aplica no a un proyecto de ingeniería sino al conocimiento colectivo que una organización o una sociedad construye con asistencia de IA. La doble vía de promoción es una respuesta técnica parcial; el Cap. 20 es el argumento de por qué la respuesta técnica es necesaria pero no suficiente.
+  </div>
+<div class="callout">
+<strong>→ Conexión con el manual</strong>
+    La memoria de traza de esta sección es el requisito de trazabilidad del Cap. 10.6 y el fundamento técnico del Cap. 14 (supervisión humana). La puerta de promoción es el componente que previene el envenenamiento de memoria que la entropía acumulada del Cap. 10.3 describe en pipelines multi-agente. El patrón de reconstrucción de prompt por turno es la solución de largo plazo al problema de lost in the middle del Cap. 5.5b. La sección 10.9 cierra el ciclo desde la perspectiva del agente.
+  </div>
+<h3 id="s6137">6.13.7 Lo promovido caduca: recibo de versión y obsolescencia determinista</h3>
+<p>La puerta de promoción (§6.13.4) decide <em>qué entra</em> en la memoria. No dice qué ocurre cuando la <strong>fuente</strong> de una afirmación ya promovida cambia. Un hecho guardado el lunes, con su <code>run_id</code> y su confianza en regla, puede ser falso el jueves sin que nadie lo haya contradicho: la memoria no se equivocó, el mundo se movió. Es otro disparador distinto de <code>superseded_by</code>, que actúa cuando una memoria contradice a otra.</p>
+<div class="nota" id="s6137-atribucion"><strong>⚠️ Nota de atribución</strong> El patrón que sigue lo describe LangChain para su proyecto OpenWiki (blog, agosto de 2026), junto con resultados que este manual no ha podido verificar: proceden de un repositorio sin nombrar y sin tamaño de muestra. Se presenta como <strong>diseño transferible</strong>, no como resultado medido. El argumento no depende de esas cifras: comparar dos versiones no cuesta nada.</div>
+<p>El patrón tiene cuatro piezas:</p>
+<ol>
+<li><strong>Afirmación + evidencia + recibo.</strong> Cada afirmación guarda de dónde sale y una huella de la versión de esa fuente en el momento de promoverla (un hash, un número de revisión).</li>
+<li><strong>Comprobación determinista.</strong> Al empezar cada actualización se compara el recibo guardado con la versión actual de la fuente. Es una igualdad de cadenas: no llama al modelo y su coste es despreciable.</li>
+<li><strong>«Obsoleta» no es «falsa».</strong> Si la huella no coincide, la afirmación se marca, pero no se borra ni se da por errónea: la fuente pudo cambiar una coma. Permanece marcada hasta que alguien (una persona o un modelo, ahora sí) la verifique contra la versión vigente.</li>
+<li><strong>Estados que no se confunden.</strong> Cuatro, con causas y remedios distintos:</li>
+</ol>
+<table>
+<thead><tr><th>Estado</th><th>Qué significa</th><th>Qué se hace</th></tr></thead>
+<tbody>
+<tr><td>Respaldada</td><td>La evidencia existe y su recibo coincide con la fuente actual.</td><td>Nada.</td></tr>
+<tr><td>Obsoleta</td><td>La fuente cambió desde que se promovió. Puede seguir siendo cierta.</td><td>Verificar contra la versión vigente; renovar el recibo o reescribir.</td></tr>
+<tr><td>Alucinada</td><td>Ninguna versión de la fuente la respalda.</td><td>Retirar y revisar cómo entró por la puerta.</td></tr>
+<tr><td>No verificada</td><td>Sin evidencia o sin recibo: nunca se comprobó.</td><td>Verificar, o no usarla como hecho.</td></tr>
+</tbody>
+</table>
+<p>Los nombres de los estados son los de este manual; el patrón original usa un vocabulario parecido. La distinción entre <em>obsoleta</em> y <em>alucinada</em> es la misma que separa, en la evaluación de RAG, un error «fundamentado, pero en una fuente que ya no vale» de uno inventado (<a href="#s32">§3.2</a>).</p>
+<p><strong>Dos límites.</strong> Primero, <em>solo funciona si la evidencia está versionada</em>: sin versión no hay recibo, y esa afirmación debe quedar como «no verificada», nunca como «respaldada». Segundo, la <em>granularidad del recibo</em> importa. Con una huella por documento entero, cualquier cambio marca como obsoleta toda la memoria que cuelga de él; con una huella por fragmento (la misma idea que los identificadores de chunk por hash de contenido del <a href="#s152">§15.2</a>) solo se marcan las afirmaciones afectadas. La figura deja comprobarlo.</p>
+<section id="obs67" aria-label="Figura interactiva: afirmaciones guardadas con recibo de versión">

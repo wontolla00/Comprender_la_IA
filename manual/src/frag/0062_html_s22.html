@@ -1,0 +1,15 @@
+<h2 id="s22">2.2 Un vector es una posición en un mapa</h2>
+<p>Un <span class="gt">embedding<span class="tt">Representación numérica de un texto en un espacio vectorial de alta dimensión. Textos con significados similares tienen embeddings cercanos en ese espacio.</span></span> es, literalmente, una lista de números. Por ejemplo, para un modelo de 4 dimensiones (simplificado):</p>
+<table>
+<thead><tr><th>Texto</th><th>Dim. 1</th><th>Dim. 2</th><th>Dim. 3</th><th>Dim. 4</th></tr></thead>
+<tbody>
+<tr><td>"gato"</td><td>0.82</td><td>0.91</td><td>0.12</td><td>0.44</td></tr>
+<tr><td>"perro"</td><td>0.79</td><td>0.88</td><td>0.15</td><td>0.41</td></tr>
+<tr><td>"avión"</td><td>0.03</td><td>0.11</td><td>0.95</td><td>0.88</td></tr>
+</tbody>
+</table>
+<p>"Gato" y "perro" tienen valores similares en todas las dimensiones: están cerca. "Avión" tiene valores muy diferentes: está lejos. En la práctica, los modelos usan 768, 1024 o 1536 dimensiones, no 4. Pero la lógica es la misma.</p>
+<div class="callout">
+<strong>🧪 Experimento para hacer ahora (5 minutos)</strong>
+    Ve a <strong>projector.tensorflow.org</strong> y abre el embedding projector con el dataset Word2Vec. Busca "king". Observa los vecinos más cercanos: "queen", "prince", "emperor". Busca "Paris". Verás "London", "Berlin", "Rome". Eso es un espacio vectorial en acción: la geografía del significado. Haz clic en cualquier punto para ver la palabra y sus vecinas. Este experimento vale más que cualquier explicación.
+  </div>

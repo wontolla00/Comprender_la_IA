@@ -1,0 +1,66 @@
+<h2 id="s65">6.5 Métricas de evaluación del retrieval</h2>
+<p>Antes de evaluar la calidad de la respuesta del LLM, evalúa la calidad del retrieval. Son problemas independientes con soluciones independientes. Si el retrieval falla, el LLM no puede compensarlo.</p>
+<table>
+<thead><tr><th>Métrica</th><th>Qué mide</th><th>Umbral orientativo en producción</th></tr></thead>
+<tbody>
+<tr><td>Hit Rate@5</td><td>¿El documento correcto aparece en los 5 primeros resultados?</td><td>&gt; 0.85</td></tr>
+<tr><td>MRR (Mean Reciprocal Rank)</td><td>Media, sobre las consultas, del inverso del puesto del primer resultado relevante (1/puesto)</td><td>&gt; 0.70</td></tr>
+<tr><td>Recall@10</td><td>¿Cuántos de los documentos relevantes aparecen en los 10 primeros?</td><td>&gt; 0.90</td></tr>
+<tr><td>NDCG</td><td>Calidad del ranking ponderada por posición y relevancia</td><td>Depende del dominio</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ Error típico de diagnóstico</strong>
+    Cuando el sistema RAG produce respuestas incorrectas, el primer instinto suele ser "mejorar el prompt" o "usar un modelo mejor". Con frecuencia, el problema está antes: en el retrieval. Mide siempre Hit Rate@5 primero. Si es inferior a 0.80, el LLM no puede salvarte: está respondiendo sobre documentos que no son los correctos.
+  </div>
+<div class="nota" id="s65-ejemplo-2026-11">
+<strong>🔎 Ejemplo (2026-11) · Las cuatro métricas sobre una misma consulta, calculadas a mano</strong>
+<p>Una consulta, K = 5 y tres documentos relevantes en el corpus (relevancia binaria: relevante o no). El sistema devuelve cinco resultados y solo dos son relevantes, en los puestos 2 y 3.</p>
+<table>
+<thead><tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>Precision@5</td><td>2 relevantes entre los 5 devueltos</td><td>0,40</td></tr>
+<tr><td>Recall@5</td><td>2 de los 3 relevantes</td><td>0,67</td></tr>
+<tr><td>RR (Reciprocal Rank)</td><td>primer relevante en el puesto 2: 1/2</td><td>0,50</td></tr>
+<tr><td>DCG@5</td><td>cada relevante suma 1/log₂(puesto + 1): 0,631 (puesto 2) + 0,500 (puesto 3)</td><td>1,13</td></tr>
+<tr><td>nDCG@5</td><td>DCG dividido por el DCG ideal, el de los tres relevantes arriba: 1 + 0,631 + 0,500 = 2,131</td><td>0,53</td></tr>
+</tbody>
+</table>
+<p>Ahora los mismos dos documentos relevantes en los puestos 1 y 2. Precision@5 (0,40) y Recall@5 (0,67) no cambian, porque solo cuentan cuántos relevantes hay entre los cinco y no en qué orden. El RR sube a 1,00 y el nDCG@5 a 0,77 (1,631 / 2,131). Por eso un buen Recall no garantiza un buen ranking.</p>
+<ul>
+<li><strong>Techo de Precision@K.</strong> Con solo tres relevantes, Precision@5 no puede pasar de 0,60 aunque el sistema sea perfecto.</li>
+<li><strong>MRR</strong> es la media del RR sobre muchas consultas y solo mira el primer relevante: un RR de 1,00 no dice nada de dónde van los demás.</li>
+<li><strong>nDCG</strong> admite relevancia graduada (por ejemplo 2 para el documento que responde directamente y 1 para el que solo da contexto), no solo 0 o 1.</li>
+<li><strong>Qué medir dónde.</strong> Recall@K con un K grande (decenas) sobre los candidatos del recuperador; nDCG sobre el orden final tras el reranker. Si el documento relevante no entra en los candidatos, ningún reranker lo rescata; ampliar los candidatos sube el Recall, pero añade latencia y coste de reranking.</li>
+</ul>
+<p><strong>Límites.</strong> Cifras inventadas para el cálculo, una sola consulta, sin significado estadístico. Si el conjunto de juicios de relevancia es incompleto (hay relevantes sin marcar), Recall y nDCG bajan sin que el sistema falle: ver el ground truth en §13.12.</p>
+</div>
+<h3 id="s65a">6.5a El techo del oráculo: la medida que decide si el retrieval es tu problema</h3>
+<p>Las cuatro métricas anteriores miden lo mismo desde ángulos distintos: <strong>si el fragmento correcto llega</strong>. Ninguna responde a la pregunta anterior, que es la que decide dónde invertir: <strong>¿podría el modelo responder si le llegara?</strong> Sin esa segunda cifra, un Hit Rate del 100% es perfectamente compatible con un sistema que falla la mitad de las veces, y no tendrás forma de saber por qué.</p>
+<p>La medida es barata y no necesita juez. Pasa al modelo <em>únicamente</em> el fragmento correcto —sin buscador, sin distractores, sin compresión— y hazle la pregunta. Lo que salga es el techo del sistema: <strong>lo que falta hasta el 100% no lo puede arreglar ninguna capa de recuperación</strong>, porque en esa condición no hay recuperación que arreglar.</p>
+<table>
+<thead><tr><th>Medida</th><th>Qué mide</th><th>Cómo se obtiene</th></tr></thead>
+<tbody>
+<tr><td><strong>Techo del oráculo</strong></td><td>¿Puede el modelo extraer el dato cuando el fragmento correcto es lo único que ve?</td><td>Una llamada por caso, solo con el pasaje de referencia. Sin retrieval, sin reranker, sin compresor.</td></tr>
+<tr><td><strong>Suelo sin contexto</strong></td><td>¿Responde el modelo desde memoria paramétrica, sin ningún fragmento?</td><td>La misma pregunta con el contexto vacío.</td></tr>
+</tbody>
+</table>
+<p>La fila del suelo importa tanto como la del techo y casi nadie la mide: <strong>si el modelo acierta sin ningún documento, tu evaluación no está midiendo el sistema RAG</strong> — está midiendo lo que el modelo ya sabía. Es el problema de procedencia de §4.7b aplicado al dataset de evaluación, y contamina hacia arriba: infla el Hit Rate aparente del sistema completo sin tocar una sola métrica de retrieval.</p>
+<p>Con las dos cifras, el diagnóstico deja de tener dos ramas y pasa a tener tres:</p>
+<table>
+<thead><tr><th>Techo del oráculo</th><th>Hit Rate@k</th><th>Dónde está el problema</th><th>Qué <em>no</em> hacer</th></tr></thead>
+<tbody>
+<tr><td>Bajo</td><td>Cualquiera</td><td>El modelo o la pregunta. Ni el mejor retrieval del mundo levanta un techo bajo.</td><td>No optimices el retrieval. No re-trocees.</td></tr>
+<tr><td>Alto</td><td>Bajo</td><td>Recuperación. Aquí sí aplica todo este capítulo.</td><td>No cambies de modelo ni reescribas el prompt todavía.</td></tr>
+<tr><td><strong>Alto</strong></td><td><strong>Alto — y el sistema sigue fallando</strong></td><td><strong>Entre las dos.</strong> El prompt de generación, un compresor de contexto, la colocación del pasaje, o un componente intermedio que nadie declaró.</td><td><strong>No toques el chunking.</strong> Es el error más caro de esta fila.</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ La tercera fila es la que más tiempo hace perder</strong>
+    Sin la medida de techo esa fila es invisible, y el instinto de §7.1 —recorrer la cadena corpus → chunking → retrieval— manda a re-trocear el corpus: la intervención más cara del pipeline y la única que invalida todas las medidas anteriores. Si el fragmento correcto se recupera y el modelo sabe leerlo aislado, el troceado no puede ser la causa del fallo. Revisa antes si hay algún componente entre el retrieval y la generación que no aparece en la etiqueta del experimento (§13.15).
+  </div>
+<div class="callout">
+<strong>🧵 Un instrumento que la investigación de factualidad paramétrica encontró por su cuenta</strong>
+    La misma construcción aparece en <em>Empty Shelves or Lost Keys? Recall Is the Bottleneck for Parametric Factuality</em> (Calderon et al., Google Research / Technion, ICML 2026), para un problema distinto: separar los hechos que un LLM <strong>no tiene</strong> —estantería vacía— de los que tiene y <strong>no consigue recuperar</strong> —llaves perdidas—. Su medida de codificación es la misma idea del techo: cebar al modelo con el contexto original y preguntar. Su resultado, sobre 4 millones de respuestas y 13 modelos, es que en los modelos de frontera la codificación está <strong>saturada al 95-98%</strong> y lo que falla es el acceso. La distinción tiene consecuencias opuestas de inversión: una estantería vacía se arregla con más datos o más modelo; unas llaves perdidas, con post-entrenamiento, prompting o razonamiento en inferencia. Confundirlas es caro. El techo del oráculo es esa misma separación aplicada al sustrato del contexto en vez de al de los pesos. <strong>Con una advertencia que conviene aprender de segunda mano:</strong> en el laboratorio que motivó esta sección, un hueco de 42 puntos entre el techo y el sistema parecía exactamente un fallo de acceso al contexto — llaves perdidas dentro de la ventana. No lo era. Era <strong>un compresor LLM activo por defecto</strong> que no aparecía en ninguna etiqueta; apagado, el hueco se redujo a 1-2 casos sobre 38. La medida de techo hizo su trabajo —señaló que el problema no estaba en la recuperación— pero <strong>no dice qué hay en medio</strong>. Antes de concluir que el modelo no sabe usar lo que recibe, enumera todo lo que toca el contexto entre el retrieval y la generación (§13.15). <strong>Matiz medido después, y que cambia la receta:</strong> el coste no era de "comprimir el contexto" en general — era del <em>modo</em> concreto, que hacía la extracción con el mismo LLM que genera la respuesta, una tarea distinta a la que ese modelo no rendía bien con ese prompt. Un modo alternativo sin LLM (un cross-encoder puntuando y recortando por frase) comprimía <em>más</em> caracteres y no costó nada medible en la misma condición. La pregunta útil no es "¿comprimir cuesta?": es "¿qué modo, y comparado con qué?" — la arquitectura de comprimir y la competencia del modelo haciéndolo son dos variables distintas, y confundirlas atribuye a una técnica entera lo que es defecto de una implementación concreta.
+  </div>
+<p style="font-size:.88rem;">Dos hallazgos adicionales del mismo paper, verificados directamente en la fuente y con implicación práctica más allá de la cifra de saturación: primero, reencuadran la «maldición de la reversión» (un modelo que responde «Oasis tocó primero en el Boardwalk» pero falla ante «¿quién tocó primero en el Boardwalk?») como fallo de <strong>acceso</strong>, no de conocimiento faltante — el hecho está codificado y es reconocible en formato de opción múltiple, solo falla al generarlo en la dirección inversa a como se aprendió. Segundo, el <em>razonamiento en tiempo de inferencia</em> («thinking») recupera una fracción sustancial de estos fallos de acceso, lo que sugiere que parte del techo del oráculo de un sistema puede subir sin tocar el modelo ni el corpus, simplemente dejando que el modelo razone antes de responder sobre el fragmento recuperado.</p>

@@ -1,0 +1,19 @@
+<h2 id="s115">11.5 Casos reales: lo que pasa cuando la clasificación falla</h2>
+<table>
+<thead><tr><th>Caso</th><th>Nivel real</th><th>Error de clasificación</th><th>Consecuencia</th></tr></thead>
+<tbody>
+<tr><td>COMPAS (EEUU, 2016): algoritmo de predicción de reincidencia en justicia penal</td><td>Nivel 3</td><td>Tratado como herramienta técnica neutral</td><td>Doble tasa de falsos positivos para acusados negros. Debate constitucional sobre igualdad ante la ley.</td></tr>
+<tr><td>Flash Crash (2010): cascada de trading algorítmico</td><td>Nivel 3-4</td><td>Cada algoritmo clasificado de forma individual, no el sistema conjunto</td><td>Dow Jones perdió ~1.000 puntos en 36 minutos. SEC anuló miles de operaciones.</td></tr>
+<tr><td>Air Canada chatbot (2024): política de reembolso inexistente ofrecida a un cliente</td><td>Nivel 2</td><td>Desplegado sin validación legal de outputs</td><td>Tribunal ordenó a Air Canada cumplir lo prometido por su bot. Precedente de responsabilidad por outputs IA.</td></tr>
+<tr><td>Sistemas ADAS / conducción asistida (2016-2024)</td><td>Nivel 4</td><td>Umbrales de confianza calibrados para reducir falsos positivos, no para maximizar seguridad</td><td>Múltiples muertes documentadas. Investigación de la NHTSA sobre más de 900 incidentes.</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 El patrón común en todos los casos</strong>
+    El daño no fue causado por sistemas masivos y complejos. Fue causado por un único output, en un contexto de bajo volumen aparente, que nadie había clasificado correctamente y que operaba sin la supervisión adecuada a su nivel real de riesgo. La clasificación de criticidad no es burocracia: es la decisión de arquitectura más importante que tomarás.
+  </div>
+
+<h3>Robodebt: el caso que ninguna métrica de accuracy habría detectado</h3>
+<p>Australia, 2016–2020. El programa «Robodebt» automatizó el cálculo de deudas de beneficiarios de ayudas sociales cruzando datos fiscales anuales con ingresos declarados quincenales, mediante un promediado de ingresos que la justicia declaró después ilegal. El sistema emitió cientos de miles de reclamaciones de deuda erróneas — se recalcularon más de 400.000 —, invirtió la carga de la prueba (el ciudadano debía demostrar que <em>no</em> debía), y operó durante años con sus dashboards operacionales en verde: el sistema procesaba volumen, generaba deudas y recaudaba, exactamente como fue diseñado. El coste: un acuerdo judicial de ~1.800 millones de AUD, una Royal Commission (2023) y daños humanos documentados que ningún indicador técnico capturó.</p>
+<p>Por qué pertenece a este capítulo: Robodebt no fue un fallo de <em>accuracy</em>. El sistema calculaba correctamente la fórmula que le dieron — la fórmula era ilegal. Ninguna métrica de las que este manual enseña a instrumentar (precisión, drift, latencia, faithfulness) lo habría detectado, porque el error vivía en un nivel que los dashboards no miden: la legalidad de la regla, la posibilidad de impugnación, el efecto sobre las personas. Las recomendaciones de la Royal Commission son un checklist de gobernanza aplicable hoy a cualquier sistema de decisión automatizada: documentar la legalidad de los intercambios de datos, publicar reglas y algoritmos para escrutinio experto, y establecer capacidad permanente de monitorizar y auditar decisiones automatizadas en sus aspectos técnicos, de equidad, de sesgo y de usabilidad.</p>
+<div class="callout">La lección conecta con el test de criticidad de §11.1: un sistema que solo «calcula deudas» parece Nivel 2 — hasta que se observa la escala, la autonomía (A3–A4 en la escala de §14.5) y la irreversibilidad práctica para el afectado. Robodebt es el caso documentado de por qué el error de escala de §11.4 no es teórico.</div>

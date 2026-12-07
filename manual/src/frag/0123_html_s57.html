@@ -1,0 +1,303 @@
+<h2 id="s57">5.7 Fine-tuning: cómo un modelo inmenso aprende de pocos ejemplos</h2>
+<p>El fine-tuning es una de las ideas más contraintuitivas de los LLMs: un modelo entrenado con billones de tokens puede especializarse con unos cientos de ejemplos. Si intentaras entrenar desde cero con esos mismos cientos de ejemplos, el modelo no aprendería nada útil. La diferencia está en el punto de partida.</p>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+    Saber cuándo fine-tuning tiene sentido (y cuándo no) es una de las decisiones de arquitectura más frecuentes. Esta sección te da el modelo mental para tomar esa decisión con criterio técnico, no por moda o inercia.
+  </div>
+<h3 id="s571">5.7.1 El preentrenamiento como mapa universal del lenguaje</h3>
+<p>Durante el preentrenamiento, el modelo procesa billones de tokens y ajusta sus parámetros para predecir el siguiente token con la menor pérdida posible. El resultado no es un índice de hechos: es una función matemática densa que ha codificado en sus pesos distribuciones estadísticas ricas sobre el lenguaje, los conceptos y sus relaciones.</p>
+<p>Lo que el modelo ha aprendido no es "París es la capital de Francia" como un registro explícito. Ha aprendido que en el espacio vectorial de sus representaciones internas, la secuencia "La capital de Francia es ___" tiene una distribución de probabilidad muy sesgada hacia el token "París". Ese sesgo es el conocimiento.</p>
+<div class="callout">
+<strong>💡 La analogía correcta: el médico especialista</strong>
+    Un médico general estudia 6 años de medicina: anatomía, bioquímica, fisiología, farmacología, patología general. Cuando hace una residencia de cardiología (18 meses), no está aprendiendo desde cero qué es un órgano. Está recalibrando lo que ya sabe hacia un subdominio específico. No necesita 6 años más porque la base ya existe.<br/><br/>
+    El fine-tuning funciona exactamente igual: el modelo ya "sabe leer", "sabe razonar" y "entiende el dominio general". El fine-tuning le dice dónde enfocar ese conocimiento para una tarea concreta.
+  </div>
+<h3 id="s572">5.7.2 Por qué funcionan pocos datos: tres mecanismos</h3>
+<table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Qué significa</th>
+<th>Efecto práctico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inicialización desde óptimo local</strong></td>
+<td>Los pesos del modelo preentrenado ya están en un punto muy bueno del "paisaje de error". El fine-tuning solo da pasos pequeños hacia un mínimo cercano, no recorre el paisaje entero.</td>
+<td>El modelo no tiene que aprender caminos enteros, solo ajustar los últimos metros. 500 ejemplos son suficientes para esos ajustes.</td>
+</tr>
+<tr>
+<td><strong>Learning rate mínimo</strong></td>
+<td>Se usa una tasa de aprendizaje 10–1000× menor que en el preentrenamiento. Los cambios en los pesos son infinitesimales.</td>
+<td>Cambios pequeños en los pesos causan grandes cambios de comportamiento en el subdominio específico sin destruir el conocimiento general (<em>catastrophic forgetting</em> minimizado).</td>
+</tr>
+<tr>
+<td><strong>El modelo ya entiende el dominio</strong></td>
+<td>Para clasificar sentimiento, el modelo ya sabe qué son adjetivos, qué es positivo o negativo en el lenguaje. Solo necesita aprender a asociar esas representaciones con las etiquetas de tu tarea.</td>
+<td>La mayor parte del "razonamiento" ya está hecho. El fine-tuning añade la última capa de decisión, que es lo que realmente necesita los pocos ejemplos.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s573">5.7.3 Qué cambia exactamente: el impacto en las distribuciones de probabilidad</h3>
+<p>Cuando haces fine-tuning, no reescribes el modelo. Inclines ligeramente el terreno de probabilidades en una dirección específica. Un ejemplo concreto:</p>
+<div class="callout">
+<strong>Antes del fine-tuning</strong> — prompt: "El plazo legal para responder es ___"<br/>
+    Distribución del modelo base: "aproximadamente" (18%), "de" (15%), "un" (14%), "variable" (8%), otros (45%)<br/><br/>
+<strong>Después del fine-tuning con documentos del RGPD</strong><br/>
+    Distribución ajustada: "de un mes" (62%), "de 30 días" (21%), "variable según" (9%), otros (8%)<br/><br/>
+    El modelo <strong>no ha aprendido nueva gramática</strong>. Ha aprendido que en el contexto del RGPD, ese hueco tiene una distribución muy diferente a la del lenguaje general.
+  </div>
+<p>El impacto es <strong>local y contextual</strong>: el modelo ajusta las probabilidades para secuencias similares a las de tu dataset de entrenamiento, pero sin alterar los patrones lingüísticos generales. Por eso puede especializarse sin "olvidar" el lenguaje.</p>
+<h3 id="s574">5.7.4 Técnicas de fine-tuning: del más simple al más eficiente</h3>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Qué modifica</th>
+<th>Coste computacional</th>
+<th>Cuándo usarla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full fine-tuning</strong></td>
+<td>Todos los parámetros del modelo</td>
+<td>Muy alto (GPU A100/H100, días)</td>
+<td>Cuando el dominio es muy distinto del preentrenamiento y tienes miles de ejemplos. Raro en producción enterprise.</td>
+</tr>
+<tr>
+<td><strong>LoRA</strong> (Low-Rank Adaptation)</td>
+<td>Solo matrices de bajo rango añadidas a las capas de atención. El modelo base queda congelado.</td>
+<td>Bajo (GPU consumer, horas)</td>
+<td>La técnica estándar en 2024–2026. 1–10% de parámetros entrenables. Ideal para adaptar modelos grandes con recursos limitados.</td>
+</tr>
+<tr>
+<td><strong>QLoRA</strong></td>
+<td>LoRA + cuantización del modelo base a 4-bit durante el entrenamiento</td>
+<td>Muy bajo (puede hacerse en GPU de 24GB)</td>
+<td>Cuando quieres fine-tuning de modelos de 7B–70B en hardware asequible. Ligera degradación vs LoRA puro.</td>
+</tr>
+<tr>
+<td><strong>PEFT / Adapter layers</strong></td>
+<td>Capas pequeñas añadidas entre las capas originales (congeladas)</td>
+<td>Bajo–medio</td>
+<td>Alternativa a LoRA. Útil para múltiples tareas con un modelo base compartido.</td>
+</tr>
+<tr>
+<td><strong>Instruction fine-tuning</strong></td>
+<td>Full o LoRA sobre pares (instrucción, respuesta ideal)</td>
+<td>Medio</td>
+<td>Adaptar el comportamiento del modelo (tono, formato, estilo) más que el conocimiento de dominio.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 LoRA en detalle: por qué funciona</strong>
+    Las matrices de pesos de un LLM tienen millones de dimensiones, pero los cambios que necesita el fine-tuning son de baja dimensión intrínseca. LoRA añade dos matrices pequeñas (A y B) cuyo producto aproxima el cambio de peso necesario: ΔW ≈ A·B. En lugar de actualizar una matriz de 4096×4096, actualizas dos matrices de 4096×8 y 8×4096. Los parámetros entrenables pasan de 16M a 64K. El resultado es casi indistinguible del full fine-tuning en la mayoría de tareas de dominio.
+  </div>
+<h3 id="s575">5.7.5 Cuándo fine-tuning tiene sentido — y cuándo no</h3>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>¿Fine-tuning?</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conocimiento dinámico (cambia con frecuencia)</td>
+<td>❌ No</td>
+<td>RAG — el fine-tuning "olvida" lo dinámico al siguiente reentrenamiento</td>
+</tr>
+<tr>
+<td>Necesitas citar fuentes verificables</td>
+<td>❌ No</td>
+<td>RAG — el fine-tuning fusiona el conocimiento, no lo referencia</td>
+</tr>
+<tr>
+<td>Tono, estilo o formato específico y consistente</td>
+<td>✅ Sí</td>
+<td>El fine-tuning es la única forma fiable de fijar el comportamiento lingüístico</td>
+</tr>
+<tr>
+<td>Corpus estático de dominio muy específico (jerga, terminología)</td>
+<td>✅ Sí, con RAFT</td>
+<td>RAFT combina lo mejor de RAG y fine-tuning para corpus estáticos</td>
+</tr>
+<tr>
+<td>Latencia crítica (no puedes añadir contexto RAG largo)</td>
+<td>✅ Sí</td>
+<td>El modelo fine-tuneado responde sin necesitar retrieval en tiempo real</td>
+</tr>
+<tr>
+<td>Pocos ejemplos disponibles (&lt;100)</td>
+<td>⚠️ Riesgo</td>
+<td>Few-shot prompting primero — fine-tuning con tan pocos datos puede hacer overfitting</td>
+</tr>
+<tr>
+<td>El modelo base ya hace bien la tarea con un buen prompt</td>
+<td>❌ No merece la pena</td>
+<td>Optimiza el prompt (ver Cap. 8) — el ROI es mucho más rápido</td>
+</tr>
+</tbody>
+</table>
+<div class="nota"><strong>🔎 Matiz (2026-12) · Separar bien los ejemplos de ajuste y de evaluación.</strong> Si decides hacer fine-tuning, los ejemplos duplicados o casi duplicados entre el conjunto de ajuste y el de evaluación inflan la métrica sin mejorar el modelo; ver <a href="#cap132b">§13.2b</a>.</div>
+<h3 id="s576">5.7.6 El riesgo real: catastrophic forgetting</h3>
+<p>El catastrophic forgetting ocurre cuando el fine-tuning sobreescribe conocimiento general del modelo base para "hacer sitio" al conocimiento específico. El resultado: el modelo responde bien en el dominio entrenado, pero falla en tareas que antes hacía bien.</p>
+<div class="warning">
+<strong>⚠️ Señales de catastrophic forgetting en producción</strong>
+    El modelo responde correctamente preguntas del dominio pero empieza a fallar en instrucciones básicas de formato, idioma o razonamiento general. Solución: learning rate más bajo, early stopping, regularización L2, o cambiar a LoRA (que por diseño limita la magnitud de los cambios).
+  </div>
+<p>La regla práctica: <strong>si puedes conseguir el resultado con RAG + buen prompt, no hagas fine-tuning</strong>. El fine-tuning es costoso, frágil ante cambios de dominio y difícil de depurar. Reservalo para casos donde el comportamiento que necesitas no es expresable con instrucciones.</p>
+<h3 id="s577">5.7.7 Ejercicio práctico: fine-tuning con LoRA<span class="version-badge">2025-11</span></h3>
+<div class="callout">
+<strong>📓 Ejemplo ejecutable: 05 · fine-tuning con LoRA</strong>
+    Requiere: <code>pip install transformers peft datasets accelerate bitsandbytes</code><br/>
+    Coste estimado: ejecutable en Google Colab T4 (gratuito) para modelos hasta 7B con QLoRA.<br/>
+<span style="font-size:.78rem;color:var(--muted);">El código completo está en el bloque siguiente; cópialo en un notebook propio (no se distribuye un archivo .ipynb aparte).</span>
+</div>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install transformers peft datasets accelerate bitsandbytes
+# Fine-tuning con LoRA en un modelo de 7B usando QLoRA (cabe en GPU T4 de 16GB)
+from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments
+from peft import LoraConfig, get_peft_model, TaskType
+from datasets import Dataset
+import torch
+
+# ── 1. Cargar modelo base (cuantizado a 4-bit para ahorrar VRAM) ─────────
+MODEL_ID = "mistralai/Mistral-7B-Instruct-v0.2"  # o cualquier modelo compatible
+
+from transformers import BitsAndBytesConfig
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",
+    bnb_4bit_compute_dtype=torch.float16,
+)
+
+model = AutoModelForCausalLM.from_pretrained(
+    MODEL_ID,
+    quantization_config=bnb_config,
+    device_map="auto",
+)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+tokenizer.pad_token = tokenizer.eos_token
+print(f"Parámetros totales: {sum(p.numel() for p in model.parameters()):,}")
+
+# ── 2. Configurar LoRA ───────────────────────────────────────────────────
+# r=8: rango bajo (más eficiente). r=16 o r=32 para más capacidad de adaptación.
+# target_modules: qué capas de atención adaptar.
+lora_config = LoraConfig(
+    r=8,                          # rango de las matrices LoRA
+    lora_alpha=16,                # escala del update (alpha/r = factor)
+    target_modules=["q_proj", "v_proj"],  # capas de atención Q y V
+    lora_dropout=0.05,
+    bias="none",
+    task_type=TaskType.CAUSAL_LM,
+)
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()
+# Output típico: trainable params: 4,194,304 || all params: 7,245,496,320 || trainable%: 0.0579%
+# Solo el 0.06% de parámetros se entrena — eso es LoRA.
+
+# ── 3. Preparar el dataset ───────────────────────────────────────────────
+# Formato: pares (instrucción, respuesta ideal) en formato de chat
+ejemplos = [
+    {
+        "text": "&lt;s&gt;[INST] ¿Cuál es el plazo del RGPD para responder solicitudes de acceso? [/INST] "
+                "El artículo 12.3 del RGPD establece un plazo de un mes desde la recepción de la solicitud. "
+                "Este plazo puede prorrogarse dos meses más en casos de complejidad o volumen elevado, "
+                "notificando al interesado dentro del primer mes. &lt;/s&gt;"
+    },
+    {
+        "text": "&lt;s&gt;[INST] ¿Qué es la garantía legal en la UE? [/INST] "
+                "La Directiva (UE) 2019/771 establece una garantía legal mínima de dos años desde "
+                "la entrega del bien. Durante ese periodo, el vendedor responde de cualquier falta "
+                "de conformidad existente en el momento de la entrega. &lt;/s&gt;"
+    },
+    # Añade 50-200 ejemplos más de tu dominio específico
+]
+
+dataset = Dataset.from_list(ejemplos)
+
+def tokenize(example):
+    return tokenizer(
+        example["text"],
+        truncation=True,
+        max_length=512,
+        padding="max_length",
+    )
+
+tokenized = dataset.map(tokenize, batched=True)
+
+# ── 4. Configurar el entrenamiento ───────────────────────────────────────
+# CLAVE: learning rate 10-100x menor que en preentrenamiento
+training_args = TrainingArguments(
+    output_dir="./modelo-ft",
+    num_train_epochs=3,           # pocas épocas — más causa overfitting
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=4,
+    learning_rate=2e-4,           # 0.0002 — bajo para evitar catastrophic forgetting
+    fp16=True,
+    logging_steps=10,
+    save_strategy="epoch",
+    warmup_ratio=0.05,
+    lr_scheduler_type="cosine",   # reduce LR gradualmente hacia el final
+)
+
+from transformers import Trainer, DataCollatorForLanguageModeling
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=tokenized,
+    data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
+)
+
+# ── 5. Entrenar ─────────────────────────────────────────────────────────
+trainer.train()
+
+# ── 6. Guardar solo los pesos LoRA (unos pocos MB, no el modelo completo) ─
+model.save_pretrained("./lora-adaptador")
+tokenizer.save_pretrained("./lora-adaptador")
+print("Adaptador LoRA guardado. Tamaño típico: 10-50MB vs 14GB del modelo base.")
+
+# ── 7. Inferencia con el modelo fine-tuneado ─────────────────────────────
+# IMPORTANTE: usa apply_chat_template para construir el prompt correctamente.
+# El formato manual (&lt;s&gt;[INST]...[/INST]) funciona conceptualmente pero 
+# puede producir outputs incorrectos si el tokenizer maneja el BOS distinto.
+from peft import PeftModel
+base_model = AutoModelForCausalLM.from_pretrained(MODEL_ID, device_map="auto")
+ft_model   = PeftModel.from_pretrained(base_model, "./lora-adaptador")
+
+# Forma correcta: dejar que el tokenizer construya el prompt
+messages = [{"role": "user", "content": "¿Cuánto tiempo tiene el responsable para responder una solicitud de acceso RGPD?"}]
+prompt = tokenizer.apply_chat_template(
+    messages,
+    tokenize=False,
+    add_generation_prompt=True   # añade el token de apertura de respuesta
+)
+inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
+outputs = ft_model.generate(**inputs, max_new_tokens=200, temperature=0.1, do_sample=False)
+# skip_special_tokens=False para ver el output completo con formato; True para texto limpio
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+# El modelo responde citando el artículo 12.3 y el plazo de un mes — 
+# el conocimiento del fine-tuning aplicado.</pre>
+<div class="warning">
+<strong>⚠️ Dos limitaciones de este código que importan en producción</strong>
+<strong>1. DataCollatorForLanguageModeling no enmascara la instrucción.</strong> El código de entrenamiento calcula la pérdida sobre el texto completo (instrucción + respuesta), lo que hace que el modelo también aprenda a reproducir las instrucciones. En producción, usa <code>DataCollatorForCompletionOnlyLM</code> de la librería <code>trl</code>, que enmascara la parte de instrucción y solo aprende de la respuesta. Esto mejora la calidad del fine-tuning y reduce la cantidad de ejemplos necesarios.<br/><br/>
+<strong>2. La alternativa recomendada en 2025 es SFTTrainer.</strong> La librería <code>trl</code> (Transformer Reinforcement Learning) ofrece <code>SFTTrainer</code>, que gestiona automáticamente el chat template, el enmascaramiento de instrucciones y el packing de secuencias cortas. Es equivalente conceptualmente a lo que muestra este código, pero más robusto y con menos código propenso a error: <code>from trl import SFTTrainer</code>. Si vas a implementar fine-tuning en producción, usa SFTTrainer; si estás aprendiendo el mecanismo, este código es suficiente para entender las piezas.
+  </div>
+<div class="callout">
+<strong>📊 Qué esperar de este ejercicio</strong>
+    Con entre 50 y 200 ejemplos bien seleccionados y 3 sesiones de entrenamiento con LoRA, el modelo base responderá el doble de veces utilizando la terminología y el estilo propios de tu dominio (en comparación con el modelo sin ajustar).
+
+Con más de 500 ejemplos, la mejora es muy notable (mayor precisión, fluidez y coherencia).
+
+Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos recursos que el modelo original. En producción, puedes fusionar el adaptador LoRA con los pesos del modelo base usando el método <code>merge_and_unload()</code>, sin añadir ninguna sobrecarga adicional. 
+  </div>
+<hr class="sep"/>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 5.7b — MoE (Mixture of Experts): parámetros totales vs. activos
+     Insertar entre 5.7 y 6.1
+     ═══════════════════════════════════════════════════════════════════════════ -->

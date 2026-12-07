@@ -1,0 +1,11 @@
+<h2 id="s144">14.4 Cuándo escalar automáticamente a revisión humana</h2>
+<table>
+<thead><tr><th>Trigger de escalado</th><th>Cómo detectarlo</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td>Confianza baja</td><td>Faithfulness o relevance score &lt; umbral configurado por nivel de criticidad</td><td>Retener la respuesta y mostrar al revisor con contexto completo</td></tr>
+<tr><td>Pregunta de alta criticidad</td><td>Detección de palabras clave o clasificador de intención que indica decisión de alto impacto</td><td>Siempre escalar independientemente del score de confianza</td></tr>
+<tr><td>Respuesta estadísticamente inusual</td><td>La respuesta difiere significativamente de las respuestas a preguntas similares anteriores</td><td>Flagear para revisión. Puede ser correcto (caso nuevo) o un error.</td></tr>
+<tr><td>Primeras N consultas de un usuario nuevo</td><td>Por política: las primeras 10 consultas de cualquier usuario nuevo van a revisión</td><td>Construye confianza antes de dar autonomía total al sistema</td></tr>
+<tr><td>Muestreo aleatorio de auditoría</td><td>X% de todas las consultas van a revisión independientemente del score</td><td>Mantiene la supervisión activa y detecta degradación que los umbrales no capturan</td></tr>
+</tbody>
+</table>

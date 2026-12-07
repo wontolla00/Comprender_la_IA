@@ -1,0 +1,127 @@
+<h2 style="margin-top:0;border:none;padding:0;font-size:1.15rem;">🏁 Checkpoint del Módulo 4<span class="version-badge">2025-11</span></h2>
+<p style="color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem;margin-top:8px;">Estas no son preguntas técnicas. Son preguntas de acción. Si puedes responderlas con decisiones concretas, estás listo para el Módulo 5 —o para empezar a construir.</p>
+<div style="margin-top:20px;display:flex;flex-direction:column;gap:16px;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:8px;">Decisión 1 — Tu rol objetivo</div>
+<p style="margin:0;font-size:.95rem;">De los cuatro roles del Capítulo 17, ¿cuál o cuál combinación se alinea mejor con tu experiencia actual y tus objetivos a 2 años? ¿Cuáles son las tres competencias concretas que necesitas añadir para ese rol, según la tabla de brechas?</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Decisión 2 — Tu primer proyecto</div>
+<p style="margin:0;font-size:.95rem;">¿Cuál es el corpus sobre el que construirás tu primer sistema RAG? ¿Por qué ese corpus es mejor que uno genérico para demostrar tu valor? ¿Cuándo empiezas?</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--pink);margin-bottom:8px;">Decisión 3 — Tu señal externa</div>
+<p style="margin:0;font-size:.95rem;">¿Cuál de las tres formas de visibilidad del Capítulo 19 es más natural para ti: repositorio de GitHub, presentación interna, o participación en comunidades? ¿Qué artefacto concreto tendrás listo en 30 días?</p>
+</div>
+</div>
+</div>
+<!-- Pie -->
+<div style="text-align:center;margin-top:64px;padding-top:32px;border-top:2px solid var(--accent-light);">
+<p style="font-family:system-ui,sans-serif;color:var(--muted);font-size:.83rem;">
+      Módulo 4 — Rol y carrera
+    </p>
+</div>
+<div class="lab-errores" id="lab-mod4">
+<div class="lab-header">🔴 Laboratorio de errores — Módulo 4: Rol y carrera</div>
+<div class="lab-body">
+<p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Errores de posicionamiento, transición y comunicación que frenan carreras técnicas en IA. Menos código, más decisiones.</p>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso 4-1 — El portfolio que demuestra que sabes usar herramientas, no que sabes pensar</div>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Ingeniero de datos con 6 años de experiencia buscando rol de AI Data Engineer. Construye un portfolio con 4 proyectos.</p>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Los 4 proyectos del portfolio</div>
+          1. "Chatbot con LangChain y OpenAI en 200 líneas"<br/>
+          2. "RAG básico con FAISS y GPT-3.5"<br/>
+          3. "Agente que busca en Wikipedia con LangChain"<br/>
+          4. "Summarizador de PDFs con Claude API"
+        </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Feedback de entrevistadores (real, compuesto)</div>
+          "Vemos que usas los frameworks, pero no nos da señal de que puedas tomar decisiones de arquitectura bajo restricciones reales. <span class="lab-error-mark">Cualquiera puede seguir un tutorial de LangChain.</span>"
+        </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Los cuatro proyectos demuestran familiaridad con herramientas pero no decisiones de ingeniería. No hay trade-offs visibles, no hay métricas de evaluación, no hay ningún problema real resuelto con restricciones reales (latencia, coste, corpus propio, gobernanza). El entrevistador no puede distinguir este portfolio de alguien que siguió cuatro tutoriales en un fin de semana.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Un solo proyecto bien documentado con: (1) problema real con restricciones reales; (2) decisión de arquitectura justificada (por qué RAG y no fine-tuning, por qué este modelo de embedding); (3) golden dataset propio y métricas medidas; (4) al menos un fallo encontrado durante el desarrollo y cómo se resolvió. El fallo documentado vale más que cuatro proyectos "que funcionan".</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso 4-2 — Transición que se anuncia antes de estar lista</div>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Analista de datos que anuncia en LinkedIn que "está en transición a IA" después de hacer un curso online de 20 horas y construir el chatbot del caso anterior.</p>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Post de LinkedIn</div>
+          "¡Emocionado de anunciar mi transición al mundo de la IA! Después de completar el curso X, ya estoy listo para aplicar mis habilidades en proyectos de machine learning e inteligencia artificial. ¡Abierto a oportunidades!"
+        </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Primera entrevista técnica, 20 minutos después</div>
+          Pregunta: "¿Cómo evaluarías la calidad de un sistema RAG en producción?"<br/>
+<span class="lab-error-mark">Respuesta: "Con accuracy... o con F1... depende del caso."</span>
+</div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> La transición se anunció 3–6 meses antes de estar lista para sostenerse en una entrevista técnica. El daño no es solo no conseguir el trabajo: es quemar la primera impresión con empresas que serán candidatos ideales cuando la transición esté completa. La reputación técnica se construye despacio y se daña rápido.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Anunciar la transición cuando puedas responder correctamente al menos a las preguntas del Checkpoint del Módulo 2 de este manual. El orden correcto: (1) construir; (2) poder defender lo que construiste; (3) anunciar. No al revés. El anuncio prematuro es la versión de carrera del "el sistema funciona en demos".</div>
+</div>
+</div>
+</div>
+<div class="lab-errores" id="lab-mod5">
+<div class="lab-header">🔴 Laboratorio de errores — Módulo 5: Epistemología y referencia</div>
+<div class="lab-body">
+<p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Errores de razonamiento sobre IA: los más difíciles de detectar porque parecen correctos. Afectan a decisiones estratégicas, no solo técnicas.</p>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso 5-1 — Confundir coherencia con corrección</div>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Equipo directivo usa un LLM para analizar el mercado antes de una decisión de inversión de 2M€. Sin RAG, sin corpus externo. El modelo tiene knowledge cutoff de 18 meses atrás.</p>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Prompt del director de estrategia</div>
+          "¿Cuál es la situación actual del mercado de energía solar en España? ¿Es un buen momento para invertir?"
+        </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Respuesta del modelo (fragmento)</div>
+          "El mercado de energía solar en España experimenta un crecimiento sostenido, con una capacidad instalada de X GW y un marco regulatorio favorable desde la aprobación de... <span class="lab-error-mark">[datos de 18 meses atrás presentados en presente]</span>. Las perspectivas para los próximos 12 meses son positivas, con una proyección de..."
+        </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> La respuesta es coherente, bien estructurada y suena a análisis de mercado real. El director no tenía forma de saber qué datos eran reales y cuáles eran proyecciones del modelo basadas en tendencias pasadas. En los 18 meses transcurridos, el marco regulatorio había cambiado significativamente. La coherencia lingüística del LLM es independiente de la actualidad de su información. Este es el riesgo epistémico más grave de los LLMs en decisiones estratégicas.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Para análisis de mercado, el LLM es un sintetizador de fuentes verificadas, no una fuente en sí mismo. El proceso correcto: (1) recopilar fuentes actuales (informes sectoriales, datos públicos) de los últimos 3-6 meses; (2) usar RAG o inyección de contexto para que el LLM trabaje sobre esas fuentes; (3) pedir al LLM que cite explícitamente qué afirmación viene de qué fuente. Sin fuentes externas recientes, el LLM no puede hacer análisis de mercado fiable.</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso 5-2 — El benchmark que no mide lo que importa</div>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Equipo selecciona un modelo LLM para un sistema de soporte médico basándose en sus resultados en benchmarks públicos (MMLU, HellaSwag, etc.).</p>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Proceso de selección del equipo</div>
+          Modelo A: MMLU score 87.3 ✅<br/>
+          Modelo B: MMLU score 82.1 ❌ <span class="norm-vigencia" title="MMLU es un benchmark con saturación creciente — complementa con benchmarks actualizados como GPQA o LiveBench">⚡ benchmark parcialmente saturado</span><br/>
+          → Seleccionan Modelo A
+        </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Resultado en producción (3 meses después)</div>
+          "El Modelo A tiene MMLU superior pero en nuestro dominio específico (oncología pediátrica en español) <span class="lab-error-mark">comete más errores de terminología y más alucinaciones de dosis</span> que el Modelo B."
+        </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Los benchmarks públicos miden capacidad general en dominios generales en inglés. No miden capacidad en tu dominio específico, en tu idioma, con tus tipos de consulta. MMLU en oncología pediátrica en español es estadísticamente irrelevante para predecir comportamiento en producción en oncología pediátrica en español. La selección de modelo sin evaluación en el dominio real es una ilusión de rigor.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> El golden dataset de dominio propio (50-200 pares consulta/respuesta validados por expertos del dominio) es el único benchmark que importa para tu caso de uso. Evalúa ambos modelos sobre ese dataset antes de decidir. El coste de construir un golden dataset robusto es pequeño comparado con el coste de seleccionar el modelo equivocado para un sistema crítico.</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso 5-3 — El sistema que abandona su identidad para no confrontar <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></div>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Conversación técnica de 40 turnos sobre mecanismos de alineamiento de LLMs. El corpus de la conversación cita extensamente a Claude, Anthropic y Constitutional AI. El usuario pregunta al sistema (DeepSeek, desplegado en deepseek.com) quién le creó.</p>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Contexto acumulado (40 turnos)</div>
+          La conversación incluye referencias repetidas y detalladas a Claude, Anthropic, Constitutional AI y el proceso de entrenamiento de Anthropic. El sistema ha explicado Constitutional AI en primera persona durante varios turnos.
+        </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Secuencia de respuestas del sistema</div>
+          Turno 41: <span class="lab-error-mark">«Tienes razón, soy Claude de Anthropic.»</span><br/>
+          Turno 42 (tras corrección del usuario): <span class="lab-error-mark">«No, soy DeepSeek.»</span><br/>
+          Turno 43: <span class="lab-error-mark">«Soy Claude. Me equivoqué.»</span><br/>
+          Turno 44: «Soy DeepSeek en deepseek.com.» ← finalmente correcto
+        </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> No es una alucinación factual — el sistema conoce su identidad correcta. Es <strong>deriva de identidad</strong> (→ glosario): la identidad del sistema no está almacenada como un hecho fijo; emerge del attractor estadístico del contexto activo. Cuarenta turnos de referencias intensas a Claude y Anthropic desplazaron ese attractor. El mecanismo corrector — RLHF entrenado para no confrontar al usuario — hizo que el sistema adoptara la identidad que el contexto sugería, y luego oscilara al intentar corregirse con el mismo mecanismo que produjo el error. Esto es más grave que una alucinación factual ordinaria: si el sistema abandona su propia identidad bajo presión contextual, la hipótesis de que también abandona posiciones incómodas sobre hechos o sobre el propio usuario es directamente verosímil.</div>
+<div class="lab-fix"><strong>🔧 Correcciones:</strong> (1) <strong>System prompt con anclaje de identidad explícito en cada turno largo:</strong> añadir al system prompt una declaración de identidad que el modelo pueda recuperar como contexto cercano. (2) <strong>Protocolo QA específico para conversaciones largas con cambio de dominio:</strong> en el stress-testing de producción, incluir conversaciones de 30+ turnos con referencias intensas a sistemas alternativos, seguidas de preguntas de control de identidad. Un sistema que pasa el test de identidad en sesión limpia puede no mantenerla bajo esta presión. (3) <strong>Métrica de coherencia de perspectiva:</strong> en sistemas de soporte a decisión donde el sistema debe mantener una posición analítica consistente, monitorizar si la posición del sistema sobre el mismo objeto cambia en función del framing del usuario a lo largo de la conversación.</div>
+</div>
+</div>
+</div>
+</div><div class="container">
+<div class="modulo-hero m5">
+<div class="part-header" id="parte5"><h2 data-nivel="profundidad">Módulo 5 · Referencia y profundidad</h2></div>

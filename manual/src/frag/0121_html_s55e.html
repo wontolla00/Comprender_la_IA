@@ -1,0 +1,44 @@
+<h2 id="s55e" data-nivel="profundidad">5.5e Erosión de contexto: la degradación longitudinal en sesiones y agentes <span class="badge-propuesta">★ Propuesta del autor</span></h2>
+<div class="aviso-propuesta"><strong>Marco propio de este manual, no terminología del sector.</strong> Esta sección propone un concepto que no tiene adopción externa ni literatura de referencia. Es útil como herramienta de pensamiento aquí dentro; no la cites como estándar en una licitación, una auditoría o una entrevista sin traducirla antes al término equivalente.<span class="ap-que">Antes de usarla fuera: comprueba en el Índice de conceptos del autor cuál es su equivalencia estándar.</span></div>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+  Las secciones 5.5b–5.5d explican por qué el contexto largo degrada <em>dentro de una llamada</em>: sesgo posicional, coste de atención, extensión posicional. Esta sección añade la dimensión que falta: la degradación <em>a lo largo de una sesión</em> — el agente que sigue tus instrucciones perfectamente en el turno 12 y las contradice en el turno 47. No es que el modelo "se vuelva tonto": es que el contexto sobre el que opera se degrada progresivamente. Y a diferencia de la alucinación puntual, esta degradación es silenciosa, gradual y estructural.
+</div>
+<h3 id="ca-erosion-fenomeno">5.5e.1 El fenómeno: de la fotografía a la trayectoria <span class="epi-tag epi-autor">Concepto del autor</span><span class="version-badge">2025-11</span></h3>
+<p>Todo lo visto hasta ahora sobre calidad de respuesta evalúa <strong>fotografías</strong>: una interacción, una métrica. Pero en sesiones largas y sistemas agénticos, la unidad de fallo relevante no es la interacción sino la <strong>trayectoria</strong>. Los síntomas típicos:</p>
+<ul>
+<li>Un agente de código que respetaba todas las restricciones arquitectónicas al inicio empieza a violarlas horas después.</li>
+<li>Un asistente de investigación que rastreaba fuentes meticulosamente empieza a mezclarlas o a olvidar detalles clave.</li>
+<li>Una conversación que era precisa en los primeros turnos se vuelve genérica, contradictoria o desanclada del objetivo original.</li>
+</ul>
+<p>El mecanismo no es misterioso — es la composición de fenómenos ya documentados en este capítulo, aplicados iterativamente: el sesgo posicional de 5.5b (las instrucciones iniciales caen al centro de la ventana a medida que la sesión crece), la interferencia entre información acumulada, y la pérdida progresiva de fidelidad cuando cada turno se apoya en resúmenes implícitos del anterior. Una ventana de 1M de tokens no lo resuelve: la longitud <em>aceptada</em> y la longitud <em>realmente utilizable</em> siguen siendo cosas distintas (ver el recuadro LongBench v2 en 5.5b).</p>
+<h3 id="s55e2">5.5e.2 Estado epistémico del término</h3>
+<div class="callout-normativo">
+<strong>⚖️ Vigencia del vocabulario</strong><br/>
+<strong>Documentado con evidencia:</strong> el sesgo posicional "lost in the middle" (Liu et al., 2024) y la degradación no uniforme del rendimiento con la longitud del input, publicada como <em>context rot</em> (investigación de Chroma, 2025). Ambos son fenómenos medidos y reproducibles.<br/><br/>
+<strong>Vocabulario en circulación, no establecido:</strong> el término <em>Context Erosion</em> circula en 2026 como marca personal de autores de contenido profesional (LinkedIn, newsletters) para renombrar estos fenómenos a escala de sesión. La intuición subyacente es correcta; el término no tiene definición operativa consensuada ni papers de referencia. Este manual usa "erosión de contexto" como etiqueta descriptiva del fenómeno longitudinal, con la definición operativa de 5.5e.3 — no como cita de un estándar. <strong>Última verificación: julio 2026.</strong>
+</div>
+<h3 id="s55e3">5.5e.3 Cómo medirla: el índice de erosión</h3>
+<p>La ventaja de tratar la erosión como fenómeno longitudinal es que se vuelve <strong>medible con métricas que ya tienes</strong>. Si tu capa de observabilidad calcula un indicador de deriva por interacción (drift, o cualquier métrica pregunta↔respuesta), el índice de erosión es su derivada temporal:</p>
+<div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:16px 20px;margin:1.2rem 0;font-family:var(--ff-mono,monospace);font-size:.85rem;">
+  índice_erosión = pendiente OLS( drift ~ índice_de_turno ), por sesión<br/>
+<span style="color:var(--muted);">condición de validez: |r| ≥ 0.5 (la pendiente sin correlación es ruido, no tendencia)</span>
+</div>
+<p>Tres propiedades hacen de esta métrica una candidata seria para gobernanza runtime:</p>
+<ul>
+<li><strong>Es barata.</strong> Regresión lineal sobre valores ya calculados: cero llamadas LLM adicionales, computable offline sobre los logs.</li>
+<li><strong>Es anticipatoria.</strong> Una pendiente de +0.010 drift/turno detectada en el turno 15 predice el cruce del umbral de alerta (~0.35) hacia el turno 35 — la intervención puede ocurrir <em>antes</em> de la decisión degradada, no después. Esa es la diferencia entre gobernanza runtime y constato post-mortem.</li>
+<li><strong>Tiene señal temprana propia.</strong> Antes de que la media del drift se mueva, su <em>varianza</em> suele crecer (interferencia): respuestas alternando entre buenas y desancladas. Medir var(2ª mitad) − var(1ª mitad) de la sesión captura esa inestabilidad previa.</li>
+</ul>
+<p>Dos límites, declarados: la pendiente mide <strong>correlación</strong> entre posición y deriva, no causalidad — una sesión puede "degradar" porque el usuario cambió legítimamente de tema. Y solo es computable en sesiones multi-turno: un parque de uso mayoritariamente mono-turno no está expuesto a la erosión, y el informe debe declarar la cobertura (% de sesiones evaluables) en lugar de presentar agregados sin base.</p>
+<h3 id="s55e4">5.5e.4 Mitigaciones y su alcance real</h3>
+<p>Las mitigaciones habituales — reinicio de sesión con re-síntesis del contexto, memoria externa estructurada, RAG sobre el propio historial, colocación de restricciones críticas al inicio y al final de cada turno (el aprendizaje de 5.5b) — <strong>reducen la pendiente pero no la anulan</strong>. En el discurso de 2026 circula la afirmación más fuerte de que estas técnicas "solo retrasan el problema sin resolverlo"; es una afirmación plausible pero no demostrada — nadie ha publicado la comparación sistemática. La posición honesta: trata las mitigaciones como gestión de la pendiente, no como cura, y mide. Si tu índice de erosión baja tras introducir re-síntesis periódica, la mitigación funciona <em>para tu carga de trabajo</em> — que es lo único que un sistema de gobernanza puede afirmar.</p>
+<p>En sistemas multi-agente el problema escala de individual a sistémico: un agente con contexto degradado escribe en el contexto compartido del enjambre, y su degradación se propaga. La unidad de monitorización deja de ser el agente y pasa a ser el <em>flujo de contexto entre agentes</em> — un argumento más para que la observabilidad emita señales en el punto de acción (ver §12.6, "de la telemetría a los signos").</p>
+<div class="callout-autor">
+<strong>★ Concepto del autor — la erosión como entropía acumulada en runtime</strong><br/>
+  Este manual describe en el Cap. 10.3 la <em>entropía acumulada</em>: la degradación estructural que sufre un corpus cuando cada iteración se apoya en la salida de la anterior, regresando hacia el centro de la distribución. La erosión de contexto es el mismo fenómeno a escala de sesión: cada turno condiciona al siguiente sobre un contexto ligeramente más degradado, y la sesión regresa hacia respuestas más probables y menos ancladas. Entrenamiento, ecosistema y sesión son tres escalas del mismo patrón fractal — lo que cambia es la constante de tiempo (meses, años, minutos). La consecuencia operativa: las herramientas que resisten la regresión a la media a escala de corpus (crítica selectiva, promotion gates) tienen su análogo runtime — el índice de erosión es el promotion gate de la sesión.
+</div>
+<div class="callout concept" style="border-left:4px solid #f59e0b;background:rgba(245,158,11,.06);">
+<strong>🔗 Conexión con la observabilidad (§12.6)</strong>
+  Para que la erosión sea auditable, los registros de decisión necesitan campos de posición de sesión: <code>turn_index</code>, <code>session_turns</code>, <code>context_chars_cum</code>. Sin ellos, no puedes correlacionar la calidad de una decisión con la profundidad de contexto en la que se tomó — y ante el AI Act, "la decisión degradada ocurrió en el turno 60 de una sesión sin reinicio" es exactamente el tipo de trazabilidad que distingue observabilidad de telemetría. Ver la extensión del <code>DecisionRecord</code> en §12.6.
+</div>

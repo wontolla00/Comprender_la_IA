@@ -1,0 +1,25 @@
+<h1>10.3 Entropía acumulada — por qué más agentes ≠ mejor sistema</h1>
+<div class="warn-box blue"><strong>⚠️ Modelo simplificado</strong> — asume errores independientes. Los errores reales se correlacionan y la degradación puede ser peor. Visualiza efecto multiplicativo, no predice fiabilidad de producción.</div>
+<div class="warn-box yellow"><strong>⚠️ La fórmula P = rⁿ es una intuición pedagógica</strong> para visualizar el efecto multiplicativo, no un modelo empírico validado — no la uses como fórmula de cálculo de fiabilidad real. (Manual §10.3)</div>
+<div class="grid">
+<div class="card">
+<label>Precisión individual <span class="val" id="ew72p-val">95%</span></label>
+<input type="range" id="ew72p" min="80" max="99" value="95" step="1">
+<label>Nº agentes <span class="val" id="ew72n-val">3</span></label>
+<input type="range" id="ew72n" min="1" max="10" value="3" step="1">
+<label>Correlación (0 = independiente) <span class="val" id="ew72c-val">0.0</span></label>
+<input type="range" id="ew72c" min="0" max="0.8" value="0" step="0.1">
+<div class="formula" id="ew72formula"></div>
+<div class="kpis">
+<div class="kpi"><b>Ideal pⁿ (c=0)</b><span id="ew72k-ideal">—</span></div>
+<div class="kpi"><b>Real con correlación</b><span id="ew72k-real">—</span></div>
+<div class="kpi"><b>Diferencia</b><span id="ew72k-loss">—</span></div>
+</div>
+<div class="warn-box" id="ew72warn" style="margin-top:10px"></div>
+</div>
+<div class="card">
+<div style="display:flex;gap:14px;margin-bottom:8px;font-size:.78rem"><span><span style="display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px"></span> Ideal</span><span><span style="display:inline-block;width:10px;height:10px;background:#f59e0b;border-radius:2px"></span> Real</span></div>
+<div class="bars" id="ew72bars"></div>
+</div>
+</div>
+</div>

@@ -1,0 +1,24 @@
+<h2>C.4 Razonamiento y verificación</h2>
+<table>
+<thead><tr><th>Recurso</th><th>Qué aporta</th><th>Cuándo usarlo</th><th>Límite / advertencia</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>ReAct: Synergizing Reasoning and Acting in Language Models</strong> (Yao et al., 2022)</td>
+<td>Patrón think-act-observe que alterna razonamiento y acción. Base conceptual del tool-augmented reasoning.</td>
+<td>Para entender el fundamento de los agentes con herramientas antes de usar frameworks como LangGraph.</td>
+<td>Sin validación determinista, el patrón amplifica alucinaciones y bucles. Nunca implementar sin guardrails.</td>
+</tr>
+<tr>
+<td><strong>Self-Consistency Improves Chain of Thought Reasoning</strong> (Wang et al., 2022)</td>
+<td>Majority voting sobre múltiples cadenas de razonamiento. Reduce varianza en modelos de razonamiento.</td>
+<td>Sistemas críticos donde la consistencia es más importante que la latencia y el coste.</td>
+<td>Coste N× en tokens. No corrige errores sistemáticos del corpus. Solo útil cuando la varianza entre respuestas es el problema principal.</td>
+</tr>
+<tr>
+<td><strong>vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention</strong> (Kwon et al., 2023)</td>
+<td>KV-cache paginado que aumenta el throughput 2-4× respecto a serving naïve. Estándar de facto para despliegue de modelos open-weight.</td>
+<td>Despliegue local o cloud de modelos open-weight (Llama, Mistral, DeepSeek) cuando la latencia es crítica.</td>
+<td>No reduce el coste de tokens — optimiza infraestructura, no arquitectura. Requiere GPU con suficiente VRAM.</td>
+</tr>
+</tbody>
+</table>

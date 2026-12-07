@@ -1,0 +1,20 @@
+<h2 id="s64">6.4 Índices ANN: la ingeniería detrás de la velocidad</h2>
+<p>Con millones de vectores, comparar la query contra todos ellos uno a uno es computacionalmente inviable. Los algoritmos de búsqueda aproximada de vecinos (ANN) resuelven esto sacrificando una pequeña cantidad de precisión a cambio de velocidad:</p>
+<table>
+<thead><tr><th>Algoritmo</th><th>Velocidad</th><th>Precisión</th><th>Memoria</th><th>Mejor para</th></tr></thead>
+<tbody>
+<tr><td>HNSW</td><td>Muy alta</td><td>Muy alta</td><td>Alta</td><td>Estándar de facto en producción</td></tr>
+<tr><td>IVF + PQ</td><td>Muy alta</td><td>Media</td><td>Muy baja</td><td>Corpus masivos (&gt;100M vectores) con RAM limitada</td></tr>
+<tr><td>Flat (fuerza bruta)</td><td>Baja</td><td>Perfecta</td><td>Alta</td><td>Corpus pequeño (&lt;100K) o evaluación de calidad</td></tr>
+<tr><td>LSH</td><td>Alta</td><td>Media</td><td>Media</td><td>Prototipos, cuando HNSW es excesivo</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Cuándo usar búsqueda exacta vs. ANN</strong>
+    Para corpus menores de 100K documentos, la búsqueda exacta (Flat) es perfectamente viable y elimina la complejidad de configurar HNSW. Por encima de eso, HNSW con los parámetros por defecto de cualquier BD vectorial moderna suele dar resultados suficientes (regla práctica del autor, sin cifra medida). No necesitas tunear el índice hasta que tengas evidencia de que el rendimiento es un problema real.
+  </div>
+<h3>Caso de estudio: compresión de índices — cuando la cuantización llega al retrieval</h3>
+<p>La misma idea que en §5.7c aplica a los pesos del modelo — reducir la precisión para reducir el tamaño — se aplica también al índice vectorial, y la aritmética es igual de contundente: 10 millones de vectores en float32 ocupan ~31 GB; cuantizados a 2-4 bits, alrededor de 4 GB. Motores recientes como <em>Turbovec</em> ilustran hacia dónde va esta ingeniería: cuantización a 2-4 bits sin fase de entrenamiento separada (a diferencia de PQ, que requiere entrenar los codebooks), instrucciones SIMD (NEON/AVX) para comparar vectores comprimidos sin descomprimirlos, y filtrado <em>dentro</em> de la búsqueda — por tenant, permisos o fecha — en lugar del post-filtrado clásico que obliga a recuperar de más para descartar después. El dato honesto: en los escenarios más agresivos de 2 bits, FAISS todavía gana en algunos casos — no es una superioridad universal, es un punto distinto en el mismo triángulo velocidad-precisión-memoria de la tabla anterior. La lección transferible no es la herramienta sino el patrón: el coste de memoria del índice es una variable de diseño tan optimizable como el coste de inferencia del modelo.</p>
+<h3 id="s64b">6.4b Calculadora: cuánto pesa tu índice antes de elegir el motor</h3>
+<p>El tamaño de un índice vectorial es una multiplicación, y conviene hacerla antes de elegir motor o infraestructura: <strong>chunks × dimensión × bytes por valor</strong>. Dos palancas la reducen sin cambiar de arquitectura: la <em>dimensión</em> (truncar embeddings Matryoshka, <a href="#s24c">§2.4c</a>) y la <em>precisión</em> de cada valor (cuantización, §6.4 arriba y <a href="#s57c">§5.7c</a>). Se componen: media dimensión y un cuarto de precisión son un octavo del tamaño. La figura calcula ambas a la vez. Usa gigabytes decimales (1 GB = 10⁹ bytes) y solo cuenta los vectores, multiplicados por la sobrecarga y las réplicas que tú indiques.</p>
+<section id="cal64" aria-label="Calculadora interactiva: tamaño de un índice vectorial según dimensión y precisión">

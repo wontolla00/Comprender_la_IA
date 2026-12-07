@@ -1,0 +1,121 @@
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2 id="r-patterns">R.5 — Patrones y anti-patrones transversales</h2>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h3>Los 10 anti-patrones más costosos en producción</h3>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--red);color:white;">
+<th style="padding:8px 12px;text-align:center;">#</th>
+<th style="padding:8px 12px;text-align:left;">Anti-patrón</th>
+<th style="padding:8px 12px;text-align:left;">Coste típico</th>
+<th style="padding:8px 12px;text-align:left;">Señal de alerta</th>
+<th style="padding:8px 12px;text-align:left;">→</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--red);">1</td>
+<td style="padding:7px 12px;font-weight:700;">Construir multi-agente sin validar que un agente no basta</td>
+<td style="padding:7px 12px;color:var(--muted);">3-10× más tokens y coste (Anthropic, sus pruebas); la latencia suele ser mayor, sin cifra; fallos en cascada</td>
+<td style="padding:7px 12px;">Se necesitan &gt;3 agentes para una tarea que un humano resuelve en 1 paso</td>
+<td style="padding:7px 12px;"><a href="#cap102" style="color:var(--accent);">10.2</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--red);">2</td>
+<td style="padding:7px 12px;font-weight:700;">Evaluar solo en golden dataset inicial</td>
+<td style="padding:7px 12px;color:var(--muted);">Degradación silenciosa; no detectada hasta incidente</td>
+<td style="padding:7px 12px;">Sin pipeline de eval automatizada en CI/CD</td>
+<td style="padding:7px 12px;"><a href="#cap133" style="color:var(--accent);">13.3</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--red);">3</td>
+<td style="padding:7px 12px;font-weight:700;">Fine-tuning como sustituto de RAG</td>
+<td style="padding:7px 12px;color:var(--muted);">Conocimiento desactualizado; ciclos de reentrenamiento caros</td>
+<td style="padding:7px 12px;">Corpus cambia mensualmente y se hace fine-tuning cada vez</td>
+<td style="padding:7px 12px;"><a href="#s17" style="color:var(--accent);">1.7</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--orange);">4</td>
+<td style="padding:7px 12px;font-weight:700;">Prompt de sistema sin versioning</td>
+<td style="padding:7px 12px;color:var(--muted);">Regresiones no reproducibles post-update del modelo</td>
+<td style="padding:7px 12px;">No hay tests automáticos de prompt antes de deploy</td>
+<td style="padding:7px 12px;"><a href="#cap87" style="color:var(--accent);">8.7</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--orange);">5</td>
+<td style="padding:7px 12px;font-weight:700;">Top-k retrieval sin reranker en producción</td>
+<td style="padding:7px 12px;color:var(--muted);">Precision@K baja; contexto irrelevante en el prompt</td>
+<td style="padding:7px 12px;">Hit Rate@5 &gt;0.85 pero Faithfulness &lt;0.70</td>
+<td style="padding:7px 12px;"><a href="#s63" style="color:var(--accent);">6.3</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--orange);">6</td>
+<td style="padding:7px 12px;font-weight:700;">Lost in the middle ignorado</td>
+<td style="padding:7px 12px;color:var(--muted);">Información crítica en centro del contexto no usada por el modelo</td>
+<td style="padding:7px 12px;">Faithfulness &lt;0.70 con contextos &gt;4k tokens</td>
+<td style="padding:7px 12px;"><a href="#cap55b" style="color:var(--accent);">5.5b</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--yellow);">7</td>
+<td style="padding:7px 12px;font-weight:700;">Supervisión humana decorativa</td>
+<td style="padding:7px 12px;color:var(--muted);">Fallos de alto impacto pasan sin detección</td>
+<td style="padding:7px 12px;">Tasa de revisión &lt;2% con error conocido &gt;5%</td>
+<td style="padding:7px 12px;"><a href="#cap142" style="color:var(--accent);">14.2</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--yellow);">8</td>
+<td style="padding:7px 12px;font-weight:700;">GraphRAG con modelo &lt;14B</td>
+<td style="padding:7px 12px;color:var(--muted);">Extracción de entidades poco fiable; grafo ruidoso</td>
+<td style="padding:7px 12px;">Muchas entidades genéricas o sin relaciones en el grafo post-indexación</td>
+<td style="padding:7px 12px;"><a href="#s610" style="color:var(--accent);">6.10</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--yellow);">9</td>
+<td style="padding:7px 12px;font-weight:700;">Temperatura alta en extracción estructurada</td>
+<td style="padding:7px 12px;color:var(--muted);">Structured output falla intermitentemente</td>
+<td style="padding:7px 12px;">JSON parse errors esporádicos en producción</td>
+<td style="padding:7px 12px;"><a href="#cap54" style="color:var(--accent);">5.4</a></td>
+</tr>
+<tr>
+<td style="padding:7px 12px;text-align:center;font-weight:700;color:var(--teal);">10</td>
+<td style="padding:7px 12px;font-weight:700;">Wiki Memory sin auditoría de páginas</td>
+<td style="padding:7px 12px;color:var(--muted);">Errores de compilación se propagan silenciosamente</td>
+<td style="padding:7px 12px;">Respuestas sistemáticamente incorrectas sobre un concepto específico</td>
+<td style="padding:7px 12px;"><a href="#s611" style="color:var(--accent);">6.11</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Invariantes transversales — lo que no cambia con el modelo ni el año</h3>
+<div style="margin:20px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:.8rem;font-family:system-ui,sans-serif;">
+<div style="padding:14px;background:var(--accent-light);border:1px solid var(--accent);border-radius:8px;">
+<div style="font-weight:700;color:var(--accent);margin-bottom:8px;">📐 Sobre calidad</div>
+<ul style="padding-left:14px;line-height:1.9;color:var(--text);">
+<li>Sin golden dataset, no hay evaluación — hay suposición</li>
+<li>Faithfulness + Context Recall se necesitan juntos; ninguna sola es suficiente</li>
+<li>Un sistema no evaluado en producción no está en producción — está en beta permanente</li>
+</ul>
+</div>
+<div style="padding:14px;background:var(--purple-light);border:1px solid var(--purple);border-radius:8px;">
+<div style="font-weight:700;color:var(--purple);margin-bottom:8px;">🏗 Sobre arquitectura</div>
+<ul style="padding-left:14px;line-height:1.9;color:var(--text);">
+<li>La complejidad debe justificarse contra el caso base más simple</li>
+<li>Un LLM como decisor directo sin validación es un riesgo operativo, no una decisión de arquitectura</li>
+<li>Trazabilidad no es un requisito de compliance — es un requisito de debugging</li>
+</ul>
+</div>
+<div style="padding:14px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:8px;">⚙ Sobre operación</div>
+<ul style="padding-left:14px;line-height:1.9;color:var(--text);">
+<li>Lo que no se loggea no existe para el diagnóstico</li>
+<li>Rollback debe ser tan rápido como el deploy — si no, el deploy es irresponsable</li>
+<li>Data drift y model drift son independientes; los dos pueden degradar silenciosamente</li>
+</ul>
+</div>
+</div>
+<div class="resultado-final">
+<strong>💡 La regla más importante de este apéndice</strong>
+<p style="margin:10px 0 0;line-height:1.8;">La sofisticación de la arquitectura debe justificarse contra el caso base más simple que resuelve el problema. En IA, el caso base más simple que funciona es siempre mejor que el sistema más elegante que falla de forma opaca. Empieza con RAG vectorial + BM25 + reranker. Solo añade GraphRAG, agentes o MEMO cuando puedas medir que aportan sobre ese baseline.</p>
+</div>
+<hr class="sep" style="margin:32px 0;"/>

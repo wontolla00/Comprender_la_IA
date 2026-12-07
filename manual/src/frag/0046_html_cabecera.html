@@ -1,0 +1,32 @@
+
+<div class="quiz-cp" id="quiz-cap1">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Cuál de estas afirmaciones sobre RAG es técnicamente correcta?</div>
+<div class="quiz-opts">
+<button a="" acceso="" adicionales.="" aumentarlo="" class="quiz-opt" contexto="" coste="" dar="" data-correct="false" de="" el="" en="" es="" falso\")="" función="" grounding="" información="" los="" modelo="" ni="" no="" onclick="quizAnswer('quiz-cap1',0,this,false,'Incorrecto. RAG no elimina alucinaciones (puede producir \" pesos.')"="" por="" puede="" que="" reduce="" significativamente="" su="" sus="" tiene="" tokens="" —="">RAG elimina las alucinaciones del modelo en todos los casos</button>
+<button citando="" class="quiz-opt" contexto="" data-correct="true" el="" falso\"="" grounding="" mal="" onclick="quizAnswer('quiz-cap1',0,this,true,'Correcto. RAG amplía el conocimiento disponible en inferencia inyectando contexto externo. No garantiza ausencia de alucinaciones: el modelo puede generar \" recuperado.')"="">RAG permite acceder a información no presente en los pesos del modelo sin reentrenamiento</button>
+<button a="" acceso="" adicionales.="" aumentarlo="" class="quiz-opt" contexto="" coste="" dar="" data-correct="false" de="" el="" en="" es="" falso\")="" función="" grounding="" información="" los="" modelo="" ni="" no="" onclick="quizAnswer('quiz-cap1',0,this,false,'Incorrecto. RAG no elimina alucinaciones (puede producir \" pesos.')"="" por="" puede="" que="" reduce="" significativamente="" su="" sus="" tiene="" tokens="" —="">RAG siempre reduce el coste de inferencia</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un sistema RAG obtiene Recall@5 = 0,3 en el golden dataset. ¿Qué significa operativamente?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap1',1,this,true,'Correcto. Recall@k mide en qué porcentaje de queries el fragmento correcto aparece entre los k primeros recuperados. Recall@5 = 0,3 significa que en 7 de cada 10 preguntas el fragmento correcto no está entre los 5 candidatos — el LLM nunca podrá responder bien esas queries.')">Solo el 30% de las queries recuperan el fragmento correcto en los primeros 5 resultados</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap1',1,this,false,'Incorrecto. Recall@k no mide el porcentaje de fragmentos relevantes en el índice, ni directamente la tasa de error del output. Mide en cuántas queries el fragmento correcto aparece entre los primeros k recuperados.')">El 30% de los fragmentos del índice contienen información relevante</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap1',1,this,false,'Incorrecto. Recall@k no mide el porcentaje de fragmentos relevantes en el índice, ni directamente la tasa de error del output. Mide en cuántas queries el fragmento correcto aparece entre los primeros k recuperados.')">El 70% de las respuestas finales del sistema son incorrectas</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿Por qué el chunking semántico tiene mayor coste de indexación que el chunking de tamaño fijo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap1',2,this,false,'Incorrecto. El coste adicional del chunking semántico proviene de los embeddings que calcula durante la indexación para detectar fronteras semánticas, no del tamaño de los chunks ni del volumen del índice.')">Genera chunks de mayor tamaño y por tanto más tokens a procesar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap1',2,this,true,'Correcto. El chunking semántico detecta cambios de tema midiendo distancia coseno entre frases consecutivas, lo que requiere embeddings en tiempo de indexación. El chunking fijo solo cuenta tokens — no necesita ninguna llamada al modelo durante la indexación.')">Requiere llamadas al modelo de embedding durante la indexación para detectar cambios de tema</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap1',2,this,false,'Incorrecto. El coste adicional del chunking semántico proviene de los embeddings que calcula durante la indexación para detectar fronteras semánticas, no del tamaño de los chunks ni del volumen del índice.')">Produce más fragmentos y por tanto un índice vectorial más grande</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>

@@ -1,0 +1,12 @@
+<h2 id="s36">3.6 El problema de la calidad del corpus de entrada</h2>
+<p>Aquí tu experiencia en calidad del dato es directamente transferible y es donde más valor aportarás en un equipo de IA. El corpus de documentos que alimenta el sistema RAG tiene exactamente los mismos problemas que tus fuentes de datos:</p>
+<ul>
+<li><strong>Documentos duplicados o casi duplicados:</strong> dos versiones del mismo manual de procedimientos, la actual y la desactualizada. El sistema recuperará ambas y generará respuestas contradictorias.</li>
+<li><strong>Documentos obsoletos sin marcar:</strong> políticas que ya no son vigentes pero siguen en el corpus. Sin metadatos de vigencia, el sistema las usa como si fueran actuales.</li>
+<li><strong>Cobertura desigual:</strong> algunos temas tienen 50 documentos y otros tienen 1. El sistema será mucho mejor en los primeros.</li>
+<li><strong>Calidad variable de la fuente:</strong> PDFs escaneados con OCR defectuoso, documentos con tablas que no se convierten bien a texto, HTML con mucho ruido de navegación.</li>
+</ul>
+<div class="warning">
+<strong>⚠️ Garbage in, garbage out, pero peor</strong>
+    En un data warehouse, los datos de mala calidad producen informes incorrectos. En un sistema RAG, los documentos de mala calidad producen respuestas incorrectas entregadas con confianza y fluidez. El usuario no ve el dato sucio: ve una respuesta convincente basada en ese dato sucio. El riesgo reputacional es mayor porque la degradación no es visible.
+  </div>

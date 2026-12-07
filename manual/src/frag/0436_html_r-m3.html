@@ -1,0 +1,132 @@
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2 id="r-m3">R.3 — Módulo 3: Producción, calidad y gobernanza</h2>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h3>Niveles de criticidad — requisitos mínimos</h3>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:8px 12px;text-align:left;">Nivel</th>
+<th style="padding:8px 12px;text-align:left;">Descripción</th>
+<th style="padding:8px 12px;text-align:left;">Logging mínimo</th>
+<th style="padding:8px 12px;text-align:left;">Supervisión humana</th>
+<th style="padding:8px 12px;text-align:left;">Rollback</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
+<td style="padding:7px 12px;font-weight:700;color:var(--green);">N1 — Experimental</td>
+<td style="padding:7px 12px;">Sin impacto en usuarios reales; prototipo interno</td>
+<td style="padding:7px 12px;">Input + output</td>
+<td style="padding:7px 12px;">No requerida</td>
+<td style="padding:7px 12px;">No requerido</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;color:var(--teal);">N2 — Asistivo</td>
+<td style="padding:7px 12px;">Recomendación no vinculante; humano decide siempre</td>
+<td style="padding:7px 12px;">Input + output + score de confianza</td>
+<td style="padding:7px 12px;">On-demand</td>
+<td style="padding:7px 12px;">Manual en &lt;1h</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--yellow-light);">
+<td style="padding:7px 12px;font-weight:700;color:var(--yellow);">N3 — Operativo</td>
+<td style="padding:7px 12px;">Actúa directamente; reversible; impacto económico moderado</td>
+<td style="padding:7px 12px;">Input + output + score + trazabilidad completa + version del modelo</td>
+<td style="padding:7px 12px;">Muestreo sistemático ≥5%</td>
+<td style="padding:7px 12px;">Automatizado en &lt;5min</td>
+</tr>
+<tr style="background:var(--red-light);">
+<td style="padding:7px 12px;font-weight:700;color:var(--red);">N4 — Crítico</td>
+<td style="padding:7px 12px;">Impacto legal, médico, financiero o de seguridad</td>
+<td style="padding:7px 12px;">Todo N3 + audit trail inmutable + explicabilidad por decisión</td>
+<td style="padding:7px 12px;">HITL en cada decisión de alto impacto</td>
+<td style="padding:7px 12px;">Circuit breaker automático</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Métricas de calidad — cuándo usar cada una</h3>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:8px 12px;text-align:left;">Métrica</th>
+<th style="padding:8px 12px;text-align:left;">Mide</th>
+<th style="padding:8px 12px;text-align:left;">Umbral orientativo <span style="font-weight:400;font-size:.72rem;">(ajustar por dominio)</span></th>
+<th style="padding:8px 12px;text-align:left;">Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Faithfulness</td>
+<td style="padding:7px 12px;color:var(--muted);">¿La respuesta se basa en el contexto recuperado?</td>
+<td style="padding:7px 12px;">&gt;0.80 general / &gt;0.90 dominio sensible</td>
+<td style="padding:7px 12px;color:var(--muted);">No detecta si el contexto recuperado era correcto</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Context Recall</td>
+<td style="padding:7px 12px;color:var(--muted);">¿Se recuperó toda la información necesaria?</td>
+<td style="padding:7px 12px;">&gt;0.75 general / &gt;0.85 crítico</td>
+<td style="padding:7px 12px;color:var(--muted);">Requiere ground truth; costoso de construir</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Answer Relevancy</td>
+<td style="padding:7px 12px;color:var(--muted);">¿La respuesta responde la pregunta?</td>
+<td style="padding:7px 12px;">&gt;0.85</td>
+<td style="padding:7px 12px;color:var(--muted);">No mide corrección factual</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Hit Rate@K</td>
+<td style="padding:7px 12px;color:var(--muted);">¿El documento correcto aparece en los top-K recuperados?</td>
+<td style="padding:7px 12px;">&gt;0.85 @K=5</td>
+<td style="padding:7px 12px;color:var(--muted);">No mide posición ni calidad del snippet</td>
+</tr>
+<tr>
+<td style="padding:7px 12px;font-weight:700;">LLM-as-judge</td>
+<td style="padding:7px 12px;color:var(--muted);">Calidad subjetiva cuando no hay ground truth</td>
+<td style="padding:7px 12px;">Acuerdo inter-juez &gt;0.70 (Cohen's κ)</td>
+<td style="padding:7px 12px;color:var(--muted);">Sesgo del modelo juez; no reproducible al 100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Anti-patrones — Producción</h3>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--red);color:white;">
+<th style="padding:8px 12px;text-align:left;">Anti-patrón</th>
+<th style="padding:8px 12px;text-align:left;">Riesgo</th>
+<th style="padding:8px 12px;text-align:left;">Indicador de detección</th>
+<th style="padding:8px 12px;text-align:left;">→</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Supervisión decorativa</td>
+<td style="padding:7px 12px;color:var(--muted);">HITL ineficaz; fallos pasan sin detección</td>
+<td style="padding:7px 12px;">Tasa de intervención humana &lt;2% con tasa de error conocida &gt;5%</td>
+<td style="padding:7px 12px;"><a href="#cap142" style="color:var(--accent);">14.2</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Actualización de modelo sin tests de regresión</td>
+<td style="padding:7px 12px;color:var(--muted);">Degradación silenciosa post-update</td>
+<td style="padding:7px 12px;">Drift en métricas de calidad 2-3 semanas post-deploy</td>
+<td style="padding:7px 12px;"><a href="#cap153" style="color:var(--accent);">15.3</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">PII en prompt sin anonimización pre-API</td>
+<td style="padding:7px 12px;color:var(--muted);">Datos personales enviados al proveedor del modelo</td>
+<td style="padding:7px 12px;">Logs con nombres, emails o identificadores reales</td>
+<td style="padding:7px 12px;"><a href="#cap12x" style="color:var(--accent);">12.x</a></td>
+</tr>
+<tr>
+<td style="padding:7px 12px;font-weight:700;">Golden dataset estático en corpus dinámico</td>
+<td style="padding:7px 12px;color:var(--muted);">Métricas de eval desconectadas de la realidad del corpus actual</td>
+<td style="padding:7px 12px;">Distribución del corpus derivada vs. distribución del golden dataset divergen &gt;20%</td>
+<td style="padding:7px 12px;"><a href="#cap132" style="color:var(--accent);">13.2</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="sep" style="margin:32px 0;"/>

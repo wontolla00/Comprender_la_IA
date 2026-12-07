@@ -1,0 +1,39 @@
+<h2 id="s139">13.9 Silence rate: la métrica de gobernanza que falta en la mayoría de sistemas<span style="font-size:.7rem;color:#16a34a;background:#dcfce7;padding:2px 6px;border-radius:4px;margin-left:8px;">métrica operativa · sin marca autor</span></h2>
+<p>Las métricas del Cap. 13 miden lo que el sistema hace bien o mal en sus respuestas. Hay una dimensión de calidad que ninguna de ellas mide: la que no aparece en el output porque nunca se articuló. La <strong>silence rate</strong> es el indicador que cubre ese hueco.</p>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0;">
+<div style="font-family:var(--ff-mono);font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:10px;">silence_rate(τ)</div>
+<p style="margin:0;font-size:.84rem;line-height:1.7;">Proporción de decisiones de alto riesgo despachadas con <code>uncertainty_level = null</code> o sin ningún registro en <code>contested_assumption</code>. A diferencia de faithfulness o answer relevance, no mide la calidad de lo que el sistema dijo — mide cuánto de lo que el sistema no dijo era relevante para la decisión.</p>
+</div>
+<p>El concepto está desarrollado en la sección 6.13.6 desde la perspectiva de la arquitectura de memoria. Aquí interesa su implementación como métrica de evaluación continua.</p>
+<h3>Por qué importa más que la latencia en sistemas de alto riesgo</h3>
+<p>En un sistema de Nivel 2 o superior, un silence rate alto es un indicador de riesgo futuro más fiable que cualquier métrica de rendimiento operativo. Sistemas con latencia baja, faithfulness alta y recall excelente pueden tener un silence rate del 90% — lo que significa que el 90% de sus decisiones de alto riesgo se tomaron sin que el sistema registrara la incertidumbre que las rodeaba. Ese dato predice post-mortems, no los previene.</p>
+<h3>Implementación mínima</h3>
+<div style="margin:16px 0;display:grid;gap:10px;font-size:.84rem;">
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--accent);">1. Definir el umbral de alto riesgo</strong><br/>
+      No todas las decisiones del sistema son de alto riesgo. Define un criterio operativo: decisiones que afectan a más de N usuarios, decisiones irreversibles, decisiones con impacto económico superior a X, decisiones en dominios regulados. El denominador de silence_rate es solo ese subconjunto.
+    </div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--accent);">2. Instrumentar el campo en el logging</strong><br/>
+      Cada decisión de alto riesgo debe intentar escribir <code>uncertainty_level</code> y <code>contested_assumption</code> en la traza (ver 6.13.6). Si el campo llega null o vacío, cuenta como silencio. El numerador de silence_rate es el número de registros con ese campo vacío.
+    </div>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+<strong style="color:var(--accent);">3. Añadirlo al dashboard de monitorización</strong><br/>
+      La métrica no es útil como medición puntual — es útil como tendencia. Un silence rate que sube semana a semana indica que el sistema está tomando más decisiones de alto riesgo sin articular incertidumbre. Ese movimiento es la señal de alerta, no el valor absoluto.
+    </div>
+</div>
+<div class="callout">
+<strong>💡 Benchmark orientativo</strong>
+    No existe un valor "correcto" universal de silence rate. Lo que sí está documentado en los tres casos históricos de la sección 6.13.6 (ERP, EHR, Boeing) es que en los tres casos el silence rate era efectivamente 1.0 — el 100% de las decisiones críticas se tomaron sin registro de la deliberación que las rodeaba. Un objetivo razonable para sistemas de Nivel 2 es silence_rate &lt; 0.2 en decisiones de alto riesgo. Para Nivel 3, &lt; 0.05 y con revisión humana de los registros de deliberación antes del cierre del caso.
+  </div>
+<h3>Una métrica complementaria para pipelines multi-agente: consensus decay rate</h3>
+<p>Silence_rate detecta la incertidumbre que un sistema no registra dentro de <strong>una</strong> decisión. En un pipeline multi-agente (→ 10.3, 10.6) hace falta además medir algo distinto: cuánto tarda una cadena de agentes en detectar un error que entra en un punto intermedio, no en el origen.</p>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0;">
+<div style="font-family:var(--ff-mono);font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:10px;">consensus_decay_rate(N)</div>
+<p style="margin:0;font-size:.84rem;line-height:1.7;">Número de saltos (agentes sucesivos) que sobrevive una afirmación falsa inyectada deliberadamente en la entrada de un agente intermedio de la cadena, antes de que algún agente posterior la detecte, la marque como <code>contested_assumption</code> o se desvíe de ella. Se mide mediante red-teaming activo: inyectas la afirmación falsa en un punto conocido y cuentas cuántos agentes la propagan como premisa válida antes de que se rompa la cadena de propagación.</p>
+</div>
+<p>Es una métrica de proceso, no de resultado: no evalúa si la respuesta final fue correcta, sino si el sistema tiene <strong>algún mecanismo capaz de interrumpir una alucinación coherente en cadena</strong> (→ 10.3) antes de que llegue al output. Un consensus_decay_rate alto (la afirmación falsa sobrevive muchos saltos) es un indicio de que los puntos de control deterministas entre agentes (→ 10.6) pueden ser insuficientes o inexistentes, incluso si el golden set de aceptación no lo muestra — un golden set mide queries que el equipo anticipó, no inyecciones adversariales deliberadas en pasos intermedios.</p>
+<div class="callout">
+<strong>💡 Cómo instrumentarla sin un framework dedicado</strong>
+    No necesitas infraestructura sofisticada para una primera medición: toma un conjunto de casos del golden set, modifica manualmente la salida de un agente intermedio para introducir una afirmación falsa pero plausible, y ejecuta el resto del pipeline tal cual. Registra en qué paso (si alguno) la afirmación es cuestionada, corregida o descartada. Repite con afirmaciones falsas de distinto tipo (numérica, factual, una premisa lógica) — la cadena puede ser robusta frente a un tipo de error inyectado y frágil frente a otro.
+  </div>

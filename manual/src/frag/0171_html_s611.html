@@ -1,0 +1,227 @@
+<h2 id="s611">6.11 Memoria compilada: de la búsqueda al conocimiento internalizado</h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+  Las secciones 6.1–6.10 cubren cómo recuperar información de documentos externos con mayor precisión: vectores, grafos, árboles, hibridación. Esta sección introduce un cambio de paradigma diferente: en lugar de buscar en documentos cada vez que llega una pregunta, el sistema los estudia una vez y construye una memoria interna. Entender este paradigma cambia la pregunta de "¿cómo recupero mejor?" a "¿necesito seguir recuperando en absoluto?".
+</div>
+<h3 id="s6111">6.11.1 El límite que todos los RAG comparten<span class="version-badge">2026-08</span></h3>
+<p>RAG vectorial, GraphRAG, PageIndex y todas las arquitecturas híbridas comparten una característica estructural: son <strong>stateless en conocimiento</strong>. Cada query parte de cero, buscando en los documentos originales como si nadie hubiera preguntado nada antes. Esto tiene ventajas reales — trazabilidad exacta, actualización inmediata — pero también un techo:</p>
+<!-- Pipeline visual: el problema del RAG stateless -->
+<div style="margin:28px 0;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#1e293b,#0f172a);border-radius:12px;padding:24px;color:#e2e8f0;">
+<div style="font-weight:700;font-size:.9rem;color:#94a3b8;margin-bottom:16px;letter-spacing:.05em;">EL CICLO STATELESS DE TODOS LOS RAG</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
+<div class="pipe-step" style="background:#1e293b;border-color:#334155;color:#e2e8f0;font-size:.8rem;">❓ Query</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step" style="background:#1e3a5f;border-color:#1e40af;color:#93c5fd;font-size:.8rem;">🔍 Búsqueda<br/><span style="font-size:.7rem;color:#64748b;">en docs brutos</span></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step" style="background:#1e293b;border-color:#334155;color:#e2e8f0;font-size:.8rem;">📄 Chunks<br/><span style="font-size:.7rem;color:#64748b;">recuperados</span></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step" style="background:#052e16;border-color:#16a34a;color:#86efac;font-size:.8rem;">🤖 Respuesta</div>
+<div class="pipe-arrow" style="color:#dc2626;">↻</div>
+<div style="font-size:.75rem;color:#dc2626;font-style:italic;">siguiente query parte de cero</div>
+</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+<div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
+<div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Sensibilidad al ruido</div>
+<div style="color:#94a3b8;">Documentos irrelevantes en el corpus degradan la recuperación. HippoRAG2 cae un 11,55% al duplicar distractores.</div>
+</div>
+<div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
+<div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Coste proporcional al corpus</div>
+<div style="color:#94a3b8;">Más documentos = más vectores = búsqueda más lenta. El coste de inferencia crece con el corpus.</div>
+</div>
+<div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
+<div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Techo de síntesis</div>
+<div style="color:#94a3b8;">Preguntas que requieren conectar información dispersa en 50 documentos distintos superan lo que un retriever puede hacer bien.</div>
+</div>
+</div>
+</div>
+</div>
+<p>Dos arquitecturas emergentes atacan estos límites desde ángulos distintos: <strong>Wiki Memory</strong> (memoria compilada en texto estructurado) y <strong>MEMO</strong> (memoria parametrizada en los pesos de un modelo). No son mejoras de RAG — son un cambio de pregunta.</p>
+<hr class="sep" style="margin:36px 0;"/>
+<div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> Wiki Memory es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h3 id="s6112">6.11.2 Wiki Memory — el corpus como enciclopedia interna<span class="version-badge">2026-08</span></h3>
+<p>La idea central es simple: en lugar de que el LLM lea documentos brutos en cada query, primero los <em>estudia</em> y construye una wiki estructurada de páginas de conocimiento. Las queries futuras se responden desde esa wiki, no desde los documentos originales.</p>
+<!-- Diagrama Wiki Memory -->
+<div style="margin:28px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:var(--purple);color:white;padding:14px 20px;font-weight:700;font-size:.88rem;">
+      🗂 PIPELINE WIKI MEMORY — FASE DE BUILD (una vez)
+    </div>
+<div style="padding:20px;background:var(--card-bg);">
+<div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+<div style="flex:1;min-width:140px;text-align:center;">
+<div style="background:var(--border);border-radius:8px;padding:12px;font-size:.8rem;margin-bottom:8px;">📂 Documentos<br/><span style="color:var(--muted);font-size:.72rem;">PDF, MD, TXT, CSV…</span></div>
+</div>
+<div style="padding-top:20px;color:var(--muted);">→</div>
+<div style="flex:1;min-width:140px;text-align:center;">
+<div style="background:var(--purple-light);border:2px solid var(--purple);border-radius:8px;padding:12px;font-size:.8rem;margin-bottom:8px;">🤖 LLM compila<br/><span style="color:var(--muted);font-size:.72rem;">por lotes de chunks</span></div>
+</div>
+<div style="padding-top:20px;color:var(--muted);">→</div>
+<div style="flex:1;min-width:140px;text-align:center;">
+<div style="background:var(--green-light);border:2px solid var(--green);border-radius:8px;padding:12px;font-size:.8rem;margin-bottom:8px;">📖 Wiki páginas<br/><span style="color:var(--muted);font-size:.72rem;">conceptos + links</span></div>
+</div>
+</div>
+<div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+<div style="font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:8px;">FASE DE QUERY (cada vez)</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:.78rem;">❓ Query</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:6px;padding:8px 12px;font-size:.78rem;">🔍 BM25 + scoring<br/>sobre wiki</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:6px;padding:8px 12px;font-size:.78rem;">📖 Páginas<br/>relevantes</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--green-light);border:1px solid var(--green);border-radius:6px;padding:8px 12px;font-size:.78rem;">🤖 Respuesta</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tabla ventajas / límites / riesgos Wiki Memory -->
+<div style="margin:24px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-family:system-ui,sans-serif;font-size:.82rem;">
+<div style="background:var(--green-light);border:1px solid var(--green);border-radius:10px;padding:16px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:10px;">✅ Ventajas</div>
+<ul style="padding-left:16px;color:var(--text);line-height:1.8;">
+<li>Queries repetidas son más rápidas — se consulta la wiki, no los docs</li>
+<li>Consolida información dispersa en múltiples documentos</li>
+<li>Crea relaciones explícitas entre conceptos (links entre páginas)</li>
+<li>Legible y auditable — el conocimiento es texto, no vectores</li>
+</ul>
+</div>
+<div style="background:var(--yellow-light);border:1px solid var(--yellow);border-radius:10px;padding:16px;">
+<div style="font-weight:700;color:var(--yellow);margin-bottom:10px;">⚠ Límites</div>
+<ul style="padding-left:16px;color:var(--text);line-height:1.8;">
+<li>No apta para corpus que cambian frecuentemente (requiere recompilación; detectar qué páginas han caducado sin recompilarlo todo: <a href="#s6137">§6.13.7</a>)</li>
+<li>La compilación inicial es lenta — varias llamadas LLM por documento</li>
+<li>Corpus muy grandes pueden generar wikis inmanejables</li>
+<li>La calidad depende del LLM compilador</li>
+</ul>
+</div>
+<div style="background:var(--red-light);border:1px solid var(--red);border-radius:10px;padding:16px;">
+<div style="font-weight:700;color:var(--red);margin-bottom:10px;">🚨 Riesgos</div>
+<ul style="padding-left:16px;color:var(--text);line-height:1.8;">
+<li><strong>Contaminación de memoria:</strong> un error del LLM al compilar queda fijado y se propaga a todas las respuestas futuras</li>
+<li>En RAG vectorial, un error es puntual; en la wiki, es estructural y silencioso</li>
+<li>Requiere auditoría periódica de las páginas generadas</li>
+</ul>
+</div>
+</div>
+<div class="warning" style="border-color:var(--red);background:var(--red-light);">
+<strong>⚠ El riesgo más importante de Wiki Memory</strong><br/>
+  La contaminación de memoria es cualitativamente diferente a un error de recuperación en RAG vectorial. En RAG, si el sistema recupera un chunk erróneo, el error afecta a una query. En la wiki, si el LLM compilador produce una síntesis incorrecta, ese error queda fijado en la página y afecta a <em>todas las queries futuras</em> sobre ese concepto, sin dejar rastro de su origen. La salvaguarda mínima es preservar siempre los chunks originales como fuente de verdad y poder reconstruir la wiki desde cero cuando se detecta un error.
+</div>
+<h4>¿Cuándo tiene sentido Wiki Memory?</h4>
+<div style="margin:20px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.82rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:10px 14px;text-align:left;border-radius:8px 0 0 0;">Señal en tu caso de uso</th>
+<th style="padding:10px 14px;text-align:left;">¿Wiki Memory?</th>
+<th style="padding:10px 14px;text-align:left;border-radius:0 8px 0 0;">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;">Corpus estable (manuales, políticas internas, documentación técnica)</td>
+<td style="padding:10px 14px;color:var(--green);font-weight:700;">✅ Sí</td>
+<td style="padding:10px 14px;color:var(--muted);">El coste de compilación se amortiza con muchas queries</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;">Queries repetidas sobre los mismos conceptos</td>
+<td style="padding:10px 14px;color:var(--green);font-weight:700;">✅ Sí</td>
+<td style="padding:10px 14px;color:var(--muted);">La wiki actúa como caché de conocimiento</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;">Corpus que cambia diariamente</td>
+<td style="padding:10px 14px;color:var(--red);font-weight:700;">❌ No</td>
+<td style="padding:10px 14px;color:var(--muted);">Recompilación constante. Usa RAG vectorial directo</td>
+</tr>
+<tr>
+<td style="padding:10px 14px;">Entorno regulado que requiere citar fuente exacta</td>
+<td style="padding:10px 14px;color:var(--orange);font-weight:700;">⚠ Con cautela</td>
+<td style="padding:10px 14px;color:var(--muted);">La wiki es una síntesis, no el snippet original. Mantén siempre los docs como fuente de verdad.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="sep" style="margin:36px 0;"/>
+<h3 id="s6113">6.11.3 MEMO — el corpus como modelo</h3>
+<p>MEMO (<em>Memory as a Model</em>, arXiv:2605.15156, mayo 2026) lleva la idea de la memoria compilada un paso más allá: en lugar de construir una enciclopedia de texto, <strong>entrena un modelo pequeño dedicado</strong> para que el conocimiento del corpus viva en sus pesos. Las preguntas se hacen a ese modelo como si fuera un colega que ya se leyó todo.</p>
+<!-- Arquitectura MEMO visual -->
+<div id="w-memo-arch" style="margin:28px 0;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#0c4a6e,#0e7490,#0891b2);border-radius:14px;padding:24px;color:white;">
+<div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">🧠 ARQUITECTURA MEMO — DOS FASES</div>
+<p style="font-size:.75rem;color:rgba(255,255,255,.6);margin:0 0 20px;font-style:italic;">Selecciona una fase para ver el detalle</p>
+<!-- Tab selector -->
+<div style="display:flex;gap:8px;margin-bottom:16px;">
+<button id="memo-btn-build" onclick="memoTab('build')" style="padding:6px 16px;border-radius:6px;border:none;cursor:pointer;font-size:.8rem;font-weight:600;background:white;color:#0c4a6e;transition:all .2s;">
+        📚 Fase 1: Entrenamiento
+      </button>
+<button id="memo-btn-infer" onclick="memoTab('infer')" style="padding:6px 16px;border-radius:6px;border:none;cursor:pointer;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.15);color:white;transition:all .2s;">
+        💬 Fase 2: Inferencia
+      </button>
+</div>
+<!-- Build phase -->
+<div id="memo-phase-build">
+<div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;">
+<div style="background:rgba(255,255,255,.1);border-radius:10px;padding:16px;text-align:center;">
+<div style="font-size:1.4rem;margin-bottom:6px;">📂</div>
+<div style="font-weight:700;font-size:.82rem;">Corpus</div>
+<div style="font-size:.72rem;color:rgba(255,255,255,.6);margin-top:4px;">PDF, MD, TXT<br/>cualquier formato</div>
+</div>
+<div style="text-align:center;">
+<div style="font-size:1rem;margin-bottom:4px;">→</div>
+<div style="font-size:.65rem;color:rgba(255,255,255,.5);text-align:center;">GENERATOR<br/>(qwen2.5:14b)</div>
+</div>
+<div style="background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:16px;text-align:center;">
+<div style="font-size:1.4rem;margin-bottom:6px;">✨</div>
+<div style="font-weight:700;font-size:.82rem;">Reflections</div>
+<div style="font-size:.72rem;color:rgba(255,255,255,.7);margin-top:4px;">Miles de pares QA<br/>5 tipos (extracción,<br/>verificación, entidades…)</div>
+</div>
+<div style="text-align:center;">
+<div style="font-size:1rem;margin-bottom:4px;">→</div>
+<div style="font-size:.65rem;color:rgba(255,255,255,.5);text-align:center;">LoRA<br/>fine-tuning</div>
+</div>
+<div style="background:rgba(255,255,255,.2);border:2px solid white;border-radius:10px;padding:16px;text-align:center;">
+<div style="font-size:1.4rem;margin-bottom:6px;">🧠</div>
+<div style="font-weight:700;font-size:.82rem;">MEMORY</div>
+<div style="font-size:.72rem;color:rgba(255,255,255,.7);margin-top:4px;">Modelo pequeño<br/>(1.5B – 14B)<br/>con corpus internalizado</div>
+</div>
+</div>
+<div style="margin-top:14px;background:rgba(0,0,0,.2);border-radius:8px;padding:12px;font-size:.75rem;color:rgba(255,255,255,.75);">
+<strong>Coste de entrenamiento (paper oficial con H200):</strong> ~240 GPU-h para generación de reflections + ~180 GPU-h para fine-tuning del MEMORY 14B. Con hardware de consumo (RTX 4090/5090) y MEMORY 3B: estimado 4–12 horas de fine-tuning con LoRA en 4-bit.
+      </div>
+</div>
+<!-- Inference phase (hidden by default) -->
+<div id="memo-phase-infer" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr;gap:12px;">
+<div style="background:rgba(255,255,255,.1);border-radius:10px;padding:16px;">
+<div style="font-weight:700;font-size:.82rem;margin-bottom:12px;color:#7dd3fc;">Protocolo de 4 etapas (EXECUTIVE → MEMORY)</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.75rem;">
+<div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
+<div style="font-size:1.1rem;margin-bottom:4px;">①</div>
+<div style="font-weight:700;color:#7dd3fc;">Grounding</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Extrae entidades y conceptos clave de la query</div>
+</div>
+<div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
+<div style="font-size:1.1rem;margin-bottom:4px;">②</div>
+<div style="font-weight:700;color:#7dd3fc;">Decompose</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Divide la pregunta en N sub-preguntas independientes</div>
+</div>
+<div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
+<div style="font-size:1.1rem;margin-bottom:4px;">③</div>
+<div style="font-weight:700;color:#7dd3fc;">Retrieve</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Cada sub-pregunta → MEMORY responde desde sus pesos</div>
+</div>
+<div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
+<div style="font-size:1.1rem;margin-bottom:4px;">④</div>
+<div style="font-weight:700;color:#7dd3fc;">Synthesize</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">EXECUTIVE sintetiza respuestas intermedias en respuesta final</div>
+</div>
+</div>
+</div>
+<div style="background:rgba(255,255,255,.1);border-radius:10px;padding:14px;font-size:.78rem;">
+<strong>Coste de inferencia:</strong> fijo independientemente del tamaño del corpus. Consultas al MEMORY (1.5B-14B) son mucho más rápidas que búsquedas en corpus de millones de chunks.
+        </div>
+</div>
+</div>
+</div>
+</div>

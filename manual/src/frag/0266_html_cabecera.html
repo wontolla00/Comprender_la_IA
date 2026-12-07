@@ -1,0 +1,83 @@
+
+<div class="callout concept">
+<h4>📐 Vulnerabilidad empírica por tipo de modelo — criterio adicional de selección (2024-2025) <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></h4>
+<p>El nivel de criticidad del sistema (→ selector arriba) debe cruzarse con el perfil de vulnerabilidad del tipo de modelo elegido. Los datos siguientes provienen de estudios independientes de red teaming publicados en 2024-2025.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de modelo</th>
+<th>Tasa de éxito de jailbreak (mejor vector)</th>
+<th>Vector más efectivo</th>
+<th>Superficie de ataque específica</th>
+<th>Nivel de criticidad máximo recomendado sin mitigación adicional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cerrados comerciales</strong><br/><small style="color:var(--muted);">GPT-4o, Claude, Gemini</small></td>
+<td>82,1% (ABJ sobre GPT-4o)</td>
+<td>Ataque al proceso de razonamiento (ABJ)</td>
+<td>API, plugins, navegación. Cada integración es un vector nuevo</td>
+<td style="color:#16a34a;font-weight:700;">Nivel 4 con HITL + clasificadores</td>
+</tr>
+<tr>
+<td><strong>Open-weight grandes</strong><br/><small style="color:var(--muted);">Llama 3 70B+, DeepSeek-R1</small></td>
+<td>Variable según vector</td>
+<td>White-box (acceso a pesos), fine-tuning malicioso</td>
+<td>Pesos accesibles: el atacante puede calcular gradientes exactos</td>
+<td style="color:#d97706;font-weight:700;">Nivel 3 con LLM Salting + sandbox</td>
+</tr>
+<tr>
+<td><strong>Open-weight pequeños</strong><br/><small style="color:var(--muted);">Mistral-7B, LLaMA-3-8B, Vicuna</small></td>
+<td>Mistral: 99,4% · LLaMA-3: 98,4%</td>
+<td>Ataques con tokens especiales, multi-turn</td>
+<td>Alineamiento superficial, transferencia de jailbreak entre modelos hermanos</td>
+<td style="color:#dc2626;font-weight:700;">Nivel 2 máximo sin mitigación profunda</td>
+</tr>
+<tr>
+<td><strong>Agentes con herramientas</strong><br/><small style="color:var(--muted);">Cualquier modelo + tools</small></td>
+<td>94,1% (3 vectores combinados)</td>
+<td>Inyección indirecta vía documentos</td>
+<td>Cada herramienta es un nuevo vector. Solo 1 de los modelos evaluados resistió los tres vectores</td>
+<td style="color:#dc2626;font-weight:700;">Requiere gateway de seguridad independiente del modelo</td>
+</tr>
+<tr>
+<td><strong>Multimodales</strong><br/><small style="color:var(--muted);">GPT-4V, Claude 3, Gemini Vision</small></td>
+<td>Variable; mayor que texto puro</td>
+<td>Texto incrustado en imagen, pie de foto adversarial</td>
+<td>Filtros de texto no detectan vectores de imagen; requieren defensas específicas por modalidad</td>
+<td style="color:#d97706;font-weight:700;">Nivel 3 con filtro multimodal específico</td>
+</tr>
+<tr>
+<td><strong>Modelos de razonamiento</strong><br/><small style="color:var(--muted);">o1, o3, DeepSeek-R1</small></td>
+<td>82,1% (ABJ)</td>
+<td>Explotar cadena de pensamiento interna</td>
+<td>Mayor capacidad de razonamiento = mayor superficie para ataques de razonamiento. El contenido problemático emerge en pasos intermedios, no en el output final</td>
+<td style="color:#d97706;font-weight:700;">Nivel 3 con clasificadores que inspeccionan reasoning tokens</td>
+</tr>
+</tbody>
+</table>
+<div class="warning" style="margin-top:14px;margin-bottom:0;">
+<strong>⚠️ Ningún modelo es seguro por defecto: la seguridad es un gradiente de coste</strong>
+      Las cifras anteriores representan los mejores vectores conocidos, no el uso adversarial típico. En producción normal, los modelos cerrados con clasificadores activos son significativamente más robustos. El dato relevante para el arquitecto no es la tasa máxima de éxito — es cuántos recursos requiere alcanzarla. → Ver principio organizador en Cap. 12.
+    </div>
+</div>
+<div class="niveles">
+<div class="nivel-card n1">
+<h4>Nivel 1 — Operacional</h4>
+<p>Chatbots de FAQ, asistentes internos, resumidores de documentos. El error cuesta tiempo, no más.</p>
+</div>
+<div class="nivel-card n2">
+<h4>Nivel 2 — Económico</h4>
+<p>Scoring de riesgo, optimización de precios, recomendaciones de inversión. El error cuesta dinero y puede generar litigación.</p>
+</div>
+<div class="nivel-card n3">
+<h4>Nivel 3 — Social / Jurídico</h4>
+<p>Selección de personal, asignación de recursos públicos, moderación de contenidos a escala. El error afecta derechos fundamentales.</p>
+</div>
+<div class="nivel-card n4">
+<h4>Nivel 4 — Vital</h4>
+<p>Diagnóstico médico asistido, conducción autónoma, control de infraestructuras. El error puede causar daño físico irreversible.</p>
+</div>
+</div>
+<div id="critw72">

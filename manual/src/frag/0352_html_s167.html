@@ -1,0 +1,60 @@
+<h2 id="s167">16.7 Métricas de riesgo: de la obligación regulatoria al dashboard operacional</h2>
+<p>Las regulaciones exigen gestionar el riesgo pero no especifican cómo medirlo técnicamente. Esta tabla conecta las categorías de riesgo con métricas concretas y herramientas de producción:</p>
+<table>
+<thead><tr><th>Categoría de riesgo</th><th>Métricas clave</th><th>Herramientas</th><th>Cuándo priorizar</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Fiabilidad / Alucinaciones</strong></td>
+<td>Tasa de alucinaciones (faithfulness &lt; 0.7), Context Recall, tasa de reformulación</td>
+<td>RAGAS, DeepEval, TruLens, LangSmith</td>
+<td>Siempre. Es el riesgo base de cualquier sistema RAG.</td>
+</tr>
+<tr>
+<td><strong>Sesgo / Equidad</strong></td>
+<td>Disparate Impact Ratio (umbral: &lt; 0.8 o &gt; 1.25), Equalized Odds, Demographic Parity</td>
+<td>IBM AI Fairness 360, Fairlearn (Microsoft), Aequitas</td>
+<td>Obligatorio en sistemas de alto riesgo (RRHH, crédito, educación). Recomendado en cualquier sistema que clasifique personas.</td>
+</tr>
+<tr>
+<td><strong>Seguridad adversarial</strong></td>
+<td>Tasa de éxito de jailbreaks, resistencia a prompt injection, robustez a perturbaciones</td>
+<td>Garak (red teaming automático), PromptBench, Microsoft PyRIT</td>
+<td>Antes del despliegue en producción. Repetir tras actualizaciones del modelo base.</td>
+</tr>
+<tr>
+<td><strong>Privacidad de datos</strong></td>
+<td>Tasa de PII detectada en outputs, leakage de datos de entrenamiento (memorización), exposición en prompts</td>
+<td>Presidio (Microsoft), PrivateGPT, LLM Privacy Auditor</td>
+<td>Obligatorio si el sistema procesa datos personales. Crítico en contextos de salud, legal y RRHH.</td>
+</tr>
+<tr>
+<td><strong>Calidad y degradación</strong></td>
+<td>Drift de distribución de queries, degradación de faithfulness en el tiempo, anomalías en latencia</td>
+<td>Arize AI, WhyLabs, Fiddler AI, Evidently AI</td>
+<td>Monitorización continua en producción. Umbral de alerta: caída &gt; 10% en métricas base respecto al baseline de despliegue.</td>
+</tr>
+<tr>
+<td><strong>Cumplimiento legal</strong></td>
+<td>Cobertura de requisitos del AI Act, completitud de documentación técnica, trazabilidad de decisiones</td>
+<td>OneTrust AI Governance, Securiti.ai, Credo AI</td>
+<td>Para sistemas de alto riesgo. Documentar ANTES del despliegue, no después.</td>
+</tr>
+<tr>
+<td><strong>Impacto ambiental</strong></td>
+<td>CO₂ emitido por inferencia (kgCO₂e/query), energía consumida en entrenamiento</td>
+<td>CodeCarbon, ML CO₂ Impact, Ecologits</td>
+<td>En organizaciones con compromisos ESG o que reportan huella de carbono. Creciente relevancia regulatoria (2027+).</td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ El error más común en gestión de riesgo de IA</strong>
+    Medir riesgos que son fáciles de medir en lugar de los que importan. La tasa de alucinaciones es la métrica más relevante para la mayoría de sistemas RAG, pero muchos equipos se enfocan en métricas de rendimiento del modelo base que no reflejan el comportamiento real en producción. Prioriza: (1) faithfulness sobre datos reales de tu corpus, (2) Disparate Impact si el sistema clasifica personas, (3) detección de PII si procesa datos personales. El resto es secundario hasta que esas tres estén bajo control.
+  </div>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Sabes qué rol tienes según el AI Act para cada sistema (proveedor si lo construyes tú, deployer si usas el de otro, o ambos), qué categoría aplica a tus sistemas y qué obligaciones concretas tienes que cumplir y cuándo. Conoces el ecosistema regulatorio global — AI Act, NIST AI RMF, ISO/IEC 42001 — y cómo se relacionan entre sí. Tienes una tabla de métricas de riesgo con herramientas concretas para medir desde alucinaciones hasta impacto ambiental. El AI Act no paraliza: con el mapa correcto, es un proceso de ingeniería como cualquier otro.</p>
+</div>
+
+<div class="warning"><strong>El antipatrón del compliance score promediado</strong> — Cuando las métricas de riesgo de este capítulo aterrizan en un dashboard, la tentación natural es agregarlas en un único «índice de cumplimiento». Resiste. Un promedio de PII-rota + calidad-excelente da un número tranquilizador que no describe ningún estado real del sistema; y ante un auditor o un regulador, el promedio es indefendible — el AI Act no permite compensar una obligación incumplida con otra sobrecumplida. Aplica la regla de no compensación de §14.5: el indicador global, si existe, es el <em>mínimo</em> de los dominios críticos, con el dominio limitante nombrado al lado. Un semáforo en rojo con etiqueta honesta protege más que un 87% verde que nadie puede descomponer.</div>

@@ -1,0 +1,10 @@
+<h2 id="s125">12.5 Antipatrones críticos del sistema sándwich</h2>
+<table>
+<thead><tr><th>Antipatrón</th><th>Síntoma</th><th>Corrección</th></tr></thead>
+<tbody>
+<tr><td>LLM ejecuta directamente</td><td>La respuesta del LLM se envía a un sistema externo sin validación</td><td>Insertar siempre validación determinista + aprobación (humana o código) antes de cualquier acción externa</td></tr>
+<tr><td>JSON del LLM sin validar</td><td>Se usa directamente el JSON generado por el LLM como input al motor de reglas</td><td>Validar siempre con Pydantic o JSON Schema antes de usar. El LLM puede omitir campos, cambiar tipos, o usar None.</td></tr>
+<tr><td>Motor de reglas que llama de vuelta al LLM</td><td>La capa determinista delega casos edge al LLM</td><td>Los casos edge van a revisión humana o a reglas explícitas. Nunca re-delegar al LLM desde la capa determinista.</td></tr>
+<tr><td>Logging solo del output final</td><td>Cuando hay un error, no se sabe si falló la extracción o la decisión</td><td>Loggear las tres capas: input raw, JSON extraído, decisión + regla activada, output final.</td></tr>
+</tbody>
+</table>

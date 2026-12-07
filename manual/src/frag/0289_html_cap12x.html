@@ -1,0 +1,79 @@
+<h2 id="cap12x">12.x La PII como problema de arquitectura, no de gobernanza</h2>
+<p>La mayoría de los equipos trata la protección de datos personales como un requisito de gobernanza: se escribe una política, se forma al usuario, y se confía en que nadie introduce datos sensibles en el prompt. Este enfoque es estructuralmente inviable en producción, porque no escala y no es auditable.</p>
+<p>La alternativa correcta es tratar la PII como un problema de arquitectura con una solución técnica concreta: la <span class="gt">capa de anonimización<span class="tt">En el patrón pre-API: función que sustituye PII (nombres, emails, DNI, teléfonos) por marcadores antes de construir el array messages[] para el LLM externo. Es enmascarado, no anonimización en sentido RGPD: reduce la PII que sale del perímetro, no lo garantiza.</span></span> va entre el input del usuario y la llamada a la API externa. No entre la API y el log. Entre el usuario y la API.</p>
+<div class="pipeline">
+<div class="pipe-step"><span class="pi">👤</span><div class="pl">Input usuario</div><div class="ps">Puede contener PII</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🔒</span><div class="pl">Capa de anonimización</div><div class="ps"><strong>Aquí</strong> — antes de la API</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🤖</span><div class="pl">API externa</div><div class="ps">Recibe el texto ya enmascarado</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">📋</span><div class="pl">Log de auditoría</div><div class="ps">Texto enmascarado</div></div>
+</div>
+<div class="warning">
+<strong>⚠️ El error de diseño más frecuente: anonimizar en el log, no en el flujo</strong>
+    Muchos sistemas aplican anonimización al escribir el log, después de haber enviado el prompt completo a la API externa. Esto deja el log limpio de lo que el detector reconoce, pero la PII ya salió de tu perímetro — viajó a los servidores del proveedor. Si el proveedor usa prompts para mejorar sus modelos (incluso con opt-out no siempre efectivo), o si hay una brecha en el proveedor, los datos ya están expuestos. La anonimización post-API protege el log, no los datos.
+  </div>
+<div class="nota" id="s12x-terminos-2026-10">
+<strong>🔎 Matiz (2026-10) · Enmascarar no es anonimizar</strong>
+    <b>Enmascarado.</b> Sustituir lo que el detector reconoce por un marcador (<code>[EMAIL]</code>, <code>[NOMBRE_PERSONA]</code>). Es lo que hace la capa de este capítulo. Reduce el riesgo, pero el texto puede seguir identificando a alguien: un nombre que ningún patrón detectó, o datos indirectos (un cargo, un lugar, una fecha) que juntos señalan a una persona.
+    <b>Seudonimización.</b> Sustituir identificadores de modo que otra información (una clave, una tabla) permita volver a la persona. Sigue siendo dato personal. El <code>user_id</code> estable de un log, que enlaza todas las filas de un usuario, es seudonimización, no anonimato.
+    <b>Anonimización.</b> Que la persona ya no sea identificable por ningún medio razonablemente probable (RGPD, considerando 26). Se evalúa por singularización, vinculación e inferencia (dictamen 05/2014 del Grupo del artículo 29), y quitar los identificadores directos no basta. Si el resultado es de verdad anónimo, el RGPD deja de aplicarse a él; un texto enmascarado no se presenta así.
+    <b>Consecuencia práctica.</b> En este manual «anonimización pre-API» es el nombre del patrón, por uso, pero lo que hace es enmascarar. No lo describas ante un DPO o un auditor como «dato anónimo» ni como garantía de que nada sale: di qué detecta, qué no, y dónde se mide.
+    <b>Matiz de jurisprudencia.</b> La sentencia EDPS contra SRB (TJUE, C-413/23 P, 4/9/2025, sobre el Reglamento 2018/1725) admite que un dato seudonimizado puede no ser personal para un receptor sin medios razonables para reidentificar; anuló la sentencia del Tribunal General y le devolvió el asunto. No da un test de anonimización. Para el deber de información, la identificabilidad se aprecia desde el responsable en el momento de la recogida, de modo que quien envía los datos y conserva el original sigue tratando datos personales (lectura prudente, no asesoramiento legal).
+    Origen: el análisis de un artículo de un proveedor de herramientas de anonimización, contrastado con el considerando 26 del RGPD, el dictamen 05/2014 del Grupo del artículo 29 y el texto de la sentencia SRB en EUR-Lex (leídos el 30/10/2026 con una herramienta de lectura web que resume). Las directrices 01/2025 del EDPB sobre seudonimización, adoptadas el 16/1/2025 como versión para consulta pública, no tenían versión final publicada en la fecha de lectura.
+  </div>
+<h3>El patrón de implementación: dos capas diferenciadas</h3>
+<p>La solución requiere distinguir dos tipos de anonimización con funciones separadas:</p>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4><code>anonymize_prompt()</code> — pre-API</h4>
+<ul>
+<li>Se llama antes de construir el array <code>messages[]</code> para el LLM</li>
+<li>Usa patrones con validadores para DNI, IBAN, emails, teléfonos, NSS y claves: barato y de alta precisión</li>
+<li>Los nombres propios sin contexto («Juan Pérez firmó») solo los detecta un NER (p. ej. Presidio + spaCy); sin él, solo se capturan con un disparador («se llama X») o una firma</li>
+<li>Reduce la PII que sale del perímetro de tu sistema; ningún enmascarado detecta el 100 %</li>
+<li>Coste: los patrones son baratos; el NER añade una latencia que debes medir en tu entorno (en la implementación del autor se dejó fuera de la ruta en tiempo real y se ejecuta en diferido)</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4><code>anonymize_response()</code> — post-API</h4>
+<ul>
+<li>Se llama sobre la respuesta del LLM antes de guardarla en el log</li>
+<li>Solo filtra datos estructurados (emails, claves API) — no nombres</li>
+<li>Las respuestas del LLM sí pueden contener nombres reales: un modelo cita personas públicas y, con RAG o herramientas, devuelve nombres de los documentos recuperados</li>
+<li>Aplicar NER completo a las respuestas genera falsos positivos y, a cambio, protege el log; es un compromiso que se decide según qué guardes, no una regla</li>
+</ul>
+</div>
+</div>
+<div class="callout">
+<strong>💡 La asimetría que muchos no ven</strong>
+    La función de anonimización del prompt debe ser agresiva (mejor falso positivo que falso negativo — prefiere anonimizar "Juan García" aunque resulte ser un nombre ficticio en el ejemplo). La función de anonimización de la respuesta debe ser conservadora (evita anonimizar "Recursive Language Model" como [NOMBRE_PERSONA]). Son dos problemas distintos que requieren dos estrategias distintas.
+  </div>
+<div class="nota" id="cap12x-ingesta-2026-11">
+<strong>🔎 Matiz (2026-11) · La anonimización también tiene una ruta de ingesta, y los embeddings no son anónimos</strong>
+<p>Todo lo anterior protege la ruta de <em>consulta</em> (usuario → API). En un sistema RAG hay una segunda ruta: documentos → troceado → embeddings → almacén vectorial. Si los documentos llevan PII, el texto de los fragmentos y sus metadatos la llevan al indexarse, y el retrieval la devuelve después. El principio es el mismo que en el patrón pre-API: detectar y enmascarar <em>antes</em> del punto de no retorno, que aquí es indexar, no al servir la respuesta.</p>
+<p><strong>Un embedding no es un dato anonimizado.</strong> Morris y colaboradores (EMNLP 2023, <em>Text Embeddings Reveal (Almost) As Much As Text</em>) presentan Vec2Text, un método que reconstruye el texto a partir de su embedding: recuperó exactamente el 92 % de textos de 32 tokens y, en un conjunto de notas clínicas, nombres completos. Sus autores concluyen que los embeddings deben protegerse como el texto original. El proyecto OWASP GenAI recoge la inversión de embeddings y la fuga de contexto entre usuarios de una base vectorial compartida entre las debilidades de «Vector and Embedding Weaknesses» (LLM08:2025), y recomienda almacenes vectoriales con control de acceso por permisos, clasificación de los datos y registros detallados de las recuperaciones (ver <a href="#s105c">10.5c</a>).</p>
+<p><strong>Consecuencias prácticas.</strong> (1) Enmascarar antes de generar el embedding, no confiar en que «es solo un vector». (2) Dar al almacén vectorial los mismos controles de acceso que al texto fuente. (3) Registrar qué se recupera y para quién. El enmascarado puede costar calidad de recuperación, porque el fragmento enmascarado dice menos; es un compromiso probable que aquí no se ha medido.</p>
+<p><strong>Límites.</strong> El 92 % se midió con textos de 32 tokens y con capacidad de consultar el modelo de embeddings; los propios autores dicen que no exploraron el límite más allá de esa longitud y que recuperan solo parte de la información hacia los 128 tokens. Existe un estudio posterior de reproducibilidad del resultado que aquí no se ha contrastado. La página de OWASP no entra en el detalle de la PII: solo advierte de que recuperar desde embeddings con información sensible puede divulgar datos personales. Esta nota no sustituye una evaluación de impacto sobre datos reales.</p>
+</div>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo<span class="version-badge">2026-04</span></h3>
+<p>Puedes diseñar e implementar el patrón sándwich para sistemas de Nivel 2 y superior. Sabes qué hace cada capa, por qué la separación es importante para la auditoría, cómo implementar un circuit breaker y cuáles son los antipatrones que invalidan el patrón. Entiendes por qué la PII es un problema de arquitectura — no de gobernanza — y cómo implementar la capa de anonimización en el lugar correcto del flujo. Tienes código de referencia adaptable a tu contexto. Además (§12.6), entiendes la diferencia entre telemetría y observabilidad real, las tres capas de observabilidad que corresponden al Patrón Sándwich, y cómo el <code>DecisionRecord</code> — incluyendo el campo <code>deterministic_validation_passed</code> — convierte la arquitectura híbrida en evidencia auditable ante el AI Act. Con la extensión de posición de sesión, sabes además por qué los campos de posición de sesión (<code>turn_index</code>, <code>session_turns</code>, <code>context_chars_cum</code>) hacen reconstruible la erosión de contexto (5.5e) — la trazabilidad que permite responder «¿esta decisión ocurrió en un contexto ya degradado?».</p>
+</div>
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 12</div>
+<div class="lr-title">Degradación silenciosa en producción: cuando el sistema "funciona" pero no sirve</div>
+<div class="lr-body">Caso ilustrativo: un sistema de generación de informes automatizados llevaba tres meses en producción aparentemente estable. Los dashboards mostraban disponibilidad del 99.8% y latencia dentro de SLA. Un audit trimestral reveló que el 23% de los informes generados en las últimas seis semanas contenían datos de fecha incorrectos — el modelo tomaba la fecha de documentos de contexto recuperados en lugar de la fecha actual. Nadie había configurado alertas sobre la calidad del contenido, solo sobre disponibilidad técnica.<br/><br/>La causa raíz: una actualización del modelo base (rotación automática de versión de la API) cambió sutilmente cómo el modelo priorizaba la información temporal. El equipo no tenía tests de regresión de calidad semántica.</div>
+<div class="lr-lesson"><strong>Lección:</strong> En sistemas de IA en producción, disponibilidad técnica y calidad del output son dimensiones independientes. Monitoriza ambas con la misma seriedad. Define tests de regresión semántica que corran en cada despliegue, no solo tests de integración técnica.</div>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap11"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="12"></div>
+<div class="nav-title">Cap. 11 · Sistemas críticos</div></a>
+</div>
+<!-- ═══ SECCIÓN 12.6 — OBSERVABILIDAD ═══ -->
+<hr class="sep" id="s12observabilidad"/>
+<div style="background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(37,99,235,.06));border:1px solid rgba(124,58,237,.25);border-left:4px solid #7c3aed;border-radius:0 8px 8px 0;padding:1.2rem 1.5rem;margin:2rem 0 1.5rem;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed;margin-bottom:.5rem;">★ Propuesta del autor · concepto original</div>

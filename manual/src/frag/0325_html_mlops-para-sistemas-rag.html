@@ -1,0 +1,392 @@
+<h1>MLOps para sistemas RAG</h1>
+<p class="chapter-subtitle">Cómo llevar un sistema RAG de prototipo a producción sostenible, con los pipelines de datos que ya conoces como base.</p>
+<div class="chapter-meta"><span>⏱ 55 minutos</span><span>🎯 Ingenieros de datos, arquitectos de datos</span><span>📋 Prerrequisito: Caps. 12 y 13</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 15</span><dl><dt>Decisión que habilita:</dt><dd>Tratar el sistema en producción como lo que es —algo que necesita actualizarse, monitorizarse, versionarse y recuperarse de fallos— no como un prototipo desplegado.</dd><dt>Riesgo si se ignora:</dt><dd>El coste de ingeniería y mantenimiento se convierte en el gasto oculto más grande del sistema, superando el coste de los tokens sin que nadie lo mida.</dd><dt>Qué hacer mañana:</dt><dd>Usa la calculadora de TCO de este capítulo con los números reales de tu despliegue y compara el peso relativo de ingeniería frente a API.</dd></dl></div>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(30,58,138,.25);background:var(--card,#fff)">
+<div style="background:rgba(30,58,138,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(30,58,138,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#1e3a8a;font-weight:700">💵 CALCULADORA INTERACTIVA</span>
+<span style="font-size:.8rem;color:var(--muted)">Estima el TCO mensual y anual de tu despliegue RAG en producción</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Calculadora de TCO de Sistemas RAG Corporativos&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0d9488;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --border: #cbd5e1;
+            --light-blue: #eff6ff;
+            --navy: #0f172a;
+            --accent-fail: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel-inputs {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .panel-inputs h2 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 14px;
+            color: var(--navy);
+            background: #fff;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        .panel-results {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: var(--light-blue);
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .dashboard-card.total {
+            background: #f0fdf4;
+            border-left-color: #16a34a;
+        }
+
+        .dashboard-card h3 {
+            font-size: 14px;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-card .value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .table-costs {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .table-costs th, .table-costs td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-costs th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .table-costs tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .math-box {
+            background: #faf8f5;
+            border: 1px dashed var(--border);
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .math-box code {
+            background: #e2e8f0;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: var(--accent-fail);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+    &lt;header&gt;
+        &lt;h1&gt;💵 CALCULADORA DE COSTE TOTAL DE PROPIEDAD (TCO) - RAG&lt;/h1&gt;
+        &lt;p&gt;Análisis financiero integral para despliegue de Sistemas RAG en Producción (Apéndice A)&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;grid-layout&quot;&gt;
+        &lt;!-- INPUTS --&gt;
+        &lt;div class=&quot;panel-inputs&quot;&gt;
+            &lt;h2&gt;⚙️ Parámetros del Despliegue&lt;/h2&gt;
+            
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;queries_per_day&quot;&gt;Consultas de Usuarios por Día&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;queries_per_day&quot; value=&quot;1000&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;tokens_per_query&quot;&gt;Tokens Promedio por Consulta (Entrada + Salida)&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;tokens_per_query&quot; value=&quot;4000&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;llm_price&quot;&gt;Coste LLM por Millón de Tokens ($)&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;llm_price&quot; value=&quot;2.5&quot; step=&quot;0.1&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;vector_size&quot;&gt;Vectores Almacenados (Chunks totales)&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;vector_size&quot; value=&quot;50000&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;vector_cost&quot;&gt;Almacenamiento Vectorial Mensual (Base de datos SaaS, p. ej. Pinecone/Milvus)&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;vector_cost&quot; value=&quot;150&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;golden_dataset_maint&quot;&gt;Mantenimiento Mensual de Golden Dataset ($)&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;golden_dataset_maint&quot; value=&quot;300&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;engineering_hours&quot;&gt;Horas de Ingeniería de Soporte / MLOps al Mes&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;engineering_hours&quot; value=&quot;15&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;label for=&quot;engineer_rate&quot;&gt;Tarifa Horaria del Ingeniero ($/hora)&lt;/label&gt;
+                &lt;input type=&quot;number&quot; id=&quot;engineer_rate&quot; value=&quot;80&quot; oninput=&quot;calculateTCO()&quot;&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- RESULTS &amp; METRICS --&gt;
+        &lt;div class=&quot;panel-results&quot;&gt;
+            &lt;div class=&quot;dashboard-card total&quot;&gt;
+                &lt;h3&gt;💰 TCO Estimado Mensual&lt;/h3&gt;
+                &lt;div class=&quot;value&quot; id=&quot;tco_monthly&quot;&gt;$0.00&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;dashboard-card&quot;&gt;
+                &lt;h3&gt;📊 TCO Anual Proyectado&lt;/h3&gt;
+                &lt;div class=&quot;value&quot; id=&quot;tco_yearly&quot; style=&quot;color: var(--primary);&quot;&gt;$0.00&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div&gt;
+                &lt;h3 style=&quot;font-size: 15px; color: var(--primary); margin-bottom: 10px;&quot;&gt;📋 Desglose de Costes Operativos&lt;/h3&gt;
+                &lt;table class=&quot;table-costs&quot;&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                            &lt;th&gt;Concepto de Gasto&lt;/th&gt;
+                            &lt;th&gt;Porcentaje aprox.&lt;/th&gt;
+                            &lt;th&gt;Coste Mensual&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Consumo de API / Tokens&lt;/td&gt;
+                            &lt;td id=&quot;pct_llm&quot;&gt;0%&lt;/td&gt;
+                            &lt;td id=&quot;cost_llm&quot;&gt;$0.00&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Base de Datos Vectorial&lt;/td&gt;
+                            &lt;td id=&quot;pct_vector&quot;&gt;0%&lt;/td&gt;
+                            &lt;td id=&quot;cost_vector&quot;&gt;$0.00&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Mantenimiento de Datos (Evaluación)&lt;/td&gt;
+                            &lt;td id=&quot;pct_golden&quot;&gt;0%&lt;/td&gt;
+                            &lt;td id=&quot;cost_golden&quot;&gt;$0.00&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;Ingeniería de Plataforma / MLOps&lt;/td&gt;
+                            &lt;td id=&quot;pct_eng&quot;&gt;0%&lt;/td&gt;
+                            &lt;td id=&quot;cost_eng&quot;&gt;$0.00&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;math-box&quot;&gt;
+                &lt;strong&gt;Fórmula de TCO Integrado:&lt;/strong&gt;&lt;br&gt;
+                &lt;code&gt;TCO_mensual = (Consultas * 30 * (Tokens/1M) * Coste_LLM) + Coste_Vector + Coste_Golden + (Horas_Ing * Tarifa)&lt;/code&gt;&lt;br&gt;
+                &lt;span style=&quot;font-size: 11px; display:block; margin-top:5px; color:#888;&quot;&gt;Nota: Los costes de ingeniería representan generalmente el cuello de botella oculto en la escala de producción de proyectos IA.&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    function calculateTCO() {
+        const qpd = parseFloat(document.getElementById('queries_per_day').value) || 0;
+        const tpq = parseFloat(document.getElementById('tokens_per_query').value) || 0;
+        const llmPrice = parseFloat(document.getElementById('llm_price').value) || 0;
+        const vectorCost = parseFloat(document.getElementById('vector_cost').value) || 0;
+        const goldenDataset = parseFloat(document.getElementById('golden_dataset_maint').value) || 0;
+        const engHours = parseFloat(document.getElementById('engineering_hours').value) || 0;
+        const engRate = parseFloat(document.getElementById('engineer_rate').value) || 0;
+
+        // Calculations
+        const monthlyQueries = qpd * 30.42; // Avg days in month
+        const monthlyTokens = monthlyQueries * tpq;
+        const monthlyLLMCost = (monthlyTokens / 1000000) * llmPrice;
+        
+        const monthlyEngCost = engHours * engRate;
+        
+        const totalMonthly = monthlyLLMCost + vectorCost + goldenDataset + monthlyEngCost;
+        const totalYearly = totalMonthly * 12;
+
+        // Render Totals
+        document.getElementById('tco_monthly').innerText = '$' + totalMonthly.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('tco_yearly').innerText = '$' + totalYearly.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+        // Set table details
+        document.getElementById('cost_llm').innerText = '$' + monthlyLLMCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('cost_vector').innerText = '$' + vectorCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('cost_golden').innerText = '$' + goldenDataset.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById('cost_eng').innerText = '$' + monthlyEngCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+        // Calculate Percentages
+        if(totalMonthly &gt; 0) {
+            document.getElementById('pct_llm').innerText = ((monthlyLLMCost / totalMonthly) * 100).toFixed(1) + '%';
+            document.getElementById('pct_vector').innerText = ((vectorCost / totalMonthly) * 100).toFixed(1) + '%';
+            document.getElementById('pct_golden').innerText = ((goldenDataset / totalMonthly) * 100).toFixed(1) + '%';
+            document.getElementById('pct_eng').innerText = ((monthlyEngCost / totalMonthly) * 100).toFixed(1) + '%';
+        }
+    }
+
+    // Run initial calculation
+    calculateTCO();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:900px;border:none;display:block;" title="Calculadora de TCO de Sistemas RAG Corporativos"></iframe>
+</div>
+<div class="callout" id="mtplantilla15" style="border-left-color:#1e3a8a;">
+<strong>📋 Plantilla de decisión — Meridian Energy Group</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>El asistente de atención al cliente y el sistema de recargos llevan meses en producción simultánea. El equipo de plataforma de Meridian —ya 5 personas— revisa el TCO agregado por primera vez. Puedes reproducir el ejercicio introduciendo estos números en la calculadora de arriba.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 24px;">
+<table style="width:100%;border-collapse:collapse;font-size:.87rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;width:160px;vertical-align:top;">Entradas</td><td style="padding:10px 12px;">~6.500 consultas/día del asistente de atención al cliente + ~1.500 del sistema de recargos = 8.000 consultas/día combinadas, ~4.000 tokens por consulta, ~90.000 vectores indexados.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Restricciones</td><td style="padding:10px 12px;">El comité de dirección ha fijado un límite de gestión: el coste de ingeniería/MLOps no puede superar el 35% del TCO mensual sin que el proyecto pierda su respaldo.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Con 8.000 consultas/día a 2,5 €/millón de tokens, la calculadora da ~2.400 €/mes en LLM; sumando ~250 € de base vectorial, ~600 € de mantenimiento del golden dataset y ~15 h/mes de ingeniería a 80 €/h, el TCO ronda los 4.500 €/mes — y la parte de ingeniería (golden dataset + horas de soporte) roza el 40%, por encima del límite y muy por encima de lo que el equipo esperaba frente al coste de tokens. Deciden invertir en automatizar parte del mantenimiento del golden dataset (pipeline de detección de deriva) en lugar de seguir absorbiéndolo como horas manuales.</td></tr>
+<tr><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Trade-offs asumidos</td><td style="padding:10px 12px;">La automatización tiene un coste de desarrollo inicial (semanas de un ingeniero) que no se recupera en el primer trimestre, pero reduce el coste marginal de ingeniería a partir del segundo. El equipo lo justifica ante dirección con el propio desglose de la calculadora.</td></tr>
+</tbody>
+</table>
+</div>
+<div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:8px;padding:10px 16px;margin:16px 0 24px;font-size:.78rem;display:flex;align-items:center;gap:10px;">
+<span style="font-size:1rem;">⚡</span>
+<span><strong>Contenido de alta caducidad</strong> — Este capítulo cubre MLOps para sistemas RAG que evoluciona rápidamente. <strong>Última verificación: junio 2026.</strong> Comprueba el <a href="https://github.com/wontolla00/Comprender_la_IA/blob/main/CHANGELOG.md" style="color:inherit;text-decoration:underline;">changelog del manual</a> antes de usar en producción.</span>
+</div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Un sistema RAG en producción no es un prototipo desplegado: es un sistema que necesita actualizarse, monitorizarse, versionarse y recuperarse de fallos. Tu experiencia en pipelines de datos es directamente aplicable aquí. Este capítulo es donde más claramente se ve que el MLOps para IA es, en buena parte, datos bien gestionados. <em>Nota: es una regla práctica del autor, no una cifra medida (no se define qué mide —horas, coste, incidencias— ni se apoya en un estudio). En sistemas RAG clásicos el peso del dato es grande; en sistemas basados en agentes o modelos de razonamiento nativo (Módulo 2, caps. 9–10), la distribución de complejidad se desplaza hacia la orquestación, la gestión de herramientas y los bucles de verificación.</em>
+</div>
+<div style="background:linear-gradient(135deg,#0c4a6e,#075985);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">Un equipo migra el modelo de embedding de ada-002 a text-embedding-3-large para mejorar la calidad del retrieval. Migran el modelo de query pero olvidan re-indexar el corpus. El sistema no da ningún error: responde con confianza pero con similitudes coseno de 0.12 a 0.28 — recuperando fragmentos casi aleatorios. Sin un protocolo de operación de índices, la migración destruyó silenciosamente el retrieval.</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo tendrás los tres ciclos de vida del sistema (corpus, modelo, índice) gestionados de forma que este tipo de accidente sea imposible.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Automatizar</strong> — Automatizarás la evaluación continua de faithfulness en un pipeline CI/CD, con umbral de alerta y mecanismo de rollback definidos.</p>
+</div>
+<div class="nota" id="s145-sase-2026-11">
+<strong>🔎 Matiz (2026-11) · Tres capas de control de un agente: acceso y tráfico, contenido y llamadas a herramientas, decisión de negocio</strong>
+<p><b>Dos capas que ya tienen oferta.</b> SASE agrupa en un servicio en la nube el acceso de confianza cero, la pasarela web segura, la prevención de fuga de datos y el control de aplicaciones SaaS: decide si una entidad puede llegar a un recurso y qué tráfico circula. Un resumen de Gartner de diciembre de 2025 (<em>SASE/SSE Platforms Must Adapt to Secure the Rise of Agentic AI and Non-Human Identity Access</em>; solo el resumen público, no el informe completo) plantea que estas plataformas tienen que adaptarse a los agentes. Que los agentes sean una clase de usuario que no estaban pensadas para proteger lo atribuye a Gartner la prensa del sector, no una fuente leída aquí. Los fabricantes responden con inspección de contenido y de llamadas a herramientas: la documentación del plugin de Cisco AI Defense para ADK dice que inspecciona prompts, respuestas y llamadas a herramientas y las permite o bloquea según la política, con un modo que solo registra (<em>monitor</em>) y otro que bloquea (<em>enforce</em>); en su middleware para LangChain, el parámetro <code>fail_open</code> viene en verdadero por defecto, es decir, deja pasar si falla la inspección, y es configurable. Palo Alto presentó en marzo de 2026 Prisma AIRS 3.0, con un «AI Agent Gateway» en vista previa limitada como plano de control de ejecución, identidad y observabilidad; el comunicado no detalla qué inspecciona.</p>
+<p><b>La tercera capa.</b> Ninguna de las dos anteriores decide si <em>esta</em> acción concreta (un reembolso, un pago, el borrado de un registro) debe ejecutarse ni quién la aprueba: es una decisión de negocio, con autoridad y evidencia propias (ver §14.2b y §14.5). En los documentos de fabricante leídos no aparece aprobación humana acción por acción; eso no prueba que no exista en el resto de su documentación.</p>
+<p><b>Límites.</b> Son documentos de los propios fabricantes, sin pruebas independientes, y el mercado se mueve deprisa: lo que hoy está en vista previa o por adquirir puede cambiar. El apartado no compara productos ni recomienda ninguno.</p>
+</div>

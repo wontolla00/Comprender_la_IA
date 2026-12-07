@@ -1,0 +1,25 @@
+<h2 id="s31">3.1 El gran cambio: de certeza binaria a confianza probabilística</h2>
+<p>Tu trabajo en calidad de datos opera sobre certezas. Una fecha es válida o no lo es. Un importe tiene el tipo correcto o no. Una clave foránea existe o no existe. Las reglas de calidad son deterministas: <code>precio &gt; 0</code> o bien se cumple o bien no.</p>
+<p>En sistemas de IA, esta certeza desaparece estructuralmente. El output no es un valor que se puede validar contra un esquema. Es texto generado que puede ser:</p>
+<ul>
+<li>Correctamente formulado pero factualmente incorrecto</li>
+<li>Factualmente correcto pero incompleto</li>
+<li>Completo y correcto, pero con un tono inapropiado para el contexto</li>
+<li>Correcto para el 95% de los casos y sistemáticamente erróneo para un segmento específico de usuarios</li>
+</ul>
+<p>Ninguna de estas situaciones tiene una regla determinista que la detecte. <strong>La calidad en IA es una distribución, no un valor.</strong></p>
+<div class="callout">
+<strong>🧪 La prueba del espejo</strong>
+    Toma la última regla de calidad de datos que escribiste en tu trabajo. Por ejemplo: <em>"El campo <code>fecha_nacimiento</code> no puede ser posterior a hoy"</em>. Ahora intenta formular la regla equivalente para un sistema RAG que responde preguntas de RRHH sobre políticas de empresa. ¿Qué regla escribirías? Probablemente no puedas. Esa dificultad es la señal de que estás en un dominio diferente que requiere un marco diferente.
+  </div>
+<h3 id="s31b">3.1b Calibración: cuando la confianza del sistema no significa lo que dice</h3>
+<p>Si la calidad es una distribución, la pregunta operativa inmediata es: cuando el sistema dice "80% de confianza", ¿acierta de verdad 8 de cada 10 veces? Un sistema donde eso se cumple está <em>calibrado</em>. La mayoría no lo está de fábrica: los clasificadores modernos (y los scores de confianza que devuelven muchos pipelines de IA) tienden a la sobreconfianza — dicen 90 y aciertan 75. Y ninguna métrica de accuracy lo detecta, porque la accuracy no cambia al recalibrar: cambia el <em>significado</em> del número, no la predicción.</p>
+<p>El mecanismo de corrección es un post-procesado que aprende a mapear los scores crudos a probabilidades reales. Dos técnicas cubren la práctica totalidad de los casos:</p>
+<ul>
+<li><strong>Platt scaling</strong> — ajusta una sigmoide sobre los scores. Pocos parámetros, difícil de sobreajustar: la opción correcta cuando tienes <em>pocos</em> datos de calibración.</li>
+<li><strong>Regresión isotónica</strong> — ajusta una función escalonada monótona, mucho más flexible. La opción correcta cuando tienes <em>muchos</em> datos y el desajuste no tiene forma de sigmoide. Con pocos datos, sobreajusta.</li>
+</ul>
+<div class="warning">
+<strong>⚠️ Dos reglas no negociables</strong>
+    Calibra siempre sobre un conjunto separado del de entrenamiento — calibrar sobre los datos de entrenamiento produce una calibración ilusoria. Y evalúa con las métricas correctas: un <em>reliability diagram</em> (confianza declarada vs. frecuencia real de acierto, por tramos), el <em>Expected Calibration Error</em> (ECE) como resumen numérico de ese diagrama, y el <em>Brier score</em> si quieres una sola cifra que combine calibración y discriminación. La accuracy no sirve aquí: puede ser idéntica antes y después de calibrar.</div>
+<p>La conexión con el resto de este módulo es directa: los umbrales que definirás en §3.7 ("si faithfulness &lt; 0.7, escalar a revisión humana") solo tienen sentido si el número sobre el que cortan está calibrado. Un umbral sobre una confianza descalibrada es un guardarraíl pintado en el suelo.</p>

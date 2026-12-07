@@ -1,0 +1,69 @@
+<h2 id="s133b" data-nivel="profundidad">13.3b El determinismo en LLMs: qué se puede y qué no se puede garantizar</h2>
+<p>La afirmación "con un buen system prompt, el sistema se vuelve determinista, reproducible y auditable" es una de las más frecuentes en discusiones sobre IA en producción — y una de las más incorrectas. Entender qué garantiza exactamente cada mecanismo evita decisiones de arquitectura basadas en supuestos falsos.</p>
+<h3>Lo que temperatura=0 garantiza y lo que no</h3>
+<table>
+<thead>
+<tr><th>Mecanismo</th><th>Qué consigue realmente</th><th>Lo que no consigue</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>temperatura=0</strong></td>
+<td>Muestreo greedy: el modelo elige siempre el token con mayor probabilidad. Reduce la varianza del output significativamente.</td>
+<td>No garantiza outputs idénticos entre diferentes infraestructuras, versiones de modelo o en operaciones en paralelo con batching.</td>
+</tr>
+<tr>
+<td><strong>temperatura=0 + semilla fija</strong></td>
+<td>Reproducibilidad funcional (&gt;99% de consistencia) en la misma infraestructura y versión de modelo.</td>
+<td>No es determinismo absoluto. Las operaciones de punto flotante (FP16/BF16) en GPU pueden introducir variaciones milimétricas que rara vez afectan al output, pero pueden hacerlo.</td>
+</tr>
+<tr>
+<td><strong>System prompt detallado</strong></td>
+<td>Comprime el espacio de outputs posibles hacia el comportamiento deseado. Reduce los casos en los que el modelo se desvía del objetivo.</td>
+<td>No elimina la naturaleza probabilística del modelo. No previene actualizaciones silenciosas del modelo por el proveedor que cambien el comportamiento.</td>
+</tr>
+<tr>
+<td><strong>Few-shot con ejemplos</strong></td>
+<td>Calibra el prior del modelo hacia el dominio. Mejora la consistencia estadística en el dominio específico.</td>
+<td>No garantiza que el modelo generalice correctamente a casos no representados en los ejemplos.</td>
+</tr>
+</tbody>
+</table>
+<h3>Las fuentes reales de variación en producción</h3>
+<p>En la práctica, el no-determinismo que afecta a los sistemas de producción no viene de la aritmética FP16 de la GPU — sino de:</p>
+<ul>
+<li><strong>Actualizaciones silenciosas del modelo:</strong> los proveedores de API actualizan sus modelos sin aviso en versiones "point". Un sistema que funcionaba con temperatura=0 puede cambiar de comportamiento tras una actualización.</li>
+<li><strong>Batching concurrente:</strong> en deployments con alto volumen, las peticiones pueden ser batched de formas que afectan al output si no se usa semilla explícita en cada llamada.</li>
+<li><strong>Drift semántico del dominio:</strong> el lenguaje del dominio evoluciona, y los ejemplos del few-shot pueden quedarse desactualizados, degradando gradualmente la precisión.</li>
+</ul>
+<h3>Cómo construir auditabilidad real sin determinismo absoluto</h3>
+<table>
+<thead>
+<tr><th>Requisito</th><th>Mecanismo técnico</th><th>Limitación</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reproducibilidad práctica</strong></td>
+<td>temperatura=0 + semilla fija + versión de modelo pinneada explícitamente en la llamada a la API</td>
+<td>Funciona en la misma infraestructura; no garantiza reproducibilidad entre proveedores o infraestructuras distintas</td>
+</tr>
+<tr>
+<td><strong>Explicabilidad</strong></td>
+<td>Chain-of-Thought forzado en el output: el modelo proporciona razonamiento antes de la clasificación final</td>
+<td>El razonamiento visible es plausible pero puede ser post-hoc; no prueba que el proceso interno coincidió con el razonamiento presentado</td>
+</tr>
+<tr>
+<td><strong>Auditabilidad</strong></td>
+<td>Logging estructurado de (input, output, razonamiento, timestamp, versión del modelo) para cada decisión</td>
+<td>El log documenta que la decisión fue tomada y con qué output, no que la decisión fue correcta</td>
+</tr>
+<tr>
+<td><strong>Detección de drift</strong></td>
+<td>Corpus de referencia fijo (100 casos etiquetados) evaluado semanalmente. Alerta si precisión cae &gt;5% respecto al baseline</td>
+<td>Requiere mantenimiento activo del corpus de referencia y proceso de evaluación periódica</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La posición correcta ante la incertidumbre probabilística</strong>
+    En sistemas donde una decisión incorrecta tiene consecuencias sobre derechos o seguridad, el diseño correcto no es aumentar la confianza en la IA hasta el punto de tomar decisiones automáticas irreversibles. Es diseñar el flujo para que la incertidumbre del modelo siempre active una ruta de revisión humana. El objetivo es un sistema <em>auditablemente conservador</em>, no un sistema que parezca determinista.
+  </div>

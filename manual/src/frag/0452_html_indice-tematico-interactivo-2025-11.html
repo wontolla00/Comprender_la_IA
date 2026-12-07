@@ -1,0 +1,21 @@
+<h2>🔍 Índice Temático Interactivo<span class="version-badge">2025-11</span></h2>
+<p>Busca cualquier concepto del manual y salta directamente a la sección relevante. Filtra por tema o escribe libremente.</p>
+</div>
+<div class="idx-search-wrap">
+<span class="idx-search-icon">🔍</span>
+<input autocomplete="off" id="idx-input" oninput="idxSearch(this.value)" placeholder="Busca: embeddings, RAG, LoRA, diffusion, Whisper, evaluación…" type="text"/>
+</div>
+<div class="idx-tags" id="idx-tags">
+<span class="idx-tag active" onclick="idxFilter('todos',this)">Todos</span>
+<span class="idx-tag" onclick="idxFilter('fundamentos',this)">Fundamentos</span>
+<span class="idx-tag" onclick="idxFilter('rag',this)">RAG</span>
+<span class="idx-tag" onclick="idxFilter('arquitectura',this)">Arquitectura</span>
+<span class="idx-tag" onclick="idxFilter('entrenamiento',this)">Entrenamiento</span>
+<span class="idx-tag" onclick="idxFilter('multimodal',this)">Multimodalidad</span>
+<span class="idx-tag" onclick="idxFilter('evaluacion',this)">Evaluación</span>
+<span class="idx-tag" onclick="idxFilter('produccion',this)">Producción</span>
+<span class="idx-tag" onclick="idxFilter('gobernanza',this)">Gobernanza</span>
+<span class="idx-tag" onclick="idxFilter('agentes',this)">Agentes</span>
+</div>
+<div class="idx-results" id="idx-results"></div>
+</div>

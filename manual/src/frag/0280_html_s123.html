@@ -1,0 +1,115 @@
+<h2 id="s123">12.3 Implementación del patrón sándwich</h2>
+<p>Este código ilustra el patrón completo para un caso de evaluación de solicitud de crédito:</p>
+<div class="nota">
+<strong>📌 Pseudocódigo conceptual — no ejecutable directamente</strong>
+    El código siguiente es pseudocódigo ilustrativo. Las clases <code>ValidationResult</code> y <code>Decision</code>,
+    el objeto <code>logger</code> y la función <code>alertar_equipo()</code> están referenciados pero no definidos aquí:
+    son dependencias que cada implementación concreta debe proveer según su stack.
+    El propósito del código es mostrar la <em>estructura de capas</em>, no proporcionar una implementación lista para copiar.
+    Si buscas una implementación funcional de referencia, el patrón completo con todas las dependencias está documentado
+    en el Apéndice de código (disponible en el repositorio de este manual).
+  </div>
+<pre><span class="pseudo-badge">⚠ Pseudocódigo — no ejecutable sin adaptar</span><br/># ── Pseudocódigo conceptual ─────────────────────────────────────────────────
+# Las siguientes clases/objetos son dependencias de tu implementación:
+#   ValidationResult  → dataclass con campos: valid (bool), errores (list[str])
+#   Decision          → dataclass con campos: aprobado (bool), razon (str), score (float)
+#   logger            → logging.Logger estándar de Python o equivalente
+#   alertar_equipo()  → función de notificación (Slack, email, PagerDuty…)
+#   llm.call()        → wrapper sobre la API del LLM de tu elección
+# ─────────────────────────────────────────────────────────────────────────────
+
+# CAPA 1: El LLM extrae parámetros estructurados — no decide nada
+def extraer_parametros(solicitud_texto: str) -&gt; dict:
+    response = llm.call(
+        system="Extrae SOLO los parámetros financieros. Devuelve JSON con los campos: "
+               "ingresos_anuales (float), deudas_actuales (float), "
+               "importe_solicitado (float), plazo_meses (int). "
+               "Si algún campo no aparece en el texto, usa null.",
+        user=solicitud_texto,
+        response_format="json"
+    )
+    return json.loads(response)
+
+# CAPA 2: Validación determinista — detecta problemas de extracción
+def validar_parametros(params: dict) -&gt; ValidationResult:
+    errores = []
+    if params.get("ingresos_anuales") is None:
+        errores.append("ingresos no encontrados en el texto")
+    elif params.get("ingresos_anuales", 0) &lt;= 0:
+        errores.append("ingresos anuales deben ser positivos")
+    if params.get("importe_solicitado", 0) &lt;= 0:
+        errores.append("importe solicitado inválido")
+    if params.get("plazo_meses", 0) not in range(12, 361):
+        errores.append("plazo fuera de rango permitido (12-360 meses)")
+    return ValidationResult(valid=len(errores)==0, errores=errores)
+
+# CAPA 3: Decisión de negocio — 100% determinista, 100% auditable
+def decidir_credito(params: dict) -&gt; Decision:
+    ingresos = params["ingresos_anuales"]
+    deudas   = params["deudas_actuales"]
+    importe  = params["importe_solicitado"]
+    plazo    = params["plazo_meses"]
+
+    ratio_endeudamiento = (deudas + importe) / ingresos
+    cuota_mensual       = importe / plazo
+    ratio_cuota_ingreso = (cuota_mensual * 12) / ingresos
+
+    if ratio_endeudamiento &gt; 0.45:
+        return Decision("RECHAZADO", regla="ratio_endeudamiento",
+                        valor=ratio_endeudamiento, umbral=0.45)
+    if ratio_cuota_ingreso &gt; 0.35:
+        return Decision("RECHAZADO", regla="ratio_cuota_ingreso",
+                        valor=ratio_cuota_ingreso, umbral=0.35)
+    return Decision("APROBADO", importe_aprobado=importe)
+
+# CAPA 4: El LLM comunica la decisión tomada — no la inventa
+def comunicar_decision(decision: Decision, params: dict) -&gt; str:
+    return llm.call(
+        system="Eres un asesor financiero empático. Explica la decisión del sistema "
+               "en 3 frases claras. NO cambies ni interpretes la decisión: comunícala.",
+        user=f"Decisión: {decision.to_dict()}. Parámetros del cliente: {params}"
+    )
+
+# PIPELINE COMPLETO con logging de trazabilidad
+def evaluar_solicitud(texto: str, request_id: str) -&gt; dict:
+    logger.info(f"[{request_id}] Input recibido")
+
+    params   = extraer_parametros(texto)
+    logger.info(f"[{request_id}] Parámetros extraídos: {params}")
+
+    validez  = validar_parametros(params)
+    if not validez.valid:
+        return {"error": validez.errores, "request_id": request_id}
+
+    decision = decidir_credito(params)
+    logger.info(f"[{request_id}] Decisión: {decision.to_dict()}")
+
+    explicacion = comunicar_decision(decision, params)
+    return {"decision": decision.to_dict(),
+            "explicacion": explicacion,
+            "request_id": request_id,
+            "params_extraidos": params}   # Trazabilidad completa</pre>
+<div class="callout">
+<strong>💡 Por qué este patrón es seguro aunque el LLM alucine</strong>
+    Si el LLM alucina en la Capa 1 (extrae un ingreso incorrecto), la Capa 2 puede detectarlo con validación de rango o tipo. Si el LLM alucina en la Capa 4 (explica la decisión incorrectamente), el daño está acotado: la decisión real ya fue tomada por código determinista y está en el log. La alucinación solo afecta a la comunicación, no a la decisión.
+  </div>
+<div class="callout" id="mtplantilla12" style="border-left-color:#d97706;">
+<strong>📋 Plantilla de decisión — Meridian Energy Group</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Meridian aplica el mismo patrón de 4 capas del ejemplo de scoring crediticio a su sistema de recargos por exceso de potencia (clasificado en el Cap. 11).</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 24px;">
+<table style="width:100%;border-collapse:collapse;font-size:.87rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;width:160px;vertical-align:top;">Entradas</td><td style="padding:10px 12px;">Lecturas de potencia del contador inteligente, tarifa contratada, histórico de excesos de los últimos 12 meses y la tabla de recargos regulada — determinista por definición: no puede quedar a interpretación del LLM.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Restricciones</td><td style="padding:10px 12px;">El importe del recargo debe ser 100% determinista y auditable: es dinero real y potencialmente litigioso (Cap. 11). Pero la comunicación al cliente debe ser clara y personalizada, no una tabla de números.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Las mismas 4 capas: <strong>Capa 1</strong>, el LLM extrae y estructura los datos cuando llegan en formato libre (p. ej. un ticket de soporte); <strong>Capa 2</strong>, validación determinista de rangos y coherencia; <strong>Capa 3</strong>, cálculo del recargo — 100% código determinista, cero intervención del LLM; <strong>Capa 4</strong>, el LLM redacta la explicación al cliente sin poder alterar la cifra calculada en la Capa 3.</td></tr>
+<tr><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Trade-offs asumidos</td><td style="padding:10px 12px;">El diseño añade una capa de indirección (dos llamadas al LLM en vez de una) que aumenta ligeramente latencia y coste por interacción. Es exactamente lo que hace el sistema auditable ante una reclamación — un trade-off que el equipo considera no negociable dado el nivel de criticidad asignado en el Cap. 11.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="pausa" id="pausa-seguridad">
+<div class="pausa-header">✍️ Pausa de elaboración — 4 minutos</div>
+<p class="pausa-prompt">Un cliente te pide garantías de que su sistema RAG "nunca generará contenido ofensivo". Escribe la respuesta honesta que darías, incluyendo qué sí puedes garantizar, qué no puedes, y qué métricas operativas usarás para medir el riesgo real.</p>
+<textarea class="pausa-box" placeholder="Escribe aquí tu respuesta..."></textarea>
+<div class="pausa-nota">No hay respuesta correcta. El acto de escribir consolida la comprensión significativamente mejor que la lectura pasiva.</div>
+</div>

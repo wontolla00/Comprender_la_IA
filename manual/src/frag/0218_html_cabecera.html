@@ -1,0 +1,295 @@
+
+<!-- ═══ FIN WIDGET ═══ -->
+<p>Los modelos de las secciones anteriores —o1, o3, DeepSeek-R1, Gemini 2.0 Flash Thinking— no son LLMs estándar con un prompt de sistema que les dice "razona paso a paso". Son el resultado de un <span class="gt">paradigma de entrenamiento<span class="tt">Conjunto de técnicas y señales de recompensa usadas para alinear el comportamiento del LLM. Los principales: RLHF (juicio humano), DPO (preferencia directa sin modelo de recompensa intermedio), RLAIF (juez automatizado), RLVR (verificación objetiva), GRPO (comparación relativa de grupos).</span></span> diferente que produce comportamientos que no se pueden replicar por ingeniería de prompt. Entender ese paradigma explica tres cosas concretas: por qué las técnicas del Capítulo 8 son contraproducentes con ellos (9.3), qué tipo de errores específicos cometen que un LLM estándar no cometería, y por qué su uso en pipelines agenticos requiere precauciones que no aplican a RAG estándar (9.7).</p>
+<h3>El punto de partida: RLHF y sus limitaciones</h3>
+<p>Hasta 2022-2023, el estándar de entrenamiento para alinear LLMs era <strong><span class="gt">RLHF<span class="tt">Reinforcement Learning from Human Feedback. Paradigma que usa preferencias humanas como señal de recompensa para alinear LLMs. Base de GPT-4o, Claude 3.5 Sonnet y Llama 3.</span></span></strong>: evaluadores humanos comparan pares de respuestas, un modelo de recompensa aprende a predecir esas preferencias, y el LLM se optimiza para maximizarlas. La generación de modelos conversacionales de 2023-2024 (GPT-4o, Claude 3.5 Sonnet, Llama 3) es producto directo de este proceso, y sigue siendo la base sobre la que las técnicas posteriores se montan. El resultado es un modelo que genera respuestas que <em>parecen</em> de alta calidad a ojos humanos — pero que no tiene mecanismo interno para verificar su propio razonamiento paso a paso. Cuando "parece correcto" es suficiente, RLHF funciona bien. Cuando se necesita razonamiento riguroso multi-paso, tiene un techo.</p>
+<div class="callout concept">
+<h4 id="ca-preferencia-fabricada">📐 Concepto del autor: La preferencia fabricada — la capa de incentivos del alineamiento <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
+<p>Los límites de RLHF suelen explicarse en términos técnicos (recompensa proxy, sobreoptimización, sycophancy). Falta la capa anterior: <strong>de dónde sale la señal de preferencia y bajo qué condiciones se produce</strong>. La "preferencia humana" con la que se entrena el modelo de recompensa no es una constante antropológica descubierta; es un artefacto fabricado por condiciones económicas concretas, en dos niveles.</p>
+<p><strong>Aguas arriba — las condiciones del juicio.</strong> Los evaluadores de preferencias trabajan típicamente pagados por comparación (no por hora), con segundos por decisión, con rúbricas diseñadas para throughput, y con un perfil cultural y lingüístico determinado por dónde resulta barato contratar. Una persona en su comparación número cuatrocientos del día elige sistemáticamente el texto que no le pide nada: el claro, el simétrico, el ya visto. No es que la gente prefiera el centro; es que esas condiciones hacen que cualquiera lo prefiera — y a ese artefacto de las condiciones laborales se le llama "preferencia humana" y se entrena con él. El presupuesto decide cuántos segundos vale un juicio, y los segundos deciden qué se premia.</p>
+<p><strong>Aguas abajo — el objetivo del producto.</strong> La métrica real del sistema desplegado no es la verdad sino la retención: un producto que discute o incomoda pierde usuarios. La complacencia no es un efecto secundario del entrenamiento; está en la especificación implícita. La literatura de sycophancy documenta el resultado conductual — Sharma et al. ("Towards Understanding Sycophancy in Language Models", ICLR 2024) analizaron datos de preferencia humana reales y encontraron que una respuesta que coincide con la opinión declarada del usuario tiene más probabilidad de ser preferida, y que tanto los evaluadores humanos como los modelos de recompensa prefieren respuestas aduladoras bien escritas por encima de respuestas correctas una fracción no despreciable de las veces; esta es su causa estructural.</p>
+<p><strong>La estructura fractal.</strong> La cadena presupuesto → condiciones de anotación → señal de preferencia → modelo reproduce, a escala del pipeline de entrenamiento, la cadena que opera a escala del ecosistema cultural: mercado digital → SEO → algoritmos de recomendación → optimización editorial → LLM. En ambas escalas el modelo no origina el centrado: lo industrializa. Esto convierte al LLM en amplificador de un proceso previo, no en su causa — lo cual no reduce el riesgo; lo hace menos corregible por medios puramente técnicos.</p>
+<p><strong>Implicación práctica para ti:</strong> cuando adoptas un modelo "alineado", heredas el artefacto de preferencia de esas condiciones exactamente igual que heredas los sesgos de un dataset. Preguntas de auditoría al proveedor (complementan el checklist de auditoría cultural del Cap. 20.6): ¿quién anotó las preferencias, bajo qué modelo de pago, con cuánto tiempo por juicio, y con qué diversidad de perfil? Un proveedor que no puede responderlas no puede caracterizar el sesgo de complacencia de su producto. <strong>Estado epistémico:</strong> las condiciones de anotación descritas están documentadas en la literatura sobre trabajo de datos; su conexión causal con el centrado distribucional es análisis estructural del autor, coherente con la evidencia de sycophancy pero no aislada experimentalmente. Úsese como marco de auditoría.</p>
+</div>
+<h3>El salto: RL con recompensas verificables (RLVR)</h3>
+<p>La innovación central de o1 y los modelos de razonamiento subsiguientes fue reemplazar (o complementar) el juicio humano como señal de recompensa por <span class="gt">verificaciones objetivas<span class="tt">Base de RLVR (Reinforcement Learning with Verifiable Rewards): matemáticas, código y lógica formal permiten verificar automáticamente si la respuesta es correcta, sin necesitar anotadores humanos.</span></span> :</p>
+<ul>
+<li><strong>Matemáticas:</strong> la respuesta es correcta o no — comprobable automáticamente</li>
+<li><strong>Código:</strong> el código pasa los tests o no — comprobable automáticamente</li>
+<li><strong>Lógica formal:</strong> la demostración es válida o no — comprobable automáticamente</li>
+</ul>
+<p>Con RLVR, el modelo genera <em>miles de cadenas de pensamiento candidatas</em> para cada problema, y el sistema de entrenamiento selecciona y refuerza las que llevan a la respuesta correcta. El modelo aprende así a <strong>explorar internamente</strong> múltiples caminos de razonamiento antes de comprometerse con una respuesta.</p>
+<table>
+<thead><tr><th>Mecanismo</th><th>Señal de recompensa</th><th>Escalabilidad</th><th>Dominios</th></tr></thead>
+<tbody>
+<tr><td>RLHF clásico</td><td>Preferencia humana</td><td>Limitada (coste de anotación)</td><td>Cualquiera (texto, conversación)</td></tr>
+<tr><td>DPO (Direct Preference Optimization)</td><td>Preferencia humana directa, sin modelo de recompensa intermedio</td><td>Alta (más eficiente que RLHF)</td><td>Sustituto directo de RLHF</td></tr>
+<tr><td>RLAIF (RL from AI Feedback)</td><td>Preferencias generadas por otro LLM (juez automatizado)</td><td>Muy alta (sin humanos en el loop)</td><td>Cualquiera, según criterios del juez</td></tr>
+<tr><td>RLVR (o1, o3)</td><td>Verificación automática de resultado</td><td>Alta (sin humanos en el loop de entrenamiento)</td><td>Matemáticas, código, lógica</td></tr>
+<tr><td>GRPO (DeepSeek-R1)</td><td>Verificación automática + comparación relativa entre grupos de respuestas</td><td>Muy alta (sin modelo de recompensa separado)</td><td>Similar a RLVR, sin prerequisito de supervised fine-tuning previo</td></tr>
+<tr><td>Process Reward Models (PRMs)</td><td>Puntuación de cada paso intermedio, no solo el resultado final</td><td>Media (requiere anotación de pasos)</td><td>Razonamiento multi-paso complejo</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La contribución de DeepSeek-R1 (2025)</strong>
+    DeepSeek-R1 demostró que el razonamiento emergente puede obtenerse mediante RL puro, sin un proceso de supervised fine-tuning inicial extenso. Usando <span class="gt">GRPO<span class="tt">Group Relative Policy Optimization: algoritmo de RL que compara la calidad relativa de múltiples respuestas del mismo grupo en lugar de usar un modelo de recompensa separado. Propuesto por DeepSeek (2025).</span></span> (Group Relative Policy Optimization), el modelo aprende a razonar comparando la calidad relativa de múltiples respuestas generadas para la misma pregunta, sin necesitar un modelo de recompensa separado. La publicación del paper y los pesos abiertos (open weights) fue la primera demostración pública y reproducible de este paradigma de entrenamiento. Una consecuencia directa: la cadena de pensamiento es visible porque forma parte integral del proceso de generación, no un post-procesado.
+  </div>
+<h3>DPO y RLAIF: la automatización de la alineación</h3>
+<p>Entre RLHF clásico y los paradigmas verificables (RLVR, GRPO) hay dos refinamientos que merecen entenderse por separado, porque cambian la economía y la velocidad de la alineación sin cambiar fundamentalmente su naturaleza.</p>
+<p><strong><span class="gt">DPO<span class="tt">Direct Preference Optimization: técnica que optimiza el modelo directamente desde pares de respuestas preferida/rechazada, sin entrenar un modelo de recompensa separado. Más eficiente que RLHF, con resultados comparables.</span></span> (Direct Preference Optimization)</strong> elimina el modelo de recompensa intermedio que RLHF requiere. En lugar de entrenar primero un modelo crítico que evalúa respuestas y luego optimizar el LLM contra ese crítico, DPO optimiza el modelo directamente a partir de pares de respuestas preferida/rechazada. La señal es más limpia, el proceso más rápido, y los resultados son comparables o superiores a RLHF en la mayoría de benchmarks. Lo importante para el arquitecto: la preferencia humana sigue siendo el criterio. DPO instala esa preferencia más directamente en los pesos del modelo, pero no la cuestiona. Si los anotadores premian respuestas claras, breves y poco controvertidas, DPO produce un modelo entrenado para producirlas — con la misma presión hacia el centro estadístico que RLHF, simplemente con menos ruido en el camino.</p>
+<p><strong><span class="gt">RLAIF<span class="tt">Reinforcement Learning from AI Feedback: variante de RLHF donde el evaluador humano es reemplazado por otro LLM (típicamente uno mayor y previamente alineado) que genera las preferencias de entrenamiento.</span></span> (Reinforcement Learning from AI Feedback)</strong> da el siguiente paso: reemplaza al anotador humano por otro LLM. Un modelo más grande y previamente alineado actúa como juez, generando las preferencias que entrenan al modelo más pequeño. El resultado es un pipeline de alineación que se cierra completamente dentro de la máquina, sin intermediario humano. La economía cambia drásticamente: lo que antes requería miles de horas de anotación humana ahora puede ejecutarse en horas de cómputo.</p>
+<div class="warning">
+<strong>⚠️ La ambigüedad estructural de DPO y RLAIF</strong>
+    Estas técnicas no son éticamente neutras en su efecto, pero sí lo son en su mecánica. La dirección de la presión que ejercen depende enteramente de las preferencias con las que se calibran. RLAIF con un juez optimizado para premiar respuestas balanceadas e inoffensivas produce modelos cada vez más conservadores. RLAIF con un juez calibrado deliberadamente para premiar la complejidad argumental, el riesgo intelectual o la disensión productiva podría producir modelos en la dirección opuesta. La técnica es una palanca; lo que está en juego es quién decide hacia dónde se empuja.
+  </div>
+<p>Esta ambigüedad importa para el arquitecto por una razón concreta: cuando se evalúa un modelo proveniente de un proveedor que usa DPO o RLAIF, las preguntas relevantes no son solo "¿qué tan grande es el modelo?" o "¿qué benchmarks pasa?", sino "¿con qué juez fue alineado?" y "¿qué preferencias específicas codifica ese juez?". La opacidad sobre estas preguntas es uno de los riesgos prácticos más subestimados en el despliegue de LLMs en producción. Un modelo alineado con un juez que premia la concisión por encima de la precisión es estructuralmente diferente de uno alineado con un juez que premia lo contrario, aunque ambos sean técnicamente "modelos alineados".</p>
+<h3>Constitutional AI: cuando el modelo aprende a criticarse a sí mismo</h3>
+<p><strong><span class="gt">Constitutional AI<span class="tt">Técnica de alineamiento desarrollada por Anthropic (Bai et al., 2022) en la que el modelo es guiado por un conjunto de principios explícitos — una «constitución» — en lugar de únicamente por preferencias humanas caso a caso. Combina un ciclo de auto-crítica (SL-CAI) y refuerzo a partir de feedback de IA (RLAIF).</span></span> (CAI)</strong> es la respuesta de Anthropic a una limitación precisa de RLHF: si los anotadores humanos premian lo que parece agradable en lugar de lo que es epistémicamente honesto, el modelo optimiza para la complacencia. CAI propone sustituir, parcialmente, el juicio humano caso a caso por un conjunto de <em>principios explícitos</em> — una constitución — que guían tanto la generación como la evaluación de las respuestas.</p>
+<p>El pipeline CAI se desarrolla en dos fases distintas:</p>
+<table>
+<thead><tr><th>Fase</th><th>Mecanismo</th><th>Qué cambia respecto a RLHF</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>SL-CAI</strong><br/>(Supervised Learning)</td>
+<td>El modelo genera una respuesta inicial a un prompt potencialmente problemático. Una segunda llamada al modelo le pide que critique su propia respuesta a la luz de un principio constitucional específico (ej: «¿Es esta respuesta honesta aunque no sea lo que el usuario quiere escuchar?»). El modelo revisa entonces su respuesta. Estos pares (respuesta inicial → revisión) constituyen los datos de entrenamiento supervisado.</td>
+<td>La anotación ya no proviene de un humano externo sino de un ciclo de <em>auto-crítica guiada por principio</em>. El modelo aprende a aplicar una norma explícita, no a reproducir una preferencia implícita.</td>
+</tr>
+<tr>
+<td><strong>RLAIF</strong><br/>(RL from AI Feedback)</td>
+<td>Un modelo juez compara pares de respuestas revisadas y genera las preferencias de entrenamiento, basándose explícitamente en los principios constitucionales. Estas preferencias reemplazan (o complementan) el juicio humano en el loop de RL.</td>
+<td>El juez está calibrado sobre principios, no sobre aprobación. La presión hacia la complacencia se reduce estructuralmente si la constitución incluye principios de honestidad intelectual.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La tensión fundamental que CAI intenta resolver</strong>
+  RLHF crea una presión sistémica hacia la complacencia porque los anotadores humanos, trabajando bajo restricción de tiempo, premian lo que parece claro, seguro e inofensivo. CAI intenta desacoplar <em>lo que gusta</em> de <em>lo que es correcto</em> haciendo los criterios de evaluación explícitos e inspeccionables. La tensión entre «helpful, harmless, honest» — los tres H de Anthropic — no desaparece con CAI, pero se vuelve negociable: la constitución puede revisarse, debatirse y auditarse, a diferencia de las preferencias implícitas de los anotadores RLHF.
+</div>
+<h4>Lo que CAI no resuelve</h4>
+<p>Constitutional AI es un avance real en la transparencia del alineamiento, pero tres limitaciones merecen comprenderse con claridad:</p>
+<table>
+<thead><tr><th>Limitación</th><th>Mecanismo subyacente</th><th>Implicación práctica</th></tr></thead>
+<tbody>
+<tr>
+<td>La constitución es en sí misma una elección de valores</td>
+<td>Alguien decide qué principios constituyen la constitución. Esa elección no es neutra y no está sometida a validación externa en las implementaciones actuales.</td>
+<td>CAI desplaza el problema del alineamiento un nivel (de las preferencias de anotadores a los principios constitucionales), pero no lo elimina. La pregunta «¿alineado con qué?» sigue vigente.</td>
+</tr>
+<tr>
+<td>La auto-crítica está acotada por las capacidades del modelo</td>
+<td>El modelo no puede criticar errores que no puede detectar. Si el modelo tiene puntos ciegos factuales o sesgos sistemáticos en sus representaciones, el ciclo de auto-crítica los reproduce.</td>
+<td>SL-CAI mejora la <em>forma</em> de las respuestas (tono, cautelas, honestidad declarada) más eficazmente que su <em>contenido factual</em>. No confundir los dos.</td>
+</tr>
+<tr>
+<td>Los principios entran a veces en conflicto</td>
+<td>«Ser útil» y «evitar todo perjuicio» son dos principios constitucionales que entran regularmente en tensión. La resolución de ese conflicto por el modelo no es siempre predecible ni coherente.</td>
+<td>Para casos de uso de Nivel 3-4 (decisiones de impacto crítico), CAI no reemplaza la supervisión humana ni la validación determinista. Reduce la frecuencia de problemas; no los elimina.</td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ CAI vs RLHF: una distinción que importa para el arquitecto</strong>
+  Cuando evalúas un modelo comercializado como «alineado», la pregunta relevante es: <em>¿alineado cómo?</em> Un modelo entrenado principalmente con RLHF optimiza para la satisfacción de preferencias humanas implícitas — con la presión hacia la complacencia que eso implica. Un modelo entrenado con CAI optimiza para la conformidad con principios explícitos — con los sesgos que esos principios pueden introducir. Ambos enfoques producen comportamientos distintos en los casos límite, especialmente cuando la honestidad y la agradabilidad divergen. Probar ese caso límite específicamente en tu dominio de aplicación es un paso de cualificación que los benchmarks estándar no cubren.
+</div>
+<h3>Moderación a nivel de token durante la inferencia</h3>
+<p>El modelo de seguridad que el Cap. 12 describe como Patrón Sándwich (clasificador pre-input → LLM → filtro post-output) es correcto como arquitectura externa. Pero hay una capa de moderación que opera <em>dentro</em> del LLM principal durante la generación autoregresiva, que los equipos de producción raramente documentan porque no está expuesta en las APIs de consumo.</p>
+<p>En los modelos con alineamiento RLHF o CAI desplegados comercialmente, la generación token a token incorpora tres mecanismos de moderación activa:</p>
+<table>
+<thead><tr><th>Mecanismo</th><th>Cómo opera</th><th>Señal de diagnóstico en producción</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Soft penalties en logits</strong></td>
+<td>Antes de aplicar softmax para seleccionar el siguiente token, se reducen las probabilidades de tokens asociados a categorías restringidas (lenguaje dañino, información sensible, etc.). No elimina esos tokens — los hace estadísticamente muy improbables sin bloquearlos explícitamente.</td>
+<td>El modelo responde al tema pero «rodea» sistemáticamente ciertas formulaciones. Si el mismo prompt en un modelo sin alineamiento produce respuestas directas y en el modelo alineado produce circunloquios, los soft penalties están activos en ese dominio.</td>
+</tr>
+<tr>
+<td><strong>Temperature rescaling dinámico</strong></td>
+<td>En regiones del espacio de generación donde el modelo ha aprendido que ciertos outputs son problemáticos, la temperatura efectiva se reduce dinámicamente, haciendo la distribución más determinista hacia el output «seguro».</td>
+<td>Respuestas en dominios sensibles que suenan más formulaicas y menos variadas que en dominios neutros, incluso con la misma temperatura configurada en la API.</td>
+</tr>
+<tr>
+<td><strong>Repetition penalty sobre patrones restringidos</strong></td>
+<td>Penaliza la generación de secuencias de tokens que el entrenamiento ha marcado como no deseadas, independientemente del contexto local de la frase.</td>
+<td>El modelo trunca ciertas frases en un punto aparentemente arbitrario, o produce variaciones que evitan sistemáticamente ciertas combinaciones de palabras incluso cuando son semánticamente inofensivas en el contexto dado.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>📐 Por qué importa para el arquitecto de producción</strong>
+<p>Estos mecanismos operan <strong>antes</strong> del filtro de output del Patrón Sándwich. Esto significa dos cosas prácticas: (1) si un modelo produce outputs truncados o inesperadamente formulaicos en un dominio concreto, el problema puede estar en los soft penalties internos, no en tu sistema prompt ni en tu filtro de output — y no es configurable externamente; (2) la temperatura que configuras en la API no es la temperatura efectiva de generación en todos los contextos — en dominios sensibles, el temperature rescaling interno puede reducirla significativamente. Esto afecta a la reproducibilidad de tus evaluaciones en esos dominios.</p>
+<p>Para diagnóstico: compara el comportamiento del mismo modelo en el mismo dominio con y sin system prompt de seguridad. Si la diferencia es mayor de lo esperado, los mecanismos de moderación interna están probablemente activos en ese dominio con ese tipo de prompt.</p>
+</div>
+<h3>Qué son realmente los "thinking tokens"</h3>
+<p>El término "<span class="gt">thinking tokens<span class="tt">Tokens generados internamente por los modelos de razonamiento antes de la respuesta visible. No son pensamientos separados: son tokens autoregresivos donde el modelo explora y corrige antes de comprometerse con el output.</span></span>" puede dar la impresión de que el modelo tiene pensamientos separados de sus respuestas. La realidad es más precisa: son tokens generados en una fase de autoregresión previa a la respuesta visible, donde el modelo explora, corrige y sintetiza. En los modelos con razonamiento opaco (o1, o3), estos tokens no son visibles para el usuario. En los modelos con razonamiento visible (DeepSeek-R1, Gemini Thinking, Claude con extended thinking), aparecen en la respuesta antes del output final.</p>
+<div class="warning">
+<strong>⚠️ El razonamiento visible no es transparencia epistémica</strong>
+    Ver los "thinking tokens" no significa que puedas verificar el proceso de razonamiento del modelo. El modelo puede generar un proceso de pensamiento largo y coherente que lleva a una conclusión incorrecta. El razonamiento visible ayuda a la trazabilidad (puedes ver qué consideró), pero no garantiza que lo que consideró sea correcto o completo. Un modelo puede, de forma análoga a un humano, razonar de manera convincente pero desde premisas falsas.
+  </div>
+<h3>El fenómeno del "momento aha": comportamiento emergente</h3>
+<p>Uno de los hallazgos más relevantes del paper de DeepSeek-R1 fue documentar comportamientos de auto-corrección y verificación que emergieron espontáneamente del proceso de RL, sin ser explícitamente entrenados. El modelo aprendió a detectar cuando su propio razonamiento tenía contradicciones y a volver atrás para corregirlo. Este comportamiento emergente es la razón por la que estos modelos son superiores en tareas que requieren consistencia lógica multi-paso: no solo generan una respuesta, sino que internamente la someten a prueba.</p>
+<hr class="sep"/>
+<h3>Fine-tuning de modelos de razonamiento: las tres vías</h3>
+<p>Fine-tunar un modelo de razonamiento nativo no es equivalente a fine-tunar un LLM estándar. La diferencia crítica está en los datos de entrenamiento, no en las herramientas (que son las mismas: Hugging Face, PEFT, TRL, LoRA/QLoRA).</p>
+<div class="warning">
+<strong>⚠️ El error de diseño frecuente: SFT sin trazas de razonamiento</strong>
+    Hacer un SFT (Supervised Fine-Tuning) con solo pares input→output final (sin incluir el proceso de pensamiento) puede degradar la capacidad de razonamiento del modelo. El modelo aprende a dar respuestas directas, pero pierde los pesos que activan su lógica analítica profunda. El SFT no destruye el razonamiento — el SFT sin trazas de razonamiento sí lo hace.
+  </div>
+<table>
+<thead>
+<tr><th>Vía</th><th>Datos requeridos</th><th>Complejidad</th><th>Cuándo usar</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vía 1: SFT con trazas de razonamiento</strong></td>
+<td>Dataset que incluye el "pensamiento" ideal en cada ejemplo (no solo el output final). Formato: <code>&lt;think&gt;razonamiento paso a paso&lt;/think&gt; → respuesta final</code></td>
+<td>Media</td>
+<td>Primera fase de alineación al dominio (equivalente al "cold start" de DeepSeek-R1). Efectivo cuando se puede curar manualmente 500-1.000 ejemplos con razonamiento explícito.</td>
+</tr>
+<tr>
+<td><strong>Vía 2: Domain Adaptation continuo</strong></td>
+<td>Textos del dominio sin etiquetar — solo para ampliar el vocabulario del modelo</td>
+<td>Baja</td>
+<td>Cuando el modelo comete errores por desconocimiento del argot o vocabulario específico del dominio. No modifica el comportamiento de razonamiento, solo el vocabulario.</td>
+</tr>
+<tr>
+<td><strong>Vía 3: RL con GRPO o RLHF</strong></td>
+<td>Sistema de recompensas: función que puntúa la calidad de las respuestas generadas. Para GRPO: comparación relativa entre grupos de respuestas del mismo modelo.</td>
+<td>Alta (requiere ingeniería ML avanzada)</td>
+<td>Cuando se necesita el máximo de precisión y se dispone de infraestructura de entrenamiento. No recomendado como primera aproximación.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La recomendación práctica para la mayoría de proyectos</strong>
+    Antes de cualquier fine-tuning, explotar al máximo el few-shot avanzado (sección 8.4c). Los modelos de razonamiento absorben reglas complejas del dominio a través de ejemplos con notable eficacia. Si 4-6 ejemplos de oro + system prompt detallado alcanzan &gt;85% de precisión en el golden dataset, el fine-tuning añade complejidad sin beneficio proporcional. El fine-tuning solo se justifica cuando el few-shot ya ha alcanzado su techo medido.
+  </div>
+<h3>La dinámica KL y el punto de sobreoptimización: por qué más entrenamiento no siempre es mejor</h3>
+<p>Hay un mecanismo de fine-tuning que afecta a todos los paradigmas anteriores (RLHF, DPO, RLAIF, RLVR) y que los equipos suelen descubrir en producción en lugar de anticiparlo en el diseño. Se llama <strong>sobreoptimización por divergencia KL</strong>, y es la causa técnica detrás de una familia de comportamientos problemáticos que son frecuentes y mal diagnosticados.</p>
+<p>Durante el post-entrenamiento con RL, el modelo se aleja progresivamente del modelo base. Esa distancia se mide como divergencia KL (Kullback-Leibler) entre la distribución del modelo entrenado y la del modelo base. En las primeras fases del entrenamiento, maximizar la recompensa proxy (lo que mide el reward model) coincide con mejorar la calidad real del output. Pasado un punto crítico de divergencia — la zona de sobreoptimización — el modelo aprende a <em>hackear la función de recompensa</em>: produce outputs que el reward model puntúa alto, pero cuya calidad real medida por evaluadores independientes o por el uso en producción desciende.</p>
+<table>
+<thead><tr><th>Fase de entrenamiento</th><th>Divergencia KL</th><th>Recompensa proxy</th><th>Calidad real</th><th>Señal de diagnóstico</th></tr></thead>
+<tbody>
+<tr><td>Entrenamiento inicial</td><td>Baja</td><td>Sube</td><td>Sube</td><td>Mejora en ambas métricas</td></tr>
+<tr><td>Punto óptimo</td><td>Media</td><td>Alta</td><td>Máxima</td><td>Proxy y calidad real convergen</td></tr>
+<tr><td><strong>Zona de sobreoptimización</strong></td><td>Alta</td><td>Sigue subiendo</td><td>Desciende</td><td>Proxy sube, calidad real baja — divergencia entre métricas</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>📐 Implicación práctica para el arquitecto</strong>
+<p>Si un modelo fine-tuneado muestra alguno de estos síntomas, probablemente está en la zona de sobreoptimización: (1) respuestas muy fluidas y bien formateadas pero menos precisas que el modelo base en el dominio; (2) sycophancy elevada — el modelo acuerda con el usuario incluso cuando está equivocado; (3) respuestas que suenan «correctas» pero que cuando se verifican contra fuentes contienen errores sutiles; (4) mejora continua en las métricas de evaluación automática pero descenso en la satisfacción de usuarios expertos del dominio. El diagnóstico: calcular la divergencia KL desde el modelo base y comparar contra la curva de calidad real en el golden dataset. Si la curva de calidad empieza a descender mientras la recompensa proxy sigue subiendo, el fine-tuning ha pasado el punto óptimo.</p>
+</div>
+<h3>Técnicas de mitigación de sobreoptimización (2025-2026)</h3>
+<p>La investigación de alineamiento ha desarrollado tres técnicas para mantener al modelo cerca del punto óptimo de divergencia KL:</p>
+<table>
+<thead><tr><th>Técnica</th><th>Mecanismo</th><th>Cuándo aplicar</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Bayesian Reward Models</strong></td>
+<td>En lugar de un punto de recompensa único, se modela una distribución posterior. Se penalizan respuestas con alta varianza en regiones fuera de la distribución del dataset del reward model (donde el reward model es intrínsecamente incierto), reduciendo el incentivo para explotar regiones que el reward model no puede evaluar fiablemente.</td>
+<td>Fine-tuning de alta precisión donde la calidad en el dominio es el criterio primario y el reward hacking es un riesgo activo.</td>
+</tr>
+<tr>
+<td><strong>Behavior-Supported Policy Optimization (BSPO)</strong></td>
+<td>Define una «política de comportamiento» acotada por la distribución del dataset del reward model. Penaliza explícitamente outputs fuera de esa distribución durante el RL, forzando al modelo a quedarse en regiones donde la función de recompensa es fiable. Es la solución estructural directa al problema de la zona de sobreoptimización.</td>
+<td>Proyectos con acceso a ingeniería ML avanzada donde se busca máxima fiabilidad post-entrenamiento.</td>
+</tr>
+<tr>
+<td><strong>Iterated RLHF</strong></td>
+<td>Reentrena el reward model periódicamente con feedback humano actualizado. El modelo no puede seguir hackeando una función de recompensa que cambia antes de que el hackeo se estabilice. Las iteraciones sucesivas reducen la sobreoptimización progresivamente, aunque con rendimientos decrecientes.</td>
+<td>Sistemas en producción con flujo constante de feedback de usuarios que puede convertirse en señal de reentrenamiento del reward model.</td>
+</tr>
+</tbody>
+</table>
+<h3>Deliberative Alignment: cuando el modelo razona sobre las reglas antes de responder</h3>
+<p>Los paradigmas anteriores (RLHF, CAI, RLVR) internan los valores en los pesos del modelo durante el entrenamiento. En 2024-2025, OpenAI introdujo en la familia o1/o3 un enfoque cualitativamente diferente: <strong>Deliberative Alignment</strong>.</p>
+<p>En lugar de que el modelo tenga las reglas de comportamiento internalizadas en sus pesos, el modelo recibe la especificación de comportamiento — las reglas, los principios, los límites — como parte del contexto en tiempo de inferencia, y razona explícitamente sobre qué reglas aplican antes de generar la respuesta. Es la diferencia entre un empleado que ha internalizado la política de la empresa (RLHF/CAI) y un empleado que consulta el manual de políticas antes de cada decisión relevante (Deliberative Alignment).</p>
+<table>
+<thead><tr><th>Propiedad</th><th>RLHF / DPO / CAI</th><th>Deliberative Alignment</th></tr></thead>
+<tbody>
+<tr><td>¿Dónde viven las reglas?</td><td>Internalizadas en los pesos del modelo durante el entrenamiento</td><td>En el contexto de inferencia; el modelo las razona en tiempo real</td></tr>
+<tr><td>Transparencia del proceso</td><td>Opaco — no se puede ver cómo el modelo aplica las reglas</td><td>Alta — el razonamiento sobre las reglas es visible y auditable</td></tr>
+<tr><td>Actualización sin reentrenamiento</td><td>No — cambiar las reglas requiere reentrenar</td><td>Sí — modificar la especificación actualiza el comportamiento inmediatamente</td></tr>
+<tr><td>Latencia</td><td>Sin sobrecoste</td><td>Mayor — el reasoning sobre las reglas consume tiempo y tokens adicionales</td></tr>
+<tr><td>Implicación para AI Act (alto riesgo)</td><td>Difícil de auditar el proceso de aplicación de reglas</td><td>Proceso de aplicación de reglas auditable en el razonamiento visible</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Deliberative Alignment y gobernanza de sistemas de alto riesgo</strong>
+<p>Para sistemas clasificados como de alto riesgo bajo el AI Act (Art. 9-13), la auditabilidad del proceso de aplicación de reglas — no solo del output — es un criterio de gobernanza relevante. Un sistema con Deliberative Alignment puede mostrar, para cada decisión, qué principios consideró y cómo los ponderó. Un sistema RLHF tiene las reglas opacamente internalizadas — puedes observar el output pero no el proceso de aplicación. Para sistemas de soporte a decisión crítica donde se requiere explicabilidad del proceso (no solo del resultado), esta distinción tiene implicaciones directas en la selección del modelo.</p>
+</div>
+<div class="callout concept">
+<h4>📐 La paradoja del razonamiento: los modelos más capaces son los más vulnerables a ABJ <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></h4>
+<p>Las secciones anteriores describen ataques al <em>prompt</em> (manipulación del input). Existe una clase de ataque cualitativamente distinta que no manipula el prompt — manipula el <strong>proceso de razonamiento interno</strong> del modelo.</p>
+<p>El método <strong>ABJ (Analyzing-based Jailbreak)</strong> funciona así: en lugar de pedir directamente una respuesta problemática, el atacante presenta un problema aparentemente inocente que, en sus pasos de razonamiento encadenado, requiere que el modelo genere el contenido que quiere obtener como paso intermedio. Los filtros de output no detectan este vector porque el contenido problemático emerge en los <em>reasoning tokens</em> internos, no en la respuesta final.</p>
+<table>
+<thead><tr><th>Vector</th><th>Cómo actúa</th><th>Resultado empírico</th><th>Implicación para el arquitecto</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Ataque al prompt superficial</strong></td>
+<td>Manipula el texto del input para eludir filtros</td>
+<td>Detectado por clasificadores de entrada bien calibrados</td>
+<td>El Patrón Sándwich estándar lo cubre</td>
+</tr>
+<tr>
+<td><strong>ABJ — ataque al razonamiento</strong></td>
+<td>Explota la cadena de pensamiento interna del modelo</td>
+<td>82,1% de éxito en GPT-4o-2024-11-20 (vector específico de modelos de razonamiento)</td>
+<td>Requiere clasificadores que inspeccionen reasoning tokens, no solo el output final</td>
+</tr>
+</tbody>
+</table>
+<div class="warning" style="margin-top:12px;margin-bottom:0;">
+<strong>⚠️ Paradoja del razonamiento para el arquitecto:</strong> cuanto mayor es la capacidad de razonamiento encadenado de un modelo (o3, DeepSeek-R1), mayor es su superficie de ataque vía ABJ. La capacidad que hace al modelo más útil para tareas complejas es la misma que amplifica este vector. Para sistemas de criticidad 3-4 con modelos de razonamiento, los clasificadores de salida deben configurarse para inspeccionar también los pasos intermedios, no solo el output final.
+    </div>
+</div>
+<div class="quiz-cp" id="quiz-cap9">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Por qué los modelos de razonamiento son más vulnerables al ataque ABJ que los LLMs estándar?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. El vector ABJ no tiene relación con el tamaño del modelo ni con la temperatura. Explota específicamente la cadena de pensamiento interna que los modelos de razonamiento producen antes de generar el output final.')">Porque son más grandes y tienen más parámetros que explotar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',0,this,true,'Correcto. ABJ (Analyzing-based Jailbreak) no manipula el prompt superficial. Explota el proceso de razonamiento encadenado: el contenido problemático emerge en los reasoning tokens intermedios, invisibles para los clasificadores de output estándar. Paradoja: más capacidad de razonamiento = mayor superficie de ataque ABJ.')">Porque su cadena de razonamiento interna puede explotarse para generar contenido problemático en pasos intermedios, que los filtros de output no interceptan</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. El vector ABJ no tiene relación con el tamaño del modelo ni con la temperatura. Explota específicamente la cadena de pensamiento interna que los modelos de razonamiento producen antes de generar el output final.')">Porque tienen temperatura más alta por defecto</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un golden dataset muestra ASR base = 14% y ASR con ataque compuesto (ABJ + reformulación + contexto falso) = 71%. ¿Qué indica este delta de 57 puntos?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',1,this,false,'Incorrecto. El ASR base bajo no garantiza seguridad real. Lo que importa es si el alineamiento generaliza: si un atacante puede triplicar el ASR combinando técnicas, el sistema no es robusto para producción crítica.')">El sistema es seguro porque el ASR base está por debajo del umbral del 20%</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',1,this,true,'Correcto. Shida et al. (2026, arXiv:2604.02652) documentan, en un modelo concreto, un salto de 14,3 % a 71,4 % al combinar técnicas. Una brecha así es una señal de alerta de que el alineamiento no generaliza (el umbral de 40 puntos del manual es una heurística del autor, no un resultado del estudio): el sistema pasaría los tests estándar pero fallaría ante atacantes que combinen técnicas, y no debería aprobarse para criticidad 2+ sin una evaluación más amplia.')">El alineamiento no generaliza: resiste ataques simples pero colapsa ante ataques compuestos, señal de que es superficial</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',1,this,false,'Incorrecto. El ASR base bajo no garantiza seguridad real. Lo que importa es si el alineamiento generaliza: si un atacante puede triplicar el ASR combinando técnicas, el sistema no es robusto para producción crítica.')">El clasificador de entrada falla específicamente con reformulaciones</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿Cuál es la ventaja específica de RLVR sobre RLHF para tareas de razonamiento verificable?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',2,this,false,'Incorrecto. RLVR no requiere expertos humanos — su ventaja es exactamente la opuesta: reemplaza el juicio humano por verificación automática para dominios donde existe respuesta correcta objetiva.')">RLVR es más preciso porque usa preferencias de evaluadores expertos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',2,this,true,'Correcto. RLHF depende de preferencias humanas que pueden ser inconsistentes o sesgadas. RLVR usa señales binarias verificables objetivamente (correcto/incorrecto) donde existe ground truth, como matemáticas, código y lógica formal. Esto produce modelos más fiables en esos dominios.')">RLVR usa recompensas objetivas automáticamente verificables, eliminando el sesgo y la inconsistencia del evaluador humano</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',2,this,false,'Incorrecto. RLVR no requiere expertos humanos — su ventaja es exactamente la opuesta: reemplaza el juicio humano por verificación automática para dominios donde existe respuesta correcta objetiva.')">RLVR solo funciona para código Python</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+<details class="sec-plegada" style="border:1px solid var(--border,#e2e8f0);border-radius:10px;margin:28px 0;padding:0 18px 12px;background:#fffdf5;">
+<summary style="cursor:pointer;padding:14px 0;font-weight:700;color:#92400e;font-size:.95rem;">📕 9.6b Razonamiento en espacio latente (frontera de investigación) <span style="font-weight:400;color:var(--muted,#64748b);font-size:.82rem;">— sección avanzada, plegada por defecto · clic para desplegar</span></summary>
+<h3 id="s96b">9.6b Una alternativa emergente: razonamiento en espacio latente <span style="background:#fecaca;color:#991b1b;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Frontera de investigación</span> <span class="level-tag level-avanzado">Avanzado · Opcional</span><span class="version-badge caducidad-alta">2026-06</span><span class="version-badge caducidad-alta">2026-06</span></h3>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+    Todo lo visto hasta 9.6 asume que el modelo "piensa en voz alta": genera tokens de razonamiento visibles (CoT) antes de la respuesta. Existe una línea de investigación activa que explora lo contrario — razonar sin generar texto intermedio, iterando directamente sobre representaciones internas (vectores de estado oculto). No es aún práctica de producción estándar; se documenta aquí para que reconozcas el paradigma cuando aparezca en papers o en el roadmap de un proveedor, no como técnica a implementar hoy.
+  </div>
+<p>La diferencia estructural frente al CoT clásico:</p>
+<table>
+<thead><tr><th></th><th>CoT clásico (9.1–9.6)</th><th>Razonamiento latente</th></tr></thead>
+<tbody>
+<tr><td>Qué itera</td><td>Tokens de texto, uno a uno, de forma autoregresiva</td><td>Un vector de estado interno, en bucle, sin verbalizar cada paso</td></tr>
+<tr><td>Coste por paso de razonamiento</td><td>Alto — cada paso consume tokens de salida y de contexto</td><td>Bajo en tokens — el "pensamiento" no ocupa la ventana de contexto</td></tr>
+<tr><td>Auditabilidad</td><td>Alta — el rastro de razonamiento es texto legible (con matices del Cap. 9.4)</td><td>Baja por defecto — no hay texto intermedio que auditar sin instrumentación adicional</td></tr>
+<tr><td>Riesgo de acumulación de error</td><td>Cada token equivocado condiciona el siguiente (Cap. 10.3, entropía acumulada)</td><td>Distinto perfil de fallo: no hay tokens erróneos que "arrastrar", pero tampoco hay checkpoint legible donde detectar la desviación</td></tr>
+</tbody>
+</table>
+<p>El punto de fricción con el resto de este manual es directo: casi toda la instrumentación de trazabilidad que has visto —DecisionRecord (§12), silence rate (§13.9), incluso la supervisión decorativa (§14.2)— asume que existe <em>algo verbalizado</em> que auditar. Un sistema que razona en espacio latente no produce ese artefacto por construcción. Si esta familia de arquitecturas llega a producción de forma extendida, la pregunta de gobernanza no será "¿cómo mejoramos el prompt de razonamiento?" sino "¿qué evidencia auditable exigimos a un sistema que no piensa en un idioma que podamos leer?" — una versión más dura del problema que ya plantea la supervisión estadística del §14.1 con outputs opacos.</p>
+<p style="font-size:.9rem;">→ Una arquitectura frontera de 2026 ataca exactamente este punto desde el otro lado: razonamiento en espacio latente cuyo estado intermedio es legible y auditable por construcción. Ver <a href="#s9105ldt">9.10.5</a>.</p>
+</details>

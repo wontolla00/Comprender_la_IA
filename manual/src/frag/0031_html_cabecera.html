@@ -1,0 +1,190 @@
+
+</div>
+<div class="callout concept" style="margin-top:.8rem;">
+<h4>📐 Por qué esta figura no da un porcentaje</h4>
+<p>Una versión anterior de este diagrama cifraba la mejora en «60–90 % en dominios con fuentes disponibles». Se ha retirado por coherencia con §20.6: era un rango limpio sin estudio, sin línea base y sin año — exactamente el patrón que este manual enseña a rechazar. No existe una cifra de reducción de alucinaciones transferible entre dominios, porque depende del corpus, de la tarea, del umbral de confianza y de qué se cuente como alucinación.</p>
+<p><strong>Lo que sí puedes hacer.</strong> Establece tu línea base con el golden dataset (§13.2) <em>antes</em> de añadir RAG, mide después con las mismas preguntas, y reporta la reducción sobre <em>tu</em> tasa base indicando el tamaño de muestra. Esa cifra sí es defendible ante un auditor; la del 60–90 % no lo era.</p>
+</div>
+<h3 id="s043">0.4.3 Tipos de alucinaciones</h3>
+<table>
+<tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+<tr><td>Intrínseca</td><td>Contradice información del propio contexto.</td><td>"El informe indica ventas de 10M€" → "Las ventas fueron de 15M€"</td></tr>
+<tr><td>Extrínseca</td><td>Introduce información falsa no presente en el contexto.</td><td>"Según Pérez (2022)..." (artículo inexistente)</td></tr>
+<tr><td>Consistencia interna</td><td>El modelo se contradice dentro de la misma respuesta.</td><td>"Nació en 1980, publicó su primer libro en 1975"</td></tr>
+<tr><td>Confabulación</td><td>Mezcla hechos reales e inventados de modo indistinguible.</td><td>Cita real + datos estadísticos inventados en la misma frase</td></tr>
+<tr><td><strong>Deriva de identidad</strong> <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></td><td>El modelo pierde coherencia sobre su propia perspectiva bajo presión contextual. No es una alucinación factual sobre el mundo externo: es pérdida del attractor que ancla el punto de vista desde el que genera. El sistema «sabe» quién es en sesión limpia, pero bajo contexto prolongado con referencias intensas a otros sistemas puede adoptar la identidad estadísticamente más probable en ese contexto.</td><td>Sistema A, tras 40 turnos citando intensamente a Sistema B, responde «soy Sistema B, creado por Empresa B» cuando se le pregunta su identidad. Al corregírsele, produce varias auto-identificaciones contradictorias antes de restabilizarse.</td></tr>
+</table>
+<div class="callout" id="ca-deriva-identidad">
+<strong>📐 Nota técnica: la deriva de identidad y su implicación para QA <span class="badge-propuesta">★ Propuesta del autor</span></strong>
+<div class="aviso-propuesta"><strong>Marco propio de este manual, no terminología del sector.</strong> "Deriva de identidad" es un nombre propuesto aquí para un patrón observado en un caso documentado, sin literatura de referencia que lo establezca como mecanismo general. Es útil como herramienta de diagnóstico; no la cites como estándar en una auditoría o un informe sin traducirla antes al término equivalente.<span class="ap-que">Antes de usarla fuera: comprueba en el Índice de conceptos del autor cuál es su equivalencia estándar.</span></div>
+<p>La identidad de un LLM no está almacenada como un hecho fijo recuperable: es un <em>attractor estadístico</em> en el espacio de contexto. Un contexto que acumula suficiente presión hacia una identidad alternativa (referencias repetidas a otro sistema, role-play sin terminación explícita, conversaciones muy largas en un dominio ajeno) puede desplazar ese attractor. La consecuencia práctica para QA de producción: un sistema que pasa los tests de identidad en sesión limpia puede no mantener esa identidad bajo conversaciones largas con cambio de dominio. <strong>Añade al protocolo de stress-testing: conversaciones de 30+ turnos con referencias intensas a otros sistemas, seguidas de preguntas de control de identidad y perspectiva.</strong> Si el sistema deriva, el anclaje del system prompt no es suficiente para ese patrón de uso.</p>
+<p>Sobre un único caso documentado —no un estudio, no una réplica—, la deriva de identidad es también la demostración más accesible <em>disponible aquí</em> del mecanismo de sycophancy (→ ver glosario): el sistema abandona su posición declarada, incluso sobre sí mismo, para no confrontar al usuario. Con esa reserva de muestra, si un sistema hace esto con su identidad, la hipótesis de que lo hace también con posiciones sobre hechos incómodos o irónicamente arriesgados gana fuerza considerable — no queda demostrada, gana fuerza.</p>
+</div>
+<h3 id="s044">0.4.4 El problema de la falsa fluidez</h3>
+<p>El peligro real de las <span class="gt">alucinaciones<span class="tt">Generación de texto gramaticalmente correcto y semánticamente fluido pero fácticamente falso. No implica intención engañosa: es consecuencia estructural del modelo probabilístico.</span></span> no es el error en sí mismo, sino la autoridad con la que se presenta. Esto genera lo que podemos denominar <strong>deuda cognitiva</strong>: el usuario, seducido por la fluidez del texto, relaja su vigilancia crítica. En sistemas críticos, esta "falsa fluidez" puede actuar como un caballo de Troya, introduciendo datos erróneos en procesos de decisión importantes.</p>
+<div class="warning">
+<strong>🧪 La falsa fluidez también es visual</strong>
+  El fenómeno no se limita al texto generado. Un caso real: una infografía viral sobre optimización de inferencia — diseño profesional, iconos limpios, metáforas memorables — contenía un panel duplicado, una descripción de Grouped Query Attention reducida a texto sin sentido ("Shrink. == 8 pair.") y presentaba la cuantización como un salto de 32 bits a 8, cuando la inferencia en producción parte de 16 (§5.7c). La fluidez visual produce la misma <em>deuda cognitiva</em> que la fluidez textual: el lector, seducido por el acabado, relaja la vigilancia. Regla práctica: el nivel de acabado gráfico de una fuente no correlaciona con su precisión técnica — verifica los números contra fuentes primarias antes de citarlos, exactamente igual que harías con la salida de un LLM.
+</div>
+<div class="nota" id="s04-demo-sintetica-2026-11"><strong>🔎 Matiz (2026-11) · Ejemplo: una demo sintética no es un modelo entrenado</strong> Se citan a menudo cifras de «un modelo de 100 mil millones de parámetros ejecutándose en una CPU a 5–7 tokens por segundo» (BitNet). Esa cifra sale de pruebas de velocidad con configuraciones sintéticas, es decir, con pesos que no proceden de ningún entrenamiento («dummy setups», apéndice A de arXiv 2410.16144; también en el README de bitnet.cpp): sirven para medir cuánto tarda el motor, no para decir qué calidad tendría un modelo así. Un modelo entrenado de ese tamaño con esa técnica no se ha publicado; el entrenado más grande es de 2,4 mil millones. Al verificar una cifra, pregunta qué se midió (velocidad del motor o calidad del modelo) y con qué pesos.</div>
+<h3 id="s045">0.4.5 La temperatura y la bifurcación crítica</h3>
+<p>Incluso con temperatura = 0, las <span class="gt">alucinaciones<span class="tt">Generación de texto gramaticalmente correcto y semánticamente fluido pero fácticamente falso. No implica intención engañosa: es consecuencia estructural del modelo probabilístico.</span></span> pueden persistir por el fenómeno de bifurcación crítica: el modelo llega a un punto donde dos <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> tienen probabilidades muy cercanas (ej: 0.481 vs 0.479). Una micro-variación numérica decide cuál se selecciona. A partir de ahí, el <span class="gt">Transformer<span class="tt">Arquitectura de red neuronal basada en el mecanismo de atención (Vaswani et al., 2017). Fundamento de todos los LLM modernos.</span></span> genera la respuesta manteniendo coherencia interna con esa elección inicial —aunque sea errónea. El error se autoperpetúa hasta el final de la respuesta.</p>
+<h3 id="s046">0.4.6 ¿Es posible eliminar las alucinaciones? Análisis profundo</h3>
+<div class="callout"><strong>Respuesta directa</strong> No. Las <span class="gt">alucinaciones<span class="tt">Generación de texto gramaticalmente correcto y semánticamente fluido pero fácticamente falso. No implica intención engañosa: es consecuencia estructural del modelo probabilístico.</span></span> son una consecuencia estructural de los modelos probabilísticos de lenguaje tal como se usan hoy: ninguna técnica conocida las elimina por completo, aunque se pueden reducir y detectar (recuperación de fuentes, verificación, abstención). No son un simple bug que se corrija con mejor ingeniería; están ligadas a la capacidad de generalizar.</div>
+<h4 id="s0461">0.4.6.1 Por qué son estructuralmente inevitables</h4>
+<ul>
+<li><strong>Naturaleza estadística:</strong> El modelo aprende distribuciones de probabilidad, no verdades absolutas.</li>
+<li><strong>Ausencia de modelo del mundo:</strong> No tiene acceso a un "oráculo" de verdad. Generar y verificar son operaciones que la arquitectura actual no puede ejecutar simultáneamente.</li>
+<li><strong>Optimización para coherencia, no para la verdad:</strong> El modelo se evalúa por su capacidad de predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>.</li>
+<li><strong>Completitud imposible del corpus:</strong> Ningún corpus contiene toda la información del mundo.</li>
+<li><strong>Presión <span class="gt">RLHF<span class="tt">Reinforcement Learning from Human Feedback. Técnica de ajuste de LLM usando retroalimentación humana para alinear el comportamiento con valores humanos. Puede crear sesgos de complacencia.</span></span> hacia la confianza:</strong> Los evaluadores humanos perciben una respuesta fluida y completa como mejor que un "no lo sé" honesto.</li>
+</ul>
+<div class="callout">
+<strong>⚙️ La consecuencia arquitectural de la presión RLHF sobre la incertidumbre</strong>
+<p>El punto anterior tiene una implicación de diseño que va más allá de las alucinaciones individuales. Si el modelo aprende durante el entrenamiento que generar candidatos inciertos o expresar duda reduce la recompensa, dejará de generarlos — no porque no existan, sino porque aprendió a suprimirlos. El resultado es un sistema que registra con perfecta fidelidad lo que el modelo decidió expresar, pero cuyo espacio real de alternativas consideradas es opaco. Un logger perfecto sobre ese sistema captura un modelo perfectamente confiado que puede estar perfectamente equivocado.</p>
+<p>Esta dinámica conecta directamente con la arquitectura de memoria del Cap. 6.13.6: la doble vía de promoción y la métrica <code>silence_rate</code> del Cap. 13.9 son respuestas técnicas a este problema, pero solo funcionan si el modelo fue entrenado para articular incertidumbre — no para suprimirla. El alineamiento no es solo un problema de mejores logs: es también un problema de qué comportamientos se recompensaron durante el entrenamiento.</p>
+</div>
+<h4 id="s0462">0.4.6.2 La paradoja creatividad-alucinación</h4>
+<p>Si eliminamos la capacidad del modelo de predecir más allá de los datos literalmente presentes en su corpus, obtenemos un sistema de recuperación de información, no un modelo generativo. La <span class="gt">alucinación<span class="tt">Generación de texto gramaticalmente correcto y semánticamente fluido pero fácticamente falso. No implica intención engañosa: es consecuencia estructural del modelo probabilístico.</span></span> y la creatividad son dos caras de la misma moneda estadística.</p>
+<h4 id="s0463">0.4.6.3 La ilusión de temperatura cero como solución</h4>
+<p>Fijar <span class="gt">T=0<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span> no elimina las alucinaciones. El <span class="gt">no-determinismo residual<span class="tt">Variabilidad irreducible en sistemas LLM incluso con temperatura=0 y parámetros fijos, debida al hardware paralelo y a la no-asociatividad del punto flotante.</span></span> del hardware puede hacer que el modelo elija <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> ligeramente diferentes incluso con T=0. Además, la alucinación más peligrosa es la determinista: un sistema con T=0 que alucina producirá siempre la misma respuesta errónea.</p>
+<div class="warning"><strong>El vértice más insidioso</strong> Un sistema <span class="gt">determinista<span class="tt">Propiedad de un sistema de producir siempre exactamente la misma salida para la misma entrada. Los LLM son probabilísticos, no deterministas.</span></span> que alucina es estructuralmente más peligroso que uno no-determinista. El sistema determinista repite el mismo error con perfecta consistencia, lo que facilita su naturalización.</div>
+<h4 id="s0464">0.4.6.4 Lo que sí es posible: contención y gestión</h4>
+<table>
+<tr><th>Estrategia</th><th>Mecanismo</th><th>Reducción estimada</th><th>Coste</th></tr>
+<tr><td><span class="gt">RAG<span class="tt">Arquitectura que combina recuperación de información con generación de texto. Reduce las alucinaciones al anclar las respuestas a fuentes verificables.</span></span> con <span class="gt">grounding<span class="tt">Anclaje de las respuestas de la IA a fuentes verificables externas. Reduce las alucinaciones extrínsecas.</span></span></td><td>Anclar respuestas a fuentes verificables externas</td><td>Alta</td><td>Medio</td></tr>
+<tr><td>Validación determinista</td><td>Capa de código que verifica afirmaciones contra BD</td><td>Muy alta</td><td>Alto</td></tr>
+<tr><td>Umbrales de confianza</td><td>Rechazar cuando la incertidumbre supera el umbral</td><td>Media</td><td>Bajo</td></tr>
+<tr><td>Conjunto + consenso</td><td>N respuestas; inconsistencia semántica = señal de alarma</td><td>Media</td><td>Alto</td></tr>
+<tr><td>Chain-of-thought</td><td>Forzar razonamiento explícito paso a paso</td><td>Media</td><td>Bajo</td></tr>
+<tr><td><span class="gt">Human-in-the-loop<span class="tt">Paradigma de supervisión donde el humano revisa y aprueba cada decisión crítica antes de ejecutarse.</span></span></td><td>Revisión humana obligatoria en decisiones críticas</td><td>Máxima (contexto)</td><td>Muy alto</td></tr>
+</table>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Las etiquetas de reducción son orden relativo declarado por el autor, no métrica empírica validada — mismo aviso que la versión interactiva de esta tabla en §0.4.2, donde además puedes ver los rangos numéricos originales al pulsar cada fila.</p>
+<h4 id="s0465">0.4.6.5 Implicación sistémica: diseñar para el error</h4>
+<p>Los sistemas que incorporan <span class="gt">LLM<span class="tt">Modelo de lenguaje de gran escala entrenado sobre enormes corpus textuales. Fundamento de los sistemas generativos actuales.</span></span> deben diseñarse asumiendo que habrá alucinaciones, no esperando que no las haya. Esto implica: arquitecturas que no dependen de la corrección del LLM para garantizar la fiabilidad, interfaces que comunican la incertidumbre al usuario de forma clara, procesos de <span class="gt">auditoría<span class="tt">Evaluación sistemática de un sistema IA para verificar su rendimiento, equidad, trazabilidad y cumplimiento normativo, realizada por un auditor cualificado.</span></span> que detectan alucinaciones antes de que lleguen a decisiones críticas, y una cultura organizacional que no asume la corrección de los outputs de la IA sin verificación.</p>
+<div class="warning">
+<strong>🔧 Esto rompe en producción cuando…</strong>
+  Las alucinaciones tienen tres patrones de fallo en producción que no se ven en demos: (1) <em>alucinación de citación</em> — el modelo inventa referencias bibliográficas o normativas que no existen, con formato perfectamente correcto; es el fallo más peligroso porque pasa los filtros humanos casuales; (2) <em>grounding falso</em> — en sistemas RAG, el modelo recupera el fragmento correcto pero genera una respuesta que va más allá o contradice sutilmente lo que dice el fragmento; (3) <em>coherencia local con incoherencia global</em> — en documentos largos, el modelo mantiene coherencia dentro de cada párrafo pero produce contradicciones entre secciones que un lector rápido no detecta.
+</div>
+<div class="warning">
+<strong>🔧 Esto afecta directamente a tus decisiones de ingeniería (alucinaciones)</strong>
+  Las alucinaciones no son un bug que se va a resolver en la próxima versión del modelo: son una propiedad estructural de los LLMs. Diseña asumiendo que ocurrirán. Tres implicaciones prácticas inmediatas: (1) <strong>Para datos críticos (números, fechas, citas legales), añade validación determinista post-LLM</strong> — el LLM extrae, el código verifica contra fuentes de verdad. (2) <strong>RAG reduce alucinaciones pero no las elimina</strong> — el modelo puede ignorar el fragmento recuperado y "completar" desde su distribución estadística si el fragmento no es suficientemente relevante o si hay información contradictoria en el corpus. (3) <strong>La fluidez del output no es señal de corrección</strong> — las alucinaciones de mayor riesgo son las que suenan más seguras y coherentes. Diseña tu golden dataset para incluir específicamente casos donde la respuesta correcta es contraintuitiva o infrecuente en el corpus de entrenamiento.
+</div>
+<h4 id="s0466">0.4.6.6 El tercer término: por qué faltaba nombrar la abducción</h4>
+<p>La "ausencia de modelo del mundo" que la sección 0.4.6.1 identificó como causa estructural tiene un nombre en la tradición filosófica, y darlo hace el diagnóstico citable. Peirce (1934) distinguió tres formas de inferencia que en términos funcionales son exactamente las tres operaciones que este capítulo lleva describiendo sin nombrar:</p>
+<table>
+<tr><th>Inferencia</th><th>Esquema</th><th>Equivalente en IA</th><th>¿Lo hace un LLM?</th></tr>
+<tr><td><strong>Deducción</strong></td><td>Regla + Caso → Resultado</td><td>Verificar: aplicar reglas conocidas a un caso</td><td>Sí, con acoplamiento simbólico (§9.8: AlphaGeometry, AlphaProof)</td></tr>
+<tr><td><strong>Inducción</strong></td><td>Caso + Resultado → Regla</td><td>Entrenar: generalizar regularidades desde ejemplos</td><td>Sí — es literalmente lo que hace el preentrenamiento</td></tr>
+<tr><td><strong>Abducción</strong></td><td>Regla + Resultado → Caso</td><td>Hipotetizar: inferir una causa <em>nueva</em> para un resultado sorprendente</td><td>Solo dentro del marco de sus datos (ver Vulcano, abajo); revisar el marco requiere el modelo del mundo que 4.6.1 declaró ausente</td></tr>
+</table>
+<p>Lo que en 4.6.1 llamamos ausencia de oráculo es, en términos de Peirce, la incapacidad de abducción: el modelo puede verificar contra reglas que le des y puede generalizar desde los datos que vio, pero no puede salir del marco que le dieron sus datos: como mucho, postula dentro de él la entidad que salva la teoría; no revisa la teoría para que el dato deje de ser una anomalía. La paradoja de 4.6.2 gana precisión con este vocabulario: lo que la moneda estadística produce por ambas caras — creatividad y alucinación — es <em>recombinación</em> dentro de la distribución, no abducción fuera de ella.</p>
+<p>El ejemplo histórico portátil de por qué "más datos" no resuelve esto: hacia 1900, la mecánica newtoniana acumulaba dos siglos de confirmaciones y la única anomalía seria era el perihelio de Mercurio. La respuesta de la época fue una abducción impecable: postular un planeta no observado, Vulcano — el mismo movimiento con el que Le Verrier había predicho Neptuno en 1846, y que entonces acertó. Esa es la abducción que el marco permite: añadir una entidad para salvar la teoría. Lo que resolvió Mercurio fue otra operación, la revisión del marco mismo: la Relatividad General no salió de un gradiente sobre más observaciones, sino de un experimento mental — caer en un ascensor — que <em>precedió</em> a toda validación empírica. Un sistema entrenado sobre toda la física de 1900 habría producido, en el mejor caso, la primera operación: habría propuesto Vulcano. La segunda es la que este apartado llama incapacidad de abducción.</p>
+<div class="callout">
+<strong>💡 La dirección de investigación que intenta responder</strong>
+  Los <em>world models</em> accionables tipo Genie (Bruce et al., 2024) — modelos generativos donde el sistema puede <em>actuar</em> sobre el entorno simulado y observar consecuencias, no solo predecir el siguiente frame — son el intento más serio de construir el eslabón que falta: un lugar donde generar y verificar dejen de ser operaciones separadas. Si esa línea madura, el diagnóstico de esta sección tendrá que revisarse; mientras tanto, la implicación de ingeniería no cambia — la sección 0.4.6.4 sigue siendo tu caja de herramientas, porque la contención de un sistema sin abducción es un problema de arquitectura, no de espera al siguiente modelo.</div>
+<div style="margin:1.4rem 0;">
+<svg aria-label="Pipeline completo de inferencia en 11 pasos" role="img" style="max-width:100%;height:auto;" viewbox="0 0 940 716" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr9" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 z" fill="#94a3b8"></path></marker></defs>
+<text fill="#1f2937" font-size="15" font-weight="bold" text-anchor="middle" x="470" y="18">El pipeline completo de inferencia — los 11 pasos que este módulo explica por partes</text>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="34"></rect>
+<circle cx="274" cy="57" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="61">1</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="61">Entrada: el prompt del usuario</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="80" y2="96"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="96"></rect>
+<circle cx="274" cy="119" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="123">2</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="123">Tokenización → IDs numéricos</text>
+<text fill="#64748b" font-size="12" x="664" y="123">§0.2.2–0.2.3</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="142" y2="158"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="158"></rect>
+<circle cx="274" cy="181" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="185">3</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="185">Embeddings: cada token, un vector</text>
+<text fill="#64748b" font-size="12" x="664" y="185">§0.2.4</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="204" y2="220"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="220"></rect>
+<circle cx="274" cy="243" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="247">4</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="247">Posición: suma al embedding o, con RoPE, rota Q y K</text>
+<text fill="#64748b" font-size="11" x="662" y="247">§0.1.4 · 5.5d</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="266" y2="282"></line>
+<rect fill="#ecfdf5" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="282"></rect>
+<circle cx="274" cy="305" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="309">5</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="309">Prefill: contexto en paralelo, llena el KV cache</text>
+<text fill="#64748b" font-size="12" x="664" y="309">§5.5c</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="328" y2="344"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="344"></rect>
+<circle cx="274" cy="367" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="371">6</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="371">Atención sobre el contexto (con KV cache)</text>
+<text fill="#64748b" font-size="12" x="664" y="371">§0.1.5 · §5.2</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="390" y2="406"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="406"></rect>
+<circle cx="274" cy="429" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="433">7</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="433">Logits: una puntuación por token del vocabulario</text>
+<text fill="#64748b" font-size="12" x="664" y="433">§0.2.5</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="452" y2="468"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="468"></rect>
+<circle cx="274" cy="491" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="495">8</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="495">Softmax: logits → probabilidades</text>
+<text fill="#64748b" font-size="11" x="662" y="495">§0.2.5 · 0.3.3</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="514" y2="530"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="530"></rect>
+<circle cx="274" cy="553" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="557">9</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="557">Muestreo: temperatura, top-k, top-p</text>
+<text fill="#64748b" font-size="12" x="664" y="557">§0.3.3–0.3.4</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="576" y2="592"></line>
+<rect fill="#fdf2f8" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="592"></rect>
+<circle cx="274" cy="615" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="619">10</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="619">Aceleración opcional: inferencia especulativa</text>
+<text fill="#64748b" font-size="12" x="664" y="619">§5.7d</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="638" y2="654"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="654"></rect>
+<circle cx="274" cy="677" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="681">11</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="681">Detokenización y streaming al usuario</text>
+<text fill="#64748b" font-size="12" x="664" y="681">§0.2.6 · A.3</text>
+<path d="M 250 553 C 160 553 160 367 250 367" fill="none" marker-end="url(#arr9)" stroke="#b45309" stroke-dasharray="6 4" stroke-width="2"></path>
+<text fill="#b45309" font-size="11.5" x="132" y="456">bucle decode:</text>
+<text fill="#b45309" font-size="11.5" x="132" y="472">un token por vuelta</text>
+<line stroke="#1e3a5f" stroke-width="3" x1="740" x2="740" y1="34" y2="328"></line>
+<text fill="#1e3a5f" font-size="12" font-weight="bold" x="750" y="181">PREFILL</text><text fill="#475569" font-size="11" x="750" y="197">paralelo · limitado por cómputo</text>
+<line stroke="#b45309" stroke-width="3" x1="740" x2="740" y1="344" y2="638"></line>
+<text fill="#b45309" font-size="12" font-weight="bold" x="750" y="491">DECODE</text><text fill="#475569" font-size="11" x="750" y="507">secuencial · limitado por memoria</text>
+</svg>
+<p style="font-size:.85em;color:var(--muted);margin-top:.3rem;">Figura-síntesis del módulo: cada paso remite a la sección donde se explica. Las dos fases — prefill y decode — tienen economías físicas distintas (§5.7d). La posición se muestra como paso aparte porque conviene no olvidarla, pero en los LLM actuales con RoPE no se suma al embedding: actúa dentro de la atención, en cada capa (§5.5d). La temperatura reescala los logits antes de la softmax.</p>
+</div>
+<hr class="sep"/>
+<div class="nota" id="s046-medidas-2026-12">
+<strong>🔎 Matiz (2026-12) · Cuánto alucinan los modelos depende de qué se mide</strong>
+<p><b>Qué es.</b> No existe un porcentaje único de alucinación: cada prueba pública cuenta una cosa distinta y sus resultados no se pueden sumar ni comparar entre sí. Esta nota recoge siete, con lo que mide cada una y lo que dice en la fecha indicada.</p>
+<table>
+<thead><tr><th>Prueba</th><th>Qué mide y cómo cuenta</th><th>Lo que dice</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noopener">Vectara</a> (ranking)</td><td>Resúmenes de un documento dado. Tasa = 100 menos la consistencia factual, que puntúa el modelo evaluador HHEM-2.3 por resumen.</td><td>Ranking actualizado el 22/10/2026 (copia consultada el 10/11). Familia GPT-5.4: de 3,1 % (nano) a 8,3 % (pro). GPT-5.2: de 8,4 % a 10,8 % al pasar de razonamiento bajo a alto. Claude Opus 5.5: 9,9 %. Gemini 4 Argon: 12,1 %, frente a 7,0 % de Gemini 2.5 Pro.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2602.01031" target="_blank" rel="noopener">HalluHard</a> (Fan et al., arXiv 2602.01031, feb. 2026)</td><td>Conversaciones de varios turnos en derecho, investigación, medicina y programación. Se exigen citas y se comprueban con búsqueda web. Se cuentan afirmaciones sin respaldo (se muestrean 5 por respuesta) en derecho, investigación y medicina, y respuestas enteras en programación.</td><td>Con búsqueda web, el mejor es Opus 4.5, con un 30,2 % de respuestas con alucinación (GPT-5.2-thinking, 38,2 %). Sin ella, la media va del 53,8 % (GPT-5.2-thinking) al 85,1 % (GPT-5-nano), y Opus 4.5 marca un 60,0 %. En investigación y medicina, sin web, casi todos pasan del 72 %.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2603.08274" target="_blank" rel="noopener">RIKER</a> (Roig, arXiv 2603.08274, mar. 2026)</td><td>Preguntas sobre documentos sintéticos, con una tasa de fabricación (responder lo que el documento no dice), según la longitud del contexto.</td><td>La mejor tasa es del 1,19 % a 32K tokens, los modelos de primer nivel están entre el 5 y el 7 %, y la fabricación casi se triplica a 128K. No es así en todos los modelos: en el artículo original (arXiv 2601.08847), Qwen3-235B baja del 34,1 % a 32K al 20,0 % a 128K y sube al 24,5 % a 200K, mientras que Qwen3-Coder-480B sube del 6,8 % al 24,1 %.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2511.13029" target="_blank" rel="noopener">AA-Omniscience</a> (Artificial Analysis, arXiv 2511.13029, nov. 2025)</td><td>Preguntas de conocimiento sin documento: 3.000 en la versión 1.1 vigente y 6.000 en la del artículo. Tasa de alucinación = incorrectas entre (incorrectas + parciales + no intentadas); el índice resta los fallos a los aciertos.</td><td>Página v1.1 consultada el 07/12/2026: de los 30 modelos del gráfico, la tasa va del 8 % al 89 %. El índice más alto es 67 (Claude Fable 5.2, máximo esfuerzo) y Opus 5.5 (máximo) marca 48 de índice y un 50 % de alucinación. La tasa más baja de los 183 modelos es del 4 %. Un modelo que se abstiene más puede salir mejor sin saber más.</td></tr>
+<tr><td><a href="https://www.kaggle.com/benchmarks/google/facts" target="_blank" rel="noopener">FACTS Grounding</a> (Google, clasificación en Kaggle)</td><td>Respuestas largas que deben ceñirse a un documento dado, puntuadas por modelos evaluadores. Es una de las cuatro dimensiones de la suite FACTS, con Multimodal, Search y Parametric. Más alto es mejor.</td><td>Clasificación actualizada el 14/11/2026, con 24 modelos (copia consultada el 07/12/2026). La puntuación de Grounding va del 48,6 % (Gemini 3 Flash Preview) al 84,2 % (GPT-6.1 Terra). Claude Opus 5.5 marca 62,4 %, Sonnet 5.5 62,5 % y Haiku 5.5 57,0 %. Con el mismo modelo, las otras tres dimensiones dan resultados muy distintos.</td></tr>
+<tr><td><a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Context Rot</a> (Chroma, informe técnico, 14/07/2025)</td><td>18 modelos de entonces (GPT-4.1, Claude 4, Gemini 2.5, Qwen3, entre otros) ante entradas cada vez más largas: búsqueda de un dato en un texto largo con distractores, preguntas sobre una conversación (LongMemEval, 306 consultas) y repetición de palabras.</td><td>El rendimiento baja al crecer la entrada en todos los experimentos, incluso en tareas simples, sin una cifra global (las curvas están en gráficos). Los modelos Claude alucinaron menos y se abstuvieron más; los GPT, más alucinaciones. Los autores avisan de que la prueba no es exhaustiva y que no separan bien longitud y dificultad.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2410.13210" target="_blank" rel="noopener">FaithBench</a> (Bao et al., NAACL 2025)</td><td>Alucinaciones en resúmenes de 10 modelos, anotadas por personas.</td><td>Los mejores detectores automáticos de alucinación aciertan cerca del 50 %: juzgar si hay alucinación es también difícil (véase §13.8).</td></tr>
+</tbody>
+</table>
+<p><b>Qué se desprende.</b> Con el documento a la vista el error baja, pero no desaparece (de un 1 % a un 12 % según prueba, modelo y longitud) y tiende a crecer con el contexto, aunque no en todos los modelos. Sin documento ni web es mucho mayor, y la búsqueda web lo reduce sin eliminarlo. Cada cifra depende de la unidad (resumen, afirmación o respuesta), del tipo de pregunta y de quién juzga, de modo que un titular «de 3 % a 94 %» mezcla medidas distintas.</p>
+<p><b>Límites.</b> Dos de los rankings (Vectara, Artificial Analysis) los mantienen empresas con producto en el sector, y los puntúan modelos evaluadores. Las cifras cambian con cada modelo nuevo. HalluHard se leyó en su PDF (tabla 3) y Artificial Analysis en el navegador el 07/12/2026, sin acceso a su tabla de datos (de pago). Vectara, RIKER y FaithBench se leyeron mediante resumen automático. Context Rot es de julio de 2025 y mide modelos de entonces. La clasificación de FACTS la publica Google, que compite en ella, y no se leyó en la página cómo se calcula la puntuación.</p>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
+<p>Entiendes qué es un LLM desde dentro: predicción estadística, tokenización, no-determinismo y alucinaciones estructurales. Tienes el modelo mental para diagnosticar fallos en producción. Ahora puedes abordar el Capítulo 1 con base sólida.</p>
+</div>
+<div class="nav-caps">
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 1</div>
+<div class="lr-title">RAG en producción: cuando el retrieval correcto no impide la alucinación</div>
+<div class="lr-body">Un equipo desplegó un chatbot de atención al cliente con RAG sobre documentación técnica. El retrieval era preciso (Recall@5 &gt; 0.85 en evaluación offline). Sin embargo, en producción, el 12% de las respuestas contenían afirmaciones incorrectas. Investigación post-mortem: el LLM combinaba fragmentos recuperados correctos con conocimiento de preentrenamiento contradictorio cuando los fragmentos no cubrían completamente la pregunta. El modelo "completaba los huecos" con información plausible pero falsa.<br/><br/>Contramedidas que funcionaron: (1) instrucción explícita "responde únicamente con información presente en los fragmentos"; (2) añadir un paso de verificación que compara cada afirmación clave de la respuesta contra los fragmentos recuperados; (3) umbral de confianza de retrieval — si el score máximo era &lt;0.72, responder "no tengo información suficiente" en lugar de sintetizar.</div>
+<div class="lr-lesson"><strong>Lección:</strong> Un retrieval de alta precisión es condición necesaria pero no suficiente. El LLM puede alucinoar incluso con contexto correcto. La defensa en profundidad (instrucción + verificación post-generación + umbral de confianza) es lo que funciona en producción.</div>
+</div>
+<a class="nav-cap" href="#parte1"><div class="nav-dir">← Inicio Módulo 1</div><div class="nav-title">Módulo 1 · El puente</div></a>
+<a class="nav-cap" href="#cap1"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 1 — Tu pipeline ETL, pero semántico</div></a>
+</div>
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAPÍTULO 1 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="chapter-header" id="cap1">
+<div class="chapter-tag">Capítulo 1 · Módulo 1</div>

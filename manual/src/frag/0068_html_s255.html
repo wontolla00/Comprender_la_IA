@@ -1,0 +1,79 @@
+<h2 id="s255">2.5.5 Cuándo sí: el test del punto de equilibrio <span class="badge-propuesta">★ Propuesta del autor</span></h2>
+<p>Las secciones anteriores explican por qué el formalismo pesado no se adoptó (§2.5.1), por qué los LLM lo volvieron innecesario en su forma original (§2.5.2), y qué costes trae un manifiesto que nadie mantiene (§2.5.3). Falta el lado positivo, y sin él el capítulo se lee como un alegato: <strong>hay casos donde el formalismo compartido gana con claridad</strong>, y conviene saber reconocerlos antes de descartarlo por reflejo.</p>
+<h3 id="s2551">2.5.5.1 La cadena automática, otra vez</h3>
+<p>El razonamiento que lleva a un proyecto de ontología suele tener esta forma:</p>
+<p style="text-align:center;font-family:var(--ff-mono);font-size:.86rem;margin:14px 0;">los datos son inconsistentes → necesitamos semántica<br/>→ necesitamos una ontología → necesitamos RDF</p>
+<p>Cada paso es defendible. La conclusión no se sigue. Y merece la pena detenerse en <em>por qué</em> no se sigue, porque es la misma figura que aparece en §5.5b (<em>«el modelo atiende peor al centro, luego rediseña el ensamblado»</em>), en §6.6b (<em>«el grafo plano pierde información, luego construye un formalismo más rico»</em>) y en §8.7b (<em>«el modelo razona mejor, luego borra tus instrucciones»</em>).</p>
+<p>En los cuatro casos se parte de una observación correcta y se salta a una arquitectura concreta sin pasar por la pregunta intermedia: <strong>¿qué capacidad concreta se vuelve posible, y quién la va a usar?</strong></p>
+<p>Y en el caso de la ontología hay un eslabón especialmente flojo. La inconsistencia de datos <em>casi nunca</em> es un problema de ontología. Suele venir de sistemas fuente duplicados, identificadores incompatibles, ausencia de propietario o definiciones locales sin control. Representar esos problemas como tripletas no los resuelve — los representa.</p>
+<h3 id="s2552">2.5.5.2 Desempaquetar antes de decidir</h3>
+<div class="callout concept">
+<h4>🧩 «Semántica» no es un paquete indivisible</h4>
+<p>El error operativo más caro de esta zona no es elegir mal el formalismo: es <strong>aprobar siete decisiones como si fueran una</strong>. Un requisito modesto — alinear cuatro identificadores entre dos sistemas — se convierte en una ontología corporativa, un almacén de tripletas, un entorno de inferencia, mapeos de origen, herramientas especializadas y una función de gobernanza nueva.</p>
+<p>Son decisiones separadas y cada una necesita su propia justificación:</p>
+<table>
+<thead><tr><th>Pieza</th><th>Qué aporta</th><th>Se puede tener sin…</th></tr></thead>
+<tbody>
+<tr><td><strong>Modelo de datos en grafo</strong></td><td>Representar información conectada</td><td>ontología, inferencia, almacén dedicado</td></tr>
+<tr><td><strong>Identificadores globales</strong></td><td>Nombrar un recurso sin compartir clave de base de datos</td><td>ontología formal</td></tr>
+<tr><td><strong>Vocabulario compartido</strong></td><td>Que dos partes usen el mismo término</td><td>lógica descriptiva</td></tr>
+<tr><td><strong>Validación de forma</strong></td><td>Comprobar que un dato cumple condiciones</td><td>razonador</td></tr>
+<tr><td><strong>Inferencia formal</strong></td><td>Derivar lo implícito de lo asertado</td><td>—</td></tr>
+<tr><td><strong>Procedencia</strong></td><td>De dónde salió cada afirmación</td><td>todo lo anterior</td></tr>
+<tr><td><strong>Gobernanza semántica</strong></td><td>Quién decide y aprueba los cambios</td><td>nada: es la que no se puede saltar</td></tr>
+</tbody>
+</table>
+<p>Se puede usar un grafo sin inferencia. Validar sin una ontología de dominio grande. Registrar procedencia sin un almacén especializado. La única fila que no admite atajo es la última, y es justamente la que no aparece en las demostraciones.</p>
+</div>
+<h3 id="s2553">2.5.5.3 Un identificador global no es una identidad estable</h3>
+<p>Conviene desarmar una confusión concreta porque aparece en casi todas las propuestas. Un identificador con alcance global — un URI, un IRI — resuelve <em>el nombrado</em>: dos sistemas independientes pueden referirse al mismo recurso sin compartir una clave.</p>
+<p>Lo que no resuelve es la identidad. Alguien tiene que decidir qué identifica exactamente, quién puede crear uno nuevo, si puede reasignarse, cómo se resuelven duplicados y qué pasa cuando la entidad representada cambia. <strong>El estándar aporta el mecanismo; la organización tiene que aportar la política.</strong> Un identificador global sin gestionar no es más fiable que una clave relacional sin gestionar — solo es más largo.</p>
+<h3 id="s2554">2.5.5.4 Las condiciones donde el formalismo compartido gana</h3>
+<p>Con eso desbrozado, los casos favorables se ven con nitidez. No son marginales: son reales y bien delimitados.</p>
+<table>
+<thead><tr><th>Condición</th><th>Por qué inclina la balanza</th></tr></thead>
+<tbody>
+<tr><td><strong>Intercambio entre organizaciones independientes</strong></td><td>El acuerdo tiene que existir fuera de cualquier aplicación, base de datos o proveedor. Es el caso más fuerte, y el único que no admite sustituto local</td></tr>
+<tr><td><strong>Un estándar ya reconocido por la contraparte</strong></td><td>Reguladores, comunidades científicas o consorcios sectoriales que ya usan el vocabulario. Evita negociación repetida</td></tr>
+<tr><td><strong>Muchas fuentes que evolucionan por separado</strong></td><td>El mapeo punto a punto entre <em>n</em> sistemas crece con <em>n²</em>. Un vocabulario común lo convierte en <em>n</em></td></tr>
+<tr><td><strong>Una conclusión derivada cambia una decisión real</strong></td><td>Una clasificación inferida que dispara un control de conformidad o altera una ruta de aprobación. Si nadie usa la conclusión, la inferencia es decorativa</td></tr>
+<tr><td><strong>El conocimiento debe sobrevivir a los sistemas</strong></td><td>Las aplicaciones se sustituyen y los proveedores cambian. Identidades, clasificaciones y procedencia pueden tener que durar más</td></tr>
+<tr><td><strong>Publicar o consumir datos enlazados <em>es</em> el requisito</strong></td><td>Entonces no es una opción de implementación entre varias: es la capacidad pedida</td></tr>
+</tbody>
+</table>
+<p>La tercera fila merece énfasis porque es el argumento cuantitativo que suele faltar en las críticas al formalismo. Con dos sistemas, un mapeo directo es más barato que un vocabulario compartido. Con ocho sistemas y tres socios externos, veintiocho mapeos bilaterales cuestan más que una ontología mediana — y hay que decirlo cuando se costea la alternativa simple, porque si no la comparación está trucada.</p>
+<div class="nota" id="s2554-plataformas-2026-11"><strong>🔎 Caso con fecha (2026-11, caduca rápido) · Cuatro «ontologías» de plataforma, y qué formalismo comparten</strong> En noviembre de 2026 coinciden cuatro ofertas que usan la palabra «ontología» para dar contexto a agentes. Ninguna es el formalismo compartido de esta sección: son capas de producto dentro de una plataforma. Estado a 16/11/2026, según la documentación de cada una.
+<ul>
+<li><strong>Databricks Genie Ontology</strong> (<a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener">disponible de forma general desde el 11/11/2026</a>): los agentes aprenden «fragmentos de ontología» a partir de paneles, consultas y cuadernos, y estos heredan los permisos del activo de origen. Las definiciones que deben ser exactas las modelan personas. El gestor que permitirá a los responsables promover lo aprendido a conocimiento autoritativo aún figura como «próximamente en beta».</li>
+<li><strong>Microsoft Fabric IQ</strong> (<a href="https://learn.microsoft.com/en-us/fabric/iq/ontology/overview" target="_blank" rel="noopener">ontología en vista previa</a>): guarda definiciones y su vínculo con los datos; se puede generar con un agente o importar desde RDF/OWL.</li>
+<li><strong>Palantir Foundry</strong> (<a href="https://palantir.com/docs/foundry/ontology/core-concepts/" target="_blank" rel="noopener">conceptos básicos</a>): tipos de objeto, de vínculo y de acción; las acciones son las operaciones controladas que modifican los objetos.</li>
+<li><strong>Neo4j Ontology Graph Specification</strong> (<a href="https://github.com/neo4j/ontology-graph-spec" target="_blank" rel="noopener">repositorio</a>): formato abierto en YAML/JSON con JSON Schema y licencia Apache 2.0. Sin versiones publicadas, y la cardinalidad aún no se aplica en la base de datos.</li>
+</ul>
+Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y el formato abierto de Neo4j. En los términos de la tabla de <a href="#s2555">§2.5.5.5</a>, el resto son modelos locales con vocabulario de ontología. Dos cautelas: todo sale de documentación y blogs de los propios proveedores (la cifra de precisión que publica Databricks, 91 %, procede de una prueba construida por el proveedor en un espacio de trabajo simulado), y ninguna fuente habla del coste de mantener la ontología al día. Y un enlace con <a href="#ca-puerta-promocion">§6.13.4</a>: Databricks usa el conocimiento aprendido antes de que nadie lo promueva (el blog no describe una aprobación humana previa), es decir, una puerta de promoción que llega después del uso.</div>
+<h3 id="s2555">2.5.5.5 El criterio, en una tabla</h3>
+<table>
+<thead><tr><th></th><th>Formalismo compartido</th><th>Modelo local (esquema, API, contrato, grafo de propiedades)</th></tr></thead>
+<tbody>
+<tr><td><strong>Consumidores</strong></td><td>Varios, independientes, <strong>comprometidos por nombre</strong></td><td>Uno, o varios bajo el mismo equipo</td></tr>
+<tr><td><strong>Frontera</strong></td><td>El significado cruza organización o proveedor</td><td>Todo ocurre dentro de un límite operativo</td></tr>
+<tr><td><strong>Esquema</strong></td><td>Evoluciona sin un dueño único</td><td>Controlado, con cambios planificados</td></tr>
+<tr><td><strong>Carga</strong></td><td>Intercambio, publicación, preservación</td><td>Transaccional: validar, escribir, recuperar</td></tr>
+<tr><td><strong>Inferencia</strong></td><td>Cambia una acción o un control</td><td>El código calcula lo mismo</td></tr>
+<tr><td><strong>Dueño de la evolución</strong></td><td><strong>Existe y está financiado</strong></td><td>El equipo de producto</td></tr>
+</tbody>
+</table>
+<div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚠ La fila que decide, y las dos trampas del test</strong>
+<p>Si no hay un dueño financiado de la evolución semántica, ninguna de las demás filas importa: el modelo compartido derivará como cualquier otro modelo empresarial, con el agravante de que sus fallos afectarán a más consumidores. Es la condición que hundió a la Web Semántica (§2.5.1) y no ha cambiado.</p>
+<p><strong>Primera trampa: la reutilización futura.</strong> «Otros equipos lo aprovecharán más adelante» es la justificación más común y la menos comprobable. Una respuesta útil nombra las aplicaciones, los equipos y los mapeos concretos que dejarán de mantenerse. Si no se pueden nombrar, el modelo es de una aplicación, no infraestructura.</p>
+<p><strong>Segunda trampa, y es la del propio test: costear un solo lado.</strong> Es fácil desglosar en tres categorías el coste del formalismo y despachar la alternativa con un «los demás modelos también tienen costes». Un punto de equilibrio con un solo platillo en la balanza no es un punto de equilibrio. La comparación honesta cuesta las dos opciones con el mismo detalle — incluido el <em>n²</em> de los mapeos bilaterales, que juega a favor del formalismo.</p>
+</div>
+<h3 id="s2556">2.5.5.6 Y lo que un test así no puede darte</h3>
+<p>Cualquier lista de este tipo — la de arriba incluida — es cualitativa y no tiene umbral. No hay un número de «síes» que decida. Aplicada sin cuidado, confirma la intuición de quien la aplica: quien llega convencido de que hace falta una ontología encontrará seis razones, y quien llega convencido de lo contrario encontrará otras seis.</p>
+<p>Dos correcciones la vuelven utilizable:</p>
+<ul>
+<li><strong>Exigir un contrafáctico nombrado</strong> en lugar de una lista de ventajas. No «mejoraría la interoperabilidad», sino «hoy el equipo X mantiene N mapeos y dejaría de mantener M de ellos».</li>
+<li><strong>Escribir los disparadores de revisión</strong> junto con la decisión, mientras se conoce el razonamiento. Qué tendría que ocurrir para reabrirla: un segundo consumidor, una contraparte externa, una conclusión derivada que altere un control, un salto de escala, la aparición de un dueño financiado. Una decisión de arquitectura sin disparadores es una lectura congelada más: envejece igual que la ontología que evitaba, y no hay forma de saber cuándo dejó de valer.</li>
+</ul>
+<p>Ese último punto convierte un veredicto en una condición comprobable, y es lo que separa un registro de decisión que se puede reevaluar de uno que hay que reconstruir por arqueología.</p>
+<p><em>Referencia cruzada: §2.5.1 (las cuatro causas del fracaso), §2.5.3 (los costes del manifiesto), §2.5.4 (cuándo declarar), §4.4 (catálogo y gobernanza de modelos), §6.6b (los límites del grafo plano y la sobrecorrección contraria), §8.7b (decisiones con procedencia y disparadores).</em></p>

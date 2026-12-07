@@ -1,0 +1,149 @@
+<h2 id="s115b" data-nivel="profundidad">11.5b Arquitectura de moderación de contenido: el pipeline en cascada</h2>
+<p>La moderación de contenido a escala es uno de los casos de uso de IA más comunes en producción y uno de los peor diseñados. El error más frecuente es asumir que la respuesta es siempre un LLM — cuando la mayoría de tareas de moderación son tareas de <strong>clasificación</strong>, no de generación, y existen herramientas específicas más adecuadas.</p>
+<h3>La distinción fundamental: clasificación vs comprensión contextual</h3>
+<table>
+<thead>
+<tr><th>Tipo de tarea</th><th>Herramienta correcta</th><th>Ejemplo</th><th>Latencia</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clasificación discreta con categorías fijas y bien definidas</strong></td>
+<td>Clasificador especializado (NSFW detector, BERT-family, heurísticas)</td>
+<td>Detectar desnudez explícita en imagen, detectar palabras prohibidas en lista negra</td>
+<td>&lt;20ms (sin GPU para muchos modelos)</td>
+</tr>
+<tr>
+<td><strong>Comprensión contextual del lenguaje</strong></td>
+<td>LLM (zero-shot o few-shot)</td>
+<td>Detectar grooming sutil, presión relacional, manipulación psicológica camuflada en lenguaje normal</td>
+<td>200-600ms</td>
+</tr>
+<tr>
+<td><strong>Análisis psicológico profundo de patrones</strong></td>
+<td>Modelo de razonamiento (asíncrono)</td>
+<td>Análisis de conversación completa para detectar tácticas de captación progresiva</td>
+<td>2-8s (cola asíncrona)</td>
+</tr>
+</tbody>
+</table>
+<div class="callout concept">
+<h4 id="ca-detector-nsfw">📐 Concepto del autor: El detector NSFW como clasificador especializado <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>Un <strong>detector NSFW</strong> (<em>Not Safe For Work</em>) es un modelo de clasificación de imágenes entrenado específicamente para detectar contenido visual explícito o inadecuado. A diferencia de un LLM multimodal, no intenta "comprender" la imagen — solo clasifica si pertenece a categorías predefinidas (desnudez, violencia, contenido adulto). Esta especificidad lo hace más rápido, más barato y más preciso en su dominio que cualquier modelo generativo.</p>
+<p>Modelos representativos: <strong>NudeNet</strong> (detector de desnudez segmentado, código abierto), <strong>Falconsai/nsfw_image_detection</strong> (HuggingFace), modelos basados en <strong>CLIP</strong> con embeddings de categorías NSFW. Todos funcionan en CPU para inferencia, sin GPU dedicada, con latencia &lt;50ms por imagen.</p>
+<div class="warning">
+<strong>⚠️ Anti-patrón crítico: usar un LLM para verificar imágenes</strong>
+      Llamar a un LLM multimodal (GPT-4o Vision, Claude, Gemini) para verificar si una foto de perfil contiene contenido explícito es entre 50x y 200x más caro y lento que usar un detector NSFW especializado, con precisión equivalente o inferior en su dominio específico. El LLM añade valor solo cuando se necesita comprensión contextual de la imagen (¿esta foto de perfil es adecuada para este tipo de plataforma?) — no para detección binaria de categorías visuales.
+    </div>
+</div>
+<h3>El pipeline en cascada: arquitectura recomendada</h3>
+<div class="pipeline">
+<div class="pipe-step">
+<span class="pi">🔍</span>
+<div class="pl">Capa 1: Clasificador</div>
+<div class="ps">Heurísticas + Detector NSFW<br/>&lt;20ms · sin GPU</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<span class="pi">🧠</span>
+<div class="pl">Capa 2: LLM few-shot</div>
+<div class="ps">Comprensión contextual<br/>200-600ms · GPU</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi">
+<span class="pi">⚖️</span>
+<div class="pl">Capa 3: Modelo razonamiento</div>
+<div class="ps">Cola asíncrona (solo naranjas)<br/>2-8s · GPU compartida</div>
+</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">
+<span class="pi">👤</span>
+<div class="pl">Capa 4: Humano</div>
+<div class="ps">Decisión final + etiquetado<br/>SLA &lt;2h</div>
+</div>
+</div>
+<h3>El principio del naranja por defecto</h3>
+<p>En cualquier sistema de moderación de contenido con consecuencias sobre los derechos del usuario, la posición correcta ante la incertidumbre es siempre la revisión humana, no la decisión automática. Este principio tiene consecuencias de diseño concretas:</p>
+<ul>
+<li>Bloqueo automático (<span style="color:var(--red)">🔴 Rojo</span>): solo cuando la confianza supera el 95% Y la categoría es absolutamente prohibida (contenido ilegal, material que causa daño irreversible en el tiempo que tarda en detectarse)</li>
+<li>Aprobación automática (<span style="color:var(--green)">🟢 Verde</span>): cuando el contenido es claramente conforme en todas las capas</li>
+<li>Revisión humana (<span style="color:var(--gold)">🟡 Naranja</span>): cualquier conflicto entre capas, cualquier confianza por debajo del umbral, cualquier lenguaje de dominio no reconocido</li>
+</ul>
+<div class="nota">
+<strong>📌 El problema circular del corpus inicial (phantom data problem)</strong>
+    Para entrenar un detector de comportamientos problemáticos específicos del dominio, se necesitan ejemplos etiquetados de esos comportamientos. Para tener esos ejemplos, hay que haber operado el sistema y haber identificado casos. Para identificar casos sin modelo, se necesitan señales — y sin modelo, las señales son incompletas. La solución no es "esperar a tener datos" sino diseñar desde el día 1 la infraestructura de logging que permita al equipo de moderación etiquetar manualmente cada caso sancionado. Este corpus acumulado es la base de datos de entrenamiento real. A partir de 500-1.000 casos etiquetados (habitualmente 6-9 meses de producción), el fine-tuning pasa a ser viable.
+  </div>
+<h3>Marco jurídico comparativo: sanciones por jurisdicción</h3>
+<p>La conformidad regulatoria no es una decisión única — es una decisión geográfica. Un sistema IA de moderación que procesa contenido sensible o que puede ser accedido por menores debe cumplir con marcos diferentes según los mercados en los que opera. Las sanciones son precisas y en ningún caso figurativas:</p>
+<table>
+<thead>
+<tr><th>Jurisdicción</th><th>Legislación aplicable</th><th>Obligación principal</th><th>Sanción máxima</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unión Europea</strong></td>
+<td>AI Act (UE 2024/1689) + DSA (UE 2022/2065) + Ley SREN (Francia, Ley n° 2024-449)</td>
+<td>Control de edad efectivo preservando el anonimato. Supervisión humana para sistemas de alto riesgo. Prohibición de almacenar datos de identidad por el proveedor del servicio.</td>
+<td><strong>10M€ o 2% del volumen mundial de ventas anuales</strong></td>
+</tr>
+<tr>
+<td><strong>Reino Unido</strong></td>
+<td>Online Safety Act 2023</td>
+<td>Verificación de edad "altamente efectiva" para todo contenido probablemente accesible por menores</td>
+<td><strong>£18M o 10% de la facturación anual global</strong></td>
+</tr>
+<tr>
+<td><strong>Estados Unidos</strong></td>
+<td>Patchwork legislativo estatal (Utah, Luisiana, California…). Varias leyes bloqueadas en sede judicial por conflicto con la Primera Enmienda.</td>
+<td>Apple y Google exigen ya por iniciativa propia verificación de terceros para apps clasificadas 18+. Aplicable globalmente a través de los stores.</td>
+<td>Sanciones civiles y penales variables por estado</td>
+</tr>
+</tbody>
+</table>
+<div class="nota">
+<strong>📌 Dato empírico decisivo sobre las declaraciones de edad</strong>
+    El 44% de los jóvenes de 11 a 18 años en Francia admiten mentir sobre su edad en plataformas digitales (estudios sectoriales 2024). Este dato elimina la opción de "age gate declarativo" como solución conforme: es legalmente insuficiente y empíricamente ineficaz. Las soluciones técnicas viables son servicios de verificación de terceros (Yoti, IDnow, Jumio) con estimación de edad facial o pruebas de conocimiento cero (ZKP), o la "Declared Age Range API" de Apple para aplicaciones móviles. El proceso de verificación bien diseñado no necesariamente reduce las tasas de conversión — estudios del sector iGaming muestran que una verificación móvil fluida puede mejorarlas.
+  </div>
+<div class="callout concept">
+<h4 id="ca-triangulo-tensiones">📐 Concepto del autor: El triángulo de tensiones en el diseño de sistemas de gobernanza IA <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
+<p>Todo sistema IA que opera en un dominio con requisitos regulatorios, privacidad de datos y usuario final navega un <strong>triángulo de tensiones estructural</strong>. Las tres dimensiones entran en conflicto permanente y las decisiones de diseño son siempre compromisos entre ellas, nunca soluciones que optimizan las tres a la vez:</p>
+<div class="comparativa">
+<div class="comp-lado a">
+<h4>Fricción del usuario</h4>
+<p>La reducción de fricción maximiza la tasa de conversión y la experiencia de uso. Pero las soluciones de menor fricción (declaración de edad, consentimiento implícito) son las de menor fiabilidad legal.</p>
+</div>
+<div class="comp-lado b">
+<h4>Privacidad</h4>
+<p>Las soluciones de mayor privacidad (anonymización fuerte, procesamiento local, datos efímeros) son las más difíciles de auditar y las que más dificultan la prueba de conformidad ante un regulador.</p>
+</div>
+<div class="comp-lado b">
+<h4>Conformidad regulatoria</h4>
+<p>Las soluciones de mayor conformidad (verificación de identidad robusta, logging completo, auditoría de decisiones IA) son las de mayor fricción y las que concentran más datos sensibles en un único punto.</p>
+</div>
+</div>
+<div class="warning">
+<strong>⚠️ Implicación de diseño: no existe la solución óptima, solo compromisos explícitos</strong>
+      El error más común en el diseño de sistemas de gobernanza IA es buscar una solución que optimice las tres dimensiones a la vez. No existe. La tarea del arquitecto es documentar explícitamente qué dimensión se prioriza, por qué, y qué riesgos se asumen en las otras dos. Esta documentación es la base del análisis de riesgo exigido por el AI Act para sistemas de alto riesgo.
+    </div>
+<div class="nota">
+<strong>📌 Ejemplo del triángulo en la verificación de edad</strong>
+<ul>
+<li><strong>Máxima conformidad:</strong> escaneo de documento de identidad (Jumio/Onfido) → alta fiabilidad legal, alta fricción, alta concentración de datos sensibles en el proveedor de verificación</li>
+<li><strong>Máxima privacidad:</strong> ZKP (prueba de conocimiento cero) → el verificador confirma "mayor de 18" sin acceder a los datos de identidad → conformidad legal moderada (aún en discusión regulatoria)</li>
+<li><strong>Mínima fricción:</strong> declaración de mayoría de edad → 0 datos, 0 fricción, 0 conformidad real (44% de los menores mienten)</li>
+</ul>
+</div>
+</div>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Puedes clasificar cualquier sistema de IA en su nivel de criticidad real, incluyendo el ajuste por escala. Conoces los requisitos mínimos de cada nivel y los casos reales que ilustran lo que ocurre cuando la clasificación falla. En tu próximo proyecto de IA, la primera conversación que liderarás no será sobre qué modelo usar: será sobre qué nivel de riesgo tiene el sistema y qué implica eso en la arquitectura.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap12"><div class="nav-dir">→ Siguiente</div>
+<div data-lab-ref="11"></div>
+<div class="nav-title">Cap. 12 · Arquitectura híbrida: el patrón sándwich en producción</div></a>
+</div>
+<!-- ═══ CAP 12 ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Una vez clasificado el nivel de riesgo, el Cap. 12 muestra el patrón de arquitectura que ese nivel exige: la arquitectura híbrida.</span></div>
+<div class="chapter-header c12" id="cap12">
+<div class="chapter-tag">Capítulo 12 · Módulo 3</div>

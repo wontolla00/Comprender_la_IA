@@ -1,0 +1,65 @@
+<h2 id="s151">15.1 Los tres ciclos de vida que hay que gestionar</h2>
+<div id="w-ciclos" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#0c4a6e,#075985,#0e7490);border-radius:14px;padding:24px 24px 20px;color:#fff;overflow:hidden;position:relative;">
+<div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(14,116,144,.3),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">⟳ Los tres ciclos de vida — Sistema RAG en producción</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.6);margin:0 0 18px;font-style:italic;">Tres ritmos asíncronos que deben coordinarse. Haz clic en cada ciclo para ver sus disparadores y puntos de sincronización.</p>
+<div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+<button class="cycle-tab" data-c="0" onclick="cycleShow(0)" style="background:rgba(14,116,144,.9);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;">📄 Ciclo del CORPUS</button>
+<button class="cycle-tab" data-c="1" onclick="cycleShow(1)" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:none;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;">🤖 Ciclo del MODELO</button>
+<button class="cycle-tab" data-c="2" onclick="cycleShow(2)" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:none;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;">🗂 Ciclo del ÍNDICE</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px;">
+<div class="cycle-node" data-c="0" onclick="cycleShow(0)" style="background:rgba(14,116,144,.8);border:2px solid #22d3ee;border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.2rem;">📄</div><div style="font-size:.72rem;font-weight:700;margin-top:4px;">CORPUS</div><div style="font-size:.62rem;color:rgba(255,255,255,.65);">días-semanas</div>
+</div>
+<div class="cycle-node" data-c="1" onclick="cycleShow(1)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.2rem;">🤖</div><div style="font-size:.72rem;font-weight:700;margin-top:4px;">MODELO</div><div style="font-size:.62rem;color:rgba(255,255,255,.55);">meses</div>
+</div>
+<div class="cycle-node" data-c="2" onclick="cycleShow(2)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.2rem;">🗂</div><div style="font-size:.72rem;font-weight:700;margin-top:4px;">ÍNDICE</div><div style="font-size:.62rem;color:rgba(255,255,255,.55);">horas-días</div>
+</div>
+</div>
+<div id="cycle-panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div class="cycle-content" id="cycle-c0">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+<div><div style="font-weight:700;font-size:.88rem;color:#22d3ee;margin-bottom:8px;">📄 Ciclo del Corpus — ritmo: días/semanas</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="background:rgba(14,116,144,.3);border-radius:6px;padding:7px 10px;"><strong>Disparadores:</strong> nuevos documentos, actualizaciones normativas, cambios de producto</div>
+<div style="background:rgba(14,116,144,.3);border-radius:6px;padding:7px 10px;"><strong>Acciones:</strong> ingesta → validación → chunking → re-embedding parcial</div>
+<div style="background:rgba(14,116,144,.3);border-radius:6px;padding:7px 10px;"><strong>Riesgo:</strong> corpus desactualizado silencioso — el sistema responde con información obsoleta sin señal de error</div>
+</div></div>
+<div><div style="font-weight:700;font-size:.82rem;color:#fbbf24;margin-bottom:8px;">⚠ Punto de sincronización con el índice</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Cada actualización del corpus requiere re-indexado parcial o total. Si el corpus y el índice se desincronuzan, el retrieval recupera fragmentos de versiones distintas del mismo documento.</p>
+<div style="background:rgba(220,38,38,.2);border:1px solid rgba(220,38,38,.4);border-radius:6px;padding:8px 10px;font-size:.78rem;"><strong>Antipatrón:</strong> actualizar el corpus sin invalidar los embeddings anteriores del mismo documento.</div></div>
+</div>
+</div>
+<div class="cycle-content" id="cycle-c1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+<div><div style="font-weight:700;font-size:.88rem;color:#a78bfa;margin-bottom:8px;">🤖 Ciclo del Modelo — ritmo: meses</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Disparadores:</strong> nueva versión del proveedor, degradación de calidad medida, cambio de dominio</div>
+<div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Riesgo principal:</strong> silent drift — el modelo del proveedor cambia sin aviso y el comportamiento en producción se degrada gradualmente</div>
+<div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Protocolo mínimo:</strong> anclar la versión del modelo en el código, monitorizar calidad con el golden dataset tras cada deployment</div>
+</div></div>
+<div><div style="font-weight:700;font-size:.82rem;color:#fbbf24;margin-bottom:8px;">⚠ Punto de sincronización con el corpus</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Un cambio de modelo embedding invalida potencialmente TODO el índice. Los embeddings del modelo anterior y el nuevo no son comparables en el mismo espacio vectorial.</p>
+<div style="background:rgba(220,38,38,.2);border:1px solid rgba(220,38,38,.4);border-radius:6px;padding:8px 10px;font-size:.78rem;"><strong>Regla:</strong> cambio de modelo embedding → re-indexado completo obligatorio antes de producción.</div></div>
+</div>
+</div>
+<div class="cycle-content" id="cycle-c2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+<div><div style="font-weight:700;font-size:.88rem;color:#34d399;margin-bottom:8px;">🗂 Ciclo del Índice — ritmo: horas/días</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="background:rgba(16,185,129,.2);border-radius:6px;padding:7px 10px;"><strong>Disparadores:</strong> actualización del corpus, degradación de latencia, cambio de modelo embedding</div>
+<div style="background:rgba(16,185,129,.2);border-radius:6px;padding:7px 10px;"><strong>Estrategias:</strong> índice blue/green (sin downtime), re-indexado incremental, snapshot + swap atómico</div>
+<div style="background:rgba(16,185,129,.2);border-radius:6px;padding:7px 10px;"><strong>Métricas clave:</strong> latencia p95, recall@k en golden queries, fragmentación del índice</div>
+</div></div>
+<div><div style="font-weight:700;font-size:.82rem;color:#fbbf24;margin-bottom:8px;">💡 Patrón blue/green para índices</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Mantener dos índices en paralelo: el activo (blue) en producción y el nuevo (green) en construcción. El swap es atómico — el tráfico se redirige en un solo cambio de puntero.</p>
+<div style="background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.3);border-radius:6px;padding:8px 10px;font-size:.78rem;"><strong>Ventaja:</strong> rollback instantáneo si el nuevo índice degrada la calidad — volver al blue es cambiar el puntero.</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>

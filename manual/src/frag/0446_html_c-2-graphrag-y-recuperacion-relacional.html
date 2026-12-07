@@ -1,0 +1,24 @@
+<h2>C.2 GraphRAG y recuperación relacional</h2>
+<table>
+<thead><tr><th>Recurso</th><th>Qué aporta</th><th>Cuándo usarlo</th><th>Límite / advertencia</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</strong> (Edge et al., Microsoft, 2024)</td>
+<td>Pipeline completo de extracción → grafo → community detection → query. El paper fundacional de GraphRAG en producción.</td>
+<td>Antes de implementar GraphRAG para entender los trade-offs reales de coste y latencia.</td>
+<td>Coste de extracción alto con LLMs de frontera. El repo oficial (microsoft/graphrag) tiene actualizaciones frecuentes.</td>
+</tr>
+<tr>
+<td><strong>Neo4j LLM Graph Builder / KuzuDB</strong></td>
+<td>Neo4j: grafo de producción con interfaz visual. KuzuDB: embebible sin servidor, ideal para prototipos y sistemas pequeños.</td>
+<td>Neo4j para producción con equipo dedicado. KuzuDB para POC o sistemas con corpus &lt; 1M nodos.</td>
+<td>Neo4j requiere expertise específico. KuzuDB es menos maduro para casos de alta concurrencia.</td>
+</tr>
+<tr>
+<td><strong>LlamaIndex PropertyGraphIndex</strong></td>
+<td>Abstracción de alto nivel para GraphRAG. Gestiona extracción, almacenamiento y query sobre grafos propios o Neo4j.</td>
+<td>Punto de entrada más rápido que el SDK de Microsoft GraphRAG. Buena documentación en español.</td>
+<td>Abstracción que puede ocultar comportamientos del grafo subyacente. Úsalo con comprensión de lo que hace internamente.</td>
+</tr>
+</tbody>
+</table>

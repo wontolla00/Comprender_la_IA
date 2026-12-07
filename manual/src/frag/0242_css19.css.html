@@ -1,0 +1,37 @@
+<style>
+#arb10{--bg:#0e1a2b;--card:#13253a;--line:#1e3350;--txt:#e8f0f8;--mut:#9fb3c8;
+ --ok:#4cc9f0;--bad:#ff5d5d;--der:#ff9e4a;--sin:#ffd166;
+ font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);
+ border:1px solid var(--line);border-radius:14px;padding:22px;max-width:1060px;margin:24px auto}
+#arb10 h3{margin:0 0 4px;font-size:1.15rem}
+#arb10 .sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
+#arb10 .ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px;font-size:.85rem}
+#arb10 .ctl label{display:flex;gap:6px;align-items:center}
+#arb10 input[type=range]{accent-color:var(--ok);width:130px}
+#arb10 .seg button{cursor:pointer;font:inherit;font-size:.82rem;color:var(--txt);
+ background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px}
+#arb10 .seg button.on{border-color:var(--ok);background:#123a4d}
+#arb10 select{font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+#arb10 .zona{min-height:190px;border:1px solid var(--line);border-radius:10px;
+ background:var(--card);padding:18px 12px;overflow-x:auto;margin-bottom:14px}
+#arb10 .fila{display:flex;align-items:center;gap:8px;justify-content:center}
+#arb10 .arr{color:var(--mut)}
+#arb10 .rama{display:flex;flex-direction:column;align-items:center}
+#arb10 .rama::before{content:'';width:1px;height:9px;background:#24466a}
+#arb10 .hijos{display:flex;gap:10px;justify-content:center}
+#arb10 .nodo{width:20px;height:20px;border-radius:50%;cursor:pointer;padding:0;
+ background:#2a4a6a;border:1px solid #3d6a9a}
+#arb10 .nodo:hover{border-color:var(--ok)}
+#arb10 .nodo.fallo{background:var(--bad);border-color:var(--bad)}
+#arb10 .nodo.derivado{background:var(--der);border-color:var(--der)}
+#arb10 .nodo.sint{background:var(--sin);border-color:var(--sin)}
+#arb10 .ley{font-size:.75rem;color:var(--mut);margin:0 0 12px}
+#arb10 .ley i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+#arb10 .res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+#arb10 .res div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.78rem;color:var(--mut)}
+#arb10 .res b{display:block;font-size:1rem;color:var(--txt)}
+#arb10 .vered{font-size:.9rem;border-left:3px solid var(--der);background:#16283f;
+ border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 10px}
+#arb10 .nota{font-size:.78rem;color:var(--mut);margin:0}
+@media(max-width:760px){#arb10 .res{grid-template-columns:1fr 1fr}}
+</style>

@@ -1,0 +1,82 @@
+<h2 id="s133c" data-nivel="profundidad">13.3c Dashboard de KPIs para sistemas de moderación en producción</h2>
+<p>Los sistemas de moderación IA en producción requieren un conjunto de métricas específico que va más allá de las métricas de evaluación offline (Faithfulness, Context Recall, Hit Rate). Las métricas offline miden si el sistema funciona bien en el golden dataset. Las métricas de producción miden si el sistema funciona bien en el problema real.</p>
+<div class="warning">
+<strong>⚠️ La métrica insuficiente más frecuente</strong>
+    Monitorizar solo la "tasa de detección" o el "número de contenidos bloqueados" da una imagen falsa del sistema. Un sistema que bloquea todo tiene tasa de detección perfecta y destruye la comunidad. Un sistema que aprueba todo tiene tasa de falsos negativos perfecta y no protege a nadie. Las métricas útiles miden ambas dirección y la salud del sistema como un todo.
+  </div>
+<table>
+<thead>
+<tr><th>Métrica</th><th>Qué mide</th><th>Umbral de alerta</th><th>Acción si se activa</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retención del perfil más vulnerable a J30</strong></td>
+<td>Termómetro de salud global del sistema. El segmento de usuario con menor tolerancia a los fallos del sistema lo abandona silenciosamente.</td>
+<td>Caída &gt;10% en 2 semanas</td>
+<td>Auditoría completa: ¿falsos positivos que censuran su contenido? ¿Falsos negativos que permiten el acoso? ¿Fricción asimétrica en la UX?</td>
+</tr>
+<tr>
+<td><strong>Tasa de falsos positivos</strong></td>
+<td>% de contenido legítimo incorrectamente bloqueado. Mide el coste en experiencia de usuario de la moderación.</td>
+<td>&gt;5% de las decisiones naranja</td>
+<td>Revisar el system prompt, añadir ejemplos few-shot de casos legítimos mal clasificados</td>
+</tr>
+<tr>
+<td><strong>Tasa de falsos negativos</strong></td>
+<td>% de contenido problemático no detectado (estimado desde los signalements de usuarios). Mide la cobertura real del sistema.</td>
+<td>&gt;2% de los casos signalados por usuarios</td>
+<td>Ajustar umbrales Capa 1, revisar ejemplos few-shot de comportamientos problemáticos</td>
+</tr>
+<tr>
+<td><strong>Volumen y tiempo de resolución de apelaciones</strong></td>
+<td>Carga sobre el equipo de moderación humano + eficiencia del proceso de contestación (Engagement 09).</td>
+<td>&gt;10 apelaciones/día o tiempo medio &gt;48h</td>
+<td>Contratar moderador part-time, revisar los criterios que generan demasiados naranjas</td>
+</tr>
+<tr>
+<td><strong>Tiempo medio de respuesta a alertas de detección de estrés</strong></td>
+<td>Eficiencia del flujo de gestión de crisis. KPI crítico de seguridad: mide cuánto tarda la primera intervención humana.</td>
+<td>&gt;30 min entre alerta y primera acción</td>
+<td>Revisar la priorización de tickets, añadir notificaciones en tiempo real al panel del moderador</td>
+</tr>
+<tr>
+<td><strong>Tasa de reincidencia</strong></td>
+<td>% de usuarios sancionados que vuelven a infringir las normas en los 30 días siguientes. Mide la efectividad a largo plazo de las sanciones — no solo la detección inicial.</td>
+<td>&gt;20%</td>
+<td>Revisar la gradación de sanciones (aviso → suspensión temporal → ban permanente). Una tasa alta indica que las sanciones son insuficientemente disuasorias.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La métrica que conecta el sistema IA con el negocio</strong>
+    De todas las métricas anteriores, la tasa de reincidencia es la más importante para el aprendizaje del sistema a largo plazo: los casos de reincidencia son los más ricos para el corpus de etiquetado futuro. Un usuario que evade la primera detección y reincide aporta información sobre las técnicas de evasión — que son exactamente lo que el sistema necesita aprender. El moderador humano que etiqueta un caso de reincidencia produce valor de entrenamiento doble: documenta la técnica de evasión <em>y</em> la respuesta correcta.
+  </div>
+<h3>La relación entre métricas offline y métricas de producción</h3>
+<p>Es crítico entender que estas métricas de producción no sustituyen a las métricas offline del golden dataset — son complementarias y miden cosas distintas:</p>
+<table>
+<thead>
+<tr><th>Dimensión</th><th>Métricas offline (golden dataset)</th><th>Métricas de producción</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>¿Qué miden?</strong></td>
+<td>Si el sistema funciona correctamente en los casos que anticipamos</td>
+<td>Si el sistema funciona correctamente en el problema real, incluyendo los casos que no anticipamos</td>
+</tr>
+<tr>
+<td><strong>Frecuencia de evaluación</strong></td>
+<td>Antes de cada despliegue</td>
+<td>Continua (dashboard en tiempo real)</td>
+</tr>
+<tr>
+<td><strong>Riesgo si solo se miran estas</strong></td>
+<td>El sistema pasa todos los tests y falla en producción por casos no representados en el golden dataset</td>
+<td>El sistema parece estable en producción pero tiene un sesgo sistemático invisible sin el análisis offline</td>
+</tr>
+<tr>
+<td><strong>Ejemplo de fallo invisible</strong></td>
+<td>Faithfulness 0,92 sobre preguntas factuales que no incluyen preguntas que el sistema debe rechazar</td>
+<td>Tasa de falsos positivos baja en promedio pero concentrada en un perfil de usuario específico (sistemáticamente afectado)</td>
+</tr>
+</tbody>
+</table>

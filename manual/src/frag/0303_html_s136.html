@@ -1,0 +1,15 @@
+<h2 id="s136">13.6 Monitorización en producción: el dashboard mínimo</h2>
+<table>
+<thead><tr><th>Métrica</th><th>Frecuencia</th><th>Umbral de alerta</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td>Faithfulness sobre muestra de producción</td><td>Diaria (automática)</td><td>Caída &gt; 5 puntos vs. baseline</td><td>Revisar si el corpus fue actualizado incorrectamente. Revisar el prompt.</td></tr>
+<tr><td>Hit Rate@5 sobre golden dataset</td><td>Semanal (automática)</td><td>&lt; 0.80</td><td>El retrieval se ha degradado. Revisar si el modelo de embedding cambió de versión.</td></tr>
+<tr><td>Tasa de "no tengo información"</td><td>Diaria</td><td>Subida &gt; 20% vs. baseline</td><td>Posible desactualización del corpus o nueva área de preguntas no cubierta.</td></tr>
+<tr><td>Feedback negativo de usuarios</td><td>Tiempo real</td><td>Clúster de &gt; 5 negativas sobre el mismo tipo de pregunta</td><td>Investigar ese tipo de pregunta. Añadir al golden dataset. Priorizar corrección.</td></tr>
+<tr><td>Latencia P95 del pipeline completo</td><td>Tiempo real</td><td>&gt; 2× latencia baseline</td><td>Posible degradación de infra o cambio en tamaño de contexto. Revisar logs.</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ El error de "probamos en el lanzamiento"</strong>
+    Los sistemas de IA se degradan gradualmente: el corpus se desactualiza, el modelo de embedding se actualiza a una versión diferente, las preguntas de los usuarios evolucionan. La calidad de lanzamiento no predice la calidad en 6 meses. Sin monitorización continua, la degradación es invisible hasta que alguien se queja.
+  </div>

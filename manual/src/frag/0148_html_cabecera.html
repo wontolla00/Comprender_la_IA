@@ -1,0 +1,22 @@
+
+<p class="tit">¿Cuánto pesa el índice de tu corpus?</p>
+<p class="sub">Cambia los datos y mira cómo se reparte el tamaño entre las precisiones. Los valores iniciales son ilustrativos, no medidos.</p>
+<div class="pre">
+<button type="button" id="cal64P1">Caso del §6.4 (10 M de vectores, 768-d)</button>
+<button type="button" id="cal64P2">Corpus masivo (200 M de chunks, 1024-d)</button>
+</div>
+<div class="grid">
+<label>Documentos<input type="number" id="cal64Doc" min="1" step="1" value="5000000"></label>
+<label>Chunks por documento<input type="number" id="cal64Cpd" min="1" step="1" value="20"></label>
+<label>Dimensión del vector<select id="cal64Dim"><option>128</option><option>256</option><option>384</option><option>512</option><option>768</option><option selected>1024</option><option>1536</option><option>3072</option></select></label>
+<label>Sobrecarga del índice (×)<input type="number" id="cal64Ovh" min="1" step="0.1" value="1"></label>
+<label>Réplicas<input type="number" id="cal64Rep" min="1" step="1" value="1"></label>
+<label>RAM disponible (GB)<input type="number" id="cal64Ram" min="1" step="1" value="256"></label>
+</div>
+<p class="der" id="cal64Der"></p>
+<div class="err" id="cal64Err" role="alert"></div>
+<table>
+<thead><tr><th>Precisión</th><th>Bytes por vector</th><th>Tamaño total</th><th>Frente a float32</th><th>¿Cabe en RAM?</th><th style="width:22%">Proporción</th></tr></thead>
+<tbody id="cal64Body"></tbody>
+</table>
+<p class="fic">Qué no cuenta: la pérdida de recall al comprimir (mídela con tu golden dataset), el grafo y los metadatos reales de tu motor (por eso la sobrecarga es un dato que tú aportas) y los datos de los propios documentos. Truncar la dimensión solo es seguro con embeddings entrenados para ello (Matryoshka). Una práctica habitual es buscar con la versión comprimida y reordenar los candidatos con los vectores completos.</p>

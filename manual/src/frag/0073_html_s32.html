@@ -1,0 +1,32 @@
+<h2 id="s32">3.2 Las cuatro dimensiones de calidad en IA</h2>
+<p>El marco más operativo para pensar en la calidad de sistemas IA organiza la evaluación en cuatro dimensiones. Son el equivalente a tus dimensiones clásicas de calidad del dato (completitud, consistencia, unicidad, validez), pero adaptadas al output generado.</p>
+<table>
+<thead><tr><th>Dimensión</th><th>Pregunta que responde</th><th>Equivalente en datos</th><th>Cómo medirla</th></tr></thead>
+<tbody>
+<tr>
+<td>Fidelidad (Faithfulness)</td>
+<td>¿La respuesta se basa en los documentos fuente o inventa?</td>
+<td>Integridad referencial</td>
+<td>Comprueba si cada afirmación tiene soporte en el contexto recuperado</td>
+</tr>
+<tr>
+<td>Completitud</td>
+<td>¿La respuesta cubre todos los aspectos relevantes de la pregunta?</td>
+<td>Completitud de registros</td>
+<td>Compara con respuestas de referencia (golden dataset)</td>
+</tr>
+<tr>
+<td>Robustez</td>
+<td>¿El sistema funciona igual para preguntas formuladas de forma diferente?</td>
+<td>Consistencia</td>
+<td>Parafrasea las mismas preguntas y compara respuestas</td>
+</tr>
+<tr>
+<td>Equidad</td>
+<td>¿El sistema funciona igual para todos los grupos de usuarios?</td>
+<td>No tiene equivalente directo</td>
+<td>Compara calidad por segmentos: idioma, perfil, tipo de pregunta</td>
+</tr>
+</tbody>
+</table>
+<div class="nota" id="s32-obsoleta-2026-11"><strong>🔎 Matiz (2026-11) · «Fundamentado» no es «vigente»</strong> La fidelidad mide si la respuesta se apoya en lo recuperado, no si lo recuperado sigue siendo lo vigente. Una respuesta puede ser perfectamente fiel a una revisión antigua de un documento, o a una presentación en lugar del sistema de referencia, y fallar igualmente. Conviene no mezclarlo con la alucinación: la causa y el remedio son otros. La alucinación se corrige con mejor recuperación o generación; el error por fuente caducada o no autoritativa, con fuentes versionadas y una marca de «obsoleta» que no obliga a dar la afirmación por falsa. Estados útiles para distinguirlos: respaldada, obsoleta, alucinada, no verificada (<a href="#s6137">§6.13.7</a>).</div>

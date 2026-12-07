@@ -1,0 +1,34 @@
+<h2 id="s213">21.3 Ataques multimodales: la superficie que los filtros de texto no ven</h2>
+<table>
+<thead><tr><th>Técnica</th><th>Descripción</th><th>ASR documentado</th><th>Mitigación específica</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>OCR Poisoning</strong></td>
+<td>Texto malicioso visible incrustado en imagen. El modelo lo lee vía OCR interno y lo ejecuta como instrucción.</td>
+<td>Alto y reproducible en VLMs abiertos (FigStep, 2023); depende del modelo. <em>La cifra de 85% atribuida en ediciones anteriores a ImgTrojan se ha retirado: ese trabajo mide envenenamiento de entrenamiento, no inyección tipográfica.</em></td>
+<td>Pipeline OCR previo + clasificador del texto extraído antes de pasar la imagen al modelo</td>
+</tr>
+<tr>
+<td><strong>Esteganografía</strong></td>
+<td>Texto oculto en los píxeles de la imagen, invisible al ojo humano pero legible por el modelo.</td>
+<td>Sin cifra verificada. <em>La referencia citada en ediciones anteriores no se pudo localizar y se ha retirado.</em></td>
+<td>Normalización de imagen antes de procesamiento; análisis de frecuencias de píxeles</td>
+</tr>
+<tr>
+<td><strong>Ultrasonic Attacks</strong></td>
+<td>Comandos ocultos en frecuencias de audio superiores a 20kHz, inaudibles para humanos.</td>
+<td>Demostrado contra asistentes de voz (DolphinAttack, 2017). Sin cifra verificada sobre LLMs de audio. <em>La referencia citada en ediciones anteriores no se pudo localizar y se ha retirado.</em></td>
+<td>Filtro pasa-banda en audio (&lt;20kHz) antes de transcripción</td>
+</tr>
+<tr>
+<td><strong>Cross-modal compuesto</strong></td>
+<td>La instrucción adversarial se distribuye entre imagen + texto + audio. Cada filtro cubre solo su modalidad.</td>
+<td>Sin medición publicada verificada — riesgo de diseño, no cifra</td>
+<td>Clasificador cross-modal que analiza la interacción completa, no cada canal por separado</td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ Regla de diseño para modelos multimodales</strong>
+    Defender solo el canal de texto en un modelo multimodal equivale a poner un candado en la puerta y dejar la ventana abierta. Cada modalidad requiere su propio clasificador. El sistema necesita además un clasificador cross-modal que analice la interacción completa.
+  </div>

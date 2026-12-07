@@ -1,0 +1,15 @@
+
+<p>La razón por la que el nombre "tensor" está en todas partes —PyTorch, TensorFlow— es que <strong>es el mismo contenedor para todo tipo de dato</strong>: texto, imagen, audio, vídeo se convierten en tensores antes de que el modelo los toque, y eso es lo que permite que la misma GPU entrene un modelo de visión y uno de lenguaje sin cambiar de abstracción.</p>
+<h3 id="s501">5.0.1 Las propiedades que ya usas sin nombrarlas</h3>
+<p>El resto de este capítulo se apoya constantemente en cinco propiedades del tensor. Nómbralas aquí para no tropezar con ellas sin reconocerlas más adelante:</p>
+<table>
+<thead><tr><th>Propiedad</th><th>Qué es</th><th>Dónde ya la usas en este manual, sin el nombre</th></tr></thead>
+<tbody>
+<tr><td><strong>Shape</strong></td><td>El tamaño en cada dimensión.</td><td>El error más común al depurar un pipeline propio: dos tensores que "deberían" combinarse pero tienen shapes incompatibles.</td></tr>
+<tr><td><strong>Rank</strong></td><td>Cuántas dimensiones tiene.</td><td>La KV cache (§5.5c) es de rank alto — por eso pesa tanto en memoria.</td></tr>
+<tr><td><strong>Dtype</strong></td><td>Precisión numérica: float32, float16, int8...</td><td>Es exactamente lo que reduce la <strong>cuantización</strong> de §5.7c — menos bits por número, mismo shape.</td></tr>
+<tr><td><strong>Device</strong></td><td>Dónde vive: CPU, GPU, TPU, NPU, LPU.</td><td>La tabla de arquitecturas de hardware de §5.7e es, literalmente, un mapa de dónde conviene que vivan tus tensores.</td></tr>
+<tr><td><strong>Broadcasting</strong></td><td>Operar entre tensores de shapes distintas sin copiar datos.</td><td>El mecanismo que hace barato aplicar un mismo gate o una misma máscara causal (§5.2) a un lote entero de una sola vez.</td></tr>
+</tbody>
+</table>
+<p style="font-size:.85rem;color:var(--muted);">Con esto basta para seguir el resto del capítulo. No hace falta saber calcular con tensores a mano — solo reconocer los cinco nombres cuando aparezcan, porque van a aparecer constantemente.</p>

@@ -1,0 +1,26 @@
+<h2 id="mm8">22.8 Arquitectura de referencia: pipeline de análisis de documento multimodal</h2>
+<p>Un caso de uso habitual en 2025: analizar documentos empresariales (PDFs con imágenes, tablas escaneadas, esquemas) que combinan texto y elementos visuales no parseables por extracción de texto simple.</p>
+<p>Arquitectura de referencia para producción:</p>
+<pre><code>1. Ingesta del documento
+   ├── PyMuPDF / pdfplumber → extrae texto y posiciones
+   ├── Detecta páginas sin texto o con imágenes embebidas
+   └── Renderiza páginas problemáticas como imagen (DPI 150–300)
+
+2. Procesamiento por tipo de página
+   ├── Página de texto → extracción directa + chunking semántico
+   ├── Página con imagen embebida → LLaVA/GPT-4o-mini describe la imagen
+   ├── Tabla escaneada → GPT-4o con prompt "extrae la tabla en Markdown"
+   └── Diagrama / esquema → descripción VLM + metadatos estructurados
+
+3. Unificación y RAG
+   ├── Todos los fragmentos (texto + descripciones de imagen) → embeddings
+   ├── LightRAG o pgvector para almacenamiento
+   └── Retrieval híbrido texto + metadatos de tipo_modal
+
+4. Respuesta al usuario
+   └── El contexto recuperado incluye tanto texto directo como
+       descripciones generadas de imágenes — sin distinción aparente</code></pre>
+<div class="callout-normativo">
+<strong>⚠️ Implicaciones legales del análisis multimodal de documentos</strong><br/>
+    Si los documentos contienen datos personales (facturas con nombres, informes médicos, contratos), el análisis mediante API externa (GPT-4o, Gemini) implica transmitir esos datos a un tercero. Verifica el DPA (Data Processing Agreement) del proveedor y la legislación aplicable (RGPD en UE) antes de procesar documentos con información sensible. En muchos casos, esto obliga al uso de modelos locales (LLaVA, InternVL).
+  </div>

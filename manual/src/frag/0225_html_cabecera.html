@@ -1,0 +1,84 @@
+
+</div>
+<p>El patrón de agentic RAG es especialmente útil para <strong>preguntas multi-hop</strong>: preguntas cuya respuesta requiere combinar información de múltiples fragmentos que no están directamente relacionados entre sí en el índice vectorial. En un RAG estándar de un solo paso, estas preguntas producen resultados deficientes porque el retrieval no puede recuperar todos los fragmentos necesarios en una sola consulta.</p>
+<div class="warning">
+<strong>⚠️ El coste en latencia del agentic RAG</strong>
+    Cada iteración de retrieval añade latencia. Un pipeline RAG estándar puede responder en 1-3 segundos. Un pipeline de agentic RAG con 3-4 iteraciones puede requerir 10-30 segundos. Para interfaces de usuario interactivas, esta latencia es a menudo inaceptable. El agentic RAG es más adecuado para procesos de análisis en batch o flujos de trabajo donde el usuario espera una respuesta elaborada, no una respuesta inmediata.
+  </div>
+<h3>Combinación 4: el patrón "think-retrieve-think" (emergente)</h3>
+<p>El patrón más reciente y experimental de los cuatro. La secuencia es:</p>
+<ol>
+<li><strong>Think:</strong> el modelo de razonamiento razona sobre qué información necesita antes de consultar ningún corpus</li>
+<li><strong>Retrieve:</strong> el sistema RAG recupera fragmentos basados en las sub-preguntas que el modelo de razonamiento identificó</li>
+<li><strong>Think:</strong> el modelo de razonamiento razona sobre los fragmentos recuperados, evalúa si son suficientes y sintetiza la respuesta</li>
+<li><strong>Retrieve (opcional):</strong> si la síntesis identifica lagunas, un nuevo ciclo de retrieval antes de la respuesta final</li>
+</ol>
+<p>Este patrón es el que más se aproxima a cómo un analista humano aborda una pregunta compleja: primero identifica qué necesita saber, luego consulta las fuentes, luego integra la información. En 2025-2026 hay implementaciones experimentales en entornos de investigación, pero la latencia acumulada (múltiples llamadas al modelo de razonamiento + múltiples retrieval) lo hace inviable para la mayoría de los casos de uso en producción.</p>
+<h3>Combinación 5: IA Neurosimbólica — LLM ligero + planificador simbólico (emergente con evidencia fuerte)</h3>
+<p>La quinta combinación no es una variante RAG: es una arquitectura cualitativamente diferente que superpone un <strong>motor de razonamiento simbólico</strong> (verificador formal, planificador lógico, grafo de conocimiento) sobre un LLM de menor escala. La evidencia empírica de su eficacia ya existe en contextos de alta precisión:</p>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Evidencia empírica (DeepMind, 2024)</h4>
+<ul>
+<li><strong>AlphaGeometry</strong> (enero 2024): LLM acoplado a un motor de deducción simbólica → <strong>25 de 30 problemas de geometría de nivel olímpico</strong> resueltos (benchmark IMO-AG-30; no la olimpiada completa). El componente neuronal solo: <strong>0</strong>.</li>
+<li><strong>AlphaProof + AlphaGeometry 2</strong> (julio 2024): rendimiento de nivel medalla de plata en la IMO 2024 — 4 de 6 problemas resueltos — con generación neuronal de candidatos y verificación formal en Lean. La garantía de corrección la aporta la capa simbólica, no el modelo.</li>
+<li>En ambos casos, lo que aporta el componente simbólico es la <em>trazabilidad de la cadena de inferencia</em>: cada paso puede verificarse y auditarse independientemente.</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Por qué importa para producción</h4>
+<ul>
+<li><strong>Cumplimiento normativo:</strong> la cadena de inferencia neurosimbólica es auditable. La de un LLM puro, no. El AI Act exige explicabilidad para sistemas de alto riesgo — la arquitectura neurosimbólica la entrega por diseño.</li>
+<li><strong>Coste:</strong> el ahorro procede de sustituir inferencia de modelo grande por cómputo determinista, que es órdenes de magnitud más barato por operación. La magnitud concreta depende de qué fracción del trabajo absorbe la capa simbólica: hay estimaciones orientativas por arquitectura en la tabla del apéndice de costes, y la reducción real se mide sobre tu golden dataset — no se asume. Desconfía de rangos limpios sin autor ni metodología: es la forma del patrón de la cita fabricada (20.6).</li>
+<li><strong>Fiabilidad en dominios formales:</strong> compliance, diagnóstico clínico, decisiones financieras — dominios donde la corrección lógica importa más que la fluidez lingüística.</li>
+</ul>
+</div>
+</div>
+<p><strong>Cómo funciona en la práctica:</strong> el LLM actúa como interfaz de lenguaje natural y como generador de hipótesis. El planificador simbólico verifica, valida y descarta hipótesis usando reglas formales que el LLM no puede garantizar. El resultado visible para el usuario llega solo después de que ambas capas han convergido.</p>
+<div class="callout">
+<strong>💡 ¿Está ya en producción?</strong>
+    Sí, en forma emergente. Las herramientas que están definiendo el ciclo actual — Claude Code, agentes de razonamiento avanzados, sistemas RAG de última generación — ya incorporan capas simbólicas implícitas: verificadores formales, grafos de conocimiento, planificadores de acciones. La IA neurosimbólica explícita es el siguiente paso: formalizar esas capas como componentes de primera clase en la arquitectura, no como añadidos post-hoc.
+  </div>
+<div class="warning">
+<strong>⚠️ Cuándo NO es la respuesta</strong>
+    La arquitectura neurosimbólica tiene sentido cuando el dominio tiene reglas formalizables (lógica, matemáticas, normativa legal explícita, protocolos médicos). No tiene sentido para lenguaje natural abierto, creatividad o comprensión de contexto implícito — ahí el LLM puro sigue siendo superior. El error clásico es intentar formalizar lo que no es formalizable.
+  </div>
+<h3>Tabla de selección de arquitectura híbrida</h3>
+<table>
+<thead>
+<tr><th>Caso de uso</th><th>Arquitectura recomendada</th><th>Por qué no la alternativa</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Corpus estable, alta frecuencia de consultas, dominio técnico específico</td>
+<td><strong>RAFT</strong> (con o sin modelo de razonamiento como anotador)</td>
+<td>RAG estándar tiene mayor tasa de error con terminología de dominio; el modelo de razonamiento es demasiado caro por consulta</td>
+</tr>
+<tr>
+<td>Análisis de documentos complejos con información contradictoria, baja frecuencia</td>
+<td><strong>RAG + modelo de razonamiento</strong></td>
+<td>RAFT requiere corpus estable que aquí no se tiene; el coste del modelo de razonamiento es asumible por la baja frecuencia</td>
+</tr>
+<tr>
+<td>Preguntas que requieren combinar información de múltiples fuentes no relacionadas</td>
+<td><strong>Agentic RAG</strong></td>
+<td>RAG de un paso no recupera todos los fragmentos necesarios; RAFT no resuelve el problema de retrieval multi-hop</td>
+</tr>
+<tr>
+<td>Alto volumen, consultas directas de recuperación, corpus dinámico</td>
+<td><strong>RAG estándar con LLM estándar</strong></td>
+<td>Ninguna de las variantes añade valor suficiente para justificar el coste adicional</td>
+</tr>
+<tr>
+<td>Corpus que cambia raramente, disponibilidad de budget de entrenamiento, calidad crítica</td>
+<td><strong>RAFT + modelo de razonamiento como anotador</strong></td>
+<td>Es la combinación que maximiza la calidad del modelo final con el menor coste de inferencia en producción</td>
+</tr>
+<tr>
+<td>Compliance, diagnóstico, decisiones financieras con requisito de trazabilidad lógica y auditoría (Nivel 3-4)</td>
+<td><strong>IA Neurosimbólica</strong> (LLM ligero + planificador simbólico / verificador formal)</td>
+<td>RAG + razonamiento da fluidez pero no trazabilidad formal; la cadena de inferencia simbólica es auditable por diseño y reduce coste un 60-80 % vs. modelo gigante</td>
+</tr>
+</tbody>
+</table>
+<hr class="sep"/>

@@ -1,0 +1,14 @@
+<h2 id="s80b" data-nivel="profundidad">8.0b Antes de optimizar el prompt: ¿qué capa del problema tienes realmente?</h2>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+    Un error frecuente de diagnóstico: tratar como "mal prompt" un problema que en realidad es de contexto insuficiente, o tratar como "necesito RAG" un problema que en realidad requiere que el sistema verifique y reintente su propio trabajo. Las tres capas siguientes son acumulativas — la 2 contiene a la 1, la 3 contiene a la 2 — y cada una añade coste y latencia. Diagnostica antes de construir.
+  </div>
+<table>
+<thead><tr><th>Capa</th><th>Qué resuelve</th><th>Pregunta de diagnóstico</th><th>Dónde en este manual</th></tr></thead>
+<tbody>
+<tr><td><strong>1 · Prompt</strong></td><td>El modelo ya tiene el conocimiento necesario; solo hay que formular bien la instrucción, el rol, el formato y los ejemplos.</td><td>¿El modelo respondería bien con solo mejor redacción de la petición?</td><td>Resto del Cap. 8</td></tr>
+<tr><td><strong>2 · Contexto</strong></td><td>El modelo necesita información externa (documentos, memoria, salidas de herramientas) que no cabe o no debe estar siempre en el prompt fijo.</td><td>¿Falta conocimiento externo o de largo plazo — no solo mejor redacción?</td><td>Cap. 6 (RAG), 5.5e (erosión), 10.9 (memoria persistente)</td></tr>
+<tr><td><strong>3 · Harness</strong></td><td>El sistema debe actuar (llamar herramientas, invocar sub-agentes), verificar su propio resultado y reintentar si falla.</td><td>¿Debe actuar, comprobar su trabajo y corregir antes de responder?</td><td>Cap. 10 (agentes), 13 (QA), 12 (Patrón Sándwich)</td></tr>
+</tbody>
+</table>
+<p><strong>Regla práctica de parada:</strong> responde las preguntas de diagnóstico en orden 1→2→3 y detente en el primer "sí". Construir un harness completo para un problema que un buen prompt resolvía es la forma más común de sobre-ingeniería en proyectos de IA — añade puntos de fallo, latencia y superficie de auditoría sin beneficio proporcional. La relación con el Patrón Sándwich (Cap. 12) es directa: el harness es, en esencia, el sándwich aplicado a nivel de una sola interacción — gather (contexto) → act (prompt + herramientas) → verify (validación determinista antes de entregar).</p>

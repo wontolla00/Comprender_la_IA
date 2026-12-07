@@ -1,0 +1,158 @@
+<h2 id="s67">6.7 Indexación jerárquica: cuando la estructura del documento es el índice</h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Los capítulos anteriores asumen que el retrieval parte de fragmentar el documento en chunks artificiales. Esta sección introduce un tercer paradigma — ignorado por la mayoría de los cursos — en el que la estructura jerárquica del propio documento (su TOC, sus capítulos, secciones y subsecciones) actúa como índice de recuperación. Entender este paradigma cambia cómo piensas el diseño de tu sistema RAG para documentos estructurados largos.
+  </div>
+<h3 id="s671">6.7.1 Los tres paradigmas de indexación</h3>
+<p>Antes de elegir una estrategia de indexación, conviene tener el mapa completo. En 2025-2026 hay tres paradigmas operativos, no dos:</p>
+<!-- WIDGET: 3 paradigmas comparados -->
+<div id="w-paradigmas" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:14px;padding:24px;color:#fff;position:relative;overflow:hidden;">
+<div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(37,99,235,.15),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">🗂 Los tres paradigmas de indexación RAG</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.5);margin:0 0 18px;">Selecciona un paradigma para ver su arquitectura, ventajas y límites.</p>
+<div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+<button id="par-btn-0" onclick="parShow(0)" style="background:rgba(37,99,235,.8);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">① Vectorial (chunks)</button>
+<button id="par-btn-1" onclick="parShow(1)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">② Jerárquico (árbol)</button>
+<button id="par-btn-2" onclick="parShow(2)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;">③ Grafo (GraphRAG)</button>
+</div>
+<div id="par-content" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:20px;font-size:.82rem;line-height:1.65;">
+<div id="par-p0">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+<div>
+<div style="color:#60a5fa;font-weight:700;margin-bottom:10px;font-size:.88rem;">① RAG Vectorial — fragmentación en chunks</div>
+<div style="background:rgba(37,99,235,.12);border-radius:8px;padding:12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.85);margin-bottom:12px;line-height:1.8;">
+                Documento PDF (300 pág.)<br/>
+                ↓ chunking (512 tokens c/u)<br/>
+                ↓ embedding (ada-002, nomic…)<br/>
+                ↓ vector DB (FAISS, Qdrant…)<br/>
+                ↓ query → similitud coseno → top-K chunks<br/>
+                ↓ LLM genera respuesta
+              </div>
+<div style="color:#4ade80;font-weight:600;margin-bottom:6px;font-size:.78rem;">✅ Puntos fuertes</div>
+<ul style="color:rgba(255,255,255,.8);padding-left:16px;margin-bottom:10px;font-size:.78rem;">
+<li>Retrieval semántico — encuentra sinónimos y conceptos relacionados</li>
+<li>Tecnología madura, amplio ecosistema</li>
+<li>Funciona bien con preguntas puntuales</li>
+<li>Escalable a millones de documentos</li>
+</ul>
+<div style="color:#f87171;font-weight:600;margin-bottom:6px;font-size:.78rem;">❌ Límites estructurales</div>
+<ul style="color:rgba(255,255,255,.8);padding-left:16px;font-size:.78rem;">
+<li><strong>Lost in the Middle</strong> — el LLM degrada información del centro del contexto</li>
+<li>Los chunks pierden contexto jerárquico (¿a qué sección pertenece este fragmento?)</li>
+<li>Preguntas de síntesis global requieren muchos chunks</li>
+<li>Chunking artificial puede cortar frases o conceptos a la mitad</li>
+</ul>
+</div>
+<div>
+<div style="color:#a78bfa;font-weight:700;margin-bottom:10px;font-size:.88rem;">Cuándo es la elección correcta</div>
+<table style="width:100%;border-collapse:collapse;font-size:.75rem;color:rgba(255,255,255,.85);">
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Corpus heterogéneo sin estructura fija</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Preguntas factuales puntuales ("¿cuál es el plazo de garantía?")</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Necesitas retrieval multilingüe por similitud semántica</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#f87171;">✗</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Documentos técnicos con estructura jerárquica densa (manuales, libros)</td></tr>
+<tr><td style="padding:6px 8px;color:#f87171;">✗</td><td style="padding:6px 8px;">Preguntas que requieren síntesis de capítulos completos</td></tr>
+</table>
+<div style="margin-top:14px;background:rgba(37,99,235,.15);border-radius:6px;padding:10px;font-size:.75rem;color:rgba(255,255,255,.7);">
+<strong style="color:#93c5fd;">Coste de indexación:</strong> bajo — un embedding por chunk, sin LLM calls.<br/>
+<strong style="color:#93c5fd;">Coste de query:</strong> muy bajo — una búsqueda vectorial.
+              </div>
+</div>
+</div>
+</div>
+<div id="par-p1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+<div>
+<div style="color:#34d399;font-weight:700;margin-bottom:10px;font-size:.88rem;">② Indexación jerárquica — el documento como árbol</div>
+<div style="background:rgba(16,185,129,.12);border-radius:8px;padding:12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.85);margin-bottom:12px;line-height:1.8;">
+                Documento PDF (300 pág.)<br/>
+                ↓ detección de TOC / estructura<br/>
+                ↓ árbol jerárquico de secciones<br/>
+                  ├─ Cap.1 [p.1-18] "Introducción"<br/>
+                  │  ├─ 1.1 [p.2-6] "Contexto"<br/>
+                  │  └─ 1.2 [p.7-18] "Fundamentos"<br/>
+                  └─ Cap.2 [p.19-45] …<br/>
+                ↓ texto de página cacheado por nodo<br/>
+                ↓ query → scoring por título + texto → páginas
+              </div>
+<div style="color:#4ade80;font-weight:600;margin-bottom:6px;font-size:.78rem;">✅ Puntos fuertes</div>
+<ul style="color:rgba(255,255,255,.8);padding-left:16px;margin-bottom:10px;font-size:.78rem;">
+<li>Preserva la <strong>granularidad estructural del autor</strong> — secciones reales, no chunks artificiales</li>
+<li>Sin embeddings — no necesita modelo de embeddings ni vector DB</li>
+<li>Responde preguntas sobre <em>"¿qué dice la sección X?"</em> con precisión quirúrgica</li>
+<li>Nodos grandes se subdividen recursivamente — no hay límite de tamaño real</li>
+<li>Persiste en disco como JSON — robusto entre sesiones</li>
+</ul>
+<div style="color:#f87171;font-weight:600;margin-bottom:6px;font-size:.78rem;">❌ Límites estructurales</div>
+<ul style="color:rgba(255,255,255,.8);padding-left:16px;font-size:.78rem;">
+<li>Sin semántica — "domesticación" no encuentra "wolf taming" si los idiomas difieren</li>
+<li>Requiere que el documento tenga estructura (TOC, títulos, secciones)</li>
+<li>No captura relaciones entre secciones no adyacentes</li>
+<li>LLM calls durante indexación para detección de TOC (lento en local)</li>
+</ul>
+</div>
+<div>
+<div style="color:#a78bfa;font-weight:700;margin-bottom:10px;font-size:.88rem;">Cuándo es la elección correcta</div>
+<table style="width:100%;border-collapse:collapse;font-size:.75rem;color:rgba(255,255,255,.85);">
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Manuales técnicos, libros, documentos regulatorios con TOC</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Preguntas de síntesis por capítulo o sección</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Entornos sin GPU — funciona sin modelo de embeddings</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#f87171;">✗</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Corpus de emails, artículos cortos sin estructura</td></tr>
+<tr><td style="padding:6px 8px;color:#f87171;">✗</td><td style="padding:6px 8px;">Preguntas semánticas cruzadas entre entidades distantes</td></tr>
+</table>
+<div style="margin-top:14px;background:rgba(16,185,129,.15);border-radius:6px;padding:10px;font-size:.75rem;color:rgba(255,255,255,.7);">
+<strong style="color:#6ee7b7;">Coste de indexación:</strong> medio — LLM calls para TOC, sin embeddings.<br/>
+<strong style="color:#6ee7b7;">Coste de query:</strong> muy bajo — scoring por keywords + títulos.
+              </div>
+</div>
+</div>
+</div>
+<div id="par-p2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+<div>
+<div style="color:#f472b6;font-weight:700;margin-bottom:10px;font-size:.88rem;">③ GraphRAG — grafo de entidades y relaciones</div>
+<div style="background:rgba(219,39,119,.12);border-radius:8px;padding:12px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:rgba(255,255,255,.85);margin-bottom:12px;line-height:1.8;">
+                Documento PDF (300 pág.)<br/>
+                ↓ chunking (800-1200 tokens)<br/>
+                ↓ LLM extrae entidades + relaciones (1 call/chunk)<br/>
+                ↓ construcción del grafo (NetworkX / Neo4j)<br/>
+                  "Claude → desarrollado_por → Anthropic"<br/>
+                  "Domesticación → relacionado_con → Lobo"<br/>
+                ↓ community detection (Leiden algorithm)<br/>
+                ↓ resúmenes de comunidad (LLM calls)<br/>
+                ↓ query → local/global/hybrid search
+              </div>
+<div style="color:#4ade80;font-weight:600;margin-bottom:6px;font-size:.78rem;">✅ Puntos fuertes</div>
+<ul style="color:rgba(255,255,255,.8);padding-left:16px;margin-bottom:10px;font-size:.78rem;">
+<li>Captura <strong>relaciones cruzadas</strong> entre entidades en páginas distantes</li>
+<li>Responde preguntas multi-hop ("¿qué empresas financian a investigadores de alineamiento?")</li>
+<li>Global search permite síntesis de corpus completo</li>
+<li>Supera a RAG vectorial en comprehensiveness (67% vs 32% en benchmarks)</li>
+</ul>
+<div style="color:#f87171;font-weight:600;margin-bottom:6px;font-size:.78rem;">❌ Límites estructurales</div>
+<ul style="color:rgba(255,255,255,.8);padding-left:16px;font-size:.78rem;">
+<li><strong>Coste altísimo</strong> — cientos de LLM calls por documento en indexación</li>
+<li>Requiere modelo ≥32B parámetros para extracción de calidad</li>
+<li>Ventana de contexto mínima: 32K tokens (Ollama por defecto: 8K)</li>
+<li>GraphRAG estándar (Microsoft): global search = decenas de calls por query</li>
+</ul>
+</div>
+<div>
+<div style="color:#a78bfa;font-weight:700;margin-bottom:10px;font-size:.88rem;">Cuándo es la elección correcta</div>
+<table style="width:100%;border-collapse:collapse;font-size:.75rem;color:rgba(255,255,255,.85);">
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Corpus con entidades densamente relacionadas (empresas, personas, regulación)</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Preguntas globales sobre corpus ("¿cuáles son los temas dominantes?")</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#4ade80;">✓</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Tienes acceso a modelos cloud o GPU dedicada (&gt;24 GB VRAM)</td></tr>
+<tr><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);color:#f87171;">✗</td><td style="padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);">Modelos locales pequeños (&lt;14B parámetros) — calidad de extracción insuficiente</td></tr>
+<tr><td style="padding:6px 8px;color:#f87171;">✗</td><td style="padding:6px 8px;">Corpus que cambia frecuentemente — re-indexación muy costosa</td></tr>
+</table>
+<div style="margin-top:14px;background:rgba(219,39,119,.15);border-radius:6px;padding:10px;font-size:.75rem;color:rgba(255,255,255,.7);">
+<strong style="color:#f9a8d4;">Coste de indexación:</strong> muy alto — cientos de LLM calls.<br/>
+<strong style="color:#f9a8d4;">Coste de query:</strong> medio-alto (local search) / muy alto (global search).
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

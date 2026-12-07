@@ -1,0 +1,98 @@
+<h2 id="s88">8.8 Reducción de coste y latencia</h2>
+<h3>Prompt compression</h3>
+<p>Herramientas como LLMLingua (Microsoft) comprimen el prompt eliminando palabras redundantes sin perder calidad. Pueden reducir el tamaño del prompt hasta un 80% con una pérdida de calidad del 1–5%. Útil para prompts largos con instrucciones + ejemplos + contexto.</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install llmlingua
+from llmlingua import PromptCompressor
+
+compresor = PromptCompressor()
+prompt_largo = """
+[Instrucciones largas de sistema + fragmentos RAG extensos + ejemplos few-shot]
+"""
+resultado = compresor.compress_prompt(
+    prompt_largo,
+    ratio=0.4,        # Conserva el 40% de los tokens (comprime un 60%)
+    target_token=200  # O define el número de tokens objetivo
+)
+print(f"Tokens originales: {resultado['origin_tokens']}")
+print(f"Tokens comprimidos: {resultado['compressed_tokens']}")
+print(f"Ratio real: {resultado['ratio']:.1%}")
+prompt_comprimido = resultado['compressed_prompt']</pre>
+<h3>Prompt caching</h3>
+<p>Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en muchas consultas, los proveedores ofrecen caching que reduce el coste de esos tokens entre un 50% y un 90%. Ver Capítulo 15 (MLOps) para la implementación en producción.</p>
+<div class="callout concept">
+<strong>🧩 Caching como capa externa: proxies transparentes</strong>
+<p>El caching de prefijo que ofrecen los proveedores (OpenAI, Anthropic con <code>cache_control</code>) opera dentro de su propia API. Existe una categoría distinta de herramientas de terceros que se colocan como <strong>proxy transparente</strong> delante de esa API: interceptan las llamadas salientes de un asistente de código o de un pipeline, mantienen su propio índice o base de datos de lo ya enviado (docstrings, call sites, respuestas previas) y aplican su propia lógica de caché antes de reenviar la petición al proveedor. La ventaja frente al caching nativo es que la capa es agnóstica del proveedor y añade observabilidad propia (qué se cacheó, cuánto se ahorró, por sesión); la desventaja es un punto de fallo y de confianza adicional en la ruta de la petición.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Nota: es una categoría de herramientas reciente (proxies tipo "tokensave" para sesiones de desarrollo asistido) — antes de introducir una en producción, audita qué datos persiste su base de datos local y su ciclo de mantenimiento.</p>
+</div>
+<div class="warning">
+<strong>⚠️ Prompt compression y modelos de razonamiento</strong>
+    No apliques compresión agresiva a prompts dirigidos a modelos de razonamiento nativo (o1, o3). Estos modelos son más sensibles a la pérdida de contexto que los modelos estándar; la compresión puede degradar significativamente la calidad del razonamiento.
+  </div>
+<h3>Semantic caching</h3>
+<p>El caching de prefijo de arriba solo ahorra cuando el prompt es <em>idéntico</em> al de una consulta anterior, carácter a carácter. El semantic caching resuelve un caso distinto: consultas <em>parecidas pero no iguales</em> — "¿cuál es la política de vacaciones?" y "¿cuántos días de vacaciones tengo?" — que un usuario de un sistema RAG formula de mil maneras sobre la misma pregunta de fondo. El mecanismo: se embebe la consulta entrante, se busca por similitud contra un índice de consultas ya respondidas, y si la distancia queda por debajo de un umbral, se devuelve la respuesta cacheada sin volver a llamar al LLM.</p>
+<div class="warning">
+<strong>⚠️ El umbral no es un detalle de implementación, es la decisión</strong>
+    Un umbral demasiado laxo devuelve la respuesta de una pregunta distinta que solo se parece en superficie — "¿cuántos días de vacaciones tengo?" y "¿puedo acumular vacaciones al año siguiente?" pueden quedar peligrosamente cerca en el espacio de embeddings sin ser la misma pregunta. Es el mismo riesgo de falso positivo por similitud coseno que ya trata el Cap. 6 para retrieval — aquí la consecuencia es peor, porque la respuesta cacheada se sirve sin que el LLM vuelva a mirar la pregunta real. No lo actives en dominios de alto riesgo (§11) sin medir la tasa de falsos positivos con un golden dataset de pares "parecidos pero distintos", no solo de pares idénticos.
+  </div>
+<div class="callout concept">
+<strong>🔍 Caso real citado, verificado antes de escribirlo</strong>
+<p>HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) implementa esta misma caché semántica, con <code>rag_cache_threshold = 0.92</code>. Su clave ya incluye <code>(top_k, capas activas)</code> desde que se corrigió el fallo documentado en §13.15, Caso 1 — pero el valor del umbral en sí nunca se había medido contra un tipo concreto de falso positivo: la negación. Reproducido con el mismo bi-encoder que usa HyperRAG en producción (<code>sentence-transformers/all-MiniLM-L6-v2</code>), no citado de una fuente externa:</p>
+<table>
+<thead><tr><th>Par de consultas</th><th>Similitud coseno</th><th>¿Hit bajo el umbral 0.92?</th></tr></thead>
+<tbody>
+<tr><td>"Is the API rate limited?" / "Is the API <strong>not</strong> rate limited?"</td><td>0.928</td><td>Sí — falso positivo</td></tr>
+<tr><td>"hay límite de peticiones" / "<strong>no</strong> hay límite de peticiones"</td><td>0.966</td><td>Sí — falso positivo</td></tr>
+<tr><td>"How do I reset my password?" / "How can I reset my password?" (paráfrasis real)</td><td>0.992</td><td>Sí — acierto correcto</td></tr>
+</tbody>
+</table>
+<p>Sin corrección, una pregunta de sentido opuesto a otra ya cacheada habría devuelto la respuesta contraria, con éxito HTTP y sin ningún error visible. La corrección no sube el umbral — no existe un valor que distinga esto de forma fiable solo por similitud coseno, y subirlo además hunde la tasa de aciertos legítimos. Añade una guarda léxica aparte: si una de las dos consultas contiene un marcador de negación explícito ("no", "not", "nunca", "tampoco"...) y la otra no, el hit se descarta sin importar cuán alta sea la similitud. Alcance declarado explícitamente en el propio código, no sobrevendido: la guarda cierra la negación léxica explícita, no antónimos sin negación ("barato" / "caro") — eso exigiría un verificador semántico más caro (cross-encoder/NLI), no una guarda léxica.</p>
+</div>
+<div class="nota" id="s88-cache-ambito-2026-12">
+<strong>🔎 Matiz (2026-12) · La caché también necesita saber para quién es la respuesta</strong>
+<p>La clave de una caché de respuestas tiene que cubrir todo lo que determina la respuesta. En §13.15, Caso 1, faltaban parámetros de recuperación; aquí falta la persona. Si la respuesta depende de quién pregunta (sus permisos, su organización, sus datos o una memoria de conversaciones anteriores), dos preguntas con las mismas palabras no son la misma pregunta, y ningún umbral de similitud lo ve.</p>
+<p>Ocurrió otra vez en HyperRAG. Con la memoria de usuario activada (viene apagada), lo recordado entra en el prompt, pero la clave de la caché seguía siendo <code>(top_k, capas activas)</code>. Reproducido el 7 de diciembre de 2026 con dobles de prueba, sin modelo real: la respuesta generada con la memoria de un usuario se servía a otro, a una consulta sin sesión y al mismo usuario después de borrar su memoria. Añadir el identificador de usuario a la clave separa a unos usuarios de otros, pero no resuelve el borrado, porque la memoria cambia. La corrección es no leer ni escribir la caché en un turno que usa memoria; el precio es que esos turnos llaman siempre al modelo.</p>
+<p>Preguntas que conviene hacerse antes de activar una caché de respuestas (razonamiento de diseño, no incidentes observados):</p>
+<ul>
+<li><strong>¿Qué entra en el prompt además de la pregunta?</strong> Todo eso va en la clave, o ese turno no se cachea.</li>
+<li><strong>¿Llega el borrado a la caché?</strong> Un dato borrado de su origen puede seguir dentro de una respuesta guardada.</li>
+<li><strong>¿Pasa un acierto por los controles de salida?</strong> Una respuesta cacheada sigue siendo una salida: si se devuelve antes del filtro, un filtro endurecido ayer no la ve.</li>
+<li><strong>¿Se enmascaran los datos personales antes de buscar en la caché?</strong> Si «el saldo de Ana» y «el saldo de Benito» se convierten ambos en «el saldo de [PERSONA]», las dos preguntas pasan a ser la misma.</li>
+</ul>
+</div>
+<div class="lab-errores" id="lab-cap8-prompt">
+<div class="lab-header">🔴 Laboratorio de errores — Prompt engineering en producción</div>
+<div class="lab-body">
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso P-1 — Instrucción negativa sin alternativa</div>
+<div class="lab-io">
+<div class="lab-input"><strong>Prompt:</strong> "No uses lenguaje técnico."</div>
+<div class="lab-output"><strong>Comportamiento:</strong> El modelo a veces usa lenguaje técnico, a veces no. La instrucción negativa no define qué hacer.</div>
+</div>
+<div class="lab-fix"><strong>Corrección:</strong> "Usa lenguaje accesible para alguien sin formación técnica. Por ejemplo, en lugar de 'ratio de liquidez corriente', di 'capacidad de pagar deudas a corto plazo'."</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso P-2 — Instrucciones contradictorias</div>
+<div class="lab-io">
+<div class="lab-input"><strong>Prompt:</strong> "Responde siempre en una sola frase. Asegúrate de cubrir todos los aspectos de la pregunta."</div>
+<div class="lab-output"><strong>Comportamiento:</strong> Para preguntas complejas, el modelo prioriza una instrucción sobre la otra de forma impredecible según el wording exacto.</div>
+</div>
+<div class="lab-fix"><strong>Corrección:</strong> Elimina la contradicción: "Responde en el menor número de frases posible sin omitir información esencial."</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso P-3 — Sensibilidad no detectada por pruebas manuales</div>
+<div class="lab-io">
+<div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVA, NEGATIVA o NEUTRAL."</div>
+<div class="lab-output"><strong>Problema:</strong> El prompt funciona bien en pruebas manuales, pero en producción las reseñas con emojis o sarcasmo se clasifican mal sistemáticamente.</div>
+</div>
+<div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (umbral coseno &gt; 0.85).</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-titulo">Caso P-4 — Prompt frágil: cambia comportamiento con variaciones mínimas</div>
+<div class="lab-io">
+<div class="lab-input"><strong>Prompt:</strong> "Extrae el importe total de la factura."</div>
+<div class="lab-output"><strong>Problema:</strong> Funciona con facturas en formato estándar. Falla con facturas en otros idiomas, con "Total a pagar:" en lugar de "Importe total:", o con múltiples subtotales.</div>
+</div>
+<div class="lab-fix"><strong>Corrección:</strong> Añadir instrucción de fallback explícita: "Si no encuentras un importe total claro, devuelve null y explica qué encontraste." Añadir ejemplos few-shot con casos de borde. Medir estabilidad con 20+ facturas reales del corpus de producción.</div>
+</div>
+</div>
+</div>

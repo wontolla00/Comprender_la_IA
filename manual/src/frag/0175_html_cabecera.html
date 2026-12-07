@@ -1,0 +1,290 @@
+
+<h3 id="s6115">6.11.5 La tabla completa de decisión de retrieval<span class="version-badge">2026-08</span></h3>
+<p>Con esta sección, el mapa completo de arquitecturas de retrieval para 2026 queda así:</p>
+<div style="margin:24px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.80rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:10px 14px;text-align:left;border-radius:8px 0 0 0;">Arquitectura</th>
+<th style="padding:10px 14px;text-align:left;">Fortaleza principal</th>
+<th style="padding:10px 14px;text-align:left;">Trazabilidad</th>
+<th style="padding:10px 14px;text-align:left;">Corpus dinámico</th>
+<th style="padding:10px 14px;text-align:left;">Coste build</th>
+<th style="padding:10px 14px;text-align:left;border-radius:0 8px 0 0;">Ver sección</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;font-weight:700;">RAG vectorial</td>
+<td style="padding:10px 14px;color:var(--muted);">Preguntas puntuales, corpus heterogéneo</td>
+<td style="padding:10px 14px;color:var(--green);font-weight:700;">✅ Snippet exacto</td>
+<td style="padding:10px 14px;color:var(--green);">✅ Sí</td>
+<td style="padding:10px 14px;color:var(--green);">Bajo</td>
+<td style="padding:10px 14px;"><a href="#s62" style="color:var(--accent);">6.1–6.5</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;font-weight:700;">GraphRAG / LightRAG</td>
+<td style="padding:10px 14px;color:var(--muted);">Relaciones entre entidades, preguntas cruzadas</td>
+<td style="padding:10px 14px;color:var(--green);">✅ Con source</td>
+<td style="padding:10px 14px;color:var(--orange);">⚠ Parcial</td>
+<td style="padding:10px 14px;color:var(--orange);">Medio-alto</td>
+<td style="padding:10px 14px;"><a href="#s66" style="color:var(--accent);">6.6, 6.8</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;font-weight:700;">PageIndex (jerárquico)</td>
+<td style="padding:10px 14px;color:var(--muted);">Documentos estructurados largos, síntesis de capítulos</td>
+<td style="padding:10px 14px;color:var(--green);">✅ Con sección</td>
+<td style="padding:10px 14px;color:var(--green);">✅ Sí</td>
+<td style="padding:10px 14px;color:var(--green);">Bajo</td>
+<td style="padding:10px 14px;"><a href="#s67" style="color:var(--accent);">6.7, 6.9</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--purple-light);">
+<td style="padding:10px 14px;font-weight:700;">Wiki Memory</td>
+<td style="padding:10px 14px;color:var(--muted);">Corpus estable, queries repetidas, consolidación</td>
+<td style="padding:10px 14px;color:var(--orange);font-weight:700;">⚠ Solo página wiki</td>
+<td style="padding:10px 14px;color:var(--red);">❌ No</td>
+<td style="padding:10px 14px;color:var(--orange);">Medio (LLM calls)</td>
+<td style="padding:10px 14px;font-weight:700;">6.11.2</td>
+</tr>
+<tr style="background:var(--teal-light);">
+<td style="padding:10px 14px;font-weight:700;">MEMO</td>
+<td style="padding:10px 14px;color:var(--muted);">Síntesis multi-doc robusta, corpus grande estable</td>
+<td style="padding:10px 14px;color:var(--red);font-weight:700;">❌ No (pesos)</td>
+<td style="padding:10px 14px;color:var(--red);">❌ No</td>
+<td style="padding:10px 14px;color:var(--red);">Alto (fine-tuning)</td>
+<td style="padding:10px 14px;font-weight:700;">6.11.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="resultado-final">
+<strong>💡 La regla de oro de la memoria en sistemas de IA (2026)</strong>
+<p style="margin:12px 0 0;line-height:1.8;">La pregunta no es "¿qué arquitectura es mejor?" sino "¿cuánto puedo pagar en trazabilidad a cambio de calidad de síntesis?". RAG vectorial es el punto de partida universal — trazabilidad perfecta, actualización inmediata, coste predecible. Wiki Memory y MEMO tienen sentido únicamente cuando el corpus es estable, la trazabilidad exacta no es un requisito hard, y la síntesis multi-documento es la tarea dominante. Cambiar de RAG a MEMO por modas tecnológicas sin cumplir esas tres condiciones es una deuda técnica disfrazada de innovación.</p>
+</div>
+<!-- Lab caso: cuando MEMO fracasa -->
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:32px 0;">
+<div style="background:var(--orange);color:white;padding:12px 20px;font-weight:700;font-size:.85rem;">
+    🔬 Caso de laboratorio 6.11 — Cuando la memoria compilada falla
+  </div>
+<div class="lab-caso">
+<div class="lab-caso-title">Caso 6.11-A — La wiki que aprende mal</div>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Configuración del sistema</div>
+        Un equipo legal implementa Wiki Memory sobre 300 contratos de sus clientes. El LLM compilador (7B cuantizado a 4-bit) genera páginas wiki por cada tipo de cláusula. El proceso tarda 6 horas. Se despliega en producción.
+      </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Comportamiento en producción</div>
+        Tres semanas después, un abogado nota que las respuestas sobre cláusulas de arbitraje son sistemáticamente incorrectas — citan jurisdicciones erróneas. Al investigar, descubren que la wiki consolidó mal cuatro contratos con formato inusual. Ese error lleva tres semanas afectando a todas las consultas sobre arbitraje.
+      </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El LLM compilador (7B cuantizado) no procesó correctamente los contratos con formato de tabla. La wiki internalizó la síntesis incorrecta. Al no haber trazabilidad de página wiki → chunk original, el error fue indetectable hasta que un humano lo notó por anomalía semántica.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> (1) Usar un modelo compilador más potente (≥14B) o verificar cada página wiki contra los chunks fuente antes de publicar. (2) Implementar un pipeline de validación: para cada página wiki, generar 3 preguntas y verificar las respuestas contra el RAG vectorial original. Si divergen más de un umbral, marcar la página para revisión humana. (3) Mantener siempre el RAG vectorial como fallback de referencia.</div>
+</div>
+</div>
+<!-- Checkpoint quiz -->
+<div class="quiz-cp" id="quiz-611">
+<div class="quiz-cp-header">
+<span class="quiz-cp-icon">🧠</span>
+<span class="quiz-cp-title">Checkpoint de comprensión — Sección 6.11</span>
+<span class="quiz-cp-score" id="quiz-611-score">0/3 correctas</span>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Cuál es la diferencia más importante entre un error de recuperación en RAG vectorial y un error de compilación en Wiki Memory?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',0,this,false,'No exactamente. Los errores de RAG vectorial no son siempre más graves — de hecho suelen ser menos graves porque son puntuales.')">Los errores de RAG vectorial son siempre más graves porque afectan a más usuarios</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',0,this,true,'Correcto. En RAG vectorial, un error de recuperación afecta a una query y desaparece. En Wiki Memory, un error de compilación queda fijado en la página y afecta a todas las queries futuras sobre ese concepto, sin dejar rastro de su origen. Es cualitativamente diferente.')">En RAG vectorial el error es puntual (una query); en Wiki Memory es estructural y se propaga a todas las queries futuras sobre ese concepto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',0,this,false,'No. Wiki Memory no elimina alucinaciones — puede internalizarlas si el LLM compilador las produce durante la compilación.')">Wiki Memory elimina las alucinaciones porque compila solo hechos verificados</button>
+</div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un equipo quiere usar MEMO para responder preguntas sobre políticas regulatorias que se actualizan mensualmente. ¿Cuál es el problema principal?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El modelo sí puede manejar documentos legales. El problema es otro.')">MEMO no puede procesar documentos legales técnicos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El coste de inferencia de MEMO es en realidad fijo e independiente del tamaño del corpus — es una de sus ventajas.')">El coste de inferencia de MEMO es demasiado alto para corpus regulatorios</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',1,this,true,'Correcto. MEMO requiere reentrenar el MEMORY model cuando el corpus cambia. Con actualizaciones mensuales, eso implica un ciclo de fine-tuning cada mes. El model merging como alternativa conlleva una pérdida de accuracy del 11-19%. Para corpus dinámicos, RAG vectorial o Wiki Memory son más adecuados.')">Cada actualización mensual requiere reentrenar el MEMORY model, y el model merging conlleva una pérdida de accuracy del 11–19%</button>
+</div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿En qué situación específica tiene más sentido adoptar MEMO en lugar de RAG vectorial?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'MEMO no es adecuado para corpus dinámicos. Precisamente el cambio frecuente del corpus es el principal contraargumento.')">Corpus de noticias que se actualiza cada hora, donde la velocidad de respuesta es crítica</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'Si la trazabilidad exacta es un requisito (auditoría, legal), MEMO es un bloqueador: responde desde pesos, no devuelve snippets exactos.')">Sistema de compliance donde cada respuesta debe citar el artículo exacto de la regulación</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',2,this,true,'Correcto. Este es el perfil ideal de MEMO: corpus estable, preguntas de síntesis que cruzan muchos documentos, sin requisito de cita exacta. El paper muestra +130% sobre HippoRAG2 en NarrativeQA, que es exactamente este tipo de tarea.')">Análisis de un corpus de 200 informes de investigación estables, donde las preguntas requieren conectar información dispersa en múltiples informes</button>
+</div>
+</div>
+</div>
+<!-- Glossary terms -->
+<div class="gterm" id="gt-wikiMemory">
+<div class="gterm-header">
+<span class="gterm-nombre">Wiki Memory</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Patrón de memoria compilada en el que un LLM procesa el corpus de documentos y genera páginas de conocimiento estructuradas (enciclopedia interna) antes de la fase de inferencia. Las queries se responden desde estas páginas en lugar de desde los documentos originales. Ventaja: consolidación del conocimiento. Riesgo principal: contaminación de memoria si el LLM compilador comete errores, que se propagan a todas las queries futuras. → Ver sección 6.11.2.</div>
+</div>
+<div class="gterm" id="gt-memo">
+<div class="gterm-header">
+<span class="gterm-nombre">MEMO (Memory as a Model)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura de memoria parametrizada (arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY como si fuera un colega con el corpus memorizado. Ventaja: coste de inferencia fijo, robusto al ruido. Riesgo: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
+</div>
+<div class="gterm" id="gt-reflections">
+<div class="gterm-header">
+<span class="gterm-nombre">Reflections (MEMO)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">En la arquitectura MEMO, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus de documentos, utilizados para el fine-tuning supervisado del MEMORY model. El paper define cinco tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
+</div>
+<div class="gterm" id="gt-executive">
+<div class="gterm-header">
+<span class="gterm-nombre">Executive (MEMO)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">En la arquitectura MEMO, el modelo de lenguaje grande (LLM principal) que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive (de Qwen a Gemini, por ejemplo) no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
+</div>
+<h3 id="s6116">6.11.6 Tres memorias distintas, no una: procedimiento, corrección, relación</h3>
+<p>Wiki Memory y MEMO, arriba, compilan <em>conocimiento</em>: el sistema estudia documentos una vez y responde desde ahí en lugar de recuperar siempre. Hay un problema distinto, propio de agentes que ejecutan tareas repetidas en lugar de solo responder preguntas, que conviene separar con nombre propio porque se confunde con facilidad: la memoria de <strong>cómo</strong> hacer algo, la de <strong>qué salió mal</strong> la última vez, y la de <strong>cómo se relacionan</strong> las cosas encontradas — tres ejes que no se sustituyen entre sí.</p>
+<div class="callout-normativo">
+<strong>⚠️ Nota de atribución</strong>
+    Lo que sigue describe un patrón de diseño observado en sistemas de agentes en producción (documentado para Kimi Agent Swarm de Moonshot AI, agosto 2026), no una funcionalidad que este manual pueda verificar de forma independiente en su totalidad. El "context graph" (memoria de relación, más abajo) está confirmado por fuentes externas. La convención de "Skill" descrita —una carpeta con instrucciones, scripts y referencias, cargada automáticamente al inicio de una ejecución— coincide, rasgo por rasgo, con la función Skills ya existente de Claude/Claude Code, y no se ha podido confirmar de forma independiente como una función propia de Kimi bajo ese nombre. Trátese el patrón como diseño transferible, no como afirmación verificada sobre un producto concreto.
+  </div>
+<p>Los tres ejes:</p>
+<ul>
+<li><strong>Memoria de procedimiento</strong> — una carpeta con instrucciones, scripts de apoyo y material de referencia para una tarea que se repite, cargada automáticamente al empezar. Hace la ejecución más rápida cada vez, porque el procedimiento ya no se reconstruye desde cero.</li>
+<li><strong>Memoria de corrección</strong> — un fichero que registra qué falló la última vez y qué regla se dedujo de ese fallo, leído automáticamente al empezar cada sesión sobre el mismo proyecto. Hace la ejecución más <em>correcta</em>, no solo más rápida — es el eje que la memoria de procedimiento por sí sola no cubre.</li>
+<li><strong>Memoria de relación</strong> — un grafo de entidades y aristas construido a partir de lo que agentes en paralelo van encontrando: no solo qué hechos existen, sino qué conecta con qué. Sin esto, investigar cien empresas devuelve cien fichas sueltas en lugar de la respuesta a "¿cuáles comparten proveedor?".</li>
+</ul>
+<p>Ningún eje sustituye a los otros dos: un procedimiento sin memoria de corrección repite el mismo error cada vez más rápido; una memoria de corrección sin procedimiento al que aplicarse no tiene dónde engancharse; un grafo de relaciones sin los otros dos es una fotografía fija que no vuelve a crecer.</p>
+<div class="warning">
+<strong>⚠️ El riesgo que este patrón no resuelve por sí solo</strong>
+    Un fichero de memoria de corrección que solo <em>añade</em> reglas —"lección destilada de la última revisión", cargada automáticamente, sin ningún mecanismo de poda— es exactamente el objeto que §8.7b describe como deuda técnica del prompt, y exactamente el que Chakrabarti (§8.7b, arXiv:2608.11095) mide creciendo sin límite en ficheros CLAUDE.md/AGENTS.md reales: añadir una regla cuesta nada, borrarla con seguridad exige recordar por qué se añadió. Una memoria de corrección bien diseñada necesita el mismo campo <code>why</code> con número verificable que propone §8.7b.3 — no basta con que el fichero se lea automáticamente; también hay que poder retirar de él lo que ya no hace falta.
+  </div>
+<h3 id="s6117">6.11.7 Dónde vive el grafo en este mismo proyecto</h3>
+<p>La memoria de relación de este apartado —un grafo de entidades y aristas construido por agentes en paralelo— es, en esencia, lo que una capa de grafo dentro de un motor de recuperación está para hacer. Vale la pena decirlo sin rodeos: es exactamente el mismo objeto que persigue GraphRAG (§6.6), con una motivación distinta (memoria acumulada entre ejecuciones de agente, en vez de recuperación dentro de una sola consulta). Un sistema que ya tenga una capa de grafo construida y medida no necesita reinventar este patrón desde cero — necesita decidir si también quiere alimentarla entre sesiones, no solo dentro de cada una.</p>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 6.12 — DocLang: cuando el documento se escribe para la máquina
+     Insertar entre 6.11 y 6.x (ejercicio práctico)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<hr class="sep"/>
+<div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> DocLang es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h2 id="s612">6.12 DocLang: cuando el documento se escribe para la máquina<span class="version-badge">2026-08</span></h2>
+<div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚡ Dato normativo — alta caducidad</strong><br/>
+  DocLang fue anunciado en junio de 2026. Es un estándar emergente sin adopción consolidada en el momento de escribir este manual. Se incluye no como solución establecida sino como <strong>debate abierto</strong> que todo arquitecto de sistemas RAG debería conocer.
+</div>
+<h3 id="s6121">6.12.1 El problema que DocLang intenta resolver</h3>
+<p>Todas las arquitecturas cubiertas en este capítulo — vectorial, jerárquica, GraphRAG, Wiki Memory, MEMO — comparten un punto de partida silencioso: el documento original fue escrito para ser leído por humanos. El pipeline de IA lo transforma después: lo fragmenta, lo vectoriza, lo indexa, lo reescribe para la wiki, lo destila en pesos. Esta transformación es costosa, frágil y siempre implica pérdida de información.</p>
+<p>DocLang invierte esa lógica. En lugar de transformar documentos humanos para que las máquinas los entiendan, propone crear documentos que nazcan ya en un formato nativo para IA — estructurado, semánticamente etiquetado, con roles de lectura y orden explícitos. Es, en la analogía de sus promotores, lo que HTML fue para la web: no un formato para mostrar a humanos, sino un estándar para que los sistemas lo interpreten consistentemente.</p>
+<!-- DocLang vs RAG pipeline visual -->
+<div style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:var(--accent);color:white;padding:12px 20px;font-weight:700;font-size:.88rem;">
+      📄 Dos filosofías de documento para IA
+    </div>
+<div style="padding:20px;background:var(--card-bg);display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+<div>
+<div style="font-weight:700;color:var(--muted);font-size:.82rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">Paradigma actual — transformación</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="padding:8px 12px;background:var(--border);border-radius:6px;">📄 Documento escrito para humanos</div>
+<div style="text-align:center;color:var(--muted);">↓ chunking</div>
+<div style="padding:8px 12px;background:var(--border);border-radius:6px;">✂️ Fragmentación + pérdida</div>
+<div style="text-align:center;color:var(--muted);">↓ embedding</div>
+<div style="padding:8px 12px;background:var(--border);border-radius:6px;">🔢 Vectorización + pérdida</div>
+<div style="text-align:center;color:var(--muted);">↓ indexación</div>
+<div style="padding:8px 12px;background:var(--green-light);border:1px solid var(--green);border-radius:6px;">🤖 Recuperable por IA</div>
+</div>
+<div style="margin-top:10px;font-size:.73rem;color:var(--muted);">Cada paso es una oportunidad de pérdida semántica.</div>
+</div>
+<div>
+<div style="font-weight:700;color:var(--accent);font-size:.82rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">DocLang — diseño nativo</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="padding:8px 12px;background:var(--accent-light);border:1px solid var(--accent);border-radius:6px;">📋 Documento escrito en DocLang</div>
+<div style="text-align:center;color:var(--muted);">↓ sin transformación</div>
+<div style="padding:8px 12px;background:var(--accent-light);border:1px solid var(--accent);border-radius:6px;">🏷️ Roles semánticos explícitos</div>
+<div style="text-align:center;color:var(--muted);">↓ sin pérdida</div>
+<div style="padding:8px 12px;background:var(--green-light);border:1px solid var(--green);border-radius:6px;">🤖 Directamente consumible</div>
+</div>
+<div style="margin-top:10px;font-size:.73rem;color:var(--muted);">El documento ya sabe que será leído por una máquina.</div>
+</div>
+</div>
+</div>
+</div>
+<h3 id="s6122">6.12.2 Quién está detrás y por qué importa</h3>
+<p>DocLang está gobernado por la Linux Foundation (proyecto LF AI &amp; Data) con IBM, Nvidia y Red Hat como fundadores del grupo de trabajo. ABBYY — una de las organizaciones con mayor experiencia histórica en document intelligence — es contribuidora principal. La gobernanza abierta y neutral de vendedor sigue el modelo de estándares que ha funcionado en networking, documentación y la web.</p>
+<p>Se construye sobre DocLing, un toolkit open-source ya en uso que transforma PDFs, documentos Word y hojas de cálculo en representaciones estructuradas. DocLang es la capa de estandarización encima de esa capacidad técnica ya probada.</p>
+<h3 id="s6123">6.12.3 El debate que abre — no solo la solución técnica<span class="version-badge">2026-08</span></h3>
+<div class="callout-autor">
+<strong>★ Debate abierto — sin respuesta establecida</strong><br/>
+  Lo que sigue no es una posición técnica del manual. Es una pregunta que merece formularse antes de adoptar DocLang o cualquier estándar similar.
+</div>
+<p>La propuesta de DocLang es técnicamente atractiva. Elimina el cuello de botella de la transformación, reduce la pérdida semántica, mejora la interoperabilidad. Sus promotores tienen razón en que los estándares de documento actuales fueron diseñados para un mundo pre-IA y que ese desajuste tiene coste real.</p>
+<p>Pero la eficiencia técnica no agota la pregunta. Hay una tensión más profunda que DocLang no resuelve y que, en su forma actual, ni siquiera plantea:</p>
+<div style="margin:20px 0;border-left:4px solid var(--purple);padding:16px 20px;background:var(--purple-light);border-radius:0 8px 8px 0;font-size:.88rem;line-height:1.8;">
+<strong>Si un documento se escribe sabiendo que su lector principal es una máquina, ¿sigue siendo el mismo tipo de documento?</strong><br/><br/>
+  Un contrato escrito para ser procesado por un agente no contiene las mismas garantías que un contrato escrito para ser leído por un abogado humano responsable. Un informe médico estructurado para optimizar la recuperación por IA no conserva necesariamente la ambigüedad clínica que un médico necesita para hacer un juicio de excepción. Una política interna redactada en DocLang puede ser perfectamente recuperable — y perfectamente vaciada del razonamiento situacional que le daba sentido.
+</div>
+<p>Esto no es un argumento contra DocLang. Es un argumento contra adoptarlo sin pensar en qué clase de documentos son candidatos legítimos y cuáles no.</p>
+<div class="callout" style="border-color:var(--slate);background:var(--card-bg);">
+<strong>📋 Este riesgo no es teórico — ya ocurrió tres veces</strong><br/>
+  El mecanismo que DocLang puede activar tiene precedentes documentados. Los sistemas ERP de los años noventa y dos mil recodificaron el conocimiento organizativo en rutinas de "mejores prácticas" que solo consultores e IT podían leer: la organización no perdió el proceso, perdió la capacidad de negociarlo (Van Stijn y Wensley, 2005). Los sistemas de historia clínica electrónica produjeron <em>note bloat</em> documentado — más del 50% del texto en notas hospitalarias duplicado — porque los incentivos de facturación desincentivaron el razonamiento clínico aunque los campos existieran. El sistema de certificación del Boeing 737 MAX estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
+  El patrón en los tres casos es el mismo: <strong>un sistema optimizado para recuperar respuestas de-optimiza silenciosamente la preservación de la incertidumbre</strong>. DocLang no inventa ese mecanismo. Lo mueve aguas arriba, al momento en que se escribe el documento.
+</div>
+<!-- Decision table -->
+<div style="margin:20px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:9px 14px;text-align:left;border-radius:8px 0 0 0;">Tipo de documento</th>
+<th style="padding:9px 14px;text-align:left;">¿Candidato a DocLang?</th>
+<th style="padding:9px 14px;text-align:left;border-radius:0 8px 0 0;">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
+<td style="padding:8px 14px;">Documentación técnica, manuales de producto, FAQs</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--green);">✅ Sí</td>
+<td style="padding:8px 14px;color:var(--muted);">El significado no depende de la forma; la estructuración mejora la recuperación sin pérdida constitutiva</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
+<td style="padding:8px 14px;">Políticas operativas, procedimientos internos, SLAs</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--green);">✅ Sí</td>
+<td style="padding:8px 14px;color:var(--muted);">Beneficia de recuperación precisa; el contenido es instrumental, no interpretativo</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;">Contratos y documentos legales</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--orange);">⚠ Con cautela</td>
+<td style="padding:8px 14px;color:var(--muted);">La ambigüedad jurídica deliberada puede perderse; requiere validación legal específica</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;">Informes médicos, historiales clínicos</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--orange);">⚠ Con cautela</td>
+<td style="padding:8px 14px;color:var(--muted);">El juicio clínico de excepción puede no ser estructurable sin pérdida; riesgo de falsa precisión</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;">Actas de reunión con conflictos y razonamientos internos</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--red);">❌ Riesgo alto</td>
+<td style="padding:8px 14px;color:var(--muted);">El valor está en la textura de la deliberación; estructurar para recuperación elimina exactamente lo que importa</td>
+</tr>
+<tr>
+<td style="padding:8px 14px;">Análisis estratégico, evaluaciones de riesgo complejas</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--red);">❌ No recomendado</td>
+<td style="padding:8px 14px;color:var(--muted);">La complejidad del razonamiento es constitutiva del valor; optimizar para recuperación destruye la argumentación</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s6124">6.12.4 DocLang y la gobernanza de datos documentales</h3>
+<p>Un elemento que sus promotores presentan como ventaja merece atención especial: DocLang incorpora controles de gobernanza que permiten especificar cómo puede usarse el contenido de un documento — incluyendo políticas sobre privacidad, extracción y entrenamiento de modelos de IA.</p>
+<p>Esto es técnicamente valioso. Pero conviene entender lo que es y lo que no es: es un metadato en un formato de archivo, no un acuerdo ético vinculante. La diferencia importa especialmente en contextos regulados donde las obligaciones del AI Act (como proveedor o deployer del sistema) no se transfieren ni se delegan a un campo de metadatos. Un documento que dice "no usar para entrenamiento de modelos" en su cabecera DocLang no equivale a una cláusula contractual ni a una política de privacidad auditada.</p>
+<div class="callout-umbral">
+<strong>📐 Para tus decisiones de arquitectura</strong><br/>
+  DocLang puede simplificar significativamente el pipeline RAG para documentos instrumentales (documentación, procedimientos, FAQs). Antes de adoptarlo, hazte tres preguntas: (1) ¿El significado de este documento depende de su forma o solo de su contenido? (2) ¿Quién es el lector real — un humano que decide, o un agente que ejecuta? (3) ¿Los controles de gobernanza de DocLang son suficientes para los requisitos regulatorios de tu caso de uso?
+</div>
+<div class="gterm" id="gt-doclang">
+<div class="gterm-header">
+<span class="gterm-nombre">DocLang</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Estándar emergente de formato de documento nativo para IA, gobernado por la Linux Foundation (LF AI &amp; Data), con IBM, Nvidia y Red Hat como fundadores del grupo de trabajo (2026). Propone documentos estructurados desde su creación para consumo por LLMs y agentes, eliminando el coste de transformación del pipeline RAG. Incorpora controles de gobernanza para privacidad y uso de contenido. Construido sobre DocLing. La pregunta de qué tipos de documentos son candidatos legítimos a este formato es un debate abierto con implicaciones técnicas y éticas. → Ver sección 6.12. <span class="norm-vigencia" title="Estándar emergente — sin adopción consolidada en 2026">⚡ alta caducidad</span></div>
+</div>
+<hr class="sep"/>

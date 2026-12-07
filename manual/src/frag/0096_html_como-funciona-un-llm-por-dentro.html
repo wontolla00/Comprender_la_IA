@@ -1,0 +1,52 @@
+<h1>Cómo funciona un LLM por dentro</h1>
+<p class="chapter-subtitle">Sin matemáticas innecesarias. Con la precisión suficiente para tomar decisiones de arquitectura correctas.</p>
+<div class="chapter-meta"><span>⏱ 80 minutos</span><span>🎯 Todos los perfiles</span><span>📋 Prerrequisito: Módulo 1</span></div>
+<div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-left:4px solid #6366F1;padding:1.1rem 1.4rem;margin:1.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#6366F1;margin-bottom:.5rem">// qué cubre este capítulo — y qué no</div>
+<div style="font-size:.9rem;color:var(--text);line-height:1.75">
+<strong>Este capítulo (Cap. 5) abre el capó:</strong> mecanismo de atención Q/K/V, cómo se forman los pesos durante el entrenamiento, fine-tuning y LoRA. Es el <em>cómo funciona por dentro.</em><br/><br/>
+<strong>Cap. 0</strong> cubría el nivel conductual: cómo el LLM predice, por qué no es determinista, por qué alucina, qué consecuencias tiene para tus decisiones de ingeniería. Si no lo leíste, hazlo primero — este capítulo asume ese modelo mental.<br/><br/>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+<div style="background:rgba(99,102,241,.08);border-radius:6px;padding:10px 14px;">
+<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 0 · Nivel conductual</div>
+<div style="font-size:.8rem;line-height:1.6;">Qué hace el LLM · Por qué alucina · No-determinismo · Consecuencias para RAG</div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
+<div style="background:rgba(99,102,241,.08);border-radius:6px;padding:10px 14px;">
+<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 5 · Nivel mecanístico</div>
+<div style="font-size:.8rem;line-height:1.6;">Cómo funciona la atención · Pesos y entrenamiento · Fine-tuning / LoRA · Decisiones de arquitectura profundas</div>
+</div>
+</div>
+<div style="margin-top:10px;font-size:.82rem;color:var(--muted);">Si Cap. 0 te resultó obvio por experiencia previa, Cap. 5 es donde encontrarás contenido nuevo. Si Cap. 0 fue denso, lee la sección 5.1 antes de continuar.</div>
+</div>
+</div>
+</div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    No necesitas saber hacer backpropagation para trabajar bien con LLMs. Pero sí necesitas entender qué ocurre dentro para saber cuándo el modelo falla estructuralmente y cuándo el problema está en tu uso de él. Este capítulo te da esa intuición.
+  </div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Comparar</strong> — Compararás fine-tuning vs RAG vs prompt engineering para un caso dado.</p>
+</div>
+<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Describir</span><span>el mecanismo de atención y explicar por qué la longitud del contexto afecta al rendimiento y al coste.</span></li>
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Comparar</span><span>SFT, LoRA y RLHF y seleccionar la técnica de ajuste apropiada para un caso de uso dado.</span></li>
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Evaluar</span><span>si un comportamiento de un LLM es un problema de arquitectura (pesos) o de uso (prompt/contexto).</span></li>
+</ul>
+<div class="expands">🔄 <strong>Ampliando Cap. 0:</strong> en el Capítulo 0 viste que los LLMs predicen el siguiente token. Esta sección entra en el mecanismo de atención que hace posible esa predicción — no es contenido nuevo, es la profundización que el Cap. 0 prometía.</div>
+<div class="callout" id="mapa-cap5" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo tiene tres niveles de profundidad. El núcleo (5.1-5.7) basta para la mayoría de los lectores; el resto es consulta puntual.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Núcleo — lee esto</td><td style="padding:8px 12px;"><a href="#s50">5.0 Qué es un tensor</a> · <a href="#s51">5.1 Distribución estadística</a> · <a href="#s52">5.2 Atención</a> · <a href="#s53">5.3 Generación token a token</a> · <a href="#cap54">5.4 Temperatura y muestreo</a> · <a href="#s55">5.5 Ventana de contexto</a> · <a href="#s56">5.6 Knowledge cutoff</a> · <a href="#s57">5.7 Fine-tuning</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Contexto largo en profundidad</td><td style="padding:8px 12px;"><a href="#cap55b">5.5b Lost in the middle</a> · <a href="#s55c">5.5c Atención híbrida</a> · <a href="#s55d">5.5d RoPE y YaRN</a> · <a href="#s55e">5.5e Erosión de contexto ★</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Decidir qué modelo usar</td><td style="padding:8px 12px;"><a href="#s57b">5.7b MoE</a> · <a href="#s57c">5.7c Cuantización y destilación</a> · <a href="#s57f">5.7f Leyes de escalado</a> <span style="color:var(--muted);font-size:.8rem;">— lo que necesita quien integra vía API o RAG: cuantización sí/no, MoE sí/no, qué tamaño.</span></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Servir modelos propios (infraestructura)</td><td style="padding:8px 12px;"><a href="#s57d">5.7d FlashAttention, inf. especulativa y continuous batching</a> · <a href="#s57e">5.7e Hardware</a> · <a href="#s57g">5.7g Cómo se sirve un MoE (expert parallelism)</a> <span style="color:var(--muted);font-size:.8rem;">— 💡 Avanzado. Solo si tu equipo opera la inferencia (vLLM, TGI, GPUs propias). Si consumes un modelo por API, sáltalas sin perder nada que el resto del manual dé por sabido.</span></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Referencia avanzada (plegada)</td><td style="padding:8px 12px;"><a href="#s52b">5.2b Taxonomía de mecanismos de atención</a></td></tr>
+</tbody>
+</table>
+</div>

@@ -1,0 +1,84 @@
+<h2 id="s18raft">1.8 RAFT en profundidad: cómo se construye y cuándo merece el coste</h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    La sección 1.7 presentó RAFT como una cuarta vía. Esta sección explica cómo funciona por dentro para que puedas tomar la decisión de usarlo con criterio técnico, no por intuición.
+  </div>
+<p>RAFT (Retrieval-Augmented Fine-Tuning, Zhang et al., UC Berkeley / Microsoft, 2024) nació de una observación empírica sencilla: un LLM base, aunque bien entrenado, no sabe <em>ignorar activamente</em> los fragmentos irrelevantes que el retrieval introduce inevitablemente. Su comportamiento por defecto es ponderar todos los chunks recuperados, incluso los distractores. RAFT entrena al modelo específicamente para hacer lo contrario.</p>
+<h3>El mecanismo de construcción de datos de entrenamiento</h3>
+<p>El dataset de entrenamiento RAFT no es una colección de pares (pregunta, respuesta). Cada ejemplo de entrenamiento tiene cuatro componentes:</p>
+<table>
+<thead><tr><th>Componente</th><th>Qué contiene</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td><strong>Pregunta (Q)</strong></td><td>Pregunta real sobre el corpus de dominio</td><td>Entrada del sistema</td></tr>
+<tr><td><strong><span class="gt">Documento oráculo (D*)<span class="tt">En RAFT: el fragmento del corpus que realmente responde la pregunta de entrenamiento. El modelo aprende a identificarlo y citarlo correctamente entre los distractores recuperados.</span></span></strong></td><td>El fragmento del corpus que realmente responde Q</td><td>La fuente correcta que el modelo debe aprender a identificar</td></tr>
+<tr><td><strong><span class="gt">Documentos distractor<span class="tt">En RAFT: fragmentos del corpus plausibles pero irrelevantes para la pregunta. Simulan el ruido que el retrieval introduce inevitablemente en producción. El modelo aprende a ignorarlos activamente.</span></span></strong> (D₁…Dₙ)</td><td>Otros fragmentos del corpus, plausibles pero irrelevantes para Q</td><td>El ruido que el retrieval real introducirá en producción</td></tr>
+<tr><td><strong>Respuesta con cadena de pensamiento (A*)</strong></td><td>Respuesta correcta que cita explícitamente el documento oráculo (<code>@doc_k</code>) y descarta los distractores</td><td>El comportamiento que el modelo aprende a replicar</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 El ratio distractor-oráculo importa</strong>
+    El paper original de Zhang et al. encontró que el mejor rendimiento se obtiene con una mezcla <strong>~80% de ejemplos con distractores / ~20% con solo el documento oráculo</strong>. Si entrenas solo con oráculos, el modelo aprende a confiar en todos los fragmentos recuperados y pierde la capacidad de discriminar. Si entrenas solo con distractores, el modelo puede volverse excesivamente escéptico.
+  </div>
+<h3>El pipeline de generación del dataset</h3>
+<div class="pipeline">
+<div class="pipe-step"><span class="pi">📄</span><div class="pl">Corpus dominio</div><div class="ps">Manuales, normativas, KB</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">✂️</span><div class="pl">Chunking</div><div class="ps">Mismo que en RAG</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🤖</span><div class="pl">Generar preguntas</div><div class="ps">LLM genera Q para cada chunk</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🎲</span><div class="pl">Mezclar distractores</div><div class="ps">D* + D₁…Dₙ aleatorios</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🧠</span><div class="pl">Generar A* con CoT</div><div class="ps">LLM potente genera respuesta con citas</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🏋️</span><div class="pl">Fine-tuning</div><div class="ps">Sobre el modelo base elegido</div></div>
+</div>
+<p>El paso más crítico y costoso es la generación de A* con cadena de pensamiento. El paper original usó GPT-4 para este paso. En 2025-2026, usar un modelo de razonamiento (o3, DeepSeek-R1) como anotador mejora significativamente la calidad de las cadenas de pensamiento en el dataset de entrenamiento, produciendo modelos RAFT que generalizan mejor ante variaciones de las preguntas.</p>
+<h3>Qué aprende el modelo RAFT y qué no</h3>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Lo que RAFT aprende</h4>
+<ul>
+<li>Identificar cuál de los fragmentos recuperados responde realmente la pregunta</li>
+<li>Ignorar activamente los distractores (incluso cuando son temáticamente plausibles)</li>
+<li>Citar las fuentes correctas en el formato esperado</li>
+<li>Aplicar la terminología y el estilo del dominio específico</li>
+<li>Generar respuestas coherentes cuando ningún fragmento responde (con el 20% de ejemplos sin oráculo)</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Lo que RAFT NO aprende</h4>
+<ul>
+<li>A responder preguntas cuya respuesta no está en el corpus (alucinará)</li>
+<li>A adaptarse a corpus que cambian: requiere re-entrenamiento</li>
+<li>A mejorar el retrieval upstream (sigue dependiendo de un buen retrieval)</li>
+<li>Conocimiento del mundo fuera del corpus de dominio</li>
+</ul>
+</div>
+</div>
+<h3>Coste real de implementar RAFT</h3>
+<p>Antes de decidir RAFT, el equipo debe asumir que necesita:</p>
+<ul>
+<li><strong>Generación del dataset:</strong> para un corpus de 10.000 chunks, entre 5.000 y 20.000 ejemplos de entrenamiento. Con GPT-4o o un modelo equivalente como anotador: 50-200 € en API. Con un modelo de razonamiento (o3): 300-1.500 €.</li>
+<li><strong>Fine-tuning:</strong> un fine-tuning de un modelo de 7B-70B parámetros sobre 10.000 ejemplos requiere entre 2 y 10 horas de GPU A100. En cloud: 30-150 €. Un modelo más grande (70B) puede requerir múltiples GPUs.</li>
+<li><strong>Reevaluación completa:</strong> el modelo entrenado debe evaluarse sobre un golden dataset de dominio, igual que cualquier modelo fine-tuneado.</li>
+<li><strong>Re-entrenamiento cuando el corpus cambia:</strong> si la base de conocimiento se actualiza con frecuencia, RAFT se vuelve caro de mantener.</li>
+</ul>
+<div class="warning">
+<strong>⚠️ RAFT no reemplaza un buen retrieval — lo asume</strong>
+    Si el retrieval upstream es deficiente (los documentos correctos no llegan entre los top-k recuperados), RAFT no puede compensarlo. RAFT mejora lo que el LLM hace con los fragmentos que recibe; no mejora cuáles fragmentos recibe. La calidad del embedding y del índice vectorial sigue siendo la condición de base.
+  </div>
+<h3 id="s18raft-radio">El watermark que sobrevive al fine-tuning: radioactividad</h3>
+<p>El pipeline de arriba tiene dos pasos marcados como "🤖"/"🧠": un LLM genera las preguntas y otro —normalmente más potente— genera A* con cadena de pensamiento. Desde agosto de 2026, si ese anotador es un modelo con marcado estadístico activo (Claude, y progresivamente el resto de proveedores de frontera, bajo el Art. 50.2 del AI Act — ver Cap. 16), ese paso deja de ser solo una decisión de coste y calidad: el texto generado lleva una señal estadística imperceptible insertada token a token, y esa señal puede sobrevivir al fine-tuning.</p>
+<p>Sander et al. (Meta FAIR / École Polytechnique, NeurIPS 2024) lo llaman <strong>radioactividad</strong> y lo miden, no lo especulan: <em>"si el modelo sospechoso es open-weight, entrenar con instrucciones marcadas es detectable con alta confianza (p&lt;10⁻⁵) incluso cuando solo el 5% del texto de entrenamiento está marcado"</em>. El 5% no es un umbral de seguridad — es el punto más bajo que el estudio probó y ya bastó.</p>
+<div class="warning">
+<strong>⚠️ Dos condiciones que limitan el alcance, no que lo anulan</strong>
+    El resultado del 5%/p&lt;10⁻⁵ es específicamente el caso <strong>open-weight</strong>: si publicas los pesos del modelo RAFT, un tercero con el detector correcto puede argumentar con esa confianza que entrenaste con salida de otro proveedor. Si solo sirves el modelo por API, la propiedad no desaparece pero es mucho más difícil de medir desde fuera — no hay cifra publicada para ese caso. Y el paper mide familias de watermark tipo <em>green-list</em>; Claude usa <em>tournament sampling</em> (SynthID-Text) — la transferencia del mecanismo es plausible por diseño (ambos alteran la distribución de probabilidad del siguiente token) pero no está confirmada específicamente para la implementación de Anthropic. Trata el mecanismo como demostrado y la cifra exacta para Claude como no establecida todavía.
+  </div>
+<p>La consecuencia práctica conecta con dos sitios donde el manual ya construye el mismo argumento desde otro ángulo. §10.10.3 distingue <strong>tinta</strong> (una cláusula que el modelo o el usuario deben interpretar y cumplir por buena fe) de <strong>cemento</strong> (una restricción que el sistema hace cumplir sin depender de nadie). Las condiciones comerciales de la mayoría de proveedores de frontera prohíben usar sus outputs para entrenar modelos competidores — hasta ahora, tinta pura, casi inaplicable desde fuera. La radioactividad no cambia la cláusula; cambia si alguien puede <em>medir</em> su incumplimiento. Y §4.7 ya exige que el campo de procedencia (origen, autoría, clasificación humano/sintético) sea parte del esquema de ingesta desde el primer momento, no un enriquecimiento posterior — la misma disciplina aplica aquí: cada ejemplo del dataset RAFT generado por un LLM externo debería registrar qué modelo lo generó y cuándo, porque es la única forma de decidir después, cuando el mix se haya barajado con otras fuentes, qué fracción del corpus es candidata a portar una marca.</p>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
+<p>Puedes describir la arquitectura de un sistema RAG a un equipo de negocio o a un equipo técnico. Sabes en qué se diferencia de tu pipeline ETL, qué hace cada componente y cuándo elegirías RAG frente a fine-tuning. Entiendes cómo se construye un dataset RAFT y bajo qué condiciones merece el coste frente a RAG estándar. En tu próxima reunión sobre un proyecto de IA, reconocerás de qué están hablando y podrás hacer las preguntas correctas sobre chunking, modelo de embedding y base de datos vectorial.</p>
+</div>
+<hr class="sep"/>

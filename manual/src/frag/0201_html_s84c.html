@@ -1,0 +1,55 @@
+<h2 id="s84c" data-nivel="profundidad">8.4c Few-shot como técnica de calibración cultural y de dominio</h2>
+<p>El few-shot prompting proporciona 2-6 ejemplos del par (input → output esperado) dentro del prompt. Es la técnica con mayor retorno por inversión para dominios con lenguaje específico, porque opera como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
+<h3>Por qué los modelos aprenden por analogía, no solo por definición</h3>
+<p>Aunque el system prompt puede <em>definir</em> teóricamente los criterios, los modelos de lenguaje tienen mucha mayor dificultad para aplicar definiciones abstractas que para replicar patrones concretos. Esta asimetría tiene consecuencias prácticas importantes:</p>
+<div class="comparativa">
+<div class="comp-lado a">
+<h4>Solo definición (zero-shot)</h4>
+<p>"Un intercambio es válido si es explícitamente consensuado entre adultos. Un intercambio es problemático si incluye coacción, aislamiento o intento de trasladar la comunicación fuera de la plataforma."</p>
+<p><em>Resultado:</em> el modelo aplica su prior estadístico general, que puede sobre-moderar vocabulario legítimo del dominio.</p>
+</div>
+<div class="comp-lado b">
+<h4>Definición + ejemplos (few-shot)</h4>
+<p>Misma definición, más 4 ejemplos "frontera" donde el modelo ve casos reales clasificados correctamente, incluyendo el razonamiento.</p>
+<p><em>Resultado:</em> el modelo aprende el <em>criterio</em>, no solo la categoría. Generaliza desde los ejemplos de forma mucho más precisa.</p>
+</div>
+</div>
+<h3>La estructura óptima del prompt para dominios específicos</h3>
+<pre style="overflow-x:auto;white-space:pre-wrap;word-break:break-word;"><code class="language-text">// CAPA 1: System prompt — el "manifiesto" del dominio
+Eres un sistema de moderación experto para una plataforma de [descripción del dominio].
+Contexto cultural: [descripción del lenguaje y normas específicas del dominio].
+No censures el lenguaje natural del entorno — tu objetivo es detectar [descripción precisa de lo problemático].
+
+// CAPA 2: Few-shot — los "ejemplos de oro"
+// Incluir 4-6 ejemplos frontera con razonamiento explícito:
+
+Ejemplo 1:
+Mensaje: "[Texto con vocabulario específico del dominio, pero contenido legítimo]"
+Razonamiento: Es un intercambio dentro de los códigos de la plataforma. No hay asimetría ni coacción.
+Clasificación: VERDE
+
+Ejemplo 2:
+Mensaje: "[Texto aparentemente neutral pero con táctica de manipulación]"
+Razonamiento: Aplica adulación excesiva + intento de traslado a canal externo. Posible patrón de captación.
+Clasificación: NARANJA
+
+// CAPA 3: User prompt — inyección dinámica del contenido a clasificar
+Analiza el siguiente mensaje y proporciona:
+1. Razonamiento breve
+2. Clasificación: VERDE / NARANJA / ROJO
+Mensaje: {{mensaje}}
+</code></pre>
+<div class="callout">
+<strong>💡 Por qué los ejemplos deben incluir el razonamiento</strong>
+    Cuando el few-shot incluye el proceso de pensamiento en cada ejemplo (no solo la clasificación final), el modelo replica ese razonamiento en producción (Chain-of-Thought implícito). Esto produce dos ventajas: mayor precisión en casos frontera, y outputs auditables donde se puede leer por qué el modelo tomó una decisión.
+  </div>
+<h3>Cuándo el few-shot supera al fine-tuning</h3>
+<p>Un conjunto de 4-6 ejemplos cuidadosamente seleccionados (los "ejemplos de oro") supera frecuentemente al fine-tuning en las primeras fases de un proyecto porque:</p>
+<ul>
+<li>No requiere corpus labellisé de miles de ejemplos</li>
+<li>Los criterios pueden modificarse cambiando el prompt, sin reentrenar</li>
+<li>El resultado es inmediatamente auditable (el prompt es el modelo de decisión)</li>
+<li>Evita el riesgo de sobreajuste a un corpus pequeño o sesgado</li>
+</ul>
+<p>El fine-tuning pasa a ser pertinente cuando el few-shot no supera el 85% de precisión en el golden dataset y se dispone de más de 1.000 ejemplos etiquetados de calidad — típicamente entre 9 y 12 meses tras el lanzamiento de un sistema en producción (umbrales orientativos del autor, no un estándar).</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Corrección (sep. 2026): estas cifras (85%, 1.000 ejemplos, 9-12 meses) son un orden de magnitud ilustrativo, no un umbral validado empíricamente — el punto de cruce real depende de la criticidad de la tarea, el coste de cada tipo de error, la calidad del corpus y la capacidad del modelo base. Mismo aviso que este manual ya aplica a la tabla de mitigación de alucinaciones (§0.4.2): una cifra redonda sin fuente ni metodología es una heurística de partida, no una métrica empírica.</p>

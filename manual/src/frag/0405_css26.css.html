@@ -1,0 +1,30 @@
+<style>
+#mm22{--bg:#0e1a2b;--card:#13253a;--line:#1e3350;--txt:#e8f0f8;--mut:#9fb3c8;
+ --acc:#c792ea;--acc2:#ff9e4a;
+ font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);
+ border:1px solid var(--line);border-radius:14px;padding:22px;max-width:1060px;margin:24px auto}
+#mm22 h3{margin:0 0 4px;font-size:1.15rem}
+#mm22 .sub{margin:0 0 16px;color:var(--mut);font-size:.9rem}
+#mm22 .pasos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+#mm22 .pasos button{cursor:pointer;font:inherit;color:var(--txt);text-align:center;
+ background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);
+ border-radius:8px;padding:8px 4px;font-size:.74rem}
+#mm22 .pasos button b{display:block;font-size:1.1rem;margin-bottom:2px}
+#mm22 .pasos button.on{background:#2c2547;border-color:var(--acc)}
+#mm22 .pasos button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#mm22 .det{background:var(--card);border:1px solid var(--line);border-radius:10px;
+ padding:14px 16px;min-height:96px;font-size:.92rem;margin-bottom:18px}
+#mm22 .det h4{margin:0 0 6px;font-size:.98rem;color:var(--acc)}
+#mm22 .calc{border:1px solid var(--line);border-radius:10px;padding:16px;background:#101c2e}
+#mm22 .calc h4{margin:0 0 10px;font-size:.95rem;color:var(--acc2)}
+#mm22 .fila{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:.88rem}
+#mm22 .fila label{display:flex;gap:8px;align-items:center}
+#mm22 input[type=range]{accent-color:var(--acc2);width:220px}
+#mm22 select{font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+#mm22 .res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#mm22 .res div{background:var(--card);border:1px solid var(--line);border-radius:8px;
+ padding:8px 10px;font-size:.8rem;color:var(--mut)}
+#mm22 .res b{display:block;font-size:1.05rem;color:var(--txt)}
+#mm22 .nota{margin-top:10px;font-size:.82rem;color:var(--mut)}
+@media(max-width:760px){#mm22 .pasos{grid-template-columns:repeat(3,1fr)}#mm22 .res{grid-template-columns:1fr 1fr}}
+</style>

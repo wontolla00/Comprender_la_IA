@@ -1,0 +1,78 @@
+<h2 id="s106">10.6 Trazabilidad en sistemas multi-agente: el mínimo irrenunciable</h2>
+<p>La trazabilidad en agentes no es opcional: es lo que te permite depurar, auditar y mejorar el sistema cuando algo falla. Diseñarla desde el primer día es diez veces más fácil que añadirla a posteriori.</p>
+<ul>
+<li><strong>Un ID único por tarea:</strong> se propaga por todos los agentes del pipeline. Permite reconstruir la cadena completa de decisiones para cualquier output.</li>
+<li><strong>Log de cada llamada al LLM:</strong> input completo (prompt de sistema + prompt de usuario + contexto), output, latencia, modelo y versión.</li>
+<li><strong>Log de cada herramienta usada:</strong> qué herramienta, con qué parámetros, qué devolvió.</li>
+<li><strong>Puntos de control deterministas:</strong> inserta validaciones de código entre agentes probabilísticos para detectar errores antes de que se propaguen al siguiente agente.</li>
+</ul>
+<div class="callout concept">
+<h4 id="ca-objeto-decision">📐 Concepto del autor: un objeto de decisión estructurado sigue siendo texto generado <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>Una práctica cada vez más extendida para mejorar la trazabilidad es obligar a cada agente a emitir, además de su respuesta, un objeto estructurado con campos como <code>confidence_score</code>, <code>discarded_candidates</code> o <code>source_trace</code> — una especie de "explicación de su razonamiento" en formato máquina. La intención es buena: parece dar visibilidad sobre el proceso interno del agente, no solo sobre su resultado final.</p>
+<p>Pero ese objeto estructurado no es una ventana al estado interno del modelo. Es <strong>texto generado por el mismo proceso probabilístico</strong> que genera la respuesta — el modelo no "consulta" su confianza real ni una lista real de candidatos descartados; produce una secuencia de tokens plausible que tiene la forma de esos campos, calibrada para parecer razonable, no para ser fiel a ningún cálculo interno verificable. Es una reconstrucción narrativa post-hoc, no un registro de auditoría.</p>
+<p>La consecuencia práctica: un <code>confidence_score: 0.92</code> es exactamente tan alucinable como cualquier otra afirmación del modelo. Tratarlo como si fuera una medición —y tomar decisiones automatizadas basadas en ese número (p. ej. "si confidence &gt; 0.9, no escalar a humano")— traslada el problema de fiabilidad del Cap. 10.3 a un campo que aparenta ser más confiable precisamente porque tiene forma de dato. Si necesitas una señal de confianza real, ha de venir de una fuente verificable fuera del propio LLM —probabilidades de token (logprobs), un clasificador entrenado aparte, o una regla determinista— no de que el modelo declare su propia confianza en prosa con apariencia de JSON.</p>
+</div>
+<div class="warning">
+<strong>🔄 Campo en evolución activa</strong>
+    Los frameworks de agentes cambian con rapidez: versiones, APIs y recomendaciones de este capítulo pueden quedar desactualizadas en 6–12 meses. Consulta la documentación oficial antes de elegir en un proyecto real.
+  </div>
+<h3>Comparativa de frameworks de agentes</h3>
+<p>La decisión de framework no es estética: afecta directamente a la trazabilidad, el debugging y la viabilidad en producción. Esta tabla compara las opciones principales —incluido el SDK de agentes de OpenAI— según criterios operativos, no según popularidad.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>LangChain / LangGraph</th>
+<th>AutoGen (Microsoft)</th>
+<th>CrewAI</th>
+<th>OpenAI Agents SDK</th>
+<th>Implementación custom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trazabilidad nativa</td>
+<td>Media — LangSmith añade observabilidad, pero requiere configuración explícita y cuenta externa</td>
+<td>Baja — los logs multi-agente son verbosos pero no estructurados para auditoría</td>
+<td>Baja — abstracciones de alto nivel ocultan el flujo real de decisiones</td>
+<td>Alta — tracing integrado de fábrica (traza visual en la plataforma de OpenAI) sin necesidad de una herramienta externa como LangSmith</td>
+<td>Alta — tú defines exactamente qué se registra y cómo</td>
+</tr>
+<tr>
+<td>Debugging en producción</td>
+<td>Medio — LangGraph es más debuggeable que LangChain clásico gracias a su modelo de grafo explícito</td>
+<td>Difícil — el flujo conversacional entre agentes es difícil de reproducir</td>
+<td>Difícil — las abstracciones de "roles" ocultan el prompt real enviado</td>
+<td>Medio-Alto — el modelo de agents + handoffs + guardrails es explícito y visualizable, pero el ecosistema de tooling de terceros es aún más reducido que el de LangGraph</td>
+<td>Fácil — control total sobre cada llamada y su resultado</td>
+</tr>
+<tr>
+<td>Madurez (2026)</td>
+<td>Alta — ecosistema amplio, pero historial de breaking changes frecuentes entre versiones</td>
+<td>Media — activo, respaldado por Microsoft Research, API menos estable</td>
+<td>Media — popular para demos, menos casos documentados en producción real</td>
+<td>Media — lanzado en 2025 como sucesor de Swarm; adopción en crecimiento rápido pero con menos historial en producción a gran escala que LangChain/LangGraph</td>
+<td>N/A — depende de tu equipo</td>
+</tr>
+<tr>
+<td>Velocidad de prototipado</td>
+<td>Alta</td>
+<td>Media</td>
+<td>Alta</td>
+<td>Alta — API minimalista, pensada explícitamente para prototipado rápido</td>
+<td>Baja — semanas vs días</td>
+</tr>
+<tr>
+<td>Recomendado para…</td>
+<td>Prototipos, sistemas de riesgo bajo-medio con equipo familiar con el ecosistema</td>
+<td>Investigación, multi-agente experimental, equipos con acceso a soporte MS</td>
+<td>Demos, PoC rápidos, sistemas donde la velocidad de construcción supera al control</td>
+<td>Equipos ya dentro del ecosistema OpenAI (modelos, Assistants API) que priorizan tracing nativo sin añadir una herramienta de observabilidad externa</td>
+<td>Sistemas de Nivel 3–4, producción crítica, auditorías regulatorias, equipos con tiempo de desarrollo</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La regla práctica</strong>
+    Usa un framework para llegar al prototipo. Evalúa si sus abstracciones son compatibles con tus requisitos de trazabilidad. Si no lo son, el coste de migrar a custom antes de producción es menor que el de depurar un incidente en producción sin logs útiles.
+  </div>

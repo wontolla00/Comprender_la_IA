@@ -1,0 +1,97 @@
+<h2 id="s66">6.6 GraphRAG: cuando las relaciones importan más que los fragmentos</h2>
+<div id="w-graphrag" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="position:absolute;top:0;right:0;width:220px;height:220px;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">🕸 GraphRAG — pipeline operativo paso a paso</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">La búsqueda vectorial estándar pierde relaciones entre entidades. GraphRAG las preserva. Navega cada fase del pipeline.</p>
+<div style="display:flex;gap:5px;margin-bottom:18px;flex-wrap:wrap;">
+<button class="gr-tab" data-g="0" onclick="grShow(0)" style="background:rgba(16,185,129,.8);color:#fff;border:none;padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;">① Extracción</button>
+<button class="gr-tab" data-g="1" onclick="grShow(1)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;">② Grafo</button>
+<button class="gr-tab" data-g="2" onclick="grShow(2)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;">③ Communities</button>
+<button class="gr-tab" data-g="3" onclick="grShow(3)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;">④ Summaries</button>
+<button class="gr-tab" data-g="4" onclick="grShow(4)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:700;cursor:pointer;transition:all .2s;">⑤ Retrieval híbrido</button>
+</div>
+<div id="gr-panel" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div class="gr-content" id="gr-g0">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:8px;">① Extracción de entidades y relaciones</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">El LLM lee cada chunk y extrae entidades (personas, organizaciones, conceptos, lugares) y las relaciones entre ellas. No es NER clásico: el LLM infiere relaciones semánticas.</p>
+<div style="background:rgba(16,185,129,.15);border-radius:6px;padding:8px 10px;font-size:.76rem;font-style:italic;">"Anthropic [ORG] → fundada por → Dario Amodei [PER]"<br/>"Claude [PRODUCTO] → desarrollado por → Anthropic [ORG]"</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚙ Consideraciones técnicas</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Coste:</strong> un LLM call por chunk durante la indexación. Muy superior a embedding puro.</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Calidad:</strong> depende del prompt de extracción. Entidades mal extraídas se propagan al grafo.</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Cuándo vale el coste:</strong> corpus con entidades relacionadas que el retrieval vectorial pierde (normativa, investigación, empresas)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="gr-content" id="gr-g1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:8px;">② Construcción del grafo de conocimiento</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Las entidades extraídas se convierten en nodos; las relaciones en aristas con peso (frecuencia de co-ocurrencia + confianza de la extracción). Las entidades duplicadas se resuelven por co-referencia.</p>
+<div style="background:rgba(16,185,129,.15);border-radius:6px;padding:8px 10px;font-size:.76rem;">Nodo: "Anthropic" (peso=47 menciones)<br/>Aristas: fundada_por, financiada_por, compite_con, desarrolla<br/>Co-referencia: "la compañía" → "Anthropic"</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚙ Estructuras del grafo</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nodos:</strong> entidades con embeddings propios</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Aristas:</strong> relaciones tipadas con peso de confianza</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Almacenamiento:</strong> Neo4j, NetworkX, o custom; los embeddings de nodos en la vectorstore habitual</div>
+</div>
+</div>
+</div>
+</div>
+<div class="gr-content" id="gr-g2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:8px;">③ Community detection</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Algoritmos de clustering de grafos (Leiden, Louvain) agrupan las entidades en comunidades temáticas. Cada comunidad representa un "tema" del corpus.</p>
+<div style="background:rgba(16,185,129,.15);border-radius:6px;padding:8px 10px;font-size:.76rem;">Community A: Anthropic, Claude, Dario Amodei, alineamiento<br/>Community B: OpenAI, GPT-4, Sam Altman, ChatGPT<br/>Community C: regulación, AI Act, GPAI, Comisión Europea</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚙ Por qué importa</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Las comunidades permiten responder queries globales sobre el corpus sin recuperar fragmentos individuales</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">El tamaño de la comunidad refleja la importancia relativa del tema en el corpus</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Cuándo usar:</strong> queries como "¿cuáles son los temas principales del corpus?" o "resume la situación de X sector"</div>
+</div>
+</div>
+</div>
+</div>
+<div class="gr-content" id="gr-g3" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:8px;">④ Community summaries</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">El LLM genera un resumen de cada comunidad a partir de sus entidades y relaciones. Estos resúmenes son el contexto de alto nivel que el retrieval usa para queries globales.</p>
+<div style="background:rgba(16,185,129,.15);border-radius:6px;padding:8px 10px;font-size:.76rem;font-style:italic;">"Community A trata sobre el ecosistema de alineamiento de IA, con foco en Anthropic y sus modelos Claude. Las relaciones principales incluyen fundación, investigación y gobernanza..."</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚙ Estructura jerárquica</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 0:</strong> comunidades de bajo nivel (entidades individuales)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 1:</strong> clusters de comunidades (temas)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 2:</strong> meta-comunidades (sectores, dominios)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">La query determina qué nivel de granularidad usar</div>
+</div>
+</div>
+</div>
+</div>
+<div class="gr-content" id="gr-g4" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:8px;">⑤ Retrieval híbrido: local + global</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">GraphRAG combina dos modos de retrieval según el tipo de query. La elección entre local y global puede ser explícita (por tipo de query) o dinámica (el router decide).</p>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(16,185,129,.15);border-radius:6px;padding:6px 9px;"><strong>Local search:</strong> query sobre entidad específica → grafo de vecinos → fragmentos fuente</div>
+<div style="background:rgba(16,185,129,.15);border-radius:6px;padding:6px 9px;"><strong>Global search:</strong> query sobre el corpus global → community summaries relevantes → map-reduce</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">🎯 Cuándo GraphRAG supera a RAG estándar</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Multi-hop: "¿Qué empresas financian a investigadores que trabajan en alineamiento?"</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Global: "¿Cuáles son los temas dominantes en este corpus normativo?"</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Relacional: "¿Cómo se relaciona X con Y según los documentos?"</div>
+<div style="background:rgba(220,38,38,.15);border-radius:5px;padding:6px 9px;color:rgba(255,255,255,.7);"><strong>Cuándo NO usar:</strong> corpus pequeño, queries directas de recuperación, sin presupuesto de indexación LLM</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,41 @@
+<h2 id="s145">14.5 Infraestructura de gobernanza: los seis elementos</h2>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Lo que necesitas tener</h4>
+<ul>
+<li><strong>AI Risk Register:</strong> inventario de todos los sistemas IA de la organización, clasificados por nivel de criticidad, con propietario, fecha de última evaluación y estado de cumplimiento.</li>
+<li><strong>Política de uso aceptable:</strong> qué usos de IA están permitidos, cuáles requieren aprobación previa y cuáles están prohibidos. Firmada por liderazgo.</li>
+<li><strong>Comité de revisión de IA:</strong> grupo multidisciplinar (técnico + legal + negocio + privacidad) que evalúa casos de uso antes del despliegue en sistemas de Nivel 2+.</li>
+<li><strong>Protocolo de incidentes:</strong> qué hacer cuando un sistema de IA produce un output dañino. Quién notifica, a quién, en cuánto tiempo, y cómo se documenta.</li>
+<li><strong>Plan de formación continua:</strong> quién en la organización usa IA, qué debe saber, y cómo se certifica ese conocimiento.</li>
+<li><strong>Documentación por sistema (Model Card + Impact Assessment):</strong> ficha técnica por modelo o sistema (arquitectura, datos, capacidades, límites conocidos, métricas) y evaluación de impacto sobre las personas afectadas. Es el artefacto concreto que satisface la obligación de "documentación técnica" del Cap. 16.3 — sin él, el AI Risk Register tiene una entrada pero ningún expediente detrás.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;margin-top:10px;">El AI Risk Register no es un documento estático: como cualquier activo gobernado, necesita ciclo de vida — <strong>registrar</strong> (alta con propietario) → <strong>revisar</strong> (evaluación periódica, no solo en el despliegue) → <strong>retirar</strong> (baja explícita cuando el sistema se descontinúa). Un registro sin baja formal acumula sistemas fantasma que nadie audita pero que siguen operando — el equivalente organizacional del sesgo de automatización del §14.2: nadie lo revisa porque nadie decidió activamente seguir revisándolo.</p>
+</div>
+<div class="comp-lado a">
+<h4>Lo que suele pasar sin esto</h4>
+<ul>
+<li>Equipos distintos despliegan sistemas similares sin coordinación, duplicando riesgos y esfuerzos.</li>
+<li>Un sistema problemático sigue operando porque nadie sabe quién es el propietario.</li>
+<li>Un incidente se gestiona sin protocolo, con comunicaciones inconsistentes y sin documentación.</li>
+<li>El equipo legal descubre el sistema cuando ya hay una reclamación.</li>
+<li>Los empleados usan IA de formas no sancionadas porque no hay política clara.</li>
+</ul>
+</div>
+</div>
+
+<div class="nota" id="s145-registro-agentes-2026-11"><strong>🔎 Matiz (2026-11) · Un registro de riesgos de agentes necesita tres campos que casi nunca tiene</strong> Si el AI Risk Register de arriba se aplica a agentes, un propietario con nombre no basta. Tres campos, propuestos por un profesional en un post de noviembre de 2026 (práctica sugerida, no un estándar): <b>autoridad</b> (quién puede aceptar este riesgo y hasta qué límite), <b>evidencia</b> (dónde vive la prueba de que el control funciona y si es independiente del sistema que se evalúa; ver <a href="#s105b">§10.5b</a>, quien construye no es quien juzga) y <b>disparador</b> (el cambio de modelo, de prompt, de herramienta o de datos que obliga a reevaluar la fila; ver Cap. 15). Dos reglas de tratamiento: se <b>bloquea</b> lo irreversible o de alto impacto (aprobación humana antes de ejecutar) y se <b>vigila</b> lo reversible, y tras valorar probabilidad e impacto se <b>sube un nivel</b> la valoración si la peor acción no se puede deshacer. Para clasificar los riesgos propios de un agente, la lista de <a href="#s218-agentico">§21.8</a> da un vocabulario común. Véanse también las dos reglas que siguen.</div>
+
+<h3>Dos reglas de gobernanza que faltan en la mayoría de marcos: A0–A4 y la no compensación</h3>
+<p>La infraestructura de gobernanza necesita dos piezas más de vocabulario, ambas adaptables del marco MATOS IA (CC BY 4.0). La primera es una escala de autonomía que gradúa cuánta gobernanza exige cada sistema — porque un asistente que redacta borradores y un agente que ejecuta pagos no pueden regirse por el mismo checklist:</p>
+<table>
+<thead><tr><th>Nivel</th><th>El sistema…</th><th>Gobernanza mínima</th></tr></thead>
+<tbody>
+<tr><td><strong>A0</strong></td><td>Presenta información</td><td>Fuente y limitaciones visibles</td></tr>
+<tr><td><strong>A1</strong></td><td>Recomienda; un humano decide</td><td>Trazabilidad de la recomendación</td></tr>
+<tr><td><strong>A2</strong></td><td>Actúa con aprobación previa</td><td>Registro de aprobaciones, derecho de veto real</td></tr>
+<tr><td><strong>A3</strong></td><td>Actúa y notifica después</td><td>Reversibilidad garantizada, límites por lote, monitorización activa</td></tr>
+<tr><td><strong>A4</strong></td><td>Encadena decisiones y herramientas</td><td>Todo lo anterior + autorización fuerte, idempotencia, contención probada</td></tr>
+</tbody>
+</table>
+<p>La segunda regla es más incómoda y más importante: <strong>la regla de no compensación</strong>. En dominios críticos, el nivel más bajo determina el techo del conjunto — no se promedia. Una evaluación de calidad exquisita no compensa una procedencia de datos rota; un red teaming impecable no compensa que nadie sepa qué versión del corpus sustentó la aprobación. La sofisticación de un dominio no compra indulgencia para otro, porque los fallos materiales viven precisamente en el dominio que nadie miró. Si tu informe de gobernanza produce un único número global, la pregunta correcta es: ¿ese número es un mínimo o un promedio? Si es un promedio, el informe está diseñado para ocultar exactamente lo que debería enseñar.</p>

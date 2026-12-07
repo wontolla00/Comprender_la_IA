@@ -1,0 +1,18 @@
+<h1>Supervisión humana y gobernanza operativa</h1>
+<p class="chapter-subtitle">Cuándo el humano debe estar en el loop, cómo diseñarlo para que sea real y no decorativo, y qué significa gobernanza en la práctica.</p>
+<div class="chapter-meta"><span>⏱ 55 minutos</span><span>🎯 Arquitectos, producto, gobernanza, liderazgo</span><span>📋 Prerrequisito: Cap. 11</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 14</span><dl><dt>Decisión que habilita:</dt><dd>Diseñar la supervisión humana para detectar los fallos que realmente importan, no para existir como casilla de cumplimiento.</dd><dt>Riesgo si se ignora:</dt><dd>Tener "un humano en el proceso" en el papel que en la práctica no está posicionado para detectar el fallo crítico.</dd><dt>Qué hacer mañana:</dt><dd>Revisa el punto de supervisión humana de tu sistema actual y pregúntate qué tipo de fallo detectaría realmente, y cuál se le escaparía.</dd></dl></div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    La supervisión humana es uno de los requisitos que con más frecuencia resulta ineficaz en la práctica: existe en el papel —un humano en el proceso— pero no está diseñada para detectar los fallos que realmente importan. Esta observación proviene de la experiencia del autor y de casos documentados; los estudios empíricos a gran escala sobre calidad de supervisión humana en IA son todavía escasos. Este capítulo te da los principios para que la supervisión sea real, no decorativa, y para construir la infraestructura de gobernanza que el AI Act y tus stakeholders van a exigir.
+  </div>
+<div style="background:linear-gradient(135deg,#1c1917,#44403c);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">Caso ilustrativo: un sistema de scoring de crédito tiene "revisión humana" oficial: un analista aprueba cada decisión. En la práctica, el analista revisa 200 casos al día en turnos de 8 horas — un caso cada 2.4 minutos. El 94% de los casos se aprueba sin modificación. El auditor externo no cuestionó el proceso porque "hay un humano en el loop". El AI Act, sin embargo, exige que la supervisión sea efectiva, no simbólica.</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo sabrás diseñar supervisión que resiste una auditoría real — no solo que aparece en el diagrama de flujo.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Definir</strong> — Definirás umbrales de escalado humano para 3 tipos de fallo distintos y diseñarás el flujo de notificación correspondiente para cada uno.</p>
+</div>

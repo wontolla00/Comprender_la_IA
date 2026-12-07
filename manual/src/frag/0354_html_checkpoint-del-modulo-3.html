@@ -1,0 +1,66 @@
+<h2 style="margin-top:0;border:none;padding:0;font-size:1.15rem;">🏁 Checkpoint del Módulo 3</h2>
+<p style="color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem;margin-top:8px;">Tres escenarios reales. Si puedes razonarlos sin consultar el manual, estás preparado para el Módulo 4.</p>
+<div style="margin-top:20px;display:flex;flex-direction:column;gap:16px;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--red);margin-bottom:8px;">Escenario 1 — Clasificación y arquitectura (Caps. 11 y 12)</div>
+<p style="margin:0;font-size:.95rem;">Una aseguradora quiere usar un LLM para evaluar solicitudes de siniestros: el sistema leería el formulario del cliente, consultaría la base de datos de pólizas y aprobaría o rechazaría el siniestro automáticamente. ¿En qué nivel de criticidad clasificas el sistema? ¿Qué arquitectura propones? ¿Dónde colocas el punto de control humano y por qué?</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--purple);margin-bottom:8px;">Escenario 2 — Degradación silenciosa (Caps. 13 y 15)</div>
+<p style="margin:0;font-size:.95rem;">Seis meses después del despliegue de un sistema RAG para atención al cliente, los usuarios empiezan a quejarse de que las respuestas "ya no son tan buenas". El equipo técnico no tiene datos de calidad históricos y no puede demostrar si el sistema se ha degradado o si las expectativas de los usuarios han cambiado. ¿Qué habrías implementado desde el día 1 para evitar esta situación? ¿Qué harías ahora para diagnosticarla?</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin-bottom:8px;">Escenario 3 — Cumplimiento normativo (Cap. 16)</div>
+<p style="margin:0;font-size:.95rem;">Tu empresa tiene tres sistemas de IA en producción: (A) un chatbot interno que responde preguntas sobre la política de beneficios de RRHH, (B) un sistema que filtra CVs y hace una preselección de candidatos para entrevistas, y (C) un sistema que recomienda contenido en la intranet corporativa. Clasifica cada uno según el AI Act, identifica cuáles tienen obligaciones de alto riesgo y lista las tres acciones más urgentes para cada uno.</p>
+</div>
+</div>
+</div>
+<!-- ENTREGABLE MÓDULO 3 -->
+<div class="entregable" id="entregable-mod3">
+<div class="entregable-header">📄 Entregable del Módulo 3</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+<span style="background:#dbeafe;color:#1e40af;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:600;">⏱ 3–4 horas de trabajo</span>
+<span style="background:#dcfce7;color:#166534;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:600;">🎯 Arquitectos / Gobernanza</span>
+<span style="background:#f3f4f6;color:#374151;padding:2px 10px;border-radius:4px;font-size:.78rem;">📋 Prerrequisito: haber leído Caps. 11–16</span>
+</div>
+<h4>Plan de gobernanza y arquitectura de producción — 1 página</h4>
+<p style="font-size:.94rem;margin-bottom:14px;"><strong>Contexto:</strong> Una entidad financiera quiere desplegar un sistema que, a partir de la documentación del cliente (extractos, contratos, nóminas), genere automáticamente una recomendación de producto financiero personalizada. El sistema se mostraría directamente al cliente sin revisión humana previa en el 80% de los casos.</p>
+<p style="font-size:.93rem;font-weight:700;margin-bottom:8px;">Tu documento debe contener:</p>
+<ol style="font-size:.92rem;line-height:1.85;margin-left:20px;">
+<li><strong>Clasificación AI Act</strong> — ¿qué nivel de riesgo? ¿Qué categoría exacta? ¿Hay práctica prohibida involucrada?</li>
+<li><strong>Lo que cambiarías del diseño propuesto</strong> — el "80% sin revisión" es la decisión más peligrosa. ¿Qué propones en su lugar y con qué criterio?</li>
+<li><strong>Arquitectura mínima de trazabilidad</strong> — lista los 5 elementos que loggearías obligatoriamente en cada transacción y por qué cada uno.</li>
+<li><strong>Punto de control humano</strong> — define el criterio exacto (no "casos complejos": usa una condición medible) que activa la revisión humana.</li>
+<li><strong>Riesgo residual aceptado</strong> — después de tus controles, ¿qué riesgo queda sin cubrir? Nombrarlo explícitamente es parte de un diseño responsable.</li>
+</ol>
+<div style="margin-top:16px;background:rgba(124,58,237,.1);border-radius:6px;padding:12px 16px;font-size:.88rem;color:#4c1d95;font-family:system-ui,sans-serif;">
+<strong>Criterio de calidad:</strong> El entregable debe demostrar que entiendes la diferencia entre controlar el riesgo y eliminarlo. Si tu plan asume riesgo cero, no está terminado.
+
+      <!-- DILEMA M3 — sin respuesta correcta -->
+<div class="callout" style="margin-top:8px;">
+<p><strong>⚖️ Escenario sin respuesta correcta — elige y defiende</strong></p>
+<h4>La degradación silenciosa que nadie quiere parar</h4>
+<p style="font-size:.93rem;margin-bottom:14px;">Tu sistema RAG para atención al cliente lleva 8 meses en producción. El dashboard de calidad muestra que el faithfulness score bajó de 0.84 a 0.71 en los últimos 2 meses. El diagnóstico apunta a que el corpus creció un 40% con documentos de baja calidad añadidos por distintos equipos sin proceso de revisión. Parar el sistema para re-indexar, limpiar el corpus y revalidar implicaría aproximadamente 3 semanas de trabajo y un downtime de 48 horas. El equipo comercial se opone: el sistema está en el centro de la experiencia del cliente y hay una campaña de ventas activa.</p>
+<p>
+<strong>Opción A:</strong> Parar y limpiar ahora. Un faithfulness de 0.71 ya está generando respuestas incorrectas que el equipo de soporte tiene que gestionar manualmente. Cuanto más esperes, más documentos malos entran y más caro es el problema.
+        </p></div>
+<p>
+<strong>Opción B:</strong> Esperar a que termine la campaña (6 semanas) y hacer la limpieza entonces. Mientras tanto, añadir una capa de guardarraíles que rechace respuestas con faithfulness bajo umbral y derive al agente humano.
+        </p></div>
+<p>
+<strong>Opción C:</strong> Intervención parcial inmediata: identificar los documentos de mayor impacto negativo (los que más contribuyen a la bajada) y eliminarlos del índice sin re-indexar el corpus completo. Recuperar parte de la calidad sin downtime completo.
+        </p></div>
+<p style="font-size:.88rem;margin-top:14px;color:var(--muted);font-family:system-ui,sans-serif;"><strong>Tu tarea:</strong> Elige y defiende en 5 líneas. ¿Qué métrica adicional necesitarías para saber si el 0.71 actual ya está causando daño al negocio medible, o si el impacto todavía es tolerable?</p>
+</div>
+<!-- Pie -->
+<div style="text-align:center;margin-top:64px;padding-top:32px;border-top:2px solid var(--accent-light);">
+<p style="font-family:system-ui,sans-serif;color:var(--muted);font-size:.83rem;">
+      Módulo 3 — Construir en producción
+    </p>
+<div style="margin-top:12px;font-family:system-ui,sans-serif;font-size:.9rem;color:var(--accent);font-weight:700;">
+      Siguiente → Módulo 4 · Rol y carrera en la era de la IA
+    </div>
+</div>
+<div class="container">
+<div class="modulo-hero m4">
+<div class="part-header" id="parte4"><h2>Módulo 4 · Rol y carrera</h2></div>

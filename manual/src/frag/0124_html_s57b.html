@@ -1,0 +1,143 @@
+<h2 id="s57b" data-nivel="profundidad">5.7b MoE — Mixture of Experts: cuando el tamaño nominal engaña <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+  Mixtral 8×7B, DeepSeek-V3, Grok-1 y probablemente GPT-4 son modelos MoE. Si seleccionas modelos para producción comparando solo el número de parámetros totales, puedes estar comparando cosas fundamentalmente distintas. Esta sección te da el modelo mental correcto para interpretar esas fichas técnicas.
+</div>
+<h3 id="s57b1">5.7b.1 La idea central: activar solo lo necesario</h3>
+<p>Un modelo denso estándar activa todos sus parámetros para cada token. Un modelo MoE divide sus capas FFN en N sub-redes independientes — los "expertos" — y para cada token activa solo K de ellos (típicamente K=2 de 8 o más). El resto de parámetros permanece inactivo durante ese paso.</p>
+<!-- MoE visual -->
+<div style="margin:28px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;padding:14px 20px;font-weight:700;font-size:.88rem;">
+      🧠 Modelo denso vs. MoE — qué se activa por token
+    </div>
+<div style="padding:24px;background:var(--card-bg);display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+<!-- Denso -->
+<div>
+<div style="font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:12px;">Modelo denso (ej: Llama 3 70B)</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+<div style="text-align:center;margin-bottom:10px;font-size:.75rem;color:var(--muted);">Token de entrada → capa FFN</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;">
+<div style="background:var(--accent);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:white;">FFN</div>
+<div style="background:var(--accent);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:white;">FFN</div>
+<div style="background:var(--accent);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:white;">FFN</div>
+<div style="background:var(--accent);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:white;">FFN</div>
+</div>
+<div style="text-align:center;margin-top:8px;font-size:.72rem;color:var(--red);font-weight:700;">4/4 activos — siempre</div>
+</div>
+<div style="margin-top:10px;font-size:.78rem;padding:10px;background:var(--red-light);border-radius:6px;">
+<strong>70B parámetros → 70B activos por token</strong><br/>
+<span style="color:var(--muted);">Coste de inferencia = tamaño del modelo. Siempre.</span>
+</div>
+</div>
+<!-- MoE -->
+<div>
+<div style="font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:12px;">Modelo MoE (ej: Mixtral 8×7B)</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+<div style="text-align:center;margin-bottom:8px;font-size:.75rem;color:var(--muted);">Token de entrada → router → expertos</div>
+<div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:6px;padding:6px;text-align:center;font-size:.7rem;color:var(--purple);font-weight:700;margin-bottom:8px;">🔀 Router</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;">
+<div style="background:var(--green);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:white;">E1 ✓</div>
+<div style="background:var(--border);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--muted);">E2</div>
+<div style="background:var(--border);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--muted);">E3</div>
+<div style="background:var(--green);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:white;">E4 ✓</div>
+<div style="background:var(--border);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--muted);">E5</div>
+<div style="background:var(--border);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--muted);">E6</div>
+<div style="background:var(--border);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--muted);">E7</div>
+<div style="background:var(--border);border-radius:4px;height:32px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--muted);">E8</div>
+</div>
+<div style="text-align:center;margin-top:8px;font-size:.72rem;color:var(--green);font-weight:700;">2/8 activos — solo los necesarios</div>
+</div>
+<div style="margin-top:10px;font-size:.78rem;padding:10px;background:var(--green-light);border-radius:6px;">
+<strong>47B parámetros totales → ~13B activos por token</strong><br/>
+<span style="color:var(--muted);">Coste de inferencia ≈ modelo denso de 13B. Capacidad total accesible ≈ 47B — no leas esto como "calidad": depende del router y de si la carga se balancea bien entre expertos, no solo del recuento de parámetros.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h3 id="s57b2">5.7b.2 Los tres números que necesitas entender</h3>
+<div style="margin:20px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.82rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:9px 14px;text-align:left;">Modelo</th>
+<th style="padding:9px 14px;text-align:left;">Parámetros totales</th>
+<th style="padding:9px 14px;text-align:left;">Parámetros activos</th>
+<th style="padding:9px 14px;text-align:left;">Arquitectura</th>
+<th style="padding:9px 14px;text-align:left;">Coste inferencia ≈</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;font-weight:700;">Llama 3 70B</td>
+<td style="padding:8px 14px;">70B</td>
+<td style="padding:8px 14px;color:var(--red);font-weight:700;">70B</td>
+<td style="padding:8px 14px;color:var(--muted);">Denso</td>
+<td style="padding:8px 14px;">modelo 70B</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
+<td style="padding:8px 14px;font-weight:700;">Mixtral 8×7B</td>
+<td style="padding:8px 14px;">47B</td>
+<td style="padding:8px 14px;color:var(--green);font-weight:700;">~13B</td>
+<td style="padding:8px 14px;color:var(--purple);">MoE (8 exp., K=2)</td>
+<td style="padding:8px 14px;color:var(--green);">modelo ~13B</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
+<td style="padding:8px 14px;font-weight:700;">DeepSeek-V3</td>
+<td style="padding:8px 14px;">671B</td>
+<td style="padding:8px 14px;color:var(--green);font-weight:700;">~37B</td>
+<td style="padding:8px 14px;color:var(--purple);">MoE (256 exp., K=8)</td>
+<td style="padding:8px 14px;color:var(--green);">modelo ~37B</td>
+</tr>
+<tr>
+<td style="padding:8px 14px;font-weight:700;">Mixtral 8×22B</td>
+<td style="padding:8px 14px;">141B</td>
+<td style="padding:8px 14px;color:var(--green);font-weight:700;">~39B</td>
+<td style="padding:8px 14px;color:var(--purple);">MoE (8 exp., K=2)</td>
+<td style="padding:8px 14px;color:var(--green);">modelo ~39B</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚠ La trampa del titular</strong>
+  "DeepSeek-V3 tiene 671B parámetros" suena a que es imposible de usar localmente. La realidad es doble: el cómputo por token corresponde a ~37B activos, pero los 671B deben estar residentes en memoria. A 4 bits (0,5 bytes por parámetro) son ≈335&nbsp;GB solo en pesos —mínimo, sin KV cache ni buffers—, territorio de servidor multi-GPU y no de estación de trabajo. Activos estiman cómputo; residentes determinan memoria (§5.7g). Cuando leas un benchmark que compara modelos MoE con modelos densos "del mismo tamaño", verifica siempre si están comparando parámetros totales o activos — son métricas diferentes.
+</div>
+<h3 id="s57b3">5.7b.3 Implicaciones para tus decisiones</h3>
+<div style="margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.82rem;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+<div style="background:var(--green);color:white;padding:8px 14px;font-weight:700;font-size:.8rem;">✅ Ventajas MoE en producción</div>
+<div style="padding:14px;background:var(--card-bg);">
+<ul style="padding-left:16px;line-height:1.9;color:var(--text);">
+<li><strong>Coste de inferencia desacoplado del tamaño.</strong> Puedes tener calidad de modelo grande a coste de modelo mediano.</li>
+<li><strong>Escalado eficiente.</strong> Puedes añadir expertos (capacidad) sin aumentar proporcionalmente el coste de inferencia.</li>
+</ul>
+</div>
+</div>
+<div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+<div style="background:var(--red);color:white;padding:8px 14px;font-weight:700;font-size:.8rem;">⚠ Limitaciones MoE a considerar</div>
+<div style="padding:14px;background:var(--card-bg);">
+<ul style="padding-left:16px;line-height:1.9;color:var(--text);">
+<li><strong>Memoria total elevada.</strong> Aunque solo actives 13B por token, los 47B deben estar en memoria. Necesitas suficiente VRAM/RAM para cargar todos los expertos.</li>
+<li><strong>Fine-tuning más complejo.</strong> Si el fine-tuning no llega a los expertos que más trabajan con tus datos, el aprendizaje es menos eficiente. LoRA en MoE requiere cuidado extra en qué capas se aplica.</li>
+<li><strong>Los «expertos» no son especialistas por tema.</strong> No hay un experto de código ni uno de matemáticas: el enrutamiento se aprende y a menudo no es interpretable. En el análisis de enrutamiento del artículo de Mixtral (<a href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener">Jiang et al., 2024, §5</a>) la distribución de expertos es muy parecida para artículos de ArXiv, biología y filosofía; solo DM Mathematics difiere algo, y sí aparecen patrones sintácticos (por ejemplo, los tokens de sangrado en código van siempre a los mismos expertos). Otros trabajos discrepan sobre cuánta especialización por tema hay según el modelo y el tipo de enrutamiento. No cuentes con ella para mejorar calidad en un dominio estrecho sin medirlo.</li>
+<li><strong>Latencia en inferencia distribuida.</strong> Si los expertos están en distintas GPUs, una query puede requerir comunicación entre nodos — latencia adicional no visible en benchmarks de GPU única.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout-autor">
+<strong>★ Nota del autor — sobre benchmarks de MoE</strong><br/>
+  La mayoría de benchmarks públicos comparan modelos MoE y densos por parámetros totales, no activos. Esto sobreestima el "tamaño" efectivo del MoE y puede llevar a conclusiones erróneas sobre eficiencia. Cuando evalúes un modelo MoE para producción, el número que importa para el presupuesto de cómputo es siempre los <strong>parámetros activos por token</strong>, no los totales.
+</div>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Esta sección cubre por qué el MoE importa al <em>elegir</em> un modelo. Para cómo el servidor lo <em>ejecuta</em> en producción — routing, dispatch/combine, expert parallelism, desequilibrio de carga — ver §5.7g.</p>
+<!-- Glosario -->
+<div class="gterm" id="gt-moe">
+<div class="gterm-header">
+<span class="gterm-nombre">MoE (Mixture of Experts)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura de red neuronal en la que las capas FFN se dividen en N sub-redes independientes ("expertos") y un router selecciona solo K de ellos para cada token. Desacopla el tamaño total del modelo (capacidad) de su coste de inferencia (parámetros activos). Ejemplos: Mixtral 8×7B (47B totales, ~13B activos), DeepSeek-V3 (671B totales, ~37B activos). Implicación práctica: al seleccionar modelos MoE, el número relevante para el presupuesto de cómputo son los parámetros activos, no los totales. → Ver sección 5.7b.</div>
+</div>
+<hr class="sep"/>

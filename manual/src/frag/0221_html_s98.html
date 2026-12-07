@@ -1,0 +1,40 @@
+<h2 id="s98">9.8 Tendencias híbridas: RAG + RAFT + modelos de razonamiento</h2>
+<div class="warning">
+<strong>⚡ Sección de alta caducidad</strong>
+    Las arquitecturas híbridas que se describen aquí estaban emergiendo activamente en 2025-2026. Algunas son ya patrones consolidados; otras son investigación aplicada que puede haber evolucionado. Verificar el estado actual antes de implementar.
+  </div>
+<p>Las tres tecnologías (RAG, RAFT, modelos de razonamiento) no son alternativas mutuamente excluyentes. Sus combinaciones tienen perfiles de uso específicos y costes distintos. A continuación, las cuatro combinaciones relevantes en la práctica.</p>
+<h3>Combinación 1: RAG + modelo de razonamiento (la más accesible)</h3>
+<p>Sustituir el LLM generador en un pipeline RAG estándar por un modelo de razonamiento. El pipeline de retrieval no cambia; solo cambia el componente que sintetiza los fragmentos recuperados.</p>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Beneficios documentados</h4>
+<ul>
+<li>Mejor resolución de conflictos entre fragmentos recuperados contradictorios</li>
+<li>Mayor precisión en análisis multi-documento donde el orden y la relevancia relativa importan</li>
+<li>Razonamiento explícito sobre cuál fragmento usar y por qué (con razonamiento visible)</li>
+<li>Menor tasa de alucinaciones en tareas de razonamiento complejo sobre el corpus</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Costes y límites</h4>
+<ul>
+<li>3-10× más lento y más caro por consulta que RAG con LLM estándar</li>
+<li>No mejora el retrieval upstream: un retrieval deficiente sigue produciendo fragmentos incorrectos</li>
+<li>Puede incurrir en overthinking para preguntas simples de recuperación directa</li>
+<li>La latencia puede ser inaceptable para interfaces de usuario en tiempo real</li>
+</ul>
+</div>
+</div>
+<p><strong>Cuándo tiene sentido:</strong> análisis de contratos, due diligence, evaluación regulatoria, cualquier tarea donde múltiples documentos contienen información potencialmente contradictoria y la precisión es crítica. No tiene sentido para chatbots conversacionales, búsqueda de información simple o tareas de alta frecuencia.</p>
+<h3>Combinación 2: RAFT con modelo de razonamiento como anotador</h3>
+<p>En el proceso de construcción del dataset RAFT (sección 1.8), el paso más crítico es la generación de cadenas de pensamiento (CoT) que acompañan cada respuesta de entrenamiento. Usar un modelo de razonamiento (o3, DeepSeek-R1) como anotador en lugar de un LLM estándar produce cadenas de pensamiento de mayor calidad en el dataset de entrenamiento. El modelo fine-tuneado resultante generaliza mejor ante variaciones de preguntas y distractores no vistos durante el entrenamiento.</p>
+<div class="callout">
+<strong>💡 La asimetría de costes que hace esto viable</strong>
+    El coste del modelo de razonamiento como anotador es un coste fijo único de generación del dataset. Una vez generado el dataset, el fine-tuning se realiza sobre un modelo base más pequeño y económico. En producción, el modelo RAFT resultante no usa un modelo de razonamiento: usa el modelo fine-tuneado, que es significativamente más barato por consulta. La inversión en el modelo de razonamiento como anotador se amortiza en la calidad del modelo de producción sin incurrir en el coste por consulta de un modelo de razonamiento.
+  </div>
+<h3>Combinación 3: RAG agentico (Agentic RAG)</h3>
+<p>La variante más importante en adopción real durante 2025. En lugar de un único paso de retrieval, un agente (a menudo alimentado por un modelo de razonamiento) gestiona el retrieval de forma iterativa:</p>
+<p style="font-size:.9rem;color:var(--muted);">Recorre los tres escenarios paso a paso: observa qué decide el agente en cada nodo, cuándo el bucle vuelve a recuperar y cuándo se abstiene.</p>
+<div id="ragag14">
+  

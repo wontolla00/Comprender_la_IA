@@ -1,0 +1,97 @@
+
+<h3 id="s672">6.7.2 El problema del chunk artificial y el nodo semántico</h3>
+<p>La indexación por chunks introduce una discontinuidad arquitectónica fundamental: <strong>el chunk no es una unidad de sentido, es una unidad de tamaño</strong>. Un capítulo de 40 páginas cortado en chunks de 512 tokens produce ~80 fragmentos, cada uno sin contexto de a qué sección pertenece, qué argumento desarrolla, ni qué relación tiene con los fragmentos adyacentes.</p>
+<p>La indexación jerárquica resuelve esto preservando la taxonomía que el propio autor usó para organizar su pensamiento: el árbol de secciones. Cada nodo del árbol es una unidad de sentido real — una sección, un capítulo, una subsección — con sus páginas delimitadas por el TOC original del documento.</p>
+<div class="concepto-autor" style="margin:28px 0;">
+<div class="concepto-badge">📐 Concepto: nodo semántico vs. chunk artificial</div>
+<p>Un <strong>nodo semántico</strong> es una unidad de recuperación que respeta la intención estructural del autor. Su tamaño no es fijo: puede ser una página o veinte, dependiendo de cuánto ocupa esa sección en el documento original. Un <strong>chunk artificial</strong> es una partición de tamaño fijo impuesta sobre el texto, independientemente de las fronteras semánticas del contenido.</p>
+<p>La diferencia operativa: ante una pregunta como <em>"¿qué argumenta la sección 3.2?"</em>, un sistema de nodos semánticos puede recuperar exactamente esa sección. Un sistema de chunks necesita recuperar múltiples fragmentos que quizás no cubran la sección completa, o que incluyan fragmentos de secciones adyacentes.</p>
+<p style="margin-top:10px;font-size:.85rem;color:var(--muted);">Este concepto es una propuesta terminológica del autor. El paradigma operativo correspondiente (indexación sin embeddings usando la estructura del documento como índice) existe en implementaciones como PageIndex. → Ver sección 6.9.</p>
+</div>
+<h3 id="s673">6.7.3 El efecto "lost in the middle" en nodos grandes</h3>
+<p>La indexación jerárquica no es inmune al efecto <em>lost in the middle</em> descrito en la sección 5.5b. Si un nodo del árbol contiene 20.000 tokens (un capítulo largo), el LLM que lo procesa sufrirá el mismo sesgo posicional que afecta a los sistemas de contexto largo: atenderá con más peso el inicio y el final del nodo que su centro.</p>
+<!-- INFOGRAFÍA: Comparación lost-in-the-middle por paradigma -->
+<div style="margin:24px 0;padding:24px;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;">
+<div style="font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:16px;">📊 Impacto de "Lost in the Middle" por paradigma de indexación</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:.78rem;">
+<div style="background:linear-gradient(160deg,var(--accent-light),var(--bg));border-radius:10px;padding:14px;border:1px solid var(--border);">
+<div style="font-weight:700;color:var(--accent);margin-bottom:8px;">① Chunks (512 tok.)</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#16a34a;flex-shrink:0;"></div>
+<span style="color:var(--text);">Inicio — alta retención</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#ca8a04;flex-shrink:0;"></div>
+<span style="color:var(--text);">Centro — degradación media</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#16a34a;flex-shrink:0;"></div>
+<span style="color:var(--text);">Final — alta retención</span>
+</div>
+<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;">Chunks pequeños → windows de contexto cortas → efecto moderado. <strong>Riesgo: pérdida de coherencia entre chunks.</strong></div>
+</div>
+<div style="background:linear-gradient(160deg,var(--green-light),var(--bg));border-radius:10px;padding:14px;border:1px solid var(--border);">
+<div style="font-weight:700;color:var(--green);margin-bottom:8px;">② Jerárquico (nodo)</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#16a34a;flex-shrink:0;"></div>
+<span style="color:var(--text);">Nodos &lt;2000 tokens — sin riesgo</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#ca8a04;flex-shrink:0;"></div>
+<span style="color:var(--text);">Nodos 2000-8000 tok — riesgo moderado</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#dc2626;flex-shrink:0;"></div>
+<span style="color:var(--text);">Nodos &gt;8000 tok — riesgo alto</span>
+</div>
+<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;"><strong>Mitigación:</strong> configurar <code>max_token_num_each_node ≤ 2000</code>. El sistema subdivide recursivamente nodos grandes.</div>
+</div>
+<div style="background:linear-gradient(160deg,var(--pink-light),var(--bg));border-radius:10px;padding:14px;border:1px solid var(--border);">
+<div style="font-weight:700;color:var(--pink);margin-bottom:8px;">③ GraphRAG (community)</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#16a34a;flex-shrink:0;"></div>
+<span style="color:var(--text);">Nodos del grafo — sin riesgo (pequeños)</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#16a34a;flex-shrink:0;"></div>
+<span style="color:var(--text);">Community summaries — compactos</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+<div style="width:12px;height:12px;border-radius:50%;background:#ca8a04;flex-shrink:0;"></div>
+<span style="color:var(--text);">Global search — acumulación de summaries</span>
+</div>
+<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;">La estructura de grafo distribuye la información en nodos pequeños. El riesgo aparece al agregar muchos community summaries en una sola respuesta.</div>
+</div>
+</div>
+</div>
+<h3 id="s674">6.7.4 RAPTOR: el árbol de resúmenes entre el padre-hijo y el grafo</h3>
+<p>Entre la indexación jerárquica de dos niveles (padre→hijo, §1.4) y el grafo de conocimiento completo (§6.6) hay un punto intermedio que resuelve un problema concreto: las preguntas <em>multi-hop</em> que exigen a la vez detalle y visión de conjunto, sin pagar el coste de extraer entidades y relaciones de todo el corpus.</p>
+<p><strong>RAPTOR</strong> (Sarthi et al., 2024) construye un árbol de abstracción recursiva. El procedimiento tiene tres pasos que se repiten hasta llegar a la raíz:</p>
+<ol>
+<li><strong>Hojas:</strong> el documento se trocea en fragmentos pequeños y se embeben normalmente.</li>
+<li><strong>Clustering:</strong> los fragmentos se agrupan por proximidad en el espacio vectorial — no por adyacencia física en el documento. Dos párrafos separados por cuarenta páginas pueden acabar en el mismo clúster si hablan de lo mismo.</li>
+<li><strong>Resumen:</strong> un LLM resume cada clúster. Ese resumen se embebe y pasa a ser un nodo del nivel superior, sobre el que se vuelve a clusterizar.</li>
+</ol>
+<p>El resultado es un árbol donde los niveles bajos contienen literalidad y los altos, síntesis. En consulta se busca <strong>sobre todos los niveles a la vez</strong> (<em>collapsed tree retrieval</em>): una pregunta de dato concreto recupera hojas; una pregunta de tesis general recupera nodos de resumen. El sistema no tiene que decidir de antemano la granularidad — la decide la similitud.</p>
+<div class="callout concept">
+<strong>📐 Dónde encaja respecto a lo que ya has visto</strong>
+<p>La diferencia con el padre→hijo de §1.4 es que ahí la jerarquía la impone el documento (sección → párrafo) y solo tiene dos niveles. En RAPTOR la jerarquía la descubre el clustering, tiene tantos niveles como haga falta, y <em>cruza</em> las fronteras del documento original: un nodo de resumen puede sintetizar material de secciones que el autor nunca puso juntas.</p>
+<p>La diferencia con GraphRAG (§6.6) es qué se modela. GraphRAG modela <em>relaciones entre entidades</em> (quién hizo qué a quién); RAPTOR modela <em>niveles de abstracción del texto</em>. Si tu pregunta es "¿qué conecta a X con Y?", quieres grafo. Si es "¿cuál es el argumento general y dónde está el detalle que lo sostiene?", quieres árbol.</p>
+<p style="margin-top:10px;font-size:.85rem;color:var(--muted);">Los <em>community summaries</em> de GraphRAG cumplen una función análoga a los nodos altos de RAPTOR — son el punto donde ambos paradigmas convergen.</p>
+</div>
+<table>
+<thead><tr><th>Dimensión</th><th>Padre→hijo (§1.4)</th><th>RAPTOR</th><th>GraphRAG (§6.6)</th></tr></thead>
+<tbody>
+<tr><td><strong>Qué estructura</strong></td><td>Jerarquía del documento</td><td>Niveles de abstracción descubiertos por clustering</td><td>Entidades y relaciones</td></tr>
+<tr><td><strong>Niveles</strong></td><td>2, fijos</td><td>3–5 típicos, hasta converger</td><td>Comunidades jerárquicas (Leiden)</td></tr>
+<tr><td><strong>Coste de indexación</strong></td><td>Nulo (solo doble almacenamiento)</td><td>1 llamada LLM por clúster y por nivel</td><td>Alto: extracción de entidades sobre todo el corpus</td></tr>
+<tr><td><strong>Fuerte en</strong></td><td>Precisión con contexto de sección</td><td>Multi-hop y preguntas de síntesis</td><td>Preguntas relacionales y de agregación global</td></tr>
+<tr><td><strong>Re-indexación</strong></td><td>Barata, incremental</td><td>Cara: cambiar un documento invalida su rama de resúmenes</td><td>Muy cara: el grafo se reconstruye</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ El coste que el paper no factura: la re-indexación</strong>
+    RAPTOR es un índice <em>compilado</em>. Construirlo cuesta una llamada LLM por clúster y nivel — asumible como coste único. El problema aparece cuando el corpus cambia: modificar un documento obliga a recalcular los resúmenes de todos los clústeres que lo contenían y, en cascada, los niveles superiores. Por eso RAPTOR encaja en <strong>corpus estáticos o de rotación lenta</strong> (libros, normativa consolidada, informes históricos, documentación de producto congelada por versión) y es mala elección para bases de conocimiento que se actualizan a diario. Es la misma lógica de amortización que gobierna la memoria compilada de §6.11: cuanto más se compila el índice, más caro es mantenerlo fresco.
+  </div>
+<p>Referencia: Sarthi et al., <em>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</em>, 2024 (arXiv 2401.18059). Implementaciones: <code>TreeIndex</code> en LlamaIndex y el repositorio de referencia del paper.</p>
+<hr class="sep"/>

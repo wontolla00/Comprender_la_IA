@@ -1,0 +1,182 @@
+<h2 id="s126" style="margin:0 0 .4rem;color:#7c3aed;font-size:1.15rem;">12.6 Observabilidad en sistemas agentic: más allá de la telemetría</h2>
+<p style="margin:0;font-size:.88rem;color:var(--muted);">La observabilidad no es un problema de logging — es un problema de reconstrucción de decisiones. Esta sección formaliza por qué las tres capas de arquitectura de este capítulo requieren un modelo de observabilidad igualmente estructurado.</p>
+</div>
+<div class="callout">
+<strong>🧵 Por qué esto importa aquí</strong>
+    El Patrón Sándwich garantiza que el LLM <em>propone</em> y el código determinista <em>decide</em>. Pero sin un modelo de observabilidad adecuado, esa separación es inauditable. Cuando el AI Act o un auditor pregunta «¿por qué el sistema tomó esa decisión?», un trace de ejecución no responde la pregunta. Esta sección explica qué responde.
+  </div>
+<h3>El error de categoría más común en equipos de producción</h3>
+<p>La mayoría de equipos instrumentan sus sistemas con traces, métricas y dashboards — y asumen que tienen observabilidad. No la tienen. Tienen <strong>telemetría de ejecución</strong>: registros de lo que ocurrió. La observabilidad real responde una pregunta diferente: <em>¿por qué el sistema eligió este camino entre las alternativas posibles?</em></p>
+<p>En un sistema convencional, un trace se aproxima a una explicación. Ves el call stack, localizas el fallo, corriges. En un sistema agentic, el trace es solo la superficie. Debajo de cada output hay una cadena de decisiones: qué recuperar, qué herramienta invocar, cómo ordenar candidatos, cuándo activar el fallback. El output que observas es el artefacto final de esa cadena — no la cadena misma.</p>
+<div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:1.2rem 1.5rem;margin:1.5rem 0;">
+<div style="font-weight:700;font-size:.85rem;color:var(--accent);margin-bottom:.8rem;">⚠️ La distinción que cambia todo</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:.85rem;">
+<div style="background:rgba(239,68,68,.07);border-radius:6px;padding:.9rem;">
+<div style="font-weight:700;color:#dc2626;margin-bottom:.4rem;">Telemetría</div>
+<p style="margin:0;color:var(--text);">Registra <em>qué ocurrió</em>: tokens, latencia, tool calls, errores. Necesaria, pero no suficiente. Un trace puede decirte que el sistema llamó a una herramienta; no puede decirte si esa llamada fue el resultado de un buen plan o de un agente confundido.</p>
+</div>
+<div style="background:rgba(22,163,74,.07);border-radius:6px;padding:.9rem;">
+<div style="font-weight:700;color:#16a34a;margin-bottom:.4rem;">Observabilidad real</div>
+<p style="margin:0;color:var(--text);">Reconstruye <em>por qué ocurrió</em>: qué alternativas se materializaron, qué criterio de selección se aplicó, qué configuración definía el espacio de posibles decisiones. Es el nivel al que responden auditores y reguladores.</p>
+</div>
+</div>
+</div>
+<h3>Las tres capas de observabilidad — paralelas al Patrón Sándwich</h3>
+<p>Igual que el Patrón Sándwich tiene tres capas funcionales, la observabilidad de un sistema agentic requiere tres capas de registro con propósitos distintos:</p>
+<div style="display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0;">
+<div style="border-left:4px solid #ef4444;background:rgba(239,68,68,.05);border-radius:0 8px 8px 0;padding:1rem 1.3rem;">
+<div style="font-weight:700;font-size:.9rem;color:#ef4444;margin-bottom:.4rem;">① Observabilidad de ejecución — <em>¿qué ocurrió?</em></div>
+<p style="margin:0;font-size:.87rem;">Request traces, latencia, uso de tokens, tool calls, reintentos, estados de error. Es la línea base: todo request debe ser trazable, cada rama visible, cada fallback explícito. Corresponde al clasificador pre-input y al filtro post-output del Sándwich. <strong>Necesaria, pero no suficiente.</strong> La mayoría de equipos tienen solo esta capa y creen que tienen observabilidad completa.</p>
+</div>
+<div style="border-left:4px solid #7c3aed;background:rgba(124,58,237,.05);border-radius:0 8px 8px 0;padding:1rem 1.3rem;">
+<div style="font-weight:700;font-size:.9rem;color:#7c3aed;margin-bottom:.4rem;">② Observabilidad de decisión — <em>¿qué alternativas existían y por qué se eligió esta?</em></div>
+<p style="margin:0;font-size:.87rem;">Captura qué alternativas fueron <strong>materializadas o inducidas por el diseño del sistema</strong> — no «consideradas» en sentido cognitivo, porque los LLMs no exponen su proceso interno de generación de candidatos. Las alternativas existen solo si las fuerzas explícitamente: multi-sampling, logs de reranking, planificación estructurada. Esta es la capa que importa cuando el sistema elige entre herramientas, queries o acciones candidatas. Corresponde al LLM principal del Sándwich — la capa más opaca.</p>
+</div>
+<div style="border-left:4px solid #2563eb;background:rgba(37,99,235,.05);border-radius:0 8px 8px 0;padding:1rem 1.3rem;">
+<div style="font-weight:700;font-size:.9rem;color:#2563eb;margin-bottom:.4rem;">③ Observabilidad de generación — <em>¿qué hizo posibles esas decisiones?</em></div>
+<p style="margin:0;font-size:.87rem;">Captura qué definía el espacio de decisiones posibles: system prompt, registro de herramientas, configuración de recuperación, versión de política, parámetros del modelo — y el estado exacto de los inputs externos en el momento de la inferencia. Si tu pipeline RAG actualizó su índice vectorial tres minutos antes de una request, o una API externa devolvió un schema inesperado, tu configuración interna se verá idéntica pero el output será completamente diferente. Esta capa incluye los <strong>hashes de los payloads de llamadas externas</strong> en el momento de inferencia, no solo la configuración interna. Si no puedes responder «¿por qué existía este espacio de candidatos?», no puedes distinguir un efecto de modelo de un efecto de política.</p>
+</div>
+</div>
+<h3>El elefante en la sala: los LLMs son parcialmente opacos por diseño</h3>
+<p>Hay un problema que ningún framework de observabilidad resuelve completamente: la capa de decisión de un LLM no es directamente accesible. Puedes registrar qué devolvió el modelo. Puedes registrar qué herramienta llamó. No puedes, en la mayoría de despliegues en producción, inspeccionar directamente el proceso de generación de candidatos del modelo ni cómo ponderó las señales en competencia.</p>
+<p>Esto no es una limitación de ingeniería temporal. Es una propiedad arquitectónica de los LLMs actuales — agravada por el hecho de que la «confianza» que expresa un LLM es frecuentemente <strong>una actuación lingüística aprendida via RLHF</strong>, no un estado interno medible. Un LLM no «sabe» que es incierto; ha sido entrenado para producir frases marcadoras de incertidumbre cuando detecta ciertos patrones léxicos. Registra la confianza con su versión de calibrador y trátala como una característica conductual, no como una probabilidad.</p>
+<p>Lo que esto implica para el arquitecto: construir observabilidad de decisión real requiere <strong>arquitectura compensatoria</strong>, no solo mejor instrumentación — y esa arquitectura compensatoria no observa el sistema pasivamente, lo <strong>transforma</strong>:</p>
+<ul>
+<li><strong>Outputs de planificación estructurada:</strong> forzar al modelo a externalizar su razonamiento antes de actuar, convirtiendo el camino de decisión en un artefacto registrado en lugar de un estado latente. Esto aumenta el uso de tokens y reduce la flexibilidad latente del modelo — es un trade-off, no una mejora gratuita.</li>
+<li><strong>Interfaces de selección de herramientas con restricciones:</strong> diseñar la invocación de herramientas para que la selección sea explícita y auditable — y registrar también el conjunto «considerado pero rechazado» y la política de fallback, porque la selección restringida también crea fragilidad cuando la mejor acción es novedosa o composicional.</li>
+<li><strong>Artefactos de decisión estructurados</strong> (planes de acción, intenciones de herramientas, transiciones de estado — no trazas de razonamiento en bruto): capturar la justificación en un schema controlado en lugar de exponer los internos del modelo en texto libre, lo que crea sus propios problemas de seguridad y privacidad.</li>
+<li><strong>Muestreo estratificado:</strong> no registrarás artefactos de decisión completos para el 100% del tráfico. El objetivo realista es 100% de métricas de ejecución agregadas, reconstrucción profunda para tráfico que activa umbrales de anomalía o una muestra representativa estadísticamente — y auditable a esa escala de muestra.</li>
+</ul>
+<h3>El límite epistémico de la reconstrucción</h3>
+<p>Incluso un stack de observabilidad completo choca con una pared que ninguna arquitectura puede sortear del todo.</p>
+<p>Algunas variables que condicionan los outputs de IA son genuinamente <strong>latentes</strong>. Si la presión organizacional forzó al equipo a usar un modelo más barato, o si el objetivo de entrenamiento RLHF suprimió implícitamente ciertos tipos de razonamiento, ninguna arquitectura compensatoria lo registrará. El espacio de candidatos ya estaba colapsado antes de que se ejecutara el prompt. La observabilidad real requiere reconocer lo que el sistema fue <em>entrenado a ocultarse a sí mismo</em> — los sesgos latentes y las presiones upstream que reducen el espacio de decisión antes de que el logger entre en acción.</p>
+<p>Y la reconstrucción no es la recuperación de un proceso único y verdadero. Para sistemas agentic estocásticos, estás reconstruyendo una <strong>distribución sobre procesos plausibles</strong>. Esa es una afirmación epistémica diferente — más débil, pero más honesta.</p>
+<h3>Métricas vs. observabilidad: la distinción que los equipos confunden</h3>
+<p>Los equipos de IA sobreconfían en las métricas porque son limpias, reproducibles y fáciles de presentar. El problema real no es que las métricas sean incorrectas — es que llegan <strong>tarde</strong>.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.5rem;font-size:.85rem;">
+<div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:6px;padding:.9rem;">
+<div style="font-weight:700;color:#dc2626;margin-bottom:.3rem;">📉 Métricas (indicador retrasado)</div>
+<p style="margin:0;">Te dicen que el paciente murió. Son el ground truth último del valor del sistema. Llegan cuando el fallo ya ocurrió.</p>
+</div>
+<div style="background:rgba(22,163,74,.06);border:1px solid rgba(22,163,74,.2);border-radius:6px;padding:.9rem;">
+<div style="font-weight:700;color:#16a34a;margin-bottom:.3rem;">🔬 Observabilidad (indicador adelantado)</div>
+<p style="margin:0;">Te dice que la frecuencia cardíaca bajó hace cinco minutos. Proporciona la reconstrucción forense que explica por qué la métrica falló.</p>
+</div>
+</div>
+<p>El marco correcto: las métricas disparan la alerta; la observabilidad proporciona la reconstrucción forense. Tratarlos como adversarios es un error. El objetivo es cerrar el lag entre ambos.</p>
+<h3>Por qué esto se convierte en un problema de gobernanza — y dónde se bifurca en dos</h3>
+<p>La observabilidad de ingeniería y la observabilidad de gobernanza no son el mismo requisito con el mismo sombrero:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.5rem;font-size:.85rem;">
+<div style="border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);border-radius:0 6px 6px 0;padding:.9rem 1rem;">
+<div style="font-weight:700;color:#b45309;margin-bottom:.4rem;">🔧 Observabilidad de ingeniería</div>
+<ul style="margin:0;padding-left:1.2rem;">
+<li>Máxima fidelidad</li>
+<li>Tolera ruido</li>
+<li>Optimiza para debuggabilidad</li>
+<li>Audiencia: equipo on-call</li>
+</ul>
+</div>
+<div style="border-left:3px solid #6366f1;background:rgba(99,102,241,.06);border-radius:0 6px 6px 0;padding:.9rem 1rem;">
+<div style="font-weight:700;color:#4338ca;margin-bottom:.4rem;">⚖️ Observabilidad de gobernanza</div>
+<ul style="margin:0;padding-left:1.2rem;">
+<li>Estabilidad e interpretabilidad</li>
+<li>Mínima ambigüedad</li>
+<li>Responde a auditores y equipos legales</li>
+<li>Audiencia: reguladores, AI Act</li>
+</ul>
+</div>
+</div>
+<p>A veces estos objetivos entran en conflicto directo. Ingeniería quiere la traza de razonamiento completa. Legal no quiere opciones rechazadas cargadas de PII en almacenamiento frío como activos de datos descubribles y retenidos. Bajo los principios de minimización de datos (RGPD, AI Act), la respuesta no es registrarlo todo y redactar después — es registrar <strong>estructura</strong>, no contenido: puntuaciones, rankings, versiones de política, estimaciones de confianza, la taxonomía de opciones. Resumir o redactar el contenido bruto de opciones rechazadas antes de que llegue al almacenamiento persistente.</p>
+<h3 id="s12-decision-record">El DecisionRecord: el schema que hace auditable el Patrón Sándwich<span class="version-badge">2026-04</span></h3>
+<p>El modo de fallo más peligroso en producción agentic es la <strong>degradación silenciosa para los operadores</strong>. Un mecanismo de fallback puede preservar la continuidad del output — el usuario ve una respuesta plausible — mientras oculta que el método primario falló. Si la capa de observabilidad no marca la aproximación como aproximación, el sistema produce la ilusión de medición donde solo existe estimación.</p>
+<p>La solución concreta es un <code>DecisionRecord</code> como artefacto de primera clase en cada decisión material del sistema. Un registro completo incluye:</p>
+<p style="font-size:.85rem;color:var(--muted);">El principio de fondo —nunca inferir una afirmación fuerte (exactitud, certificación) de una más débil (convergencia, ausencia de error detectado)— tiene un paralelismo formal fuera del dominio LLM: un trabajo de teoría de la computación sobre satisfacción de restricciones (The Keystone Project, "When Local Consistency Isn't Enough", ago. 2026, working paper sin revisar por pares) separa, con demostraciones, consistencia local / insuficiencia representacional / exactitud global certificada, con abstención obligatoria cuando falta el certificado — la misma estructura que el <code>DecisionRecord</code> impone aquí, descrita independientemente para un dominio distinto.</p>
+<div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;overflow:hidden;margin:1.5rem 0;">
+<div style="background:var(--accent,#2563eb);color:white;padding:.6rem 1.2rem;font-family:var(--ff-mono,monospace);font-size:.78rem;font-weight:700;">DecisionRecord — campos mínimos</div>
+<table style="width:100%;border-collapse:collapse;font-size:.83rem;">
+<tr style="background:rgba(0,0,0,.03);">
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);width:35%;">Campo</th>
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);">Propósito</th>
+</tr>
+<tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>candidates_with_scores</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Alternativas materializadas con su puntuación — no inferidas post-hoc</td></tr>
+<tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>policy_version</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Versión exacta de la política activa en el momento de la decisión</td></tr>
+<tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>prompt_hash</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Identificador reproducible del prompt sin almacenar PII</td></tr>
+<tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>retrieval_snapshot_id</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Hash del estado del corpus RAG en el momento de inferencia</td></tr>
+<tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>confidence_estimate</code> + <code>calibrator_version</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Señal conductual con su versión de calibrador — nunca como probabilidad directa</td></tr>
+<tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>evidence_type</code>: <em>measured | estimated</em></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Marca si la señal fue medida o estimada — se propaga a todos los dashboards y alertas</td></tr>
+<tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>deterministic_validation_passed</code>: boolean</td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);"><strong>El campo del AI Act:</strong> ¿fue el output del LLM validado por una regla determinista antes de ejecutarse? Documenta que el Patrón Sándwich funcionó. Sin este campo, la validación determinista es invisible para auditores.</td></tr>
+<tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>known_unknowns</code></td><td style="padding:.55rem 1rem;">Variables que el sistema no puede reconstruir: sustitución de modelo, presiones organizacionales, overrides de política. Hace visible el límite epistémico del registro — los auditores ven lo que no puedes reconstruir, no solo lo que sí puedes.</td></tr>
+</table>
+</div>
+<div class="callout concept" style="border-left:4px solid #f59e0b;background:rgba(245,158,11,.06);">
+<strong>🔗 Conexión con el Patrón Sándwich</strong>
+    El campo <code>deterministic_validation_passed</code> es el puente explícito entre el Patrón Sándwich y la observabilidad de gobernanza. La decisión final no la tomó el LLM — la tomó el código determinista. El <code>DecisionRecord</code> debe dejar constancia de ello. Ante el AI Act (Art. 13: transparencia; Art. 14: supervisión humana), este campo transforma el Patrón Sándwich de convención arquitectónica en evidencia auditable.
+  </div>
+<h3>Extensión: campos de posición de sesión — hacer auditable la erosión de contexto<span class="version-badge">2026-04</span></h3>
+<p>Los campos mínimos anteriores registran <em>qué</em> se decidió y <em>con qué evidencia</em>. Falta una dimensión: <em>en qué punto de la trayectoria de la sesión</em> se tomó la decisión. La sección 5.5e documenta que la calidad de respuesta degrada progresivamente en sesiones largas (erosión de contexto). Si el registro de decisión no captura la posición de sesión, esa degradación es invisible para el auditor — y la pregunta "¿esta decisión errónea ocurrió en un contexto ya erosionado?" no tiene respuesta reconstruible.</p>
+<div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;overflow:hidden;margin:1.5rem 0;">
+<div style="background:#7c3aed;color:white;padding:.6rem 1.2rem;font-family:var(--ff-mono,monospace);font-size:.78rem;font-weight:700;">DecisionRecord — extensión de posición de sesión</div>
+<table style="width:100%;border-collapse:collapse;font-size:.83rem;">
+<tr style="background:rgba(0,0,0,.03);">
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);width:35%;">Campo</th>
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);">Propósito</th>
+</tr>
+<tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>turn_index</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Posición del turno lógico dentro de la sesión (0-based). Las sub-llamadas de un mismo turno (p.ej. pipelines multi-llamada) comparten índice.</td></tr>
+<tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>session_turns</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Total de turnos lógicos de la sesión al cierre. Permite normalizar: el turno 8 de 10 y el turno 8 de 80 no son la misma posición relativa.</td></tr>
+<tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>context_chars_cum</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Volumen acumulado de contexto (prompt+respuesta) hasta este turno. Proxy barato de la profundidad de contexto sin almacenar el contexto mismo — coherente con el principio de registrar <em>estructura, no contenido</em>.</td></tr>
+<tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>erosion_slope</code> <em>(agregado por sesión)</em></td><td style="padding:.55rem 1rem;">Pendiente OLS del drift sobre <code>turn_index</code>, calculada offline al cierre de sesión (ver 5.5e.3). No es un campo del registro individual sino del agregado de sesión — con <code>evidence_type: "measured_correlation"</code>, nunca causal.</td></tr>
+</table>
+</div>
+<p style="font-size:.85rem;color:var(--muted);">→ Conexión con 5.5e: estos tres campos cuestan tres enteros por registro y convierten la erosión de contexto de anécdota ("el agente empezó a fallar") en evidencia reconstruible ("la pendiente de deriva era +0.012/turno desde el turno 20; la decisión impugnada ocurrió en el turno 47 sin reinicio de sesión"). Es la instancia runtime de la regla 3 de esta sección: separar evidencia directa de calidad inferida.</p>
+<h3>Cuatro reglas de diseño para una arquitectura de observabilidad madura</h3>
+<div style="display:flex;flex-direction:column;gap:.8rem;margin:1.2rem 0 1.5rem;">
+<div style="display:flex;gap:1rem;align-items:flex-start;">
+<div style="background:#2563eb;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;">1</div>
+<div><strong>Separa ejecución de interpretación.</strong> Un trace no es una explicación. Tratatarlos como artefactos distintos con propietarios distintos. El equipo de ingeniería no debe ser el único árbitro de qué constituye una explicación suficiente.</div>
+</div>
+<div style="display:flex;gap:1rem;align-items:flex-start;">
+<div style="background:#7c3aed;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;">2</div>
+<div><strong>Separa el camino de decisión del resultado final.</strong> El resultado es evidencia sobre el proceso de decisión, no un sustituto de él. Un buen resultado via un proceso de decisión roto es una deuda técnica, no un éxito.</div>
+</div>
+<div style="display:flex;gap:1rem;align-items:flex-start;">
+<div style="background:#059669;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;">3</div>
+<div><strong>Separa evidencia directa de calidad inferida.</strong> Cuando una señal es estimada y no medida, márcala así en todos los sistemas que la propagan — dashboards, alertas, informes de gobernanza. Si no lo haces, el sistema produce la ilusión de medición donde solo existe estimación.</div>
+</div>
+<div style="display:flex;gap:1rem;align-items:flex-start;">
+<div style="background:#dc2626;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;">4</div>
+<div><strong>Separa la medición del incentivo.</strong> Las métricas de observabilidad inevitablemente se convierten en objetivos. Si tu stack penaliza eventos de fallback o puntuaciones de baja confianza — o peor, los conecta directamente a una señal de recompensa RL o a un SLO de guardia — los equipos ajustarán el sistema para suprimir esas señales. Diseña asumiendo que las métricas serán manipuladas. En la práctica: <em>audita al auditor</em>. Usa un modelo de evaluación separado y congelado o muestreo con revisión humana para verificar que las métricas autoreportadas del sistema primario no han divergido de la realidad.</div>
+</div>
+</div>
+<h3>De la telemetría a los signos: el nivel semántico que falta<span class="version-badge">2026-07</span></h3>
+<p>Hay una distinción conceptual que complementa la arquitectura de tres capas anterior. La telemetría dice «algo ocurrió». Un <strong>signo</strong> dice «algo ocurrió que importa <em>de esta manera específica</em>».</p>
+<p>En sistemas agentic maduros, los componentes deben emitir distinciones significativas en el punto de acción — no esperar a que un observador externo las deduzca del residuo de ejecución. En lugar de solo «request iniciado, herramienta llamada, respuesta recibida», el sistema debería poder emitir: tarea aceptada, contexto juzgado suficiente, límite de autoridad verificado, resultado de herramienta contradice el plan, compromiso en riesgo, output no supera la validación determinista. Estos signos llevan significado que los traces en bruto no tienen. Convierten al <code>DecisionRecord</code> de un log estructurado en evidencia operacionalmente significativa.</p>
+<p>La pregunta de calibración para tu sistema: <em>¿estamos ayudando al sistema a ser más comprensible, o solo hacemos su confusión más buscable?</em> Si es lo segundo, tienes telemetría — no observabilidad.</p>
+<div class="callout" style="background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(124,58,237,.04));border-left:4px solid #2563eb;">
+<strong>🏗️ NLP-last y observabilidad: la conexión arquitectónica</strong><br/>
+<span style="font-size:.88rem;">El Patrón Sándwich es una instancia de lo que en arquitectura de IA se denomina <strong>NLP-last</strong>: el lenguaje es la interfaz de entrada y salida, pero el núcleo de decisión es determinista. En sistemas NLP-last, la observabilidad de decisión se vuelve más tratable porque el código determinista puede emitir signos explícitos — a diferencia del LLM, que solo puede ser inducido a producir artefactos estructurados. Esta es una ventaja arquitectónica del Patrón Sándwich que raramente se documenta: no solo hace el sistema más seguro, lo hace más <em>observable</em>.</span>
+</div>
+<hr class="sep"/>
+<!-- ═══ CAP 13 ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Una arquitectura híbrida bien diseñada todavía necesita demostrar que funciona de forma sostenida. El Cap. 13 cubre cómo validarlo en continuo.</span></div>
+<div class="chapter-header c13" id="cap13">
+<div class="chapter-tag">Capítulo 13 · Módulo 3</div>
+
+<h3>La fuerza probatoria de lo que observas: la escala E0–E4</h3>
+<p>Todo lo anterior — DecisionRecord, telemetría semántica, trazas — produce <em>datos</em>. Pero no todos los datos tienen la misma fuerza probatoria, y la observabilidad madura exige decir cuál tiene cada uno. El marco MATOS IA (un framework de auditoría independiente, CC BY 4.0) formaliza esta gradación en cinco niveles que merecen entrar en tu vocabulario:</p>
+<table>
+<thead><tr><th>Nivel</th><th>Nombre</th><th>Qué es</th><th>Ejemplo en un sistema LLM</th></tr></thead>
+<tbody>
+<tr><td><strong>E0</strong></td><td>Declarativa</td><td>Una afirmación sin artefacto detrás</td><td>«El sistema se monitoriza continuamente» en una slide</td></tr>
+<tr><td><strong>E1</strong></td><td>Documental</td><td>Política, diseño o procedimiento escrito</td><td>El runbook que describe el pipeline de evaluación</td></tr>
+<tr><td><strong>E2</strong></td><td>Operacional</td><td>Log, configuración o resultado observado</td><td>La entrada de log con el score de faithfulness de una respuesta</td></tr>
+<tr><td><strong>E3</strong></td><td>Correlacionada</td><td>Cadena verificable entre decisión, versión, datos y resultado</td><td>Un DecisionRecord completo: qué modelo, qué prompt, qué contexto produjo qué salida</td></tr>
+<tr><td><strong>E4</strong></td><td>Reproducible</td><td>Un tercero puede repetir la medición y obtener el mismo veredicto</td><td>Golden dataset versionado + arnés fijado: cualquiera reejecuta la evaluación</td></tr>
+</tbody>
+</table>
+<p>La utilidad práctica es doble. Primero, como etiqueta: un número en un dashboard sin método registrado es E0–E1 por muy preciso que parezca; el mismo número con su DecisionRecord es E2–E3; solo con dataset y arnés versionados llega a E4. Segundo, como detector de teatro: gran parte de la «observabilidad» que se vende en 2026 vive en E1 (documentos que describen qué se mediría) mientras el dashboard sugiere E3. Preguntar «¿en qué nivel de evidencia está esta métrica?» es la forma más rápida de distinguir instrumentación real de decoración.</p>
+<div class="callout">La distinción medido/estimado que este manual defiende (declarar <code>evidence_type</code> y <code>fallback_reason</code> en cada score) es un caso particular de esta escala: «estimado» es E1–E2, «medido» es E2–E3, y la calibración contra jueces humanos es el salto a E4. <em>Atribución: escala adaptada de MATOS IA (Marco de Auditoría Técnica y Operativa para Soluciones de Datos con IA), CC BY 4.0.</em></div>
+<div class="callout" style="border-left:4px solid #dc2626;">
+<strong>🔍 Caso real: dónde cae en esta escala la "evidencia de gobernanza" que vende un proveedor<span class="version-badge">2026-08</span></strong>
+    En agosto de 2026 IBM anunció Enforcement Tracking para watsonx Orchestrate: agentes en producción «recuperan automáticamente» métricas de hallucination, helpfulness y toxicity, «capturadas y almacenadas como evidencia de gobernanza». La cadencia declarada — recuperación programada en producción, evaluación bajo demanda en desarrollo — y la captura de trazas vía OpenTelemetry/Traceloop son E2 reales: hay log, hay configuración, hay resultado observado. Pero el mecanismo de medición de las tres métricas destacadas es <strong>LLM-as-a-Judge</strong> — un modelo evalúa a otro modelo, y la documentación de IBM permite que el juez «sea cualquier LLM», incluido uno de la propia familia evaluada. Eso satura el techo de la escala en E2–E3: hay <code>DecisionRecord</code> (qué modelo, qué prompt, qué contexto produjo qué salida), pero no hay E4, porque nadie declara con qué golden dataset se calibró ese juez ni si un tercero puede reproducir su veredicto. El marketing del producto lo presenta como «governance proof» — E4 en el vocabulario de esta sección. La documentación técnica, leída con cuidado, lo deja en E2–E3. Es el patrón exacto que el párrafo anterior describe: <em>el dashboard sugiere E3, la evidencia disponible sostiene E1–E2.</em>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:8px;margin-bottom:0;">Fuentes verificadas (agosto 2026): IBM, <a href="https://www.ibm.com/new/announcements/from-governance-policies-to-governance-proof-with-enforcement-tracking-for-watsonx-orchestrate" target="_blank" rel="noopener">«From governance policies to governance proof with Enforcement Tracking for watsonx Orchestrate»</a>; IBM, <a href="https://www.ibm.com/new/announcements/ibms-answer-to-governing-ai-agents-automation-and-evaluation-with-watsonx-governance" target="_blank" rel="noopener">«IBM's answer to governing AI Agents»</a>. Desarrollo del problema del juez intercambiable en §13.14.7.</p>
+  </div>

@@ -1,0 +1,31 @@
+<h2 id="s88b" data-nivel="profundidad">8.8b Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</h2>
+<div class="callout">
+<strong>🧵 Por qué esto no es GraphRAG</strong>
+    El Cap. 6 (§6.5b–6.6) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
+  </div>
+<p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que un pipeline agéntico de 4 nodos con un modelo de equilibrio multiplica la latencia base por 4. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
+<h3>1 · Ver el grafo que ya tienes</h3>
+<p>Antes de escribir código de orquestación, dibuja el grafo real del trabajo: nodos = encargos concretos (no "agentes" genéricos), aristas = dependencias de datos reales, no el orden en que se te ocurrió escribirlos. La pregunta que separa una dependencia real de una arbitraria es simple: ¿el nodo B necesita literalmente un output de A para empezar, o solo lo estás secuenciando por costumbre? La mayoría de pipelines "agénticos" que se comportan como cadenas lineales tienen, en realidad, un grafo con mucho más paralelismo disponible del que su implementación aprovecha.</p>
+<h3>2 · Mover la flota</h3>
+<p>Con el grafo real identificado, tres patrones cubren la mayoría de los casos de producción:</p>
+<table>
+<thead><tr><th>Patrón</th><th>Cuándo</th><th>Riesgo si se aplica mal</th></tr></thead>
+<tbody>
+<tr><td><strong>Fan-out / fan-in en barrera</strong></td><td>Subtareas independientes que después deben converger (p. ej. analizar 5 documentos en paralelo, sintetizar al final)</td><td>La barrera espera al nodo más lento; un solo nodo colgado bloquea todo el fan-in</td></tr>
+<tr><td><strong>Patrón diamante</strong></td><td>Una entrada se bifurca en caminos que se recombinan antes de continuar (p. ej. verificación + generación en paralelo, fusión posterior)</td><td>Fusionar salidas de caminos que evaluaron cosas distintas produce una síntesis que parece coherente y no lo es</td></tr>
+<tr><td><strong>Enrutado en tiempo de ejecución</strong></td><td>El propio grafo decide, según el resultado de un nodo, qué rama activar a continuación</td><td>El grafo deja de ser auditable estáticamente — hace falta loggear la decisión de enrutado, no solo el output de cada nodo</td></tr>
+</tbody>
+</table>
+<h3>3 · Confiar en lo que sale</h3>
+<p>Un grafo con más nodos tiene más superficie de fallo silencioso, no menos: cada arista es un punto donde un output plausible pero incorrecto se propaga sin que nada lo detecte. Tres medidas, en orden de coste creciente:</p>
+<ul>
+<li><strong>Verificación adversarial</strong> — un nodo cuya única función es intentar refutar el output del nodo anterior, no reformularlo con otras palabras, y que recibe el output y el criterio de aceptación pero no el historial de razonamiento del nodo que lo produjo (contexto fresco), para no heredar su encuadre. Aplica el mismo principio de §7 (el verificador no puede compartir el encuadre del que verifica) al interior del grafo.</li>
+<li><strong>Aislamiento de nodos</strong> — cada nodo recibe solo el contexto que necesita, no el historial completo del grafo. Reduce la propagación de un error de encuadre temprano a todos los nodos posteriores, al coste de que el nodo aislado puede repetir un error que otro nodo ya corrigió.</li>
+<li><strong>Ciclos con convergencia garantizada ("loop until dry")</strong> — cuando un nodo puede reintentar, el ciclo necesita una condición de parada explícita e independiente del propio nodo (número máximo de iteraciones, o un criterio de convergencia medido desde fuera), no "hasta que el modelo diga que ya está bien".</li>
+</ul>
+<h3>4 · Que no arruine el presupuesto</h3>
+<p>La regla que ya viste en §8.8 (reducción de coste) aplica con más fuerza cuantos más nodos tiene el grafo: no todos los nodos necesitan el mismo modelo. Escalona el coste por nodo según lo que ese nodo realmente decide — un modelo barato y rápido para nodos de clasificación o extracción estructurada, uno caro solo en los nodos donde el razonamiento en sí es el producto. El pipeline lineal es el comportamiento por defecto del grafo; el fan-out con barrera es la excepción que se activa solo donde el paralelismo genuino lo justifica, no la arquitectura por defecto de cada nodo nuevo que se añade.</p>
+<div class="callout concept">
+<h4 id="ca-grafo-diagnostico">📐 Concepto del autor: el grafo no sustituye al diagnóstico de §8.0b <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>Es tentador tratar la orquestación en grafo como la solución por defecto una vez que se domina el patrón. No lo es. Cada nodo añadido es, simultáneamente, más superficie de fallo (bloque 3), más latencia acumulada (§10.3) y más coste (bloque 4). El grafo de ejecución es la respuesta correcta cuando el grafo del trabajo (bloque 1) ya tiene paralelismo real que un pipeline lineal no puede expresar — no cuando un pipeline lineal ya resolvería el problema y el grafo solo lo hace parecer más sofisticado.</p>
+</div>

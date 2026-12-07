@@ -1,0 +1,19 @@
+<h2 id="cap87">8.7 Gestión de prompts en producción</h2>
+<h3>Herramientas de gestión</h3>
+<table>
+<thead><tr><th>Herramienta</th><th>Función principal</th><th>Modelo de precios</th></tr></thead>
+<tbody>
+<tr><td><strong>LangSmith</strong></td><td>Trazabilidad + evaluación + versionado de prompts</td><td>Comercial (freemium)</td></tr>
+<tr><td><strong>PromptLayer</strong></td><td>Versionado de prompts, comparativas A/B, logs</td><td>Comercial</td></tr>
+<tr><td><strong>HumanLoop</strong></td><td>Gestión de prompts + human-in-the-loop</td><td>Comercial</td></tr>
+<tr><td><strong>MLflow (plugin)</strong></td><td>Versionado básico de prompts como artefactos</td><td>Open source</td></tr>
+</tbody>
+</table>
+<h3>Buenas prácticas</h3>
+<ul>
+<li><strong>El prompt es un artefacto versionado:</strong> guarda el hash del prompt junto a cada respuesta en los logs. Sin el hash, no puedes reproducir el comportamiento pasado.</li>
+<li><strong>Separación de entornos:</strong> cada cambio de prompt debe pasar por desarrollo → staging → producción, con pruebas automáticas en cada etapa.</li>
+<li><strong>Prompt como código:</strong> almacena los prompts en archivos de texto (.txt o .jinja) versionados en el mismo repositorio que el código. No los pegues directamente en el código fuente.</li>
+<li><strong>Documenta el porqué:</strong> registra qué problema resolvía cada cambio de prompt. En 6 meses no recordarás por qué añadiste esa instrucción.</li>
+</ul>
+<p id="mthilo8">Tras el incidente de la compensación (Cap. 7), el equipo de Meridian adoptó exactamente este proceso: cada cambio en el prompt del asistente de atención al cliente pasa por revisión y staging con evaluación automática, y el hash del prompt se registra junto a cada respuesta. El detonante fue descubrir que nadie podía reconstruir qué versión del prompt estaba activa la semana del fallo — la edición ad-hoc había borrado la evidencia.</p>

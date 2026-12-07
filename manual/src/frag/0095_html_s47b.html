@@ -1,0 +1,309 @@
+<h2 id="s47b">4.7b Procedencia declarada: el caso donde la semántica sí se paga sola <span class="badge-propuesta">★ Propuesta del autor</span></h2>
+<p>§4.7 trata del linaje del contenido. Hay un caso particular donde declarar la semántica del dato no es una mejora opcional sino la diferencia entre auditar y aparentar que se audita, y donde el criterio de §2.5.4 se cumple entero: la declaración se genera desde la fuente de verdad, tiene dueño, y un test falla si deja de ser cierta.</p>
+<div class="callout concept">
+<h4>📐 Un número que no dice cómo se obtuvo es una afirmación, no una medida</h4>
+<p><strong>El patrón del fallo.</strong> Una métrica de calidad se calcula normalmente con un modelo — un cross-encoder NLI, un bi-encoder de embeddings. Cuando ese modelo no carga, o lanza en una llamada concreta, el código degrada a una heurística más simple. Es lo correcto: es preferible un valor aproximado a una excepción que tumba el pipeline. El problema es lo que sale por el otro lado:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font-size:.8rem;overflow-x:auto;">{ "cross_entailment": 0.61 }</pre>
+<p>Ese <code>0.61</code> puede ser una medición del modelo NLI o el resultado de <code>vec_coherence − 0.15</code>. El JSON no distingue. Nada en el log distingue. Y como el número está en el rango esperado, nadie lo mira dos veces. Una métrica que aparenta ser una medición sin serlo, dentro de una herramienta de auditoría.</p>
+<p><strong>La corrección.</strong> El score deja de ser un escalar y pasa a ser una afirmación sobre sí mismo:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font-size:.8rem;overflow-x:auto;">{
+  "cross_entailment": {
+    "value": 0.61,
+    "method": "heuristic_fallback",
+    "evidence_type": "estimated",
+    "fallback_reason": "nli_encoder_exception:RuntimeError"
+  }
+}</pre>
+<p>Cuatro campos donde había uno. El coste en tokens es trivial y el criterio de §2.5.4 se cumple: el <code>fallback_reason</code> no se escribe a mano en ningún sitio, lo produce el mismo <code>except</code> que provoca la degradación. No puede desincronizarse porque no hay dos copias.</p>
+<p><strong>Y la parte que casi siempre se olvida: la agregación.</strong> Arreglar esto por interacción no basta. Si el informe promedia los valores y descarta la procedencia, el mismo fallo reaparece un nivel más arriba — «cross_entailment medio = 0,61» vuelve a ser un número mudo que puede ser la media de veinte heurísticas. La transparencia tiene que sobrevivir a la agregación, porque el agregado es lo que el cliente lee y lo que se convierte en afirmación.</p>
+<p>Aquí se aplica la <strong>regla de no compensación</strong> del marco de niveles de evidencia (§13.6): el nivel de un lote es el <em>mínimo</em> de sus partes, nunca el promedio. Una sola interacción degradada impide afirmar que el lote está medido. Es deliberadamente duro, y esa es la idea: una auditoría que redondea su propia incertidumbre hacia arriba no vale nada.</p>
+<p><strong>Relación con el AI Act.</strong> El Art. 12 (registro) y el Art. 15 (exactitud y robustez) exigen que un sistema de alto riesgo documente sus métricas de rendimiento. Un score sin procedencia no cumple ese requisito por mucho que exista: no permite distinguir la medición de la estimación, que es precisamente lo que la exigencia de exactitud pretende asegurar. Declarar <code>evidence_type</code> convierte un requisito narrativo en un campo verificable — y es la ruta más corta de «tenemos métricas» a «podemos demostrar cómo se obtuvieron».</p>
+<p><em>Referencia cruzada: §2.5.4 (cuándo declarar), §4.7 (procedencia del contenido), §10.9.6 (el mismo patrón aplicado a la memoria recuperada), §13.6 (niveles de evidencia y no compensación), §16 (AI Act, Arts. 12 y 15).</em></p>
+</div>
+<h3 id="s47-claude">Un caso con fecha: cómo escala Anthropic el marcado en Claude <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h3>
+<p>El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse (ver Cap. 16)— es también la fecha que Anthropic eligió para delimitar el alcance de su marca de agua estadística en Claude: "los modelos de Claude lanzados a partir del 2 de agosto de 2026 soportarán marcado legible por máquina desde el lanzamiento" (Anthropic, 14 ago. 2026). Verificado contra la fuente primaria, no contra cobertura de prensa: a 20 de agosto de 2026 (fecha de redacción; no se ha reverificado en octubre, y Anthropic lista ya Opus 5.5, Sonnet 5.5 y Haiku 5.5), <strong>ningún modelo Claude seleccionable cumple esa condición</strong> — Opus 5 (24 jul.), Sonnet 5 (30 jun.) y Fable 5 (9 jun.) se lanzaron todos antes del corte. Los modelos anteriores al corte recibirán marcado "en algún momento" ("we're working to add watermarking for those models as well") sin fecha publicada. La API de detección tampoco existe todavía: Anthropic la describe como "en proceso de definir los detalles de su implementación". Y el despliegue es global sin excepción geográfica, "porque todavía no tenemos una forma duradera de acotarlo por región".</p>
+<p>Es el mismo patrón de las tres familias de mecanismos descritas arriba, con las fechas puestas: mientras dure esta ventana, todo lo que Claude genera queda sin marcar y sin forma de comprobarlo — ni para ti, ni para nadie. La ventana se cierra sola, sin aviso, el día que el primer modelo se lance después del corte; no hay una acción tuya que la cierre antes ni que la mantenga abierta después. Trátalo como el resto del contenido con sello de fecha de este capítulo: la mecánica (marca de agua débil en texto factual, C2PA frágil ante la limpieza de metadatos) es estable; los nombres de modelo y las fechas concretas no lo son — verifica el estado actual antes de tomar una decisión de arquitectura sobre ello.</p>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
+<p>Puedes diseñar la arquitectura de trazabilidad de un sistema de IA: qué loggear, cómo, y por qué. Sabes por qué la reproducibilidad es más difícil que en datos y qué implicaciones tiene para el cumplimiento normativo. Puedes aplicar la matriz de verificabilidad/reversibilidad para determinar el nivel de control apropiado para cualquier caso de uso de IA en tu organización. Y sabes qué obligaciones del AI Act te afectan como proveedor o deployer de sistemas que usan modelos de terceros.</p>
+</div>
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 4</div>
+<div class="lr-title">Cómo leer una infografía de gobernanza de IA sin caer en sus simplificaciones</div>
+<div class="lr-body">Circulan con frecuencia infografías tipo "anillos concéntricos de gobernanza de IA": un núcleo de datos (declaración de fuentes, corpus limpio), rodeado de una capa de gobernanza (definiciones, métricas), rodeada de una capa de "outputs de confianza", rodeada de una capa de "IA responsable" — con la tesis de que no se puede comprar el anillo exterior sin construir cada anillo interior primero. La tesis central es correcta y coincide con el argumento de este capítulo y del Cap. 14: la trazabilidad de datos es prerrequisito de la trazabilidad en IA, no una capa que se añade al final.<br/><br/>Pero el formato tiene tres puntos ciegos que un lector técnico o de gobernanza debe saber detectar. Primero, lista roles (Data Owner, Chief Risk Officer, comité de ética...) sin especificar quién puede delegar una decisión a un sistema, quién la supervisa, quién la retoma y quién responde ante el regulador — exactamente el hueco que cierra la matriz de derechos de decisión del Cap. 14.2b. Segundo, presenta los anillos como una progresión única aplicable a cualquier caso de uso, sin proporcionalidad por nivel de riesgo — el Cap. 11 y el Cap. 17.5 advierten que exigir el mismo aparato de gobernanza a un chatbot informativo que a un sistema de scoring crediticio es el antipatrón de "burocracia sin criterio". Tercero, el diagrama no puede representar que un anillo exista en el papel y no funcione: el caso de la aseguradora del Cap. 14.2 tenía "revisión humana obligatoria" formalmente vigente — con 180 casos/hora de facto sin revisión real.</div>
+<div class="lr-lesson"><strong>Lección:</strong> Una infografía puede acertar en la estructura (capas que dependen unas de otras) y fallar en lo que no puede dibujar: quién tiene autoridad real, cuánto control es proporcional al riesgo, y si el artefacto declarado funciona en la práctica o es decorativo. Usa estos modelos visuales como mapa de conversación con negocio, nunca como sustituto de la matriz RACI, el test de criticidad o la auditoría de si la supervisión es efectiva.</div>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap3"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="4"></div>
+<div class="nav-title">Cap. 3 · De la calidad del dato a la evaluación probabilística</div></a>
+<a class="nav-cap" href="#cap5"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 5 · Cómo funciona un LLM por dentro</div></a>
+</div>
+<div class="entregable" id="entregable-mod1">
+<div class="entregable-header">📄 Entregable del Módulo 1</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+<span style="background:#dbeafe;color:#1e40af;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:600;">⏱ 3–5 horas de trabajo</span>
+<span style="background:#dcfce7;color:#166534;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:600;">🎯 Ingenieros / Arquitectos</span>
+<span style="background:#f3f4f6;color:#374151;padding:2px 10px;border-radius:4px;font-size:.78rem;">📋 Prerrequisito: haber leído Caps. 1–4</span>
+</div>
+<h4>Arquitectura RAG para corpus mixto</h4>
+<p><strong>Contexto:</strong> Tu organización tiene un corpus de 3 fuentes distintas: documentos PDF internos (actualizados mensualmente), una base de datos SQL de productos (actualizada en tiempo real) y una wiki Confluence (actualizada semanalmente). El equipo quiere un asistente interno que responda preguntas sobre cualquiera de las tres fuentes.</p>
+<p><strong>Entrega:</strong> Un documento de arquitectura (2-4 páginas o equivalente) que incluya:</p>
+<ol>
+<li><strong>Decisión de arquitectura justificada:</strong> ¿RAG estándar, RAG híbrido con BM25+vectorial, arquitectura con múltiples índices, o combinación? Argumenta con los criterios del Cap. 1.7 (frecuencia de actualización, volumen, coste).</li>
+<li><strong>Estrategia de chunking por fuente:</strong> qué estrategia usarías para cada una de las tres fuentes y por qué (el corpus PDF no se chunka igual que la SQL ni que la wiki).</li>
+<li><strong>Modelo de embedding seleccionado:</strong> qué modelo, por qué es adecuado para el dominio y el idioma, y cómo lo evaluarías antes de indexar.</li>
+<li><strong>Protocolo de actualización:</strong> cómo mantienes sincronizados los tres índices sin downtime cuando alguna fuente se actualiza (→ ver Cap. 15.1, ciclos de vida).</li>
+<li><strong>Golden dataset mínimo:</strong> 10 pares pregunta/respuesta esperada que cubran los tres tipos de fuente, con al menos 2 preguntas que requieran cruzar información entre fuentes.</li>
+</ol>
+<p><strong>Criterio de calidad:</strong> La arquitectura debe poder explicarse a un stakeholder no técnico en 5 minutos y ser implementable por un ingeniero de datos en 2 semanas. Si requiere más de eso, está sobrediseñada para el caso de uso.</p>
+</div>
+<div class="lab-errores" id="lab-mod1">
+<div class="lab-header">🔴 Laboratorio de errores — Módulo 1: El puente datos→IA</div>
+<div class="lab-body">
+<div class="lab-caso">
+<div class="lab-caso-title">Caso 1-1 — Chunking que rompe el contexto</div>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Configuración del sistema</div>
+            Pipeline RAG sobre un corpus de contratos legales. Chunking de tamaño fijo de 256 tokens con overlap del 10%. El equipo valida sobre preguntas simples de un solo artículo y obtiene Faithfulness = 0,91. Pasan a producción.
+          </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Comportamiento en producción</div>
+            Las preguntas sobre obligaciones que cruzan dos artículos consecutivos reciben respuestas incompletas o contradictorias. El sistema entiende cada artículo por separado pero no su relación. El golden dataset de validación no incluía este tipo de pregunta.
+          </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El chunking de tamaño fijo divide los contratos en fragmentos que cortan las cláusulas a mitad de su argumento. Cuando una obligación está en el artículo 4 y su excepción en el artículo 5, los dos fragmentos pueden no recuperarse juntos. El golden dataset solo testaba preguntas de un solo artículo — una evaluación que no mide lo que importa en contratos legales.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Cambiar a chunking semántico o jerárquico que respete los límites de los artículos. Añadir al golden dataset preguntas multi-artículo que requieran cruzar información (al menos el 30% del dataset). Medir Context Recall además de Faithfulness: no basta que el fragmento recuperado sea fiel, debe contener la información necesaria para responder.</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-title">Caso 1-2 — Corpus obsoleto silencioso</div>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Configuración del sistema</div>
+            Asistente interno sobre normativa de producto. El corpus se indexó en enero. Los equipos de producto actualizan los documentos fuente en SharePoint regularmente pero nadie recuerda que hay que re-indexar. El sistema responde con Faithfulness = 0,88 durante meses.
+          </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Comportamiento en producción</div>
+            El sistema da información correcta sobre la normativa de enero. Cuando en abril cambian los límites de peso de un componente, el asistente sigue dando los valores de enero. Los errores son plausibles y bien formateados — nadie detecta el problema hasta que un proveedor devuelve una partida fuera de especificación.
+          </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El corpus y el índice se desactualizaron sin señal de error. El sistema no "sabe" que sus documentos son obsoletos — genera respuestas fluidas sobre información incorrecta. La métrica de Faithfulness sigue alta porque el modelo es fiel a su contexto recuperado; el problema es que el contexto es antiguo.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Pipeline de ingesta con invalidación automática por fecha de modificación del documento fuente. Metadato obligatorio en cada chunk: <code>fecha_fuente</code> y <code>versión_documento</code>. Alerta cuando la fecha del chunk más reciente sobre un tema supera X días. El sistema debe poder responder "no tengo documentación actualizada sobre esto" en lugar de responder con información obsoleta.</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-title">Caso 1-3 — Modelo de embedding incompatible con el dominio</div>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Configuración del sistema</div>
+            Sistema RAG sobre documentación técnica de maquinaria industrial en español. El equipo usa <code>text-embedding-ada-002</code> (modelo inglés general) porque "es el más popular en los benchmarks". El sistema se valida con preguntas generales y obtiene Recall@5 = 0,72.
+          </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Comportamiento en producción</div>
+            Las preguntas sobre términos técnicos específicos del sector (<em>rodamiento de agujas cónico</em>, <em>par de apriete nominal</em>) obtienen Recall@5 cercano a 0. El modelo embedding no tiene representación semántica útil para vocabulario industrial en español.
+          </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El modelo de embedding fue seleccionado por rendimiento en benchmarks generales en inglés. El dominio industrial en español no está bien representado en su preentrenamiento — los términos técnicos son tratados como palabras raras con embeddings imprecisos. El Recall@5 global de 0,72 esconde el 0,05 en preguntas técnicas porque las preguntas generales del golden dataset enmascaran el problema.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Evaluar el modelo de embedding específicamente en el vocabulario técnico del dominio antes de indexar. Usar MTEB en el idioma y dominio objetivo, o construir un mini-benchmark propio con 50 pares (término técnico → fragmento esperado). Considerar modelos multilingües entrenados con corpus industriales. Estratificar el golden dataset por tipo de pregunta (general vs. técnica específica) para que el Recall@5 global no oculte fallos en el subdominio crítico.</div>
+</div>
+<div class="lab-caso">
+<div class="lab-caso-title">Caso 1-4 — RAG sobre datos estructurados: el error de tratar SQL como documentos</div>
+<div class="lab-io">
+<div class="lab-input">
+<div class="lab-label">Configuración del sistema</div>
+            El equipo de BI quiere que los analistas puedan hacer preguntas en lenguaje natural sobre la base de datos de ventas (PostgreSQL, 80 tablas, 3 años de histórico). La solución elegida: exportar las tablas a CSV, convertir cada fila a texto ("Producto X vendió Y unidades en el mes Z por importe W"), crear embeddings y construir un RAG estándar sobre esos chunks de texto.
+          </div>
+<div class="lab-output">
+<div class="lab-label">⚠ Comportamiento en producción</div>
+            Las preguntas de agregación fallan sistemáticamente: "¿Cuál fue el producto más vendido en Q3?" requiere un GROUP BY sobre millones de filas — el RAG recupera 5 fragmentos de texto con ventas individuales y el LLM intenta sumar manualmente, con errores. Las preguntas cruzadas entre tablas ("ventas por región y categoría de producto") son imposibles sin JOIN. El sistema funciona para preguntas sobre una sola fila concreta pero es inútil para análisis.
+          </div>
+</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> RAG sobre texto es el patrón correcto para documentos no estructurados. Para datos estructurados (tablas SQL, dataframes), el patrón correcto es Text-to-SQL: el LLM genera código SQL a partir de la pregunta en lenguaje natural, y ese SQL se ejecuta directamente sobre la base de datos. La ventaja es que las operaciones de agregación, filtrado y JOIN las hace el motor de base de datos — exactamente para lo que fue diseñado — y no el LLM. Tratar datos estructurados como documentos no estructurados elimina las capacidades que hacen útil una base de datos relacional.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Para datos estructurados, usar el patrón Text-to-SQL en lugar de RAG documental: (1) proporcionar al LLM el schema de las tablas relevantes (nombres de tablas, columnas, tipos, relaciones clave) como contexto; (2) el LLM genera SQL a partir de la pregunta; (3) el SQL se ejecuta en la base de datos y el resultado se devuelve al LLM para que lo formule en lenguaje natural. Las consideraciones críticas de producción: validar el SQL generado antes de ejecutarlo (inyección SQL), limitar los permisos de la conexión (solo SELECT), y añadir un límite de filas devueltas para prevenir queries accidentalmente costosas. RAG documental sigue siendo el patrón correcto para los documentos PDF e informes narrativos; Text-to-SQL para las tablas. No son competidores: son complementarios.</div>
+<div style="margin-top:16px;background:#0f172a;border-radius:8px;overflow:hidden;">
+<div style="background:#1e293b;padding:8px 16px;font-family:monospace;font-size:.72rem;color:#94a3b8;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;">
+<span>💻 IMPLEMENTACIÓN — Text-to-SQL con Ollama (qwen2.5:14b)</span>
+<span style="color:#22c55e;">▶ ejecutable localmente</span>
+</div>
+<pre style="margin:0;padding:16px;font-size:.78rem;line-height:1.65;color:#e2e8f0;overflow-x:auto;"><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install ollama
+# ollama pull qwen2.5:14b
+import sqlite3
+from ollama import Client
+
+client = Client(host="http://localhost:11434")
+MODEL  = "qwen2.5:14b"
+
+# ── BD en memoria (sustituye por tu conexión real) ──────────────
+conn = sqlite3.connect(":memory:")
+cursor = conn.cursor()
+cursor.execute("CREATE TABLE ventas (producto TEXT, region TEXT, importe REAL)")
+cursor.executemany("INSERT INTO ventas VALUES (?,?,?)", [
+    ("Laptop","Norte",1500.00), ("Laptop","Sur",1200.00),
+    ("Mouse","Norte",25.00),   ("Mouse","Sur",20.00),
+])
+conn.commit()
+
+# ── Paso 1: LLM genera SQL (temperature=0, determinista) ────────
+def generar_sql(pregunta: str) -&gt; str:
+    schema = cursor.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table'"
+    ).fetchone()[0]
+    r = client.chat(model=MODEL, options={"temperature": 0.0}, messages=[
+        {"role": "system", "content":
+            f"Escribe UNA consulta SQLite válida para este schema:\n{schema}\n"
+            "Devuelve SOLO el SQL, sin markdown ni explicaciones."},
+        {"role": "user", "content": pregunta},
+    ])
+    return r["message"]["content"].strip()
+
+# ── Paso 2: Código ejecuta el SQL (lógica determinista) ─────────
+def ejecutar_sql(sql: str) -&gt; list:
+    cursor.execute(sql)
+    return cursor.fetchall()
+
+# ── Paso 3: LLM interpreta los resultados ───────────────────────
+def interpretar(pregunta: str, resultados: list) -&gt; str:
+    r = client.chat(model=MODEL, options={"temperature": 0.2}, messages=[
+        {"role": "system", "content":
+            "Responde SOLO con los datos que se te dan. No inventes nada."},
+        {"role": "user", "content":
+            f"Pregunta: {pregunta}\nDatos de la BD: {resultados}"},
+    ])
+    return r["message"]["content"]
+
+# ── Pipeline completo ────────────────────────────────────────────
+def text_to_sql(pregunta: str) -&gt; str:
+    sql = generar_sql(pregunta)
+    print(f"🔍 SQL generado: {sql}")
+    try:
+        resultados = ejecutar_sql(sql)
+    except Exception as e:
+        return f"Error al ejecutar SQL: {e}"
+    return interpretar(pregunta, resultados)
+
+# Prueba:
+# print(text_to_sql("¿Cuál fue el importe total de ventas de Laptops en el Norte?"))</pre>
+</div>
+<div style="margin-top:8px;padding:8px 12px;background:rgba(34,197,94,.07);border-left:3px solid #22c55e;border-radius:0 4px 4px 0;font-size:.8rem;color:#166534;font-family:system-ui,sans-serif;">
+<strong>Clave del patrón:</strong> El LLM <em>nunca toca los datos</em>. Solo genera código (paso 1) e interpreta resultados ya calculados (paso 3). Las operaciones de agregación (GROUP BY, SUM, JOIN) las hace SQLite — para eso fue diseñado.
+        </div>
+<div class="callout concept" style="margin-top:16px;">
+<strong>Antes de subir de modelo: diagnostica por etapa, no por reflejo</strong>
+<p>Cuando una query de Text-to-SQL falla, el reflejo habitual es "probemos con un modelo mejor" — el gasto sube, el acierto no siempre. La razón: Text-to-SQL es un <em>pipeline</em>, no un modelo, con al menos cinco puntos donde puede fallar de forma independiente. Mismo principio que el diagnóstico de tres ramas del techo del oráculo (§7.1) — no toques el componente equivocado sin saber cuál es el que falla:</p>
+<table>
+<thead><tr><th>Etapa</th><th>Qué puede fallar</th><th>Cómo se detecta</th></tr></thead>
+<tbody>
+<tr><td>Selección de esquema</td><td>El LLM recibe tablas/columnas irrelevantes o le falta la relevante — el problema es de <em>qué contexto de esquema</em> se le da, no de cómo genera SQL.</td><td>Fijar el esquema correcto a mano para un subconjunto de casos; si el acierto sube mucho, el problema vivía aquí.</td></tr>
+<tr><td>Retrieval del esquema</td><td>Con muchas tablas, el paso que decide qué schema traer (búsqueda, no generación) recupera mal — mismo fallo que el retrieval documental, aplicado a metadatos de tablas.</td><td>Medir Recall@k sobre qué tablas/columnas eran realmente necesarias, igual que un golden dataset de retrieval (§13.2).</td></tr>
+<tr><td>Generación de SQL</td><td>El esquema es correcto y completo, pero el LLM escribe SQL sintáctica o semánticamente equivocado (columna correcta, JOIN equivocado; ver el caso "inflows" de §6.5b).</td><td>Aquí sí puede ayudar un modelo mejor — pero solo después de descartar las dos etapas anteriores.</td></tr>
+<tr><td>Ejecución</td><td>El SQL es correcto pero la base de datos devuelve un error (tipo de dato, permiso, timeout) que expone información nueva sobre el esquema real.</td><td>El propio motor ya lo dice: capturar el mensaje de error de ejecución, no descartarlo.</td></tr>
+<tr><td>Refinamiento</td><td>El sistema tiene el error de ejecución pero no lo usa para reintentar — se rinde o repite el mismo SQL fallido.</td><td>Comprobar si existe un segundo intento que reciba el error como contexto adicional, no solo la pregunta original.</td></tr>
+</tbody>
+</table>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Dos métricas mínimas para medir el pipeline completo antes de decidir si el modelo es el problema: <strong>execution accuracy</strong> (¿el SQL generado, ejecutado, produce el resultado correcto? — no si "parece" correcto) y <strong>corrección semántica</strong> (¿el SQL usa las tablas/columnas/métricas de negocio correctas, aunque por coincidencia devuelva el resultado correcto?). Un pipeline puede tener alta execution accuracy y baja corrección semántica — acierta por casualidad en el golden dataset y falla en producción con datos que no coinciden por suerte.</p>
+</div>
+<div class="callout" style="margin-top:12px;">
+<strong>📐 Una distinción que el propio patrón Text-to-SQL no resuelve solo</strong>
+<p>El pipeline de arriba diagnostica preguntas de <strong>agregación</strong> — "¿cuál fue el total de ventas?" es SQL bien formado sobre datos ya existentes. No diagnostica preguntas de <strong>predicción</strong> — "¿dónde vamos a cerrar el mes?" no tiene una fila que un SELECT pueda traer: exige un modelo estadístico o de forecasting validado por separado, no solo un esquema bien mapeado. Un LLM sin esa capacidad detrás producirá una respuesta igual de convincente para ambas preguntas — la fluidez de la respuesta no dice nada sobre si la capacidad analítica real estaba presente. Antes de conectar un agente a una base de datos de negocio, distingue qué preguntas de las que va a recibir son SQL directo y cuáles necesitan un modelo predictivo detrás del SQL.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="part-header" id="parte2"><h2>Módulo 2 · Fundamentos propios de la IA</h2></div>
+
+<div class="warning" style="border-left:5px solid #dc2626;background:#fef2f2;">
+<strong>🚨 Advertencia transversal — el riesgo arquitectónico que estructura este manual</strong>
+    Hay una afirmación que aparece formulada de tres formas distintas a lo largo del manual y que conviene tener en mente desde aquí hasta el final: <strong>los sistemas multi-agente y las arquitecturas recursivas acumulan errores de forma multiplicativa, no aditiva</strong>. Un agente con 95% de fiabilidad encadenado tres veces produce un sistema con ~85% de fiabilidad — y eso es el caso optimista, asumiendo errores independientes. En la práctica, los errores se correlacionan (un agente equivocado contamina las premisas del siguiente) y la degradación es peor.
+    <br/><br/>
+    Esta dinámica tiene un nombre operativo en el manual — <em>entropía acumulada</em> <span style="background:var(--yellow-light);border:1px solid var(--yellow);padding:1px 6px;border-radius:4px;font-size:.78em;">📐 Concepto del autor</span> <span style="font-size:.82em;color:var(--muted);">(en literatura técnica: <em>error propagation</em> o <em>degradación multiplicativa de fiabilidad en pipelines encadenados</em>)</span> <a href="#cap10" style="font-size:.82em;color:var(--accent);font-family:var(--ff-mono);">[→ definición completa: Cap. 10.3]</a> — y se desarrolla en dos niveles progresivos: (1) la entropía arquitectónica de pipelines lineales con LLMs estándar, definida en el Cap. 10.3; (2) la entropía del pensamiento del Cap. 9.7 cuando se usan modelos de razonamiento como nodos, que se combina con la <a href="#cap10" style="font-size:.82em;color:var(--accent);font-family:var(--ff-mono);">entropía acumulada<span class="badge-propuesta">★ Propuesta del autor</span></a> del Cap. 10.3 en sistemas multi-agente, que se vuelve cualitativamente peor en arquitecturas recursivas (Cap. 10.3b).
+    <br/><br/>
+<strong>Por qué importa desde aquí:</strong> el mercado de la IA en 2026 está saturado de propuestas que prometen "agentes autónomos" y "razonamiento multi-paso" como si fueran mejoras gratuitas. No lo son. Cada componente añadido a un pipeline tiene un coste de fiabilidad concreto. Cualquier decisión arquitectónica que tomes a partir de este módulo debe ponderarse contra este riesgo. La pregunta por defecto al considerar un agente más, una iteración recursiva más, un paso de razonamiento más, no es "¿qué aporta?" sino "<em>¿qué fiabilidad pierdo y puedo permitírmelo?</em>"
+    <br/><br/>
+<span style="font-size:.86rem;color:var(--muted);"><strong>Nota terminológica:</strong> <em>entropía acumulada</em> es terminología propia de este manual; en literatura técnica se denomina <em>error propagation</em> o degradación multiplicativa de fiabilidad en sistemas encadenados. Se define con precisión en el Cap. 10.3 y se amplía en el Cap. 9.7 (modelos de razonamiento como nodos) y en el Cap. 10.3b (arquitecturas recursivas).</span>
+  </div>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.3);background:var(--card,#fff)">
+<div style="background:rgba(99,102,241,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(99,102,241,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">✍️ AUTOEVALUACIÓN OPCIONAL</span>
+<span style="font-size:.8rem;color:var(--muted)">8 preguntas — no bloquea el avance, solo orienta</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;style&gt;
+  :root{--primary:#1e3a8a;--accent:#6366f1;--bg:#f8fafc;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;}
+  *{box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;}
+  body{margin:0;padding:22px 26px;background:#fff;color:var(--text);}
+  h2{font-size:1.05rem;color:var(--primary);margin:0 0 4px;}
+  .sub{font-size:.82rem;color:var(--muted);margin-bottom:18px;}
+  .q{border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:12px;}
+  .q p{margin:0 0 10px;font-size:.9rem;font-weight:600;}
+  .opts{display:flex;flex-direction:column;gap:6px;}
+  .opts label{font-size:.85rem;display:flex;gap:8px;align-items:center;cursor:pointer;padding:4px 6px;border-radius:5px;}
+  .opts label:hover{background:#f1f5f9;}
+  button{margin-top:14px;background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:6px;font-weight:700;font-size:.85rem;cursor:pointer;}
+  button:hover{background:#4f46e5;}
+  #result{margin-top:18px;padding:16px;border-radius:8px;display:none;}
+  #result.ok{background:#f0fdf4;border-left:4px solid #16a34a;}
+  #result.mid{background:#fffbeb;border-left:4px solid #d97706;}
+  #result.low{background:#fef2f2;border-left:4px solid #b91c1c;}
+  #result h3{margin:0 0 6px;font-size:.95rem;}
+  #result p{margin:0;font-size:.85rem;line-height:1.5;}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;📋 Autoevaluación de nivel — antes del Módulo 2&lt;/h2&gt;
+  &lt;div class=&quot;sub&quot;&gt;8 preguntas rápidas. No bloquea nada: solo te dice si conviene reforzar algo del Cap. 0 antes de seguir. Sin envío de datos, todo se calcula en tu navegador.&lt;/div&gt;
+  &lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+  &lt;button onclick=&quot;score()&quot;&gt;Ver resultado&lt;/button&gt;
+  &lt;div id=&quot;result&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+const Q = [
+ {q:&quot;Un producto escalar entre dos vectores mide, a grandes rasgos...&quot;, a:[&quot;Su distancia euclídea exacta&quot;,&quot;Cuánto apuntan en la misma dirección (similitud)&quot;,&quot;El número de dimensiones que comparten&quot;], c:1},
+ {q:&quot;En Python, ¿qué hace aproximadamente `import numpy as np`?&quot;, a:[&quot;Instala numpy en el sistema&quot;,&quot;Carga la librería numpy bajo el alias np para usarla en el script&quot;,&quot;Ejecuta un servidor numérico&quot;], c:1},
+ {q:&quot;¿Qué es un 'token' en el contexto de un LLM?&quot;, a:[&quot;Una clave de autenticación de la API&quot;,&quot;Una unidad de texto (palabra o fragmento) que el modelo procesa&quot;,&quot;Un parámetro entrenable del modelo&quot;], c:1},
+ {q:&quot;¿Qué significa que un mecanismo de atención sea 'causal' o 'masked'?&quot;, a:[&quot;Que solo puede ver tokens pasados, no futuros&quot;,&quot;Que solo funciona con causas y efectos explícitos&quot;,&quot;Que enmascara datos personales automáticamente&quot;], c:0},
+ {q:&quot;¿Qué es aproximadamente el 'softmax'?&quot;, a:[&quot;Un algoritmo de compresión de texto&quot;,&quot;Una función que convierte un vector de números en una distribución de probabilidad&quot;,&quot;Un tipo de red neuronal&quot;], c:1},
+ {q:&quot;En una API tipo REST/JSON, ¿qué es un 'endpoint'?&quot;, a:[&quot;Un servidor físico dedicado&quot;,&quot;Una URL específica a la que se envían peticiones&quot;,&quot;El último paso del entrenamiento de un modelo&quot;], c:1},
+ {q:&quot;¿Qué diferencia principal hay entre fine-tuning y prompt engineering?&quot;, a:[&quot;No hay diferencia real&quot;,&quot;Fine-tuning reentrena pesos del modelo; prompt engineering solo cambia la entrada de texto&quot;,&quot;Fine-tuning es más barato siempre&quot;], c:1},
+ {q:&quot;¿Qué es 'RAG' (Retrieval-Augmented Generation) en una frase?&quot;, a:[&quot;Un modelo que genera imágenes&quot;,&quot;Recuperar información relevante y dársela al LLM como contexto antes de que responda&quot;,&quot;Un método de compresión de modelos&quot;], c:1},
+];
+const qd = document.getElementById('quiz');
+Q.forEach((item,i)=&gt;{
+  const div = document.createElement('div'); div.className='q';
+  div.innerHTML = `&lt;p&gt;${i+1}. ${item.q}&lt;/p&gt;&lt;div class=&quot;opts&quot;&gt;${item.a.map((op,j)=&gt;`&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;q${i}&quot; value=&quot;${j}&quot;&gt; ${op}&lt;/label&gt;`).join('')}&lt;/div&gt;`;
+  qd.appendChild(div);
+});
+function score(){
+  let correct=0, answered=0;
+  Q.forEach((item,i)=&gt;{
+    const sel = document.querySelector(`input[name=&quot;q${i}&quot;]:checked`);
+    if(sel){ answered++; if(parseInt(sel.value)===item.c) correct++; }
+  });
+  const r = document.getElementById('result');
+  r.style.display='block';
+  const pct = Math.round(100*correct/Q.length);
+  if(answered &lt; Q.length){
+    r.className=''; r.style.background='#f1f5f9'; r.style.borderLeft='4px solid #64748b'; r.style.padding='16px';
+    r.innerHTML = `&lt;h3&gt;Faltan preguntas por responder&lt;/h3&gt;&lt;p&gt;Has respondido ${answered} de ${Q.length}.&lt;/p&gt;`;
+    return;
+  }
+  if(pct&gt;=75){
+    r.className='ok';
+    r.innerHTML = `&lt;h3&gt;✅ ${correct}/${Q.length} — Listo para el Módulo 2&lt;/h3&gt;&lt;p&gt;Tienes los prerrequisitos frescos. Puedes avanzar directamente al Cap. 5 sin repasar el Cap. 0.&lt;/p&gt;`;
+  } else if(pct&gt;=50){
+    r.className='mid';
+    r.innerHTML = `&lt;h3&gt;🟡 ${correct}/${Q.length} — Repaso puntual recomendado&lt;/h3&gt;&lt;p&gt;Vas a poder seguir el Módulo 2, pero conviene repasar las secciones del Cap. 0 relacionadas con las preguntas que fallaste antes de entrar en la taxonomía de atención (5.2b).&lt;/p&gt;`;
+  } else {
+    r.className='low';
+    r.innerHTML = `&lt;h3&gt;🔴 ${correct}/${Q.length} — Vuelve al Cap. 0 antes de continuar&lt;/h3&gt;&lt;p&gt;No es un examen ni un bloqueo: es una señal honesta. El Módulo 2 asume estos conceptos como ya asentados. Repasar el Cap. 0 ahora te ahorrará releer el Módulo 2 completo más adelante.&lt;/p&gt;`;
+  }
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:900px;border:none;display:block;" title="Autoevaluación de nivel antes del Módulo 2"></iframe>
+</div>
+<div class="chapter-header c5" id="cap5">
+<div class="chapter-tag">Capítulo 5 · Módulo 2</div>

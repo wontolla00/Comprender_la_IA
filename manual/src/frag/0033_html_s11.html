@@ -1,0 +1,8 @@
+<h2 id="s11">1.1 El problema que RAG resuelve</h2>
+<p>Imagina que tu empresa acaba de desplegar un modelo de lenguaje para responder preguntas internas. Los empleados preguntan sobre políticas de RRHH, procedimientos de compras, normativas de seguridad. El modelo responde con confianza. El problema: sus respuestas son de hace dos años, porque así fue como se entrenó.</p>
+<p>Este es el problema fundamental de los LLM en producción: <strong>el conocimiento está congelado en el momento del entrenamiento</strong>. No sabe que la política de teletrabajo cambió en marzo. No sabe que el proveedor B ya no está aprobado. No sabe que el formulario F-17 fue reemplazado por el G-03.</p>
+<p>La solución clásica —reentrenar el modelo con datos actualizados— es cara, lenta y no escala para la mayoría de empresas. RAG (<span class="gt">Retrieval Augmented Generation<span class="tt">Sistema que combina recuperación de información con generación de texto. El modelo busca documentos relevantes en tiempo real antes de generar su respuesta.</span></span>) resuelve esto de otra manera: en lugar de meter el conocimiento dentro del modelo, se lo damos en el momento en que lo necesita.</p>
+<div class="callout">
+<strong>🧪 Experimento mental</strong>
+    Piensa en un analista senior muy inteligente, pero que lleva dos años de baja. Vuelve hoy al trabajo. Antes de responderte sobre la situación actual, necesita que le pases los documentos relevantes del período que se perdió. RAG hace exactamente eso: le pasa los documentos relevantes al modelo antes de que responda. La diferencia es que lo hace en milisegundos, automáticamente, en cada consulta.
+  </div>

@@ -1,0 +1,125 @@
+<h2 id="s910neuro" data-nivel="profundidad">9.10 IA neurosimbólica: el puente de vuelta <span class="badge-propuesta">★ Propuesta del autor</span> <span class="level-tag level-avanzado">Avanzado · Opcional</span></h2>
+<div class="aviso-propuesta"><strong>Marco propio de este manual, no terminología del sector.</strong> Esta sección propone un concepto que no tiene adopción externa ni literatura de referencia. Es útil como herramienta de pensamiento aquí dentro; no la cites como estándar en una licitación, una auditoría o una entrevista sin traducirla antes al término equivalente.<span class="ap-que">Antes de usarla fuera: comprueba en el Índice de conceptos del autor cuál es su equivalencia estándar.</span></div>
+<div class="callout">
+<strong>🧵 Por qué esta sección, si la Combinación 5 ya existe</strong>
+    La sección 9.8 te dio la arquitectura (LLM ligero + planificador simbólico) y su evidencia. Esta sección te da el mapa conceptual que está detrás — las dos tradiciones, por qué sus fallos son complementarios, y las formas que la hibridación ya toma en este manual sin llevar la etiqueta. Sin este mapa, la neurosimbólica parece una arquitectura exótica más; con él, reconoces que llevas años trabajando en una de sus dos mitades.
+  </div>
+<h3 id="s9101">9.10.1 Dos tradiciones, fallos complementarios</h3>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Tradición simbólica (reglas, lógica, ontologías)</h4>
+<ul>
+<li><strong>Fortalezas:</strong> exactitud, verificabilidad, composicionalidad, auditabilidad por diseño; aprende una regla con un ejemplo</li>
+<li><strong>Fallos:</strong> frágil ante la ambigüedad; no digiere percepción ni lenguaje abierto; cuello de botella de adquisición (alguien tiene que escribir las reglas)</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Tradición conexionista (redes, LLMs)</h4>
+<ul>
+<li><strong>Fortalezas:</strong> aprende de datos, generaliza en lo difuso, domina percepción y lenguaje</li>
+<li><strong>Fallos:</strong> sin garantías; alucina por diseño (0.1); su razonamiento composicional es estadístico, no sistemático — sabe que 2+2=4 como sabe una capital: por frecuencia</li>
+</ul>
+</div>
+</div>
+<p>La observación que funda el campo: <strong>lo que rompe a una tradición es exactamente lo que la otra hace bien</strong>. De ahí el reparto de papeles de toda arquitectura neurosimbólica: lo neural propone (interfaz de lenguaje, generación de hipótesis), lo simbólico dispone (verifica, deduce, descarta con garantías). Y de ahí las tres presiones que han reavivado el campo en 2024–2026: los modelos de razonamiento chocan con el muro de la fiabilidad, la verificación es el cuello de botella de los agentes en producción, y el AI Act exige una explicabilidad que la cadena simbólica entrega por diseño (16.3).</p>
+<h3 id="ca-puente-vuelta">9.10.2 El puente de vuelta <span class="badge-propuesta">★ Propuesta del autor</span></h3>
+<div class="aviso-propuesta"><strong>Marco propio de este manual, no terminología del sector.</strong> Esta sección propone un concepto que no tiene adopción externa ni literatura de referencia. Es útil como herramienta de pensamiento aquí dentro; no la cites como estándar en una licitación, una auditoría o una entrevista sin traducirla antes al término equivalente.<span class="ap-que">Antes de usarla fuera: comprueba en el Índice de conceptos del autor cuál es su equivalencia estándar.</span></div>
+<p>Si vienes del mundo de los datos, esta no es una tecnología nueva: es la reconciliación con la tuya. Los esquemas, las constraints de integridad, las reglas de negocio, las validaciones y el propio SQL son descendientes directos de la tradición simbólica — conocimiento explícito, verificable, auditable. El Módulo 1 de este manual se llamó "el puente" para cruzar de los esquemas a los espacios vectoriales; la neurosimbólica es ese puente <em>recorrido de vuelta</em>: la industria descubriendo que la mitad que abandonó era la mitad que garantiza. Tu experiencia en gobernanza, calidad de datos y diseño de reglas no es el pasado de esta transición — es la mitad simbólica de la arquitectura ganadora, y la más difícil de contratar.</p>
+<h3 id="s9103">9.10.3 La neurosimbólica implícita que ya has visto en este manual</h3>
+<p>Tres formas de hibridación cubren casi todo lo que existe en producción — el <strong>traductor</strong> (lo neural convierte lenguaje en artefacto formal que un motor determinista ejecuta), el <strong>verificador</strong> (lo simbólico valida el output neuronal antes de que actúe) y el <strong>sustrato</strong> (una estructura simbólica alimenta y restringe el retrieval o la generación). Con esa tipología, el hilo que recorre este manual se hace visible:</p>
+<table>
+<thead><tr><th>Dónde lo viste</th><th>Componente simbólico</th><th>Forma</th></tr></thead>
+<tbody>
+<tr><td>Guardarraíles y umbrales (3.7)</td><td>Reglas de decisión deterministas sobre scores</td><td>Verificador</td></tr>
+<tr><td>GraphRAG y LightRAG (6.6, 6.8)</td><td>Grafo de conocimiento como estructura de recuperación</td><td>Sustrato</td></tr>
+<tr><td>Text-to-SQL, function calling, code interpreter (Cap. 10)</td><td>El runtime determinista ejecuta lo que el modelo propone</td><td>Traductor</td></tr>
+<tr><td>RLVR (9.6)</td><td>Verificador formal dentro del bucle de entrenamiento</td><td>Verificador</td></tr>
+<tr><td>Structured outputs / decodificación restringida (8.x)</td><td>Gramática o esquema que restringe la generación token a token</td><td>Sustrato</td></tr>
+<tr><td>Clasificadores especializados (12.4b)</td><td>Modelos deterministas de decisión delante del LLM</td><td>Verificador</td></tr>
+<tr><td><strong>Patrón sándwich (Cap. 12)</strong> <span class="badge-propuesta">★ Propuesta del autor</span></td><td>Capas deterministas de entrada y salida envolviendo el núcleo probabilístico</td><td>Verificador (arquitectura completa)</td></tr>
+</tbody>
+</table>
+<div class="callout-autor">
+<strong>★ Nota del autor — el sándwich ya era neurosimbólico</strong><br/>
+    El glosario de este manual declara el Marco LLM+Determinista "compatible con la programación neuro-simbólica de la literatura académica". Esta tabla es la demostración extendida: el patrón sándwich (12.2) no es una precaución de ingeniería que casualmente se parece a la neurosimbólica — es una arquitectura neurosimbólica de verificación, formulada desde la práctica de gobernanza en lugar de desde la academia. Las dos comunidades llegaron al mismo diseño por caminos opuestos, que es la mejor señal de que el diseño es correcto.
+  </div>
+<h3 id="s9104">9.10.4 Cuándo sí y cuándo no</h3>
+<p>El criterio no cambia respecto de 9.8: la capa simbólica exige un dominio con reglas formalizables (lógica, matemáticas, normativa explícita, protocolos), y el error clásico es intentar formalizar lo que no lo es — lenguaje abierto, creatividad, contexto implícito. La versión operativa del criterio: pregúntate si un experto del dominio podría escribir el verificador. Si la respuesta es "sí, pero nadie lo ha hecho", tienes un proyecto neurosimbólico. Si la respuesta es "no se puede", tienes un dominio para el LLM con las salvaguardas de los Caps. 11–13, y ninguna capa simbólica te va a regalar las garantías que el dominio no admite.</p>
+<h3 id="s9105ldt">9.10.5 Caso frontera: cuando lo simbólico vive dentro del modelo — el Lattice Deduction Transformer <span style="background:#fecaca;color:#991b1b;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Frontera de investigación</span><span class="version-badge caducidad-alta">2026-06</span><span class="version-badge caducidad-alta">2026-06</span></h3>
+<div class="callout">
+<strong>🧵 Por qué esta subsección</strong>
+    Las tres formas de 9.10.3 —traductor, verificador, sustrato— comparten un supuesto que hasta ahora no habíamos hecho explícito: el componente simbólico está <em>fuera</em> del modelo neuronal (antes, después o alrededor). En mayo de 2026, un equipo de Axiom, Amherst y Barnard publicó una arquitectura que rompe ese supuesto: el <strong>Lattice Deduction Transformer</strong> (LDT, arXiv:2605.08605), donde la estructura simbólica es el <em>formato del estado interno</em> del modelo. No es una técnica a implementar hoy; se documenta porque redefine dónde puede estar la frontera neural/simbólica — y porque cierra por construcción el problema de auditabilidad que 9.6b dejó abierto.
+  </div>
+<p>La idea central: un transformer recurrente diminuto —800.000 parámetros, cuatro capas— cuyo estado latente se proyecta, entre cada pasada, sobre un <strong>retículo de interpretación abstracta</strong>: para cada posición del problema, el conjunto de valores candidatos aún vivos. Si vienes del mundo de los datos, piénsalo como una tabla de constraints que solo puede estrecharse: cada forward pass elimina candidatos, nunca los inventa. Eso convierte cada pasada en un paso de <strong>deducción sound</strong> — puede no deducir todo lo deducible (incompletitud), pero lo que deduce nunca es falso. El marco teórico es la interpretación abstracta (Cousot &amp; Cousot, 1977), la misma teoría que sostiene los analizadores estáticos de código que quizá ya usas en CI/CD. Cuando la deducción se atasca, una búsqueda con ramificación estocástica y una cabeza de detección de conflictos completan el trabajo; y si ninguna rama llega a una solución verificada, el sistema <strong>se abstiene</strong> en lugar de responder.</p>
+<p>Los resultados que justifican prestarle atención:</p>
+<table>
+<thead><tr><th>Modelo</th><th>Parámetros</th><th>Sudoku-Extreme<br/>(soundness / acierto %)</th><th>Coste de entrenamiento</th></tr></thead>
+<tbody>
+<tr><td>Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro (zero-shot)</td><td>hasta ~1,6 billones</td><td>0.0 / 0.0</td><td>—</td></tr>
+<tr><td>TRM (recurrente pequeño, referencia previa)</td><td>5M</td><td>87.4 / 87.4</td><td>36 h (4× L40S)</td></tr>
+<tr><td><strong>LDT</strong></td><td><strong>800K</strong></td><td><strong>100 / 100</strong></td><td><strong>15 min (1× B200)</strong></td></tr>
+</tbody>
+</table>
+<p>En la variante hexagonal Snowflake Sudoku, 100/100 con 4 minutos de entrenamiento; en Maze-Hard (laberintos 30×30), 99,9% con un modelo de 1,8M de parámetros. Los tres LLM frontera puntúan 0% en los tres benchmarks. Tres lecturas conectan este resultado con el resto del manual:</p>
+<table>
+<thead><tr><th>Lectura</th><th>Qué añade</th><th>Conecta con</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>1. Una cuarta forma de hibridación: la restricción como formato del estado</strong></td>
+<td>En el traductor, el verificador y el sustrato, lo simbólico revisa o alimenta al modelo desde fuera. Aquí no hay revisión posterior: la representación misma impide que lo neural afirme nada fuera del retículo. La frontera neural/simbólica desaparece dentro del forward pass.</td>
+<td>Extiende la tipología de 9.10.3</td>
+</tr>
+<tr>
+<td><strong>2. El tercer polo que 9.6b dejaba abierto: espacio latente legible</strong></td>
+<td>El CoT razona en tokens visibles (auditable, caro); el razonamiento latente itera vectores opacos (barato, inauditable). El LDT razona en un espacio latente cuyo estado intermedio es un artefacto interpretable por construcción: cada candidato eliminado, cada bifurcación, cada colapso a inconsistencia queda registrado en una estructura legible. Nótese la inversión: la garantía no se consigue <em>a pesar de</em> exigir trazabilidad al estado, sino <em>gracias a</em> ella — es forzar el estado a pasar por una representación con huella lo que permite garantizar algo sobre él. La trazabilidad como condición de fiabilidad, no como coste añadido (el mismo principio de diseño de 4.7).</td>
+<td>Responde a la pregunta de gobernanza de 9.6b; principio de 4.7</td>
+</tr>
+<tr>
+<td><strong>3. Abstención cableada en la arquitectura</strong></td>
+<td>El sistema devuelve una respuesta correcta o se abstiene. El umbral de la cabeza de conflicto es, literalmente, un derecho de rechazo dentro del modelo — no una capa de guardarraíles añadida después (3.7), sino la instanciación técnica de la regla del rechazo cero (§14.2b): un sistema que nunca puede decir "no sé" no está decidiendo.</td>
+<td>3.7 y §14.2b</td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ Lo que este resultado no dice — léelo antes de citarlo</strong>
+<ul>
+<li><strong>"Soundness empírico" es el término exacto de los autores, y está elegido con precisión:</strong> es soundness <em>medido</em> sobre el benchmark, no demostrado formalmente. En Sudoku, ninguna ejecución devolvió jamás una solución errónea a lo largo de 3 seeds — eso es evidencia fuerte, no garantía matemática.</li>
+<li><strong>En Maze-Hard el sistema no fue sound:</strong> los pocos fallos (1–7 de 1.000) emitieron caminos válidos pero subóptimos en lugar de abstenerse. La soundness resultó ser propiedad del trío arquitectura + dominio + entrenamiento, no de la arquitectura sola.</li>
+<li><strong>El dominio es estrecho por diseño:</strong> reglas fijas y conocidas de antemano. En ARC-AGI, donde cada tarea trae sus propias reglas y hay que inferirlas de ejemplos, un port ingenuo se estanca en ~36% y la detección de conflictos se vuelve inservible — los propios autores lo documentan como limitación.</li>
+<li><strong>La lectura correcta para tu escalera de decisión (9.9):</strong> esto no es una alternativa a los LLM. Es la demostración de que ciertos problemas —los que tienen estructura lógica formalizable— nunca fueron problemas de LLM: un modelo de 800K parámetros y 15 minutos de entrenamiento resuelve al 100% lo que los modelos frontera resuelven al 0%. La pregunta de 9.10.4 ("¿podría un experto del dominio escribir el verificador?") sigue siendo el filtro.</li>
+</ul>
+</div>
+<!-- Glosario -->
+<div class="gterm" id="gt-neurosimbolica">
+<div class="gterm-header">
+<span class="gterm-nombre">IA neurosimbólica</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<p>Familia de arquitecturas que combina un componente neuronal (percepción, lenguaje, generación de hipótesis) con un componente simbólico (reglas, lógica, grafos, verificadores formales) explotando la complementariedad de sus fallos: lo neural propone, lo simbólico dispone. Tres formas dominantes en producción: traductor, verificador y sustrato (9.10.3). El patrón sándwich del Cap. 12 es su formulación de gobernanza. → Ver 9.8 (Combinación 5), 9.10, Cap. 12.</p>
+</div>
+<div class="gterm" id="gt-soundness">
+<div class="gterm-header">
+<span class="gterm-nombre">Soundness (deducción sound)</span>
+<span class="gterm-cat cat-epistemologia">Epistemología</span>
+</div>
+<p>Propiedad de un procedimiento de inferencia: puede no derivar todo lo verdadero (incompletitud), pero nunca deriva algo falso. En interpretación abstracta se obtiene por construcción, restringiendo el estado a una representación que solo admite refinamientos válidos. "Soundness empírico" es la versión medida —no demostrada— de la propiedad: en todo el conjunto de evaluación, el sistema respondió correcto o se abstuvo. No confundir con acierto: un sistema puede ser sound con acierto bajo (se abstiene mucho) o tener acierto alto sin ser sound (acierta casi siempre, pero cuando falla, afirma). → Ver 9.10.5, 3.7, §14.2b.</p>
+</div>
+</details>
+<!-- ═══ FIN SECCIÓN 9.10 ═══ -->
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo<span class="version-badge">2026-07</span></h3>
+<p>Sabes qué son los modelos de razonamiento nativo y cómo se entrenan — desde RLHF, DPO y RLAIF hasta RLVR y GRPO — y por qué el mecanismo específico de entrenamiento importa para tus decisiones de arquitectura. Entiendes que DPO y RLAIF son técnicas estructuralmente ambiguas cuya dirección depende de cómo se calibren los criterios. Entiendes los riesgos específicos de usar modelos de razonamiento en pipelines agenticos, en particular la amplificación de errores por elaboración y el overthinking. Conoces las cuatro combinaciones híbridas (RAG+modelo de razonamiento, RAFT+modelo de razonamiento, Agentic RAG, think-retrieve-think), sus casos de uso y sus limitaciones reales. Tienes un marco de decisión (La Escalera de la IA) para seleccionar el nivel de arquitectura mínimo que resuelve cada problema, con criterios técnicos y económicos explícitos. Y tienes el mapa neurosimbólico completo: las dos tradiciones y sus fallos complementarios, la tipología traductor/verificador/sustrato, el hilo de hibridación implícita que recorre el manual, y el criterio operativo para saber cuándo una capa simbólica aporta garantías y cuándo el dominio no las admite.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap8"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="9"></div>
+<div class="nav-title">Cap. 8 · Prompt engineering</div></a>
+<a class="nav-cap" href="#cap10"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 10 · Agentes IA</div></a>
+</div>
+<!-- ═══ CAP 10 ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Encadenar llamadas —con o sin razonamiento— es el primer paso hacia los agentes. El Cap. 10 explica por qué esa cadena es más frágil de lo que parece.</span></div>
+<div class="chapter-header c10" id="cap10">
+<div class="chapter-tag">Capítulo 10 · Módulo 2</div>
+
+<div class="callout"><strong>El puente en su forma más pura: regresión simbólica</strong> — Si quieres un ejemplo canónico de «puente de vuelta» sin la complejidad de un pipeline neurosimbólico completo, es la regresión simbólica: en lugar de ajustar los pesos de una caja negra, el algoritmo (programación genética en PySR, regresión dispersa en SINDy) busca en el espacio de <em>fórmulas</em> la expresión que mejor explica los datos — y devuelve una ecuación legible, auditable y extrapolable, no un tensor. Cuando el problema tiene pocas variables y sospechas que hay una ley detrás (física, económica, de negocio), el modelo simbólico domina en las tres dimensiones que este capítulo defiende: se puede inspeccionar (interpretabilidad), se puede verificar contra conocimiento del dominio (validación determinista) y se comporta de forma predecible fuera del rango de entrenamiento. Es el recordatorio de que «interpretable» no es un premio de consolación para modelos débiles: en su dominio, la fórmula descubierta <em>es</em> el mejor modelo.</div>

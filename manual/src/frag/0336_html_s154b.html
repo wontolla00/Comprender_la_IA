@@ -1,0 +1,40 @@
+<h2 id="s154b" data-nivel="profundidad">15.4b Optimización de costes: prompt caching</h2>
+<p>El prompt caching es una de las optimizaciones de coste más efectivas disponibles en 2025-2026 y una de las menos utilizadas. La mayoría de los principales proveedores (Anthropic, OpenAI, Google) ofrecen descuentos significativos cuando una parte del prompt se repite en múltiples consultas.</p>
+<h3>Cómo funciona</h3>
+<p>Cuando el prefijo de un prompt —el prompt de sistema, las instrucciones de grounding, o un conjunto de fragmentos de contexto fijo— es idéntico en múltiples llamadas, el proveedor puede reutilizar el procesamiento de ese prefijo en lugar de calcularlo de nuevo. El coste de los tokens cacheados se reduce drásticamente respecto a los tokens procesados por primera vez.</p>
+<table>
+<thead><tr><th>Proveedor</th><th>Descuento en tokens cacheados</th><th>Condición</th></tr></thead>
+<tbody>
+<tr><td>Anthropic (Claude)</td><td>~90% de descuento</td><td>Prefijo de mínimo 1024 tokens; la caché se mantiene ~5 minutos de inactividad</td></tr>
+<tr><td>OpenAI (GPT-4o, GPT-4o-mini)</td><td>~50% de descuento</td><td>Prefijo de mínimo 1024 tokens; automático, sin configuración explícita</td></tr>
+<tr><td>Google (Gemini)</td><td>~75% de descuento</td><td>Requires explicit cache creation via API; mínimo de uso para amortizar</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Cuándo el caching tiene impacto real</strong>
+    El caching es efectivo cuando el prompt de sistema y las instrucciones de grounding son iguales en todas las consultas — lo que ocurre en prácticamente todos los sistemas RAG de producción. Si tu sistema prompt tiene 500 tokens y recibes 10.000 consultas al mes, el caching puede reducir el coste de esos tokens en un 50-90% según el proveedor.<br/><br/>
+<strong>Cuándo el caching no ayuda:</strong> si el contexto RAG (los fragmentos recuperados) es diferente en cada consulta —que es lo habitual—, esa parte no puede cachearse. Solo el prefijo fijo se beneficia del descuento.
+  </div>
+<div class="warning">
+<strong>⚠️ La trampa de la evicción de caché</strong>
+    Las cachés tienen tiempo de vida limitado. Si tu sistema recibe tráfico esporádico (varias horas sin consultas), la caché se invalida y la siguiente consulta paga el coste completo. Para sistemas con tráfico irregular, el beneficio real puede ser significativamente menor que el máximo teórico. Mide siempre el ahorro real en producción, no el teórico.
+  </div>
+<h3>Cómo implementarlo en la práctica</h3>
+<p>La implementación más sencilla: coloca el prompt de sistema y las instrucciones de grounding al inicio del prompt, antes de los fragmentos recuperados. Los proveedores detectan automáticamente el prefijo repetido (OpenAI) o permiten marcarlo explícitamente (Anthropic con <code>cache_control</code>). La regla de diseño es simple: <strong>lo que no cambia entre consultas va primero; lo que cambia (fragmentos, pregunta del usuario) va al final.</strong></p>
+<div class="warning">
+<strong>⚠️ La tabla de arriba solo cuenta la mitad de la economía</strong>
+<p>El "descuento en tokens cacheados" es el precio de <em>leer</em> de la caché. Escribir en ella —la primera vez que se procesa un prefijo, o cada vez que caduca y hay que regenerarlo— no es gratis: lleva una prima sobre el precio normal de entrada. Verificado contra la API de precios en vivo de OpenRouter (agosto 2026), y el hallazgo importante no es la cifra sino que <strong>el ratio lectura/escritura no es el mismo entre proveedores</strong> — no existe un multiplicador universal que se pueda asumir para calcular coste sin mirar el modelo concreto:</p>
+<table>
+<thead><tr><th>Modelo</th><th>Entrada normal (USD/1M tok)</th><th>Lectura de caché</th><th>Escritura de caché</th></tr></thead>
+<tbody>
+<tr><td>Claude Sonnet 5</td><td>$2.00</td><td>$0.20 (0.1×)</td><td>$2.50 (1.25×)</td></tr>
+<tr><td>Gemini 3.7 Flash</td><td>$0.75</td><td>$0.075 (0.1×)</td><td>$0.042 (0.056× — <strong>más barato que la entrada normal</strong>)</td></tr>
+</tbody>
+</table>
+<p>Anthropic y OpenAI cobran la escritura por encima del precio de entrada (prima que se amortiza solo si el prefijo se reutiliza suficientes veces antes de expirar). Gemini factura la escritura <em>por debajo</em> del precio de entrada — la economía es la contraria, y un cálculo de ROI que asuma el patrón de Anthropic para un despliegue en Gemini se equivoca en el sentido opuesto al esperado, no solo en la magnitud.</p>
+</div>
+<div class="callout concept">
+<strong>🔍 Caso real citado, verificado antes de escribirlo</strong>
+<p>Empreinte (la herramienta de observabilidad y gobernanza de coste de LLM que usa el propio autor de este manual, ver §8.x y el caso de HyperRAG citado ahí) auditaba coste sin ningún concepto de tokens de caché: el cliente que registra las llamadas (<code>llm_client.py</code>) solo capturaba <code>tokens_in</code>/<code>tokens_out</code> del objeto <code>usage</code>, nunca <code>cache_creation_input_tokens</code> ni <code>cache_read_input_tokens</code> — campos que litellm sí expone cuando el proveedor los reporta. Y el motor de coste (<code>cost_engine.py</code>) aplicaba una tarifa plana por modelo, sin ningún tier de caché. Efecto: para cualquier llamada con prompt caching activo en un proveedor de pago, el dashboard de coste se equivocaba de forma sistemática — sobrestimando los tokens leídos de caché (facturados a su precio real, mucho más bajo) e infraestimando los de escritura (facturados a su precio real, más alto).</p>
+<p>La corrección no asumió el ratio 0.1×/1.25× de Anthropic como universal — habría sido exactamente el error que muestra la tabla de arriba. En su lugar, lee la tarifa de caché real por modelo desde la API de OpenRouter cuando está publicada, y cuando no lo está para un modelo concreto, lo declara explícitamente (<code>cache_pricing_known: False</code> en el registro) en vez de mostrar una cifra con precisión falsa.</p>
+</div>

@@ -1,0 +1,559 @@
+<h2 id="s74">7.4 Evaluación continua en producción</h2>
+<p>La evaluación no acaba cuando el sistema se despliega. El corpus cambia, las preguntas evolucionan, y los modelos de embedding y LLM se actualizan. Sin monitorización continua, la degradación es silenciosa.</p>
+<table>
+<thead><tr><th>Qué monitorizar</th><th>Frecuencia</th><th>Señal de alerta</th></tr></thead>
+<tbody>
+<tr><td>Hit Rate@5 sobre golden dataset</td><td>Diario (automatizable)</td><td>Caída &gt; 5 puntos porcentuales respecto al baseline</td></tr>
+<tr><td>Faithfulness score sobre muestra de producción</td><td>Semanal</td><td>&lt; 0.75 en promedio semanal</td></tr>
+<tr><td>Tasa de "no sé / no tengo información"</td><td>Diario</td><td>Subida brusca = corpus desactualizado o pregunta nueva no cubierta</td></tr>
+<tr><td>Feedback negativo de usuarios</td><td>Tiempo real</td><td>Cualquier clúster de feedback negativo sobre el mismo tipo de pregunta</td></tr>
+<tr><td>Latencia del pipeline completo</td><td>Tiempo real</td><td>P95 &gt; 2× del baseline</td></tr>
+</tbody>
+</table>
+<div class="callout-umbral">
+<strong>📐 Por qué los umbrales de faithfulness no coinciden entre capítulos</strong><br/>
+    Este manual usa tres cifras distintas para faithfulness en tres sitios — 0.7 como guardarraíl de bloqueo pre-respuesta (Cap. 3.7), 0.80 como umbral de alerta operativa por interacción (Cap. 7.3), y 0.75 como umbral sobre el <em>promedio semanal</em> (tabla anterior). No es una inconsistencia: son tres puntos de control con propósitos distintos y granularidades distintas — un promedio agregado tolera más variación puntual que una alerta por interacción individual, que a su vez debe ser más permisiva que un guardarraíl de bloqueo automático (falsos positivos ahí tienen coste alto: negar una respuesta válida). La relación que debes mantener al adaptar estas cifras a tu contexto es <strong>umbral de bloqueo ≤ umbral de alerta por interacción ≤ umbral de promedio agregado</strong>, no que las tres cifras coincidan.
+  </div>
+<h3>Evaluación offline vs. online: las dos mitades que necesitas</h3>
+<p>Un error frecuente es confundir "evaluar el sistema" con ejecutar métricas sobre un dataset de prueba. Eso es evaluación <em>offline</em>, y es solo la mitad del trabajo.</p>
+<div class="comparativa">
+<div class="comp-lado a">
+<h4>Evaluación offline</h4>
+<ul>
+<li>Antes del despliegue, sobre un golden dataset controlado.</li>
+<li>Métricas: Faithfulness, Context Recall, Answer Relevance.</li>
+<li>Ventaja: reproducible, automatizable, rápida.</li>
+<li><strong>Limitación clave:</strong> tu golden dataset no es la realidad. Las preguntas reales son más ambiguas, más cortas y más inesperadas que las que diseñaste.</li>
+</ul>
+</div>
+<div class="comp-lado b">
+<h4>Evaluación online</h4>
+<ul>
+<li>En producción, sobre tráfico real, de forma continua.</li>
+<li>Señales: tasa de rechazo, valoraciones 👍/👎, queries reenviadas (señal de insatisfacción), latencia.</li>
+<li>Ventaja: refleja la realidad de uso y detecta drift a lo largo del tiempo.</li>
+<li><strong>Limitación clave:</strong> las señales son ruidosas. Un "👎" puede significar respuesta incorrecta, respuesta lenta, o simplemente que el usuario estaba de mal humor.</li>
+</ul>
+</div>
+</div>
+<div class="callout">
+<strong>💡 Pipeline mínimo de evaluación para producción</strong>
+<ol style="margin:8px 0 0 20px;">
+<li><strong>Golden dataset:</strong> ≥50 preguntas — 20 fáciles (bien cubiertas en el corpus), 20 medias (síntesis de varios fragmentos), 10 difíciles o fuera de distribución.</li>
+<li><strong>Evaluación en CI/CD:</strong> si Faithfulness cae más de 0.05 respecto al baseline anterior, el despliegue se bloquea automáticamente.</li>
+<li><strong>Logging completo en producción:</strong> query, fragmentos recuperados, respuesta generada, latencia, ID de sesión. Sin esto, no puedes hacer evaluación online.</li>
+<li><strong>Revisión humana semanal:</strong> muestra aleatoria del 1–2% de queries, o el 100% de las que recibieron feedback negativo.</li>
+<li><strong>Re-evaluación completa offline</strong> cada vez que cambies el modelo LLM, el modelo de embedding, o el corpus de forma significativa.</li>
+</ol>
+</div>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(185,28,28,.25);background:var(--card,#fff)">
+<div style="background:rgba(185,28,28,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(185,28,28,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#b91c1c;font-weight:700">🩺 DIAGNÓSTICO INTERACTIVO</span>
+<span style="font-size:.8rem;color:var(--muted)">Árbol de decisión de 5 pasos + mapa imprimible de escritorio</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Árbol de Decisión: Troubleshooting de Fallos RAG&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0d9488;
+            --accent-fail: #b91c1c;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --border: #cbd5e1;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .interactive-section {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .interactive-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .steps-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .step-block {
+            display: none;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .step-block.active {
+            display: block;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+        }
+
+        .btn-yes {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background-color: #0f766e;
+        }
+
+        .btn-no {
+            background-color: var(--accent-fail);
+            color: white;
+        }
+
+        .btn-no:hover {
+            background-color: #991b1b;
+        }
+
+        .btn-reset {
+            background-color: #64748b;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .resolution {
+            background: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .resolution h4 {
+            color: #15803d;
+            margin-bottom: 5px;
+        }
+
+        .resolution ul {
+            margin-left: 20px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* Static Cheat-Sheet for Desktop / Print */
+        .printable-map {
+            margin-top: 20px;
+        }
+
+        .printable-map h2 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .grid-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .flow-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .flow-card.fail-point {
+            border-top: 4px solid var(--accent-fail);
+        }
+
+        .badge {
+            background: var(--accent-fail);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 12px;
+            position: absolute;
+            top: -12px;
+            left: 15px;
+        }
+
+        .flow-card h4 {
+            margin-top: 5px;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .flow-card p {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .check-list {
+            list-style: none;
+            font-size: 12px;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .check-list li::before {
+            content: &quot;→&quot;;
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            .interactive-section, .btn-reset, button {
+                display: none !important;
+            }
+            .printable-map {
+                page-break-before: avoid;
+            }
+            .grid-flow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+    &lt;header&gt;
+        &lt;h1&gt;ÁRBOL DE DECISIÓN: DIAGNÓSTICO DE FALLOS EN RAG&lt;/h1&gt;
+        &lt;p&gt;Herramienta interactiva y de escritorio (Capítulo 7) • Desarrollado por David Escudero de Félix&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;!-- INTERACTIVE TROUBLESHOOTER --&gt;
+    &lt;div class=&quot;interactive-section&quot;&gt;
+        &lt;h3&gt;⚡ Asistente de Diagnóstico Interactivo&lt;/h3&gt;
+        &lt;div id=&quot;interactive-flow&quot; class=&quot;steps-wrapper&quot;&gt;
+            
+            &lt;!-- Step 1 --&gt;
+            &lt;div id=&quot;step-1&quot; class=&quot;step-block active&quot;&gt;
+                &lt;p class=&quot;step-title&quot;&gt;1. ¿El LLM dice que no encuentra la información en el contexto o da una respuesta vacía?&lt;/p&gt;
+                &lt;div class=&quot;btn-group&quot;&gt;
+                    &lt;button class=&quot;btn-yes&quot; onclick=&quot;nextStep(1, 'fail-1')&quot;&gt;Sí (Vacío / Evitación)&lt;/button&gt;
+                    &lt;button class=&quot;btn-no&quot; onclick=&quot;nextStep(1, 2)&quot;&gt;No (Siguiente comprobación)&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Step 2 --&gt;
+            &lt;div id=&quot;step-2&quot; class=&quot;step-block&quot;&gt;
+                &lt;p class=&quot;step-title&quot;&gt;2. ¿La respuesta es errónea pero la información clave SÍ estaba en los documentos recuperados?&lt;/p&gt;
+                &lt;div class=&quot;btn-group&quot;&gt;
+                    &lt;button class=&quot;btn-yes&quot; onclick=&quot;nextStep(2, 'fail-2')&quot;&gt;Sí (Información presente pero ignorada)&lt;/button&gt;
+                    &lt;button class=&quot;btn-no&quot; onclick=&quot;nextStep(2, 3)&quot;&gt;No&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Step 3 --&gt;
+            &lt;div id=&quot;step-3&quot; class=&quot;step-block&quot;&gt;
+                &lt;p class=&quot;step-title&quot;&gt;3. ¿El sistema devuelve un fragmento que no tiene ninguna relación semántica con la consulta del usuario?&lt;/p&gt;
+                &lt;div class=&quot;btn-group&quot;&gt;
+                    &lt;button class=&quot;btn-yes&quot; onclick=&quot;nextStep(3, 'fail-3')&quot;&gt;Sí (Ruido / Mala recuperación)&lt;/button&gt;
+                    &lt;button class=&quot;btn-no&quot; onclick=&quot;nextStep(3, 4)&quot;&gt;No&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Step 4 --&gt;
+            &lt;div id=&quot;step-4&quot; class=&quot;step-block&quot;&gt;
+                &lt;p class=&quot;step-title&quot;&gt;4. ¿El LLM inventa datos, contradice los documentos adjuntos o añade alucinaciones?&lt;/p&gt;
+                &lt;div class=&quot;btn-group&quot;&gt;
+                    &lt;button class=&quot;btn-yes&quot; onclick=&quot;nextStep(4, 'fail-4')&quot;&gt;Sí (Alucinación pura)&lt;/button&gt;
+                    &lt;button class=&quot;btn-no&quot; onclick=&quot;nextStep(4, 5)&quot;&gt;No&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Step 5 --&gt;
+            &lt;div id=&quot;step-5&quot; class=&quot;step-block&quot;&gt;
+                &lt;p class=&quot;step-title&quot;&gt;5. ¿La respuesta es correcta pero el formato, tono o las restricciones de seguridad no se respetan?&lt;/p&gt;
+                &lt;div class=&quot;btn-group&quot;&gt;
+                    &lt;button class=&quot;btn-yes&quot; onclick=&quot;nextStep(5, 'fail-5')&quot;&gt;Sí (Fallo de Consolidación/Formato)&lt;/button&gt;
+                    &lt;button class=&quot;btn-no&quot; onclick=&quot;nextStep(5, 'unknown')&quot;&gt;No, es otro tipo de error&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Resolutions --&gt;
+            &lt;div id=&quot;res-fail-1&quot; class=&quot;step-block resolution&quot;&gt;
+                &lt;h4&gt;⚠️ Fallo Tipo 1: Error de Recuperación (Retrieval Misalignment)&lt;/h4&gt;
+                &lt;p&gt;El documento relevante nunca llegó al contexto del LLM.&lt;/p&gt;
+                &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Comprueba el score de similitud en tu base de datos vectorial.&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Re-evalúa el tamaño de chunking (demasiado pequeño corta contexto, demasiado grande diluye la semántica). Considera un algoritmo de Hybrid Search (Dense + Sparse/BM25).&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div id=&quot;res-fail-2&quot; class=&quot;step-block resolution&quot;&gt;
+                &lt;h4&gt;⚠️ Fallo Tipo 2: Limitación de Síntesis / &quot;Lost in the Middle&quot;&lt;/h4&gt;
+                &lt;p&gt;El LLM recibió la información pero fue incapaz de extraerla o priorizarla.&lt;/p&gt;
+                &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Analiza la posición del chunk valioso dentro del prompt enviado.&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Aplica técnicas de Reranking (p. ej., Cohere, BGE-Reranker) para mover lo crucial al principio o al final. Reduce el parámetro K (número de chunks recuperados) para evitar sobrecarga de contexto.&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div id=&quot;res-fail-3&quot; class=&quot;step-block resolution&quot;&gt;
+                &lt;h4&gt;⚠️ Fallo Tipo 3: Contaminación de Contexto (Ruido Semántico)&lt;/h4&gt;
+                &lt;p&gt;Se introdujeron fragmentos irrelevantes que confundieron la capacidad de razonamiento del modelo.&lt;/p&gt;
+                &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Sube el umbral mínimo de similitud (similarity threshold) para descartar falsos positivos.&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Introduce un filtro meta-dimensional o implementa LLM-Lingua para comprimir y limpiar el ruido antes de enviar el prompt final.&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div id=&quot;res-fail-4&quot; class=&quot;step-block resolution&quot;&gt;
+                &lt;h4&gt;⚠️ Fallo Tipo 4: Alucinación Generativa o Contradicción&lt;/h4&gt;
+                &lt;p&gt;El LLM priorizó su conocimiento interno (pesos preentrenados) sobre la verdad del contexto provisto.&lt;/p&gt;
+                &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Ajusta la temperatura a 0.0 inmediatamente.&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Modifica el System Prompt con reglas estrictas (&quot;Responde únicamente usando los fragmentos adjuntos. Si no lo sabes, di 'No lo sé'&quot;). Prueba un modelo con mayor capacidad de seguimiento de instrucciones.&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div id=&quot;res-fail-5&quot; class=&quot;step-block resolution&quot;&gt;
+                &lt;h4&gt;⚠️ Fallo Tipo 5: Desajuste de Formato / Consolidación&lt;/h4&gt;
+                &lt;p&gt;La información es verídica pero el output viola las directrices estructurales o de estilo solicitadas.&lt;/p&gt;
+                &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
+                    &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Verifica si estás usando esquemas estructurados estrictos (JSON Mode o herramientas de tipado de OpenAI/Anthropic).&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Implementa validadores en el backend (p. ej., Pydantic con Instructor, Guardrails AI) para forzar y re-intentar llamadas si falla la sintaxis.&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div id=&quot;res-unknown&quot; class=&quot;step-block resolution&quot; style=&quot;background:#fef2f2; border-left-color: var(--accent-fail);&quot;&gt;
+                &lt;h4 style=&quot;color:var(--accent-fail);&quot;&gt;Diagnóstico Inconcluso&lt;/h4&gt;
+                &lt;p&gt;Tu problema puede estar asociado a la latencia de red, límites de rate-limiting (TPM/RPM), o corrupción física del parser del PDF/documento origen.&lt;/p&gt;
+                &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
+                    &lt;li&gt;Revisa los registros de extracción y parseo OCR (p. ej., LlamaParse).&lt;/li&gt;
+                    &lt;li&gt;Asegúrate de que los metadatos no estén inyectando caracteres extraños invisibles.&lt;/li&gt;
+                &lt;/ul&gt;
+                &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- PRINTABLE CHEAT SHEET MAP --&gt;
+    &lt;div class=&quot;printable-map&quot;&gt;
+        &lt;h2&gt;🗺️ Mapa de Escritorio para Troubleshooting RAG (Ideal para Imprimir)&lt;/h2&gt;
+        &lt;div class=&quot;grid-flow&quot;&gt;
+            
+            &lt;div class=&quot;flow-card fail-point&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;FALLO 1: RECUPERACIÓN&lt;/span&gt;
+                &lt;h4&gt;No se encuentra el dato&lt;/h4&gt;
+                &lt;p&gt;El documento relevante no existe en la base de datos o su vectorización no obtuvo suficiente puntuación de similitud semántica.&lt;/p&gt;
+                &lt;ul class=&quot;check-list&quot;&gt;
+                    &lt;li&gt;Validar pipeline de ingesta/parser.&lt;/li&gt;
+                    &lt;li&gt;Ajustar solapamiento (overlap) de chunks.&lt;/li&gt;
+                    &lt;li&gt;Probar Hybrid Search (Vectorial + Keyword).&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;flow-card fail-point&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;FALLO 2: IGNORANCIA&lt;/span&gt;
+                &lt;h4&gt;Lost in the Middle&lt;/h4&gt;
+                &lt;p&gt;El dato está en el contexto, pero oculto entre decenas de páginas irrelevantes. El modelo lo omite por completo.&lt;/p&gt;
+                &lt;ul class=&quot;check-list&quot;&gt;
+                    &lt;li&gt;Aplicar Reranking (Cohere/BGE).&lt;/li&gt;
+                    &lt;li&gt;Reducir el Top-K de chunks recuperados.&lt;/li&gt;
+                    &lt;li&gt;Colocar chunks críticos en extremos del prompt.&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;flow-card fail-point&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;FALLO 3: RUIDO&lt;/span&gt;
+                &lt;h4&gt;Contaminación Semántica&lt;/h4&gt;
+                &lt;p&gt;La consulta arrastra ruido que confunde la ventana de atención, degradando la precisión del modelo en la respuesta.&lt;/p&gt;
+                &lt;ul class=&quot;check-list&quot;&gt;
+                    &lt;li&gt;Subir umbral de similitud (Threshold).&lt;/li&gt;
+                    &lt;li&gt;Implementar pre-filtrado por metadatos.&lt;/li&gt;
+                    &lt;li&gt;Comprimir el contexto con LLM-Lingua.&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;flow-card fail-point&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;FALLO 4: SÍNTESIS&lt;/span&gt;
+                &lt;h4&gt;Alucinación Generativa&lt;/h4&gt;
+                &lt;p&gt;El modelo prefiere inventar o usar sus pesos de preentrenamiento antes que limitarse a la información del contexto provisto.&lt;/p&gt;
+                &lt;ul class=&quot;check-list&quot;&gt;
+                    &lt;li&gt;Establecer Temperatura = 0.0.&lt;/li&gt;
+                    &lt;li&gt;Reforzar System Prompt (&quot;Solo responde con el contexto&quot;).&lt;/li&gt;
+                    &lt;li&gt;Evaluar con RAFT (Retrieval-Augmented Fine-Tuning).&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;flow-card fail-point&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;FALLO 5: FORMATO&lt;/span&gt;
+                &lt;h4&gt;Desajuste de Consolidación&lt;/h4&gt;
+                &lt;p&gt;La respuesta es factualmente correcta pero incumple el formato, tono o las restricciones de seguridad solicitadas.&lt;/p&gt;
+                &lt;ul class=&quot;check-list&quot;&gt;
+                    &lt;li&gt;Usar JSON Mode o herramientas de tipado estricto.&lt;/li&gt;
+                    &lt;li&gt;Validar con Pydantic + Instructor o Guardrails AI.&lt;/li&gt;
+                    &lt;li&gt;Reintentar automáticamente si falla la sintaxis.&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    function nextStep(current, next) {
+        // Hide current
+        document.getElementById('step-' + current).classList.remove('active');
+        
+        // Show next (can be another step number or a resolution)
+        if (typeof next === 'number') {
+            document.getElementById('step-' + next).classList.add('active');
+        } else {
+            document.getElementById('res-' + next).classList.add('active');
+        }
+    }
+
+    function resetFlow() {
+        // Hide all blocks
+        const blocks = document.querySelectorAll('.step-block');
+        blocks.forEach(block =&gt; block.classList.remove('active'));
+        
+        // Show step 1
+        document.getElementById('step-1').classList.add('active');
+    }
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:900px;border:none;display:block;" title="Árbol de Decisión: Troubleshooting de Fallos RAG"></iframe>
+</div>
+<div class="callout" id="mtplantilla7" style="border-left-color:#0d9488;">
+<strong>📋 Plantilla de decisión — Meridian Energy Group</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>El asistente de atención al cliente de Meridian (Cap. 1 y 6) acaba de pasar a producción con 1.200 consultas/día. A las tres semanas llega la primera reclamación seria.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 24px;">
+<table style="width:100%;border-collapse:collapse;font-size:.87rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;width:160px;vertical-align:top;">Entradas</td><td style="padding:10px 12px;">Un cliente pregunta por su derecho a compensación tras un corte de suministro prolongado. El sistema responde que “no hay información disponible”. El documento fuente —el contrato estándar de suministro, 40 páginas— sí está indexado; la cláusula de compensación está en la página 27.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Restricciones</td><td style="padding:10px 12px;">El presupuesto de latencia es de 3 segundos por respuesta. No se puede aumentar el tamaño de chunk sin degradar la precisión en otras consultas más cortas.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Aplicando el árbol de diagnóstico de arriba: el chunk relevante <em>sí</em> aparece en el top-K recuperado, pero queda en una posición intermedia del prompt y el modelo lo ignora — <strong>Fallo Tipo 2 (Lost in the Middle)</strong>. El equipo añade reranking (Cohere o BGE-Reranker, ya vistos en este capítulo) para situar los chunks más relevantes en los extremos del prompt, y reduce K de 8 a 5.</td></tr>
+<tr><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Trade-offs asumidos</td><td style="padding:10px 12px;">Reducir K a 5 mejora la precisión en consultas de compensación, pero introduce riesgo de perder recall en consultas que legítimamente sintetizan información de más de 5 fragmentos (p. ej., comparativas de tarifas). El equipo decide monitorizar ese caso concreto en el golden dataset (Cap. 13).</td></tr>
+</tbody>
+</table>
+</div>
+<hr class="sep"/>
+<div class="warning">
+<strong>⚠️ Los fallos silenciosos: cómo un RAG te miente con confianza</strong>
+<p>El peor fallo de un sistema RAG no es el que lanza un error —ese lo detectas. Es el que devuelve una respuesta plausible, bien escrita y completamente incorrecta, sin ninguna señal de alarma. Estos son los cuatro modos de fallo silencioso más frecuentes en producción:</p>
+<ol style="margin:10px 0 0 20px;">
+<li style="margin-bottom:10px;"><strong>Retrieval correcto, respuesta incorrecta.</strong> El sistema recupera los fragmentos relevantes, pero el LLM los malinterpreta, sintetiza incorrectamente o introduce información de su entrenamiento que contradice el contexto. Faithfulness baja; Context Recall alta. El problema no está en el retrieval: está en el prompt o en la instrucción de síntesis.</li>
+<li style="margin-bottom:10px;"><strong>Retrieval incorrecto, respuesta plausible.</strong> El sistema recupera fragmentos irrelevantes, pero el LLM es tan bueno generando texto coherente que produce una respuesta que suena bien usando solo su conocimiento paramétrico. Context Recall baja; la respuesta parece correcta. Este es el fallo más peligroso porque no activa ninguna alerta visual.</li>
+<li style="margin-bottom:10px;"><strong>Drift silencioso del corpus.</strong> Los documentos fuente se actualizan, pero los embeddings indexados no. El sistema responde con información obsoleta sin saberlo. Sin monitorización activa del corpus, este fallo puede pasar semanas sin detectarse.</li>
+<li style="margin-bottom:10px;"><strong>Evaluación que miente.</strong> Tu golden dataset está sesgado hacia preguntas fáciles o bien representadas en el corpus. Tus métricas de evaluación son altas, pero el sistema falla en las preguntas reales que hacen los usuarios. La solución: incluir en tu golden dataset preguntas difíciles, ambiguas y fuera de distribución.</li>
+</ol>
+<p style="margin-top:12px;"><strong>La regla práctica:</strong> si tu sistema RAG nunca devuelve una respuesta de baja confianza o un "no encontré información suficiente", no es porque funcione bien —es porque no tienes umbral de rechazo configurado.</p>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Cuando un sistema RAG falla, sabes exactamente dónde mirar primero y qué herramientas usar para diagnosticarlo en menos de 15 minutos. Tienes un menú de técnicas de optimización para cada capa del pipeline. Y sabes qué monitorizar en producción para detectar la degradación antes de que llegue al usuario.</p>
+</div>
+<hr class="sep"/>

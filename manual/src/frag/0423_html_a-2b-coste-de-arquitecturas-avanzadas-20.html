@@ -1,0 +1,36 @@
+<h2>A.2b Coste de arquitecturas avanzadas<span class="version-badge">2025-11</span></h2>
+<div class="callout">
+<strong>📐 La Ley de Amdahl aplicada a la orquestación: el coste se desplaza al pegamento</strong>
+    Cuando la inteligencia cognitiva tiende a coste cero —el coste por token cae mes a mes, los modelos pequeños alcanzan a los grandes en muchas tareas—, el coste dominante de un proceso transaccional ya no es el coste de generación. Es el coste de orquestación: routing, validación, recuperación, herramientas, gestión de estado, observabilidad, recuperación tras fallos. Esta es la analogía de la <span class="gt">Ley de Amdahl<span class="tt">Resultado clásico de la informática (Gene Amdahl, 1967): la mejora total de un sistema está limitada por la fracción que no se puede mejorar. Si optimizas hasta coste cero el 80% que es paralelizable, el 20% restante se convierte en el cuello de botella absoluto.</span></span> aplicada al diseño de pipelines de IA: a medida que el coste del razonamiento individual tiende a cero, lo que <em>no</em> es razonamiento individual —el pegamento entre llamadas— se vuelve el factor económico determinante.<br/><br/>
+    Implicación práctica para esta sección: la tabla siguiente desglosa los componentes de "pegamento" más comunes (GraphRAG, reranker, tool loop, contexto largo, chunking contextual). Cada uno tiene un coste y una latencia propios que se acumulan independientemente del modelo de generación que elijas. Cuando proyectes el coste mensual de una arquitectura avanzada, no calcules solo el coste de tokens — calcula también el coste de orquestación, que en las arquitecturas más sofisticadas puede igualar o superar al coste de generación. Y si un componente de pegamento no demuestra una mejora medible sobre tu golden dataset, es deuda técnica disfrazada de innovación, sin importar cuán moderna sea la pieza arquitectural.
+  </div>
+<p>Los precios de la tabla anterior son para el componente de generación estándar. Las arquitecturas avanzadas añaden costes propios que pueden cambiar el análisis de viabilidad. Esta tabla usa órdenes de magnitud estimados por el autor, no medidos ni extraídos de una fuente primaria — valida siempre con una prueba de 500 consultas reales antes de comprometer una arquitectura.</p>
+<table>
+<thead><tr><th>Componente</th><th>Coste estimado</th><th>Latencia añadida</th><th>Cuándo merece la pena</th><th>Riesgo principal</th></tr></thead>
+<tbody>
+<tr><td><strong>GraphRAG — indexación inicial</strong></td><td>1–5 USD / 1K páginas (con LLM de frontera para extracción). Con modelos baratos: 0.1–0.5 USD / 1K páginas.</td><td>N/A (offline)</td><td>Corpus relacional, compliance, preguntas multi-hop</td><td>Coste upfront alto; re-extracción costosa si el corpus cambia frecuentemente</td></tr>
+<tr><td><strong>GraphRAG — query</strong></td><td>+0.002–0.01 USD / query (traversal + generación de respuesta sobre comunidades)</td><td>+150–400 ms</td><td>Preguntas que cruzan múltiples entidades o requieren síntesis global del corpus</td><td>Traversal profundo → timeout si el grafo está mal podado; respuestas globales pueden ser costosas en tokens</td></tr>
+<tr><td><strong>Cross-encoder reranker (BGE-v2, Jina v3, self-hosted)</strong></td><td>~0 USD / query (infraestructura propia) + coste de GPU/CPU</td><td>+80–500 ms según hardware y número de candidatos</td><td>Top-K &gt; 10, dominios con vocabulario ambiguo, corpus en español técnico</td><td>Cuello de botella en pico de tráfico si el hardware no escala; latencia variable según carga</td></tr>
+<tr><td><strong>Tool loop (router + tool + validate, 3 pasos)</strong></td><td>+0.006–0.015 USD / query (llamadas LLM adicionales para routing y síntesis)</td><td>+600–1.500 ms</td><td>Acciones externas obligatorias (BD, APIs, cálculo en tiempo real)</td><td>Fallo en cascada si la herramienta no valida; inyección por tool output; coste por paso no controlado</td></tr>
+<tr><td><strong>Contexto largo (128K–1M tokens)</strong></td><td>0.8–2.5× el coste base por query (por volumen de tokens de entrada)</td><td>+200–800 ms (primer token)</td><td>Documentos únicos largos donde la coherencia es crítica (contratos, transcripts completos)</td><td>Degradación silenciosa más allá de 64K; trazabilidad nula; coste oculto difícil de presupuestar</td></tr>
+<tr><td><strong>Chunking contextual (prefixing LLM-assisted, indexación)</strong></td><td>+0.0002–0.002 USD / chunk durante indexación (con modelos baratos). Inversión única.</td><td>+50–120 ms solo en indexación, no en query</td><td>Corpus heterogéneo donde los chunks pierden significado fuera de contexto; la mejora de recall depende del corpus (esta edición no aporta una cifra verificada)</td><td>Overhead de re-indexación si el corpus cambia; beneficio marginal si el chunking base ya es estructural</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ Nota de caducidad</strong>
+    Los costes de API y GPU cambian mensualmente. Esta tabla es un orden de magnitud a 2026, no un presupuesto cerrado. <strong>Regla de oro:</strong> si un componente añade más del 30% de coste o más de 500 ms de latencia, debe demostrar una mejora medible en faithfulness o recall sobre tu golden dataset antes de desplegarlo. Si no la demuestra, es deuda técnica disfrazada de innovación.
+  </div>
+<div class="callout concept">
+<h4 id="ca-neurosimbolica-coste">📐 Concepto del autor: Reducción de coste con arquitecturas neurosimbólicas <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: hipótesis</span></h4>
+<p>La tabla anterior cubre arquitecturas donde el LLM grande es el componente central. Las arquitecturas neurosimbólicas cambian la ecuación de coste de forma cualitativa: el componente lingüístico puede ser un LLM ligero (modelo pequeño, optimizado para interfaz de lenguaje natural), mientras que el trabajo de verificación y razonamiento lógico lo realiza un planificador simbólico determinista — que es computacionalmente barato en comparación con la inferencia de un LLM grande.</p>
+<table>
+<thead><tr><th>Arquitectura</th><th>Coste relativo de inferencia</th><th>Cuándo aplica</th></tr></thead>
+<tbody>
+<tr><td>LLM grande (frontier model) solo</td><td>100 % (referencia)</td><td>Lenguaje general, creatividad, contexto implícito</td></tr>
+<tr><td>RAG + LLM grande</td><td>110-140 % (+ retrieval)</td><td>Conocimiento actualizable, dominio específico</td></tr>
+<tr><td>LLM ligero + planificador simbólico</td><td><strong>20-40 %</strong> (estimado)</td><td>Dominios con reglas formalizables, compliance, diagnóstico</td></tr>
+<tr><td>RAG + LLM ligero + verificador formal</td><td><strong>30-50 %</strong> (estimado)</td><td>Combinación: conocimiento actualizable + trazabilidad lógica</td></tr>
+</tbody>
+</table>
+<p><em>Nota: los porcentajes de reducción (estimados 2025-2026, citados de Escudero 2026; no se ha contrastado la fuente primaria para esta edición, trátalos como hipótesis) son orientativos y dependen fuertemente del dominio y del tipo de tareas. La reducción real exige medir sobre tu golden dataset, no asumir que se cumplirá automáticamente.</em></p>
+</div>

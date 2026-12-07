@@ -1,0 +1,18 @@
+<h2>C.3 Chunking avanzado</h2>
+<table>
+<thead><tr><th>Recurso</th><th>Qué aporta</th><th>Cuándo usarlo</th><th>Límite / advertencia</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>LlamaIndex SemanticChunker</strong> (documentación oficial)</td>
+<td>Chunking por ruptura semántica: detecta cambios de tema midiendo similitud coseno entre frases. API simple.</td>
+<td>Documentos narrativos largos con cambios de tema sin encabezados explícitos.</td>
+<td>Más lento que chunking por tamaño fijo. Coste de embedding durante indexación. Beneficio marginal si el corpus ya tiene estructura.</td>
+</tr>
+<tr>
+<td><strong>LangChain ContextualCompressionRetriever</strong> (documentación oficial)</td>
+<td>Compresión contextual: filtra los chunks recuperados extrayendo solo las frases relevantes para la query. Reduce tokens y ruido.</td>
+<td>Cuando los chunks son grandes y solo una parte es relevante para cada query.</td>
+<td>Añade una llamada LLM en el path crítico de latencia. Coste adicional por query. No siempre mejora faithfulness si el LLM ya extrae bien del chunk completo.</td>
+</tr>
+</tbody>
+</table>

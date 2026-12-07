@@ -1,0 +1,32 @@
+<h1>AI Act en la práctica</h1>
+<p class="chapter-subtitle">Qué te obliga a hacer la regulación, cuándo, y cómo prepararte sin paralizarte.</p>
+<div class="chapter-meta"><span>⏱ 50 minutos</span><span>🎯 Gobernanza, liderazgo, arquitectos, legal</span><span>📋 Prerrequisito: Cap. 11</span></div>
+</div>
+<div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:8px;padding:10px 16px;margin:16px 0 24px;font-size:.78rem;display:flex;align-items:center;gap:10px;">
+<span style="font-size:1rem;">⚡</span>
+<span><strong>Contenido de alta caducidad</strong> — Este capítulo cubre regulación IA (AI Act, CNIL, normativa europea) que evoluciona rápidamente. <strong>Última verificación: junio 2026.</strong> Comprueba el <a href="https://github.com/wontolla00/Comprender_la_IA/blob/main/CHANGELOG.md" style="color:inherit;text-decoration:underline;">changelog del manual</a> antes de usar en producción.</span>
+</div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    El AI Act ya está en vigor. Si tu organización desarrolla, comercializa o usa sistemas de IA en la UE —o, desde fuera, si el resultado del sistema se utiliza en la UE (art. 2)—, hay obligaciones que ya aplican y otras con plazos que se acercan. Este capítulo te da el mapa de lo que aplica a ti, cuándo, y qué acciones concretas tienes que tomar.
+  </div>
+<div class="nota" style="margin-bottom:16px;">
+<strong>🏛 Por qué existe esta regulación</strong>
+    Es tentador leer el AI Act como fricción pura: papeleo que frena a quien construye rápido. La historia económica sugiere lo contrario. Entre 1790 y 1840, la Revolución Industrial atravesó lo que el historiador Robert Allen llamó la "Engels' Pause": la productividad se disparó durante décadas mientras los salarios reales se estancaron, porque las nuevas tecnologías se desplegaron sin las instituciones que repartieran sus beneficios. Casi medio siglo pasó antes de que ese desfase se corrigiera. Daron Acemoglu y Simon Johnson —Nobel de Economía 2024, compartido con James Robinson— argumentan en <em>Power and Progress</em> (2023) que ese patrón no es un accidente de una época: una tecnología genera beneficios ampliamente compartidos solo cuando existen instituciones —normas, contrapesos, capacidad de negociación— que dirigen su uso, no por una tendencia automática del progreso técnico. El AI Act es, en esa lectura, un intento de instalar esas instituciones a tiempo, no después de una Engels' Pause propia. Cumplir y construir bien no son dos trabajos distintos.
+  </div>
+<div style="background:linear-gradient(135deg,#422006,#713f12);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">Una empresa de RRHH construye, sobre la API de un LLM, un sistema que preselecciona CVs automáticamente: filtra a los candidatos y decide quiénes llegan a la entrevista humana. El director técnico asume que la responsabilidad regulatoria es del proveedor del LLM. El auditor externo le informa que no: al desarrollar ese sistema y ponerlo en servicio con su nombre, la empresa es <strong>proveedora</strong> de un sistema de alto riesgo (Anexo III, selección de personal) y, como además lo usa, también <strong>deployer</strong>. El proveedor del LLM responde de su modelo (documentación para quienes lo integran, etc.), no de la aplicación. Las obligaciones del sistema — gestión de riesgos, documentación técnica, trazabilidad, supervisión humana, evaluación de conformidad, registro en la base de datos de la UE — recaen sobre la empresa. (Si hubiera contratado un producto de preselección ya hecho, sería solo deployer, con las obligaciones de uso del art. 26.)</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo sabrás exactamente qué rol tienes bajo el AI Act, qué obligaciones concretas te afectan, y qué tres acciones deberías tomar esta semana.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Mapear</strong> — Mapearás los artículos 10–17 del AI Act a controles técnicos concretos de tu pipeline, identificando las obligaciones que requieren cambio arquitectónico.</p>
+</div>
+<div class="warning">
+<strong>🚨 Fechas críticas — Verifica antes de leer</strong>
+    El AI Act es un reglamento vivo. Las fechas que aparecen en este capítulo son correctas a la fecha de publicación de este manual (2026). Verifica siempre en <strong>artificialintelligenceact.eu</strong> o con asesoría legal especializada antes de tomar decisiones de cumplimiento.
+    <br/><br/>
+<strong>Este capítulo mapea obligaciones técnicas de implementación. No constituye asesoramiento jurídico. Las obligaciones concretas dependen de tu jurisdicción, tipo de sistema y uso específico. Consulta con asesoría legal certificada en regulación IA antes de tomar decisiones de cumplimiento vinculantes.</strong>
+</div>
+<div class="expands">🔄 <strong>Ampliando Cap. 11:</strong> en el Cap. 11 viste los cuatro niveles de criticidad como herramienta de diseño. Este capítulo añade el marco legal. Ojo: los niveles 1–4 son el marco del autor; el AI Act tiene sus propias categorías de riesgo (prácticas prohibidas, alto riesgo, transparencia y riesgo mínimo) y la correspondencia entre ambos es orientativa, no una equivalencia jurídica.</div>

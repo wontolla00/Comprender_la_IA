@@ -1,0 +1,161 @@
+<h2 id="s55d" data-nivel="profundidad">5.5d RoPE y YaRN: cómo se extiende el contexto sin reentrenar</h2>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+  La sección 5.5 explica que Llama 3 tiene 128K tokens de contexto y Gemini 1.5 Pro tiene 1M. Pero ¿por qué algunos modelos pueden extender su contexto sin reentrenar desde cero y otros no? La respuesta está en cómo el modelo codifica la posición de cada token. Sin entender esto, la tabla de contextos de la sección 5.5 es solo números — con esto, entiendes por qué esos números son posibles.
+</div>
+<h3 id="s55d1">5.5d.1 El problema: los modelos no saben dónde está cada token</h3>
+<p>Un transformer procesa todos los tokens en paralelo — a diferencia de un humano que lee de izquierda a derecha. Esto es eficiente, pero crea un problema: sin información adicional, el modelo no sabe si "Juan golpeó a Pedro" o "Pedro golpeó a Juan". Necesita <strong>codificación posicional</strong> — una forma de decirle al modelo "este token está en la posición 1, este en la 42, este en la 8.193".</p>
+<!-- Visual: sin posición vs con posición -->
+<div style="margin:24px 0;font-family:system-ui,sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+<div style="border:1px solid var(--red);border-radius:10px;overflow:hidden;">
+<div style="background:var(--red);color:white;padding:8px 14px;font-weight:700;font-size:.78rem;">❌ Sin codificación posicional</div>
+<div style="padding:14px;font-size:.8rem;background:var(--card-bg);">
+<div style="font-family:'IBM Plex Mono',monospace;background:var(--border);padding:10px;border-radius:6px;margin-bottom:8px;font-size:.75rem;">
+        [Juan] [golpeó] [a] [Pedro]<br/>
+        ≡ {golpeó, Juan, Pedro, a}<br/>
+<span style="color:var(--red);">← el modelo ve un conjunto sin orden</span>
+</div>
+<div style="color:var(--muted);font-size:.75rem;">No puede distinguir sujeto de objeto. "Juan golpeó a Pedro" = "Pedro golpeó a Juan".</div>
+</div>
+</div>
+<div style="border:1px solid var(--green);border-radius:10px;overflow:hidden;">
+<div style="background:var(--green);color:white;padding:8px 14px;font-weight:700;font-size:.78rem;">✅ Con codificación posicional</div>
+<div style="padding:14px;font-size:.8rem;background:var(--card-bg);">
+<div style="font-family:'IBM Plex Mono',monospace;background:var(--border);padding:10px;border-radius:6px;margin-bottom:8px;font-size:.75rem;">
+        [Juan,pos=1] [golpeó,pos=2]<br/>
+        [a,pos=3] [Pedro,pos=4]<br/>
+<span style="color:var(--green);">← orden preservado</span>
+</div>
+<div style="color:var(--muted);font-size:.75rem;">El modelo sabe que Juan (pos=1) es el sujeto y Pedro (pos=4) el objeto.</div>
+</div>
+</div>
+</div>
+<h3 id="s55d2">5.5d.2 RoPE — la solución que usa casi todo el mundo</h3>
+<p>RoPE (Rotary Position Embedding) codifica la posición de cada token como una <strong>rotación matemática</strong> de sus representaciones internas. La intuición: en lugar de añadir un número de posición, el modelo "gira" ligeramente el vector del token según su posición. Dos tokens cercanos tienen rotaciones similares; dos tokens lejanos tienen rotaciones muy distintas.</p>
+<div class="callout" style="border-color:var(--teal);background:var(--teal-light);">
+<strong>💡 La analogía del reloj analógico</strong><br/>
+  Imagina que codificas cada hora del día rotando una aguja. Las 12:00 y las 12:01 tienen posiciones casi idénticas (fácil de relacionar). Las 12:00 y las 18:00 tienen posiciones muy distintas. RoPE hace lo mismo con los tokens: la "distancia" entre dos tokens queda codificada en cuánto difieren sus rotaciones. El modelo aprende que tokens con rotaciones similares están cerca y deben relacionarse más.
+</div>
+<p>RoPE tiene una propiedad clave que la hace la codificación posicional dominante en 2025: <strong>la atención entre dos tokens depende solo de su distancia relativa, no de su posición absoluta</strong>. Esto facilita la generalización a contextos más largos que los vistos durante el entrenamiento.</p>
+<div style="margin:14px 0;font-size:.8rem;color:var(--muted);">
+<strong>Modelos que usan RoPE:</strong> Llama (todas las versiones), Mistral, Qwen, Gemma, Falcon, DeepSeek, y la mayoría de modelos open-source actuales. Es el estándar de facto.
+</div>
+<h3 id="s55d3">5.5d.3 El problema de RoPE con contextos largos</h3>
+<p>RoPE fue diseñada y entrenada para un rango de posiciones concreto — por ejemplo, 4K tokens en los modelos originales de Llama. Cuando intentas usar el modelo con posiciones que no vio durante el entrenamiento (posición 50.000 cuando solo aprendió hasta 4.000), las rotaciones caen fuera del rango aprendido y la calidad se degrada abruptamente.</p>
+<!-- Degradation visual -->
+<div style="margin:20px 0;font-family:system-ui,sans-serif;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+<div style="background:var(--slate);color:white;padding:10px 16px;font-weight:700;font-size:.82rem;">📉 Calidad del modelo según posición en el contexto</div>
+<div style="padding:16px;background:var(--card-bg);">
+<div style="display:flex;align-items:flex-end;gap:0;height:80px;margin-bottom:8px;">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;">
+<div style="height:100%;"></div>
+<div style="width:100%;height:76px;background:var(--green);border-radius:3px 3px 0 0;"></div>
+<div style="font-size:.62rem;color:var(--muted);margin-top:4px;">0–4K<br/>entrenado</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+<div style="width:100%;height:74px;background:var(--green);border-radius:3px 3px 0 0;"></div>
+<div style="font-size:.62rem;color:var(--muted);margin-top:4px;">4–8K</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+<div style="width:100%;height:60px;background:var(--yellow);border-radius:3px 3px 0 0;"></div>
+<div style="font-size:.62rem;color:var(--muted);margin-top:4px;">8–16K</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+<div style="width:100%;height:38px;background:var(--orange);border-radius:3px 3px 0 0;"></div>
+<div style="font-size:.62rem;color:var(--muted);margin-top:4px;">16–32K</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+<div style="width:100%;height:14px;background:var(--red);border-radius:3px 3px 0 0;"></div>
+<div style="font-size:.62rem;color:var(--muted);margin-top:4px;">32K+<br/>sin extender</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;">
+<div style="width:100%;height:68px;background:var(--accent);border-radius:3px 3px 0 0;"></div>
+<div style="font-size:.62rem;color:var(--accent);font-weight:700;margin-top:4px;">32K+<br/>con YaRN ✓</div>
+</div>
+</div>
+<div style="font-size:.72rem;color:var(--muted);text-align:center;">Calidad relativa (perplexity inversa) — modelo RoPE entrenado a 4K, con y sin extensión</div>
+</div>
+</div>
+<h3 id="s55d4">5.5d.4 YaRN — extensión de contexto sin reentrenar</h3>
+<p>YaRN (<em>Yet Another RoPE extensioN</em>) es la técnica más adoptada para extender el contexto de modelos RoPE existentes sin reentrenarlos desde cero. La idea: en lugar de extrapolarse a posiciones no vistas, <strong>reescala las frecuencias de rotación</strong> para que las posiciones más allá del rango de entrenamiento caigan dentro del espacio que el modelo ya conoce.</p>
+<!-- YaRN vs naive extrapolation -->
+<div style="margin:20px 0;font-family:system-ui,sans-serif;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.8rem;">
+<div style="border:1px solid var(--red);border-radius:8px;overflow:hidden;">
+<div style="background:var(--red);color:white;padding:8px 12px;font-weight:700;font-size:.75rem;">❌ Extrapolación naive</div>
+<div style="padding:12px;background:var(--card-bg);color:var(--muted);">
+      Usa posiciones &gt;4K directamente. El modelo las encuentra fuera de su distribución de entrenamiento. Calidad colapsa.
+    </div>
+</div>
+<div style="border:1px solid var(--yellow);border-radius:8px;overflow:hidden;">
+<div style="background:var(--yellow);color:var(--text);padding:8px 12px;font-weight:700;font-size:.75rem;">⚠ Interpolación lineal (PI)</div>
+<div style="padding:12px;background:var(--card-bg);color:var(--muted);">
+      Comprime todas las posiciones para que quepan en el rango entrenado. Funciona, pero tokens cercanos tienen posiciones demasiado similares — pierde resolución local.
+    </div>
+</div>
+<div style="border:1px solid var(--accent);border-radius:8px;overflow:hidden;">
+<div style="background:var(--accent);color:white;padding:8px 12px;font-weight:700;font-size:.75rem;">✅ YaRN</div>
+<div style="padding:12px;background:var(--card-bg);color:var(--muted);">
+      Reescala selectivamente según la frecuencia de rotación. Frecuencias altas (tokens cercanos): sin cambio. Frecuencias bajas (tokens lejanos): interpoladas. Preserva resolución local y extiende rango global.
+    </div>
+</div>
+</div>
+<div style="margin:16px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:8px 12px;text-align:left;">Modelo base</th>
+<th style="padding:8px 12px;text-align:left;">Contexto original</th>
+<th style="padding:8px 12px;text-align:left;">Contexto con YaRN</th>
+<th style="padding:8px 12px;text-align:left;">Fine-tuning adicional</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Llama 2</td>
+<td style="padding:7px 12px;">4K tokens</td>
+<td style="padding:7px 12px;color:var(--green);font-weight:700;">128K tokens</td>
+<td style="padding:7px 12px;color:var(--muted);">Mínimo (&lt;1% del preentrenamiento)</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Mistral 7B</td>
+<td style="padding:7px 12px;">8K tokens</td>
+<td style="padding:7px 12px;color:var(--green);font-weight:700;">128K tokens</td>
+<td style="padding:7px 12px;color:var(--muted);">Sin fine-tuning (solo rescaling)</td>
+</tr>
+<tr>
+<td style="padding:7px 12px;font-weight:700;">Qwen 2.5</td>
+<td style="padding:7px 12px;">32K tokens</td>
+<td style="padding:7px 12px;color:var(--green);font-weight:700;">128K tokens</td>
+<td style="padding:7px 12px;color:var(--muted);">Incorporado en el preentrenamiento</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout" style="border-color:var(--purple);background:var(--purple-light);">
+<strong>💡 La conclusión que conecta con la sección 5.5</strong><br/>
+  Cuando ves que un modelo tiene 128K tokens de contexto, en la mayoría de casos eso es posible gracias a YaRN o una técnica similar aplicada sobre RoPE. El número "128K" no es una propiedad del modelo preentrenado — es el resultado de haber extendido un modelo entrenado originalmente en 4K–32K. La calidad en el extremo del rango extendido puede ser inferior a la del rango original; por eso los benchmarks de contexto largo de los modelos suelen mostrar degradación gradual, no un corte abrupto.
+</div>
+<!-- Glosario -->
+<div class="gterm" id="gt-rope">
+<div class="gterm-header">
+<span class="gterm-nombre">RoPE (Rotary Position Embedding)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Técnica de codificación posicional que representa la posición de cada token como una rotación matemática de sus representaciones internas. La atención entre dos tokens depende solo de su distancia relativa, no de sus posiciones absolutas. Estándar en Llama, Mistral, Qwen, DeepSeek y la mayoría de modelos modernos. Fundamento sobre el que operan técnicas de extensión de contexto como YaRN. → Ver sección 5.5d.</div>
+</div>
+<div class="gterm" id="gt-yarn">
+<div class="gterm-header">
+<span class="gterm-nombre">YaRN (Yet Another RoPE extensioN)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica para extender el contexto de modelos RoPE sin reentrenarlos desde cero. Reescala selectivamente las frecuencias de rotación según su rango: frecuencias altas (tokens cercanos) sin cambio; frecuencias bajas (tokens lejanos) interpoladas. Permite extender contextos de 4K a 128K con mínimo fine-tuning adicional. Adoptada en Llama 2 Long, Mistral extendido, y muchos modelos derivados. → Ver sección 5.5d.</div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 5.7c — Cuantización y destilación: cómo caben los modelos grandes
+                    en hardware pequeño
+     Insertar entre 5.7b y 6.1
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 5.5e — Erosión de contexto: la degradación longitudinal
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<hr class="sep"/>

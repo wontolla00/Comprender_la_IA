@@ -1,0 +1,76 @@
+<h2 id="s104b" data-nivel="profundidad">10.4b Condiciones de parada del loop de agente: las ocho salidas</h2>
+<p>El <a href="#lab-mod2">Caso 2-2 del laboratorio de errores</a> de este módulo diagnostica un patrón muy frecuente: un agente que entra en bucle porque su única condición de parada es "busca hasta tener una respuesta completa" — un criterio que el propio LLM puede justificar indefinidamente. La corrección apuntada allí (<code>max_steps</code> explícito, timeout con respuesta parcial) es necesaria pero incompleta: un agente en producción no tiene una sola salida, tiene que tener varias, cada una vigilando una forma distinta de fallo. Un loop con una sola condición de parada se cuelga; un loop con varias es un sistema.</p>
+<p>Las ocho salidas siguientes son un catálogo práctico, no una jerarquía: cada una vigila un tipo de fallo que las demás no cubren, y todas deben vivir en el harness — el código que envuelve al LLM — nunca en el prompt. Es la misma disciplina que articula el patrón sándwich de la sección siguiente: el LLM propone, el código decide cuándo parar.</p>
+<table>
+<thead><tr><th>Salida</th><th>Mecanismo</th><th>Dispara cuando…</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Objetivo cumplido</strong></td><td>Un evaluador puntúa el output contra una rúbrica explícita (mismo principio que el golden dataset del Cap. 13, aplicado turno a turno). El evaluador es otro componente —código, pruebas u otro modelo— y no ve el historial de razonamiento del agente que hizo el trabajo; si el mismo modelo se puntúa a sí mismo, esta salida se convierte en autorrefinamiento sin crítica externa (§9.7b).</td><td>El trabajo está medible y demostrablemente terminado — no cuando el modelo <em>dice</em> que ha terminado.</td></tr>
+<tr><td><strong>2. Tope de turnos</strong></td><td><code>max_steps</code> contado y forzado por el harness, no por una instrucción en el prompt.</td><td>La tarea nunca iba a converger — y lo descubres antes de haber pagado por ello.</td></tr>
+<tr><td><strong>3. Tope de presupuesto</strong></td><td>Límite en tokens o en euros, lo que se agote primero; el número sale de la tabla de costes de agentes (§9.7) o de la calculadora TCO (Cap. 15), no de una cifra arbitraria.</td><td>A mitad de ejecución — por eso es la salida que evita la factura sorpresa de fin de mes.</td></tr>
+<tr><td><strong>4. Reloj de pared</strong></td><td>Plazo por tiempo transcurrido, independiente de cuánto haya avanzado el agente.</td><td>La ejecución choca con una ventana de despliegue, un SLA o el inicio de horario laboral.</td></tr>
+<tr><td><strong>5. Sin progreso</strong></td><td>Hash del estado en cada turno, comparado contra los últimos N.</td><td>El estado no cambia en varios turnos seguidos: ocupado no es lo mismo que avanzando.</td></tr>
+<tr><td><strong>6. Interrupción humana</strong></td><td>Puerta de aprobación antes de pasos de riesgo, más un <em>kill switch</em> que vive fuera del loop — misma lógica de autorización en código, no en prompt, que la Capa 2 del patrón sándwich (§10.5c).</td><td>El humano decide, y es la única salida que el modelo no puede argumentar en contra.</td></tr>
+<tr><td><strong>7. Umbral de errores consecutivos</strong></td><td>Contador de fallos seguidos en <em>esta</em> ejecución, que se resetea con cualquier éxito.</td><td>Se alcanzan N fallos seguidos — para detenerse en vez de reintentar toda la noche contra la misma pared.</td></tr>
+<tr><td><strong>8. Evento externo</strong></td><td>Webhook o poll sobre el referente real de la tarea, fuera del propio loop.</td><td>El PR se fusionó, el ticket se cerró o el pedido se canceló: el trabajo dejó de importar, aunque el loop interno siga "sano".</td></tr>
+</tbody>
+</table>
+<p>La salida 3 (tope de presupuesto) no es cautela excesiva. Bai et al. (2026, arXiv:2604.22750) miden trayectorias de codificación agéntica reales (SWE-bench Verified, 500 tareas, 8 LLMs de frontera, 4 ejecuciones por combinación) y encuentran hasta <strong>30 veces de varianza en tokens consumidos entre dos ejecuciones de la misma tarea con el mismo modelo</strong> — y que gastar más tokens no implica mayor probabilidad de éxito. Peor: cuando piden a los propios modelos que estimen su consumo futuro antes de empezar, la correlación entre estimación y consumo real es de apenas r≈0,39, con subestimación sistemática. Un agente no tiene forma fiable de saber, por sí mismo, cuánto va a costar completar la tarea — por eso el tope de presupuesto no puede ser una salida opcional, tiene que vivir en el harness igual que las otras siete.</p>
+<p>Una medida que complementa las ocho salidas es la <b>tasa de aprovechamiento</b>: salidas conservadas entre salidas generadas (iteraciones, candidatos o subagentes cuyo resultado se usó). Si casi todo lo que el bucle o el reparto en paralelo genera se descarta, cuesta más de lo que aporta, y cada vuelta además reenvía un contexto más largo (§9.7). No hay un umbral universal: mídela en tu tarea y compárala con hacerla sin el bucle.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">No confundir la salida 7 con el <a href="#cap12">circuit breaker del Cap. 12.4</a>: miden cosas distintas, a granularidades distintas. El circuit breaker observa la tasa de error en una ventana temporal <em>a nivel de servicio</em> (todas las peticiones) y degrada a una respuesta de fallback; el umbral de errores consecutivos cuenta fallos dentro de <em>una sola ejecución</em> y detiene solo esa ejecución. Son complementarios, no intercambiables: el primero protege el servicio, el segundo protege la tarea individual.</p>
+<pre><span class="pseudo-badge">⚠ Pseudocódigo — no ejecutable sin adaptar</span><br/>class AgentLoopGuard:
+    def __init__(self, max_steps=8, budget_eur=2.0, deadline_s=1800,
+                 no_progress_turns=3, error_threshold=3):
+        self.max_steps = max_steps
+        self.budget_eur = budget_eur
+        self.deadline = time.time() + deadline_s
+        self.no_progress_turns = no_progress_turns
+        self.error_threshold = error_threshold
+        self.state_hashes = []
+        self.consecutive_errors = 0
+        self.spent_eur = 0.0
+
+    def should_stop(self, turno, evaluador_ok, coste_turno_eur, estado_actual,
+                     error_en_turno, evento_externo_ok,
+                     requiere_aprobacion, aprobado_por_humano):
+        if evaluador_ok:                                       # 1. Objetivo cumplido
+            return "goal_met"
+        if turno &gt;= self.max_steps:                            # 2. Tope de turnos
+            return "turn_cap"
+        self.spent_eur += coste_turno_eur
+        if self.spent_eur &gt;= self.budget_eur:                  # 3. Tope de presupuesto
+            return "budget_cap"
+        if time.time() &gt;= self.deadline:                       # 4. Reloj de pared
+            return "wall_clock"
+        self.state_hashes.append(hash_estado(estado_actual))
+        ultimos = self.state_hashes[-self.no_progress_turns:]
+        if len(ultimos) == self.no_progress_turns and len(set(ultimos)) == 1:
+            return "no_progress"                               # 5. Sin progreso
+        if requiere_aprobacion and not aprobado_por_humano:     # 6. Interrupción humana
+            return "human_interrupt"
+        self.consecutive_errors = self.consecutive_errors + 1 if error_en_turno else 0
+        if self.consecutive_errors &gt;= self.error_threshold:    # 7. Umbral de errores
+            return "error_threshold"
+        if not evento_externo_ok:                              # 8. Evento externo
+            return "external_event"
+        return None   # ningún criterio de parada activado: continúa el loop</pre>
+<div class="callout">
+<strong>💡 La regla práctica</strong>
+    Diseña las ocho salidas antes de escribir el prompt, no después de un incidente. Un agente que solo sabe parar cuando "termina" no tiene un criterio de parada: tiene una esperanza. Las ocho no son igual de frecuentes — en la mayoría de sistemas, tope de turnos, tope de presupuesto e interrupción humana cubren el 90% de los casos reales — pero las cinco restantes (objetivo cumplido, reloj de pared, sin progreso, umbral de errores, evento externo) son las que faltan cuando un agente se queda colgado de un modo que nadie previó.
+  </div>
+<div class="nota" id="s104b-duradera-2026-11">
+<strong>🔎 Matiz (2026-11) · ¿Y si el proceso se cae a mitad del loop? Ejecución duradera: cuándo hace falta y cuándo no</strong>
+<p>Las ocho salidas de arriba describen cómo para el agente cuando <em>decide</em> parar. No cubren lo que pasa cuando lo para el entorno: un reinicio, un despliegue, una caída mientras espera tres días una aprobación. Para eso existe la <strong>ejecución duradera</strong>. Según un artículo de Kiran Prakash (Thoughtworks, publicado en martinfowler.com el 10 de noviembre de 2026), es un modelo en el que el runtime registra el resultado de cada paso que toca el exterior; tras un fallo, el programa se relanza desde el principio, devuelve los resultados registrados de los pasos ya completados y reconstruye su estado a partir de ese registro.</p>
+<table>
+<thead><tr><th>Situación</th><th>¿Hace falta?</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Una llamada, o un loop corto que se puede relanzar de cero sin coste ni efectos</td><td>Normalmente no</td><td>Reintentar basta; un proveedor del sector lo reconoce en su documentación (fuente interesada)</td></tr>
+<tr><td>Loop largo y caro</td><td>Probablemente sí</td><td>Relanzar de cero repite trabajo ya hecho y vuelve a pagar sus llamadas; con el registro, los pasos completados no se repiten (razonamiento, no medida)</td></tr>
+<tr><td>Espera humana de horas o días (ver <a href="#s107">10.7</a>)</td><td>Sí, o el estado de la espera tiene que vivir fuera del proceso</td><td>El artículo parte de este caso: un reinicio durante una espera de tres días no debe perder la tarea</td></tr>
+<tr><td>Herramientas con efecto externo (pedido, pago, correo)</td><td>Sí, pero no basta</td><td>La durabilidad no hace seguro un reintento: hace falta además una clave de idempotencia</td></tr>
+</tbody>
+</table>
+<p><strong>Trampas que el artículo y la literatura señalan.</strong> (1) Los reintentos son «al menos una vez»: el runtime no puede hacerlos seguros, y la clave de idempotencia tiene que ser la misma en todos los intentos y repeticiones. (2) Un LLM no es determinista: un preprint de arXiv (<em>Tracking State Footprints</em>, 2026) advierte de que relanzar una tarea muestrea una salida distinta y que sus llamadas a herramientas pueden repetir efectos externos; por eso el registro tiene que guardar también las salidas del modelo, no solo las de las herramientas. (3) El código entre pasos se vuelve a ejecutar en cada repetición, así que tiene que reconstruir el mismo estado. (4) Si cambias el código mientras hay tareas en marcha, la repetición corre código nuevo sobre un registro escrito por el antiguo: hay que versionar. (5) El coste de repetir crece con la longitud del registro.</p>
+<p><strong>Lo que no resuelve.</strong> El artículo lo dice sin rodeos: un registro persistente guarda lo que el agente vio, no lo que realmente ocurrió (un proveedor que acepta un pedido pero no responde); y el crecimiento de la memoria y la inyección de prompt no los arregla la ejecución duradera por sí misma. Ver <a href="#s104b">las ocho salidas</a> y, para los controles de entrada, <a href="#s103">10.3</a>.</p>
+<p><strong>Límites.</strong> Las fuentes son un artículo de un practicante, un preprint y el FAQ de un proveedor; no hay una comparación medida del beneficio. Los runtimes que cita el artículo (Temporal, Restate, Inngest, DBOS, Cloudflare Workflows) no se comparan ni se recomiendan aquí. Tampoco se resuelve aquí si basta con un <em>checkpointer</em> persistente de un framework de agentes: la documentación de LangGraph advierte de que los almacenes en memoria se pierden al reiniciar el proceso y recomienda uno persistente en producción, pero que eso equivalga o no a ejecución duradera es una afirmación que hacen los proveedores de runtimes duraderos, y hay que contrastarla con cada caso.</p>
+</div>
+

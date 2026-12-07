@@ -1,0 +1,77 @@
+<h2 id="s6x">6.x Ejercicio práctico: búsqueda híbrida BM25 + semántica<span class="version-badge">2025-11</span></h2>
+<div class="callout">
+<strong>📓 Ejemplo ejecutable: 06 · búsqueda híbrida</strong>
+    Requiere: <code>pip install rank-bm25 sentence-transformers numpy</code><br/>
+    Coste: ejecutable en CPU (sin GPU). Tiempo estimado: 3–5 minutos en Colab gratuito.<br/>
+<span style="font-size:.78rem;color:var(--muted);">El código completo está en el bloque siguiente; cópialo en un notebook propio (no se distribuye un archivo .ipynb aparte).</span>
+</div>
+<p>La búsqueda híbrida combina recuperación léxica (BM25) y semántica (vectores). Es un patrón muy extendido en producción para cubrir los puntos ciegos de cada enfoque; no es obligatorio: si tu corpus y tus consultas son puramente conceptuales, o puramente de términos exactos, un solo método medido en tu golden dataset puede bastar. Decide con una evaluación, no por costumbre.</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install rank-bm25 sentence-transformers numpy
+from rank_bm25 import BM25Okapi
+from sentence_transformers import SentenceTransformer, util
+import numpy as np
+
+# Corpus de ejemplo (en producción: tus documentos chunkeados)
+corpus = [
+    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
+    "La garantía legal mínima en la UE es de dos años desde la entrega.",
+    "El AI Act clasifica los sistemas IA en cuatro niveles de riesgo.",
+    "Los sistemas de alto riesgo requieren registro en la base de datos de la UE.",
+    "La temperatura controla la aleatoriedad de las respuestas del modelo.",
+    "BM25 es el algoritmo de recuperación léxica más usado en producción.",
+]
+
+# ── BM25 (léxico) ────────────────────────────────────────────────
+tokenized_corpus = [doc.lower().split() for doc in corpus]
+bm25 = BM25Okapi(tokenized_corpus)
+
+# ── Embedding semántico ──────────────────────────────────────────
+model = SentenceTransformer('all-MiniLM-L6-v2')
+corpus_embeddings = model.encode(corpus, convert_to_tensor=True)
+
+def busqueda_hibrida(query, k=3, alpha=0.5):
+    """
+    Búsqueda híbrida: combina BM25 y similitud semántica.
+    alpha: peso de la búsqueda semántica (0=solo BM25, 1=solo semántica)
+    """
+    # BM25 scores (normalizados a [0,1])
+    bm25_scores = bm25.get_scores(query.lower().split())
+    bm25_scores_norm = bm25_scores / (bm25_scores.max() + 1e-9)
+
+    # Semantic scores
+    query_embedding = model.encode(query, convert_to_tensor=True)
+    semantic_scores = util.cos_sim(query_embedding, corpus_embeddings)[0].numpy()
+
+    # Combinación lineal (Reciprocal Rank Fusion es alternativa más robusta)
+    hybrid_scores = (1 - alpha) * bm25_scores_norm + alpha * semantic_scores
+
+    # Top-k resultados
+    top_indices = np.argsort(hybrid_scores)[::-1][:k]
+    return [(corpus[i], round(float(hybrid_scores[i]), 3)) for i in top_indices]
+
+# Prueba con diferentes queries
+queries = [
+    "plazo RGPD solicitud",          # Léxico: BM25 debería ganar
+    "cuánto tiempo tengo de garantía",  # Semántico: embedding debería ganar
+    "riesgo reglamento IA",          # Híbrido: ambos aportan
+]
+
+for query in queries:
+    print(f"
+Query: '{query}'")
+    resultados = busqueda_hibrida(query, k=2, alpha=0.5)
+    for doc, score in resultados:
+        print(f"  [{score:.3f}] {doc[:70]}...")
+
+# ── Comparar alpha values ────────────────────────────────────────
+print("
+=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
+for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
+    top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
+    print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
+</pre>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap5"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="6"></div>
+<div class="nav-title">Cap. 5 · Cómo funciona un LLM</div></a>
+</div>

@@ -1,0 +1,12 @@
+<h2 id="s51">5.1 Cómo "conoce" el modelo: distribución estadística y representaciones internas</h2>
+<p>La confusión más frecuente sobre los LLM nace de una metáfora equivocada: pensar que el modelo tiene una base de conocimiento que consulta, como una base de datos. No es así —pero tampoco es un simple predictor de tokens vacío de contenido.</p>
+<p>Un LLM es una función matemática de <strong>miles de millones de parámetros</strong> que, dado un texto de entrada, calcula la distribución de probabilidad sobre los posibles tokens que podrían seguir. Todo el "conocimiento" está codificado como pesos numéricos en esa función, aprendidos durante el entrenamiento. No hay filas, ni tablas, ni índices. Solo números.</p>
+<div class="callout">
+<strong>💡 El matiz importante: representaciones internas complejas</strong>
+    Decir que el modelo "no sabe nada" es útil para evitar la metáfora de base de datos, pero es técnicamente impreciso. Los LLMs modernos desarrollan durante el entrenamiento <strong>representaciones internas sofisticadas</strong>: entidades, relaciones causales parciales, consistencia dentro de un mismo contexto, y capacidades de generalización que van más allá de la simple repetición de patrones. La diferencia clave con una base de datos no es la ausencia de conocimiento, sino su naturaleza: es conocimiento <em>distribuido, probabilístico y no direccionable directamente</em>. Esto tiene consecuencias prácticas: un sistema RAG mal diseñado puede añadir más ruido que valor si el modelo base ya tiene representaciones sólidas del dominio. Evalúa primero si realmente necesitas retrieval externo.
+  </div>
+<div class="callout">
+<strong>🧪 La prueba del completado</strong>
+    Completa mentalmente esta frase: <em>"La capital de Japón es…"</em><br/><br/>
+    No consultaste ninguna base de datos. Completaste un patrón que has visto miles de veces. Eso es exactamente lo que hace el modelo, pero habiendo visto ese patrón en billones de frases. La diferencia: si el patrón más frecuente en esos billones de frases fuera incorrecto, el modelo lo repetiría con plena confianza lingüística.
+  </div>

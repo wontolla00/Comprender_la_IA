@@ -1,0 +1,11 @@
+
+<p class="sub">Selecciona una tarea real. El widget muestra la herramienta correcta con su latencia y coste, y cuánto cuesta la elección equivocada típica. La regla de fondo: la herramienta más simple que resuelve la tarea, nunca la más familiar.</p>
+<div class="tareas" id="her12Tareas"></div>
+<div class="det" id="her12Det" aria-live="polite"></div>
+<table>
+<tr><th>Categoría</th><th>Latencia</th><th>Coste</th><th>Úsala cuando…</th><th>Límite</th></tr>
+<tr><td>Reglas deterministas</td><td>&lt;1 ms</td><td>Mínimo</td><td>Categorías discretas absolutas y estables; sin semántica</td><td>Falla ante lenguaje natural no enumerado</td></tr>
+<tr><td>Clasificador especializado</td><td>5–50 ms</td><td>Bajo (CPU)</td><td>Categorías fijas con comprensión semántica básica; auditabilidad crítica</td><td>Necesita corpus etiquetado o domain adaptation</td></tr>
+<tr><td>LLM generativo</td><td>200–800 ms</td><td>Medio-alto</td><td>Contexto abierto: tono, intención, criterio cambiante; explicación del razonamiento</td><td>No determinista; caro para tareas binarias</td></tr>
+<tr><td>Modelo de razonamiento</td><td>2–30 s</td><td>Alto</td><td>Análisis profundo multi-paso verificable; patrones de manipulación</td><td>Latencia inaceptable en path interactivo</td></tr>
+</table>

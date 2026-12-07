@@ -1,0 +1,57 @@
+<h2 id="s66b">6.6b Lo que un grafo plano no puede representar — y qué hacer con eso <span class="badge-propuesta">★ Propuesta del autor</span></h2>
+<p>§6.6 ha presentado GraphRAG por lo que hace bien: relaciones explícitas, saltos multi-salto, cadenas causales que la búsqueda vectorial no alcanza. Esta sección es la contrapartida, y no es una lista de inconvenientes prácticos. Son <strong>dos límites demostrables</strong> del formalismo, más una consecuencia de diseño que casi nadie extrae correctamente.</p>
+<p>Importa distinguirlo de lo que ya se dijo en §2.6. Allí el argumento era que un vector no establece identidad. Aquí el argumento es más fuerte: hay información que un grafo de aristas binarias <em>no puede contener</em>, y no por una limitación de implementación que una versión futura resolverá.</p>
+<h3 id="s66b1">6.6b.1 La ambigüedad de proyección</h3>
+<p>Una arista de grafo conecta exactamente dos nodos. Cuando la realidad presenta una interacción de tres o más elementos que no se descompone en pares, el grafo la representa creando todas las parejas posibles. Y ahí ocurre la pérdida.</p>
+<p>El ejemplo clínico es el más claro. Tres fármacos co-prescritos producen un efecto adverso que <strong>ninguna pareja produce por separado</strong>: aparece solo cuando están los tres. Proyectado a un grafo:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font-size:.8rem;overflow-x:auto;">Realidad:   {A, B, C} ──> efecto adverso     (un solo hecho, irreducible)
+
+En el grafo: A ── interactúa ── B
+             B ── interactúa ── C
+             A ── interactúa ── C          (tres hechos independientes)</pre>
+<p>Las dos situaciones producen <strong>exactamente el mismo grafo</strong>. Un sistema que lea ese grafo no puede distinguir «hay un efecto de tres cuerpos» de «hay tres interacciones por parejas», porque la diferencia no está representada en ninguna parte. No se ha degradado la información: se ha perdido.</p>
+<p>Esto no es un caso de laboratorio. Aparece en cualquier dominio con composición: una condición contractual que solo se activa si concurren tres cláusulas, un fallo que requiere tres subsistemas en cierto estado, una reacción que necesita tres reactivos. En todos ellos el grafo plano dirá algo que no es falso y tampoco es lo que pasaba.</p>
+<h3 id="s66b2">6.6b.2 El techo de las redes neuronales sobre grafos</h3>
+<p>El segundo límite afecta a quien pretenda <em>aprender</em> sobre el grafo en vez de solo recorrerlo. Las Graph Neural Networks de paso de mensajes — la familia dominante — funcionan haciendo que cada nodo agregue información de sus vecinos, repetidamente.</p>
+<p>Se demuestra que ese mecanismo tiene exactamente el mismo poder de distinguir grafos que un procedimiento clásico llamado test de Weisfeiler–Leman de primer orden. La consecuencia práctica, sin matemáticas: <strong>hay estructuras distintas que la red ve idénticas</strong>. No las confunde por falta de entrenamiento o de datos; le son indistinguibles por construcción, igual que dos huellas dactilares distintas serían indistinguibles para un sensor que solo mide el área del dedo.</p>
+<p>Lo que queda fuera de su alcance es justamente lo compositivo: distinguir un conjunto de triángulos independientes de una estructura densamente entrelazada, reconocer motivos de orden superior, detectar que varias piezas forman un todo. Superarlo requiere extender la representación (complejos simpliciales, de celdas) — es decir, dejar de trabajar sobre un grafo plano.</p>
+<div class="callout concept">
+<h4>🧩 Y un tercero, menos formal pero más frecuente: <code>partOf</code> no es transitivo</h4>
+<p>Un grafo trata todas las aristas del mismo tipo como equivalentes, y de ahí sale una inferencia que parece obvia y es falsa:</p>
+<p style="text-align:center;font-family:var(--ff-mono);font-size:.86rem;">el pomo es parte de la puerta · la puerta es parte de la casa<br/>⟹ <s>el pomo es parte funcional de la casa</s></p>
+<p>La conclusión no se sigue. «Parte funcional de» no se hereda hacia arriba: el pomo cumple una función respecto de la puerta, no respecto de la casa. La mereología formal distingue varios tipos de relación parte-todo precisamente porque unos son transitivos y otros no, y un grafo que las aplasta todas en una arista genérica <code>partOf</code> autoriza cadenas de inferencia que no se sostienen.</p>
+<p>Es el fallo más práctico de los tres, porque no necesita un caso de tres cuerpos ni una red neuronal: le ocurre a cualquier GraphRAG que recorra dos saltos de relaciones de composición y presente el resultado como un hecho.</p>
+</div>
+<h3 id="s66b3">6.6b.3 La conclusión que NO se sigue</h3>
+<div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚠ Cuidado con el salto de la crítica a la receta</strong>
+<p>Los tres límites anteriores son correctos. La conclusión que suele acompañarlos — <em>«luego hace falta un formalismo más rico: mereotopología, ontologías fundacionales, hipermodelos poliglotas, gobernanza de metamodelos»</em> — <strong>no se sigue de ellos</strong>, y quien la adopte sin más va derecho a la trampa descrita en §2.5.</p>
+<p>Que un formalismo pierda información demuestra que pierde información. No demuestra que un formalismo más expresivo sea la mejor respuesta, porque cada capa de expresividad trae consigo exactamente lo que hundió a la Web Semántica: alguien que la escriba, alguien que la mantenga al día indefinidamente, una autoridad que arbitre cuando dos departamentos modelan la misma entidad de forma distinta y ambos tienen razón, y una barrera de entrada que separa «sé la sintaxis» de «sé modelar el dominio».</p>
+<p>Y hay una asimetría que decide el asunto: <strong>un grafo plano pierde información de forma predecible; un formalismo rico mal mantenido pierde información de forma impredecible y con autoridad</strong>. El primero se equivoca siempre igual y se puede compensar. El segundo se equivoca de manera distinta cada vez, y trae un aparato formal que hace la respuesta más creíble justo cuando es más falsa.</p>
+</div>
+<h3 id="s66b4">6.6b.4 El criterio de decisión</h3>
+<table>
+<thead><tr><th>El grafo plano basta cuando…</th><th>Necesitas contención explícita cuando…</th></tr></thead>
+<tbody>
+<tr><td>Las relaciones que importan son genuinamente binarias (cita, autoría, referencia, dependencia)</td><td>Existen efectos de n cuerpos: condiciones que solo se activan en conjunto</td></tr>
+<tr><td>El corpus es homogéneo y las entidades homónimas designan lo mismo</td><td>Varios documentos usan la misma etiqueta para cosas distintas</td></tr>
+<tr><td>Los recorridos son de uno o dos saltos y se verifican contra el texto</td><td>Se encadenan tres o más saltos y el resultado se presenta como hecho</td></tr>
+<tr><td>Nadie va a mantener una ontología, y conviene admitirlo antes de empezar</td><td>Ya existe un modelo de dominio mantenido con dueño y presupuesto (PLM, MBSE, biomédico, aeronáutico)</td></tr>
+</tbody>
+</table>
+<p>La última fila es la que suele decidir en la práctica, y la que menos se dice en voz alta. En los dominios donde la ontología <em>es</em> el producto — ciclo de vida de producto, ingeniería de sistemas, catalogación biomédica — hay un departamento que la mantiene y el formalismo rico se paga solo. Fuera de ellos, el hipermodelo se convierte en el archivo obsoleto con autoridad de formalismo que describe §2.5.1.</p>
+<h3 id="s66b5">6.6b.5 La respuesta intermedia: declarar lo que se colapsó</h3>
+<p>Entre «grafo plano ingenuo» y «reconstruirlo todo sobre mereotopología» hay una opción barata que casi nadie implementa, y que es la aplicación directa del criterio de §2.5.4: <strong>si la estructura no puede representar la frontera, que al menos declare que la cruzó.</strong></p>
+<p>Un GraphRAG típico asigna a cada entidad un identificador global derivado de su etiqueta. «Válvula» en el manual de refrigeración y «Válvula» en un contrato de compras sin relación alguna se funden en un único nodo. Esa fusión es normalmente deseable — es lo que hace posible el multi-salto entre documentos — pero suele ser <strong>invisible</strong>: nada registra que el nodo abarca dos corpus, y un camino de tres saltos puede atravesar tres documentos ajenos y volver con aspecto de cadena causal única.</p>
+<p>Tres campos y un contador lo convierten en algo auditable:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font-size:.8rem;overflow-x:auto;">nodo.sources          # {"refrigeracion.md", "compras.md"}  qué documentos se fundieron
+nodo.occurrences      # 37   una fusión de 2 y una de 40 no son el mismo objeto
+traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento origen</pre>
+<p>Y en la explicación que acompaña a cada fragmento recuperado: <em>«este nodo funde 2 documentos; la relación puede no cumplirse dentro de ninguno de ellos por separado»</em>. No arregla la ambigüedad de proyección — nada dentro del formalismo la arregla — pero convierte una pérdida silenciosa en un dato que el lector puede sopesar. Es el mismo patrón de §4.7b y §10.9.6: <strong>el problema rara vez es que la estructura sea pobre; el problema es que no declara lo que pierde.</strong></p>
+<p>Un cero en <code>boundary_crossings</code> es tan informativo como un número alto: dice que el recorrido se quedó dentro de los documentos de los que partió.</p>
+<div class="callout concept">
+<h4>🧭 Cómo encaja con el resto del capítulo</h4>
+<p>Conviene leer §6.7 (indexación jerárquica) inmediatamente después de esta sección, porque <strong>es una respuesta parcial al problema que acaba de plantearse</strong>: un índice de árbol sí preserva contención — un nodo contiene a sus hijos — y por eso una arquitectura híbrida (§6.9) es más robusta que cualquiera de las dos capas por separado. No porque sume técnicas, sino porque el árbol representa lo que el grafo no puede.</p>
+<p>La lección general, que vale más allá de GraphRAG: cuando un formalismo tiene un límite demostrable, las tres salidas son <em>cambiar de formalismo</em> (caro y con dueño), <em>añadir otra representación al lado</em> (lo que hace §6.9), o <em>declarar lo que se pierde</em> (lo más barato, y casi siempre lo que falta). Rara vez es la primera.</p>
+<p><em>Referencia cruzada: §2.5 (por qué el formalismo rico no ganó), §2.5.4 (cuándo declarar), §2.6 (identidad frente a similitud), §4.7b y §10.9.6 (el mismo patrón en otras capas), §6.7 (jerarquía como contención), §6.9 (arquitectura híbrida).</em></p>
+</div>

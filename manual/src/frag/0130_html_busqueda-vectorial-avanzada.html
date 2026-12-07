@@ -1,0 +1,36 @@
+<h1>Búsqueda vectorial avanzada</h1>
+<p class="chapter-subtitle">Por qué la búsqueda semántica sola no es suficiente, y cómo combinarla con lo mejor de la búsqueda clásica.</p>
+<div class="chapter-meta"><span>⏱ 55 minutos</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 2 del Módulo 1</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 6</span><dl><dt>Decisión que habilita:</dt><dd>Elegir la estrategia de búsqueda (densa, híbrida, con re-ranking) según qué tipo de consulta domina tu caso de uso.</dd><dt>Riesgo si se ignora:</dt><dd>Desplegar solo búsqueda semántica y fallar sistemáticamente en nombres propios, códigos y términos exactos sin saber por qué.</dd><dt>Qué hacer mañana:</dt><dd>Audita tus últimas 20 consultas fallidas y clasifica cuántas son de tipo "término exacto" — eso decide si necesitas hybrid search.</dd></dl></div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    La búsqueda semántica tiene un punto ciego que sorprende a la mayoría: no es buena con términos exactos, nombres propios ni códigos. Este capítulo te enseña la arquitectura de búsqueda híbrida, un patrón frecuente en sistemas RAG en producción cuando conviven consultas conceptuales y de términos exactos, y cómo elegir la estrategia correcta para cada tipo de consulta.
+  </div>
+<div class="callout" style="border-left-color:#0d9488;">
+<strong>💰 Antes de decidir arquitectura de retrieval: mira la factura</strong>
+    Cada decisión de este capítulo — cuántas estrategias combinar, cuántos candidatos recuperar, si añadir re-ranking, si cuantizar el índice (§6.4) — tiene un coste mensual y una latencia asociados, no solo una calidad. El <a href="#apendice-costes">Apéndice A (guía de costes y latencia)</a> y la <a href="#cap15">calculadora de TCO del Cap. 15</a> ya modelan esto; conviene tenerlos abiertos mientras decides, no solo al final del proyecto cuando llega la primera factura de la BD vectorial serverless.
+  </div>
+<div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">Un equipo jurídico usa un RAG sobre 50.000 resoluciones administrativas. Cuando buscan "art. 47.3 del RD 902/2020" el sistema devuelve resoluciones conceptualmente relacionadas con garantías laborales — pero no la que cita ese artículo exacto. Cuando buscan "qué dice la ley sobre despidos colectivos", el sistema funciona perfectamente.</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo entenderás por qué ocurre esto, cómo detectarlo, y qué arquitectura lo resuelve.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Implementar</strong> — Implementarás búsqueda híbrida (BM25 + vectorial) en un índice de prueba y medirás la diferencia en recall@10 respecto a la búsqueda densa sola.</p>
+</div>
+<div class="callout" id="mapa-cap6" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo funciona como tres bloques independientes. No necesitas leerlo entero ni en orden: elige el bloque que corresponde a tu problema.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Retrieval — núcleo</td><td style="padding:8px 12px;"><a href="#s61">6.1 Punto ciego semántico</a> · <a href="#s62">6.2 Búsqueda híbrida</a> · <a href="#s63">6.3 Re-ranking</a> · <a href="#s63b">6.3b Diversidad (MMR)</a> · <a href="#s64">6.4 Índices ANN</a> · <a href="#s65">6.5 Métricas de retrieval</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">GraphRAG e indexación estructural</td><td style="padding:8px 12px;"><a href="#s65b">6.5b Entidades/ontología/grafo</a> · <a href="#s66">6.6 GraphRAG</a> · <a href="#s67">6.7 Indexación jerárquica</a> · <a href="#s68">6.8 LightRAG</a> · <a href="#s69">6.9 Arquitectura híbrida</a> · <a href="#s610">6.10 Viabilidad con modelos locales</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Memoria y estándares emergentes ★</td><td style="padding:8px 12px;"><a href="#s611">6.11 Memoria compilada</a> · <a href="#s612">6.12 DocLang</a> · <a href="#s613">6.13 Sistemas de memoria</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Práctica</td><td style="padding:8px 12px;"><a href="#s6x">6.x Ejercicio: búsqueda híbrida</a></td></tr>
+</tbody>
+</table>
+</div>

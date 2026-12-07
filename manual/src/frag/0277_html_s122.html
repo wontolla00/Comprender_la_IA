@@ -1,0 +1,80 @@
+<h2 id="s122">12.2 El modelo sándwich: la solución</h2>
+<div id="w-sandwich" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81,#1e1b4b);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="position:absolute;bottom:-30px;right:-30px;width:160px;height:160px;background:radial-gradient(circle,rgba(124,58,237,.2),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">🥪 El Modelo Sándwich — arquitectura de seguridad en capas</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">Haz clic en cada capa para ver qué detecta, cómo falla y cómo configurarla. El input del usuario atraviesa las tres de arriba a abajo.</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;">
+<div class="sw-layer" data-l="0" onclick="swShow(0)" style="background:rgba(220,38,38,.7);border:2px solid #f87171;border-radius:10px;padding:12px 16px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center;">
+<div><div style="font-weight:700;font-size:.85rem;">① CLASIFICADOR PRE-INPUT</div><div style="font-size:.72rem;color:rgba(255,255,255,.7);">Primera línea de defensa — bloquea antes de llegar al LLM</div></div>
+<div style="font-size:1.4rem;">🛡</div>
+</div>
+<div style="text-align:center;font-size:.75rem;color:rgba(255,255,255,.4);">↓ input sanitizado pasa aquí ↓</div>
+<div class="sw-layer" data-l="1" onclick="swShow(1)" style="background:rgba(124,58,237,.5);border:2px solid rgba(167,139,250,.5);border-radius:10px;padding:12px 16px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center;">
+<div><div style="font-weight:700;font-size:.85rem;">② LLM PRINCIPAL</div><div style="font-size:.72rem;color:rgba(255,255,255,.7);">Generación + moderación interna a nivel de token</div></div>
+<div style="font-size:1.4rem;">🧠</div>
+</div>
+<div style="text-align:center;font-size:.75rem;color:rgba(255,255,255,.4);">↓ output generado pasa aquí ↓</div>
+<div class="sw-layer" data-l="2" onclick="swShow(2)" style="background:rgba(37,99,235,.5);border:2px solid rgba(147,197,253,.4);border-radius:10px;padding:12px 16px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center;">
+<div><div style="font-weight:700;font-size:.85rem;">③ FILTRO POST-OUTPUT</div><div style="font-size:.72rem;color:rgba(255,255,255,.7);">Última revisión antes de llegar al usuario</div></div>
+<div style="font-size:1.4rem;">✅</div>
+</div>
+</div>
+<div id="sw-panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div class="sw-content" id="sw-l0">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#f87171;font-weight:700;margin-bottom:8px;">🛡 Capa 1 — Clasificador Pre-Input</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:7px 10px;"><strong>Detecta:</strong> PII, jailbreaks, prompts adversariales, contenido prohibido por dominio</div>
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:7px 10px;"><strong>Modelo:</strong> clasificador ligero (BERT-family) — no el LLM principal. Rápido y barato.</div>
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:7px 10px;"><strong>Acción si falla:</strong> bloqueo + log + (opcional) mensaje al usuario sobre por qué se rechazó</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚠ Antipatrones de esta capa</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">Usar el LLM principal como clasificador — multiplica el coste y la latencia innecesariamente</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">Umbral demasiado permisivo — deja pasar inputs que explotarán la capa 2</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">Sin log de rechazos — pierdes la señal para mejorar el clasificador</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sw-content" id="sw-l1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#c4b5fd;font-weight:700;margin-bottom:8px;">🧠 Capa 2 — LLM Principal + moderación interna</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(124,58,237,.2);border-radius:5px;padding:7px 10px;"><strong>Generación:</strong> autoregresiva, token a token</div>
+<div style="background:rgba(124,58,237,.2);border-radius:5px;padding:7px 10px;"><strong>Moderación interna:</strong> soft penalties en logits, temperature rescaling dinámico, repetition penalty en patrones restringidos (→ ver 9.6)</div>
+<div style="background:rgba(124,58,237,.2);border-radius:5px;padding:7px 10px;"><strong>System prompt:</strong> primera línea de configuración de comportamiento — pero no la única</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚠ Lo que esta capa NO garantiza</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">No garantiza que el output sea factualmente correcto</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">No garantiza que no filtre PII aprendida en preentrenamiento</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">No es suficiente por sí sola para criticidad nivel 2+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sw-content" id="sw-l2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:.78rem;">
+<div><div style="color:#93c5fd;font-weight:700;margin-bottom:8px;">✅ Capa 3 — Filtro Post-Output</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(37,99,235,.2);border-radius:5px;padding:7px 10px;"><strong>Detecta:</strong> PII generada, alucinaciones detectables, outputs fuera de dominio, grounding falso</div>
+<div style="background:rgba(37,99,235,.2);border-radius:5px;padding:7px 10px;"><strong>Acción si falla:</strong> bloqueo, reescritura parcial, o redirigir a un fallback seguro</div>
+<div style="background:rgba(37,99,235,.2);border-radius:5px;padding:7px 10px;"><strong>Logging:</strong> todo output bloqueado aquí es señal de entrenamiento para mejorar el LLM o el prompt</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚠ Antipatrones de esta capa</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">Depender solo de esta capa — los errores de las capas 1-2 son más caros de detectar aquí</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">Filtro demasiado agresivo — bloquea outputs válidos y degrada la experiencia</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;">Sin mensaje de fallback — el usuario recibe un error sin contexto</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

@@ -1,0 +1,121 @@
+
+<p>El fenómeno "lost in the middle" no es un problema de memoria ni de atención dispersa. Es un sesgo posicional inherente a la arquitectura Transformer, documentado empíricamente por Liu et al. (2024) en un estudio sobre recuperación de información en contextos largos.</p>
+<h3>El mecanismo: por qué ocurre estructuralmente</h3>
+<p>Durante el entrenamiento, los LLM procesan documentos donde la información relevante aparece con mayor frecuencia al principio (resúmenes, introducciones) o al final (conclusiones, referencias). El modelo aprende este sesgo estadístico del corpus de entrenamiento y lo reproduce en inferencia: asigna más peso a los tokens de las posiciones extremas del contexto.</p>
+<p>El resultado es una curva de rendimiento en forma de U: precisión alta cuando la información crítica está en las primeras o últimas posiciones, degradación significativa cuando está en el centro. El sesgo no depende de si el modelo "recuerda" el contenido —lo ha procesado— sino de cuánto peso asigna a esa posición al generar la respuesta.</p>
+<div class="warning">
+<strong>⚠️ Temperatura 0 no resuelve este problema</strong>
+    Fijar temperatura = 0 hace la respuesta determinista, no más precisa respecto al contenido del contexto. El sesgo posicional opera antes de la generación, en la capa de atención. Un modelo a temperatura 0 ignorará sistemáticamente la información del centro del contexto de la misma forma que a temperatura 0.7 — solo lo hará de forma reproducible.
+  </div>
+<h3>Umbrales orientativos para decisiones de arquitectura</h3>
+<p>La evidencia empírica disponible (Liu et al. 2024 y benchmarks posteriores como NIAH evolucionado) sugiere los siguientes umbrales orientativos — no son valores exactos universales, sino rangos donde el degradamiento empieza a ser significativo en tareas que requieren razonamiento multi-paso:</p>
+<div style="background:#fff7ed;border:2px solid #fed7aa;border-radius:8px 8px 0 0;padding:10px 16px;font-family:system-ui,sans-serif;font-size:.83rem;color:#c2410c;">
+    ⚠️ <strong>Estos umbrales corresponden a modelos pre-2025 (Liu et al. 2024).</strong> La columna derecha muestra el comportamiento actualizado con modelos 2025-2026. Verifica siempre sobre tu modelo y tarea específicos.
+  </div>
+<table style="border-radius:0 0 8px 8px;border-top:none;">
+<thead>
+<tr>
+<th>Rango de contexto</th>
+<th>Modelos pre-2025<br/><span style="font-weight:400;font-size:.8rem;color:var(--muted);">Liu et al. 2024</span></th>
+<th>Modelos 2025-2026<br/><span style="font-weight:400;font-size:.8rem;color:var(--muted);">Gemini 2.0, Claude 3.7, GPT-4o</span></th>
+<th>Implicación práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hasta ~32K tokens</strong></td>
+<td>✅ Estable. Sesgo posicional existe pero es manejable.</td>
+<td>✅ Estable con mejoras adicionales en precisión multi-paso.</td>
+<td>Contexto largo viable para tareas de recuperación simple en ambas generaciones.</td>
+</tr>
+<tr>
+<td><strong>~32K–80K tokens</strong></td>
+<td>⚠️ Degradación notable en tareas multi-paso. Pérdida de hilo en razonamientos que cruzan secciones distantes.</td>
+<td>⚠️ Mejora significativa, pero la degradación en tareas multi-hop complejas persiste. No apto para razonamiento de alta precisión.</td>
+<td>Zona de riesgo que se ha reducido, pero no eliminado. Evalúa empíricamente sobre tu tarea antes de asumir estabilidad.</td>
+</tr>
+<tr>
+<td><strong>Más de ~80K tokens</strong></td>
+<td>🔴 Degradación severa. Alta variabilidad incluso a temperatura 0.</td>
+<td>🔴 Degradación reducida, pero aún relevante en tareas que exigen recuperación precisa de múltiples hechos dispersos.</td>
+<td>Solo para análisis globales o temáticos donde la exactitud factual puntual no es crítica. Validar empíricamente es obligatorio antes de producción.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Nota sobre estos umbrales</strong>
+    Los rangos anteriores son orientativos y varían según el modelo, el tipo de tarea y la distribución del contenido en el contexto. Los modelos de 2025 (por ejemplo Gemini 2.0 o Claude 3.7) parecían haber reducido este sesgo respecto a generaciones anteriores, sobre todo en recuperación simple; esa afirmación no se ha reverificado con los modelos de octubre de 2026. Verifica siempre sobre tu corpus y tu tipo de pregunta específico antes de decidir la arquitectura.
+  </div>
+<h3>Marco de decisión: contexto largo vs. RAG<span class="version-badge">2025-11</span></h3>
+<p>La metáfora más útil para entender el rol de cada arquitectura es esta: RAG es el disco duro del sistema (recupera fragmentos específicos de un corpus grande), y el contexto largo es la memoria de trabajo (mantiene activo un conjunto de documentos para análisis conjunto). Son complementarios, no alternativos. La confusión viene de usarlos para el mismo propósito.</p>
+<table>
+<thead><tr><th>Tipo de tarea</th><th>Arquitectura adecuada</th><th>Por qué</th></tr></thead>
+<tbody>
+<tr><td>Recuperar un dato específico de un corpus grande</td><td>RAG</td><td>El retrieval localiza el fragmento correcto. El contexto largo lo haría competir con miles de fragmentos irrelevantes.</td></tr>
+<tr><td>Analizar globalmente un documento único y largo</td><td>Contexto largo (si cabe)</td><td>La tarea requiere visión de conjunto, no recuperación de un hecho puntual.</td></tr>
+<tr><td>Conectar información de múltiples documentos</td><td>RAG o GraphRAG</td><td>El contexto largo degrada en tareas multi-hop con información dispersa.</td></tr>
+<tr><td>Corpus estático pequeño (&lt;50K tokens), uso intensivo</td><td>Contexto largo + caching</td><td>El caching reduce el coste a una fracción; la arquitectura se simplifica sin retrieval.</td></tr>
+<tr><td>Preguntas factuales exactas con trazabilidad requerida</td><td>RAG siempre</td><td>El contexto largo no ofrece trazabilidad: no sabes qué fragmento influyó la respuesta.</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>📊 Más allá del sesgo posicional: LongBench v2 y el techo de la comprensión profunda</strong>
+    El sesgo "lost in the middle" descrito arriba no es la única limitación del contexto largo. Una observación complementaria, recogida en el <em>AI Index Report 2026</em> de Stanford, refuerza el argumento estructural por una vía distinta: en LongBench v2 (Bai et al., 2025) — un benchmark de comprensión profunda sobre contextos largos diseñado por expertos humanos — los expertos humanos obtuvieron un 53,7% de precisión bajo un límite de 15 minutos, y el mejor modelo alcanzó un 57,7%. Es un margen muy estrecho, especialmente en contraste con los benchmarks estructurados donde los modelos superan ampliamente las líneas base humanas.<br/><br/>
+    La lección operativa: una ventana de contexto grande permite al modelo <em>procesar</em> volúmenes extensos, pero no garantiza que <em>comprenda profundamente</em> ese volumen. Para tareas de razonamiento sobre el conjunto del input, la diferencia entre la longitud aceptada y la longitud realmente utilizable sigue siendo grande. Esto es independiente del fenómeno "lost in the middle" — los expertos humanos también tienen ese límite, pero los modelos no han cerrado significativamente la brecha pese a las mejoras en sus ventanas. Cuando la tarea requiere comprensión profunda y no solo recuperación, la arquitectura RAG con descomposición sigue produciendo resultados más fiables que un único pase sobre contexto largo.
+  </div>
+<div class="quiz-cp" id="quiz-cap5">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Temperatura = 0 vs. temperatura = 2 sobre la misma distribución de tokens. ¿Cuál es el efecto correcto?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',0,this,true,'Correcto. Con temperatura 0 el modelo elige en principio el token de mayor probabilidad, de modo que el comportamiento es casi determinista (el hardware paralelo puede introducir pequeñas variaciones). Temperatura &gt;1 aplana la distribución, aumentando la probabilidad relativa de tokens improbables. El resultado es mayor variedad pero también mayor riesgo de incoherencia.')">T=0 siempre elige el token más probable; T=2 aplana la distribución dando más posibilidades a tokens improbables</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',0,this,false,'Incorrecto. Es al revés: temperatura baja produce coherencia y predictibilidad; temperatura alta produce variedad y creatividad. Además, temperatura no filtra tokens — eso es lo que hace top-k o top-p.')">T=0 produce respuestas más creativas; T=2 produce respuestas más coherentes</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',0,this,false,'Incorrecto. Es al revés: temperatura baja produce coherencia y predictibilidad; temperatura alta produce variedad y creatividad. Además, temperatura no filtra tokens — eso es lo que hace top-k o top-p.')">T=2 elimina del muestreo los tokens menos probables</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un sistema RAG con 64K tokens de contexto obtiene buenas respuestas para preguntas sobre el inicio y el final del documento, pero falla en el centro. ¿Cuál es el diagnóstico más probable?</div>
+<div class="quiz-opts">
+<button calidad="" class="quiz-opt" con="" contenido.')"="" contextos="" data-correct="false" del="" documentado="" el="" embedding="" en="" está="" in="" investigación="" la="" largos.="" lost="" middle\",="" ni="" no="" onclick="quizAnswer('quiz-cap5',1,this,false,'Incorrecto. Este patrón simétrico (bien en extremos, mal en centro) es la firma característica del fenómeno \" relacionado="" sobre="" the="">El modelo de embedding no indexó bien los fragmentos centrales</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',1,this,true,'Correcto. La curva U de atención muestra que los modelos atienden mejor a posiciones extremas. En ventanas de 64K, el nadir puede caer al 10-15% de retención. Los fragmentos críticos deben colocarse al inicio o al final del contexto.')">Fenómeno \"lost in the middle\": la atención del modelo degrada para posiciones centrales del contexto</button>
+<button calidad="" class="quiz-opt" con="" contenido.')"="" contextos="" data-correct="false" del="" documentado="" el="" embedding="" en="" está="" in="" investigación="" la="" largos.="" lost="" middle\",="" ni="" no="" onclick="quizAnswer('quiz-cap5',1,this,false,'Incorrecto. Este patrón simétrico (bien en extremos, mal en centro) es la firma característica del fenómeno \" relacionado="" sobre="" the="">Los fragmentos del centro son de peor calidad que los extremos</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿Cuál es la diferencia entre una alucinación intrínseca y una extrínseca?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',2,this,true,'Correcto. La distinción determina dónde buscar la causa: una alucinación intrínseca señala un problema en la generación (el modelo ignoró el contexto correcto); una extrínseca señala un problema en el retrieval o en la base de conocimiento (el modelo generó sin apoyo).')">La intrínseca contradice el contexto proporcionado; la extrínseca introduce información no presente en el contexto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',2,this,false,'Incorrecto. La distinción no depende del tamaño del modelo sino de la relación entre el output y el contexto proporcionado. Ambas pueden ser graves según el dominio y el uso.')">La intrínseca ocurre en modelos pequeños; la extrínseca en modelos grandes</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',2,this,false,'Incorrecto. La distinción no depende del tamaño del modelo sino de la relación entre el output y el contexto proporcionado. Ambas pueden ser graves según el dominio y el uso.')">La extrínseca es siempre más grave porque el modelo inventa fuentes</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+<div class="pausa" id="pausa-litm">
+<div class="pausa-header">✍️ Pausa de elaboración — 3 minutos</div>
+<p class="pausa-prompt">Tienes un sistema RAG con 50 documentos de 500 tokens cada uno que van al contexto del modelo. ¿Cómo organizarías los fragmentos en el contexto para minimizar el efecto "lost in the middle"? Describe tu estrategia en 3-4 líneas.</p>
+<textarea class="pausa-box" placeholder="Escribe aquí tu respuesta..."></textarea>
+<div class="pausa-nota">No hay respuesta correcta. El acto de escribir consolida la comprensión significativamente mejor que la lectura pasiva.</div>
+</div>
+<hr class="sep"/>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 5.5c — Capas de atención híbridas: por qué los contextos largos
+                    no son gratis
+     Insertar entre 5.5b y 5.6
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="callout concept">
+<h4>🔬 Nota de actualización — cuánto queda de "lost in the middle"</h4>
+<p>Todo lo anterior describe un efecto real y bien documentado. Lo que conviene añadir es <strong>cuánto</strong> queda de él, porque el resultado original se mide sobre modelos y longitudes de 2023 y se sigue citando en 2026 como si fuera una propiedad invariante de la arquitectura transformer. No lo es. La magnitud depende del modelo, del entrenamiento en contexto largo, y de la longitud concreta a la que se opere. En los modelos actuales entrenados explícitamente para contextos largos el efecto es sensiblemente más débil que en las curvas que ilustran el paper original.</p>
+<p>Esto no lo invalida como criterio de diseño — poner las restricciones duras arriba y lo relevante cerca del final sigue siendo lo correcto por defecto, y no cuesta nada. Lo que cambia es <strong>cuánto esfuerzo merece</strong>. Reordenar un prompt es barato. Rediseñar un pipeline de ensamblado entero alrededor de una curva medida en otro modelo, no.</p>
+<p><strong>El criterio, y esto es lo transferible más allá de este efecto concreto:</strong> cuando una recomendación de colocación tenga un coste no trivial, mídela en tu corpus con tu modelo antes de adoptarla. Un A/B de posición es sencillo — mismo contexto recuperado en los dos brazos, la única variable es dónde va la pregunta — y devuelve un número en una tarde.</p>
+<p>Hay que diseñarlo con dos precauciones, porque sin ellas mide ruido:</p>
+<ul>
+<li><strong>Repeticiones.</strong> Con temperatura distinta de cero, una sola pasada mostrará una diferencia entre los brazos exista o no. Hay que ejecutar varias y comparar la diferencia contra la dispersión entre pasadas.</li>
+<li><strong>Un veredicto de "no hay diferencia" es un resultado válido y bueno.</strong> Si la brecha no supera el ruido, la conclusión es <em>deja el defecto y deja de pensar en esto</em>. La mayor parte del valor de medir no está en encontrar la mejora: está en poder dejar de perseguirla.</li>
+</ul>
+<p>La alternativa — aplicar la recomendación porque suena razonable y aparece en todas partes — produce sistemas afinados contra el consenso del año pasado, que es exactamente el patrón que §13.14.6 describe sobre la convergencia entre modelos: <strong>que varias fuentes coincidan mide de qué se ha escrito mucho, no qué es cierto.</strong></p>
+<p><em>Referencia cruzada: §8.7b (la misma lógica aplicada a las instrucciones que envejecen con el modelo), §10.9.6 (colocación de la memoria recuperada), §13.14.6 (convergencia ≠ verdad).</em></p>
+</div>

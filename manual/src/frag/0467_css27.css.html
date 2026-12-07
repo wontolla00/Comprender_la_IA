@@ -1,0 +1,44 @@
+<style id="fix-contraste-widgets-oscuros">
+/* v146: contraste en tema claro. Los widgets de tarjeta oscura heredaban colores de texto oscuros de las reglas globales (h4, strong, td, .nota). Aquí se fuerzan a las variables propias de cada widget; en tema oscuro no cambia nada. */
+#e2r :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#e2r th{color:var(--mut)}
+#e2r .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#e2r .nota strong{color:var(--acc,var(--txt))}
+#mem5 :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#mem5 th{color:var(--mut)}
+#mem5 .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#mem5 .nota strong{color:var(--acc,var(--txt))}
+#arb10 :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#arb10 th{color:var(--mut)}
+#arb10 .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#arb10 .nota strong{color:var(--acc,var(--txt))}
+#her12 :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#her12 th{color:var(--mut)}
+#her12 .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#her12 .nota strong{color:var(--acc,var(--txt))}
+#err13 :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#err13 th{color:var(--mut)}
+#err13 .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#err13 .nota strong{color:var(--acc,var(--txt))}
+#act16 :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#act16 th{color:var(--mut)}
+#act16 .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#act16 .nota strong{color:var(--acc,var(--txt))}
+#mm22 :is(h1,h2,h3,h4,h5,h6,strong,b,p,td){color:var(--txt)}
+#mm22 th{color:var(--mut)}
+#mm22 .nota{background:var(--card);border-color:var(--line);color:var(--txt)}
+#mm22 .nota strong{color:var(--acc,var(--txt))}
+#rag-mec-es :is(.rm-cl,.rm-ps,.rm-mv,.rm-tab,.rm-snum){color:#9aa3bd}
+#rag-mec-es .rm-tab.rm-active{color:#e8a825}
+#rag-mec-es .rm-tab.rm-active .rm-snum{color:#000}
+#rag-mec-es .rm-card span{color:#9aa3bd !important}
+#rgs-diag strong{color:inherit}
+#memo-phase-build strong{color:#fff}
+#w-numctx th{color:#cbd5e1 !important}
+
+body:not(.dark) #s2554-plataformas-2026-11 strong,body:not(.dark) #s63-mecanismo-2026-11 strong,body:not(.dark) #s32-obsoleta-2026-11 strong,body:not(.dark) #s1316-evals-2026-11 strong,body:not(.dark) #s142b-cisr-2026-11 strong,body:not(.dark) #s1092-agentes-2026-11 strong,body:not(.dark) #s109-aepd-2026-11 strong,body:not(.dark) #s215-aepd-2026-11 strong,body:not(.dark) #s203-stromberg-2026-11 strong,body:not(.dark) #s145-sase-2026-11 strong,body:not(.dark) #s105c-indice-2026-11 strong,body:not(.dark) #s6137-atribucion strong{color:#92400e;}
+body.dark .nota a{color:#8ec5ff;}
+body.dark .nota a:visited{color:#c4b5fd;}
+body.dark #s57b3 + div a{color:#8ec5ff;}
+body.dark #s57b3 + div a:visited{color:#c4b5fd;}
+</style>

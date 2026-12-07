@@ -1,0 +1,6 @@
+<h2 id="s155">15.5 Gestión de índices: estrategias para evitar downtime</h2>
+<ul>
+<li><strong>Índice dual (blue-green):</strong> mantén dos índices en paralelo. Actualiza el secundario mientras el primario sirve tráfico. Cambia el routing cuando el secundario está validado. Permite rollback inmediato.</li>
+<li><strong>Índice con particiones por fecha:</strong> los documentos más recientes van a particiones separadas que pueden actualizarse independientemente. Los documentos estables permanecen en el índice principal sin re-indexarse.</li>
+<li><strong>Shadow indexing:</strong> el nuevo modelo de embedding genera vectores en paralelo al modelo actual. Cuando la cobertura es completa y la calidad validada, se hace el switch. El corpus nunca queda sin cobertura.</li>
+</ul>

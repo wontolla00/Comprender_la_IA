@@ -1,0 +1,27 @@
+<h2 id="cap133">13.3 El pipeline de evaluación automatizada</h2>
+<pre># Evaluación automática con RAGAS sobre muestra de producción
+from ragas import evaluate
+from ragas.metrics import faithfulness, answer_relevancy, context_recall
+from datasets import Dataset
+
+def evaluar_muestra_produccion(logs_del_dia: list) -&gt; dict:
+    """
+    logs_del_dia: lista de dicts con keys:
+      question, answer, contexts (lista de fragmentos RAG), ground_truth
+    """
+    dataset = Dataset.from_list(logs_del_dia)
+
+    resultado = evaluate(
+        dataset,
+        metrics=[faithfulness, answer_relevancy, context_recall]
+    )
+
+    # Alertas automáticas
+    if resultado["faithfulness"] &lt; 0.75:
+        alertar("🚨 Faithfulness bajo: {:.2f}".format(resultado["faithfulness"]))
+    if resultado["context_recall"] &lt; 0.80:
+        alertar("⚠️ Context recall bajo: {:.2f}".format(resultado["context_recall"]))
+
+    return resultado</pre>
+
+<div class="warning"><strong>Cuando el arnés miente: mismo modelo, 0.85 → 0.38</strong> — Un caso real de 2026, documentado en la model card de un derivado de Qwen3.6: al activar el <em>chat template</em> durante la evaluación, el score MMLU del mismo modelo base cayó de 0.85 a 0.38. Nada cambió en los pesos — cambió el arnés: el formato de plantilla rompía el mecanismo de scoring por log-probabilidades sobre las opciones. La mitad de la tabla comparativa quedaba invalidada por una opción de configuración. La lección para tu pipeline de evaluación es directa: <em>el resultado de una eval es el par (número, metodología), nunca el número solo.</em> Versiona el arnés (framework, plantilla, few-shot, método de scoring) junto al dataset, y trata cualquier comparación entre números obtenidos con arneses distintos como inválida por defecto. Es el equivalente en evaluación del <code>evidence_type</code> de los scores en producción: un benchmark sin su metodología registrada es evidencia E0–E1, por muchos decimales que enseñe.</div>

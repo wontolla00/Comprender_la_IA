@@ -1,0 +1,63 @@
+
+<h3 id="s55c3">5.5c.3 Lo que esto significa en la práctica para ti</h3>
+<div style="margin:20px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.82rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:9px 14px;text-align:left;border-radius:8px 0 0 0;">Situación</th>
+<th style="padding:9px 14px;text-align:left;">Qué buscar en el modelo</th>
+<th style="padding:9px 14px;text-align:left;border-radius:0 8px 0 0;">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;">Necesitas contextos &gt;32K tokens con hardware limitado</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--teal);">GQA + SWA (Mistral, Llama 3)</td>
+<td style="padding:8px 14px;color:var(--muted);">Reducen la KV cache para que quepan en tu VRAM disponible</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;">Razonamiento que necesita recordar detalles del principio del contexto</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--accent);">MHA puro o GQA sin SWA</td>
+<td style="padding:8px 14px;color:var(--muted);">SWA puede perder información lejana; el efecto "lost in the middle" es más pronunciado</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;">Producción con contextos largos y presupuesto de inferencia ajustado</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--purple);">Modelos con MLA (DeepSeek)</td>
+<td style="padding:8px 14px;color:var(--muted);">5–13× menos memoria de KV cache = más concurrencia con el mismo hardware</td>
+</tr>
+<tr>
+<td style="padding:8px 14px;">Comparar dos modelos con el "mismo" contexto nominal</td>
+<td style="padding:8px 14px;font-weight:700;color:var(--orange);">Verificar arquitectura de atención</td>
+<td style="padding:8px 14px;color:var(--muted);">128K con MHA puro ≠ 128K con SWA en calidad de recall en el extremo del contexto</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout" style="border-color:var(--teal);background:var(--teal-light);">
+<strong>💡 La conclusión práctica más importante</strong><br/>
+  El límite de contexto que aparece en la ficha técnica de un modelo es un límite de cantidad, no de calidad. Dos modelos con 128K tokens de contexto pueden comportarse muy diferente en el extremo del rango si uno usa MHA puro y otro SWA. Antes de elegir un modelo para tareas de contexto largo, verifica si la arquitectura de atención es compatible con el tipo de razonamiento que necesitas — no solo el número.
+</div>
+<div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚡ Frontera de investigación — rediseñar la atención alrededor de la caché, no comprimirla después</strong><br/>
+  MLA trata la caché KV como un coste que se comprime tras el hecho. DeepSeek-V4 (arXiv:2606.19348, 2026) desplaza el punto de partida: combina atención dispersa comprimida, atención densamente comprimida y una ventana deslizante local en un mismo esquema híbrido, diseñado desde cero para que la caché nunca llegue a crecer sin control. El resultado, en contexto de 1M tokens frente a su predecesor V3.2: <strong>~10% del tamaño de caché KV y ~27% del cómputo por token</strong>. La lectura no es "otro modelo más rápido" — es que el campo ha empezado a diseñar la arquitectura de atención en función de la caché, no la caché en función de la arquitectura. Nota de caducidad: cifras y arquitectura de un modelo concreto, alta volatilidad; el principio de fondo (rediseñar en vez de comprimir después) es el dato estable.
+</div>
+<!-- Glosario inline -->
+<div class="gterm" id="gt-gqa">
+<div class="gterm-header">
+<span class="gterm-nombre">GQA (Grouped Query Attention)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variante de la atención multi-cabeza en la que varias cabezas Query comparten el mismo par Key/Value, en lugar de tener pares independientes. Reduce la memoria de KV cache 4–8× sin pérdida significativa de calidad. Estándar en Llama 3, Mistral, Qwen 2.5 y la mayoría de modelos modernos eficientes. → Ver sección 5.5c.</div>
+</div>
+<div class="gterm" id="gt-mla">
+<div class="gterm-header">
+<span class="gterm-nombre">MLA (Multi-head Latent Attention)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variante de atención desarrollada por DeepSeek (V2/V3) que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia — el mismo principio que LoRA, aplicado a la atención. Reduce la memoria de KV cache 5–13× respecto a MHA estándar, permitiendo contextos muy largos con hardware limitado. → Ver sección 5.5c.</div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 5.5d — RoPE y YaRN: cómo se extiende el contexto sin reentrenar
+     Insertar entre 5.5c y 5.6
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<hr class="sep"/>

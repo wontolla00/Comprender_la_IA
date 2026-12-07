@@ -1,0 +1,135 @@
+
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>Multi-LoRA serving: por qué entrenar el adaptador es la mitad del problema</h3>
+<p>La calculadora de arriba muestra por qué un adaptador LoRA pesa megabytes, no gigabytes: son dos matrices pequeñas, no una copia del modelo. Esa diferencia de tamaño es lo que hace viable un patrón de producción que el fine-tuning tradicional no permite: <strong>servir decenas o cientos de adaptadores distintos —un cliente, un dominio, una tarea, cada uno— desde una única copia del modelo base cargada en memoria</strong>, intercambiando qué adaptador se aplica en cada petición sin recargar nada pesado. Frameworks como S-LoRA o LoRAX implementan exactamente esto: el modelo base (los gigabytes) vive una vez en la GPU; cada adaptador (los megabytes) se carga y aplica por petición, con lotes que mezclan peticiones de adaptadores distintos en la misma pasada.</p>
+<p>La alternativa —un despliegue completo por cliente o por dominio— multiplica el coste de infraestructura por el número de adaptadores. Multi-LoRA serving lo colapsa a un único despliegue del modelo base más un almacén de adaptadores ligeros. El límite no es de memoria sino de gobernanza: cuantos más adaptadores conviven, más disciplina de versionado y trazabilidad hace falta para saber qué adaptador respondió qué, en qué momento — el mismo argumento de procedencia que ya trata §4.7, aplicado ahora a pesos entrenados en vez de a texto.</p>
+<hr class="sep"/>
+<h3>RAFT en cuatro números</h3>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<p>RAFT no es "RAG avanzado". Es fine-tuning supervisado usando documentos recuperados como parte de los datos de entrenamiento. La diferencia es estructural:</p>
+<!-- RAG vs RAFT comparativa -->
+<div class="comparativa" style="margin:24px 0;">
+<div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+<div style="background:var(--accent);color:white;padding:10px 16px;font-weight:700;font-size:.82rem;">📦 RAG — recuperas en inferencia</div>
+<div style="padding:16px;font-size:.8rem;line-height:1.8;background:var(--card-bg);">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.75rem;margin-bottom:10px;">
+<div style="background:var(--accent-light);padding:4px 10px;border-radius:6px;">Query</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--accent-light);padding:4px 10px;border-radius:6px;">Recupera docs</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--accent-light);padding:4px 10px;border-radius:6px;">LLM responde</div>
+</div>
+<p style="color:var(--muted);">El modelo <strong>no cambia</strong>. Los documentos se inyectan en el contexto en cada query. El modelo los lee como texto. Sus pesos nunca se modifican.</p>
+<div style="margin-top:8px;padding:8px;background:var(--accent-light);border-radius:6px;font-size:.75rem;">
+<strong>Límite:</strong> si los documentos tienen ruido o están mal recuperados, el modelo no tiene forma de aprender a ignorarlo. Cada query parte de cero.
+      </div>
+</div>
+</div>
+<div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+<div style="background:var(--orange);color:white;padding:10px 16px;font-weight:700;font-size:.82rem;">🔥 RAFT — cambias pesos en entrenamiento</div>
+<div style="padding:16px;font-size:.8rem;line-height:1.8;background:var(--card-bg);">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.75rem;margin-bottom:10px;">
+<div style="background:var(--orange-light);padding:4px 10px;border-radius:6px;">Q + D* + distractores</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--orange-light);padding:4px 10px;border-radius:6px;">Fine-tuning</div>
+<span style="color:var(--muted);">→</span>
+<div style="background:var(--orange-light);padding:4px 10px;border-radius:6px;">Modelo mejorado</div>
+</div>
+<p style="color:var(--muted);">El modelo <strong>sí cambia</strong>. Aprende a seleccionar el documento correcto entre distractores y a citar la fuente. Sus pesos se modifican — por eso necesitas GPU y horas de entrenamiento.</p>
+<div style="margin-top:8px;padding:8px;background:var(--orange-light);border-radius:6px;font-size:.75rem;">
+<strong>Ventaja:</strong> el modelo internaliza cómo razonar con documentos de tu dominio. En inferencia puede funcionar con documentos nuevos porque aprendió el patrón, no solo los hechos.
+      </div>
+</div>
+</div>
+</div>
+<!-- Estructura del dato RAFT -->
+<div style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:var(--orange);color:white;padding:12px 20px;font-weight:700;font-size:.88rem;">
+      📋 Anatomía de un dato RAFT
+    </div>
+<div style="padding:20px;background:var(--card-bg);">
+<!-- Dato RAFT visual -->
+<div style="border:2px dashed var(--border);border-radius:10px;padding:16px;font-size:.8rem;font-family:'IBM Plex Mono',monospace;">
+<div style="display:grid;grid-template-columns:auto 1fr;gap:8px 16px;line-height:1.8;">
+<div style="color:var(--accent);font-weight:700;">Q:</div>
+<div style="color:var(--text);">"¿Cuál es el plazo de devolución según la política de la empresa?"</div>
+<div style="color:var(--green);font-weight:700;">D*:</div>
+<div style="color:var(--text);">[Documento oráculo] "...la política establece 30 días naturales desde la recepción..."</div>
+<div style="color:var(--red);font-weight:700;">D1:</div>
+<div style="color:var(--text);">[Distractor] "...el plazo de garantía legal es de 2 años según el RD 7/2021..."</div>
+<div style="color:var(--red);font-weight:700;">D2:</div>
+<div style="color:var(--text);">[Distractor] "...las devoluciones internacionales tienen condiciones especiales..."</div>
+<div style="color:var(--purple);font-weight:700;">A*:</div>
+<div style="color:var(--text);">"Según [D*], el plazo de devolución es de <span style="background:var(--green-light);padding:1px 4px;border-radius:3px;">30 días naturales</span>. Los documentos D1 y D2 hablan de garantía legal e internacional, que no aplican aquí."</div>
+</div>
+</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.78rem;">
+<div style="padding:10px 14px;background:var(--green-light);border-radius:8px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:6px;">80% de los ejemplos incluyen D*</div>
+          El modelo ve el documento correcto junto a los distractores. Aprende a seleccionar y a razonar.
+        </div>
+<div style="padding:10px 14px;background:var(--orange-light);border-radius:8px;">
+<div style="font-weight:700;color:var(--orange);margin-bottom:6px;">20% sin D* (solo distractores)</div>
+          El modelo tiene que responder desde lo que ya sabe. Evita que se vuelva dependiente de tener siempre el documento correcto en contexto.
+        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!-- CHECKLIST INTERACTIVO -->
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>✅ Checklist antes de abrir el Cap. 5</h3>
+<p>Marca estas afirmaciones. Si fallas alguna, vuelve a la sección correspondiente.</p>
+<div id="w-checklist" style="margin:24px 0;font-family:system-ui,sans-serif;border:2px solid var(--accent);border-radius:12px;overflow:hidden;">
+<div style="background:var(--accent);color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;">
+<div style="font-weight:700;font-size:.9rem;">🚦 Checklist de prerrequisitos — Cap. 1.8 y Cap. 5</div>
+<div id="cl-progress" style="background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:.78rem;font-weight:600;">0 / 6</div>
+</div>
+<div style="padding:20px;background:var(--card-bg);display:flex;flex-direction:column;gap:10px;">
+<label id="cl-1" onclick="clToggle(1)" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .2s;">
+<input id="cb-1" onchange="clUpdate()" style="margin-top:2px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0;" type="checkbox"/>
+<div>
+<div style="font-size:.82rem;font-weight:600;color:var(--text);">Sé calcular parámetros entrenables de LoRA</div>
+<div style="font-size:.73rem;color:var(--muted);margin-top:2px;">Ejemplo: para d=4096 y r=8, los pesos entrenables son 2 × 4096 × 8 = 65.536 (0,39% de la capa original)</div>
+</div>
+</label>
+<label id="cl-2" onclick="clToggle(2)" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .2s;">
+<input id="cb-2" onchange="clUpdate()" style="margin-top:2px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0;" type="checkbox"/>
+<div>
+<div style="font-size:.82rem;font-weight:600;color:var(--text);">Entiendo que r controla capacidad y α controla escala</div>
+<div style="font-size:.73rem;color:var(--muted);margin-top:2px;">Si subo r de 8 a 32 sin ajustar α, el multiplicador efectivo cae de ×2 a ×0.5</div>
+</div>
+</label>
+<label id="cl-3" onclick="clToggle(3)" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .2s;">
+<input id="cb-3" onchange="clUpdate()" style="margin-top:2px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0;" type="checkbox"/>
+<div>
+<div style="font-size:.82rem;font-weight:600;color:var(--text);">Sé por qué B se inicializa a cero</div>
+<div style="font-size:.73rem;color:var(--muted);margin-top:2px;">Para que al inicio B·A = 0 y el modelo empiece sin cambios, preservando el preentrenamiento</div>
+</div>
+</label>
+<label id="cl-4" onclick="clToggle(4)" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .2s;">
+<input id="cb-4" onchange="clUpdate()" style="margin-top:2px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0;" type="checkbox"/>
+<div>
+<div style="font-size:.82rem;font-weight:600;color:var(--text);">Distingo RAFT de RAG</div>
+<div style="font-size:.73rem;color:var(--muted);margin-top:2px;">RAG recupera en inferencia sin cambiar pesos. RAFT cambia pesos en entrenamiento usando documentos + distractores.</div>
+</div>
+</label>
+<label id="cl-5" onclick="clToggle(5)" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .2s;">
+<input id="cb-5" onchange="clUpdate()" style="margin-top:2px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0;" type="checkbox"/>
+<div>
+<div style="font-size:.82rem;font-weight:600;color:var(--text);">Entiendo la estructura de un dato RAFT (Q + D* + distractores → A*)</div>
+<div style="font-size:.73rem;color:var(--muted);margin-top:2px;">Y sé por qué el 20% de ejemplos sin oráculo evita que el modelo dependa siempre del documento correcto</div>
+</div>
+</label>
+<label id="cl-6" onclick="clToggle(6)" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);transition:all .2s;">
+<input id="cb-6" onchange="clUpdate()" style="margin-top:2px;accent-color:var(--green);width:16px;height:16px;flex-shrink:0;" type="checkbox"/>
+<div>
+<div style="font-size:.82rem;font-weight:600;color:var(--text);">Sé cuándo subir r y cuándo no</div>
+<div style="font-size:.73rem;color:var(--muted);margin-top:2px;">Si train loss baja pero val loss sube → no subas r, necesitas más datos. Si ambos se estancan y la tarea es muy distinta → sube r.</div>
+</div>
+</label>
+<div id="cl-result" style="margin-top:8px;padding:14px 18px;border-radius:10px;font-size:.82rem;font-weight:600;text-align:center;background:var(--border);color:var(--muted);display:none;"></div>
+</div>
+</div>

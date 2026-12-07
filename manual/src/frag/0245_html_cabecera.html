@@ -1,0 +1,96 @@
+
+</section>
+<h3>Cómo funciona en la práctica: el ciclo descomposición-delegación-síntesis</h3>
+<div class="pipeline">
+<div class="pipe-step hi"><span class="pi">🧠</span><div class="pl">Orquestador</div><div class="ps">Analiza la tarea</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">✂️</span><div class="pl">Descomposición</div><div class="ps">Genera N subtareas</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🔁</span><div class="pl">Submodelo ×N</div><div class="ps">Resuelve cada subtarea<br/><em>(puede recursionar)</em></div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🔗</span><div class="pl">Síntesis</div><div class="ps">Orquestador integra resultados</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">✅</span><div class="pl">Output final</div></div>
+</div>
+<p>Este patrón aparece en implementaciones reales bajo distintos nombres: <em>recursive summarization</em> (resumir documentos largos por capas hasta obtener un resumen global), <em>Tree of Thoughts</em> (Yao et al., 2023 — exploración recursiva de caminos de razonamiento), <em>Least-to-Most Prompting</em> (Zhou et al., 2022 — descomponer en subproblemas más simples antes de resolver el complejo), y en orquestadores como HuggingGPT o sistemas de agentes multi-nivel.</p>
+<h3>Cuándo la recursividad aporta valor real</h3>
+<p>La arquitectura recursiva no es siempre mejor. Tiene sentido cuando la tarea tiene una estructura naturalmente jerárquica que no puede aplanarse sin perder información:</p>
+<ul>
+<li>Resumir un corpus de 500 documentos: no caben en un solo contexto, pero se puede resumir por grupos y luego resumir los resúmenes</li>
+<li>Analizar un contrato de 300 páginas: sección por sección, con síntesis jerárquica</li>
+<li>Responder una pregunta que requiere investigar varias sub-preguntas independientes antes de integrar</li>
+<li>Generar un informe que requiere datos de múltiples fuentes que pueden obtenerse en paralelo</li>
+</ul>
+<h3>Los límites de las arquitecturas recursivas</h3>
+<p><strong>El problema de terminación.</strong> Sin un límite de profundidad explícito, una arquitectura recursiva puede no terminar. Un orquestador que decide que una subtarea "necesita más análisis" puede generar sub-subtareas indefinidamente. En producción, todo sistema recursivo debe tener un <em>max_depth</em> configurado y un comportamiento definido cuando se alcanza ese límite.</p>
+<p><strong>La degradación de contexto en profundidad.</strong> A medida que la tarea se descompone, cada sub-agente recibe una versión reducida del objetivo original. El submodelo que trabaja en la subtarea 3.2.1 tiene acceso a su instrucción local, pero ha perdido el contexto completo de por qué esa subtarea existe y cómo encaja en el objetivo raíz. El resultado puede ser localmente correcto pero globalmente incoherente.</p>
+<p><strong>El coste exponencial sin poda.</strong> Un orquestador que genera 4 subtareas, cada una de las cuales genera 3 sub-subtareas, produce 12 llamadas en el nivel 2. Si el nivel 3 repite el patrón, son 36 llamadas. Tres niveles de recursión con factor de ramificación moderado pueden costar cientos de llamadas a la API. Sin un mecanismo explícito de poda (descartar ramas que ya tienen suficiente información) el coste escala exponencialmente.</p>
+<p><strong>El problema de la síntesis.</strong> Agregar los resultados de N subtareas es, en muchos casos, tan difícil como resolver la tarea original. Si las subtareas producen resultados contradictorios o con solapamientos, la síntesis requiere razonamiento complejo que el orquestador puede no estar equipado para hacer correctamente. La calidad del sistema depende tanto de la calidad de la descomposición como de la calidad de la síntesis — dos puntos de fallo independientes.</p>
+<h3>La entropía acumulada en sistemas recursivos: por qué es peor que en pipelines lineales</h3>
+<p>La sección 10.3 modela la entropía en pipelines lineales: los errores se multiplican secuencialmente. En arquitecturas recursivas, el perfil de riesgo es cualitativamente diferente y más severo por tres razones:</p>
+<div class="warning">
+<strong>⚠️ Razón 1: los errores en la raíz contaminan todo el árbol</strong>
+    En un pipeline lineal, un error en el paso 1 afecta al paso 2, al 3, etc. — en secuencia. En una arquitectura recursiva, un error del orquestador en la <em>descomposición</em> de la tarea afecta a <strong>todas las ramas simultáneamente</strong>. Si el orquestador malinterpreta el objetivo y descompone la tarea de forma incorrecta, ninguna subtarea —por bien que se ejecute— puede producir un resultado global correcto. El error de raíz no es recuperable desde las hojas del árbol.
+  </div>
+<div class="warning">
+<strong>⚠️ Razón 2: la síntesis añade entropía sobre entropía ya acumulada</strong>
+    Cada nivel de síntesis (integrar resultados de sub-agentes) introduce su propia variabilidad, sobre los resultados ya variables de los niveles inferiores. En un árbol de profundidad 3, hay tres capas de error acumulado: los errores de las hojas, los errores de los nodos intermedios al sintetizar las hojas, y los errores del orquestador al sintetizar los nodos intermedios. En un pipeline lineal de 3 agentes hay también 3 capas, pero sin el efecto de ramificación.
+  </div>
+<div class="warning">
+<strong>⚠️ Razón 3: los errores correlacionados entre ramas</strong>
+    Si todas las subtareas son ejecutadas por el mismo modelo base (lo habitual cuando se usa un único proveedor de API), comparten los mismos sesgos de entrenamiento. Un tipo de error que el modelo tiende a cometer — sobreestimar la certeza de una respuesta, malinterpretar una ambigüedad específica del dominio — aparecerá de forma correlacionada en múltiples ramas. Los errores correlacionados no se compensan al sintetizar: se refuerzan. El modelo de entropía independiente de la sección 10.3 ya era optimista para pipelines lineales; para arquitecturas recursivas con el mismo modelo en todos los nodos, es aún más optimista.
+  </div>
+<h3>Reglas de diseño para sistemas recursivos seguros</h3>
+<table>
+<thead><tr><th>Riesgo</th><th>Mitigación</th></tr></thead>
+<tbody>
+<tr>
+<td>No terminación</td>
+<td>Configurar siempre <code>max_depth</code> y <code>max_calls</code>. El sistema debe tener un comportamiento definido (respuesta parcial + aviso) cuando se alcanza el límite, no un error no controlado.</td>
+</tr>
+<tr>
+<td>Pérdida de contexto en profundidad</td>
+<td>Pasar siempre el objetivo raíz como contexto inmutable a cada submodelo, además de la instrucción local. El submodelo debe poder responder "¿por qué se me pide esto?" sin depender de la cadena de delegaciones.</td>
+</tr>
+<tr>
+<td>Coste exponencial</td>
+<td>Implementar poda activa: antes de lanzar una subtarea, evaluar si la información disponible ya es suficiente. Establecer un presupuesto máximo de llamadas por sesión y monitorizar el consumo en tiempo real.</td>
+</tr>
+<tr>
+<td>Errores de raíz no recuperables</td>
+<td>Validar la descomposición del orquestador antes de ejecutar las ramas. Una revisión humana o un verificador determinista del plan de subtareas es la única forma de evitar que un error de raíz contamine todo el árbol.</td>
+</tr>
+<tr>
+<td>Síntesis incoherente</td>
+<td>Diseñar la síntesis como un paso explícito con instrucciones específicas para gestionar contradicciones entre ramas. No asumir que el modelo sintetizará correctamente por defecto: los conflictos entre subtareas deben escalarse, no resolverse silenciosamente.</td>
+</tr>
+<tr>
+<td>Errores correlacionados entre ramas</td>
+<td>Cuando la tarea lo permite, usar modelos diferentes en ramas distintas para reducir la correlación de errores. Si el coste lo impide, aumentar la temperatura ligeramente entre ramas para forzar diversidad de razonamiento (con el coste de mayor variabilidad).</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La regla práctica para decidir si usar arquitectura recursiva</strong>
+    Antes de implementar un sistema recursivo, comprueba que puedes responder sí a estas tres preguntas: (1) ¿La tarea tiene una estructura jerárquica genuina que no puede aplanarse sin perder información? (2) ¿Tienes un mecanismo de terminación y un presupuesto de llamadas explícito? (3) ¿Has diseñado la síntesis como un paso de primera clase, no como un afterthought? Si la respuesta a cualquiera de las tres es no, un pipeline lineal o un agente simple con herramientas resolverá el problema con menos riesgo y más trazabilidad.
+  </div>
+<h3>El coste como primer factor de eliminación</h3>
+<p>En la práctica, la mayoría de los proyectos recursivos no fracasan por entropía acumulada: fracasan antes, por coste y latencia inasumibles. La entropía es un riesgo de calidad que se descubre en producción; el coste es un problema de viabilidad que puede calcularse antes de escribir una línea de código.</p>
+<table>
+<thead><tr><th>Configuración</th><th>Llamadas API por tarea compleja</th><th>Coste estimado por tarea</th><th>Latencia típica</th></tr></thead>
+<tbody>
+<tr><td>Pipeline lineal (3 agentes)</td><td>3-5</td><td>0,05 – 0,20 €</td><td>5-15 segundos</td></tr>
+<tr><td>Recursivo profundidad 2, factor 3</td><td>10-15</td><td>0,20 – 0,80 €</td><td>30-90 segundos</td></tr>
+<tr><td>Recursivo profundidad 3, factor 3</td><td>30-50</td><td>0,60 – 2,50 €</td><td>90-300 segundos</td></tr>
+<tr><td>Recursivo profundidad 3 con modelo de razonamiento</td><td>30-50 (tokens 10× más caros)</td><td>6 – 25 €</td><td>5-30 minutos</td></tr>
+</tbody>
+</table>
+<p>Estos costes son orientativos y varían según el modelo, la longitud de los contextos y el proveedor. Pero el orden de magnitud es correcto: una arquitectura recursiva de profundidad 3 con un modelo de razonamiento puede costar 100-500 veces más por tarea que un pipeline RAG estándar. Para un sistema que responde 10.000 consultas mensuales, eso es la diferencia entre 200 € y 100.000 € al mes.</p>
+<div class="warning">
+<strong>⚠️ Calcula el coste antes de elegir la arquitectura, no después</strong>
+    El error más frecuente es elegir arquitectura recursiva por su elegancia técnica y descubrir el coste real al llegar a producción. La estimación es simple: (profundidad máxima × factor de ramificación × coste por llamada × volumen mensual). Si el resultado supera el presupuesto disponible, la arquitectura recursiva no es viable con ese modelo, ese volumen y ese presupuesto — independientemente de su calidad técnica.
+  </div>
+<div class="callout">
+<strong>🔍 De la confianza en el razonamiento a la auditoría de pasos</strong>
+    La conclusión más importante de esta sección no es técnica: es una cambio de postura. En un sistema RAG estándar, el arquitecto puede razonablemente confiar en que si el retrieval es bueno y el prompt es correcto, el output será correcto la mayor parte del tiempo. En una arquitectura recursiva — especialmente si usa modelos de razonamiento — esa confianza es inviable. Los errores son coherentes, convincentes y silenciosos. La única respuesta arquitectónica válida es <strong>abandonar la confianza en el razonamiento y adoptar la auditoría de pasos</strong>: cada nodo del árbol recursivo debe ser verificable independientemente, sus outputs deben ser inspeccionables, y los puntos de validación determinista entre niveles no son opcionales. Un sistema recursivo sin auditoría de pasos no es un sistema más potente: es un sistema más opaco con más superficie de fallo.
+  </div>

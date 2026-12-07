@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F1 — 7 diciembre 2026 · fragmentos verbatim (sin cambios en `index.html`)
+
+`manual/tools/fragmentar.py` parte `index.html` en 469 fragmentos por bytes (28 `<style>`, 58 `<script>` y el resto del HTML cortado antes de cada `<h1>`/`<h2>` a inicio de línea) en `manual/src/frag/`, con el orden en `manual/src/orden.txt`. `manual/build.py` los concatena y el SHA-256 resultante coincide con v189 (`tests/test_reensamblado.py`). Sin dependencias ocultas: no hubo que tocar saltos de línea ni entidades. `.gitattributes` fija `-text` en `index.html` y los fragmentos para que Git en Windows no convierta finales de línea. Nada queda obsoleto; `index.html` sigue siendo la fuente vigente hasta que se decida el corte.
+
 ## Refactor sistema · F0 — 7 diciembre 2026 · línea base (sin cambios en `index.html`)
 
 Rama `refactor/sistema`, tag `v189`, SHA-256 del original en `tests/baseline/index.v189.sha256`. Añadidos `tests/metricas.py` (reproduce el §1 del encargo; salida en `tests/baseline/metricas.v189.json`), `tests/capturas.py` y `tests/comparar.py` (capturas claro/oscuro, escritorio/móvil, y huellas de estilos computados; huellas de referencia en `tests/baseline/huellas.v189.json`). Medido distinto del encargo: `onclick=` en el marcado 279 (no 197; 299 apariciones del texto), `addEventListener` 63 llamadas, 36.357 saltos de línea. Nada queda obsoleto.

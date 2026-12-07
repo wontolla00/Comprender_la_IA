@@ -1,0 +1,39 @@
+<h2>14.y El perímetro real de la IA en tu organización</h2>
+<p>Hay un punto ciego estructural en la mayoría de los proyectos de IA aplicada: el equipo de datos construye, despliega y monitoriza un sistema RAG. Mide su calidad, su coste y su compliance. Y en paralelo, una proporción alta y creciente de los usuarios de esa organización (sin dato medido en esta edición) está usando Claude.ai, ChatGPT y Gemini con sus cuentas personales (<span class="gt">shadow AI<span class="tt">Uso de herramientas de IA fuera del perímetro controlado de la organización, sin logging, anonimización ni gobernanza, frecuentemente con datos sensibles de empresa.</span></span>) o corporativas, sin logging, sin anonimización de PII, sin gobernanza, con datos de empresa en los prompts.</p>
+<p>No puedes gobernar lo que no mides. Y lo que no mides no es el sistema que construiste — es el ecosistema completo de herramientas de IA que tus usuarios usan con datos de tu organización.</p>
+<div class="warning">
+<strong>⚠️ El problema de los "shadow AI systems"</strong>
+    Los sistemas de IA no declarados son el equivalente al shadow IT de los años 2010, pero con un perfil de riesgo diferente: en lugar de instalar software no autorizado, los usuarios envían datos sensibles de la empresa a APIs externas de terceros, fuera del perímetro de auditoría. La diferencia con el shadow IT clásico es que las consecuencias son inmediatas y potencialmente irreversibles: la PII que viajó a un servidor externo no puede "desviajarse".
+  </div>
+<h3>La solución técnica: auditoría del perímetro externo</h3>
+<p>Una extensión de navegador que intercepta las llamadas a las APIs de los proveedores LLM (OpenAI, Anthropic, Mistral, Google) y las interfaces web (Claude.ai, ChatGPT, Gemini) permite capturar el uso real de IA en la organización y centralizarlo en el mismo sistema de auditoría que el sistema RAG interno, guardando una copia con la PII enmascarada. Ojo con lo que no hace: la extensión observa lo que el usuario ya envió al proveedor, así que protege el log, no impide que ese dato haya salido (es el caso post-API del Cap. 12).</p>
+<p>Esto produce tres beneficios concretos:</p>
+<ul>
+<li><strong>Visibilidad real del coste de IA</strong>: el coste total no es el de tu API key corporativa — es el de todas las suscripciones individuales de los usuarios más el API corporativa. Sin la extensión, el primero es invisible.</li>
+<li><strong>Detección de PII fuera del perímetro</strong>: si un usuario envía datos de clientes a ChatGPT con su cuenta personal, la extensión lo detecta y lo registra con la PII enmascarada (no lo impide: el dato ya salió). Sin la extensión, ese riesgo RGPD es invisible.</li>
+<li><strong>A/B natural entre proveedores</strong>: el sistema captura interacciones de Claude.ai, ChatGPT y Gemini con el campo <code>provider</code> diferenciado. Comparar métricas de calidad entre proveedores para las mismas tareas organizacionales produce evidencia para la toma de decisión de qué herramienta contratar corporativamente.</li>
+</ul>
+<div class="callout">
+<strong>🧵 Implementación y privacidad</strong>
+    La extensión debe configurarse con consentimiento informado del usuario — no puede ser silenciosa. La política de privacidad debe especificar qué se captura (metadatos de uso + prompts con la PII enmascarada) y qué no (contenido de conversaciones personales fuera del horario laboral, si se detectan). El modo "solo metadatos" (sin captura de contenido) permite monitorizar coste y proveedor sin acceder al contenido de los prompts, lo que puede ser suficiente para los casos de uso de gobernanza básica con el menor impacto en privacidad del usuario.
+  </div>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Puedes diseñar una supervisión humana real y no decorativa. Sabes construir un dashboard de compliance operacional con los cinco indicadores clave y sus umbrales de acción. Entiendes la diferencia entre score operacional y cumplimiento legal formal. Y has ampliado el concepto de "tu sistema de IA" al perímetro real — incluyendo el uso de herramientas externas por parte de los usuarios de tu organización — con una solución técnica concreta para hacerlo auditable.</p>
+</div>
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 14</div>
+<div class="lr-title">Supervisión humana en papel: cuando el proceso existe pero no funciona</div>
+<div class="lr-body">Caso ilustrativo: una aseguradora implementó un sistema de IA para pre-evaluar solicitudes de seguros de salud. El proceso diseñado incluía revisión humana obligatoria para todas las rechazos. En la práctica, los revisores procesaban 180 casos/hora — un promedio de 20 segundos por caso —, lo que hacía imposible una revisión genuina. El sistema era legalmente "supervisado" pero operativamente automatizado. Cuando una auditoría regulatoria analizó una muestra, encontró un patrón de sesgo sistemático contra solicitantes de ciertas regiones geográficas que ningún revisor había flagged.<br/><br/>La resolución requirió suspender el sistema, reentrenarlo con datos auditados, y rediseñar el proceso de revisión con muestras aleatorias profundas en lugar de revisión nominal total.</div>
+<div class="lr-lesson"><strong>Lección:</strong> La supervisión humana debe ser <em>efectiva</em>, no solo formal. Si el volumen hace imposible una revisión real, el sistema no está supervisado — está automatizado con un checkbox de cumplimiento. Diseña la supervisión con tiempos mínimos realistas por decisión y mecanismos de auditoría aleatorios que no dependan del revisor nominal.</div>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap13"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="14"></div>
+<div class="nav-title">Cap. 13 · Validación y QA</div></a>
+</div>
+<!-- ═══ CAP 15 ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Con la gobernanza operativa definida, falta la infraestructura que sostiene todo esto en el tiempo: el Cap. 15 cubre MLOps para sistemas RAG.</span></div>
+<div class="chapter-header c15" id="cap15">
+<div class="chapter-tag">Capítulo 15 · Módulo 3</div>

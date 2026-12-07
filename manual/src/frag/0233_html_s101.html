@@ -1,0 +1,10 @@
+<h2 id="s101">10.1 Qué hace que un sistema sea un agente</h2>
+<p>Un agente de IA no es simplemente un LLM que responde preguntas. Es un sistema con capacidad de:</p>
+<ul>
+<li><strong>Planificar:</strong> dividir una tarea compleja en subtareas y secuenciarlas</li>
+<li><strong>Usar herramientas:</strong> ejecutar código, llamar APIs, buscar en bases de datos, enviar emails</li>
+<li><strong>Actuar en el mundo:</strong> sus outputs tienen efectos en sistemas externos, no solo en texto</li>
+<li><strong>Iterar:</strong> evalúa sus propios resultados y ajusta el plan si algo falla</li>
+</ul>
+<p>La diferencia crítica con un pipeline RAG estándar: el agente <strong>actúa</strong>. No solo responde. Y las acciones pueden ser irreversibles.</p>
+<p style="font-size:.88rem;color:var(--muted);">Este ciclo planificar → actuar → observar → iterar es el patrón que la literatura formalizó como <strong>ReAct</strong> (Yao et al., 2022) — el nombre que verás en la documentación de casi cualquier framework de agentes antes de ponerle capas propias encima. Ver Apéndice C (sección C.4) para la referencia completa y sus límites.</p>

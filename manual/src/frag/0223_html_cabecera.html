@@ -1,0 +1,231 @@
+
+
+  <div class="rag-head">
+    <div>
+      <h3 class="rag-title">RAG agéntico con bucle de control</h3>
+      <p class="rag-sub">De un pipeline lineal (ETL clásico de una pasada) a un flujo con evaluación, reformulación y criterios de parada.</p>
+    </div>
+    <span class="rag-badge">Ejemplo ilustrativo · Datos ficticios</span>
+  </div>
+
+  <div class="rag-toolbar" role="region" aria-label="Controles de simulación">
+    <div class="rag-group">
+      <span class="rag-label">Escenario:</span>
+      <button type="button" class="rag-scen-btn" data-scen="easy" aria-pressed="true">a) Pregunta fácil</button>
+      <button type="button" class="rag-scen-btn" data-scen="hard" aria-pressed="false">b) Pregunta difícil</button>
+      <button type="button" class="rag-scen-btn" data-scen="unanswerable" aria-pressed="false">c) Sin respuesta</button>
+    </div>
+
+    <div class="rag-group">
+      <label class="rag-label" for="ragag14-maxiter">Máx. iteraciones:</label>
+      <select id="ragag14-maxiter">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+
+    <div class="rag-group">
+      <button type="button" id="ragag14-step" class="rag-btn-primary">▶ Paso siguiente</button>
+      <button type="button" id="ragag14-play">⏵ Reproducir</button>
+      <button type="button" id="ragag14-reset">↺ Reiniciar</button>
+      <button type="button" id="ragag14-linear-toggle" aria-pressed="false">Ver RAG lineal</button>
+    </div>
+  </div>
+
+  <div class="rag-metrics">
+    <div class="rag-metric-box">
+      <span class="rag-metric-lbl">Iteración de búsqueda</span>
+      <span class="rag-metric-val" id="ragag14-m-iter">0 / 3</span>
+      <span class="rag-metric-note">Ciclos recuperar → evaluar</span>
+    </div>
+    <div class="rag-metric-box">
+      <span class="rag-metric-lbl">Llamadas al modelo</span>
+      <span class="rag-metric-val" id="ragag14-m-calls">0</span>
+      <span class="rag-metric-note">Enrutado, evaluación, generación</span>
+    </div>
+    <div class="rag-metric-box">
+      <span class="rag-metric-lbl">Coste relativo estimado</span>
+      <span class="rag-metric-val" id="ragag14-m-cost">×0</span>
+      <span class="rag-metric-note">Coste relativo ilustrativo, no medido (RAG lineal = ×1)</span>
+    </div>
+  </div>
+
+  <div class="rag-diagram-wrap">
+    <svg viewBox="0 0 920 275" role="img" aria-label="Diagrama de flujo del RAG agéntico con bucle entre recuperación, evaluación y reformulación">
+      <defs>
+        <marker id="ragag14-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4cc9f0"></path>
+        </marker>
+        <marker id="ragag14-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b587c"></path>
+        </marker>
+        <marker id="ragag14-arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff9e4a"></path>
+        </marker>
+      </defs>
+
+      <!-- Aristas principales -->
+      <path id="ragag14-e-1-2" class="edge-path" d="M 110 65 L 138 65" marker-end="url(#ragag14-arr-muted)" />
+      <path id="ragag14-e-2-3" class="edge-path" d="M 262 65 L 290 65" marker-end="url(#ragag14-arr-muted)" />
+      <path id="ragag14-e-3-4" class="edge-path" d="M 412 65 L 440 65" marker-end="url(#ragag14-arr-muted)" />
+      <path id="ragag14-e-4-6" class="edge-path" d="M 568 65 L 596 65" marker-end="url(#ragag14-arr-muted)" />
+      <path id="ragag14-e-6-7" class="edge-path" d="M 702 65 L 730 65" marker-end="url(#ragag14-arr-muted)" />
+      <path id="ragag14-e-7-8" class="edge-path" d="M 794 95 L 794 155" marker-end="url(#ragag14-arr-muted)" />
+
+      <!-- Arista de abstención directa desde Evaluar (4 -> 8) -->
+      <path id="ragag14-e-4-8" class="edge-path" d="M 535 95 L 535 235 L 700 235 L 700 190 L 714 190" marker-end="url(#ragag14-arr-muted)" />
+      <text x="545" y="227" class="svg-sub">Límite agotado</text>
+
+      <!-- Bucle de retorno (4 -> 5 -> 3) -->
+      <path id="ragag14-e-4-5" class="edge-loop" d="M 495 95 L 495 165 L 490 165" marker-end="url(#ragag14-arr-warn)" />
+      <path id="ragag14-e-5-3" class="edge-loop" d="M 350 165 L 350 98" marker-end="url(#ragag14-arr-warn)" />
+      <text x="358" y="132" class="svg-warn">↻ Bucle: insuficiente</text>
+
+      <!-- Nodo 1: Pregunta -->
+      <g id="ragag14-n-1" transform="translate(12, 35)">
+        <rect class="node-rect" width="98" height="60" rx="8" />
+        <text x="49" y="25" text-anchor="middle" class="svg-txt">1. Pregunta</text>
+        <text x="49" y="43" text-anchor="middle" class="svg-sub">Entrada usuario</text>
+      </g>
+
+      <!-- Nodo 2: Planificar / Enrutar -->
+      <g id="ragag14-n-2" transform="translate(140, 35)">
+        <rect class="node-rect" width="122" height="60" rx="8" />
+        <text x="61" y="25" text-anchor="middle" class="svg-txt">2. Planificar</text>
+        <text x="61" y="43" text-anchor="middle" class="svg-sub">¿Fuente? ¿Buscar?</text>
+      </g>
+
+      <!-- Nodo 3: Recuperar -->
+      <g id="ragag14-n-3" transform="translate(292, 35)">
+        <rect class="node-rect" width="120" height="60" rx="8" />
+        <text x="60" y="25" text-anchor="middle" class="svg-txt">3. Recuperar</text>
+        <text x="60" y="43" text-anchor="middle" class="svg-sub">Índice / BD / Docs</text>
+      </g>
+
+      <!-- Nodo 4: Evaluar contexto -->
+      <g id="ragag14-n-4" transform="translate(442, 35)">
+        <rect class="node-rect" width="126" height="60" rx="8" />
+        <text x="63" y="25" text-anchor="middle" class="svg-txt">4. Evaluar</text>
+        <text x="63" y="43" text-anchor="middle" class="svg-sub">¿Suficiente?</text>
+      </g>
+
+      <!-- Nodo 5: Reformular (en el retorno del bucle) -->
+      <g id="ragag14-n-5" transform="translate(340, 140)">
+        <rect class="node-rect" width="150" height="56" rx="8" />
+        <text x="75" y="24" text-anchor="middle" class="svg-txt">5. Reformular</text>
+        <text x="75" y="42" text-anchor="middle" class="svg-sub">Nueva consulta/fuente</text>
+      </g>
+
+      <!-- Nodo 6: Generar -->
+      <g id="ragag14-n-6" transform="translate(598, 35)">
+        <rect class="node-rect" width="104" height="60" rx="8" />
+        <text x="52" y="25" text-anchor="middle" class="svg-txt">6. Generar</text>
+        <text x="52" y="43" text-anchor="middle" class="svg-sub">Borrador respuesta</text>
+      </g>
+
+      <!-- Nodo 7: Verificar fundamentación -->
+      <g id="ragag14-n-7" transform="translate(732, 35)">
+        <rect class="node-rect" width="124" height="60" rx="8" />
+        <text x="62" y="25" text-anchor="middle" class="svg-txt">7. Verificar</text>
+        <text x="62" y="43" text-anchor="middle" class="svg-sub">Fundamentación</text>
+      </g>
+
+      <!-- Nodo 8: Responder o abstenerse -->
+      <g id="ragag14-n-8" transform="translate(716, 158)">
+        <rect class="node-rect" width="156" height="62" rx="8" />
+        <text x="78" y="25" text-anchor="middle" class="svg-txt">8. Salida final</text>
+        <text x="78" y="43" text-anchor="middle" class="svg-sub">Responder / Abstener</text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="ragag14-panels-wrap" class="rag-panels">
+    <div class="rag-panel" aria-live="polite">
+      <div class="rag-panel-head">
+        <h4 class="rag-panel-title">Traza del RAG agéntico</h4>
+        <span class="rag-step-tag" id="ragag14-step-tag">Paso 0 · Listo</span>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Pregunta del usuario (ejemplo ilustrativo)</span>
+        <p class="rag-field-val" id="ragag14-p-question"></p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Decisión del agente en este paso</span>
+        <p class="rag-field-val" id="ragag14-p-decision"></p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Consulta y fuente activas</span>
+        <p class="rag-field-val" id="ragag14-p-query"></p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Contexto recuperado (fragmento ficticio)</span>
+        <p class="rag-field-val" id="ragag14-p-context"></p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Veredicto del evaluador / verificador</span>
+        <p class="rag-field-val" id="ragag14-p-verdict"></p>
+      </div>
+
+      <div class="rag-exit-bar">
+        <strong>Condiciones de parada del bucle:</strong> contexto suficiente (✓), límite máximo de iteraciones alcanzado, presupuesto de tokens/tiempo agotado o abstención explícita.
+      </div>
+    </div>
+
+    <div id="ragag14-linear-panel" class="rag-panel rag-hidden">
+      <div class="rag-panel-head">
+        <h4 class="rag-panel-title">Comparativa: RAG lineal (1 sola pasada)</h4>
+        <span class="rag-step-tag">Coste base: ×1</span>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Flujo fijo (sin control ni bucle)</span>
+        <p class="rag-field-val">1. Pregunta → 2. Recuperación única (top-k literal) → 3. Generación directa.</p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Consulta literal enviada al índice</span>
+        <p class="rag-field-val" id="ragag14-lin-query"></p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Contexto recuperado en única pasada</span>
+        <p class="rag-field-val" id="ragag14-lin-context"></p>
+      </div>
+
+      <div class="rag-field">
+        <span class="rag-field-lbl">Resultado del RAG lineal</span>
+        <p class="rag-field-val" id="ragag14-lin-result"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rag-compare-grid">
+    <div class="rag-guide-box">
+      <h4 class="rag-guide-title use-ok">✓ Cuándo usar RAG agéntico con bucle</h4>
+      <ul class="rag-list">
+        <li><strong>Preguntas multi-salto:</strong> la respuesta exige cruzar dos documentos o resolver un término intermedio antes de buscar el dato final.</li>
+        <li><strong>Consultas ambiguas o con jerga interna:</strong> hace falta reescribir acrónimos o ampliar términos si la primera búsqueda devuelve ruido.</li>
+        <li><strong>Múltiples fuentes heterogéneas:</strong> wikis, catálogos de tablas, tickets o SQL requieren enrutamiento dinámico.</li>
+        <li><strong>Alto coste del error:</strong> conviene verificar fundamentación y permitir la abstención antes de responder sin respaldo.</li>
+      </ul>
+    </div>
+    <div class="rag-guide-box">
+      <h4 class="rag-guide-title use-no">✗ Cuándo NO usarlo (preferir RAG lineal)</h4>
+      <ul class="rag-list">
+        <li><strong>Latencia crítica:</strong> interfaces interactivas donde cada llamada extra al modelo degrada la experiencia de usuario.</li>
+        <li><strong>Preguntas directas y factuales:</strong> consultas de un solo salto sobre documentación bien estructurada.</li>
+        <li><strong>Corpus pequeño y homogéneo:</strong> si una única recuperación con buena reordenación ya cubre el contexto necesario.</li>
+        <li><strong>Presupuesto acotado sin control estricto:</strong> sin límites duros de iteración y tokens existe riesgo de deriva semántica y sobrecoste.</li>
+      </ul>
+    </div>
+  </div>
+
+  

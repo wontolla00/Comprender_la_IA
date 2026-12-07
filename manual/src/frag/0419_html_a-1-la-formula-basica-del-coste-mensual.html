@@ -1,0 +1,71 @@
+<h2>A.1 La fórmula básica del coste mensual</h2>
+<div id="w-costes" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(16,185,129,.08),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">💰 Calculadora de coste mensual — RAG / Agente / Fine-tuning</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 20px;font-style:italic;">Ajusta los parámetros de tu sistema. Los costes son orientativos (2026); verifica precios actuales en el proveedor.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+<div style="display:flex;flex-direction:column;gap:14px;">
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="font-size:.8rem;font-weight:700;color:#34d399;margin-bottom:10px;">① Arquitectura</div>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="arc" onchange="calcUpdate()" style="accent-color:#34d399;" type="radio" value="rag"/> <span>RAG estándar</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="arc" onchange="calcUpdate()" style="accent-color:#34d399;" type="radio" value="agente"/> <span>Agente (5 pasos medios)</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="arc" onchange="calcUpdate()" style="accent-color:#34d399;" type="radio" value="ft"/> <span>Fine-tuned (inferencia)</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="arc" onchange="calcUpdate()" style="accent-color:#34d399;" type="radio" value="ctx"/> <span>Contexto largo (&gt;64K tokens)</span></label>
+</div>
+</div>
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="font-size:.8rem;font-weight:700;color:#60a5fa;margin-bottom:10px;">② Modelo base</div>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="frontier"/> <span>Equilibrio (Sonnet 5.5, GPT-6.1 Sol, Gemini 4 Argon) — $2 in / $10 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="mid"/> <span>Volumen (Haiku 5.5, GPT-6 Luna) — $0.10 in / $0.50 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.1, GPT-6 Astra) — $10 in / $50 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="local"/> <span>Open-weight self-hosted — ~$0.8/Mtok (estimación del autor, no verificada)</span></label>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;">
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+<span style="font-size:.8rem;font-weight:700;color:#fbbf24;">③ Consultas / día</span>
+<span id="qd-val" style="font-weight:700;color:#fbbf24;font-size:.95rem;">1.000</span>
+</div>
+<input id="qd-slider" max="8" min="0" oninput="calcUpdate()" step="1" style="width:100%;height:5px;border-radius:3px;appearance:none;background:linear-gradient(to right,#fbbf24,#f59e0b);cursor:pointer;outline:none;" type="range" value="3"/>
+<div style="display:flex;justify-content:space-between;font-size:.65rem;color:rgba(255,255,255,.4);margin-top:4px;">
+<span>100</span><span>10k</span><span>100k</span><span>1M</span>
+</div>
+</div>
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+<span style="font-size:.8rem;font-weight:700;color:#a78bfa;">④ Tokens de contexto por consulta</span>
+<span id="tok-val" style="font-weight:700;color:#a78bfa;font-size:.95rem;">2.000</span>
+</div>
+<input id="tok-slider" max="7" min="0" oninput="calcUpdate()" step="1" style="width:100%;height:5px;border-radius:3px;appearance:none;background:linear-gradient(to right,#a78bfa,#7c3aed);cursor:pointer;outline:none;" type="range" value="2"/>
+<div style="display:flex;justify-content:space-between;font-size:.65rem;color:rgba(255,255,255,.4);margin-top:4px;">
+<span>500</span><span>2K</span><span>8K</span><span>64K</span><span>200K</span>
+</div>
+</div>
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+<span style="font-size:.8rem;font-weight:700;color:#f87171;">⑤ Tokens de salida por consulta</span>
+<span id="out-val" style="font-weight:700;color:#f87171;font-size:.95rem;">500</span>
+</div>
+<input id="out-slider" max="5" min="0" oninput="calcUpdate()" step="1" style="width:100%;height:5px;border-radius:3px;appearance:none;background:linear-gradient(to right,#f87171,#dc2626);cursor:pointer;outline:none;" type="range" value="2"/>
+<div style="display:flex;justify-content:space-between;font-size:.65rem;color:rgba(255,255,255,.4);margin-top:4px;">
+<span>100</span><span>500</span><span>1K</span><span>4K</span>
+</div>
+</div>
+</div>
+</div>
+<div id="calc-result-cost" style="background:rgba(16,185,129,.08);border:1px solid rgba(52,211,153,.3);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;">
+<div><div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;">Coste / día</div><div id="c-dia" style="font-size:1.4rem;font-weight:700;color:#34d399;">—</div></div>
+<div><div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;">Coste / mes</div><div id="c-mes" style="font-size:1.4rem;font-weight:700;color:#34d399;">—</div></div>
+<div><div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;">Coste / año</div><div id="c-anio" style="font-size:1.4rem;font-weight:700;color:#34d399;">—</div></div>
+</div>
+<div id="calc-desglose" style="margin-top:14px;font-size:.76rem;color:rgba(255,255,255,.7);line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:12px;"></div>
+<div id="calc-aviso" style="margin-top:10px;font-size:.73rem;color:rgba(251,191,36,.8);font-style:italic;"></div>
+</div>
+</div>
+</div>
