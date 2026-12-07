@@ -36,12 +36,15 @@ for n, t in todos.items():
             # un id que no existe en ningún sitio ya fallaba en v189: solo cuenta si existe en otro archivo
             if any(frag in s for k, s in ids_por.items() if k != dest): err.append("enlace a archivo equivocado en %s: %s" % (n, h))
 # 2 · conservación del texto
-tx = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+INLINE = r"(?:a|strong|em|b|i|span|code|u|mark|sup|sub)"
+tx = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"</?%s\b[^>]*>" % INLINE, "", re.sub(r"<(?!/?%s\b)[^>]+>" % INLINE, " ", s)))).strip()
 def unidades(t):
     t = re.sub(r"<(script|style)\b.*?</\1>", "", t, flags=re.S)
     return [tx(m) for m in re.findall(r"<(?:p|li|td|th|h[1-6]|strong|summary|figcaption|button|label|option|span)\b[^>]*>(.*?)</(?:p|li|td|th|h[1-6]|strong|summary|figcaption|button|label|option|span)>", t, re.S) if len(tx(m)) > 25]
 union = tx(idx + " ".join(paginas.values()))
-EDITADOS = ("El AI Act europeo (en vigor desde agosto 2024;", "Lección de diseño:", "Lo que un agente escribe —la respuesta a un correo", "Actualización (agosto 2026): el Digital Omnibus cambia el calendario")
+EDITADOS = ("El AI Act europeo (en vigor desde agosto 2024;", "Lección de diseño:", "Lo que un agente escribe —la respuesta a un correo", "Actualización (agosto 2026): el Digital Omnibus cambia el calendario",
+            # cabecera del Cap. 16 (decisión del autor, 07/12/2026): título, subtítulo y etiquetas que describían el capítulo antiguo
+            "· señalización normativa actualizada", "Cap. 16 — AI Act en la práctica", "Con el sistema técnicamente maduro, el Cap. 16 cubre", "Qué te obliga a hacer la regulación, cuándo")
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
