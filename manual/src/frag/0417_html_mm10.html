@@ -1,31 +1,4 @@
-<h2 id="mm10" data-nivel="profundidad">22.10 Physical AI: cuando el modelo multimodal actúa en el mundo físico <span class="level-tag level-avanzado">Avanzado · Contexto</span></h2>
-<div class="callout">
-<strong>🧵 Por qué esto es una extensión de 22.2, no un tema aparte</strong>
-    Los modelos visión-lenguaje del 22.2 (GPT-4V, Gemini) terminan en texto: describen una imagen o razonan sobre ella, pero no actúan. Los modelos Visión-Lenguaje-Acción (VLA) toman el mismo encoder visual y la misma capa de razonamiento del lenguaje y añaden una tercera modalidad de salida — acción motora — entrenada junto con las otras dos. Es la misma arquitectura de proyección a espacio compartido del 22.1, con un tercer espacio: el de trayectorias de actuador.
-  </div>
-<h3 id="s22101">22.10.1 De VLM a VLA — qué cambia</h3>
-<p>Un VLA recibe la misma entrada que un VLM (imagen + instrucción en lenguaje natural) y produce, en lugar de texto, una secuencia de acciones — típicamente posiciones objetivo de articulaciones o del extremo de un brazo robótico, a una frecuencia de control de decenas a cientos de Hz. Dos ejemplos representativos del estado del arte en 2026:</p>
-<table>
-<thead><tr><th scope="col">Modelo</th><th scope="col">Origen</th><th scope="col">Enfoque</th><th scope="col">Dato relevante</th></tr></thead>
-<tbody>
-<tr><td>NVIDIA GR00T N1.7 (actualización de la familia GR00T N1, abierta en 2025)</td><td>NVIDIA</td><td>Modelo VLA generalista para robots humanoides, con un razonador de sistema lento y un controlador de acción rápido (arquitectura dual-system, análoga a "pensar despacio / actuar rápido")</td><td>Entrenado con datos reales, simulados y vídeo egocéntrico humano; pensado como base reutilizable entre distintas plataformas robóticas</td></tr>
-<tr><td>Gemini Robotics-ER 1.6</td><td>Google DeepMind</td><td>Modelo de "razonamiento embebido" (Embodied Reasoning) que conecta percepción y planificación espacial con llamadas a acciones de bajo nivel</td><td>Pensado para orquestar tareas robóticas de varios pasos delegando la ejecución motora fina a un controlador especializado</td></tr>
-</tbody>
-</table>
-<div class="callout-normativo">
-<strong>⚠️ Verifica antes de citar cifras de robótica</strong><br/>
-    Esta es un área que evoluciona más rápido que cualquier otra sección de este manual — nuevas versiones de estos modelos y nuevos competidores aparecen cada pocos meses. Verifica siempre la ficha técnica vigente del modelo (arquitectura exacta, frecuencia de control, datos de entrenamiento) antes de tomar decisiones de arquitectura, y no asumas que las cifras aquí descritas siguen siendo las más recientes en el momento en que lees esto.
-  </div>
-<h3 id="s22102">22.10.2 Action chunking — por qué no se genera una acción por token</h3>
-<p>La diferencia de ingeniería más relevante frente a un LLM de texto es la unidad de generación. Un LLM genera un token y lo vuelve a meter en el contexto. Un VLA que hiciera lo mismo con acciones —generar una posición articular, ejecutarla, observar, repetir— sería demasiado lento para control físico en tiempo real y demasiado sensible a errores de percepción acumulados turno a turno.</p>
-<p>La solución estándar es el <strong>action chunking</strong>: el modelo predice un bloque de varias decenas de pasos de acción futura en una sola pasada (en lugar de un paso), y el controlador de bajo nivel los ejecuta a la frecuencia de control del hardware mientras el modelo de razonamiento ya está calculando el siguiente bloque. Esto desacopla la frecuencia de inferencia del modelo grande (lenta, cara) de la frecuencia de control del actuador (rápida, barata), de forma análoga a cómo este manual separa la capa LLM de la capa de retrieval en una arquitectura RAG: cada componente trabaja a su propia cadencia.</p>
-<div class="warning">
-<strong>⚠️ El error que no es alucinación textual, es alucinación motora</strong>
-    En un sistema de texto, una alucinación produce una frase incorrecta — corregible en el siguiente turno. En un VLA, una predicción de acción incorrecta puede mover un brazo robótico contra un obstáculo o una persona antes de que exista oportunidad de corrección. Esto es la entropía acumulada del 10.3 trasladada al dominio físico, pero con una asimetría de coste: el "siguiente turno" no borra el daño. Cualquier despliegue de Physical AI en un entorno con personas requiere capas de seguridad física (límites de fuerza, paradas de emergencia, supervisión humana) que son independientes — y anteriores — a la calidad del modelo. Por la misma asimetría, las ocho salidas reactivas del §10.4b no bastan aquí: un ciclo de control con plazo duro necesita además la admisión proactiva del §10.4c, que rechaza un paso antes de arrancarlo en vez de cortarlo después de haber empezado.
-  </div>
-<h3 id="s22103">22.10.3 Por qué este manual lo trata como extensión y no como capítulo propio</h3>
-<p>Physical AI no introduce un paradigma de aprendizaje distinto: usa el mismo transformer, el mismo preentrenamiento contrastivo tipo CLIP del 22.2.1 y, en muchos casos, el mismo backbone de lenguaje que ya conoces. Lo que cambia es la cabeza de salida y los datos de entrenamiento (vídeo egocéntrico, trayectorias de teleoperación, simulación física). Para quien trabaja en sistemas de software (el público principal de este manual), Physical AI es relevante sobre todo como contexto de hacia dónde se extiende la misma pila tecnológica — no como una competencia nueva que haya que adquirir, salvo que el trabajo concreto sea robótica.</p>
-</details>
+<p class="vida-enlace"><em>Material volátil: <a href="#mm10">§22.10 (Physical AI: cuando el modelo multimodal actúa en el mundo físico)</a>, en volatil/modelos-multimodales.</em></p>
 <hr class="sep"/>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>

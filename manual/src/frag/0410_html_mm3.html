@@ -1,40 +1,5 @@
 <h2 id="mm3">22.3 Audio: Whisper (STT) y TTS en producción</h2>
-<h3 id="s2231">22.3.1 Whisper — Reconocimiento de voz robusto y open source<span class="version-badge">2025-11</span></h3>
-<p><strong>Whisper</strong> (OpenAI, 2022, MIT license) es un modelo de reconocimiento automático de voz (ASR / Speech-to-Text) entrenado sobre 680.000 horas de audio multilingüe de Internet. Su arquitectura es un Transformer encoder-decoder: el encoder convierte el espectrograma de audio en una representación densa, y el decoder genera la transcripción token a token.</p>
-<p>Whisper se puede ejecutar <strong>completamente en local</strong> mediante la librería Python oficial o a través de Faster-Whisper (implementación CTranslate2, licencia MIT, que según su README llega a ser hasta 4× más rápida con la misma precisión y menos memoria). Los modelos van de <code>tiny</code> (39 M parámetros, ~1× tiempo real) a <code>large-v3</code> (1.5 B parámetros, ~10× mejor calidad pero 8–10× más lento).</p>
-<table>
-<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">WER (en-US)</th><th scope="col">Velocidad RTF</th><th scope="col">VRAM</th></tr></thead>
-<tbody>
-<tr><td>whisper-tiny</td><td>39 M</td><td>~12%</td><td>~32× RT</td><td>1 GB</td></tr>
-<tr><td>whisper-base</td><td>74 M</td><td>~9%</td><td>~16× RT</td><td>1 GB</td></tr>
-<tr><td>whisper-small</td><td>244 M</td><td>~6%</td><td>~6× RT</td><td>2 GB</td></tr>
-<tr><td>whisper-medium</td><td>769 M</td><td>~4.2%</td><td>~2× RT</td><td>5 GB</td></tr>
-<tr><td>whisper-large-v3</td><td>1.5 B</td><td>~2.7%</td><td>~1× RT</td><td>10 GB</td></tr>
-</tbody>
-</table>
-<p class="nota"><strong>🔎 Matiz (2026-10)</strong> Los WER y velocidades de la tabla son órdenes de magnitud heredados de versiones anteriores del manual, sin dataset ni hardware de referencia: dependen mucho del idioma y del audio. Mide el WER con tus grabaciones. Hay APIs de transcripción más recientes (p. ej. gpt-transcribe de OpenAI, Scribe v2 de ElevenLabs, Nova-3 de Deepgram) que pueden superar a Whisper en tu caso; compáralas sobre tus datos.</p>
-<div class="callout">
-<strong>💡 Faster-Whisper para producción</strong>
-    La implementación oficial de Whisper en PyTorch es ineficiente para producción. <code>faster-whisper</code> (github.com/SYSTRAN/faster-whisper) usa CTranslate2 para inferencia 4× más rápida con la mitad de VRAM. Para transcripción en tiempo real con latencia &lt;2 s, combina <code>faster-whisper-small</code> con un buffer de audio de 5–10 s y VAD (detección de actividad de voz) para segmentar el audio.
-  </div>
-<h3 id="s2232">22.3.2 Text-to-Speech (TTS) en producción</h3>
-<p>El ecosistema TTS ha evolucionado drásticamente: los modelos actuales producen voz indistinguible de la humana en muchos casos. Las arquitecturas dominantes son:</p>
-<ul>
-<li><strong>VITS / VITS2</strong> — modelos end-to-end de texto a audio de baja latencia. Open source, muy eficientes.</li>
-<li><strong>YourTTS / Coqui TTS</strong> — clonación de voz con pocos segundos de muestra. Ojo con la licencia: la ficha de XTTS-v2 indica la «Coqui Public Model License», que no es una licencia de software libre estándar; revisa su texto antes de un uso comercial.</li>
-<li><strong>OpenAI TTS API</strong> — 2 modelos (tts-1/tts-1-hd): $15/M caracteres (tts-1) y $30/M (tts-1-hd) según las páginas de modelo de OpenAI (23/10/2026). ElevenLabs cobra $40/M caracteres (Flash/Turbo) y $80/M (Multilingual v2 y v3) según su página de precios de API (23/10/2026). Deepgram Aura-2 a $30/M procede de una comparativa secundaria (infro.io, 20/10/2026) y no está contrastado. OpenAI ofrece además gpt-4o-mini-tts facturado por tokens.</li>
-<li><strong>ElevenLabs</strong> — calidad estado del arte, clonación vocal en segundos, latencia de streaming de orden de cientos de ms (cifra no verificada).</li>
-<li><strong>Kokoro-82M</strong> (2024, Apache 2.0 según su ficha de Hugging Face) — modelo TTS de pesos abiertos con 82 M parámetros, muy ligero; la ficha no da requisitos de CPU, mídelo en tu hardware.</li>
-</ul>
-<table>
-<thead><tr><th scope="col">Requisito</th><th scope="col">Elección recomendada</th><th scope="col">Por qué</th></tr></thead>
-<tbody>
-<tr><td>Máxima calidad, latencia no crítica</td><td>ElevenLabs API</td><td>Mejor MOS score del mercado, clonación vocal</td></tr>
-<tr><td>Buena calidad, low-latency (&lt;300 ms)</td><td>OpenAI TTS tts-1-hd</td><td>Infraestructura fiable, streaming nativo</td></tr>
-<tr><td>100% local, sin costes API</td><td>Kokoro-82M (o XTTS-v2 si su licencia CPML te lo permite)</td><td>Kokoro: Apache 2.0 y ligero; la licencia de XTTS-v2 es distinta y hay que revisarla</td></tr>
-<tr><td>Embedido en dispositivo (IoT, edge)</td><td>piper-tts</td><td>~50 MB, ejecuta en Raspberry Pi 4</td></tr>
-</tbody>
-</table>
+<p class="vida-enlace"><em>Whisper, los modelos TTS, sus tablas de WER y los precios de los proveedores caducan rápido y viven en <a href="#mm3-detalle">volatil/modelos-multimodales</a>. Lo que sigue es la lección que no caduca.</em></p>
 <div class="leccion-real">
 <div class="lr-header">🔴 Lección del mundo real</div>
 <div class="lr-title">TTS en producción: el problema de la latencia percibida</div>

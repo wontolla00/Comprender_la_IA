@@ -4,7 +4,10 @@ Compara estilos calculados de cada unidad movida (h2 + hermanos hasta el siguien
 La v189 se pasa a modo 'completo' pulsando su botón; la página volátil usa el modo guardado. Se espera 900 ms tras activar 'dark' (base.css anima el color)."""
 import asyncio, sys
 from playwright.async_api import async_playwright
-tema, ids = sys.argv[1], sys.argv[2].split(","); widget = sys.argv[3] if len(sys.argv) > 3 else None
+tema = sys.argv[1]; EXP = {}
+for _x in sys.argv[2].split(","):
+    _i, _, _d = _x.partition(":"); EXP[_i] = int(_d) if _d else 0   # «id:delta» = diferencia de nodos esperada (nuevo − original), declarada
+ids = list(EXP); widget = sys.argv[3] if len(sys.argv) > 3 else None
 JS = """(id)=>{const h=document.getElementById(id); if(!h) return null; const props=['color','backgroundColor','fontSize','fontWeight','marginTop','marginBottom','paddingTop','paddingLeft','borderLeftWidth','borderRadius','lineHeight','display','width'];
  const out=[]; let n=h; while(n){ if(n!==h && (/^H[12]$/.test(n.tagName)||n.classList.contains('chapter-header'))) break;
   for(const x of [n,...n.querySelectorAll('*')]){ if(['STYLE','LINK','SCRIPT'].includes(x.tagName)) continue; if(x.closest('.vida-sello')||x.classList.contains('vida-sello')) continue; if(x.tagName==='A'&&/^←/.test(x.textContent.trim())) continue; if(x.tagName==='P'&&/^←/.test(x.textContent.trim())&&x.querySelector('a')&&x.textContent.trim().length<40) continue;
@@ -27,7 +30,7 @@ async def main():
                 a, c = await o.evaluate(JS, i), await n.evaluate(JS, i)
                 if a is None or c is None: print(tc, i, "FALTA", a is None, c is None); mal += 1; continue
                 d = [k for k, (x, y) in enumerate(zip(a, c)) if x != y]
-                if d or len(a) != len(c): print(tc, i, "nodos", len(a), len(c), "difs", len(d), (a[d[0]], c[d[0]]) if d else ""); mal += 1
+                if d or len(c) - len(a) != EXP[i]: print(tc, i, "nodos", len(a), len(c), "difs", len(d), (a[d[0]], c[d[0]]) if d else ""); mal += 1
                 d_tot += len(a)
             print(tc, "unidades", len(ids), "nodos comparados", d_tot, "| errores JS página volátil:", e2); mal += len(e2)
             if tc == "claro" and widget:
