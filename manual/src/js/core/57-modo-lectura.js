@@ -21,7 +21,7 @@
 
   function crearBloque(h){
     var nodos = [], n = h.nextElementSibling;
-    while (n && !/^H[12]$/.test(n.tagName) && !n.classList.contains('chapter-header')){
+    while (n && !/^H[12]$/.test(n.tagName) && !n.classList.contains('chapter-header') && !n.classList.contains('resultado-final')){   // el «Resultado de este capítulo» cierra el bloque: no es profundización (F6)
       nodos.push(n); n = n.nextElementSibling;
     }
     if (!nodos.length) return null;

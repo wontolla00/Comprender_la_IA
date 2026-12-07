@@ -6,7 +6,8 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - **Un solo defecto, una sola regla** al final de `manual/src/css/base.css`: los enlaces sin clase salían en el azul por defecto del navegador sobre fondo oscuro. Afectaba al enlace «← Comprender la IA» de las páginas volátiles, a «Rabanser, Kapoor et al.» (13.16) y a «§13.11» (callout de 13.16). Contraste medido en oscuro: 8,07:1 en los tres. En claro no cambia nada (9,4 / 9,4 / 7,7).
 - **Sin cambios de texto.** Solo CSS; baseline regenerado y nueve tests en verde.
-- **Pendiente de F6:** la lista de comprobación visual en navegador (`manual/informes/f6-pendientes.md`).
+- **Comprobación visual en navegador (07/12/2026)**, claro y oscuro, páginas volátiles y cajas movidas: sin errores de JavaScript, sin desbordamiento horizontal, sin enlaces internos rotos en las 6 páginas volátiles; avisos del núcleo, cajas «Resultado» enlazadas (Caps. 2, 13, 21, 22 y A.3) y barra superior legibles. Los únicos errores de consola son las fuentes de Google (sin red en el entorno de prueba).
+- **Regresión hallada y corregida: el «Resultado de este capítulo» del Cap. 13 quedaba oculto en modo núcleo.** En v189 se veía solo porque el recuadro erróneo de 13.14.6–13.16 lo mantenía dentro de otro bloque; al arreglar el marcado quedó a continuación de una sección de profundización y el modo núcleo lo ocultaba con ella. Corrección en `js/core/57-modo-lectura.js`: un `.resultado-final` cierra el bloque ocultable. **Efecto secundario, ya presente en v189:** el «Resultado» del Cap. 4 también estaba oculto en modo núcleo y ahora se ve. Comprobado: con la regla, ninguna caja «Resultado» queda oculta (antes, 5 en v189 y 3 tras F5).
 
 ## Refactor sistema · F5 (parte 2, revisión de redacción del autor, 07/12/2026)
 

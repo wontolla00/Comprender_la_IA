@@ -12,3 +12,6 @@ Lista de comprobación visual de ese arreglo: topbar de las páginas volátiles,
 ## Resuelto: contraste en oscuro (07/12/2026)
 Causa única: enlaces sin clase con el azul por defecto del navegador (#0000ee, ≈1,6:1 sobre #1e293b). Corrección: `:where(body.dark) a:where(:not([class]))` en #8ec5ff (visitado #c4b5fd), más `body.dark .topbar-title a`. Especificidad de `a`, así que cualquier regla propia del manual sigue ganando.
 Medido con Chromium (color calculado y fondo del ancestro): oscuro 8,07:1 en los tres enlaces (topbar, Rabanser, §13.11). Claro, sin cambios: 9,4 / 9,4 / 7,7. En claro el «§13.11» cumple contraste; si se ve flojo es por tamaño o subrayado, no por color.
+
+## Comprobación visual (07/12/2026)
+Hecha: ver CHANGELOG (F6). Queda sin comprobar: móvil (≤768 px), impresión y las 5 pruebas con `onclick` roto, que no son de F5.
