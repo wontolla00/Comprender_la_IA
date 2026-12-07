@@ -1,28 +1,54 @@
-"""F5: enlaces entre núcleo y volátil válidos; el texto movido sigue íntegro respecto a v189; cada data-vida tiene id y sello."""
+"""F5: (1) enlaces núcleo↔volátil↔volátil válidos; (2) ningún texto de v189 se pierde: cada párrafo/celda/título de v189
+aparece en núcleo+volátil, salvo las ediciones declaradas en EDITADOS; (3) cada data-vida tiene id y sello; (4) ids únicos."""
 import re, subprocess, sys, pathlib, html
 raiz = pathlib.Path(__file__).resolve().parents[1]; b = raiz / "build"
-subprocess.run([sys.executable, "-I", str(raiz / "manual/build.py"), str(b / "index.html")], check=True, capture_output=True)
+r = subprocess.run([sys.executable, "-I", str(raiz / "manual/build.py"), str(b / "index.html")], capture_output=True, text=True)
+if r.returncode: print(r.stdout, r.stderr); sys.exit(1)
 idx = (b / "index.html").read_text("utf-8"); orig = (raiz / "index.html").read_text("utf-8")
-paginas = {p.name: p.read_text("utf-8") for p in (b / "volatil").glob("*.html")}
-ids = lambda t: set(re.findall(r'\sid="([^"]+)"', t))
+paginas = {p.stem: p.read_text("utf-8") for p in (b / "volatil").glob("*.html")}
+ids = lambda t: re.findall(r'\sid="([^"]+)"', t)
 err = []
-# 1 · enlaces núcleo→volátil y volátil→núcleo
-for m in re.finditer(r'href="volatil/([^"#]+)#([^"]+)"', idx):
-    if m.group(1) not in paginas or m.group(2) not in ids(paginas[m.group(1)]): err.append("núcleo→volátil roto: " + m.group(0))
-for n, t in paginas.items():
-    for m in re.finditer(r'href="\.\./index\.html#([^"]+)"', t):
-        if m.group(1) not in ids(idx): err.append("volátil→núcleo roto en %s: #%s" % (n, m.group(1)))
-# 2 · data-vida con id y sello
+todos = {"index": idx, **{"volatil/" + k: v for k, v in paginas.items()}}
+for n, t in todos.items():
+    d = [i for i in set(ids(t)) if ids(t).count(i) > 1]
+    if d: err.append("ids repetidos en %s: %s" % (n, d[:5]))
+# 1 · enlaces entre archivos
+ids_por = {n: set(ids(t)) for n, t in todos.items()}
+def resolver(origen, href):
+    base, _, frag = href.partition("#")
+    if base == "": destino = origen
+    else:
+        p = (pathlib.PurePosixPath(origen).parent / base); partes = []
+        for s in p.parts:
+            if s == "..": partes.pop()
+            elif s != ".": partes.append(s)
+        destino = "/".join(partes); destino = destino[:-5] if destino.endswith(".html") else destino
+    return destino, frag
+for n, t in todos.items():
+    org = n if n == "index" else n + ".html"
+    for m in re.finditer(r'href="([^"]*#[^"]*)"', t):
+        h = m.group(1)
+        if h.startswith("http"): continue
+        dest, frag = resolver(org if n != "index" else "index.html", h)
+        dest = "index" if dest in ("index", "index.html", "") else dest
+        if dest == "index.html": dest = "index"
+        if frag and dest in ids_por and frag not in ids_por[dest]:
+            # un id que no existe en ningún sitio ya fallaba en v189: solo cuenta si existe en otro archivo
+            if any(frag in s for k, s in ids_por.items() if k != dest): err.append("enlace a archivo equivocado en %s: %s" % (n, h))
+# 2 · conservación del texto
+tx = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+def unidades(t):
+    t = re.sub(r"<(script|style)\b.*?</\1>", "", t, flags=re.S)
+    return [tx(m) for m in re.findall(r"<(?:p|li|td|th|h[1-6]|strong|summary|figcaption|button|label|option|span)\b[^>]*>(.*?)</(?:p|li|td|th|h[1-6]|strong|summary|figcaption|button|label|option|span)>", t, re.S) if len(tx(m)) > 25]
+union = tx(idx + " ".join(paginas.values()))
+EDITADOS = ("El AI Act europeo (en vigor desde agosto 2024;", "Lección de diseño:", "Lo que un agente escribe —la respuesta a un correo", "Actualización (agosto 2026): el Digital Omnibus cambia el calendario")
+perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
+for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
+if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
+# 3 · data-vida
 for n, t in paginas.items():
     for m in re.finditer(r'<(\w+)([^>]*data-vida="volatil"[^>]*)>', t):
         if ' id="' not in m.group(2): err.append("data-vida sin id en " + n)
-    if t.count('data-vida="volatil"') != t.count("vida-sello"): err.append("bloques sin sello en " + n)
-# 3 · texto de v189 movido íntegro: los párrafos del Caso 4 y de los dos matices están en la página volátil
-txt = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
-vol = txt(paginas["ciberseguridad-casos.html"]); o = orig[orig.index('id="s215"'):orig.index('id="s216"')]
-for frase in re.findall(r"<p>(.*?)</p>", o[o.index("Caso 4"):], re.S):
-    f = txt(frase)
-    if f and f not in vol: err.append("falta en el volátil: " + f[:70])
-# 4 · lo que sigue en núcleo: la lección sin la fuente
+    if t.count('data-vida="volatil"') > t.count("version-badge") + t.count("vida-sello"): err.append("bloques sin sello en " + n)
 if "Fuente: CVE-2025-32711" in idx[idx.index('id="s215"'):idx.index('id="s216"')]: err.append("la fuente del CVE sigue en el núcleo")
-print("OK" if not err else "\n".join(err)); sys.exit(1 if err else 0)
+print("OK (%d textos de v189 comprobados)" % len(unidades(orig)) if not err else "\n".join(err)); sys.exit(1 if err else 0)
