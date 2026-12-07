@@ -2,6 +2,20 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, revisión de redacción del autor, 07/12/2026)
+
+Cambios de redacción pedidos por el autor al leer los textos nuevos:
+
+- **§22.3 (remisión):** «Lo que sigue es la lección que no caduca» → «Lo que sigue es el pipeline y sus fallos, que cambian más despacio.»
+- **§4.5 (remisión):** «Calendario vigente del AI Act…» → «Calendario del AI Act…» (la página volátil dice «revisión pendiente»).
+- **Cap. 16 (puente):** «porque caduca más rápido que el resto del manual» → «porque caduca rápido.»
+- **Rótulos `<h2>` de continuación unificados** como «N.N (continuación) Título»: 4.5 pasa de «…(continuación)» al final a «4.5 (continuación) El AI Act y lo que implica para ti»; 22.3 recupera su título original («Audio: Whisper (STT) y TTS en producción») en lugar de la descripción que se había escrito; 9.1 recupera el guion «—» del título original del recuadro. 8.8 ya era el título original (`<strong>`, sin emoji).
+- **Cap. 15:** el enlace «changelog del manual» apunta al `CHANGELOG.md` del repositorio en GitHub. **Pendiente del autor:** comprobar que el repositorio es público; si no, ajustar la referencia.
+- **Meta del Cap. 16:** 18 min = 50 min declarados × (2.262 palabras del núcleo ÷ 6.115 de v189), la misma fórmula que el resto de capítulos (ritmo implícito ≈ 122 palabras/min; los capítulos van de 28 a 407). No es comparable con 200 ppm.
+- **Build:** la etiqueta «⚡ Alta caducidad» del índice ignora el texto de los párrafos `vida-enlace` (una remisión que dice «caduca rápido» no es un sello). Mismo criterio en `tests/test_cifras.py`.
+- **Prueba nueva `tests/test_remisiones.py`:** las 33 remisiones resuelven a id y página reales, el «§N» citado es el número del título de destino, EchoLeak, «la inyección que se copia» y la guía de la AEPD existen en `volatil/ciberseguridad-casos`, los «← volver a §N» resuelven y los rótulos tienen un único formato.
+- **Texto añadido:** ninguno nuevo; solo cambia la redacción de los ya listados.
+
 ## Refactor sistema · F5 (parte 2, cierre: caja del Apéndice A, avisos y lista única de texto nuevo) — 7 diciembre 2026
 
 - **Aviso del Cap. 9 (decisión del autor):** se quita la frase «El marco conceptual de este capítulo es estable» (era un juicio nuevo, no una descripción de lo movido) y se nombra el recuadro de ARC-AGI-3 de 9.1, que también está en `volatil/modelos`. **D.3:** aprobado tal cual. Nota: «antes de diciembre 2026» ya ha pasado; el aviso lo cubre al decir que las fechas no se han revisado.

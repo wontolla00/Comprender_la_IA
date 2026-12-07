@@ -23,7 +23,8 @@ pend = set(json.loads((raiz / "manual/src/caducidad-pendiente.json").read_text("
 for i in re.findall(r'<div class="toc-item"[^>]*><a href="#((?:cap\d+|apendice-[\w-]+))">', toc):
     reg = re.search(r'<div class="chapter-header[^>]*id="%s".*?(?=<div class="chapter-header|\Z)' % i, idx, re.S)
     if not reg: continue
-    tiene = bool(re.search(r"caduca r[aá]pido", reg.group(0))); item = re.search(r'<a href="#%s">.*?(?=</div>)' % i, toc, re.S).group(0)
+    tiene = bool(re.search(r"caduca r[aá]pido", re.sub(r'<p class="vida-enlace">.*?</p>', "", reg.group(0), flags=re.S)))  # las remisiones no son sellos
+    item = re.search(r'<a href="#%s">.*?(?=</div>)' % i, toc, re.S).group(0)
     hay = "Alta caducidad" in item
     if tiene != hay and not (hay and i in pend): err.append("etiqueta de caducidad desincronizada en #%s (sello: %s, etiqueta: %s)" % (i, tiene, hay))
 print("OK" if not err else "\n".join(err)); sys.exit(1 if err else 0)

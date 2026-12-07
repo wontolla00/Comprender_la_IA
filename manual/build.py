@@ -98,7 +98,7 @@ def toc_etiquetas(txt):
     def f(m):
         i = m.group(2); reg = _region(txt, i)
         if reg is None: return m.group(0)
-        tiene = bool(re.search(r"caduca r[aá]pido", reg)); rest = m.group(3)
+        tiene = bool(re.search(r"caduca r[aá]pido", re.sub(r'<p class="vida-enlace">.*?</p>', "", reg, flags=re.S))); rest = m.group(3)
         hay = BADGE in rest
         if hay and not tiene and i not in manual_pend: rest = rest.replace(BADGE, "")
         elif tiene and not hay: rest = BADGE + rest
