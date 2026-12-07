@@ -2,6 +2,20 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, tema modelos) — 7 diciembre 2026 · sexto tema con página volátil; quedan sin mover otras unidades del manifiesto
+
+**Pendiente en el manifiesto (no tocado):** 21.2, 21.8 y 21.12, que el manifiesto propone para `ciberseguridad-casos` (hoy solo contiene 21.5), y las unidades marcadas «se parte por dentro» (p. ej. 6.10 y 9.1).
+
+`volatil/modelos` reúne 2.4b (elegir un modelo de embedding), 5.7b (MoE), 5.7c (cuantización y destilación), 5.7d (optimización de inferencia, con la nota «Matiz (2026-10)» y las tarjetas de glosario de FlashAttention, inferencia especulativa y continuous batching), 5.7e (hardware), 5.7g (servir un modelo MoE), 9.5 (guía de selección) y 9.7b (cómputo en inferencia).
+
+- **Enteras, con `git mv`:** 2.4b, 5.7b, 5.7c, 5.7d y 5.7e (5.7b y 5.7c dejan su `<hr>` final en el núcleo). **Cortadas en el límite exacto:** 5.7g (el núcleo conserva «Resultado de este capítulo», la navegación y la apertura del Cap. 6), 9.5 (el núcleo conserva el separador y el puente «Hasta aquí, el manual práctico») y 9.7b (el núcleo conserva el separador final). Cada pieza movida está equilibrada (el script lo exige). Solo se añaden `data-vida` y, donde el `<h2>` no tenía ya su sello con mes, el sello «caduca rápido · revisión pendiente»; se conservan `data-nivel` y el badge «★ Propuesta del autor» de 5.7b.
+- **Enlaces en prosa** (se envuelven en `<a>` menciones que ya existían): §5.7b/c/d/e en los fragmentos `0031`, `0101`, `0117`, `0129`, `0146` y las cuatro entradas «→ Ver sección…» del glosario extendido (`0431`); «9.5» en el puente de `0215`; §9.7b en `0247`. `tests/menciones_movidas.py` incluye ahora 2.4b, 5.7b/c/d/e/g, 9.5 y 9.7b.
+- **Caja del Cap. 9** («Capítulo de alta caducidad — Verificar antes de aplicar»): el Cap. 9 se parte, así que se aplica la regla de los Caps. 15 y 22. La caja viaja literal a la página (la primera, como las otras dos) y el núcleo recibe un **aviso nuevo (texto añadido)**: «Los modelos de razonamiento evolucionan rápidamente. El marco conceptual de este capítulo es estable; los nombres de modelos concretos son ejemplos, no una lista vigente. Lo que más caduca (la guía de selección, 9.5, y el cómputo en inferencia, 9.7b) está en volatil/modelos, donde también está el aviso de caducidad que tenía este capítulo.» Sin fecha de verificación. **Pendiente de aprobación del autor.** Primero la puse antes de 9.5; colgaba del `<h2>` de profundidad de 5.7g y el modo núcleo de la página la habría ocultado.
+- **Duraciones:** lo que queda en el núcleo ya no cuelga de un `<h2>` de profundidad; sus entradas pasan a 0 y las piezas cortadas tienen entrada nueva.
+- **Sin widgets que ejercitar.** El «widget» de 5.7d es su código fuente escapado dentro de un `<pre>` (con un enlace al fichero editable), no un widget vivo; el build deduce `css: [] | js: []` para esta página. El mecanismo de dependencias de widgets sí lo usa `ai-act` (`25-act16.css`, `45-act16cuerpo.js`).
+- **Observación editorial (no se toca):** en el núcleo, un recuadro «Un caso real con números: poda + destilación + MTP en un solo pipeline» (2026-06, caduca rápido) queda dentro de la cabecera del Cap. 6, tras su etiqueta de capítulo; es de v189 y parece una pieza de 5.7 mal colocada.
+- **Comprobado:** estáticos en verde; test visual contra la construcción inmediatamente anterior: 851 nodos con estilos idénticos en claro y oscuro (deltas declarados: los nodos que se quedan en el núcleo), sin errores JS; navegación, TOC y modo núcleo correctos; la caja del Cap. 9 visible en ambos modos; baseline regenerado.
+
 ## Refactor sistema · F5 (parte 2, tema herramientas: 13.14) — 7 diciembre 2026 · 13.14 pasa a `volatil/herramientas`; cierra el tema
 
 Con el arreglo de marcado del Cap. 13 ya aplicado (commit propio) y la caja del Apéndice D resuelta, 13.14 entera (13.14.1–13.14.7) se mueve con `git mv`.

@@ -137,7 +137,7 @@
 <span class="gterm-nombre">Cuantización (de modelos)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Compresión de modelos que reduce la precisión de los pesos (fp32→int4/int8), reduciendo el tamaño 2–8×. Formato recomendado: GGUF Q4_K_M (~3.5× reducción, pérdida imperceptible). Otros: GPTQ, AWQ, bitsandbytes. → Ver sección 5.7c.</div>
+<div class="gterm-def">Compresión de modelos que reduce la precisión de los pesos (fp32→int4/int8), reduciendo el tamaño 2–8×. Formato recomendado: GGUF Q4_K_M (~3.5× reducción, pérdida imperceptible). Otros: GPTQ, AWQ, bitsandbytes. → Ver sección <a href="#s57c">5.7c</a>.</div>
 </div>
 <!-- D -->
 <div id="g-d" style="scroll-margin-top:80px;"></div>
@@ -174,7 +174,7 @@
 <span class="gterm-nombre">Destilación (Knowledge Distillation)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Técnica donde un modelo pequeño (student) aprende imitando las distribuciones de probabilidad de un modelo grande (teacher). Produce modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplos: DeepSeek-R1 1.5B, Phi-3 Mini. → Ver sección 5.7c.</div>
+<div class="gterm-def">Técnica donde un modelo pequeño (student) aprende imitando las distribuciones de probabilidad de un modelo grande (teacher). Produce modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplos: DeepSeek-R1 1.5B, Phi-3 Mini. → Ver sección <a href="#s57c">5.7c</a>.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -267,7 +267,7 @@
 <span class="gterm-nombre">FlashAttention</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Implementación optimizada de la atención que usa la memoria SRAM del chip en lugar de VRAM. Matemáticamente idéntica a MHA, 2–4× más rápida, hasta 20× menos memoria. No cambia la calidad ni el comportamiento observable. Incluida por defecto en modelos modernos. → Ver sección 5.7d.</div>
+<div class="gterm-def">Implementación optimizada de la atención que usa la memoria SRAM del chip en lugar de VRAM. Matemáticamente idéntica a MHA, 2–4× más rápida, hasta 20× menos memoria. No cambia la calidad ni el comportamiento observable. Incluida por defecto en modelos modernos. → Ver sección <a href="#s57d">5.7d</a>.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -496,7 +496,7 @@
 <span class="gterm-nombre">MoE (Mixture of Experts)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura en la que las capas FFN se dividen en N expertos y un router activa solo K por token. Desacopla capacidad (parámetros totales) de coste de inferencia (parámetros activos). Ejemplos: Mixtral 8×7B (~13B activos de 47B), DeepSeek-V3 (~37B activos de 671B). → Ver sección 5.7b.</div>
+<div class="gterm-def">Arquitectura en la que las capas FFN se dividen en N expertos y un router activa solo K por token. Desacopla capacidad (parámetros totales) de coste de inferencia (parámetros activos). Ejemplos: Mixtral 8×7B (~13B activos de 47B), DeepSeek-V3 (~37B activos de 671B). → Ver sección <a href="#s57b">5.7b</a>.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
