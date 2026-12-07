@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F2 — 7 diciembre 2026 · CSS y JS externos (sin cambios en `index.html`)
+
+`manual/tools/externalizar.py` saca el contenido de los 28 `<style>` y 58 `<script>` a `manual/src/css/` y `manual/src/js/` (86 archivos) y deja en cada fragmento un `<link rel="stylesheet">` o `<script src>` en el mismo sitio, sin `defer`/`async`. Cambio respecto al encargo: los estilos 1–26 no se fusionan en un `widgets.css` único porque cada `<style>` está junto a su widget y fusionarlos movería su posición en la cascada; quedan uno por archivo en `css/widgets/` (fusión posible más adelante, en F6). Estilo 0 → `css/base.css`; estilo 27 → `css/parche-v146-contraste-widgets-oscuros.css` (sin cambios); JS 50–57 → `js/core/`, JS 0–49 → `js/widgets/`. `manual/src/externos.json` guarda las etiquetas originales. `build.py` genera el modo externo (por defecto) y `--inline`, que reintegra todo y reproduce el SHA-256 de v189 (`tests/test_reensamblado.py`). Verificado en navegador: cero errores JS, las 35 globales de `onclick` existen, y huellas de estilo y capturas (claro/oscuro, escritorio/móvil) idénticas a v189. Las huellas ya no cuentan las etiquetas `style`/`link`/`script`. Nada queda obsoleto.
+
 ## Refactor sistema · F1 — 7 diciembre 2026 · fragmentos verbatim (sin cambios en `index.html`)
 
 `manual/tools/fragmentar.py` parte `index.html` en 469 fragmentos por bytes (28 `<style>`, 58 `<script>` y el resto del HTML cortado antes de cada `<h1>`/`<h2>` a inicio de línea) en `manual/src/frag/`, con el orden en `manual/src/orden.txt`. `manual/build.py` los concatena y el SHA-256 resultante coincide con v189 (`tests/test_reensamblado.py`). Sin dependencias ocultas: no hubo que tocar saltos de línea ni entidades. `.gitattributes` fija `-text` en `index.html` y los fragmentos para que Git en Windows no convierta finales de línea. Nada queda obsoleto; `index.html` sigue siendo la fuente vigente hasta que se decida el corte.

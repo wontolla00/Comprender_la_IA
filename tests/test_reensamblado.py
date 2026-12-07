@@ -7,7 +7,7 @@ faltan = [n for n in orden if not (raiz / "manual/src/frag" / n).exists()]
 huerfanos = sorted(set(p.name for p in (raiz / "manual/src/frag").iterdir()) - set(orden))
 with tempfile.TemporaryDirectory() as d:
     out = pathlib.Path(d) / "index.html"
-    subprocess.run([sys.executable, "-I", str(raiz / "manual/build.py"), str(out)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, "-I", str(raiz / "manual/build.py"), str(out), "--inline"], check=True, stdout=subprocess.DEVNULL)
     h = hashlib.sha256(out.read_bytes()).hexdigest()
 print("fragmentos:", len(orden), "| faltan:", faltan, "| sin listar:", huerfanos)
 print("OK" if h == esperado and not faltan and not huerfanos else f"FALLA sha {h}")

@@ -1,0 +1,235 @@
+#labtok-widget {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --warning: #ea580c;
+            --warning-light: #fff7ed;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-dark: #0f172a;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }#labtok-widget * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }#labtok-widget {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 40px 20px;
+        }#labtok-widget .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }#labtok-widget header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }#labtok-widget header h1 {
+            color: var(--text-dark);
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+        }#labtok-widget header p {
+            color: #64748b;
+            font-size: 15px;
+        }#labtok-widget .grid-layout {
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 968px) {#labtok-widget .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }#labtok-widget .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }#labtok-widget .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }#labtok-widget /* Simulator Styles */
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            background: #fafafa;
+        }#labtok-widget textarea:focus {
+            border-color: var(--accent);
+            background: #fff;
+        }#labtok-widget .tokenizer-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }#labtok-widget .token-btn {
+            padding: 10px 8px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }#labtok-widget .token-btn:hover {
+            background: #e2e8f0;
+        }#labtok-widget .token-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }#labtok-widget .output-box {
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 120px;
+            background: #fafafa;
+            margin-bottom: 16px;
+        }#labtok-widget .tokens-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }#labtok-widget .token-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }#labtok-widget .token-badge .sub-id {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 2px;
+        }#labtok-widget .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: var(--accent-light);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: var(--accent);
+            font-weight: 600;
+        }#labtok-widget /* Technical Note Box (The Specific Fix) */
+        .tech-note {
+            background: var(--warning-light);
+            border-left: 5px solid var(--warning);
+            border-radius: 0 8px 8px 0;
+            padding: 20px;
+            margin-bottom: 30px;
+        }#labtok-widget .tech-note h3 {
+            color: var(--warning);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }#labtok-widget .tech-note p {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #7c2d12;
+            margin-bottom: 10px;
+        }#labtok-widget .tech-note ul {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #7c2d12;
+            line-height: 1.5;
+        }#labtok-widget /* Pipeline Pipeline Styles */
+        .pipeline-card {
+            grid-column: 1 / -1;
+        }#labtok-widget .pipeline-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: auto;
+            padding: 20px 0;
+            gap: 10px;
+        }#labtok-widget .pipeline-step {
+            flex: 1;
+            min-width: 130px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 14px 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }#labtok-widget .pipeline-step:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }#labtok-widget .pipeline-step.active {
+            background: #f0fdf4;
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.1);
+        }#labtok-widget .pipeline-step .step-num {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }#labtok-widget .pipeline-step .step-name {
+            font-size: 13px;
+        }#labtok-widget .pipeline-arrow {
+            color: #94a3b8;
+            font-weight: bold;
+        }#labtok-widget .pipeline-desc-box {
+            background: #faf8f5;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 60px;
+        }#labtok-widget /* Evolution Timeline */
+        .evolution-list {
+            list-style: none;
+        }#labtok-widget .evolution-item {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.4;
+        }#labtok-widget .evolution-item::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }#labtok-widget .evolution-title {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }#labtok-widget /* Color schemes for token badges to look beautiful */
+        .c-0 { background-color: #ffe4e6; color: #9f1239; }#labtok-widget .c-1 { background-color: #ffedd5; color: #9a3412; }#labtok-widget .c-2 { background-color: #fef9c3; color: #854d0e; }#labtok-widget .c-3 { background-color: #dcfce7; color: #166534; }#labtok-widget .c-4 { background-color: #ccfbf1; color: #115e59; }#labtok-widget .c-5 { background-color: #e0f2fe; color: #0369a1; }#labtok-widget .c-6 { background-color: #e0e7ff; color: #3730a3; }#labtok-widget .c-7 { background-color: #f3e8ff; color: #6b21a8; }#labtok-widget .c-8 { background-color: #fae8ff; color: #86198f; }
+
+    

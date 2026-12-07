@@ -16,7 +16,7 @@ JS_FP = r'''(sel)=>{
   const props=['color','background-color','font-size','font-weight','font-family','line-height','margin-top','margin-bottom','padding-top','padding-left','border-top-width','border-top-color','display','width','height','opacity','text-align'];
   const el=document.querySelector(sel); if(!el) return null;
   let out=[]; const all=[el,...el.querySelectorAll('*')];
-  for(const e of all){const cs=getComputedStyle(e); out.push(e.tagName+':'+props.map(p=>cs.getPropertyValue(p)).join('|'));}
+  for(const e of all){if(['STYLE','LINK','SCRIPT'].includes(e.tagName)) continue; const cs=getComputedStyle(e); out.push(e.tagName+':'+props.map(p=>cs.getPropertyValue(p)).join('|'));}
   return out.join('\n');
 }'''
 VIEWS={'desk':{'width':1280,'height':900},'mov':{'width':390,'height':844}}
@@ -24,7 +24,7 @@ VIEWS={'desk':{'width':1280,'height':900},'mov':{'width':390,'height':844}}
 async def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--src',required=True); ap.add_argument('--out',required=True)
     ap.add_argument('--views',default='desk,mov'); ap.add_argument('--temas',default='claro,oscuro')
-    ap.add_argument('--no-img',action='store_true'); a=ap.parse_args()
+    ap.add_argument('--no-img',action='store_true'); ap.add_argument('--base',help='huellas.json de referencia: usa sus widgets raíz (necesario cuando el CSS ya no es inline)'); a=ap.parse_args()
     out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True)
     fps={}; errores={}
     async with async_playwright() as p:
@@ -42,7 +42,7 @@ async def main():
                     await pg.wait_for_timeout(300)
                 cls=await pg.evaluate('document.body.className')
                 key=f'{v}-{tema}'
-                roots=await pg.evaluate(JS_ROOTS); h1s=await pg.evaluate(JS_H1)
+                roots=[k[5:] for k in json.load(open(a.base))[key] if k.startswith('root:')] if a.base else await pg.evaluate(JS_ROOTS); h1s=await pg.evaluate(JS_H1)
                 fps[key]={'bodyClass':cls}; n=0
                 for rid in roots:
                     sel='#'+rid
