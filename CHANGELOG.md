@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 1) — 7 diciembre 2026 · manifiesto de partición (sin mover nada)
+
+`manual/tools/manifiesto.py` (solo lectura) genera `manual/informes/f5-manifiesto.md` y `.json`: 298 unidades (h1/h2 + sus `<style>`/`<script>`), clasificadas como núcleo 254 / volátil 37 / se parte por dentro 7 a partir de la propuesta de partida del encargo y de los sellos «caduca rápido» (solo 14 de las 37 volátiles tienen el sello; 23 vienen de la lista del encargo). Incluye avisos, pares duplicados del encargo con sus palabras, menciones del AI Act y los bloques de texto ≥ 400 palabras (9: 4 son bloques de código `<pre>`, 5 son `div`). No se ha movido ningún fragmento; esperando la validación del autor. `index.html` y el build no cambian.
+
 ## Refactor sistema · F4 — 7 diciembre 2026 · persistencia local
 
 Nuevo `js/core/00-almacen.js` (cargado justo tras `<body>`, antes de pintar): `ManualAlmacen` con prefijo `manual.`; si `localStorage` no existe o falla (modo privado, `file://` restringido) todo degrada en silencio. Claves: `manual.modo` (`nucleo`|`completo`, JS 57), `manual.tema` (`claro`|`oscuro`, JS 50), `manual.quiz` (`{quizId: {intentadas, correctas, respuestas}}`, JS 54; al cargar se reaplican las respuestas), `manual.checklists` (casillas con id y `.check-box`) y `manual.progreso` (`{capituloId: % máximo}`, calculado al desplazarse). Cambios visibles: línea «Progreso guardado en este navegador…» con el botón **Borrar mi progreso** (pide una segunda pulsación y recarga) bajo el aviso de modo núcleo, y el comentario de JS 57 («El estado no se persiste») actualizado. Sin valores guardados el comportamiento es el de v189 (núcleo, claro).
