@@ -19,11 +19,7 @@ print(f"Ratio real: {resultado['ratio']:.1%}")
 prompt_comprimido = resultado['compressed_prompt']</pre>
 <h3>Prompt caching</h3>
 <p>Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en muchas consultas, los proveedores ofrecen caching que reduce el coste de esos tokens entre un 50% y un 90%. Ver Capítulo 15 (MLOps) para la implementación en producción.</p>
-<div class="callout concept">
-<strong>🧩 Caching como capa externa: proxies transparentes</strong>
-<p>El caching de prefijo que ofrecen los proveedores (OpenAI, Anthropic con <code>cache_control</code>) opera dentro de su propia API. Existe una categoría distinta de herramientas de terceros que se colocan como <strong>proxy transparente</strong> delante de esa API: interceptan las llamadas salientes de un asistente de código o de un pipeline, mantienen su propio índice o base de datos de lo ya enviado (docstrings, call sites, respuestas previas) y aplican su propia lógica de caché antes de reenviar la petición al proveedor. La ventaja frente al caching nativo es que la capa es agnóstica del proveedor y añade observabilidad propia (qué se cacheó, cuánto se ahorró, por sesión); la desventaja es un punto de fallo y de confianza adicional en la ruta de la petición.</p>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Nota: es una categoría de herramientas reciente (proxies tipo "tokensave" para sesiones de desarrollo asistido) — antes de introducir una en producción, audita qué datos persiste su base de datos local y su ciclo de mantenimiento.</p>
-</div>
+<p class="vida-enlace"><em>Material volátil: <a href="#s88-proxies">§8.8 (caching como capa externa: proxies transparentes)</a>, en volatil/herramientas.</em></p>
 <div class="warning">
 <strong>⚠️ Prompt compression y modelos de razonamiento</strong>
     No apliques compresión agresiva a prompts dirigidos a modelos de razonamiento nativo (o1, o3). Estos modelos son más sensibles a la pérdida de contexto que los modelos estándar; la compresión puede degradar significativamente la calidad del razonamiento.

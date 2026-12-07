@@ -1,0 +1,7 @@
+<h2 id="s88-proxies" data-vida="volatil">8.8 (continuación) Caching como capa externa: proxies transparentes <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
+<p><a href="#s88">← volver a §8.8</a></p>
+<div class="callout concept">
+<strong>🧩 Caching como capa externa: proxies transparentes</strong>
+<p>El caching de prefijo que ofrecen los proveedores (OpenAI, Anthropic con <code>cache_control</code>) opera dentro de su propia API. Existe una categoría distinta de herramientas de terceros que se colocan como <strong>proxy transparente</strong> delante de esa API: interceptan las llamadas salientes de un asistente de código o de un pipeline, mantienen su propio índice o base de datos de lo ya enviado (docstrings, call sites, respuestas previas) y aplican su propia lógica de caché antes de reenviar la petición al proveedor. La ventaja frente al caching nativo es que la capa es agnóstica del proveedor y añade observabilidad propia (qué se cacheó, cuánto se ahorró, por sesión); la desventaja es un punto de fallo y de confianza adicional en la ruta de la petición.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Nota: es una categoría de herramientas reciente (proxies tipo "tokensave" para sesiones de desarrollo asistido) — antes de introducir una en producción, audita qué datos persiste su base de datos local y su ciclo de mantenimiento.</p>
+</div>

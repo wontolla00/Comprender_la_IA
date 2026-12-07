@@ -1,18 +1,4 @@
-<h2 id="s156">15.6 Herramientas del ecosistema MLOps para IA</h2>
-<table>
-<thead><tr><th scope="col">Función</th><th scope="col">Herramienta</th><th scope="col">Coste</th><th scope="col">Mejor para</th></tr></thead>
-<tbody>
-<tr><td>Observabilidad de LLM (trazas, logs, métricas)</td><td>LangSmith, Helicone, Prompt flow</td><td>Freemium / Comercial</td><td>Equipos que ya usan LangChain o necesitan observabilidad rápida</td></tr>
-<tr><td>Evaluación automática (RAGAS, faithfulness)</td><td>RAGAS, DeepEval, TruLens</td><td>Open source</td><td>Cualquier stack. Integrable con pytest o CI/CD.</td></tr>
-<tr><td>Versionado de modelos y experimentos</td><td>MLflow, Weights &amp; Biases</td><td>Open source / Freemium</td><td>Equipos con experiencia en ML tradicional</td></tr>
-<tr><td>Gestión de prompts versionados</td><td>LangSmith Hub, Portkey, PromptLayer</td><td>Freemium</td><td>Equipos con múltiples prompts en producción</td></tr>
-<tr><td>BD vectorial con observabilidad integrada</td><td>Weaviate, Qdrant</td><td>Open source / Cloud</td><td>Producción con control sobre la infra</td></tr>
-<tr><td>Despliegue y servicio del modelo</td><td>Docker, Kubernetes, FastAPI, Streamlit/Gradio (demos)</td><td>Open source</td><td>Empaquetar el pipeline RAG como servicio; Kubernetes solo si ya operas a esa escala</td></tr>
-<tr><td>Observabilidad de infraestructura (no específica de LLM)</td><td>Prometheus, Grafana, OpenTelemetry</td><td>Open source</td><td>Métricas de sistema (latencia, errores, saturación) que complementan la observabilidad de LLM de la primera fila</td></tr>
-<tr><td>Proxy de caching/optimización de tokens (capa cliente, agnóstico de proveedor)</td><td>Categoría emergente tipo "tokensave" (p. ej. Headroom)</td><td>Variable / verificar</td><td>Sesiones de desarrollo asistido por IA (Claude Code y similares) que quieren cachear y observar consumo sin depender solo del caching nativo del proveedor</td></tr>
-</tbody>
-</table>
-<p style="font-size:.8rem;color:var(--muted);font-style:italic;">La última fila es una categoría de herramientas reciente y menos consolidada que el resto de la tabla — trátala como ejemplo de un patrón (proxy de caché para asistentes de código), no como recomendación de producto verificado.</p>
+<p class="vida-enlace"><em>Material volátil: <a href="#s156">§15.6 (herramientas del ecosistema MLOps para IA)</a>, en volatil/herramientas.</em></p>
 <hr class="sep"/>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
