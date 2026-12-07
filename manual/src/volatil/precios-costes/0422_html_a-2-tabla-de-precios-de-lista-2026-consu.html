@@ -1,0 +1,26 @@
+<h2 id="a2-precios" data-vida="volatil">A.2 Tabla de precios de lista (2026) <span class="version-badge caducidad-alta">consultado 2026-10-23 · caduca rápido</span></h2>
+<p>Precios de lista en <strong>USD por millón de tokens</strong>, nivel estándar (sin batch ni caché), leídos de las páginas oficiales de cada proveedor el 23/10/2026 (fuentes al pie de la tabla). No son euros. Verifica siempre el precio vigente antes de presupuestar:</p>
+<table>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Categoría</th><th scope="col">Input (USD/M)</th><th scope="col">Output (USD/M)</th><th scope="col">Notas</th></tr></thead>
+<tbody>
+<tr><td>Claude Fable 5.1 / Mythos 5.1</td><td>Máxima capacidad</td><td>10</td><td>50</td><td>Lectura de caché a 0,025× del input</td></tr>
+<tr><td>Claude Opus 5.5</td><td>Frontera</td><td>4</td><td>20</td><td>Caché 0,05×; Opus 4.1 y anteriores siguen listados a 15 / 75</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>Equilibrio</td><td>2</td><td>10</td><td>Caché 0,05×; Sonnet 4.6 sigue a 3 / 15</td></tr>
+<tr><td>Claude Haiku 5.5</td><td>Volumen</td><td>0,10</td><td>0,50</td><td>Para prompts ≤100k tokens; por encima, 0,50 / 2,50</td></tr>
+<tr><td>OpenAI gpt-6-astra</td><td>Máxima capacidad</td><td>10</td><td>50</td><td>Input en caché: 1,00. Existen niveles «fast» y «ultrafast» más caros</td></tr>
+<tr><td>OpenAI gpt-6.1-sol</td><td>Equilibrio</td><td>2</td><td>10</td><td>Input en caché: 0,10</td></tr>
+<tr><td>OpenAI gpt-6-luna</td><td>Volumen</td><td>0,10</td><td>0,50</td><td>Input en caché: 0,01</td></tr>
+<tr><td>Google gemini-4-argon</td><td>Frontera</td><td>2</td><td>10</td><td>Anunciado: 4 / 20 desde el 1/12/2026</td></tr>
+<tr><td>Google gemini-3.8-flash</td><td>Volumen</td><td>0,75</td><td>3,75</td><td>Anunciado: 1,50 / 7,50 desde el 1/1/2027</td></tr>
+<tr><td>Google gemini-3.5-flash-lite</td><td>Volumen</td><td>0,30</td><td>2,50</td><td></td></tr>
+<tr><td>DeepSeek V4-Pro</td><td>Open-weight vía API</td><td>1,32</td><td>3,96</td><td>Tarifa valle (off-peak): la mitad; contexto 1M</td></tr>
+<tr><td>DeepSeek V4-Flash</td><td>Open-weight vía API</td><td>0,30</td><td>1,20</td><td>Tarifa valle: la mitad; contexto 1M</td></tr>
+<tr><td>Embeddings y Llama alojado por terceros</td><td>—</td><td colspan="2">no verificado en esta edición</td><td>Consulta al proveedor; el coste de embeddings suele ser pequeño frente a la generación</td></tr>
+</tbody>
+</table>
+<p style="font-size:.82rem;"><em>Fuentes (consultadas el 23/10/2026): <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek</a>. En la página de OpenAI las columnas de las tablas se perdieron al extraer el texto: la asignación de niveles (estándar, batch, fast) se dedujo del orden y de los valores, así que contrasta esa fila con la página. Los precios con tramos (contexto largo, horas valle, fecha de cambio anunciada) están simplificados.</em></p>
+
+<div class="warning">
+<strong>⚠️ Lo que esta tabla no captura</strong>
+    Los precios de lista no incluyen: (1) descuentos por volumen contractual (pueden existir según el acuerdo; no hay cifra general verificada); (2) batch processing: −50 % en Anthropic y Google (y, según lo que se dedujo de la página, en OpenAI), a cambio de latencia de hasta horas; (3) caché de prompts: la lectura de caché cuesta entre el 2,5 % y el 10 % del input según proveedor y modelo (p. ej. 0,05× en Sonnet 5.5, 0,1× en gpt-6.1-sol), pero la escritura en caché puede costar más que el input normal; (4) los thinking tokens de los modelos de razonamiento, que normalmente se facturan como output aunque no se muestren; (5) recargos: residencia de datos en EE. UU. (+10 % en Anthropic) o regional (+10 % en OpenAI); (6) el tokenizador, que cambia el número de tokens para el mismo texto. Cualquier estimación seria de coste para un proyecto de tamaño no trivial debe pedir una cotización al proveedor con el patrón de uso real, no extrapolar de los precios de lista.
+  </div>

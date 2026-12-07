@@ -6,9 +6,11 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 tema = sys.argv[1]; EXP = {}
 for _x in sys.argv[2].split(","):
+    _x, _w, _ = _x.partition("~"); SINANCHO = globals().setdefault("SINANCHO", set())   # «id:delta~w» = además, el ancho no se compara (el original cuelga de un contenedor sin ancho máximo)
+    if _w: SINANCHO.add(_x.partition(":")[0])
     _i, _, _d = _x.partition(":"); EXP[_i] = int(_d) if _d else 0   # «id:delta» = diferencia de nodos esperada (nuevo − original), declarada
 ids = list(EXP); widget = sys.argv[3] if len(sys.argv) > 3 else None
-JS = """(id)=>{const h=document.getElementById(id); if(!h) return null; const props=['color','backgroundColor','fontSize','fontWeight','marginTop','marginBottom','paddingTop','paddingLeft','borderLeftWidth','borderRadius','lineHeight','display','width'];
+JS = """([id,txt])=>{const h=document.getElementById(id)||(txt?[...document.querySelectorAll('h2')].find(e=>e.textContent.trim().startsWith(txt)):null); if(!h) return null; const props=['color','backgroundColor','fontSize','fontWeight','marginTop','marginBottom','paddingTop','paddingLeft','borderLeftWidth','borderRadius','lineHeight','display','width'];
  const out=[]; let n=h; while(n){ if(n!==h && (/^H[12]$/.test(n.tagName)||n.classList.contains('chapter-header'))) break;
   for(const x of [n,...n.querySelectorAll('*')]){ if(['STYLE','LINK','SCRIPT'].includes(x.tagName)) continue; if(x.closest('.vida-sello')||x.classList.contains('vida-sello')) continue; if(x.tagName==='A'&&/^←/.test(x.textContent.trim())) continue; if(x.tagName==='P'&&/^←/.test(x.textContent.trim())&&x.querySelector('a')&&x.textContent.trim().length<40) continue;
    const cs=getComputedStyle(x); out.push(x.tagName+':'+props.map(p=>cs[p]).join('|'));} n=n.nextElementSibling;} return out;}"""
@@ -27,9 +29,10 @@ async def main():
             e1, e2 = [], []; o = await vista(b, "file:///tmp/f5/orig-v189.html", tc, e1); n = await vista(b, "file:///tmp/f5/volatil/%s.html" % tema, tc, e2)
             d_tot = 0
             for i in ids:
-                a, c = await o.evaluate(JS, i), await n.evaluate(JS, i)
+                txt = await n.evaluate("id=>{const e=document.getElementById(id);return e&&e.tagName==='H2'?e.firstChild.textContent.trim().slice(0,20):null}", i)   # la v189 puede no tener ese id (A.2, A.3): se busca el h2 por su texto
+                a, c = await o.evaluate(JS, [i, txt]), await n.evaluate(JS, [i, None])
                 if a is None or c is None: print(tc, i, "FALTA", a is None, c is None); mal += 1; continue
-                d = [k for k, (x, y) in enumerate(zip(a, c)) if x != y]
+                d = [k for k, (x, y) in enumerate(zip(a, c)) if ((x.rsplit('|', 1)[0] != y.rsplit('|', 1)[0]) if i in SINANCHO else x != y)]
                 if d or len(c) - len(a) != EXP[i]: print(tc, i, "nodos", len(a), len(c), "difs", len(d), (a[d[0]], c[d[0]]) if d else ""); mal += 1
                 d_tot += len(a)
             print(tc, "unidades", len(ids), "nodos comparados", d_tot, "| errores JS página volátil:", e2); mal += len(e2)

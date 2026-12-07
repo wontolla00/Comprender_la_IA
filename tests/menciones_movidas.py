@@ -1,5 +1,5 @@
 """F5 · menciones en prosa (no enlaces) de secciones que ya viven en volatil/. Los tests de href no las ven.
-Busca en los fragmentos del núcleo, fuera de <a>…</a>, <script>, <style>, <pre> y etiquetas: «§16.2», «16.6b», «21.11», «R.4», «Cap. 16», «22.2», «22.10.3», «22.3.1»….
+Busca en los fragmentos del núcleo, fuera de <a>…</a>, <script>, <style>, <pre> y etiquetas: «§16.2», «16.6b», «21.11», «R.4», «Cap. 16», «22.2», «22.10.3», «22.3.1», «15.4b», «A.2», «A.3», «D.1»….
 Sale con código 1 si queda alguna sin enlazar. Con --lista imprime las menciones con contexto."""
 import re, sys, pathlib, json
 raiz = pathlib.Path(__file__).resolve().parents[1]; src = raiz / "manual" / "src"
@@ -13,8 +13,8 @@ for tema in (src / "volatil").iterdir():
             movidas[i] = tema.name
 SEC = {"16.1": "s161", "16.2": "s162", "16.3": "s163", "16.4": "s164", "16.5": "s165", "16.6": "s166", "16.6b": "s166b", "16.7": "s167", "21.11": "s2111", "R.4": "r-m4"}
 # sección movida (con o sin «§» / «Cap. » delante) o el Cap. 16 entero; el rango «Caps. 11–16» no cuenta: el capítulo sigue existiendo
-NUM = re.compile(r"(?<![\w.\-/#])(?:§\s?|Caps?\. ?)?(16\.[1-7]b?|21\.11|R\.4|22\.(?:2|4|6|7|10)(?:\.\d+)?|22\.3\.[12])(?![A-Za-z0-9])(?!\.\d)|(?<![\w.\-/#])(Cap\. ?16)(?![\d.]\d)(?![\w])")
-ESCAPE = re.compile(r"<(script|style|pre|code)\b.*?</\1>|<a\b.*?</a>|<[^>]+>", re.S)
+NUM = re.compile(r"(?<![\w.\-/#])(?:§\s?|Caps?\. ?)?(16\.[1-7]b?|21\.11|R\.4|22\.(?:2|4|6|7|10)(?:\.\d+)?|22\.3\.[12]|15\.4[bc]|A\.[23]|D\.1)(?![A-Za-z0-9])(?!\.\d)|(?<![\w.\-/#])(Cap\. ?16)(?![\d.]\d)(?![\w])")
+ESCAPE = re.compile(r"<(script|style|pre|code|svg)\b.*?</\1>|<a\b.*?</a>|<[^>]+>", re.S)
 hallazgos = []
 for f in sorted((src / "frag").glob("*.html")):
     t = f.read_text("utf-8")

@@ -1,27 +1,4 @@
-<h2>A.3 Latencia: la otra dimensión de la viabilidad <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
-<p>El coste por consulta puede hacer un proyecto inviable económicamente. La latencia puede hacerlo inviable funcionalmente. Una respuesta correcta que llega 30 segundos después de la pregunta no es una respuesta correcta — es una respuesta que el usuario ya no está esperando.</p>
-<h3>Tiempos orientativos a 2026 por categoría</h3>
-<div class="nota"><strong>🔎 Matiz (2026-10) · órdenes de magnitud del autor</strong> Estas cifras no proceden de una medición ni de una fuente publicada: dependen del modelo, la carga y la región. Mide TTFT y tokens/s con tus propias peticiones antes de fijar un SLO.</div>
-<table>
-<thead><tr><th scope="col">Categoría</th><th scope="col">Time-to-first-token</th><th scope="col">Tokens/segundo</th><th scope="col">Latencia total típica (1.000 tokens output)</th></tr></thead>
-<tbody>
-<tr><td>Modelos pequeños/rápidos (tipo Haiku, Luna o Flash)</td><td>200-500 ms</td><td>80-150</td><td>7-13 s</td></tr>
-<tr><td>Modelos de equilibrio (tipo Sonnet, Sol o Gemini Pro)</td><td>400-800 ms</td><td>50-90</td><td>11-20 s</td></tr>
-<tr><td>Modelos de máxima capacidad (tipo Opus, Fable o Astra)</td><td>600-1.200 ms</td><td>30-60</td><td>17-33 s</td></tr>
-<tr><td>Modelos de razonamiento (thinking visible o no)</td><td>2-30 s (incluye thinking)</td><td>50-100 visible</td><td>20-90 s o más</td></tr>
-<tr><td>Open-weight via proveedor (Llama 70B en Together/Groq)</td><td>100-400 ms</td><td>200-500</td><td>2-5 s (Groq puede ser dramáticamente más rápido)</td></tr>
-</tbody>
-</table>
-<h3>Streaming: por qué cambia la percepción aunque no la latencia total</h3>
-<p>El <strong>streaming</strong> envía cada token al cliente en cuanto el modelo lo genera, en lugar de esperar a la respuesta completa. La latencia total al último token no cambia, pero el tiempo hasta el primer token (TTFT) sí — pasa de ser igual a la latencia total a ser fracciones de segundo. Para interfaces conversacionales, esto es la diferencia entre una experiencia aceptable y una percibida como rota. Para pipelines agenticos no interactivos, donde el output completo alimenta al siguiente paso, el streaming es irrelevante: el siguiente nodo necesita la respuesta entera antes de empezar.</p>
-<h3>Optimizaciones de latencia con impacto real</h3>
-<ul>
-<li><strong>Modelo más pequeño cuando alcance:</strong> el modelo más rápido es siempre el más pequeño que pueda hacer la tarea. Probar siempre el modelo pequeño de la familia (tipo Haiku o Luna) antes de asumir que necesitas un modelo frontera.</li>
-<li><strong>Caché de prompts:</strong> si el sistema prompt y el contexto recuperado se repiten en muchas consultas, activar la caché de prompts del proveedor reduce TTFT y coste de input.</li>
-<li><strong>Batching para casos no interactivos:</strong> consultas que pueden esperar horas (procesos nocturnos, generación de informes) deberían ir por batch processing — 50% de descuento típico, sin impacto en latencia percibida porque el caso de uso ya tolera la espera.</li>
-<li><strong>Modelos distillados o cuantizados:</strong> para self-hosting, GGUF Q4 o Q5 reduce la VRAM necesaria y acelera la inferencia con pérdida de calidad típicamente baja en tareas no críticas. Ver capítulo 15 para detalles.</li>
-<li><strong>Evitar arquitecturas agenticas cuando un pipeline lineal alcance:</strong> esto es lo más importante. Cada nodo añade latencia secuencialmente. Un pipeline agentico de 4 nodos con modelo equilibrio multiplica la latencia base por 4 — pasas de 15 segundos a un minuto. Conectado con la entropía acumulada del Cap. 10.3, esto refuerza que multi-agente debe ser última opción, no primera.</li>
-</ul>
+<p class="vida-enlace"><em>Material volátil: <a href="#a3-latencia">§A.3 (latencia: la otra dimensión de la viabilidad)</a>, en volatil/precios-costes.</em></p>
 <div class="resultado-final">
 <h3>✅ Resultado de este apéndice</h3>
 <p>Tienes la fórmula básica para estimar el coste mensual de cualquier sistema RAG estándar y los datos orientativos para sustituir en ella. Puedes comparar el coste y la latencia de los modelos principales del mercado a 2026 y entender por qué los precios de lista raramente reflejan el coste real en producción. Conoces las palancas concretas para reducir latencia (modelo más pequeño, caché, batching, streaming, evitar agenticas innecesarias) y entiendes que la latencia es una dimensión de viabilidad tan crítica como el coste.</p>

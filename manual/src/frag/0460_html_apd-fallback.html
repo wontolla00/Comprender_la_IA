@@ -52,8 +52,8 @@ faithfulness = vec_coherence - 0.15
 <div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:1.1rem 1.4rem;margin:1.5rem 0;">
 <div style="font-weight:700;font-size:.88rem;margin-bottom:.7rem;color:var(--text);">📋 Checklist de implementación — antes de diciembre 2026</div>
 <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.85rem;">
-<label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong>D.1</strong> — Todos los logs de modelos de razonamiento incluyen <code>tokens_thinking</code>, <code>reasoning_ratio</code> y <code>price_version</code></span></label>
-<label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong>D.1</strong> — Alerta configurada para <code>reasoning_ratio &gt; baseline_modelo × 2.5</code></span></label>
+<label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong><a href="#apd-reasoning">D.1</a></strong> — Todos los logs de modelos de razonamiento incluyen <code>tokens_thinking</code>, <code>reasoning_ratio</code> y <code>price_version</code></span></label>
+<label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong><a href="#apd-reasoning">D.1</a></strong> — Alerta configurada para <code>reasoning_ratio &gt; baseline_modelo × 2.5</code></span></label>
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong>D.2</strong> — Schema de log incluye <code>agent_id</code>, <code>on_behalf_of</code> y <code>delegation_chain</code> (null si no aplica aún)</span></label>
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong>D.2</strong> — <code>delegation_drift</code> calculado sobre esperadas_auditadas, no sobre total</span></label>
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong>D.3</strong> — Ninguna métrica en interactions.jsonl carece de campo <code>method</code></span></label>
@@ -62,7 +62,7 @@ faithfulness = vec_coherence - 0.15
 </div>
 </div>
 <div style="border:1px dashed rgba(124,58,237,.4);border-radius:8px;padding:1rem 1.3rem;margin-top:1.5rem;font-size:.82rem;color:var(--muted);text-align:center;">
-<strong>Próxima revisión programada: enero 2027.</strong> Las secciones D.1 y D.3 son candidatas a integrarse en Cap. 9 y §12.6 respectivamente si se consolidan como estándar. La sección D.2 permanecerá aquí hasta que exista un estándar eIDAS2/W3C aplicable. Si tienes evidencia de cambios relevantes, consulta el changelog del manual.
+<strong>Próxima revisión programada: enero 2027.</strong> Las secciones <a href="#apd-reasoning">D.1</a> y D.3 son candidatas a integrarse en Cap. 9 y §12.6 respectivamente si se consolidan como estándar. La sección D.2 permanecerá aquí hasta que exista un estándar eIDAS2/W3C aplicable. Si tienes evidencia de cambios relevantes, consulta el changelog del manual.
   </div>
 </div>
 
