@@ -4,12 +4,12 @@
                 propuestas del autor, avanzado/referencia) dejando un stub
                 con botón para desplegarlas una a una.
    "completo" → todo visible.
-   El estado no se persiste: cada apertura empieza en núcleo, que es la
-   lectura por defecto. Los enlaces internos a secciones ocultas las
+   F4: el modo se guarda en manual.modo; sin valor guardado empieza en núcleo,
+   que es la lectura por defecto. Los enlaces internos a secciones ocultas las
    despliegan automáticamente.
    ═══════════════════════════════════════════════════════════════════════ */
 (function(){
-  var MODO = 'nucleo';
+  var MODO = (window.ManualAlmacen && ManualAlmacen.get('modo', 'nucleo') === 'completo') ? 'completo' : 'nucleo';
   var bloques = [];
 
   function mostrar(b, visible){
@@ -79,6 +79,7 @@
       ev.preventDefault(); ev.stopPropagation();
       MODO = (MODO === 'nucleo') ? 'completo' : 'nucleo';
       aplicar();
+      if (window.ManualAlmacen) ManualAlmacen.set('modo', MODO);
     });
     window.addEventListener('hashchange', abrirSiOculto);
     abrirSiOculto();

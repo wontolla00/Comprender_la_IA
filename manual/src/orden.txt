@@ -1,6 +1,8 @@
 0000_html_cabecera.html
 0001_css00.css.html
 0002_html_cabecera.html
+0002a_js_almacen.js.html
+0002b_html_topbar.html
 0003_html_comprender-la-inteligencia-artificial.html
 0004_html_indice-general-2025-11.html
 0005_html_antes-de-empezar-tu-mapa-de-viaje.html

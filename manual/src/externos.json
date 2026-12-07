@@ -1,5 +1,11 @@
 [
  {
+  "fragmento": "0002a_js_almacen.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/00-almacen.js"
+ },
+ {
   "fragmento": "0001_css00.css.html",
   "abre": "<style>",
   "cierra": "</style>",

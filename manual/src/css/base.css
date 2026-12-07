@@ -1109,3 +1109,8 @@ h2:where(.h1) { font-size: 1.9rem; margin: 0 0 10px; color: #0f172a; line-height
 .hero h2:where(.h1) { color: white; font-size: 1.8rem; margin-bottom: 10px; }
 .chapter-header h2:where(.h1) { color: white; font-size: 1.6rem; margin-bottom: 8px; }
 .modulo-hero h2:where(.h1) { color: white; font-size: 2rem; margin-bottom: 8px; }
+
+/* F4 · estado de progreso guardado y botón para borrarlo */
+.panel-progreso { font-size: .8rem; color: var(--muted); margin: -.8rem 0 1.4rem; }
+.panel-progreso button { font: inherit; margin-left: .5rem; padding: 2px 10px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.panel-progreso button:hover { border-color: var(--accent); color: var(--accent); }

@@ -1,4 +1,4 @@
-"""F3: el manual construido (inline) solo difiere de v189 en los cambios autorizados del §7 del encargo.
+"""(HISTÓRICO: solo válido en el commit etiquetado refactor-f3; F4 añade código y marcado nuevos) F3: el manual construido (inline) solo difiere de v189 en los cambios autorizados del §7 del encargo.
 Normaliza ambos lados quitando/revirtiendo esos cambios y exige igualdad. Uso: python -I tests/test_solo_cambios_f3.py"""
 import re, subprocess, sys, pathlib, tempfile
 raiz = pathlib.Path(__file__).resolve().parent.parent

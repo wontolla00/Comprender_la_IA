@@ -24,7 +24,7 @@ VIEWS={'desk':{'width':1280,'height':900},'mov':{'width':390,'height':844}}
 async def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--src',required=True); ap.add_argument('--out',required=True)
     ap.add_argument('--views',default='desk,mov'); ap.add_argument('--temas',default='claro,oscuro')
-    ap.add_argument('--no-img',action='store_true'); ap.add_argument('--base',help='huellas.json de referencia: usa sus widgets raíz (necesario cuando el CSS ya no es inline)'); a=ap.parse_args()
+    ap.add_argument('--no-img',action='store_true'); ap.add_argument('--ocultar',help='selector CSS a ocultar (elementos añadidos a propósito en una fase)'); ap.add_argument('--base',help='huellas.json de referencia: usa sus widgets raíz (necesario cuando el CSS ya no es inline)'); a=ap.parse_args()
     out=pathlib.Path(a.out); out.mkdir(parents=True,exist_ok=True)
     fps={}; errores={}
     async with async_playwright() as p:
@@ -37,6 +37,7 @@ async def main():
                 pg.on('console',lambda m:errs.append('console.error: '+m.text) if m.type=='error' and 'ERR_' not in m.text else None)
                 await ctx.route('**/*',lambda r: r.continue_() if r.request.url.startswith(('file:','data:')) else r.abort())
                 await pg.goto('file://'+str(pathlib.Path(a.src).resolve()),wait_until='load'); await pg.wait_for_timeout(1200)
+                if a.ocultar: await pg.add_style_tag(content=a.ocultar+'{display:none!important}')
                 if tema=='oscuro':
                     await pg.evaluate("()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('🌙')); if(b) b.click();}")
                     await pg.wait_for_timeout(300)

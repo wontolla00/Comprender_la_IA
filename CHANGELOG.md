@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F4 — 7 diciembre 2026 · persistencia local
+
+Nuevo `js/core/00-almacen.js` (cargado justo tras `<body>`, antes de pintar): `ManualAlmacen` con prefijo `manual.`; si `localStorage` no existe o falla (modo privado, `file://` restringido) todo degrada en silencio. Claves: `manual.modo` (`nucleo`|`completo`, JS 57), `manual.tema` (`claro`|`oscuro`, JS 50), `manual.quiz` (`{quizId: {intentadas, correctas, respuestas}}`, JS 54; al cargar se reaplican las respuestas), `manual.checklists` (casillas con id y `.check-box`) y `manual.progreso` (`{capituloId: % máximo}`, calculado al desplazarse). Cambios visibles: línea «Progreso guardado en este navegador…» con el botón **Borrar mi progreso** (pide una segunda pulsación y recarga) bajo el aviso de modo núcleo, y el comentario de JS 57 («El estado no se persiste») actualizado. Sin valores guardados el comportamiento es el de v189 (núcleo, claro).
+Verificado (`tests/test_persistencia.py`): guardado de las cinco claves, restauración tras recargar, borrado, y funcionamiento sin errores con `localStorage` bloqueado. Capturas y huellas idénticas a v189 con el panel nuevo oculto (`capturas.py --ocultar '#panel-progreso'`); con el panel visible hay un desplazamiento de 1 px.
+**Fallo ya presente en v189, no corregido (pendiente del autor):** 5 botones de quiz con error de sintaxis en su `onclick` (comillas dobles dentro del atributo): 3 opciones de la pregunta 1 de `quiz-cap1` y 2 de la pregunta 2 de `quiz-cap5`; al pulsarlas no pasa nada. Propuesta: sustituir las comillas por « » o `&quot;`. Obsoleto: `test_solo_cambios_f3.py` queda como histórico (etiqueta `refactor-f3`); la referencia de reensamblado pasa a `index.f4.sha256`.
+
 ## Refactor sistema · F3 — 7 diciembre 2026 · consistencia y accesibilidad barata
 
 Cambios de contenido mínimos, solo los del §7 del encargo (`manual/tools/f3_aplicar.py`; `tests/test_solo_cambios_f3.py` comprueba que el resto es idéntico a v189):
@@ -23,7 +29,7 @@ Verificado en navegador (build externo): 0 errores JS, 35 globales presentes, hu
 
 ## Refactor sistema · F0 — 7 diciembre 2026 · línea base (sin cambios en `index.html`)
 
-Rama `refactor/sistema`, tag `v189`, SHA-256 del original en `tests/baseline/index.v189.sha256`. Añadidos `tests/metricas.py` (reproduce el §1 del encargo; salida en `tests/baseline/metricas.v189.json`), `tests/capturas.py` y `tests/comparar.py` (capturas claro/oscuro, escritorio/móvil, y huellas de estilos computados; huellas de referencia en `tests/baseline/huellas.v189.json`). Medido distinto del encargo: `onclick=` en el marcado 279 (no 197; 299 apariciones del texto), `addEventListener` 63 llamadas, 36.357 saltos de línea. Nada queda obsoleto.
+Rama `refactor/sistema`, tag `v189`, SHA-256 del original en `tests/baseline/index.v189.sha256`. Añadidos `tests/metricas.py` (reproduce el §1 del encargo; salida en `tests/baseline/metricas.v189.json`), `tests/capturas.py` y `tests/comparar.py` (capturas claro/oscuro, escritorio/móvil, y huellas de estilos computados; huellas de referencia en `tests/baseline/huellas.v189.json`). Medido distinto del encargo: 36.357 saltos de línea. (Corrección en F4: el recuento de `onclick` por texto dio 279–299 porque cuenta también ejemplos de código; en el DOM son 197, como dice el encargo), `addEventListener` 63 llamadas, 36.357 saltos de línea. Nada queda obsoleto.
 
 ## v189 — 7 diciembre 2026 · §8.8: para quién es una respuesta cacheada
 
