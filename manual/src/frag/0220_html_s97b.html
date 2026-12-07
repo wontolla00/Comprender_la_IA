@@ -16,7 +16,7 @@
 <strong>🧭 Regla de diseño: primero la señal de verificación, después el cómputo</strong>
     Antes de subir N, la profundidad de búsqueda o el presupuesto de razonamiento, pregunta qué elige entre los candidatos y si ese selector puede equivocarse de forma sistemática. Es una regla de diseño de este manual que se desprende de la evidencia anterior, no el resultado de un estudio concreto:
     <ul>
-    <li><b>El selector no es el generador.</b> Si el mismo modelo se puntúa o se corrige solo, no hay crítica externa (Huang et al.). Vale igual para los bucles de agente (salida 1 de §10.4b) y para el juez LLM (§13.14.7).</li>
+    <li><b>El selector no es el generador.</b> Si el mismo modelo se puntúa o se corrige solo, no hay crítica externa (Huang et al.). Vale igual para los bucles de agente (salida 1 de §10.4b) y para el juez LLM (<a href="#s13147">§13.14.7</a>).</li>
     <li><b>Mejor un verificador exacto que uno aprendido.</b> Pruebas, ejecución de código o de SQL, validación de esquema o comparación contra un <i>golden dataset</i> auditable (§13.12) no tienen el problema de aproximación del modelo de recompensa aprendido (Gao, Snell), aunque valen lo que valgan sus casos de prueba. Si solo tienes un selector aprendido, limita N y mide también la caída, no solo la subida.</li>
     <li><b>Mide el coste por tarea resuelta, no por llamada.</b> Las muestras cuestan casi linealmente (Loo) y las ganancias decrecen: compara el coste de cada tarea resuelta correctamente con y sin el cómputo adicional (Cap. 15) antes de generalizar.</li>
     </ul>

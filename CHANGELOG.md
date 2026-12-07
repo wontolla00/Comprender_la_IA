@@ -2,6 +2,16 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, tema herramientas: 13.14) — 7 diciembre 2026 · 13.14 pasa a `volatil/herramientas`; cierra el tema
+
+Con el arreglo de marcado del Cap. 13 ya aplicado (commit propio) y la caja del Apéndice D resuelta, 13.14 entera (13.14.1–13.14.7) se mueve con `git mv`.
+
+- **Movido:** `0311_html_s1314.html` → `volatil/herramientas/`, entre 13.11 y 15.6. Solo se añaden `data-vida="volatil"` y el sello al `<h2>`; **se conservan `data-nivel="profundidad"` y el badge «★ Propuesta del autor»**. En el núcleo queda un párrafo de enlace en el hueco.
+- **Enlaces en prosa** (texto añadido solo en el marcado: se envuelven en `<a>` menciones que ya existían): los fragmentos `0116` (cabecera), `0220` (s97b), `0279` (cabecera), `0290` (s126), `0305` (s138, «ver 13.14»), `0385` (s206, «sección 13.14»), `0430` (índice de conceptos del autor, tres filas) y `0432` (tabla de equivalencias). `tests/menciones_movidas.py` incluye ahora `13.14` y `13.14.1–7`.
+- **`tema.json`:** la descripción de la página nombra el protocolo de crítica multi-modelo y el caso de IBM watsonx.governance de agosto 2026 (13.14.7).
+- **Comprobado:** estáticos en verde; test visual contra la construcción inmediatamente anterior (la de v189 tiene el fallo del recuadro, así que no sirve de referencia para este paso): 204 nodos con estilos idénticos en claro y oscuro, sin errores JS, 7 enlaces entrantes; navegación, TOC y modo núcleo correctos; baseline regenerado.
+- **Tema `herramientas` cerrado:** 8.8 (proxies), 13.11, 13.14, 15.6 y D.2.
+
 ## Refactor sistema · F5 (parte 2, caja del Apéndice D) — 7 diciembre 2026 · la caja viaja con D.1 y D.2
 
 Decisión del autor: la caja «Naturaleza de este apéndice» describe lo que se verificó y cada página volátil debe declararlo, así que se repite literal en las dos.
