@@ -1,81 +1,124 @@
 # F5 · Manifiesto de partición núcleo / volátil (propuesta, sin mover nada)
 
-Generado por `manual/tools/manifiesto.py`. Unidades: 298 · núcleo: 254 (211.721 palabras) · volátil: 37 (32.524 palabras) · se parte por dentro: 7 (3.078 palabras)
+Generado por `manual/tools/manifiesto.py`. Unidades: 298 · núcleo: 255 (212.586 palabras) · volátil: 37 (30.562 palabras) · se parte por dentro: 6 (4.175 palabras)
 
 ## Unidades con aviso (para decidir)
 
 | N.º | Unidad | Etiqueta propuesta | Aviso |
 |---|---|---|---|
-| 4.5 | 4.5 El AI Act y lo que implica para ti (cap4) | núcleo | tiene sello «caduca rápido» pero el encargo lo deja en núcleo |
-| 4.5 | 4.5 El AI Act y lo que implica para ti (cap4) | núcleo | densidad de señales volátiles alta (17.7/1000 palabras): ¿mixta? |
-| 5.5c | 5.5c Capas de atención híbridas: por qué los contextos  (cap5) | núcleo | densidad de señales volátiles alta (19.9/1000 palabras): ¿mixta? |
-| 5.5d | 5.5d RoPE y YaRN: cómo se extiende el contexto sin reen (cap5) | núcleo | densidad de señales volátiles alta (17.1/1000 palabras): ¿mixta? |
-| 5.7f | 5.7f Leyes de escalado: cuántos datos necesita tu model (cap5) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 8.8 | 8.8 Reducción de coste y latencia (cap8) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| — | Modelos de razonamiento nativo (cap9) | núcleo | densidad de señales volátiles alta (49.7/1000 palabras): ¿mixta? |
-| 13.1 | 13.1 Las cuatro dimensiones de calidad en IA (cap13) | núcleo | densidad de señales volátiles alta (15.2/1000 palabras): ¿mixta? |
-| 13.11 | 13.11 RAGAS en profundidad: geometría de la evaluación  (cap13) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 13.14 | 13.14 Crítica multi-modelo: el protocolo de intersecció (cap13) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 15.4b | 15.4b Optimización de costes: prompt caching (cap15) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 15.4c | 15.4c Prefix caching: la reutilización que ocurre antes (cap15) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 15.6 | 15.6 Herramientas del ecosistema MLOps para IA (cap15) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| — | AI Act en la práctica (cap16) | volátil | unidad sin número dentro del Cap. 16 que quizá no es regulación (checkpoint, encabezado de parte…) |
-| — | 16.x Detección técnica de proxies discriminatorios en p (cap16) | volátil | unidad sin número dentro del Cap. 16 que quizá no es regulación (checkpoint, encabezado de parte…) |
-| — | 🏁 Checkpoint del Módulo 3 (cap16) | volátil | unidad sin número dentro del Cap. 16 que quizá no es regulación (checkpoint, encabezado de parte…) |
-| 21.8 | 21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026) → d (cap21) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 21.11 | 21.11 AI Act, RGPD y CNIL: qué obligación es de quién (cap21) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| — | Sistemas multimodales: visión, audio e imagen en produc (cap22) | núcleo | densidad de señales volátiles alta (20.3/1000 palabras): ¿mixta? |
-| 22.1 | 22.1 El giro multimodal: de texto a percepción (cap22) | núcleo | densidad de señales volátiles alta (24.6/1000 palabras): ¿mixta? |
-| 22.2 | 22.2 Modelos de visión-lenguaje (VLM): CLIP, GPT-4V y G (cap22) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 22.4 | 22.4 Generación de imagen: Stable Diffusion y la famili (cap22) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 22.5 | 22.5 Multimodalidad en producción: arquitecturas y patr (cap22) | núcleo | densidad de señales volátiles alta (18.7/1000 palabras): ¿mixta? |
-| 22.7 | 22.7 LLaVA y los modelos multimodales open source local (cap22) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| 22.8 | 22.8 Arquitectura de referencia: pipeline de análisis d (cap22) | núcleo | densidad de señales volátiles alta (16.7/1000 palabras): ¿mixta? |
-| — | Guía de costes y latencia de inferencia (apendice-costes) | núcleo | densidad de señales volátiles alta (16.2/1000 palabras): ¿mixta? |
-| A.1 | A.1 La fórmula básica del coste mensual (apendice-costes) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| C.4 | C.4 Razonamiento y verificación (apendice-referencias) | núcleo | densidad de señales volátiles alta (16.2/1000 palabras): ¿mixta? |
-| D.1 | D.1 Facturación de razonamiento: el coste que no aparec (apendice-notas-campo) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
-| D.2 | D.2 Identidad de agente: de convención a infraestructur (apendice-notas-campo) | volátil | en la lista de volátil pero sin sello «caduca rápido» |
+| 5.5c | 5.5c Capas de atención híbridas: por qué los contextos  (cap5) | núcleo | densidad de señales volátiles alta (19.9/1000): el autor la deja en núcleo; anotar para data-vida |
+| 5.5d | 5.5d RoPE y YaRN: cómo se extiende el contexto sin reen (cap5) | núcleo | densidad de señales volátiles alta (17.1/1000): el autor la deja en núcleo; anotar para data-vida |
+| — | Modelos de razonamiento nativo (cap9) | núcleo | densidad de señales volátiles alta (49.7/1000): el autor la deja en núcleo; anotar para data-vida |
+| 13.1 | 13.1 Las cuatro dimensiones de calidad en IA (cap13) | núcleo | densidad de señales volátiles alta (15.2/1000): el autor la deja en núcleo; anotar para data-vida |
+| — | Sistemas multimodales: visión, audio e imagen en produc (cap22) | núcleo | densidad de señales volátiles alta (20.3/1000): el autor la deja en núcleo; anotar para data-vida |
+| 22.1 | 22.1 El giro multimodal: de texto a percepción (cap22) | núcleo | densidad de señales volátiles alta (24.6/1000): el autor la deja en núcleo; anotar para data-vida |
+| 22.5 | 22.5 Multimodalidad en producción: arquitecturas y patr (cap22) | núcleo | densidad de señales volátiles alta (18.7/1000): el autor la deja en núcleo; anotar para data-vida |
+| 22.8 | 22.8 Arquitectura de referencia: pipeline de análisis d (cap22) | núcleo | densidad de señales volátiles alta (16.7/1000): el autor la deja en núcleo; anotar para data-vida |
+| — | Guía de costes y latencia de inferencia (apendice-costes) | núcleo | densidad de señales volátiles alta (16.2/1000): el autor la deja en núcleo; anotar para data-vida |
+| A.1 | A.1 La fórmula básica del coste mensual (apendice-costes) | núcleo | densidad de señales volátiles alta (48.3/1000): el autor la deja en núcleo; anotar para data-vida |
+| C.4 | C.4 Razonamiento y verificación (apendice-referencias) | núcleo | densidad de señales volátiles alta (16.2/1000): el autor la deja en núcleo; anotar para data-vida |
+
+## Pendiente antes de mover (lectura del cuerpo, sellos y data-vida)
+
+| N.º | Unidad | Etiqueta | Pendiente |
+|---|---|---|---|
+| 3.4 | 3.4 Métricas de evaluación: el nuevo vocabulario | se parte por dentro | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 3.5 | 3.5 El pipeline de evaluación continua | núcleo | marcar data-vida en frases volátiles |
+| 4.5 | 4.5 El AI Act y lo que implica para ti | se parte por dentro | una sola fuente de verdad del AI Act en volatil/ai-act |
+| 5.5 | 5.5 La ventana de contexto: su límite real | núcleo | marcar data-vida en frases volátiles |
+| 5.7f | 5.7f Leyes de escalado: cuántos datos necesita tu  | volátil | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| 5.7f | 5.7f Leyes de escalado: cuántos datos necesita tu  | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 6.10 | 6.10 Viabilidad real de GraphRAG con modelos local | se parte por dentro | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 8.8 | 8.8 Reducción de coste y latencia | volátil | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| 8.8 | 8.8 Reducción de coste y latencia | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 13.1 | 13.1 Las cuatro dimensiones de calidad en IA | núcleo | cambiar el título repetido y acortar (edición: aprobación aparte) |
+| 13.3 | 13.3 El pipeline de evaluación automatizada | se parte por dentro | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 13.11 | 13.11 RAGAS en profundidad: geometría de la evalua | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 13.14 | 13.14 Crítica multi-modelo: el protocolo de inters | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 15.3 | 15.3 Versionado de modelos: el riesgo silencioso | núcleo | marcar data-vida en frases volátiles |
+| 15.4b | 15.4b Optimización de costes: prompt caching | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 15.4c | 15.4c Prefix caching: la reutilización que ocurre  | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 15.6 | 15.6 Herramientas del ecosistema MLOps para IA | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| — | AI Act en la práctica | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 16.2 | 16.2 ¿Qué eres tú según el AI Act? | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 16.3 | 16.3 Sistemas de alto riesgo: las obligaciones con | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 16.4 | 16.4 Modelos de propósito general (GPAI): lo que a | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 16.5 | 16.5 El plan de acción en tres horizontes | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 16.6b | 16.6b El Data Act y la portabilidad de datos: lo q | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 16.7 | 16.7 Métricas de riesgo: de la obligación regulato | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| — | 16.x Detección técnica de proxies discriminatorios | núcleo | leer el cuerpo antes de mover; si es sobre todo legal, volátil |
+| — | 🏁 Checkpoint del Módulo 3 | núcleo | Escenario 3 y entregable «Clasificación AI Act» dependen del AI Act (volátil): enlazar y revisar con la normativa |
+| 21.2 | 21.2 Casos reales documentados | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 21.4 | 21.4 Inyección de prompt indirecta: el vector domi | núcleo | leer y marcar con data-vida los párrafos con fecha y nombre |
+| 21.4 | 21.4 Inyección de prompt indirecta: el vector domi | núcleo | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| 21.5 | 21.5 Exfiltración: la "tríada letal" y los canales | núcleo | leer y marcar con data-vida los párrafos con fecha y nombre |
+| 21.5 | 21.5 Exfiltración: la "tríada letal" y los canales | núcleo | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| 21.6 | 21.6 Seguridad de agentes y MCP: cuando el atacant | núcleo | leer y marcar con data-vida los párrafos con fecha y nombre |
+| 21.6 | 21.6 Seguridad de agentes y MCP: cuando el atacant | núcleo | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| 21.8 | 21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026 | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 21.11 | 21.11 AI Act, RGPD y CNIL: qué obligación es de qu | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 21.12 | 21.12 Referencias | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 22.2 | 22.2 Modelos de visión-lenguaje (VLM): CLIP, GPT-4 | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 22.3 | 22.3 Audio: Whisper (STT) y TTS en producción | se parte por dentro | leer y marcar data-vida |
+| 22.3 | 22.3 Audio: Whisper (STT) y TTS en producción | se parte por dentro | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| 22.3 | 22.3 Audio: Whisper (STT) y TTS en producción | se parte por dentro | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 22.4 | 22.4 Generación de imagen: Stable Diffusion y la f | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 22.7 | 22.7 LLaVA y los modelos multimodales open source  | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| 22.10 | 22.10 Physical AI: cuando el modelo multimodal act | núcleo | decisión del autor pendiente |
+| 22.10 | 22.10 Physical AI: cuando el modelo multimodal act | núcleo | leer el cuerpo y partir si mezcla principio y dato con fecha |
+| A.1 | A.1 La fórmula básica del coste mensual | núcleo | opcional: partir fórmula (núcleo) y cifras (volátil) |
+| R.4 | R.4 — Módulo regulatorio: AI Act y gobernanza | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| D.1 | D.1 Facturación de razonamiento: el coste que no a | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+| D.2 | D.2 Identidad de agente: de convención a infraestr | volátil | proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación) |
+
+## Destino sugerido en volatil/ (un archivo por tema; la fecha va dentro, no en el nombre)
+
+- `volatil/modelos.html`: 2.4b, 5.7b, 5.7c, 5.7d, 5.7e, 5.7f, 5.7g, 9.5, 9.7b
+- `volatil/ai-act.html`: 4.5, AI Act en la práctica, 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.6b, 16.7, 21.11, R.4
+- `volatil/precios-costes.html`: 8.8, 15.4b, 15.4c, A.2, A.3, D.1
+- `volatil/herramientas.html`: 13.11, 13.14, 15.6, D.2
+- `volatil/ciberseguridad-casos.html`: 21.2, 21.8, 21.12
+- `volatil/modelos-multimodales.html`: 22.2, 22.3, 22.4, 22.6, 22.7
 
 ## Volátil propuesto
 
 | N.º | Unidad | Cap. | Sello | Palabras | Razón |
 |---|---|---|---|---|---|
-| 2.4b | 2.4b Elegir un modelo de embedding: la decisión que más | cap2 | 2026-08 · caduca rápido | 237 | lista del encargo; y sello «caduca rápido» |
-| 5.7b | 5.7b MoE — Mixture of Experts: cuando el tamaño nominal | cap5 | 2026-08 · caduca rápido | 816 | lista del encargo; y sello «caduca rápido»; data-nivel=profundidad |
-| 5.7c | 5.7c Cuantización y destilación: cómo caben los modelos | cap5 | 2026-08 · caduca rápido | 1564 | lista del encargo; y sello «caduca rápido»; data-nivel=profundidad |
-| 5.7d | 5.7d Optimización de inferencia: FlashAttention e infer | cap5 | 2026-08 · caduca rápido | 4028 | lista del encargo; y sello «caduca rápido»; data-nivel=profundidad |
-| 5.7e | 5.7e Arquitecturas de hardware: por qué el chip importa | cap5 | 2026-08 · caduca rápido | 512 | lista del encargo; y sello «caduca rápido»; data-nivel=profundidad |
+| 2.4b | 2.4b Elegir un modelo de embedding: la decisión que más | cap2 | 2026-08 · caduca rápido | 237 | lista del encargo |
+| 5.7b | 5.7b MoE — Mixture of Experts: cuando el tamaño nominal | cap5 | 2026-08 · caduca rápido | 816 | lista del encargo; data-nivel=profundidad |
+| 5.7c | 5.7c Cuantización y destilación: cómo caben los modelos | cap5 | 2026-08 · caduca rápido | 1564 | lista del encargo; data-nivel=profundidad |
+| 5.7d | 5.7d Optimización de inferencia: FlashAttention e infer | cap5 | 2026-08 · caduca rápido | 4028 | lista del encargo; data-nivel=profundidad |
+| 5.7e | 5.7e Arquitecturas de hardware: por qué el chip importa | cap5 | 2026-08 · caduca rápido | 512 | lista del encargo; data-nivel=profundidad |
 | 5.7f | 5.7f Leyes de escalado: cuántos datos necesita tu model | cap5 |  | 647 | lista del encargo |
-| 5.7g | 5.7g Cómo se sirve un modelo MoE: routing, expert paral | cap5 | 2026-09 · caduca rápido | 2075 | lista del encargo; y sello «caduca rápido»; data-nivel=profundidad |
+| 5.7g | 5.7g Cómo se sirve un modelo MoE: routing, expert paral | cap5 | 2026-09 · caduca rápido | 2075 | lista del encargo; data-nivel=profundidad |
 | 8.8 | 8.8 Reducción de coste y latencia | cap8 |  | 1470 | lista del encargo |
-| 9.5 | 9.5 Guía de selección: ¿qué modelo para qué tarea? | cap9 | 2026-08 · caduca rápido | 257 | lista del encargo; y sello «caduca rápido» |
-| 9.7b | 9.7b Cómputo en inferencia: generar y elegir | cap9 | 2026-10 · caduca rápido | 1060 | sello «caduca rápido»; data-nivel=profundidad |
+| 9.5 | 9.5 Guía de selección: ¿qué modelo para qué tarea? | cap9 | 2026-08 · caduca rápido | 257 | lista del encargo |
+| 9.7b | 9.7b Cómputo en inferencia: generar y elegir | cap9 | 2026-10 · caduca rápido | 1060 | sello «caduca rápido» (no estaba en la lista del encargo); data-nivel=profundidad |
 | 13.11 | 13.11 RAGAS en profundidad: geometría de la evaluación  | cap13 |  | 1102 | lista del encargo; data-nivel=profundidad |
 | 13.14 | 13.14 Crítica multi-modelo: el protocolo de intersecció | cap13 |  | 2940 | lista del encargo; data-nivel=profundidad |
 | 15.4b | 15.4b Optimización de costes: prompt caching | cap15 |  | 825 | lista del encargo; data-nivel=profundidad |
 | 15.4c | 15.4c Prefix caching: la reutilización que ocurre antes | cap15 |  | 1992 | lista del encargo; data-nivel=profundidad |
 | 15.6 | 15.6 Herramientas del ecosistema MLOps para IA | cap15 |  | 339 | lista del encargo |
-| — | AI Act en la práctica | cap16 |  | 667 | Cap. 16 completo (encargo) |
-| 16.1 | 16.1 La arquitectura del AI Act en cinco minutos | cap16 | 2026-08 · caduca rápido | 126 | Cap. 16 completo (encargo); y sello «caduca rápido» |
-| 16.2 | 16.2 ¿Qué eres tú según el AI Act? | cap16 |  | 470 | Cap. 16 completo (encargo) |
-| 16.3 | 16.3 Sistemas de alto riesgo: las obligaciones concreta | cap16 |  | 508 | Cap. 16 completo (encargo) |
-| 16.4 | 16.4 Modelos de propósito general (GPAI): lo que aplica | cap16 |  | 212 | Cap. 16 completo (encargo) |
-| 16.5 | 16.5 El plan de acción en tres horizontes | cap16 |  | 340 | Cap. 16 completo (encargo) |
-| 16.6 | 16.6 El ecosistema regulatorio global: más allá del AI  | cap16 | 2026-08 · caduca rápido | 517 | Cap. 16 completo (encargo); y sello «caduca rápido» |
-| 16.6b | 16.6b El Data Act y la portabilidad de datos: lo que el | cap16 |  | 496 | Cap. 16 completo (encargo); data-nivel=profundidad |
-| 16.7 | 16.7 Métricas de riesgo: de la obligación regulatoria a | cap16 |  | 597 | Cap. 16 completo (encargo) |
-| — | 16.x Detección técnica de proxies discriminatorios en p | cap16 |  | 2182 | Cap. 16 completo (encargo) |
-| — | 🏁 Checkpoint del Módulo 3 | cap16 |  | 729 | Cap. 16 completo (encargo) |
+| — | AI Act en la práctica | cap16 |  | 667 | cabecera del Cap. 16 (AI Act en la práctica) |
+| 16.1 | 16.1 La arquitectura del AI Act en cinco minutos | cap16 | 2026-08 · caduca rápido | 126 | Cap. 16 (regulación) |
+| 16.2 | 16.2 ¿Qué eres tú según el AI Act? | cap16 |  | 470 | Cap. 16 (regulación) |
+| 16.3 | 16.3 Sistemas de alto riesgo: las obligaciones concreta | cap16 |  | 508 | Cap. 16 (regulación) |
+| 16.4 | 16.4 Modelos de propósito general (GPAI): lo que aplica | cap16 |  | 212 | Cap. 16 (regulación) |
+| 16.5 | 16.5 El plan de acción en tres horizontes | cap16 |  | 340 | Cap. 16 (regulación) |
+| 16.6 | 16.6 El ecosistema regulatorio global: más allá del AI  | cap16 | 2026-08 · caduca rápido | 517 | Cap. 16 (regulación) |
+| 16.6b | 16.6b El Data Act y la portabilidad de datos: lo que el | cap16 |  | 496 | Cap. 16 (regulación); data-nivel=profundidad |
+| 16.7 | 16.7 Métricas de riesgo: de la obligación regulatoria a | cap16 |  | 597 | Cap. 16 (regulación) |
+| 21.2 | 21.2 Casos reales documentados | cap21 |  | 556 | lista del encargo |
 | 21.8 | 21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026) → d | cap21 |  | 1016 | lista del encargo |
-| 21.11 | 21.11 AI Act, RGPD y CNIL: qué obligación es de quién | cap21 |  | 720 | lista del encargo |
+| 21.11 | 21.11 AI Act, RGPD y CNIL: qué obligación es de quién | cap21 |  | 720 | reparto Cap. 21: fusionar con el AI Act del Cap. 16 (fuente única) |
+| 21.12 | 21.12 Referencias | cap21 |  | 609 | lista del encargo; data-nivel=profundidad |
 | 22.2 | 22.2 Modelos de visión-lenguaje (VLM): CLIP, GPT-4V y G | cap22 |  | 600 | lista del encargo |
 | 22.4 | 22.4 Generación de imagen: Stable Diffusion y la famili | cap22 |  | 750 | lista del encargo |
-| 22.6 | 22.6 Modelos de vídeo y el horizonte 2025–2026 | cap22 | 2026-08 · caduca rápido | 306 | lista del encargo; y sello «caduca rápido» |
+| 22.6 | 22.6 Modelos de vídeo y el horizonte 2025–2026 | cap22 | 2026-08 · caduca rápido | 306 | lista del encargo |
 | 22.7 | 22.7 LLaVA y los modelos multimodales open source local | cap22 |  | 302 | lista del encargo |
-| A.1 | A.1 La fórmula básica del coste mensual | apendice-costes |  | 476 | lista del encargo |
-| A.2 | A.2 Tabla de precios de lista (2026) | apendice-costes | consultado 2026-10-23 · caduca rápido | 489 | lista del encargo; y sello «caduca rápido» |
-| A.3 | A.3 Latencia: la otra dimensión de la viabilidad | apendice-costes | 2026-08 · caduca rápido | 589 | lista del encargo; y sello «caduca rápido» |
+| A.2 | A.2 Tabla de precios de lista (2026) | apendice-costes | consultado 2026-10-23 · caduca rápido | 489 | lista del encargo |
+| A.3 | A.3 Latencia: la otra dimensión de la viabilidad | apendice-costes | 2026-08 · caduca rápido | 589 | lista del encargo |
+| R.4 | R.4 — Módulo regulatorio: AI Act y gobernanza | apendice-r |  | 260 | lista del encargo |
 | D.1 | D.1 Facturación de razonamiento: el coste que no aparec | apendice-notas-campo |  | 289 | lista del encargo |
 | D.2 | D.2 Identidad de agente: de convención a infraestructur | apendice-notas-campo |  | 279 | lista del encargo |
 
@@ -84,12 +127,11 @@ Generado por `manual/tools/manifiesto.py`. Unidades: 298 · núcleo: 254 (211.72
 | N.º | Unidad | Cap. | Sello | Palabras |
 |---|---|---|---|---|
 | 3.4 | 3.4 Métricas de evaluación: el nuevo vocabulario | cap3 |  | 1128 |
-| 3.5 | 3.5 El pipeline de evaluación continua | cap3 |  | 125 |
-| 5.5 | 5.5 La ventana de contexto: su límite real | cap5 |  | 111 |
+| 4.5 | 4.5 El AI Act y lo que implica para ti | cap4 | 2026-08 · caduca rápido | 789 |
 | 6.10 | 6.10 Viabilidad real de GraphRAG con modelos locales | cap6 |  | 801 |
 | 9.1 | 9.1 Qué son los modelos de razonamiento nativo | cap9 | 2026-08 | 518 |
 | 13.3 | 13.3 El pipeline de evaluación automatizada | cap13 |  | 239 |
-| 15.3 | 15.3 Versionado de modelos: el riesgo silencioso | cap15 |  | 156 |
+| 22.3 | 22.3 Audio: Whisper (STT) y TTS en producción | cap22 |  | 700 |
 
 ## Pares duplicados del encargo (a decidir por el autor)
 

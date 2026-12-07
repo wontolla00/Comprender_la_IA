@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 1b) — 7 diciembre 2026 · manifiesto con las decisiones del autor (sin mover nada)
+
+El manifiesto aplica el encargo v2 y las respuestas del autor: «Módulos 0–5» = capítulos 0–20 menos lo volátil; Cap. 21/22 partidos según el reparto; 4.5 se parte por dentro; el Checkpoint del Módulo 3 pasa a núcleo fuera del Cap. 16; A.1 a núcleo; 3.5, 5.5 y 15.3 se quedan en núcleo con `data-vida`; los pares duplicados solo se enlazan; archivos de `volatil/` por tema (la fecha va dentro, no en el nombre). Resultado: núcleo 255 unidades (212.586 palabras ≈ 17,7 h), volátil 37 (30.562), se parten 6 (4.175). Listados en el informe: lecturas pendientes, sellos que habría que añadir (cambio de contenido, requiere aprobación) y destino sugerido por tema. No se ha movido ningún fragmento.
+
 ## Refactor sistema · F5 (parte 1) — 7 diciembre 2026 · manifiesto de partición (sin mover nada)
 
 `manual/tools/manifiesto.py` (solo lectura) genera `manual/informes/f5-manifiesto.md` y `.json`: 298 unidades (h1/h2 + sus `<style>`/`<script>`), clasificadas como núcleo 254 / volátil 37 / se parte por dentro 7 a partir de la propuesta de partida del encargo y de los sellos «caduca rápido» (solo 14 de las 37 volátiles tienen el sello; 23 vienen de la lista del encargo). Incluye avisos, pares duplicados del encargo con sus palabras, menciones del AI Act y los bloques de texto ≥ 400 palabras (9: 4 son bloques de código `<pre>`, 5 son `div`). No se ha movido ningún fragmento; esperando la validación del autor. `index.html` y el build no cambian.

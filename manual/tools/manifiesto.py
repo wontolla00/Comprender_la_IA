@@ -10,10 +10,35 @@ def texto(h):
 def palabras(h): return len(re.findall(r"\S+", texto(h)))
 # --- propuesta de partida del encargo (§7), sin verificar; el autor la valida
 def rango(pref, letras): return [pref + c for c in letras]
-VOLATIL = {"A.1","A.2","A.3","D.1","15.4b","15.4c","8.8","2.4b","9.5","15.6",*rango("5.7","bcdefg"),"22.2","22.4","22.6","22.7","21.8","21.11","D.2","13.11","13.14"}
+VOLATIL = {"A.2","A.3","D.1","21.2","21.12","R.4","15.4b","15.4c","8.8","2.4b","9.5","15.6",*rango("5.7","bcdefg"),"22.2","22.4","22.6","22.7","21.8","21.11","D.2","13.11","13.14"}
 VOLATIL_CAP = {16}
-NUCLEO_CAP = {0, 1, 2, 3, 4, 5}; NUCLEO = {"D.3"}
-MIXTO = {"5.5","9.1","6.10","13.3","15.3","3.4","3.5"}
+NUCLEO = {"D.3"}
+MIXTO = {"9.1","6.10","13.3","3.4","5.7f","8.8"}
+# decisiones del autor (documento de respuestas + encargo v2)
+OVERRIDE = {
+  "4.5": ("se parte por dentro", "autor: núcleo corto (qué te afecta) + calendario y actualización al volátil", ["una sola fuente de verdad del AI Act en volatil/ai-act"]),
+  "A.1": ("núcleo", "autor: la fórmula es matemática, no caduca (los precios sí, A.2)", ["opcional: partir fórmula (núcleo) y cifras (volátil)"]),
+  "3.5": ("núcleo", "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles", ["marcar data-vida en frases volátiles"]),
+  "5.5": ("núcleo", "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles", ["marcar data-vida en frases volátiles"]),
+  "15.3": ("núcleo", "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles", ["marcar data-vida en frases volátiles"]),
+  "3.2": ("núcleo", "autor: definición canónica (par 3.2↔13.1)", []),
+  "13.1": ("núcleo", "autor: puente corto hacia 3.2 con su ángulo de producción", ["cambiar el título repetido y acortar (edición: aprobación aparte)"]),
+  "21.1": ("núcleo", "reparto Cap. 21 del encargo", []), "21.3": ("núcleo", "reparto Cap. 21 del encargo", []),
+  "21.4": ("núcleo", "reparto Cap. 21 (pueden tener incidentes/CVE con fecha: esos párrafos al volátil)", ["leer y marcar con data-vida los párrafos con fecha y nombre"]),
+  "21.5": ("núcleo", "reparto Cap. 21 (pueden tener incidentes/CVE con fecha)", ["leer y marcar con data-vida los párrafos con fecha y nombre"]),
+  "21.6": ("núcleo", "reparto Cap. 21 (pueden tener incidentes/CVE con fecha)", ["leer y marcar con data-vida los párrafos con fecha y nombre"]),
+  "21.7": ("núcleo", "reparto Cap. 21 del encargo", []), "21.9": ("núcleo", "reparto Cap. 21 del encargo", []), "21.10": ("núcleo", "reparto Cap. 21 del encargo", []),
+  "21.11": ("volátil", "reparto Cap. 21: fusionar con el AI Act del Cap. 16 (fuente única)", []),
+  "22.1": ("núcleo", "reparto Cap. 22 del encargo", []), "22.5": ("núcleo", "reparto Cap. 22 del encargo", []), "22.8": ("núcleo", "reparto Cap. 22 del encargo", []), "22.9": ("núcleo", "reparto Cap. 22 del encargo", []),
+  "22.3": ("se parte por dentro", "reparto Cap. 22: pipeline STT/TTS y fallos al núcleo; Whisper y herramientas al volátil", ["leer y marcar data-vida"]),
+  "22.10": ("núcleo", "provisional: Physical AI, volátil o profundidad (decide el autor)", ["decisión del autor pendiente"]),
+}
+LEER = {"8.8", "5.7f", "21.4", "21.5", "21.6", "22.3", "22.10"}
+DESTINO = {"A.2": "precios-costes", "A.3": "precios-costes", "8.8": "precios-costes", "15.4b": "precios-costes", "15.4c": "precios-costes", "D.1": "precios-costes",
+  "2.4b": "modelos", "9.5": "modelos", "9.7b": "modelos", "5.7b": "modelos", "5.7c": "modelos", "5.7d": "modelos", "5.7e": "modelos", "5.7f": "modelos", "5.7g": "modelos",
+  "22.2": "modelos-multimodales", "22.4": "modelos-multimodales", "22.6": "modelos-multimodales", "22.7": "modelos-multimodales", "22.3": "modelos-multimodales",
+  "15.6": "herramientas", "13.11": "herramientas", "13.14": "herramientas", "D.2": "herramientas", "21.2": "ciberseguridad-casos", "21.8": "ciberseguridad-casos", "21.12": "ciberseguridad-casos",
+  "4.5": "ai-act", "21.11": "ai-act", "R.4": "ai-act"}
 unidades = []; cur_cap = None; cur_cap_n = None; pend = None
 for nom in orden:
     raw = (src / "frag" / nom).read_bytes().decode("utf-8")
@@ -62,20 +87,27 @@ for u in unidades:
     # señales de volatilidad en el texto (modelos, precios, fechas con año actual) por 1.000 palabras
     sig = len(re.findall(r"\b(?:GPT-?\d|Claude|Gemini|Llama|Mistral|Qwen|DeepSeek|o[134]\b)", t)) + len(re.findall(r"[€$]\s?\d|\d\s?(?:€|USD|\$)", t)) + len(re.findall(r"\b2026\b", t))
     u["senal_volatil"] = round(sig * 1000 / max(1, u["palabras"]), 1)
-    razon = []
-    if n in VOLATIL: etiqueta = "volátil"; razon.append("lista del encargo")
-    elif c in VOLATIL_CAP: etiqueta = "volátil"; razon.append("Cap. 16 completo (encargo)")
+    razon = []; avisos = []; pendiente = []
+    titulo_l = u["titulo"].lower()
+    if n in OVERRIDE: etiqueta, why, pend = OVERRIDE[n]; razon.append(why); pendiente += pend
+    elif "checkpoint del módulo 3" in titulo_l: etiqueta = "núcleo"; razon.append("autor: cierre del Módulo 3, fuera del Cap. 16"); pendiente.append("Escenario 3 y entregable «Clasificación AI Act» dependen del AI Act (volátil): enlazar y revisar con la normativa")
+    elif n is None and c == 16 and "16.x" in u["titulo"]: etiqueta = "núcleo"; razon.append("autor: técnica, núcleo por defecto"); pendiente.append("leer el cuerpo antes de mover; si es sobre todo legal, volátil")
+    elif n is None and c == 16: etiqueta = "volátil"; razon.append("cabecera del Cap. 16 (AI Act en la práctica)")
+    elif n in VOLATIL: etiqueta = "volátil"; razon.append("lista del encargo")
+    elif c in VOLATIL_CAP: etiqueta = "volátil"; razon.append("Cap. 16 (regulación)")
     elif n in MIXTO: etiqueta = "se parte por dentro"; razon.append("lista del encargo")
-    elif n in NUCLEO or (c in NUCLEO_CAP): etiqueta = "núcleo"; razon.append("Cap. 0–5 o D.3 (encargo)")
+    elif c in (21, 22) and n is not None: etiqueta = "núcleo"; razon.append("Cap. 21/22: por defecto núcleo (no está en el reparto)"); avisos.append("sección del Cap. 21/22 sin asignar en el reparto del encargo")
+    elif rapido and n not in NUCLEO: etiqueta = "volátil"; razon.append("sello «caduca rápido» (no estaba en la lista del encargo)")
+    elif n in NUCLEO or (c is not None and c <= 20) or u["capitulo"] in ("apendice-costes", "autoevaluacion"): etiqueta = "núcleo"; razon.append("Módulos 0–5 = cap. 0–20, o D.3")
     elif rapido: etiqueta = "volátil"; razon.append("sello «caduca rápido»")
     else: etiqueta = "núcleo"; razon.append("por defecto")
-    avisos = []
-    if rapido and etiqueta == "núcleo": avisos.append("tiene sello «caduca rápido» pero el encargo lo deja en núcleo")
-    if rapido and etiqueta == "volátil" and "sello" not in " ".join(razon): razon.append("y sello «caduca rápido»")
-    if etiqueta == "volátil" and not rapido and n in VOLATIL: avisos.append("en la lista de volátil pero sin sello «caduca rápido»")
-    if etiqueta == "núcleo" and u["senal_volatil"] >= 15 and u["palabras"] > 150: avisos.append(f"densidad de señales volátiles alta ({u['senal_volatil']}/1000 palabras): ¿mixta?")
-    if etiqueta == "volátil" and n is None and "Cap. 16" in razon[0]: avisos.append("unidad sin número dentro del Cap. 16 que quizá no es regulación (checkpoint, encabezado de parte…)")
+    if n in LEER: pendiente.append("leer el cuerpo y partir si mezcla principio y dato con fecha")
+    if etiqueta in ("volátil", "se parte por dentro") and not u["sellos"]: pendiente.append("proponer sello «AAAA-MM · caduca rápido» (cambio de contenido: requiere aprobación)")
+    if rapido and etiqueta == "núcleo" and n not in OVERRIDE: avisos.append("tiene sello «caduca rápido» pero se deja en núcleo")
+    if etiqueta == "núcleo" and u["senal_volatil"] >= 15 and u["palabras"] > 150: avisos.append(f"densidad de señales volátiles alta ({u['senal_volatil']}/1000): el autor la deja en núcleo; anotar para data-vida")
     if u["nivel_lectura"] == "profundidad": razon.append("data-nivel=profundidad")
+    u["destino"] = DESTINO.get(n) or ("ai-act" if (c == 16 and etiqueta == "volátil") else None) if etiqueta != "núcleo" else None
+    u["pendiente"] = pendiente
     u["etiqueta"] = etiqueta; u["razon"] = "; ".join(razon); u["avisos"] = avisos
     del u["html"]; salida.append(u)
 # bloques de texto largos (≥400 palabras de texto propio)
@@ -121,6 +153,14 @@ L = ["# F5 · Manifiesto de partición núcleo / volátil (propuesta, sin mover 
      "## Unidades con aviso (para decidir)\n", "| N.º | Unidad | Etiqueta propuesta | Aviso |", "|---|---|---|---|"]
 for u in salida:
     for a in u["avisos"]: L.append(f'| {u["numero"] or "—"} | {u["titulo"][:55]} ({u["capitulo"]}) | {u["etiqueta"]} | {a} |')
+L += ["\n## Pendiente antes de mover (lectura del cuerpo, sellos y data-vida)\n", "| N.º | Unidad | Etiqueta | Pendiente |", "|---|---|---|---|"]
+for u in salida:
+    for x in u["pendiente"]: L.append(f'| {u["numero"] or "—"} | {u["titulo"][:50]} | {u["etiqueta"]} | {x} |')
+L += ["\n## Destino sugerido en volatil/ (un archivo por tema; la fecha va dentro, no en el nombre)\n"]
+dd = collections.defaultdict(list)
+for u in salida:
+    if u["destino"]: dd[u["destino"]].append(u["numero"] or u["titulo"][:25])
+L += [f"- `volatil/{k}.html`: " + ", ".join(v) for k, v in dd.items()]
 L += ["\n## Volátil propuesto\n", "| N.º | Unidad | Cap. | Sello | Palabras | Razón |", "|---|---|---|---|---|---|"]
 for u in salida:
     if u["etiqueta"] == "volátil": L.append(f'| {u["numero"] or "—"} | {u["titulo"][:55]} | {u["capitulo"]} | {" ".join(u["sellos"])} | {u["palabras"]} | {u["razon"]} |')
