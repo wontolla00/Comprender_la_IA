@@ -2,6 +2,15 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, recuadros «Resultado de este capítulo») — 7 diciembre 2026
+
+Los recuadros «Resultado de este capítulo» resumen competencias y algunos nombran material que ahora vive en una página volátil (p. ej. Cap. 13: «el protocolo de intersección verificada», que es §13.14). Corrección **solo de enlaces**: no cambia ninguna palabra y no se reescribe ningún resumen (texto del autor).
+
+- **Capítulos afectados:** 2 (`0070`, §2.4b), 13 (`0313`, §13.11 y §13.14), 21 (`0402`, §21.2, §21.8, §21.12) y 22 (`0417`, §22.x). 12 frases enlazadas a la página volátil donde está ahora la sección. Revisados sin hallazgos: 0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16 (su caja vive en `volatil/ai-act`), 17–20, A.3 y autoevaluación.
+- **Verificado:** el texto plano de los cuatro fragmentos es idéntico al anterior; solo se añaden `<a href>`.
+- **Prueba nueva `tests/test_resultados_capitulo.py`:** extrae palabras clave de los títulos de las secciones de `volatil/` y marca, en cada recuadro «Resultado…» del núcleo, las frases que las nombran sin enlace (con lista de falsos positivos revisados: la caja de §3.7 cita RAGAS, que se explica en §3.4/§3.5, no en §13.11). Sin los enlaces marca 20 frases; con ellos, 0.
+- **Texto añadido en esta fase (para revisión del autor):** ninguno en este paso. Los avisos de Cap. 9 y D.3 siguen pendientes de su lectura.
+
 ## Refactor sistema · F5 (parte 2, unidades que se parten por dentro: 6.10, 9.1 y 3.4) — 7 diciembre 2026
 
 Decisiones del autor, tomadas tras leer cada unidad (el manifiesto no traía el tramo volátil de estas tres).
