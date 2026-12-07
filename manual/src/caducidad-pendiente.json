@@ -2,7 +2,6 @@
  "nota": "Badges «⚡ Alta caducidad» puestos a mano en el TOC que el build conserva aunque no haya sello dentro del capítulo, porque su contenido volátil aún no se ha movido ni sellado. Quitar cada id cuando se mueva.",
  "conservar": [
   "cap15",
-  "cap22",
   "apendice-notas-campo"
  ]
 }

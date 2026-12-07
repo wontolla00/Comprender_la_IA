@@ -2,6 +2,15 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, caja de caducidad del Cap. 22) — 7 diciembre 2026 · una caja describe lo que se verificó
+
+- **Caja del Cap. 22 → página volátil, literal** (`modelos-multimodales/00_caja-alta-caducidad.html`; «octubre de 2026 (v159)» intacto: describe lo verificado y eso está allí). Una caja de «alta caducidad con fuentes primarias» sobre secciones que ya no contienen esas fuentes daría una falsa sensación de revisión.
+- **Texto nuevo añadido en el núcleo del Cap. 22 (lista completa, junto al `<h2>` de 4.5 y los párrafos de enlace)**: un aviso breve, sin fecha de verificación («Ejemplos, no una lista vigente. Los nombres de modelos de 22.1, 22.5 y 22.8 son ejemplos, no una lista vigente. Lo que más caduca… está en volatil/modelos-multimodales, junto con el aviso de caducidad que tenía este capítulo»). Se apoya en la última frase de la caja original, que sigue siendo cierta para lo que queda.
+- **Etiqueta «⚡ Alta caducidad»**: fuera de la entrada del Cap. 22 del TOC (el id sale de `caducidad-pendiente.json`; ya no hay sellos en su región). Las páginas volátiles la llevan en el título, derivada de los sellos `caduca rápido` que contienen (no escrita a mano).
+- **Corrección de un defecto mío anterior**: la línea de meta de las páginas volátiles (⏱, público, prerrequisito) salía en blanco sobre fondo claro (heredaba el estilo de la cabecera morada de capítulo); ahora usa el color apagado del tema. Afectaba también a `ai-act`.
+- **Revisión de todas las cajas** (`manual/informes/f5-cajas-caducidad.md`): hay tres de capítulo con la redacción «Contenido de alta caducidad» (Caps. 15, 16, 22; la del 16 ya viajó) y otras cinco con otra forma (Cap. 9, Apéndice A, Apéndice D, aviso del Cap. 8 y de 10.6). El Cap. 15 **no** tiene aún nada movido (15.4b, 15.4c y 15.6 siguen en el núcleo), así que su caja es hoy cierta; se trata cuando se muevan.
+- **Test nuevo** `tests/test_cajas_caducidad.py`: falla si una caja de capítulo queda en el núcleo de un capítulo con secciones ya movidas. Hoy 0; fallará con el Cap. 15 en cuanto se mueva cualquiera de sus secciones, a propósito.
+
 ## Refactor sistema · F5 (parte 2, tema modelos-multimodales) — 7 diciembre 2026 · tercer tema volátil (sin widget; con tablas)
 
 `manual/tools/f5_partir_multimodales.py` crea `manual/src/volatil/modelos-multimodales/`. Al volátil, con `git mv` y sin tocar el texto: 22.2, 22.4, 22.6 y 22.7 enteras; 22.3 salvo la «Lección del mundo real» (Whisper, tabla de WER, TTS, precios y tabla de elección: 22.3.1 y 22.3.2 bajo un `<h2 id="mm3-detalle">` estructural «22.3 (continuación)…»); 22.10 con su plegable. Núcleo: 22.1, 22.5, 22.8, 22.9, la lección de 22.3 (con su `<h2 id="mm3">`), el cierre del capítulo y la cabecera del Apéndice A. Sellos: `caduca rápido · revisión pendiente` (22.6 conserva el suyo, 2026-08); 22.10 conserva `data-nivel="profundidad"`.

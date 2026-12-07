@@ -159,7 +159,7 @@ for tema, v in temas.items():
         etiquetas = sorted({("Cap. " + dur["fragmentos"][n][0][3:]) if n in dur["fragmentos"] else "apéndices" for n in cv["sin_ritmo"]})
         extra = " (sin contar %s: no tienen tiempo declarado)" % ", ".join(etiquetas) if etiquetas else ""
         mins = ("≈ %d min de lectura" % round(cv["minutos"])) if cv["minutos"] >= 0.5 else "tiempo de lectura no declarado"
-        metaline = '<div class="chapter-meta"><span>⏱ %s%s</span><span>🎯 %s</span><span>📋 Prerrequisito: %s</span></div>\n' % (mins, extra if cv["minutos"] >= 0.5 else "", meta.get("publico", ""), meta.get("prerrequisito", ""))
+        metaline = '<div class="chapter-meta" style="color:var(--muted);border-top:1px solid var(--border);margin:8px 0 14px;padding-top:10px;"><span>⏱ %s%s</span><span>🎯 %s</span><span>📋 Prerrequisito: %s</span></div>\n' % (mins, extra if cv["minutos"] >= 0.5 else "", meta.get("publico", ""), meta.get("prerrequisito", ""))
     rev = meta["revision"]; rev_txt = "pendiente de verificar" if rev == "pendiente" else rev
     links = "".join('<link rel="stylesheet" href="../%s">\n' % c for c in css_inc) + '<link rel="stylesheet" href="../css/parche-v146-contraste-widgets-oscuros.css">\n'
     scripts_pie = "".join('<script src="../%s"></script>\n' % j for j in js_inc[1:] if j not in cuerpo)
@@ -169,8 +169,8 @@ for tema, v in temas.items():
            '<button class="modo-btn" id="btn-modo" title="Alterna entre el núcleo obligatorio y el manual completo">📖 Núcleo</button>'
            '<button aria-label="Cambiar entre tema claro y oscuro">🌙</button></div>\n'
            '<div id="prog" style="position:sticky;top:45px;z-index:99;height:4px;background:var(--border);"><div id="prog-fill" style="height:100%%;background:var(--accent);width:0%%;transition:width .3s;"></div></div>\n'
-           '<div class="container">\n<h1 style="font-size:1.8rem;">%s</h1>\n<p><em>%s</em></p>\n%s<p><strong>Revisión: %s.</strong> Edición %s.</p>\n%s</div>\n%s</body>\n</html>\n'
-           ) % (meta["titulo"], links, meta["titulo"], meta["descripcion"], metaline, rev_txt, ed["mes"] if ed else "", cuerpo, scripts_pie)
+           '<div class="container">\n<h1 style="font-size:1.8rem;">%s%s</h1>\n<p><em>%s</em></p>\n%s<p><strong>Revisión: %s.</strong> Edición %s.</p>\n%s</div>\n%s</body>\n</html>\n'
+           ) % (meta["titulo"], links, meta["titulo"], (BADGE if re.search(r"caduca r[aá]pido", cuerpo) else ""), meta["descripcion"], metaline, rev_txt, ed["mes"] if ed else "", cuerpo, scripts_pie)
     (out.parent / "volatil").mkdir(exist_ok=True); (out.parent / "volatil" / (tema + ".html")).write_text(pag, "utf-8")
     print("volátil →", tema + ".html", len(pag), "bytes | css:", [c.split("/")[-1] for c in css_inc if "widgets" in c], "| js:", [j.split("/")[-1] for j in js_inc[4:]])
 if dur: (out.parent / "cifras.json").write_text(json.dumps(cifras, ensure_ascii=False, indent=1), "utf-8")
