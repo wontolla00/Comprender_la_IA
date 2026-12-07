@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v188 — 7 diciembre 2026 · §0.4.6: Context Rot y matiz de RIKER en la nota de medidas de alucinación
+
+Se añade Context Rot (Chroma, 2025) a la nota de §0.4.6 y se matiza RIKER con los resultados de Qwen3 del artículo original: la fabricación no crece con el contexto en todos los modelos. La nota pasa a recoger siete pruebas e informes. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v187 → v188; copia de la v187 en `archivo/`.
+
 ## v187 — 7 diciembre 2026 · §0.4.6: FACTS Grounding en la nota de medidas de alucinación
 
 Se añade a la nota de §0.4.6 una fila de FACTS Grounding con las puntuaciones leídas en la clasificación de Kaggle (actualizada el 14/11/2026, 24 modelos). Se declara que la publica Google. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v186 → v187; copia de la v186 en `archivo/`.
