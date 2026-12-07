@@ -1,7 +1,7 @@
 <h2 id="s611">6.11 Memoria compilada: de la búsqueda al conocimiento internalizado</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
-  Las secciones 6.1–6.10 cubren cómo recuperar información de documentos externos con mayor precisión: vectores, grafos, árboles, hibridación. Esta sección introduce un cambio de paradigma diferente: en lugar de buscar en documentos cada vez que llega una pregunta, el sistema los estudia una vez y construye una memoria interna. Entender este paradigma cambia la pregunta de "¿cómo recupero mejor?" a "¿necesito seguir recuperando en absoluto?".
+  Las secciones 6.1–<a href="#s610">6.10</a> cubren cómo recuperar información de documentos externos con mayor precisión: vectores, grafos, árboles, hibridación. Esta sección introduce un cambio de paradigma diferente: en lugar de buscar en documentos cada vez que llega una pregunta, el sistema los estudia una vez y construye una memoria interna. Entender este paradigma cambia la pregunta de "¿cómo recupero mejor?" a "¿necesito seguir recuperando en absoluto?".
 </div>
 <h3 id="s6111">6.11.1 El límite que todos los RAG comparten<span class="version-badge">2026-08</span></h3>
 <p>RAG vectorial, GraphRAG, PageIndex y todas las arquitecturas híbridas comparten una característica estructural: son <strong>stateless en conocimiento</strong>. Cada query parte de cero, buscando en los documentos originales como si nadie hubiera preguntado nada antes. Esto tiene ventajas reales — trazabilidad exacta, actualización inmediata — pero también un techo:</p>

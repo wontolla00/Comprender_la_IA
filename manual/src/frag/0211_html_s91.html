@@ -11,27 +11,4 @@
 <tr><td>DeepSeek R1</td><td>DeepSeek</td><td>Cadena de pensamiento visible, open weights</td><td>Open source + API</td></tr>
 </tbody>
 </table>
-<div class="callout concept">
-<div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> ARC-AGI-3 es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h4 id="ca-arc-agi3-limite">📐 Concepto del autor: ARC-AGI-3 — el límite arquitectónico de los LLMs <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: hipótesis</span></h4>
-<p>El 25 de marzo de 2026, François Chollet (creador de Keras) presentó <strong>ARC-AGI-3</strong> en Y Combinator: un benchmark de entornos interactivos sin instrucciones. No hay reglas declaradas ni objetivos explícitos. El agente debe explorar, deducir cómo funciona el entorno y descubrir qué significa "ganar" — exactamente lo que hace un niño cuando le pones un videojuego nuevo por primera vez.</p>
-<p>Resultados publicados en el lanzamiento (marzo de 2026). Son una fotografía fechada, no un marcador vigente: consulta el <em>leaderboard</em> actual antes de citarlos.</p>
-<table>
-<thead><tr><th scope="col">Sistema</th><th scope="col">Puntuación ARC-AGI-3 (marzo de 2026)</th></tr></thead>
-<tbody>
-<tr><td>Humanos</td><td><strong>100 %</strong></td></tr>
-<tr><td>Gemini 3.1 Pro</td><td>0,37 %</td></tr>
-<tr><td>Claude Opus 4.6</td><td>0,25 %</td></tr>
-<tr><td>GPT-5.4</td><td>≈ 0 %</td></tr>
-</tbody>
-</table>
-<p>Una lectura posible —<strong>hipótesis del autor</strong>, no demostrada por el benchmark— es que la causa no sea solo falta de datos o de parámetros, sino <strong>estructural</strong>:</p>
-<ul>
-<li>Una red neuronal aprende <em>correlaciones estadísticas</em> sobre datos vistos. Lo hace extraordinariamente bien.</li>
-<li>Un niño de 10 años razona <em>simbólicamente</em>: forma hipótesis, las testea, deduce reglas y las aplica a casos nuevos.</li>
-</ul>
-<p>Según esta hipótesis, serían operaciones distintas y un LLM optimizado para reconocer patrones tendría un techo estructural en la segunda. Pero el benchmark mide sistemas concretos, con un diseño y una métrica concretos, en una fecha concreta: no demuestra por sí solo que ese techo exista ni que sea inevitable (los agentes con herramientas o los sistemas neurosimbólicos de este capítulo podrían cambiar el resultado).</p>
-<div class="warning">
-<strong>⚠️ Implicación de diseño</strong>
-    Cuando evalúes si un modelo de razonamiento nativo resuelve tu problema, pregúntate si el problema requiere <em>recuperar y sintetizar patrones conocidos</em> (donde los LLMs son extraordinarios) o <em>explorar un espacio de reglas desconocido y construir nuevo conocimiento</em> (donde, en marzo de 2026, ARC-AGI-3 registró puntuaciones cercanas a cero en los LLMs evaluados). Que esa diferencia sea de tipo y no solo de grado es la hipótesis del autor: úsala como criterio de cautela al elegir arquitectura, no como ley.
-  </div>
-</div>
+<p class="vida-enlace"><em>Material volátil: <a href="#s91-arc-agi3">§9.1 (Concepto del autor: ARC-AGI-3, el límite arquitectónico de los LLMs)</a>, en volatil/modelos.</em></p>

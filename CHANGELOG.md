@@ -2,6 +2,16 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, unidades que se parten por dentro: 6.10, 9.1 y 3.4) — 7 diciembre 2026
+
+Decisiones del autor, tomadas tras leer cada unidad (el manifiesto no traía el tramo volátil de estas tres).
+
+- **6.10 (GraphRAG con modelos locales) entera a `volatil/modelos`:** 6.10 y 6.10.1–6.10.3 más 6.10b (embeddings estáticos, caso Lattice de agosto de 2026), con el script del estimador (`25-calc-pages.js`). El núcleo conserva el comentario de 6.11 y el separador que había al final del fragmento; el fragmento del script sale de `orden.txt` del núcleo (457 fragmentos). **Es la primera página que carga un JS de widget deducido por el build** (`js: ['25-calc-pages.js']`). Verificado: el estimador da los mismos resultados que en el núcleo en cuatro combinaciones de sliders, en claro y oscuro, sin errores JS; 123 nodos con estilos idénticos (delta −1: el `<hr>` que se queda).
+- **9.1: solo el recuadro «Concepto del autor: ARC-AGI-3»** (entero, con su consejo final, su aviso «Frontera con alta caducidad» y el badge de concepto del autor) a `volatil/modelos`, bajo un `<h2>` estructural añadido «9.1 (continuación) …» con enlace «← volver a §9.1» (texto añadido, mismo recurso que en 8.8). El resto de 9.1 y su badge `2026-08` se quedan. 41 nodos del recuadro con estilos idénticos.
+- **3.4: no se mueve.** El recuadro «Matiz (2026-11)» (BERTScore, METEOR, perplejidad) se marca con `data-vida` y el sello «caduca rápido · revisión pendiente». **Efecto visible:** el sello aparece en el recuadro y la etiqueta «⚡ Alta caducidad» pasa a la entrada del Cap. 3 en el TOC (se deriva de los sellos). Si no se quiere, basta quitar el sello y `data-vida` de ese recuadro.
+- **Enlaces en prosa:** «6.10» en los fragmentos `0164` (6.8), `0171` (6.11), `0191` (7.3) y `0431` (glosario). `tests/menciones_movidas.py` incluye 6.10, 6.10.1–3 y 6.10b. Menciones de «ARC-AGI-3» en 20.1 (`0380`): son referencias al benchmark, no a la sección; no se tocan.
+- `tema.json`, duraciones y baseline actualizados; estáticos en verde.
+
 ## Refactor sistema · F5 (parte 2, ciberseguridad-casos: 21.2, 21.8 y 21.12) — 7 diciembre 2026
 
 - **Movido:** 21.2 (casos reales) y 21.8 (mapa OWASP Top 10 para aplicaciones LLM, con «Y la lista para agentes» y su Matiz 2026-11) enteras, con `git mv`; 21.12 (referencias) cortada antes de «Resultado de este capítulo»: el núcleo conserva el resultado, la navegación y la cabecera del Cap. 22. 21.12 conserva `data-nivel="profundidad"`; 21.2 lleva el sello «caduca rápido · revisión pendiente». En el núcleo queda un párrafo de enlace en cada hueco del Cap. 21. Con 21.5, la página reúne ya 21.2, 21.5, 21.8 y 21.12; `tema.json` actualizado.

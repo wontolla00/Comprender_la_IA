@@ -1,0 +1,103 @@
+<h2 id="s610" data-vida="volatil">6.10 Viabilidad real de GraphRAG con modelos locales <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Los benchmarks de GraphRAG y LightRAG se publican con modelos cloud (GPT-4o, Claude 3.5 Sonnet). Esta sección te da los números reales cuando el modelo es local (Ollama) en hardware sin GPU dedicada o con GPU de consumo. Son los números que nadie publica porque nadie quiere mostrar que su sistema tarda 8 horas en indexar un PDF.
+  </div>
+<h3 id="s6101">6.10.1 La barrera del contexto: num_ctx y su impacto</h3>
+<p>Ollama usa por defecto una ventana de contexto de <strong>2048 tokens</strong>. LightRAG necesita mínimo <strong>32.768 tokens</strong> para extracción de entidades confiable. La diferencia es de 16×. Aumentar <code>num_ctx</code> en Ollama tiene un coste directo en RAM y velocidad:</p>
+<!-- WIDGET: Impacto de num_ctx -->
+<div id="w-numctx" style="margin:20px 0 32px;font-family:system-ui,sans-serif;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;">
+<div style="font-weight:700;font-size:.88rem;color:var(--text);margin-bottom:14px;">📊 Impacto de <code>num_ctx</code> en velocidad y RAM — modelo Qwen2.5:7B en CPU</div>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;">
+<thead>
+<tr style="background:var(--bg);border-bottom:2px solid var(--border);">
+<th style="padding:10px 12px;text-align:left;color:var(--muted);" scope="col">num_ctx</th>
+<th style="padding:10px 12px;text-align:left;color:var(--muted);" scope="col">RAM adicional</th>
+<th style="padding:10px 12px;text-align:left;color:var(--muted);" scope="col">Velocidad (tok/s)</th>
+<th style="padding:10px 12px;text-align:left;color:var(--muted);" scope="col">Tiempo por call (~500 tok output)</th>
+<th style="padding:10px 12px;text-align:left;color:var(--muted);" scope="col">Viabilidad LightRAG</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
+<td style="padding:10px 12px;font-weight:700;">2.048 <span style="color:var(--muted);font-weight:400;font-size:.75rem;">(defecto)</span></td>
+<td style="padding:10px 12px;">~0 GB</td>
+<td style="padding:10px 12px;">8-15 tok/s</td>
+<td style="padding:10px 12px;">~45 seg</td>
+<td style="padding:10px 12px;color:#dc2626;font-weight:700;">❌ Insuficiente</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 12px;font-weight:700;">8.192</td>
+<td style="padding:10px 12px;">+1.5 GB</td>
+<td style="padding:10px 12px;">6-10 tok/s</td>
+<td style="padding:10px 12px;">~70 seg</td>
+<td style="padding:10px 12px;color:#ca8a04;font-weight:700;">⚠️ Mínimo viable</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--orange-light);">
+<td style="padding:10px 12px;font-weight:700;">16.384</td>
+<td style="padding:10px 12px;">+3.5 GB</td>
+<td style="padding:10px 12px;">4-7 tok/s</td>
+<td style="padding:10px 12px;">~110 seg</td>
+<td style="padding:10px 12px;color:#ca8a04;font-weight:700;">⚠️ Aceptable</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 12px;font-weight:700;">32.768</td>
+<td style="padding:10px 12px;">+7 GB</td>
+<td style="padding:10px 12px;">2-4 tok/s</td>
+<td style="padding:10px 12px;">~180 seg</td>
+<td style="padding:10px 12px;color:#16a34a;font-weight:700;">✅ Recomendado</td>
+</tr>
+<tr>
+<td style="padding:10px 12px;font-weight:700;">65.536</td>
+<td style="padding:10px 12px;">+14 GB</td>
+<td style="padding:10px 12px;">&lt;2 tok/s</td>
+<td style="padding:10px 12px;">&gt;400 seg</td>
+<td style="padding:10px 12px;color:#16a34a;font-weight:700;">✅ Óptimo (requiere GPU)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:12px;font-size:.73rem;color:var(--muted);">*Estimaciones basadas en hardware de consumo (CPU: i7-12700, 32 GB RAM). Con GPU NVIDIA RTX 3090: velocidad ×8-15. Valores varían significativamente por modelo y hardware.</div>
+</div>
+</div>
+<h3 id="s6102">6.10.2 Estimación de tiempo de indexación por tamaño de documento</h3>
+<!-- WIDGET: Calculadora de indexación -->
+<div id="w-calc" style="margin:20px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:22px;">
+<div style="font-weight:700;font-size:.88rem;color:var(--text);margin-bottom:16px;">🧮 Estimador de tiempo de indexación</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+<div>
+<label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:6px;">📄 Páginas del documento</label>
+<input id="calc-pages" max="500" min="10" style="width:100%;accent-color:var(--accent);" type="range" value="100"/>
+<div id="calc-pages-val" style="font-size:.82rem;color:var(--text);font-weight:700;text-align:center;">100 páginas</div>
+</div>
+<div>
+<label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:6px;">🤖 Velocidad del modelo (tok/s)</label>
+<input id="calc-speed" max="50" min="1" style="width:100%;accent-color:var(--accent);" type="range" value="6"/>
+<div id="calc-speed-val" style="font-size:.82rem;color:var(--text);font-weight:700;text-align:center;">6 tok/s (CPU local)</div>
+</div>
+</div>
+<div id="calc-result" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:.78rem;">
+<div style="background:var(--green-light);border-radius:8px;padding:12px;text-align:center;border:1px solid var(--border);">
+<div style="font-weight:700;color:var(--green);font-size:.7rem;margin-bottom:4px;">🌲 PageIndex</div>
+<div id="calc-pi" style="font-size:1.1rem;font-weight:700;color:var(--text);">—</div>
+<div style="color:var(--muted);font-size:.7rem;margin-top:2px;">calls TOC + verificación</div>
+</div>
+<div style="background:var(--teal-light);border-radius:8px;padding:12px;text-align:center;border:1px solid var(--border);">
+<div style="font-weight:700;color:var(--teal);font-size:.7rem;margin-bottom:4px;">🕸 LightRAG (800 tok/chunk)</div>
+<div id="calc-lr" style="font-size:1.1rem;font-weight:700;color:var(--text);">—</div>
+<div style="color:var(--muted);font-size:.7rem;margin-top:2px;">extracción entidades + grafo</div>
+</div>
+<div style="background:var(--orange-light);border-radius:8px;padding:12px;text-align:center;border:1px solid var(--border);">
+<div style="font-weight:700;color:var(--orange);font-size:.7rem;margin-bottom:4px;">🏗 Sistema híbrido</div>
+<div id="calc-hyb" style="font-size:1.1rem;font-weight:700;color:var(--text);">—</div>
+<div style="color:var(--muted);font-size:.7rem;margin-top:2px;">PageIndex + LightRAG</div>
+</div>
+</div>
+<div id="calc-warn" style="display:none;margin-top:12px;padding:10px 14px;background:var(--red-light);border-radius:8px;font-size:.78rem;color:var(--red);">
+        ⚠️ Con esta velocidad de modelo, la indexación con LightRAG puede no ser práctica en CPU. Considera usar un modelo cloud para la fase de indexación, o reducir el documento.
+      </div>
+</div>
+</div>
