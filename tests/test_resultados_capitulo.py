@@ -1,11 +1,11 @@
-"""F5 · los recuadros «Resultado de este capítulo/apéndice» del núcleo enumeran lo que el lector sabrá hacer. Si el capítulo tiene secciones movidas a volatil/, esa lista puede
+"""F5 · los recuadros «Resultado de este capítulo/apéndice» del núcleo enumeran lo que el lector sabrá hacer. Si el capítulo tiene secciones movidas a volatil/, esa puede
 prometer algo que ya vive en otra página. El test extrae palabras clave de los títulos (h2/h3 con id) de las páginas volátiles y marca, en cada recuadro del núcleo, las frases
 que las nombran fuera de un enlace. Se corrige enlazando la frase, sin cambiar palabras (el texto es del autor).
  --lista  muestra todas las coincidencias.   REVISADAS: frases examinadas que no remiten a la sección movida."""
 import re, sys, pathlib, html
 raiz = pathlib.Path(__file__).resolve().parents[1]; src = raiz / "manual" / "src"
 GENERICAS = {"LLM","RAG","API","LLMs","RAGAS_"}
-STOP = set("arquitectura diseñar riesgo riesgos métricas decisión elegir evidencia gobernanza contexto mundo pasos protocolo token genera mecanismo problema concretas dashboard operacional regulatoria lista precios dimensión viabilidad evaluación límites propios obligaciones pipelines pipeline multimodal nativo visión lista ".split()) | set("para como sobre entre desde hasta cuando donde porque aunque cuál cuáles esto esta este estos estas otros otras puede pueden tiene tienen mismo misma modelo modelos sistema sistemas capítulo sección producción práctica real reales caso casos manual cómo qué".split())
+STOP = set("arquitectura diseñar riesgo riesgos métricas decisión elegir evidencia gobernanza contexto mundo pasos protocolo token genera mecanismo problema concretas dashboard operacional regulatoria evaluación límites propios obligaciones pipelines pipeline multimodal nativo visión ".split()) | set("para como sobre entre desde hasta cuando donde porque aunque cuál cuáles esto esta este estos estas otros otras puede pueden tiene tienen mismo misma modelo modelos sistema sistemas capítulo sección producción práctica real reales caso casos manual cómo qué".split())
 REVISADAS = [  # (fragmento, frase[:60]) revisadas a mano: no remiten a la sección movida
     # Cap. 3: RAGAS se explica en §3.4/§3.5 (núcleo); §13.11 es la ampliación, no lo que la caja promete.
     ('0082', 'Sabes qué medir (las cuatro dimensiones), con qué (golden dataset'),

@@ -2,6 +2,30 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, cierre: caja del Apéndice A, avisos y lista única de texto nuevo) — 7 diciembre 2026
+
+- **Aviso del Cap. 9 (decisión del autor):** se quita la frase «El marco conceptual de este capítulo es estable» (era un juicio nuevo, no una descripción de lo movido) y se nombra el recuadro de ARC-AGI-3 de 9.1, que también está en `volatil/modelos`. **D.3:** aprobado tal cual. Nota: «antes de diciembre 2026» ya ha pasado; el aviso lo cubre al decir que las fechas no se han revisado.
+- **Enlace «obligación del AI Act o del RGPD» (Cap. 21):** comprobado, apunta a `#s2111` (§21.11, AI Act, RGPD y CNIL; `volatil/ai-act.html#s2111`), no a §21.12. El «§21.12 (referencias)» que figura junto a él es otro enlace, el del párrafo de remisión.
+- **Caps. 5, 8, 9 y 15 leídos a mano** (cajas «Resultado»): no nombran 5.7b–g, 8.8, 9.5, 9.7b, 15.4b/c ni 15.6. Sin cambios.
+- **Apéndice A:** la caja «Alta caducidad — orden relativo de coste, no cifras» (texto literal, «A julio de 2026…») viaja a `volatil/precios-costes`, antes de A.2 y A.3. En el núcleo queda el aviso breve nuevo «Este apéndice se ha dividido…», con enlaces y sin fecha de verificación. La caja «Resultado de este apéndice» enlaza tres frases (A.2 ×2, A.3 ×1), sin cambiar palabras.
+- **Fallo del test corregido:** `test_resultados_capitulo.py` ocultaba «precios», «lista», «latencia» y «dimensión» en su lista de palabras genéricas y por eso no marcaba el Apéndice A. Se quitaron de esa lista.
+
+### Texto nuevo añadido en toda la F5 (lista única, para revisión del autor)
+
+Todo lo demás es texto de v189 movido o enlazado sin cambiar palabras.
+
+- **Rótulos `<h2>` estructurales** (repiten el título de la sección y la marcan como continuación): «4.5 El AI Act y lo que implica para ti (continuación)»; «8.8 (continuación) Caching como capa externa: proxies transparentes»; «9.1 (continuación) Concepto del autor: ARC-AGI-3…»; «22.3 (continuación) Whisper y TTS: modelos, tablas de WER, precios y proveedores». Cada uno con su «← volver a §N.N».
+- **Avisos breves en el núcleo** (`.aviso-ejemplos`, sin fecha de verificación):
+  - Cap. 9: «Los modelos de razonamiento evolucionan rápidamente. Los nombres de modelos concretos son ejemplos, no una lista vigente. Lo que más caduca (la guía de selección, 9.5; el cómputo en inferencia, 9.7b; y el recuadro de ARC-AGI-3 de 9.1, 9.1 (continuación)) está en volatil/modelos, donde también está el aviso de caducidad que tenía este capítulo.»
+  - Cap. 15: «El MLOps para RAG evoluciona rápidamente. Comprueba el changelog del manual antes de usar en producción. Lo que más caduca de este capítulo (prompt caching y prefix caching, 15.4b y 15.4c) está en volatil/precios-costes (donde también está el aviso de caducidad que tenía este capítulo), y las herramientas del ecosistema (15.6), en volatil/herramientas.»
+  - Cap. 22: «Ejemplos, no una lista vigente. Los nombres de modelos de 22.1, 22.5 y 22.8 son ejemplos, no una lista vigente. Lo que más caduca de este capítulo (modelos de visión-lenguaje, voz, imagen, vídeo, licencias y rendimiento) está en volatil/modelos-multimodales, junto con el aviso de caducidad que tenía este capítulo.»
+  - Apéndice A: «Este apéndice se ha dividido. La tabla de precios (A.2) y la latencia (A.3) están en volatil/precios-costes, donde llevan el aviso de caducidad que tenía el apéndice.»
+  - Apéndice D (D.3): «Este apéndice se ha dividido. D.1 (facturación de razonamiento) está en volatil/precios-costes y D.2 (identidad de agente), en volatil/herramientas, donde llevan el aviso de caducidad que tenía el apéndice. D.3 es un patrón de diseño; las fechas que cita («auditorías Q3 2026», «antes de diciembre 2026») son las de la redacción de v189 y no se han revisado.»
+- **Cabecera del Cap. 16:** título «Detección técnica de proxies discriminatorios en producción» (el de 16.x), subtítulo tomado de la frase de apertura de 16.x y meta «⏱ ≈ 11 min de lectura, sin ejecutar el código» (2.182 palabras a 200 ppm; ver el criterio más arriba). Público «Ingeniería de datos y ML, arquitectos, gobernanza» en el núcleo y «Gobernanza, liderazgo, arquitectos, legal» en `ai-act`.
+- **Párrafos de remisión `vida-enlace`** (33 en el núcleo, del tipo «Material volátil: §N (título), en volatil/tema.»), el puente del Cap. 16, el del Checkpoint y el párrafo de hueco de 21.11.
+- **Enlaces** (sin cambiar palabras): 12 en los recuadros «Resultado» de los Caps. 2, 13, 21 y 22 y 3 en el del Apéndice A; las menciones en prosa a secciones movidas (`tests/menciones_movidas.py`).
+- **Etiquetas derivadas, no tecleadas:** «⚡ Alta caducidad» del índice y las horas de lectura se calculan al construir.
+
 ## Refactor sistema · F5 (parte 2, recuadros «Resultado de este capítulo») — 7 diciembre 2026
 
 Los recuadros «Resultado de este capítulo» resumen competencias y algunos nombran material que ahora vive en una página volátil (p. ej. Cap. 13: «el protocolo de intersección verificada», que es §13.14). Corrección **solo de enlaces**: no cambia ninguna palabra y no se reescribe ningún resumen (texto del autor).
