@@ -44,6 +44,7 @@ La copia antigua `06_Comprender_la_IA` (v113) se archivó el 2026-10-04 en `../_
 - **Skills de Uber en §10.9.8 (06/12/2026)**: v184 añade una nota con lo verificado en el blog de ingeniería de Uber sobre evaluación de skills (CI-UB-1). Detalle en `taller/Registro_manual_v183_a_v184.md`.
 - **Medir la alucinación en §0.4.6 (06/12/2026)**: v185 añade una nota con cinco pruebas públicas y lo que mide cada una (CI-HB-1). Detalle en `taller/Registro_manual_v184_a_v185.md`.
 - **Corrección de la nota de alucinación (07/12/2026)**: v186 corrige AA-Omniscience (v1.1, 3.000 preguntas) y HalluHard (con y sin web). Detalle en `taller/Registro_manual_v185_a_v186.md`.
+- **FACTS Grounding en §0.4.6 (07/12/2026)**: v187 añade una fila con las puntuaciones de Kaggle (14/11/2026). Detalle en `taller/Registro_manual_v186_a_v187.md`.
 - **Tablas en móvil (03/12/2026)**: v181 añade una regla de estilo para que las tablas se desplacen dentro de su recuadro en pantallas de hasta 768 px (CI-MV-1). Detalle en `taller/Registro_manual_v180_a_v181.md`.
 - **Corrección visual (03/12/2026)**: v180 acorta dos etiquetas de la figura de 11 pasos del Cap. 0 que se solapaban. Detalle en `taller/Registro_manual_v179_a_v180.md`.
 - **Modelos de decisión tipada (02/12/2026)**: v179 añade en §12.4b el estudio independiente de Rastogi (CI-JV-1). Detalle en `taller/Registro_manual_v178_a_v179.md`.

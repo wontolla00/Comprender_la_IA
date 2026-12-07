@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v187 — 7 diciembre 2026 · §0.4.6: FACTS Grounding en la nota de medidas de alucinación
+
+Se añade a la nota de §0.4.6 una fila de FACTS Grounding con las puntuaciones leídas en la clasificación de Kaggle (actualizada el 14/11/2026, 24 modelos). Se declara que la publica Google. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v186 → v187; copia de la v186 en `archivo/`.
+
 ## v186 — 7 diciembre 2026 · §0.4.6: corrección de la nota de medidas de alucinación
 
 Corrección escrita de la nota de v185 tras leer las fuentes de AA-Omniscience y HalluHard. AA-Omniscience es ahora la v1.1 (3.000 preguntas, no 6.000): Opus 5.5 marca 48 de índice y 50 % de alucinación, y no el 46 que figuraba en v185, copia sin fecha. HalluHard: Opus 4.5 es el mejor solo con búsqueda web; sin ella la media va de 53,8 % a 85,1 %. Origen: Triaje `2026-12-06 (o)`, CI-HB-1. Versión v185 → v186; copia de la v185 en `archivo/`.
