@@ -31,6 +31,19 @@ if not inline:
         if (src / d).exists():
             if (out.parent / d).exists(): shutil.rmtree(out.parent / d)
             shutil.copytree(src / d, out.parent / d)
+# F5 · páginas volátiles: una por tema, con la fecha de revisión dentro (no en el nombre del fichero)
+vol = src / "volatil"
+if vol.exists():
+    for t in sorted(p for p in vol.iterdir() if p.is_dir()):
+        meta = json.loads((t / "tema.json").read_text("utf-8"))
+        cuerpo = "".join((t / n).read_text("utf-8") + "\n" for n in (t / "orden.txt").read_text("utf-8").split())
+        rev = meta["revision"]; rev_txt = "pendiente de verificar" if rev == "pendiente" else rev
+        pag = ('<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8"/>\n<meta content="width=device-width, initial-scale=1.0" name="viewport"/>\n'
+               '<title>%s · Comprender la IA</title>\n<link rel="stylesheet" href="../css/base.css">\n<link rel="stylesheet" href="../css/parche-v146-contraste-widgets-oscuros.css">\n</head>\n<body>\n'
+               '<script src="../js/core/00-almacen.js"></script>\n<div class="container">\n<p><a href="../index.html">← Volver al manual</a></p>\n<h1 style="font-size:1.8rem;">%s</h1>\n'
+               '<p><em>%s</em></p>\n<p><strong>Revisión: %s.</strong> Edición %s.</p>\n%s</div>\n</body>\n</html>\n') % (meta["titulo"], meta["titulo"], meta["descripcion"], rev_txt, ed["mes"] if ed else "", cuerpo)
+        (out.parent / "volatil").mkdir(exist_ok=True); (out.parent / "volatil" / (meta["tema"] + ".html")).write_text(pag, "utf-8")
+        print("volátil →", meta["tema"] + ".html", len(pag), "bytes")
 h = hashlib.sha256(datos).hexdigest(); print(len(trozos), "fragmentos →", out, len(datos), "bytes", h, "(inline)" if inline else "(externo)")
 if "--verify" in sys.argv:
     esperado = (raiz.parent / "tests" / "baseline" / "index.v189.sha256").read_text().split()[0]
