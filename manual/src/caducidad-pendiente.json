@@ -1,6 +1,4 @@
 {
- "nota": "Badges «⚡ Alta caducidad» puestos a mano en el TOC que el build conserva aunque no haya sello dentro del capítulo, porque su contenido volátil aún no se ha movido ni sellado. Quitar cada id cuando se mueva.",
- "conservar": [
-  "apendice-notas-campo"
- ]
+ "nota": "Lista transitoria de badges «⚡ Alta caducidad» puestos a mano que el build conserva aunque no haya sello dentro del capítulo. Vacía desde que el Apéndice D se dividió: la etiqueta se deriva de los sellos presentes.",
+ "conservar": []
 }

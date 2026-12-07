@@ -2,6 +2,17 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, caja del Apéndice D) — 7 diciembre 2026 · la caja viaja con D.1 y D.2
+
+Decisión del autor: la caja «Naturaleza de este apéndice» describe lo que se verificó y cada página volátil debe declararlo, así que se repite literal en las dos.
+
+- **Movido literal (sin tocar una palabra, «Revisión programada: enero 2027» incluida):** la caja pasa a `volatil/precios-costes` (antes de D.1) y a `volatil/herramientas` (antes de D.2), como `00_caja-alta-caducidad-apd.html` en cada una. En el núcleo ya no hay caja.
+- **Texto añadido (no estaba en v189):** aviso breve en la cabecera del Apéndice D del núcleo: «Este apéndice se ha dividido. D.1 … y D.2 … donde llevan el aviso de caducidad que tenía el apéndice. D.3 es un patrón de diseño; las fechas que cita («auditorías Q3 2026», «antes de diciembre 2026») son las de la redacción de v189 y no se han revisado.» Sin fecha de verificación, porque el núcleo no se ha revisado.
+- **Retirado del núcleo (no movido):** la etiqueta «⚠️ Alta caducidad — revisar enero 2027» de la meta de la cabecera del Apéndice D (decía lo mismo que la caja) y la etiqueta «⚠️ Alta caducidad» de la entrada del TOC (escrita a mano en `0004`). Las páginas volátiles llevan la suya, derivada de sus sellos. La etiqueta de la cabecera se registra en `EDITADOS` de `tests/test_volatil.py` como retirada deliberada. `caducidad-pendiente.json` queda vacío.
+- **D.3** no lleva caja.
+- `manual/informes/f5-cajas-caducidad.md` actualizado.
+- Comprobado: `test_volatil`, `test_cifras`, `menciones_movidas`, `test_reensamblado`, `test_accesibilidad`, `test_cajas_caducidad` y `test_fragmentos_equilibrados` en verde; baseline regenerado.
+
 ## Refactor sistema · F5 (arreglo de marcado, Cap. 13) — 7 diciembre 2026 · el recuadro «Resultado de este capítulo» ya no engulle 13.14.6, 13.15 y 13.16
 
 **Es un fallo de marcado de v189, no una decisión de diseño.** En `index.html` v189 el `<div class="resultado-final">` se abría al final de 13.14 (antes del `<h3 id="s13146">`) y se cerraba en «Resultado de este capítulo», de modo que 13.14.6, 13.15 y 13.16 (335 etiquetas) quedaban dentro de un recuadro que en los demás capítulos solo contiene el h3 y un párrafo. Detectado al intentar mover 13.14 a `volatil/herramientas`.

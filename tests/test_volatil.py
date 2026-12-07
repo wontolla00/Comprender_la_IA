@@ -46,7 +46,9 @@ EDITADOS = ("El AI Act europeo (en vigor desde agosto 2024;", "Lección de dise�
             # cabecera del Cap. 16 (decisión del autor, 07/12/2026): título, subtítulo y etiquetas que describían el capítulo antiguo
             "· señalización normativa actualizada", "Cap. 16 — AI Act en la práctica", "Con el sistema técnicamente maduro, el Cap. 16 cubre", "Qué te obliga a hacer la regulación, cuándo",
             # cifras de horas del Módulo 3 calculadas por el build (07/12/2026): ver manual/informes/f5-cifras-de-tiempo.md
-            "~7 h · Obligatorio Nivel 2+")
+            "~7 h · Obligatorio Nivel 2+",
+            # etiqueta de la cabecera del Apéndice D (decisión del autor, 07/12/2026): la caja que anunciaba la revisión de enero 2027 viaja a las páginas volátiles de D.1 y D.2
+            "⚠️ Alta caducidad — revisar enero 2027")
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
