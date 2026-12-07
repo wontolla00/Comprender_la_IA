@@ -11,6 +11,7 @@ Decisiones del autor, tomadas tras leer cada unidad (el manifiesto no traía el 
 - **3.4: no se mueve.** El recuadro «Matiz (2026-11)» (BERTScore, METEOR, perplejidad) se marca con `data-vida` y el sello «caduca rápido · revisión pendiente». **Efecto visible:** el sello aparece en el recuadro y la etiqueta «⚡ Alta caducidad» pasa a la entrada del Cap. 3 en el TOC (se deriva de los sellos). Si no se quiere, basta quitar el sello y `data-vida` de ese recuadro.
 - **Enlaces en prosa:** «6.10» en los fragmentos `0164` (6.8), `0171` (6.11), `0191` (7.3) y `0431` (glosario). `tests/menciones_movidas.py` incluye 6.10, 6.10.1–3 y 6.10b. Menciones de «ARC-AGI-3» en 20.1 (`0380`): son referencias al benchmark, no a la sección; no se tocan.
 - `tema.json`, duraciones y baseline actualizados; estáticos en verde.
+- **13.3 (decisión del autor, 07/12/2026): se queda entera en el núcleo, sin cambios.** El aviso «Cuando el arnés miente» (caso de 2026 de un derivado de Qwen3.6) enseña una lección conceptual estable.
 
 ## Refactor sistema · F5 (parte 2, ciberseguridad-casos: 21.2, 21.8 y 21.12) — 7 diciembre 2026
 
