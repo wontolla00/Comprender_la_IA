@@ -2,5 +2,7 @@
  "tema": "ciberseguridad-casos",
  "titulo": "Ciberseguridad: casos y matices fechados",
  "revision": "pendiente",
- "descripcion": "Casos reales, citas y guías con fecha que acompañan al Cap. 21. Caducan antes que el resto del manual: cada bloque lleva su sello y la fecha de revisión se fija cuando alguien lo verifica."
+ "descripcion": "Casos reales, citas y guías con fecha que acompañan al Cap. 21. Caducan antes que el resto del manual: cada bloque lleva su sello y la fecha de revisión se fija cuando alguien lo verifica.",
+ "publico": "Seguridad, arquitectos, gobernanza",
+ "prerrequisito": "Cap. 21 (21.5)"
 }
