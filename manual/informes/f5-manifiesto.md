@@ -21,7 +21,7 @@ Generado por `manual/tools/manifiesto.py`. Unidades: 298 · núcleo: 254 (210.91
 ## Resultado de la lectura completa (tramos concretos)
 
 - **21.4** (808 pal.): núcleo entera. **21.6** (449): núcleo entera (las demostraciones de Invariant Labs, 2025, son citas dentro de una taxonomía estable).
-- **21.5** (1.352): se parte. Núcleo: tríada letal y tabla de canales. Volátil: «Caso 4 — EchoLeak» (CVE-2025-32711, jun. 2025), «Matiz (2026-10) La inyección que se copia» y «Matiz (2026-11) la guía de la AEPD». Decisión menor abierta: la «Lección de diseño» del Caso 4 es un principio y podría quedarse en núcleo.
+- **21.5** (1.352): se parte. Núcleo: tríada letal y tabla de canales. Volátil: «Caso 4 — EchoLeak» (CVE-2025-32711, jun. 2025), «Matiz (2026-10) La inyección que se copia» y «Matiz (2026-11) la guía de la AEPD». Decidido (autor, opción A): la «Lección de diseño» del Caso 4 se queda en núcleo como recuadro «Por qué el clasificador no basta»; la línea de fuente va al volátil y el núcleo enlaza.
 - **22.3** (700): se parte. Volátil: 22.3.1 Whisper entera (modelos, tabla WER, Matiz, Faster-Whisper), arquitecturas y precios TTS, tabla de elección. Núcleo: «🔴 Lección del mundo real» (latencia percibida y streaming). No hay en el texto un apartado de pipeline STT/TTS genérico que mover al núcleo, solo esa lección.
 - **22.10** (969): volátil con data-nivel=profundidad (decisión del autor); sin lectura adicional.
 - **8.8** (1.470): se parte, mayoría núcleo. Volátil: solo «Caching como capa externa: proxies transparentes» y su nota. El caching de prefijo ya está en 15.4b/c (tabla Anthropic ~90 % / OpenAI ~50 %): se deja con enlace. La caché semántica (con el caso de HyperRAG y el matiz 2026-12) es diseño: núcleo. El bloque «Laboratorio de errores — Prompt engineering» (casos P-1 a P-4) cae dentro de esta unidad por posición.
@@ -58,7 +58,8 @@ Generado por `manual/tools/manifiesto.py`. Unidades: 298 · núcleo: 254 (210.91
 | — | 16.x Detección técnica de proxies discriminatorios | núcleo | leer el cuerpo antes de mover; si es sobre todo legal, volátil |
 | — | 🏁 Checkpoint del Módulo 3 | núcleo | Escenario 3 y entregable «Clasificación AI Act» dependen del AI Act (volátil): enlazar y revisar con la normativa |
 | 21.2 | 21.2 Casos reales documentados | volátil | sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello) |
-| 21.5 | 21.5 Exfiltración: la "tríada letal" y los canales | se parte por dentro | marcar data-vida en 3 bloques; enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4» |
+| 21.5 | 21.5 Exfiltración: la "tríada letal" y los canales | se parte por dentro | decisión A (autor, 07/12/2026): la «Lección de diseño» del Caso 4 se queda en núcleo como recuadro «Por qué el clasificador no basta»; su línea de fuente (CVE-2025-32711, MSRC, Aim Labs) viaja al volátil con el caso y el núcleo deja un enlace |
+| 21.5 | 21.5 Exfiltración: la "tríada letal" y los canales | se parte por dentro | marcar data-vida en 3 bloques (Caso 4 sin la lección, Matiz 2026-10, Matiz 2026-11); enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4» |
 | 21.5 | 21.5 Exfiltración: la "tríada letal" y los canales | se parte por dentro | sello «caduca rápido · revisión pendiente» solo en el fragmento volátil |
 | 21.8 | 21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026 | volátil | sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello) |
 | 21.11 | 21.11 AI Act, RGPD y CNIL: qué obligación es de qu | volátil | sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello) |

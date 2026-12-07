@@ -25,7 +25,7 @@ OVERRIDE = {
   "13.1": ("núcleo", "autor: puente corto hacia 3.2 con su ángulo de producción", ["cambiar el título repetido y acortar (edición: aprobación aparte)"]),
   "21.1": ("núcleo", "reparto Cap. 21 del encargo", []), "21.3": ("núcleo", "reparto Cap. 21 del encargo", []),
   "21.4": ("núcleo", "leída completa: mecanismo y límites, sin hechos con fecha que mover", []),
-  "21.5": ("se parte por dentro", "leída: principio (tríada letal, canales) al núcleo; Caso 4 EchoLeak y dos recuadros «Matiz» fechados al volátil", ["marcar data-vida en 3 bloques; enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»"]),
+  "21.5": ("se parte por dentro", "leída: principio (tríada letal, canales) al núcleo; Caso 4 EchoLeak y dos recuadros «Matiz» fechados al volátil", ["decisión A (autor, 07/12/2026): la «Lección de diseño» del Caso 4 se queda en núcleo como recuadro «Por qué el clasificador no basta»; su línea de fuente (CVE-2025-32711, MSRC, Aim Labs) viaja al volátil con el caso y el núcleo deja un enlace", "marcar data-vida en 3 bloques (Caso 4 sin la lección, Matiz 2026-10, Matiz 2026-11); enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»"]),
   "21.6": ("núcleo", "leída completa: taxonomía de ataques estable (las demostraciones de 2025 son citas)", []),
   "21.7": ("núcleo", "reparto Cap. 21 del encargo", []), "21.9": ("núcleo", "reparto Cap. 21 del encargo", []), "21.10": ("núcleo", "reparto Cap. 21 del encargo", []),
   "21.11": ("volátil", "reparto Cap. 21: fusionar con el AI Act del Cap. 16 (fuente única)", []),
@@ -159,7 +159,7 @@ for u in salida:
     for a in u["avisos"]: L.append(f'| {u["numero"] or "—"} | {u["titulo"][:55]} ({u["capitulo"]}) | {u["etiqueta"]} | {a} |')
 L += ["\n## Resultado de la lectura completa (tramos concretos)\n",
  "- **21.4** (808 pal.): núcleo entera. **21.6** (449): núcleo entera (las demostraciones de Invariant Labs, 2025, son citas dentro de una taxonomía estable).",
- "- **21.5** (1.352): se parte. Núcleo: tríada letal y tabla de canales. Volátil: «Caso 4 — EchoLeak» (CVE-2025-32711, jun. 2025), «Matiz (2026-10) La inyección que se copia» y «Matiz (2026-11) la guía de la AEPD». Decisión menor abierta: la «Lección de diseño» del Caso 4 es un principio y podría quedarse en núcleo.",
+ "- **21.5** (1.352): se parte. Núcleo: tríada letal y tabla de canales. Volátil: «Caso 4 — EchoLeak» (CVE-2025-32711, jun. 2025), «Matiz (2026-10) La inyección que se copia» y «Matiz (2026-11) la guía de la AEPD». Decidido (autor, opción A): la «Lección de diseño» del Caso 4 se queda en núcleo como recuadro «Por qué el clasificador no basta»; la línea de fuente va al volátil y el núcleo enlaza.",
  "- **22.3** (700): se parte. Volátil: 22.3.1 Whisper entera (modelos, tabla WER, Matiz, Faster-Whisper), arquitecturas y precios TTS, tabla de elección. Núcleo: «🔴 Lección del mundo real» (latencia percibida y streaming). No hay en el texto un apartado de pipeline STT/TTS genérico que mover al núcleo, solo esa lección.",
  "- **22.10** (969): volátil con data-nivel=profundidad (decisión del autor); sin lectura adicional.",
  "- **8.8** (1.470): se parte, mayoría núcleo. Volátil: solo «Caching como capa externa: proxies transparentes» y su nota. El caching de prefijo ya está en 15.4b/c (tabla Anthropic ~90 % / OpenAI ~50 %): se deja con enlace. La caché semántica (con el caso de HyperRAG y el matiz 2026-12) es diseño: núcleo. El bloque «Laboratorio de errores — Prompt engineering» (casos P-1 a P-4) cae dentro de esta unidad por posición.",

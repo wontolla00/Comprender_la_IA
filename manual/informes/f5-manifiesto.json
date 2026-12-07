@@ -5744,7 +5744,8 @@
    "senal_volatil": 5.9,
    "destino": "ciberseguridad-casos",
    "pendiente": [
-    "marcar data-vida en 3 bloques; enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»",
+    "decisión A (autor, 07/12/2026): la «Lección de diseño» del Caso 4 se queda en núcleo como recuadro «Por qué el clasificador no basta»; su línea de fuente (CVE-2025-32711, MSRC, Aim Labs) viaja al volátil con el caso y el núcleo deja un enlace",
+    "marcar data-vida en 3 bloques (Caso 4 sin la lección, Matiz 2026-10, Matiz 2026-11); enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»",
     "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
    ],
    "etiqueta": "se parte por dentro",
