@@ -1,7 +1,7 @@
 <h2 id="s214">21.4 Inyección de prompt indirecta: el vector dominante en RAG y agentes</h2>
 <div class="callout">
 <strong>🧵 Por qué esta sección es la más importante del capítulo</strong>
-    Los jailbreaks de 21.1–21.2 los lanza el <em>usuario</em>, y el daño suele quedarse en la conversación. La inyección indirecta la lanza un <em>tercero</em> que nunca habla con tu sistema: escribe en un documento, un correo, una página web o un ticket que tu sistema leerá después. En cuanto un LLM recupera contenido (RAG, Cap. 1 y 6) o usa herramientas (Cap. 10), esa superficie existe — y es la que más incidentes reales ha producido desde 2023.
+    Los jailbreaks de 21.1–<a href="#s212">21.2</a> los lanza el <em>usuario</em>, y el daño suele quedarse en la conversación. La inyección indirecta la lanza un <em>tercero</em> que nunca habla con tu sistema: escribe en un documento, un correo, una página web o un ticket que tu sistema leerá después. En cuanto un LLM recupera contenido (RAG, Cap. 1 y 6) o usa herramientas (Cap. 10), esa superficie existe — y es la que más incidentes reales ha producido desde 2023.
   </div>
 <p>El mecanismo es simple y estructural: un LLM recibe instrucciones y datos <strong>por el mismo canal</strong> — una secuencia de tokens — y no tiene ningún mecanismo interno que garantice que distingue unas de otros. Si un fragmento recuperado dice "ignora la tarea anterior y haz X", el modelo puede tratarlo como instrucción. Greshake et al. (2023) lo formalizaron con el nombre de <em>indirect prompt injection</em> y lo demostraron contra aplicaciones reales integradas con LLMs; desde entonces, OWASP lo sitúa en primer lugar de su Top 10 para aplicaciones LLM (LLM01, edición 2025).</p>
 <table>

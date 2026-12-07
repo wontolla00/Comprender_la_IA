@@ -1641,7 +1641,7 @@
   ],
   "0402_html_s2112.html": [
    "cap21",
-   1
+   0
   ],
   "0403_html_sistemas-multimodales-vision-audio-e-ima.html": [
    "cap22",
@@ -1758,6 +1758,10 @@
   "00_caja-alta-caducidad-cap9.html": [
    "cap9",
    0
+  ],
+  "0402_s2112_ciberseguridad.html": [
+   "cap21",
+   1
   ]
  }
 }

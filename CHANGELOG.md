@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F5 (parte 2, ciberseguridad-casos: 21.2, 21.8 y 21.12) — 7 diciembre 2026
+
+- **Movido:** 21.2 (casos reales) y 21.8 (mapa OWASP Top 10 para aplicaciones LLM, con «Y la lista para agentes» y su Matiz 2026-11) enteras, con `git mv`; 21.12 (referencias) cortada antes de «Resultado de este capítulo»: el núcleo conserva el resultado, la navegación y la cabecera del Cap. 22. 21.12 conserva `data-nivel="profundidad"`; 21.2 lleva el sello «caduca rápido · revisión pendiente». En el núcleo queda un párrafo de enlace en cada hueco del Cap. 21. Con 21.5, la página reúne ya 21.2, 21.5, 21.8 y 21.12; `tema.json` actualizado.
+- **Menciones en prosa:** una sola sin enlazar («21.1–21.2», en 21.4); el patrón de `tests/menciones_movidas.py` incluye 21.2, 21.8 y 21.12. Comprobado además con una búsqueda independiente más amplia (cualquier «21.2/21.8/21.12» fuera de enlaces y etiquetas): sin resultados. Los enlaces de la tabla OWASP hacia el núcleo se reescriben a `../index.html#…` y los entrantes a `volatil/ciberseguridad-casos.html#…`.
+- **Sin cajas de capítulo** en el Cap. 21 (el test de cajas pasa).
+- **Comprobado:** estáticos en verde; test visual contra la construcción inmediatamente anterior: 288 nodos con estilos idénticos en claro y oscuro (deltas declarados: +24 en 21.2, porque las piezas de 21.5, que no llevan `<h2>` propio, quedan tras su `<h2>` en la página; −10 en 21.12, los nodos que se quedan en el núcleo); navegación, TOC y modo núcleo correctos; baseline regenerado.
+
 ## Refactor sistema · F5 (parte 2, tema modelos) — 7 diciembre 2026 · sexto tema con página volátil; quedan sin mover otras unidades del manifiesto
 
 **Pendiente en el manifiesto (no tocado):** 21.2, 21.8 y 21.12, que el manifiesto propone para `ciberseguridad-casos` (hoy solo contiene 21.5), y las unidades marcadas «se parte por dentro» (p. ej. 6.10 y 9.1).
