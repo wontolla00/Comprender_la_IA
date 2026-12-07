@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F0 — 7 diciembre 2026 · línea base (sin cambios en `index.html`)
+
+Rama `refactor/sistema`, tag `v189`, SHA-256 del original en `tests/baseline/index.v189.sha256`. Añadidos `tests/metricas.py` (reproduce el §1 del encargo; salida en `tests/baseline/metricas.v189.json`), `tests/capturas.py` y `tests/comparar.py` (capturas claro/oscuro, escritorio/móvil, y huellas de estilos computados; huellas de referencia en `tests/baseline/huellas.v189.json`). Medido distinto del encargo: `onclick=` en el marcado 279 (no 197; 299 apariciones del texto), `addEventListener` 63 llamadas, 36.357 saltos de línea. Nada queda obsoleto.
+
 ## v189 — 7 diciembre 2026 · §8.8: para quién es una respuesta cacheada
 
 Nota nueva `s88-cache-ambito-2026-12` tras el caso de la caché semántica: la clave debe cubrir todo lo que determina la respuesta, incluida la persona. Documenta un fallo de HyperRAG reproducido con dobles de prueba (la respuesta generada con memoria de un usuario se servía a otro y sobrevivía al borrado) y su corrección, y plantea cuatro preguntas de diseño, marcadas como razonamiento y no como incidentes. Origen: Triaje `2026-12-07 (a)`, CI-GW-1 (el fallo es HR-GW-1). Versión v188 → v189; copia de la v188 en `archivo/`.
