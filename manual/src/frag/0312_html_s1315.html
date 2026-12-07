@@ -31,7 +31,7 @@ assert cfg.index.compress_context is False   # pasa</code></pre>
   </div>
 <h3>Las tres reglas que quedan</h3>
 <table>
-<thead><tr><th>Regla</th><th>Qué evita</th></tr></thead>
+<thead><tr><th scope="col">Regla</th><th scope="col">Qué evita</th></tr></thead>
 <tbody>
 <tr><td>Un <code>assert</code> de evaluación interroga <strong>el atributo que el sistema lee en la ruta caliente</strong>, no el que el arnés acaba de escribir.</td><td>Que el arreglo del defecto sea indistinguible del defecto.</td></tr>
 <tr><td>Un test que busca una cadena en el código fuente comprueba <strong>una intención, no un efecto</strong>. Si el test puede pasar con el sistema roto, no es un test.</td><td>Que la suite en verde se convierta en una fuente de confianza falsa.</td></tr>
@@ -58,7 +58,7 @@ assert cfg.index.compress_context is False   # pasa</code></pre>
 <strong>🔎 Matiz (2026-11) · La validación también decide en la migración de código heredado</strong>
 <p>Es la misma pregunta en otro terreno: cuando un LLM traduce o modifica código, «parece correcto» no es un criterio; cuenta qué comprobación lo acepta. La evidencia publicada es heterogénea, y conviene decir qué mide cada trabajo.</p>
 <table>
-<thead><tr><th>Trabajo</th><th>Qué midió</th><th>Lo que no dice</th></tr></thead>
+<thead><tr><th scope="col">Trabajo</th><th scope="col">Qué midió</th><th scope="col">Lo que no dice</th></tr></thead>
 <tbody>
 <tr><td>Google (Ziftci et al., FSE 2025, arXiv:2504.09691)</td><td>39 migraciones de enteros de 32 a 64 bits (no es código heredado en un lenguaje antiguo): 595 cambios, tres desarrolladores, doce meses. El 74,45 % de los cambios y el 69,46 % de las ediciones los generó el LLM. Cada cambio pasa seis filtros, del más barato al más caro (respuesta completa, no solo espacios, el árbol sintáctico se analiza y cambia, el LLM confirma que el cambio era necesario, compila, pasan los tests) antes de la revisión humana.</td><td>El «50 % de tiempo» es estimación de los desarrolladores, sin cronometrar; sin experimento controlado; un único modelo interno y un único tipo de migración.</td></tr>
 <tr><td>IBM (Hans et al., arXiv:2504.10548)</td><td>De COBOL a Java con tests generados por ejecución simbólica (no por un LLM), a nivel de párrafo: el 84 % de 51 párrafos alcanzó cobertura de ramas completa. Detectó traducciones erróneas, como una condición de bucle invertida.</td><td>Cobertura de ramas no es equivalencia funcional; los propios autores dicen que los tests no la garantizan.</td></tr>

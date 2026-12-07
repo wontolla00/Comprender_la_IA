@@ -233,3 +233,4 @@
         .c-0 { background-color: #ffe4e6; color: #9f1239; }#labtok-widget .c-1 { background-color: #ffedd5; color: #9a3412; }#labtok-widget .c-2 { background-color: #fef9c3; color: #854d0e; }#labtok-widget .c-3 { background-color: #dcfce7; color: #166534; }#labtok-widget .c-4 { background-color: #ccfbf1; color: #115e59; }#labtok-widget .c-5 { background-color: #e0f2fe; color: #0369a1; }#labtok-widget .c-6 { background-color: #e0e7ff; color: #3730a3; }#labtok-widget .c-7 { background-color: #f3e8ff; color: #6b21a8; }#labtok-widget .c-8 { background-color: #fae8ff; color: #86198f; }
 
     
+#labtok-widget header h2:where(.h1) { color: var(--text-dark); font-size: 28px; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 8px; }

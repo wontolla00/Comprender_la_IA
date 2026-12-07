@@ -2,7 +2,7 @@
 <p>El golden dataset es el estándar de evaluación offline: mide el comportamiento del sistema sobre un conjunto de preguntas controladas. Es imprescindible, pero no es suficiente. Un sistema puede superar el 80% de faithfulness en el golden dataset y degradarse al 65% sobre el tráfico real, porque el golden dataset no captura la distribución real de preguntas de usuarios, los casos extremos no anticipados, ni los cambios en el comportamiento del sistema a lo largo del tiempo.</p>
 <h3>Evaluación offline vs. online: qué mide cada una</h3>
 <table>
-<thead><tr><th>Dimensión</th><th>Evaluación offline (golden dataset)</th><th>Evaluación online (tráfico real)</th></tr></thead>
+<thead><tr><th scope="col">Dimensión</th><th scope="col">Evaluación offline (golden dataset)</th><th scope="col">Evaluación online (tráfico real)</th></tr></thead>
 <tbody>
 <tr><td>Qué mide</td><td>Comportamiento sobre casos conocidos y controlados</td><td>Comportamiento sobre la distribución real de uso</td></tr>
 <tr><td>Cuándo ejecutar</td><td>Antes de desplegar cualquier cambio</td><td>Continuamente en producción</td></tr>
@@ -23,7 +23,7 @@
 <li>Las métricas de comportamiento del usuario (reformulación, tiempo, escalado) son señales más rápidas de obtener que las métricas de calidad evaluadas por LLM-as-judge</li>
 </ul>
 <table>
-<thead><tr><th>Cambio a testear</th><th>Métrica primaria</th><th>Tamaño mínimo de muestra orientativo</th><th>Duración típica</th></tr></thead>
+<thead><tr><th scope="col">Cambio a testear</th><th scope="col">Métrica primaria</th><th scope="col">Tamaño mínimo de muestra orientativo</th><th scope="col">Duración típica</th></tr></thead>
 <tbody>
 <tr><td>Cambio de modelo LLM</td><td>Faithfulness evaluada con LLM-as-judge</td><td>500-1000 consultas por variante</td><td>1-2 semanas según tráfico</td></tr>
 <tr><td>Cambio de chunking o embedding</td><td>Hit Rate@5 + tasa de reformulación</td><td>300-500 por variante</td><td>1 semana</td></tr>
@@ -40,7 +40,7 @@
 <h3>Qué test estadístico usar al comparar variantes</h3>
 <p>El A/B testing sobre métricas de LLM tiene una particularidad que los tutoriales genéricos ignoran: casi ninguna métrica de calidad (faithfulness, relevancia, scores de juez) se distribuye normalmente — suelen estar acotadas, sesgadas y con masas en los extremos. Eso decide el test por ti:</p>
 <table>
-<thead><tr><th>Comparas…</th><th>Distribución</th><th>Test</th></tr></thead>
+<thead><tr><th scope="col">Comparas…</th><th scope="col">Distribución</th><th scope="col">Test</th></tr></thead>
 <tbody>
 <tr><td>2 grupos, métrica continua</td><td>No normal (el caso típico en LLM)</td><td>Mann-Whitney U</td></tr>
 <tr><td>2 grupos, métrica continua</td><td>Normal verificada</td><td>t-test de Welch</td></tr>

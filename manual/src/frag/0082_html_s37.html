@@ -1,7 +1,7 @@
 <h2 id="s37">3.7 Umbrales y acciones: el diseño de guardarraíles</h2>
 <p>En tus sistemas de calidad tienes umbrales y acciones: si el null rate supera el 5%, bloqueas la carga. Si la distribución cambia más de 2 desviaciones estándar, lanzas una alerta. En sistemas IA, el mismo principio aplica pero sobre dimensiones de calidad probabilísticas.</p>
 <table>
-<thead><tr><th>Situación</th><th>Umbral orientativo</th><th>Acción recomendada</th></tr></thead>
+<thead><tr><th scope="col">Situación</th><th scope="col">Umbral orientativo</th><th scope="col">Acción recomendada</th></tr></thead>
 <tbody>
 <tr><td>Faithfulness score &lt; 0.7</td><td>Alto riesgo de alucinación</td><td>No mostrar la respuesta. Escalar a humano o pedir reformulación.</td></tr>
 <tr><td>Context recall &lt; 0.5</td><td>El retrieval no encuentra los documentos relevantes</td><td>Revisar chunking y modelo de embedding. El problema está arriba del pipeline.</td></tr>

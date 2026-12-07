@@ -460,7 +460,7 @@
 <div class="qa-a">
 <p>No exactamente — y entender por qué importa para diseñar sistemas RAG. La confusión es habitual. Lo que cambia no es el <em>token</em> (el identificador numérico), sino su <em>representación vectorial</em> tras pasar por la capa de atención. Son tres niveles distintos que el modelo procesa en secuencia:</p>
 <table>
-<thead><tr><th>Nivel</th><th>Qué es</th><th>¿Depende del contexto?</th><th>Ejemplo con "banco"</th></tr></thead>
+<thead><tr><th scope="col">Nivel</th><th scope="col">Qué es</th><th scope="col">¿Depende del contexto?</th><th scope="col">Ejemplo con "banco"</th></tr></thead>
 <tbody>
 <tr><td><strong>Token ID</strong></td><td>Identificador numérico asignado por el tokenizador</td><td>No — siempre el mismo</td><td>ID 4021, en cualquier frase</td></tr>
 <tr><td><strong>Embedding estático</strong></td><td>Vector de base aprendido durante el entrenamiento</td><td>No — valor fijo en los pesos del modelo</td><td>Mismo vector inicial en "voy al banco" y "me siento en el banco"</td></tr>
@@ -480,7 +480,7 @@
 <div class="qa-a">
 <p>Son dos cosas radicalmente distintas que operan en momentos distintos. Confundirlas es el malentendido más frecuente al diseñar sistemas RAG:</p>
 <table>
-<thead><tr><th></th><th>Contexto de atención (el prompt)</th><th>Corpus de entrenamiento (los pesos)</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">Contexto de atención (el prompt)</th><th scope="col">Corpus de entrenamiento (los pesos)</th></tr></thead>
 <tbody>
 <tr><td><strong>Cuándo opera</strong></td><td>En tiempo real, al generar cada token</td><td>Solo durante el entrenamiento, no en producción</td></tr>
 <tr><td><strong>Qué contiene</strong></td><td>Tu pregunta + documentos recuperados + historial de conversación</td><td>Miles de millones de páginas, libros, código — ya no accesibles directamente</td></tr>
@@ -500,7 +500,7 @@
 <div class="qa-a">
 <p>No. "Contexto" se usa hoy para tres cosas que operan en capas distintas, resueltas por perfiles distintos, con herramientas distintas. Confundirlas es la causa más frecuente de que un proyecto de IA empresarial se estanque discutiendo la palabra equivocada:</p>
 <table>
-<thead><tr><th>Altitud</th><th>Qué pregunta</th><th>Quién la posee</th><th>Se resuelve con</th></tr></thead>
+<thead><tr><th scope="col">Altitud</th><th scope="col">Qué pregunta</th><th scope="col">Quién la posee</th><th scope="col">Se resuelve con</th></tr></thead>
 <tbody>
 <tr><td><strong>Intent</strong> (negocio)</td><td>¿Para qué existe esto? ¿Hacia dónde apunta la decisión?</td><td>Producto, negocio, dirección</td><td>Objetivos explícitos, políticas, criterios de priorización</td></tr>
 <tr><td><strong>Meaning</strong> (arquitectura de la información)</td><td>¿Qué significa "cliente", "riesgo", "calidad" en esta organización?</td><td>Arquitectos de datos, gobierno del dato</td><td>Glosarios, ontologías, modelos conceptuales, grafos de entidades</td></tr>

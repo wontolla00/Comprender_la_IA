@@ -1,7 +1,7 @@
 <h2 id="cap153">15.3 Versionado de modelos: el riesgo silencioso</h2>
 <p>Los proveedores de API actualizan sus modelos sin que tú lo solicites. Una actualización del modelo de embedding invalida todo el índice vectorial: los vectores del corpus fueron generados con la versión antigua y ya no son comparables con los vectores de las queries generados con la versión nueva.</p>
 <table>
-<thead><tr><th>Cambio</th><th>Impacto</th><th>Acción requerida</th></tr></thead>
+<thead><tr><th scope="col">Cambio</th><th scope="col">Impacto</th><th scope="col">Acción requerida</th></tr></thead>
 <tbody>
 <tr><td>Actualización de versión menor del LLM (mismo proveedor)</td><td>Posible cambio de comportamiento sutil</td><td>Re-evaluar sobre golden dataset antes de aceptar el cambio en producción</td></tr>
 <tr><td>Migración a nuevo LLM (otro modelo o proveedor)</td><td>Cambio significativo de comportamiento. Los prompts pueden necesitar ajuste.</td><td>A/B testing exhaustivo + revisión de todos los prompts de sistema</td></tr>

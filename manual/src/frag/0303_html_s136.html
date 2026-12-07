@@ -1,6 +1,6 @@
 <h2 id="s136">13.6 Monitorización en producción: el dashboard mínimo</h2>
 <table>
-<thead><tr><th>Métrica</th><th>Frecuencia</th><th>Umbral de alerta</th><th>Acción</th></tr></thead>
+<thead><tr><th scope="col">Métrica</th><th scope="col">Frecuencia</th><th scope="col">Umbral de alerta</th><th scope="col">Acción</th></tr></thead>
 <tbody>
 <tr><td>Faithfulness sobre muestra de producción</td><td>Diaria (automática)</td><td>Caída &gt; 5 puntos vs. baseline</td><td>Revisar si el corpus fue actualizado incorrectamente. Revisar el prompt.</td></tr>
 <tr><td>Hit Rate@5 sobre golden dataset</td><td>Semanal (automática)</td><td>&lt; 0.80</td><td>El retrieval se ha degradado. Revisar si el modelo de embedding cambió de versión.</td></tr>

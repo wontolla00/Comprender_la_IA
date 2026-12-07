@@ -9,7 +9,7 @@
 <h3 id="s033">0.3.3 El parámetro de temperatura</h3>
 <p>La temperatura actúa como regulador de la distribución de probabilidad. Con temperatura baja (≤ 0.2), el <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> más probable domina y el comportamiento es casi <span class="gt">determinista<span class="tt">Propiedad de un sistema de producir siempre exactamente la misma salida para la misma entrada. Los LLM son probabilísticos, no deterministas.</span></span>. Con temperatura alta (&gt; 1.0), la distribución se aplana y opciones menos probables tienen más oportunidades.</p>
 <table>
-<tr><th>Temperatura</th><th>Comportamiento</th><th>Uso recomendado</th><th>Riesgo</th></tr>
+<tr><th scope="col">Temperatura</th><th scope="col">Comportamiento</th><th scope="col">Uso recomendado</th><th scope="col">Riesgo</th></tr>
 <tr><td>0.0 – 0.2</td><td>Casi determinista</td><td>Datos estructurados, código, hechos verificables</td><td>Respuestas repetitivas</td></tr>
 <tr><td>0.3 – 0.7</td><td>Equilibrio fiabilidad-variedad</td><td>Asistentes, resúmenes, explicaciones</td><td>Variabilidad controlada</td></tr>
 <tr><td>0.8 – 1.2</td><td>Alta creatividad</td><td>Generación creativa, brainstorming</td><td>Más alucinaciones</td></tr>
@@ -1180,7 +1180,7 @@ renderDistribution();
 <h3 id="s036">0.3.6 Variabilidad en sistemas complejos</h3>
 <p>En sistemas complejos que encadenan múltiples componentes (reformulación de query, búsqueda <span class="gt">RAG<span class="tt">Arquitectura que combina recuperación de información con generación de texto. Reduce las alucinaciones al anclar las respuestas a fuentes verificables.</span></span>, selección de fragmentos, generación, validación), cada etapa introduce su propia variabilidad.</p>
 <table>
-<tr><th>Contexto</th><th>Tolerancia a variabilidad</th><th>Estrategia recomendada</th></tr>
+<tr><th scope="col">Contexto</th><th scope="col">Tolerancia a variabilidad</th><th scope="col">Estrategia recomendada</th></tr>
 <tr><td>Creativo (poemas, ideas)</td><td>Alta</td><td>T=0.8-1.2, top-p=0.95</td></tr>
 <tr><td>Informativo general</td><td>Media</td><td>T=0.4-0.7, top-p=0.9</td></tr>
 <tr><td>Técnico documentado</td><td>Baja</td><td>T=0.1-0.3, seeds fijas</td></tr>

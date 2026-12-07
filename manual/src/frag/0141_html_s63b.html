@@ -16,7 +16,7 @@
 </div>
 <p>En cada iteración, MMR selecciona el fragmento que maximiza simultáneamente su similitud con la query <em>y</em> su diferencia respecto a los fragmentos ya elegidos. El resultado: un conjunto de top-K que cubre ángulos distintos del problema en lugar de repetir el más probable.</p>
 <table>
-<thead><tr><th>λ</th><th>Comportamiento</th><th>Cuándo usarlo</th></tr></thead>
+<thead><tr><th scope="col">λ</th><th scope="col">Comportamiento</th><th scope="col">Cuándo usarlo</th></tr></thead>
 <tbody>
 <tr><td>λ = 1,0</td><td>Relevancia pura (sin diversidad). Equivalente a re-ranking estándar.</td><td>Preguntas factuales con una única respuesta correcta</td></tr>
 <tr><td>λ = 0,7</td><td>Prioriza relevancia pero descarta redundantes.</td><td>Estándar recomendado para producción general</td></tr>

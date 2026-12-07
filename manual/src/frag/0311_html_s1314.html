@@ -9,7 +9,7 @@
 <h3 id="s13141">13.14.1 El caso de campo: siete evaluadores, un panel defectuoso</h3>
 <p>El protocolo de esta sección procede de un ejercicio documentado (junio de 2026): un mismo artefacto extenso —dos documentos, unas 40.000 palabras en total— sometido al mismo prompt de crítica estructurada en siete modelos de proveedores distintos. El prompt exigía dictámenes por sección, citas ancladas, una subtarea de calibración y el autoetiquetado de recomendaciones regresivas. Resultado del panel, <em>antes</em> de leer una sola recomendación:</p>
 <table>
-<thead><tr><th>Modo de fallo observado</th><th>Frecuencia en el panel</th><th>Mecanismo que lo detectó</th></tr></thead>
+<thead><tr><th scope="col">Modo de fallo observado</th><th scope="col">Frecuencia en el panel</th><th scope="col">Mecanismo que lo detectó</th></tr></thead>
 <tbody>
 <tr><td><strong>Crítica confabulada de extremo a extremo</strong>: dictámenes fluidos y estructurados sobre secciones y citas que no existen en el material</td><td>1 de 7</td><td>Anclaje contra la fuente (las "citas" no eran localizables; los objetos evaluados eran inventados)</td></tr>
 <tr><td><strong>Errores de lectura graves</strong>: atribuciones cruzadas, negación de contenido presente en el material</td><td>1 de 7</td><td>Verificación puntual de sus hallazgos de inconsistencia (eran espurios)</td></tr>
@@ -87,7 +87,7 @@
 <p>Las cinco subsecciones anteriores tratan el caso en que varios modelos <em>critican</em> un artefacto existente. Ahí la regla de 20.6 se sostiene: si tres sistemas con entrenamientos distintos señalan el mismo defecto de un material que ninguno escribió, la convergencia es señal. Este apartado documenta el caso simétrico —varios modelos <strong>generan</strong> sobre el mismo tema— y muestra que ahí la regla se invierte.</p>
 <p><strong>El caso.</strong> Cinco modelos de cinco proveedores distintos, mismo encargo: un panel comparativo sobre un tema técnico especializado con dimensión conceptual disputada. Cinco entregables independientes, sin contacto entre ellos. Lo que produjeron:</p>
 <table>
-<thead><tr><th>Observación</th><th>Panel (n=5)</th><th>Lectura</th></tr></thead>
+<thead><tr><th scope="col">Observación</th><th scope="col">Panel (n=5)</th><th scope="col">Lectura</th></tr></thead>
 <tbody>
 <tr><td>Llegan al mismo veredicto sobre la cuestión central</td><td>5 / 5</td><td>Convergencia total — que es exactamente lo que la regla de 20.6 leería como diagnóstico establecido.</td></tr>
 <tr><td>Aportan alguna referencia verificable</td><td>1 / 5</td><td>Cuatro paneles con aspecto de análisis documentado y cero fuentes. La forma de la evidencia sin la evidencia.</td></tr>

@@ -42,7 +42,7 @@
   </div>
 <h3>Reglas de diseño para sistemas recursivos seguros</h3>
 <table>
-<thead><tr><th>Riesgo</th><th>Mitigación</th></tr></thead>
+<thead><tr><th scope="col">Riesgo</th><th scope="col">Mitigación</th></tr></thead>
 <tbody>
 <tr>
 <td>No terminación</td>
@@ -77,7 +77,7 @@
 <h3>El coste como primer factor de eliminación</h3>
 <p>En la práctica, la mayoría de los proyectos recursivos no fracasan por entropía acumulada: fracasan antes, por coste y latencia inasumibles. La entropía es un riesgo de calidad que se descubre en producción; el coste es un problema de viabilidad que puede calcularse antes de escribir una línea de código.</p>
 <table>
-<thead><tr><th>Configuración</th><th>Llamadas API por tarea compleja</th><th>Coste estimado por tarea</th><th>Latencia típica</th></tr></thead>
+<thead><tr><th scope="col">Configuración</th><th scope="col">Llamadas API por tarea compleja</th><th scope="col">Coste estimado por tarea</th><th scope="col">Latencia típica</th></tr></thead>
 <tbody>
 <tr><td>Pipeline lineal (3 agentes)</td><td>3-5</td><td>0,05 – 0,20 €</td><td>5-15 segundos</td></tr>
 <tr><td>Recursivo profundidad 2, factor 3</td><td>10-15</td><td>0,20 – 0,80 €</td><td>30-90 segundos</td></tr>

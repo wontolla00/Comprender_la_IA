@@ -9,7 +9,7 @@
 <h3>2 · Mover la flota</h3>
 <p>Con el grafo real identificado, tres patrones cubren la mayoría de los casos de producción:</p>
 <table>
-<thead><tr><th>Patrón</th><th>Cuándo</th><th>Riesgo si se aplica mal</th></tr></thead>
+<thead><tr><th scope="col">Patrón</th><th scope="col">Cuándo</th><th scope="col">Riesgo si se aplica mal</th></tr></thead>
 <tbody>
 <tr><td><strong>Fan-out / fan-in en barrera</strong></td><td>Subtareas independientes que después deben converger (p. ej. analizar 5 documentos en paralelo, sintetizar al final)</td><td>La barrera espera al nodo más lento; un solo nodo colgado bloquea todo el fan-in</td></tr>
 <tr><td><strong>Patrón diamante</strong></td><td>Una entrada se bifurca en caminos que se recombinan antes de continuar (p. ej. verificación + generación en paralelo, fusión posterior)</td><td>Fusionar salidas de caminos que evaluaron cosas distintas produce una síntesis que parece coherente y no lo es</td></tr>

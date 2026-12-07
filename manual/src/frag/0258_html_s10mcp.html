@@ -6,7 +6,7 @@
 <h3 id="s10101">10.10.1 MCP y A2A — dos protocolos que resuelven cosas distintas</h3>
 <p>En 2024–2025 surgieron dos estándares abiertos que se complementan, no compiten, aunque la prensa los compare a menudo:</p>
 <table>
-<thead><tr><th>Protocolo</th><th>Origen</th><th>Qué estandariza</th><th>Gobernanza actual</th></tr></thead>
+<thead><tr><th scope="col">Protocolo</th><th scope="col">Origen</th><th scope="col">Qué estandariza</th><th scope="col">Gobernanza actual</th></tr></thead>
 <tbody>
 <tr><td><strong>MCP</strong> (Model Context Protocol)</td><td>Anthropic, noviembre 2024</td><td>Cómo un agente se conecta a herramientas, datos y recursos externos — el mismo patrón que este manual usa en el Cap. 10 para tool use, pero con un formato común en lugar de un adaptador distinto por cada integración. Es la capa <em>agente → herramienta</em>.</td><td>Donado a la Linux Foundation (proyecto AAIF), diciembre 2025</td></tr>
 <tr><td><strong>A2A</strong> (Agent2Agent)</td><td>Google, abril 2025</td><td>Cómo un agente delega una tarea en otro agente —de otra organización o stack— sin que ninguno necesite conocer la implementación interna del otro: descubrimiento de capacidades, negociación de tarea, devolución de resultado. Es la capa <em>agente → agente</em>.</td><td>Donado a la Linux Foundation, junio 2025</td></tr>
@@ -34,7 +34,7 @@
 <li><b>Respuesta.</b> El modelo contesta a la persona con el resultado como entrada.</li>
 </ol>
 <table>
-<thead><tr><th>Primitiva</th><th>Quién decide cuándo se usa</th><th>Ejemplo</th><th>Qué exige el spec</th></tr></thead>
+<thead><tr><th scope="col">Primitiva</th><th scope="col">Quién decide cuándo se usa</th><th scope="col">Ejemplo</th><th scope="col">Qué exige el spec</th></tr></thead>
 <tbody>
 <tr><td><b>Herramientas</b></td><td>El modelo (con una persona en el bucle, recomendado)</td><td>Consultar el tiempo; buscar en notas</td><td>El servidor <em>debe</em> validar entradas, controlar el acceso, limitar la tasa y sanear salidas; el cliente <em>debe</em> tratar las anotaciones como no confiables salvo que el servidor lo sea</td></tr>
 <tr><td><b>Recursos</b></td><td>La aplicación (selección explícita, búsqueda o inclusión automática)</td><td>Adjuntar un fichero o un esquema como contexto</td><td>Validar los URI y sanear las rutas de <code>file://</code></td></tr>

@@ -6,7 +6,7 @@
   </div>
 <p>Los precios de la tabla anterior son para el componente de generación estándar. Las arquitecturas avanzadas añaden costes propios que pueden cambiar el análisis de viabilidad. Esta tabla usa órdenes de magnitud estimados por el autor, no medidos ni extraídos de una fuente primaria — valida siempre con una prueba de 500 consultas reales antes de comprometer una arquitectura.</p>
 <table>
-<thead><tr><th>Componente</th><th>Coste estimado</th><th>Latencia añadida</th><th>Cuándo merece la pena</th><th>Riesgo principal</th></tr></thead>
+<thead><tr><th scope="col">Componente</th><th scope="col">Coste estimado</th><th scope="col">Latencia añadida</th><th scope="col">Cuándo merece la pena</th><th scope="col">Riesgo principal</th></tr></thead>
 <tbody>
 <tr><td><strong>GraphRAG — indexación inicial</strong></td><td>1–5 USD / 1K páginas (con LLM de frontera para extracción). Con modelos baratos: 0.1–0.5 USD / 1K páginas.</td><td>N/A (offline)</td><td>Corpus relacional, compliance, preguntas multi-hop</td><td>Coste upfront alto; re-extracción costosa si el corpus cambia frecuentemente</td></tr>
 <tr><td><strong>GraphRAG — query</strong></td><td>+0.002–0.01 USD / query (traversal + generación de respuesta sobre comunidades)</td><td>+150–400 ms</td><td>Preguntas que cruzan múltiples entidades o requieren síntesis global del corpus</td><td>Traversal profundo → timeout si el grafo está mal podado; respuestas globales pueden ser costosas en tokens</td></tr>
@@ -24,7 +24,7 @@
 <h4 id="ca-neurosimbolica-coste">📐 Concepto del autor: Reducción de coste con arquitecturas neurosimbólicas <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: hipótesis</span></h4>
 <p>La tabla anterior cubre arquitecturas donde el LLM grande es el componente central. Las arquitecturas neurosimbólicas cambian la ecuación de coste de forma cualitativa: el componente lingüístico puede ser un LLM ligero (modelo pequeño, optimizado para interfaz de lenguaje natural), mientras que el trabajo de verificación y razonamiento lógico lo realiza un planificador simbólico determinista — que es computacionalmente barato en comparación con la inferencia de un LLM grande.</p>
 <table>
-<thead><tr><th>Arquitectura</th><th>Coste relativo de inferencia</th><th>Cuándo aplica</th></tr></thead>
+<thead><tr><th scope="col">Arquitectura</th><th scope="col">Coste relativo de inferencia</th><th scope="col">Cuándo aplica</th></tr></thead>
 <tbody>
 <tr><td>LLM grande (frontier model) solo</td><td>100 % (referencia)</td><td>Lenguaje general, creatividad, contexto implícito</td></tr>
 <tr><td>RAG + LLM grande</td><td>110-140 % (+ retrieval)</td><td>Conocimiento actualizable, dominio específico</td></tr>

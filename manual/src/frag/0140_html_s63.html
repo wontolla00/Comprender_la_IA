@@ -1,7 +1,7 @@
 <h2 id="s63">6.3 Re-ranking: el paso que separa lo bueno de lo excelente<span class="version-badge">2025-11</span></h2>
 <p>El retrieval inicial (BM25 + vectorial) es eficiente pero impreciso: recupera 20-50 candidatos rápidamente. El re-ranking evalúa esos candidatos con más profundidad para ordenarlos mejor antes de pasarlos al LLM.</p>
 <table>
-<thead><tr><th>Enfoque</th><th>Cómo funciona</th><th>Coste</th><th>Ganancia típica</th></tr></thead>
+<thead><tr><th scope="col">Enfoque</th><th scope="col">Cómo funciona</th><th scope="col">Coste</th><th scope="col">Ganancia típica</th></tr></thead>
 <tbody>
 <tr><td>Sin re-ranking</td><td>Los top-K del retrieval van directamente al LLM</td><td>Ninguno</td><td>Línea base</td></tr>
 <tr><td>Cross-encoder (open-weight)</td><td>Modelo local evalúa cada par (query, documento) conjuntamente. Sin llamada API.</td><td>Bajo-medio (CPU/GPU propia)</td><td>+10-20% en calidad</td></tr>

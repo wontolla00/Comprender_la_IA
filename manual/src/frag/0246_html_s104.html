@@ -15,7 +15,7 @@
 <h3>Tool use: capacidad del modelo vs. arquitectura del sistema</h3>
 <p>Una distinción que el 80% de los proyectos no hace desde el principio y que genera deuda técnica: <strong>tool use como capacidad del modelo</strong> (function calling nativo de la API) y <strong>tool use como arquitectura del sistema</strong> (cómo el sistema gestiona el routing, la validación y los fallos) son dos problemas distintos con soluciones distintas.</p>
 <table>
-<thead><tr><th>Dimensión</th><th>Tool use como capacidad del modelo</th><th>Tool use como arquitectura del sistema</th></tr></thead>
+<thead><tr><th scope="col">Dimensión</th><th scope="col">Tool use como capacidad del modelo</th><th scope="col">Tool use como arquitectura del sistema</th></tr></thead>
 <tbody>
 <tr><td><strong>Qué es</strong></td><td>El LLM puede decidir llamar a una función y estructurar los parámetros. OpenAI function calling, Anthropic tool use, Gemini function declarations.</td><td>Cómo el sistema gestiona: qué herramientas exponer, cómo validar los outputs, qué hacer cuando falla, cómo evitar acciones no autorizadas.</td></tr>
 <tr><td><strong>Problema principal</strong></td><td>Selección incorrecta de herramienta, parámetros mal formados, alucinación de valores.</td><td>Acción irreversible sin validación, inyección a través del output de la herramienta, fallo en cascada, coste descontrolado.</td></tr>

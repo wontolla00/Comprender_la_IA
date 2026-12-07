@@ -1,7 +1,7 @@
 <h2 id="s64">6.4 Índices ANN: la ingeniería detrás de la velocidad</h2>
 <p>Con millones de vectores, comparar la query contra todos ellos uno a uno es computacionalmente inviable. Los algoritmos de búsqueda aproximada de vecinos (ANN) resuelven esto sacrificando una pequeña cantidad de precisión a cambio de velocidad:</p>
 <table>
-<thead><tr><th>Algoritmo</th><th>Velocidad</th><th>Precisión</th><th>Memoria</th><th>Mejor para</th></tr></thead>
+<thead><tr><th scope="col">Algoritmo</th><th scope="col">Velocidad</th><th scope="col">Precisión</th><th scope="col">Memoria</th><th scope="col">Mejor para</th></tr></thead>
 <tbody>
 <tr><td>HNSW</td><td>Muy alta</td><td>Muy alta</td><td>Alta</td><td>Estándar de facto en producción</td></tr>
 <tr><td>IVF + PQ</td><td>Muy alta</td><td>Media</td><td>Muy baja</td><td>Corpus masivos (&gt;100M vectores) con RAM limitada</td></tr>

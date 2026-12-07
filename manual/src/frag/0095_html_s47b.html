@@ -192,7 +192,7 @@ def text_to_sql(pregunta: str) -&gt; str:
 <strong>Antes de subir de modelo: diagnostica por etapa, no por reflejo</strong>
 <p>Cuando una query de Text-to-SQL falla, el reflejo habitual es "probemos con un modelo mejor" — el gasto sube, el acierto no siempre. La razón: Text-to-SQL es un <em>pipeline</em>, no un modelo, con al menos cinco puntos donde puede fallar de forma independiente. Mismo principio que el diagnóstico de tres ramas del techo del oráculo (§7.1) — no toques el componente equivocado sin saber cuál es el que falla:</p>
 <table>
-<thead><tr><th>Etapa</th><th>Qué puede fallar</th><th>Cómo se detecta</th></tr></thead>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Qué puede fallar</th><th scope="col">Cómo se detecta</th></tr></thead>
 <tbody>
 <tr><td>Selección de esquema</td><td>El LLM recibe tablas/columnas irrelevantes o le falta la relevante — el problema es de <em>qué contexto de esquema</em> se le da, no de cómo genera SQL.</td><td>Fijar el esquema correcto a mano para un subconjunto de casos; si el acierto sube mucho, el problema vivía aquí.</td></tr>
 <tr><td>Retrieval del esquema</td><td>Con muchas tablas, el paso que decide qué schema traer (búsqueda, no generación) recupera mal — mismo fallo que el retrieval documental, aplicado a metadatos de tablas.</td><td>Medir Recall@k sobre qué tablas/columnas eran realmente necesarias, igual que un golden dataset de retrieval (§13.2).</td></tr>

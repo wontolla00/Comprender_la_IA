@@ -61,7 +61,7 @@
   </div>
 <p>La solución no es buscar mejor dentro del grafo completo: es no entregar el grafo completo. El patrón —llámalo <strong>grafo de contexto</strong>— es estructuralmente el mismo que el bucle de reconstrucción de memoria de 10.9.2, aplicado a datos relacionales en vez de a texto: en lugar de acumular o buscar sobre todo el grafo, se aísla en cada turno un subgrafo pequeño y efímero, limitado a lo que esa decisión concreta necesita.</p>
 <table>
-<thead><tr><th></th><th>Grafo de conocimiento</th><th>Grafo de contexto</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">Grafo de conocimiento</th><th scope="col">Grafo de contexto</th></tr></thead>
 <tbody>
 <tr><td><strong>Qué contiene</strong></td><td>Hechos permanentes de la organización (rutas, tarifas, catálogos, relaciones estables)</td><td>El estado de este momento para esta decisión (retraso actual, asiento libre, saldo de hoy)</td></tr>
 <tr><td><strong>Ciclo de vida</strong></td><td>Estable, gobernado, versionado — se actualiza por proceso de indexación (§6.6)</td><td>Efímero — se ensambla al inicio del turno y se descarta al terminar</td></tr>
@@ -79,7 +79,7 @@
 <p>Las secciones anteriores han descrito la memoria persistente desde dentro: qué tipos existen, qué se promociona, cómo el bucle reconstruye en vez de acumular. Pero un sistema de memoria impecable puede seguir produciendo un agente que se comporta como si no recordara nada, y la causa no está en la memoria. Está en la frontera.</p>
 <p>Conviene nombrar las dos disciplinas por separado antes de mirar dónde se tocan, porque se construyen juntas, se confunden, y fallan de formas distintas:</p>
 <table>
-<thead><tr><th>Dimensión</th><th>Ingeniería de contexto</th><th>Ingeniería de memoria</th></tr></thead>
+<thead><tr><th scope="col">Dimensión</th><th scope="col">Ingeniería de contexto</th><th scope="col">Ingeniería de memoria</th></tr></thead>
 <tbody>
 <tr><td><strong>Pregunta</strong></td><td>¿Qué debe ver el modelo ahora, y en qué orden?</td><td>¿Qué debe conservar el sistema, y hasta cuándo?</td></tr>
 <tr><td><strong>Alcance</strong></td><td>Una sola llamada de inferencia</td><td>Entre llamadas, sesiones y agentes</td></tr>
@@ -121,7 +121,7 @@ meta["budget_exceeded"]    # True</pre>
 <div class="nota" id="s1096-cuatro-maniobras-2026-12"><strong>🔎 Matiz (2026-12) · Cuatro maniobras para gestionar la ventana y dónde las trata este manual</strong>
 <p>LangChain (julio de 2025) agrupa las técnicas de ingeniería de contexto en cuatro: escribir, seleccionar, comprimir y aislar; en «aislar» incluye, además de los subagentes, los entornos aislados (<em>sandboxes</em>) y los campos de estado separados. Anthropic (septiembre de 2025) trata el contexto como un recurso finito con rendimientos decrecientes, describe el <em>context rot</em> y un «presupuesto de atención» que cada token consume, y nombra para tareas largas la compactación, las notas estructuradas y las arquitecturas de subagentes, además de la recuperación «justo a tiempo». La tabla sitúa cada maniobra en el manual.</p>
 <div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;font-size:.85rem;">
-<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;">Maniobra (LangChain)</th><th style="padding:8px 12px;text-align:left;">Cómo la llama Anthropic</th><th style="padding:8px 12px;text-align:left;">Qué hace</th><th style="padding:8px 12px;text-align:left;">Dónde la trata el manual</th><th style="padding:8px 12px;text-align:left;">Riesgos (fuente o manual)</th></tr></thead>
+<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;" scope="col">Maniobra (LangChain)</th><th style="padding:8px 12px;text-align:left;" scope="col">Cómo la llama Anthropic</th><th style="padding:8px 12px;text-align:left;" scope="col">Qué hace</th><th style="padding:8px 12px;text-align:left;" scope="col">Dónde la trata el manual</th><th style="padding:8px 12px;text-align:left;" scope="col">Riesgos (fuente o manual)</th></tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Escribir</td><td style="padding:8px 12px;vertical-align:top;">Notas estructuradas (memoria agéntica)</td><td style="padding:8px 12px;vertical-align:top;">Guardar notas fuera de la ventana para recuperarlas después.</td><td style="padding:8px 12px;vertical-align:top;"><a href="#s1093">§10.9.3</a> (puerta de promoción), <a href="#s611">§6.11</a></td><td style="padding:8px 12px;vertical-align:top;">Una nota o memoria errónea o desfasada contamina lo que viene después. Es un riesgo que aporta este manual (§6.11); las fuentes tratan antes los riesgos de seleccionarla.</td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Seleccionar</td><td style="padding:8px 12px;vertical-align:top;">Recuperación, incluida la «justo a tiempo»: referencias ligeras que se cargan al ejecutar</td><td style="padding:8px 12px;vertical-align:top;">Traer a la ventana solo lo relevante para el paso actual.</td><td style="padding:8px 12px;vertical-align:top;"><a href="#s1096">§10.9.6</a> (recuperar sin presupuesto; recuperar bien y colocar mal)</td><td style="padding:8px 12px;vertical-align:top;">LangChain: seleccionar bien las memorias es difícil (una memoria recuperada puede acabar donde no pinta nada) y demasiadas herramientas con descripciones solapadas confunden al modelo. Anthropic: explorar en ejecución es más lento y, mal guiado, gasta contexto. Este manual suma recuperar sin presupuesto y colocar mal.</td></tr>
@@ -150,7 +150,7 @@ meta["budget_exceeded"]    # True</pre>
 <p><strong>3. No hay ninguna métrica de degradación.</strong> Este es el hueco más llamativo, porque estas guías dedican un apartado entero al mantenimiento — expiración, deduplicación, decaimiento — sin proponer una sola forma de <em>saber</em> que la memoria se está degradando. Se prescribe el tratamiento sin el diagnóstico.</p>
 <p>Cuatro señales baratas, todas derivables de lo que un sistema de memoria ya registra:</p>
 <table>
-<thead><tr><th>Señal</th><th>Qué mide</th><th>Qué significa si sube</th></tr></thead>
+<thead><tr><th scope="col">Señal</th><th scope="col">Qué mide</th><th scope="col">Qué significa si sube</th></tr></thead>
 <tbody>
 <tr><td><code>dropped_for_budget</code> por turno</td><td>Entradas recuperadas que no llegaron al prompt</td><td>El presupuesto o el <code>top_k</code> están mal calibrados entre sí</td></tr>
 <tr><td>Ratio escrituras / recuperaciones útiles</td><td>Cuánto se escribe frente a cuánto se usa</td><td>La puerta de promoción es demasiado permisiva</td></tr>

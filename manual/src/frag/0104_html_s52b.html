@@ -8,9 +8,9 @@ Hay más de 40 variantes documentadas de atención. No las usarás todas, ni siq
 <div style="overflow-x:auto;margin:20px 0">
 <table style="width:100%;border-collapse:collapse;font-size:.9rem">
 <thead><tr style="background:rgba(99,102,241,.08)">
-<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)">Mecanismo</th>
-<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)">Qué hace</th>
-<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)">Fórmula</th>
+<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Mecanismo</th>
+<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Qué hace</th>
+<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Fórmula</th>
 </tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;font-weight:700">Scaled Dot-Product</td><td style="padding:10px 14px">Producto punto Q·K dividido por √d<sub>k</sub> para estabilizar gradientes. Base de todo lo demás.</td><td style="padding:10px 14px;font-family:monospace;font-size:.82rem">softmax(QKᵀ/√dₖ)V</td></tr>
@@ -585,12 +585,12 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div style="overflow-x:auto;margin:20px 0">
 <table style="width:100%;border-collapse:collapse;font-size:.85rem">
 <thead><tr style="background:rgba(99,102,241,.1)">
-<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)">Modelo</th>
-<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)">Atención</th>
-<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)">Posición</th>
-<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)">Eficiencia</th>
-<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)">Contexto</th>
-<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)">Notas</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Modelo</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Atención</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Posición</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Eficiencia</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Contexto</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Notas</th>
 </tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">GPT-2 / GPT-3</td><td style="padding:9px 12px;text-align:center">MHA Causal</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">2K / 4K</td><td style="padding:9px 12px">Sin cross-attention. Sin RoPE.</td></tr>
@@ -611,9 +611,9 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div style="overflow-x:auto;margin:20px 0">
 <table style="width:100%;border-collapse:collapse;font-size:.88rem">
 <thead><tr style="background:rgba(99,102,241,.06)">
-<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)">Año</th>
-<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)">Modelo / Paper</th>
-<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)">Novedad</th>
+<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)" scope="col">Año</th>
+<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)" scope="col">Modelo / Paper</th>
+<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)" scope="col">Novedad</th>
 </tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2014</td><td style="padding:9px 12px;font-weight:600">Bahdanau NMT</td><td style="padding:9px 12px">Primera atención (additive). Resolver el cuello de botella del encoder en traducción.</td></tr>
@@ -638,9 +638,9 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div style="overflow-x:auto;margin:20px 0">
 <table style="width:100%;border-collapse:collapse;font-size:.88rem">
 <thead><tr style="background:rgba(99,102,241,.08)">
-<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)">Si construyes…</th>
-<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)">Mecanismos que importan</th>
-<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)">Dónde profundizar</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Si construyes…</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Mecanismos que importan</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Dónde profundizar</th>
 </tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px">Pipelines RAG / chatbots</td><td style="padding:9px 12px">Self-Attention causal, GQA, FlashAttention, PagedAttention</td><td style="padding:9px 12px"><a href="#cap5">5.1–5.6</a>, <a href="#s57d">5.7d</a></td></tr>

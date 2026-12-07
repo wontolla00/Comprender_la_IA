@@ -95,8 +95,8 @@
 <div style="background:var(--accent,#2563eb);color:white;padding:.6rem 1.2rem;font-family:var(--ff-mono,monospace);font-size:.78rem;font-weight:700;">DecisionRecord — campos mínimos</div>
 <table style="width:100%;border-collapse:collapse;font-size:.83rem;">
 <tr style="background:rgba(0,0,0,.03);">
-<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);width:35%;">Campo</th>
-<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);">Propósito</th>
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);width:35%;" scope="col">Campo</th>
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);" scope="col">Propósito</th>
 </tr>
 <tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>candidates_with_scores</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Alternativas materializadas con su puntuación — no inferidas post-hoc</td></tr>
 <tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>policy_version</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Versión exacta de la política activa en el momento de la decisión</td></tr>
@@ -118,8 +118,8 @@
 <div style="background:#7c3aed;color:white;padding:.6rem 1.2rem;font-family:var(--ff-mono,monospace);font-size:.78rem;font-weight:700;">DecisionRecord — extensión de posición de sesión</div>
 <table style="width:100%;border-collapse:collapse;font-size:.83rem;">
 <tr style="background:rgba(0,0,0,.03);">
-<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);width:35%;">Campo</th>
-<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);">Propósito</th>
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);width:35%;" scope="col">Campo</th>
+<th style="padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border,#e2e8f0);" scope="col">Propósito</th>
 </tr>
 <tr><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>turn_index</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Posición del turno lógico dentro de la sesión (0-based). Las sub-llamadas de un mismo turno (p.ej. pipelines multi-llamada) comparten índice.</td></tr>
 <tr style="background:rgba(0,0,0,.02);"><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>session_turns</code></td><td style="padding:.55rem 1rem;border-bottom:1px solid var(--border,#e2e8f0);">Total de turnos lógicos de la sesión al cierre. Permite normalizar: el turno 8 de 10 y el turno 8 de 80 no son la misma posición relativa.</td></tr>
@@ -164,7 +164,7 @@
 <h3>La fuerza probatoria de lo que observas: la escala E0–E4</h3>
 <p>Todo lo anterior — DecisionRecord, telemetría semántica, trazas — produce <em>datos</em>. Pero no todos los datos tienen la misma fuerza probatoria, y la observabilidad madura exige decir cuál tiene cada uno. El marco MATOS IA (un framework de auditoría independiente, CC BY 4.0) formaliza esta gradación en cinco niveles que merecen entrar en tu vocabulario:</p>
 <table>
-<thead><tr><th>Nivel</th><th>Nombre</th><th>Qué es</th><th>Ejemplo en un sistema LLM</th></tr></thead>
+<thead><tr><th scope="col">Nivel</th><th scope="col">Nombre</th><th scope="col">Qué es</th><th scope="col">Ejemplo en un sistema LLM</th></tr></thead>
 <tbody>
 <tr><td><strong>E0</strong></td><td>Declarativa</td><td>Una afirmación sin artefacto detrás</td><td>«El sistema se monitoriza continuamente» en una slide</td></tr>
 <tr><td><strong>E1</strong></td><td>Documental</td><td>Política, diseño o procedimiento escrito</td><td>El runbook que describe el pipeline de evaluación</td></tr>

@@ -4,7 +4,7 @@
 <p>Conviene entender <strong>por qué</strong>, porque un mecanismo parecido puede operar hoy en cualquier proyecto que decida "enriquecer semánticamente" sus datos. Lo que sigue es una interpretación del autor, basada en la experiencia y en el debate habitual sobre la Web Semántica, no un resultado medido; hay otras lecturas (complejidad técnica, falta de herramientas, competencia de los enfoques estadísticos).</p>
 <h3 id="s251">2.5.1 Las cuatro razones del fracaso</h3>
 <table>
-<thead><tr><th>Causa</th><th>Qué ocurría en la práctica</th></tr></thead>
+<thead><tr><th scope="col">Causa</th><th scope="col">Qué ocurría en la práctica</th></tr></thead>
 <tbody>
 <tr><td><strong>Asimetría de incentivos</strong></td><td>El coste de anotar lo paga quien publica; el beneficio lo recoge quien consume. Sin un consumidor visible que ya pague, anotar es trabajo a fondo perdido. Un caso que encaja con esta lectura: <code>schema.org</code> se adoptó ampliamente cuando Google lo ligó a resultados enriquecidos en el buscador — es decir, cuando el publicador empezó a cobrar algo a cambio.</td></tr>
 <tr><td><strong>Coste de mantenimiento no acotado</strong></td><td>Una ontología es correcta el día que se escribe. El mundo se mueve; la ontología no. Y una ontología obsoleta puede ser peor que ninguna: da respuestas con la autoridad de un formalismo y la vigencia de un archivo. El coste real nunca fue escribirla, fue mantenerla al día indefinidamente.</td></tr>
@@ -39,7 +39,7 @@
 <h3 id="s254">2.5.4 El criterio de decisión</h3>
 <p>La pregunta útil no es «¿enriquecemos semánticamente?» sino «¿quién mantiene esta declaración al día, y qué pasa el día que deje de hacerlo?». De ahí sale una regla practicable:</p>
 <table>
-<thead><tr><th>Declara explícitamente cuando…</th><th>No lo hagas cuando…</th></tr></thead>
+<thead><tr><th scope="col">Declara explícitamente cuando…</th><th scope="col">No lo hagas cuando…</th></tr></thead>
 <tbody>
 <tr><td>El significado <strong>no</strong> es recuperable del contexto (un código opaco, una unidad implícita, una convención interna)</td><td>El nombre del campo ya lo dice: <code>customer_email</code> no necesita manifiesto</td></tr>
 <tr><td>El dato cruza una frontera de equipo o de sistema, donde el contexto tácito se pierde</td><td>Productor y consumidor son el mismo equipo y comparten el contexto</td></tr>

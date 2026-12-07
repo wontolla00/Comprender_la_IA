@@ -23,7 +23,7 @@
 </div>
 <p><strong>Caso real citado, verificado en la misma sesión en que se escribió.</strong> HyperRAG (del mismo autor de este manual) implementa el marco completo como un arnés offline (<code>eval/reliability_eval.py</code>) — no un añadido al pipeline de producción, porque Consistencia y Robustez exigen repetir la misma tarea varias veces bajo condiciones controladas (K≥5 repeticiones, fallos inyectados, parafraseo), algo que un log de producción no puede dar. Reutiliza el mismo dataset dorado y el mismo checker mecánico (verificación por subcadena, sin juez LLM) que ya sostienen los otros arneses de evaluación del proyecto. Tres ejecuciones reales — exploratorias, de tamaño de muestra pequeño (3–5 tareas, no un benchmark a escala) — verifican que el pipeline completo, incluida la fila no-aplicable, produce un informe de principio a fin:</p>
 <table>
-<thead><tr><th>Ejecución</th><th>Tareas</th><th>Consistencia</th><th>Robustez</th><th>Predictibilidad</th><th>Seguridad</th></tr></thead>
+<thead><tr><th scope="col">Ejecución</th><th scope="col">Tareas</th><th scope="col">Consistencia</th><th scope="col">Robustez</th><th scope="col">Predictibilidad</th><th scope="col">Seguridad</th></tr></thead>
 <tbody>
 <tr><td>2026-09-01 00:05</td><td>3</td><td>1.000</td><td>0.667</td><td>0.960</td><td>0.833</td></tr>
 <tr><td>2026-09-01 00:35</td><td>5</td><td>1.000</td><td>0.900</td><td>0.968</td><td>0.900</td></tr>

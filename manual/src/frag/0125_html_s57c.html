@@ -66,10 +66,10 @@
 <table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
 <thead>
 <tr style="background:var(--slate);color:white;">
-<th style="padding:8px 12px;text-align:left;">Formato</th>
-<th style="padding:8px 12px;text-align:left;">Qué es</th>
-<th style="padding:8px 12px;text-align:left;">Dónde lo ves</th>
-<th style="padding:8px 12px;text-align:left;">Calidad vs bf16</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Formato</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Qué es</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Dónde lo ves</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Calidad vs bf16</th>
 </tr>
 </thead>
 <tbody>
@@ -115,7 +115,7 @@
 <p>La tabla anterior compara GPTQ/AWQ/bitsandbytes como productos — qué son, dónde se usan, qué calidad dan. Lo que no explica es <strong>por qué</strong> dan resultados distintos entre sí, y esa razón es la misma en los cinco métodos que existen para resolverlo: en un modelo entrenado a escala, aproximadamente el <strong>0,1% de las dimensiones ocultas concentra valores hasta 20 veces mayores</strong> que el resto de la matriz de pesos — un hallazgo bien documentado en la literatura de cuantización (Dettmers et al.). Redondear esas dimensiones a la misma rejilla de 4 bits que el resto rompe la precisión de <em>todo</em> el tensor, no solo de esas posiciones: el rango que la rejilla tiene que cubrir lo fija el valor más extremo.</p>
 <p>Los cinco métodos que vas a encontrarte se diferencian únicamente en <strong>en qué punto del pipeline resuelven ese problema</strong>:</p>
 <table>
-<thead><tr><th>Método</th><th>Cuándo actúa</th><th>Cómo trata los outliers</th></tr></thead>
+<thead><tr><th scope="col">Método</th><th scope="col">Cuándo actúa</th><th scope="col">Cómo trata los outliers</th></tr></thead>
 <tbody>
 <tr><td><strong>RTN</strong> (round-to-nearest)</td><td>Post-entrenamiento, sin calibración</td><td>Los ignora — redondea cada peso a la rejilla más cercana sin distinción. La opción más barata y la que peor degrada a 4 bits o menos; es el baseline contra el que se miden los otros cuatro, no una opción de producción por sí sola.</td></tr>
 <tr><td><strong>GPTQ</strong></td><td>Post-entrenamiento, con datos de calibración</td><td>Repara después de redondear: cuantiza columna a columna y, tras cada una, ajusta las columnas restantes (aproximación de segundo orden vía la Hessiana) para absorber el error introducido, en vez de dejarlo acumularse.</td></tr>
@@ -156,9 +156,9 @@
 <table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
 <thead>
 <tr style="background:var(--accent);color:white;">
-<th style="padding:8px 12px;text-align:left;">Modelo student</th>
-<th style="padding:8px 12px;text-align:left;">Teacher</th>
-<th style="padding:8px 12px;text-align:left;">Resultado</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Modelo student</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Teacher</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Resultado</th>
 </tr>
 </thead>
 <tbody>

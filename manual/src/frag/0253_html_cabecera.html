@@ -7,7 +7,7 @@
 <p>Un agente que ejecuta tareas largas (por ejemplo, escribir código durante horas) sin roles separados falla de forma predecible: la ventana de contexto se satura, la coherencia cae, y la auto-evaluación del propio agente sobre su propio trabajo se vuelve poco fiable — es la <a href="#s55e">erosión de contexto (§5.5e)</a> operando en tiempo real dentro de una sola sesión de agente, agravada por la entropía acumulada (§10.3, más arriba en este capítulo) si además hay pasos encadenados.</p>
 <p>La mitigación es el Patrón Sándwich aplicado a la escala de la sesión completa, no solo a cada llamada: un componente <em>planifica</em> el alcance, otro <em>genera</em> paso a paso, y un tercero — <strong>estructuralmente separado, no el mismo contexto reutilizándose a sí mismo</strong> — <em>evalúa</em> el resultado contra criterios verificables antes de aceptarlo. La razón por la que la separación importa más que la sofisticación del evaluador: un modelo que construyó algo tiene el mismo punto ciego al juzgarlo que un autor revisando su propio texto sin pausa — el sesgo de automatización de §14.2 aplicado al propio modelo sobre sí mismo, no solo al humano sobre el modelo.</p>
 <table>
-<thead><tr><th>Componente</th><th>Rol</th><th>Falla si…</th></tr></thead>
+<thead><tr><th scope="col">Componente</th><th scope="col">Rol</th><th scope="col">Falla si…</th></tr></thead>
 <tbody>
 <tr><td>Planificador</td><td>Define alcance y objetivos verificables antes de generar nada</td><td>Los criterios de éxito son vagos ("que funcione bien") en vez de comprobables</td></tr>
 <tr><td>Generador</td><td>Construye paso a paso, con compactación periódica del contexto para evitar saturación</td><td>Se le pide evaluar su propio trabajo en la misma pasada</td></tr>

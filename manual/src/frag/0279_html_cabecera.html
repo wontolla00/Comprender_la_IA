@@ -3,7 +3,7 @@
 <h4>📐 White-box vs. black-box: el criterio estructural de selección de modelo para seguridad</h4>
 <p>La distinción más importante entre modelos cerrados y open-weight no es el rendimiento — es la <strong>superficie de ataque que exponen</strong>.</p>
 <table>
-<thead><tr><th>Criterio</th><th>Modelo cerrado (GPT-4o, Claude, Gemini)</th><th>Open-weight (Llama 3, Mistral, DeepSeek-R1)</th></tr></thead>
+<thead><tr><th scope="col">Criterio</th><th scope="col">Modelo cerrado (GPT-4o, Claude, Gemini)</th><th scope="col">Open-weight (Llama 3, Mistral, DeepSeek-R1)</th></tr></thead>
 <tbody>
 <tr><td><strong>Tipo de ataque posible</strong></td><td>Black-box: solo se ve el output, no los pesos</td><td>White-box: pesos accesibles, los atacantes calculan inputs óptimos con precisión matemática</td></tr>
 <tr><td><strong>Eficiencia del jailbreak</strong></td><td>Menor: requiere prueba y error sobre outputs</td><td>Mayor: se puede calcular directamente el gradiente hacia el output deseado</td></tr>
@@ -66,7 +66,7 @@
 <p>El patrón sándwich traza una frontera: el LLM propone, el código determinista decide. Es la frontera correcta, pero en producción no es una línea — es una escalera. Un codebase serio ya la tiene: formatter → linter → type-checker → tests → revisor humano. Cinco verificadores, no uno, y cada peldaño comprueba una altura de afirmación que el peldaño inferior no puede ver. Lo que cambia al subir es el veredicto mismo: abajo es instantáneo, automático y externo; arriba es lento, requiere juicio y cada vez menos se puede delegar.</p>
 <p>Un sistema LLM en producción tiene exactamente la misma estructura, aunque casi nadie la nombre:</p>
 <table>
-<thead><tr><th>Peldaño</th><th>Verifica</th><th>Ejemplo</th><th>Veredicto</th></tr></thead>
+<thead><tr><th scope="col">Peldaño</th><th scope="col">Verifica</th><th scope="col">Ejemplo</th><th scope="col">Veredicto</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Forma</td><td>Validación de esquema JSON de la salida</td><td>Milisegundos, binario, externo</td></tr>
 <tr><td>2</td><td>Regla de negocio</td><td>«El importe no puede superar el límite del cliente»</td><td>Determinista, codificable</td></tr>

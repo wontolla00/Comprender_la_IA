@@ -1,7 +1,7 @@
-"""§9.1 (F1): el build desde fragmentos reproduce index.html de v189 byte a byte. Uso: python -I tests/test_reensamblado.py"""
+"""§9.1 (F1): el build desde fragmentos reproduce byte a byte el HTML inline de F3 (F1/F2 reproducían v189; F3 cambia contenido, ver test_solo_cambios_f3.py). Uso: python -I tests/test_reensamblado.py"""
 import subprocess, sys, pathlib, hashlib, tempfile
 raiz = pathlib.Path(__file__).resolve().parent.parent
-esperado = (raiz / "tests/baseline/index.v189.sha256").read_text().split()[0]
+esperado = (raiz / "tests/baseline/index.f3.sha256").read_text().split()[0]
 orden = [l for l in (raiz / "manual/src/orden.txt").read_text("utf-8").splitlines() if l.strip()]
 faltan = [n for n in orden if not (raiz / "manual/src/frag" / n).exists()]
 huerfanos = sorted(set(p.name for p in (raiz / "manual/src/frag").iterdir()) - set(orden))

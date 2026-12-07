@@ -16,7 +16,7 @@
 <p class="der" id="cal64Der"></p>
 <div class="err" id="cal64Err" role="alert"></div>
 <table>
-<thead><tr><th>Precisión</th><th>Bytes por vector</th><th>Tamaño total</th><th>Frente a float32</th><th>¿Cabe en RAM?</th><th style="width:22%">Proporción</th></tr></thead>
+<thead><tr><th scope="col">Precisión</th><th scope="col">Bytes por vector</th><th scope="col">Tamaño total</th><th scope="col">Frente a float32</th><th scope="col">¿Cabe en RAM?</th><th style="width:22%" scope="col">Proporción</th></tr></thead>
 <tbody id="cal64Body"></tbody>
 </table>
 <p class="fic">Qué no cuenta: la pérdida de recall al comprimir (mídela con tu golden dataset), el grafo y los metadatos reales de tu motor (por eso la sobrecarga es un dato que tú aportas) y los datos de los propios documentos. Truncar la dimensión solo es seguro con embeddings entrenados para ello (Matryoshka). Una práctica habitual es buscar con la versión comprimida y reordenar los candidatos con los vectores completos.</p>

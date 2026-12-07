@@ -28,7 +28,7 @@
 <h3 id="s9103">9.10.3 La neurosimbólica implícita que ya has visto en este manual</h3>
 <p>Tres formas de hibridación cubren casi todo lo que existe en producción — el <strong>traductor</strong> (lo neural convierte lenguaje en artefacto formal que un motor determinista ejecuta), el <strong>verificador</strong> (lo simbólico valida el output neuronal antes de que actúe) y el <strong>sustrato</strong> (una estructura simbólica alimenta y restringe el retrieval o la generación). Con esa tipología, el hilo que recorre este manual se hace visible:</p>
 <table>
-<thead><tr><th>Dónde lo viste</th><th>Componente simbólico</th><th>Forma</th></tr></thead>
+<thead><tr><th scope="col">Dónde lo viste</th><th scope="col">Componente simbólico</th><th scope="col">Forma</th></tr></thead>
 <tbody>
 <tr><td>Guardarraíles y umbrales (3.7)</td><td>Reglas de decisión deterministas sobre scores</td><td>Verificador</td></tr>
 <tr><td>GraphRAG y LightRAG (6.6, 6.8)</td><td>Grafo de conocimiento como estructura de recuperación</td><td>Sustrato</td></tr>
@@ -53,7 +53,7 @@
 <p>La idea central: un transformer recurrente diminuto —800.000 parámetros, cuatro capas— cuyo estado latente se proyecta, entre cada pasada, sobre un <strong>retículo de interpretación abstracta</strong>: para cada posición del problema, el conjunto de valores candidatos aún vivos. Si vienes del mundo de los datos, piénsalo como una tabla de constraints que solo puede estrecharse: cada forward pass elimina candidatos, nunca los inventa. Eso convierte cada pasada en un paso de <strong>deducción sound</strong> — puede no deducir todo lo deducible (incompletitud), pero lo que deduce nunca es falso. El marco teórico es la interpretación abstracta (Cousot &amp; Cousot, 1977), la misma teoría que sostiene los analizadores estáticos de código que quizá ya usas en CI/CD. Cuando la deducción se atasca, una búsqueda con ramificación estocástica y una cabeza de detección de conflictos completan el trabajo; y si ninguna rama llega a una solución verificada, el sistema <strong>se abstiene</strong> en lugar de responder.</p>
 <p>Los resultados que justifican prestarle atención:</p>
 <table>
-<thead><tr><th>Modelo</th><th>Parámetros</th><th>Sudoku-Extreme<br/>(soundness / acierto %)</th><th>Coste de entrenamiento</th></tr></thead>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">Sudoku-Extreme<br/>(soundness / acierto %)</th><th scope="col">Coste de entrenamiento</th></tr></thead>
 <tbody>
 <tr><td>Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro (zero-shot)</td><td>hasta ~1,6 billones</td><td>0.0 / 0.0</td><td>—</td></tr>
 <tr><td>TRM (recurrente pequeño, referencia previa)</td><td>5M</td><td>87.4 / 87.4</td><td>36 h (4× L40S)</td></tr>
@@ -62,7 +62,7 @@
 </table>
 <p>En la variante hexagonal Snowflake Sudoku, 100/100 con 4 minutos de entrenamiento; en Maze-Hard (laberintos 30×30), 99,9% con un modelo de 1,8M de parámetros. Los tres LLM frontera puntúan 0% en los tres benchmarks. Tres lecturas conectan este resultado con el resto del manual:</p>
 <table>
-<thead><tr><th>Lectura</th><th>Qué añade</th><th>Conecta con</th></tr></thead>
+<thead><tr><th scope="col">Lectura</th><th scope="col">Qué añade</th><th scope="col">Conecta con</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>1. Una cuarta forma de hibridación: la restricción como formato del estado</strong></td>

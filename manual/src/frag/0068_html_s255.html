@@ -12,7 +12,7 @@
 <p>El error operativo más caro de esta zona no es elegir mal el formalismo: es <strong>aprobar siete decisiones como si fueran una</strong>. Un requisito modesto — alinear cuatro identificadores entre dos sistemas — se convierte en una ontología corporativa, un almacén de tripletas, un entorno de inferencia, mapeos de origen, herramientas especializadas y una función de gobernanza nueva.</p>
 <p>Son decisiones separadas y cada una necesita su propia justificación:</p>
 <table>
-<thead><tr><th>Pieza</th><th>Qué aporta</th><th>Se puede tener sin…</th></tr></thead>
+<thead><tr><th scope="col">Pieza</th><th scope="col">Qué aporta</th><th scope="col">Se puede tener sin…</th></tr></thead>
 <tbody>
 <tr><td><strong>Modelo de datos en grafo</strong></td><td>Representar información conectada</td><td>ontología, inferencia, almacén dedicado</td></tr>
 <tr><td><strong>Identificadores globales</strong></td><td>Nombrar un recurso sin compartir clave de base de datos</td><td>ontología formal</td></tr>
@@ -31,7 +31,7 @@
 <h3 id="s2554">2.5.5.4 Las condiciones donde el formalismo compartido gana</h3>
 <p>Con eso desbrozado, los casos favorables se ven con nitidez. No son marginales: son reales y bien delimitados.</p>
 <table>
-<thead><tr><th>Condición</th><th>Por qué inclina la balanza</th></tr></thead>
+<thead><tr><th scope="col">Condición</th><th scope="col">Por qué inclina la balanza</th></tr></thead>
 <tbody>
 <tr><td><strong>Intercambio entre organizaciones independientes</strong></td><td>El acuerdo tiene que existir fuera de cualquier aplicación, base de datos o proveedor. Es el caso más fuerte, y el único que no admite sustituto local</td></tr>
 <tr><td><strong>Un estándar ya reconocido por la contraparte</strong></td><td>Reguladores, comunidades científicas o consorcios sectoriales que ya usan el vocabulario. Evita negociación repetida</td></tr>
@@ -52,7 +52,7 @@
 Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y el formato abierto de Neo4j. En los términos de la tabla de <a href="#s2555">§2.5.5.5</a>, el resto son modelos locales con vocabulario de ontología. Dos cautelas: todo sale de documentación y blogs de los propios proveedores (la cifra de precisión que publica Databricks, 91 %, procede de una prueba construida por el proveedor en un espacio de trabajo simulado), y ninguna fuente habla del coste de mantener la ontología al día. Y un enlace con <a href="#ca-puerta-promocion">§6.13.4</a>: Databricks usa el conocimiento aprendido antes de que nadie lo promueva (el blog no describe una aprobación humana previa), es decir, una puerta de promoción que llega después del uso.</div>
 <h3 id="s2555">2.5.5.5 El criterio, en una tabla</h3>
 <table>
-<thead><tr><th></th><th>Formalismo compartido</th><th>Modelo local (esquema, API, contrato, grafo de propiedades)</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">Formalismo compartido</th><th scope="col">Modelo local (esquema, API, contrato, grafo de propiedades)</th></tr></thead>
 <tbody>
 <tr><td><strong>Consumidores</strong></td><td>Varios, independientes, <strong>comprometidos por nombre</strong></td><td>Uno, o varios bajo el mismo equipo</td></tr>
 <tr><td><strong>Frontera</strong></td><td>El significado cruza organización o proveedor</td><td>Todo ocurre dentro de un límite operativo</td></tr>

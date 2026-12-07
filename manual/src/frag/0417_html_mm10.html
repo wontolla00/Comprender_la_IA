@@ -6,7 +6,7 @@
 <h3 id="s22101">22.10.1 De VLM a VLA — qué cambia</h3>
 <p>Un VLA recibe la misma entrada que un VLM (imagen + instrucción en lenguaje natural) y produce, en lugar de texto, una secuencia de acciones — típicamente posiciones objetivo de articulaciones o del extremo de un brazo robótico, a una frecuencia de control de decenas a cientos de Hz. Dos ejemplos representativos del estado del arte en 2026:</p>
 <table>
-<thead><tr><th>Modelo</th><th>Origen</th><th>Enfoque</th><th>Dato relevante</th></tr></thead>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Origen</th><th scope="col">Enfoque</th><th scope="col">Dato relevante</th></tr></thead>
 <tbody>
 <tr><td>NVIDIA GR00T N1.7 (actualización de la familia GR00T N1, abierta en 2025)</td><td>NVIDIA</td><td>Modelo VLA generalista para robots humanoides, con un razonador de sistema lento y un controlador de acción rápido (arquitectura dual-system, análoga a "pensar despacio / actuar rápido")</td><td>Entrenado con datos reales, simulados y vídeo egocéntrico humano; pensado como base reutilizable entre distintas plataformas robóticas</td></tr>
 <tr><td>Gemini Robotics-ER 1.6</td><td>Google DeepMind</td><td>Modelo de "razonamiento embebido" (Embodied Reasoning) que conecta percepción y planificación espacial con llamadas a acciones de bajo nivel</td><td>Pensado para orquestar tareas robóticas de varios pasos delegando la ejecución motora fina a un controlador especializado</td></tr>

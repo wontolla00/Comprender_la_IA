@@ -4,7 +4,7 @@
     Un error frecuente de diagnóstico: tratar como "mal prompt" un problema que en realidad es de contexto insuficiente, o tratar como "necesito RAG" un problema que en realidad requiere que el sistema verifique y reintente su propio trabajo. Las tres capas siguientes son acumulativas — la 2 contiene a la 1, la 3 contiene a la 2 — y cada una añade coste y latencia. Diagnostica antes de construir.
   </div>
 <table>
-<thead><tr><th>Capa</th><th>Qué resuelve</th><th>Pregunta de diagnóstico</th><th>Dónde en este manual</th></tr></thead>
+<thead><tr><th scope="col">Capa</th><th scope="col">Qué resuelve</th><th scope="col">Pregunta de diagnóstico</th><th scope="col">Dónde en este manual</th></tr></thead>
 <tbody>
 <tr><td><strong>1 · Prompt</strong></td><td>El modelo ya tiene el conocimiento necesario; solo hay que formular bien la instrucción, el rol, el formato y los ejemplos.</td><td>¿El modelo respondería bien con solo mejor redacción de la petición?</td><td>Resto del Cap. 8</td></tr>
 <tr><td><strong>2 · Contexto</strong></td><td>El modelo necesita información externa (documentos, memoria, salidas de herramientas) que no cabe o no debe estar siempre en el prompt fijo.</td><td>¿Falta conocimiento externo o de largo plazo — no solo mejor redacción?</td><td>Cap. 6 (RAG), 5.5e (erosión), 10.9 (memoria persistente)</td></tr>

@@ -1,7 +1,7 @@
 <h2 id="s217">21.7 Patrones de diseño que sí reducen el riesgo</h2>
 <p>Beurer-Kellner et al. (2025) sistematizaron seis patrones de diseño para agentes resistentes a la inyección. Todos comparten un principio: <strong>una vez que el agente ha leído contenido no fiable, ese contenido no puede decidir qué acciones se ejecutan</strong>. Ninguno es gratuito — todos restringen lo que el agente puede hacer —, y ese es precisamente el trade-off que el arquitecto debe decidir de forma explícita.</p>
 <table>
-<thead><tr><th>Patrón</th><th>Idea</th><th>Cuándo usarlo</th><th>Coste</th></tr></thead>
+<thead><tr><th scope="col">Patrón</th><th scope="col">Idea</th><th scope="col">Cuándo usarlo</th><th scope="col">Coste</th></tr></thead>
 <tbody>
 <tr><td><strong>Action-Selector</strong></td><td>El LLM solo elige entre acciones predefinidas; nunca ve la salida de esas acciones.</td><td>Asistentes de soporte con un catálogo cerrado de operaciones.</td><td>Muy poca flexibilidad.</td></tr>
 <tr><td><strong>Plan-Then-Execute</strong></td><td>El plan (qué herramientas, en qué orden) se fija <em>antes</em> de leer datos no fiables; los datos pueden rellenar parámetros, no añadir pasos.</td><td>Flujos de trabajo repetibles (triaje, extracción, informes).</td><td>Los parámetros siguen siendo manipulables: combínalo con validación determinista.</td></tr>

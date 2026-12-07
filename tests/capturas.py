@@ -11,12 +11,12 @@ JS_ROOTS = r'''()=>{
   const ids=[...new Set([...styles.matchAll(/#([A-Za-z][\w-]*)/g)].map(m=>m[1]))];
   return ids.filter(i=>document.getElementById(i));
 }'''
-JS_H1 = r'''()=>[...document.querySelectorAll('h1')].map((h,i)=>{h.setAttribute('data-cap',i);return (h.id||'')+'|'+h.textContent.trim().slice(0,50)})'''
+JS_H1 = r'''()=>[...document.querySelectorAll('h1, h2.h1')].map((h,i)=>{h.setAttribute('data-cap',i);return (h.id||'')+'|'+h.textContent.trim().slice(0,50)})'''
 JS_FP = r'''(sel)=>{
   const props=['color','background-color','font-size','font-weight','font-family','line-height','margin-top','margin-bottom','padding-top','padding-left','border-top-width','border-top-color','display','width','height','opacity','text-align'];
   const el=document.querySelector(sel); if(!el) return null;
   let out=[]; const all=[el,...el.querySelectorAll('*')];
-  for(const e of all){if(['STYLE','LINK','SCRIPT'].includes(e.tagName)) continue; const cs=getComputedStyle(e); out.push(e.tagName+':'+props.map(p=>cs.getPropertyValue(p)).join('|'));}
+  for(const e of all){if(['STYLE','LINK','SCRIPT'].includes(e.tagName)) continue; const cs=getComputedStyle(e); out.push(((e.tagName==='H2'&&e.classList.contains('h1'))?'H1':e.tagName)+':'+props.map(p=>cs.getPropertyValue(p)).join('|'));}
   return out.join('\n');
 }'''
 VIEWS={'desk':{'width':1280,'height':900},'mov':{'width':390,'height':844}}

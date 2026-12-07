@@ -92,7 +92,7 @@ def metric_faithfulness_dspy(example, prediction, trace=None):
 optimizador = BootstrapFewShot(metric=metric_faithfulness_dspy, max_bootstrapped_demos=4)
 modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <table>
-<thead><tr><th>Situación</th><th>¿Usar DSPy?</th></tr></thead>
+<thead><tr><th scope="col">Situación</th><th scope="col">¿Usar DSPy?</th></tr></thead>
 <tbody>
 <tr><td>Tienes un golden dataset de calidad (≥20 ejemplos) y la métrica está definida</td><td>✅ Sí</td></tr>
 <tr><td>El prompt manual es largo y frágil (cambia con pequeñas modificaciones)</td><td>✅ Sí</td></tr>

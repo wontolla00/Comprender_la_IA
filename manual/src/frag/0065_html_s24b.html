@@ -5,7 +5,7 @@
   </div>
 <p>Esta es probablemente la decisión de arquitectura con mayor impacto en la calidad de un sistema RAG, y la que los equipos toman con menos rigor. La referencia objetiva es el benchmark <strong>MTEB</strong> (Massive Text Embedding Benchmark), disponible en <code>huggingface.co/spaces/mteb/leaderboard</code>. Consúltalo siempre antes de elegir.</p>
 <table>
-<thead><tr><th>Situación</th><th>Modelo recomendado</th><th>Por qué</th></tr></thead>
+<thead><tr><th scope="col">Situación</th><th scope="col">Modelo recomendado</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
 <tr><td>Prototipo rápido, datos en inglés</td><td><code>text-embedding-3-small</code> (OpenAI)</td><td>API lista, buena calidad, bajo coste</td></tr>
 <tr><td>Producción, datos en español / multilingüe</td><td><code>BGE-M3</code> o <code>multilingual-e5-large</code></td><td>Top MTEB multilingüe, open source</td></tr>

@@ -3,7 +3,7 @@
 <p><strong>Whisper</strong> (OpenAI, 2022, MIT license) es un modelo de reconocimiento automático de voz (ASR / Speech-to-Text) entrenado sobre 680.000 horas de audio multilingüe de Internet. Su arquitectura es un Transformer encoder-decoder: el encoder convierte el espectrograma de audio en una representación densa, y el decoder genera la transcripción token a token.</p>
 <p>Whisper se puede ejecutar <strong>completamente en local</strong> mediante la librería Python oficial o a través de Faster-Whisper (implementación CTranslate2, licencia MIT, que según su README llega a ser hasta 4× más rápida con la misma precisión y menos memoria). Los modelos van de <code>tiny</code> (39 M parámetros, ~1× tiempo real) a <code>large-v3</code> (1.5 B parámetros, ~10× mejor calidad pero 8–10× más lento).</p>
 <table>
-<thead><tr><th>Modelo</th><th>Parámetros</th><th>WER (en-US)</th><th>Velocidad RTF</th><th>VRAM</th></tr></thead>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">WER (en-US)</th><th scope="col">Velocidad RTF</th><th scope="col">VRAM</th></tr></thead>
 <tbody>
 <tr><td>whisper-tiny</td><td>39 M</td><td>~12%</td><td>~32× RT</td><td>1 GB</td></tr>
 <tr><td>whisper-base</td><td>74 M</td><td>~9%</td><td>~16× RT</td><td>1 GB</td></tr>
@@ -27,7 +27,7 @@
 <li><strong>Kokoro-82M</strong> (2024, Apache 2.0 según su ficha de Hugging Face) — modelo TTS de pesos abiertos con 82 M parámetros, muy ligero; la ficha no da requisitos de CPU, mídelo en tu hardware.</li>
 </ul>
 <table>
-<thead><tr><th>Requisito</th><th>Elección recomendada</th><th>Por qué</th></tr></thead>
+<thead><tr><th scope="col">Requisito</th><th scope="col">Elección recomendada</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
 <tr><td>Máxima calidad, latencia no crítica</td><td>ElevenLabs API</td><td>Mejor MOS score del mercado, clonación vocal</td></tr>
 <tr><td>Buena calidad, low-latency (&lt;300 ms)</td><td>OpenAI TTS tts-1-hd</td><td>Infraestructura fiable, streaming nativo</td></tr>

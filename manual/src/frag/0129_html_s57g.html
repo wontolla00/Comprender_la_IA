@@ -19,7 +19,7 @@
 <h3>3 · Tres capas de paralelismo: tensor, expertos y datos</h3>
 <p>Ningún término de esta tabla apareció todavía en el manual fuera del contexto MoE — son la base de cualquier despliegue distribuido, denso o disperso:</p>
 <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
-<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;">Capa</th><th style="padding:8px 12px;text-align:left;">Qué divide</th><th style="padding:8px 12px;text-align:left;">Qué viaja por red</th></tr></thead>
+<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;" scope="col">Capa</th><th style="padding:8px 12px;text-align:left;" scope="col">Qué divide</th><th style="padding:8px 12px;text-align:left;" scope="col">Qué viaja por red</th></tr></thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;">Tensor parallel (TP)</td><td style="padding:8px 12px;">Una operación de matriz, en fragmentos, entre varias GPUs</td><td style="padding:8px 12px;">Resultados parciales que hay que combinar para cerrar la capa</td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;">Expert parallel (EP)</td><td style="padding:8px 12px;">Expertos completos, cada uno fijo en su GPU</td><td style="padding:8px 12px;">Activaciones de token hacia el experto que las seleccionó (dispatch/combine, bloque 1)</td></tr>

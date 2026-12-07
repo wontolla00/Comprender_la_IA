@@ -38,7 +38,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <strong>🔍 Caso real citado, verificado antes de escribirlo</strong>
 <p>HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) implementa esta misma caché semántica, con <code>rag_cache_threshold = 0.92</code>. Su clave ya incluye <code>(top_k, capas activas)</code> desde que se corrigió el fallo documentado en §13.15, Caso 1 — pero el valor del umbral en sí nunca se había medido contra un tipo concreto de falso positivo: la negación. Reproducido con el mismo bi-encoder que usa HyperRAG en producción (<code>sentence-transformers/all-MiniLM-L6-v2</code>), no citado de una fuente externa:</p>
 <table>
-<thead><tr><th>Par de consultas</th><th>Similitud coseno</th><th>¿Hit bajo el umbral 0.92?</th></tr></thead>
+<thead><tr><th scope="col">Par de consultas</th><th scope="col">Similitud coseno</th><th scope="col">¿Hit bajo el umbral 0.92?</th></tr></thead>
 <tbody>
 <tr><td>"Is the API rate limited?" / "Is the API <strong>not</strong> rate limited?"</td><td>0.928</td><td>Sí — falso positivo</td></tr>
 <tr><td>"hay límite de peticiones" / "<strong>no</strong> hay límite de peticiones"</td><td>0.966</td><td>Sí — falso positivo</td></tr>

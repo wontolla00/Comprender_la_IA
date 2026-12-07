@@ -7,7 +7,7 @@
 </div>
 <h3 id="s043">0.4.3 Tipos de alucinaciones</h3>
 <table>
-<tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+<tr><th scope="col">Tipo</th><th scope="col">Descripción</th><th scope="col">Ejemplo</th></tr>
 <tr><td>Intrínseca</td><td>Contradice información del propio contexto.</td><td>"El informe indica ventas de 10M€" → "Las ventas fueron de 15M€"</td></tr>
 <tr><td>Extrínseca</td><td>Introduce información falsa no presente en el contexto.</td><td>"Según Pérez (2022)..." (artículo inexistente)</td></tr>
 <tr><td>Consistencia interna</td><td>El modelo se contradice dentro de la misma respuesta.</td><td>"Nació en 1980, publicó su primer libro en 1975"</td></tr>
@@ -51,7 +51,7 @@
 <div class="warning"><strong>El vértice más insidioso</strong> Un sistema <span class="gt">determinista<span class="tt">Propiedad de un sistema de producir siempre exactamente la misma salida para la misma entrada. Los LLM son probabilísticos, no deterministas.</span></span> que alucina es estructuralmente más peligroso que uno no-determinista. El sistema determinista repite el mismo error con perfecta consistencia, lo que facilita su naturalización.</div>
 <h4 id="s0464">0.4.6.4 Lo que sí es posible: contención y gestión</h4>
 <table>
-<tr><th>Estrategia</th><th>Mecanismo</th><th>Reducción estimada</th><th>Coste</th></tr>
+<tr><th scope="col">Estrategia</th><th scope="col">Mecanismo</th><th scope="col">Reducción estimada</th><th scope="col">Coste</th></tr>
 <tr><td><span class="gt">RAG<span class="tt">Arquitectura que combina recuperación de información con generación de texto. Reduce las alucinaciones al anclar las respuestas a fuentes verificables.</span></span> con <span class="gt">grounding<span class="tt">Anclaje de las respuestas de la IA a fuentes verificables externas. Reduce las alucinaciones extrínsecas.</span></span></td><td>Anclar respuestas a fuentes verificables externas</td><td>Alta</td><td>Medio</td></tr>
 <tr><td>Validación determinista</td><td>Capa de código que verifica afirmaciones contra BD</td><td>Muy alta</td><td>Alto</td></tr>
 <tr><td>Umbrales de confianza</td><td>Rechazar cuando la incertidumbre supera el umbral</td><td>Media</td><td>Bajo</td></tr>
@@ -73,7 +73,7 @@
 <h4 id="s0466">0.4.6.6 El tercer término: por qué faltaba nombrar la abducción</h4>
 <p>La "ausencia de modelo del mundo" que la sección 0.4.6.1 identificó como causa estructural tiene un nombre en la tradición filosófica, y darlo hace el diagnóstico citable. Peirce (1934) distinguió tres formas de inferencia que en términos funcionales son exactamente las tres operaciones que este capítulo lleva describiendo sin nombrar:</p>
 <table>
-<tr><th>Inferencia</th><th>Esquema</th><th>Equivalente en IA</th><th>¿Lo hace un LLM?</th></tr>
+<tr><th scope="col">Inferencia</th><th scope="col">Esquema</th><th scope="col">Equivalente en IA</th><th scope="col">¿Lo hace un LLM?</th></tr>
 <tr><td><strong>Deducción</strong></td><td>Regla + Caso → Resultado</td><td>Verificar: aplicar reglas conocidas a un caso</td><td>Sí, con acoplamiento simbólico (§9.8: AlphaGeometry, AlphaProof)</td></tr>
 <tr><td><strong>Inducción</strong></td><td>Caso + Resultado → Regla</td><td>Entrenar: generalizar regularidades desde ejemplos</td><td>Sí — es literalmente lo que hace el preentrenamiento</td></tr>
 <tr><td><strong>Abducción</strong></td><td>Regla + Resultado → Caso</td><td>Hipotetizar: inferir una causa <em>nueva</em> para un resultado sorprendente</td><td>Solo dentro del marco de sus datos (ver Vulcano, abajo); revisar el marco requiere el modelo del mundo que 4.6.1 declaró ausente</td></tr>
@@ -155,7 +155,7 @@
 <strong>🔎 Matiz (2026-12) · Cuánto alucinan los modelos depende de qué se mide</strong>
 <p><b>Qué es.</b> No existe un porcentaje único de alucinación: cada prueba pública cuenta una cosa distinta y sus resultados no se pueden sumar ni comparar entre sí. Esta nota recoge siete, con lo que mide cada una y lo que dice en la fecha indicada.</p>
 <table>
-<thead><tr><th>Prueba</th><th>Qué mide y cómo cuenta</th><th>Lo que dice</th></tr></thead>
+<thead><tr><th scope="col">Prueba</th><th scope="col">Qué mide y cómo cuenta</th><th scope="col">Lo que dice</th></tr></thead>
 <tbody>
 <tr><td><a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noopener">Vectara</a> (ranking)</td><td>Resúmenes de un documento dado. Tasa = 100 menos la consistencia factual, que puntúa el modelo evaluador HHEM-2.3 por resumen.</td><td>Ranking actualizado el 22/10/2026 (copia consultada el 10/11). Familia GPT-5.4: de 3,1 % (nano) a 8,3 % (pro). GPT-5.2: de 8,4 % a 10,8 % al pasar de razonamiento bajo a alto. Claude Opus 5.5: 9,9 %. Gemini 4 Argon: 12,1 %, frente a 7,0 % de Gemini 2.5 Pro.</td></tr>
 <tr><td><a href="https://arxiv.org/abs/2602.01031" target="_blank" rel="noopener">HalluHard</a> (Fan et al., arXiv 2602.01031, feb. 2026)</td><td>Conversaciones de varios turnos en derecho, investigación, medicina y programación. Se exigen citas y se comprueban con búsqueda web. Se cuentan afirmaciones sin respaldo (se muestrean 5 por respuesta) en derecho, investigación y medicina, y respuestas enteras en programación.</td><td>Con búsqueda web, el mejor es Opus 4.5, con un 30,2 % de respuestas con alucinación (GPT-5.2-thinking, 38,2 %). Sin ella, la media va del 53,8 % (GPT-5.2-thinking) al 85,1 % (GPT-5-nano), y Opus 4.5 marca un 60,0 %. En investigación y medicina, sin web, casi todos pasan del 72 %.</td></tr>

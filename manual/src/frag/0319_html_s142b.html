@@ -29,7 +29,7 @@
 <h3>La matriz de derechos de decisión</h3>
 <p>Para cada sistema de IA que participa en decisiones, y cruzando con los niveles de criticidad del Cap. 11, la organización debe poder responder cuatro preguntas con nombres propios — no con departamentos:</p>
 <table>
-<thead><tr><th>Derecho</th><th>Pregunta que responde</th><th>Evidencia auditable mínima</th></tr></thead>
+<thead><tr><th scope="col">Derecho</th><th scope="col">Pregunta que responde</th><th scope="col">Evidencia auditable mínima</th></tr></thead>
 <tbody>
 <tr><td><strong>Delegar</strong></td><td>¿Quién tiene autoridad para poner este análisis o decisión en manos de un sistema? ¿Quién aprobó que esta clase de decisión sea asistida por IA?</td><td>Entrada en el AI Risk Register (14.5) con propietario nominal y fecha. Si el sistema opera y nadie firmó la delegación, es Shadow AI organizacional aunque el sistema sea oficial.</td></tr>
 <tr><td><strong>Supervisar</strong></td><td>¿Quién revisa las recomendaciones, con qué paradigma (14.1) y con qué tasa de cobertura?</td><td>Métricas del 14.2: tasa de aceptación ciega, tasa de rechazo, latencia media de revisión. Un supervisor sin métricas es un supervisor decorativo.</td></tr>
@@ -59,7 +59,7 @@
 <h3>Cierre del bucle: del organigrama a la traza</h3>
 <p>La matriz de derechos de decisión solo es auditable si conecta con el registro técnico. El <a href="#s12-decision-record">DecisionRecord del Cap. 12</a> admite dos campos de extensión que cierran el bucle entre autoridad organizacional y evidencia técnica:</p>
 <table>
-<thead><tr><th>Campo</th><th>Propósito</th></tr></thead>
+<thead><tr><th scope="col">Campo</th><th scope="col">Propósito</th></tr></thead>
 <tbody>
 <tr><td><code>decision_rights_holder</code></td><td>Identificador (rol, no persona física, para minimizar PII) del titular del derecho de "Responder" en el momento de la decisión, con versión de la matriz vigente. Sin este campo, el auditor puede reconstruir <em>qué</em> se decidió pero no <em>bajo la autoridad de quién</em>.</td></tr>
 <tr><td><code>override_rate_at_decision</code></td><td>Tasa de intervención acumulada del supervisor asignado en la ventana reciente (p. ej. 90 días) en el momento de esta decisión. Permite al auditor responder la pregunta que ningún log convencional responde: <em>¿esta aprobación provino de un supervisor que aún ejercía juicio, o de un sello de goma estadísticamente demostrable?</em></td></tr>
@@ -69,7 +69,7 @@
 <h3>La matriz RACI como formalización de los cuatro derechos</h3>
 <p>Los cuatro derechos anteriores se asignan mejor con el vocabulario ya estandarizado en gobernanza de datos: <strong>R</strong>esponsable (ejecuta), <strong>A</strong>ccountable (responde ante el resultado — uno solo por fila), <strong>C</strong>onsultado (input antes de decidir) e <strong>I</strong>nformado (se entera después). La ventaja de reutilizar RACI en vez de inventar vocabulario propio: es auditable por cualquier equipo de compliance sin formación adicional, y expone de inmediato los errores más comunes — dos "A" en la misma fila (nadie responde en la práctica) o ningún "A" (ownership huérfano).</p>
 <table>
-<thead><tr><th>Actividad</th><th>Model/System Owner</th><th>Titular decisión (14.2b)</th><th>Supervisor (14.1)</th><th>Equipo técnico</th><th>Compliance/AI Act</th></tr></thead>
+<thead><tr><th scope="col">Actividad</th><th scope="col">Model/System Owner</th><th scope="col">Titular decisión (14.2b)</th><th scope="col">Supervisor (14.1)</th><th scope="col">Equipo técnico</th><th scope="col">Compliance/AI Act</th></tr></thead>
 <tbody>
 <tr><td>Aprobar delegación a IA (nivel 3+)</td><td>A</td><td>C</td><td>C</td><td>C</td><td>C</td></tr>
 <tr><td>Definir umbral de escalado (14.4)</td><td>C</td><td>A</td><td>R</td><td>C</td><td>I</td></tr>

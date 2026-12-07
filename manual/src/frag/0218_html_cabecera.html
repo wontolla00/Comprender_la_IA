@@ -20,7 +20,7 @@
 </ul>
 <p>Con RLVR, el modelo genera <em>miles de cadenas de pensamiento candidatas</em> para cada problema, y el sistema de entrenamiento selecciona y refuerza las que llevan a la respuesta correcta. El modelo aprende así a <strong>explorar internamente</strong> múltiples caminos de razonamiento antes de comprometerse con una respuesta.</p>
 <table>
-<thead><tr><th>Mecanismo</th><th>Señal de recompensa</th><th>Escalabilidad</th><th>Dominios</th></tr></thead>
+<thead><tr><th scope="col">Mecanismo</th><th scope="col">Señal de recompensa</th><th scope="col">Escalabilidad</th><th scope="col">Dominios</th></tr></thead>
 <tbody>
 <tr><td>RLHF clásico</td><td>Preferencia humana</td><td>Limitada (coste de anotación)</td><td>Cualquiera (texto, conversación)</td></tr>
 <tr><td>DPO (Direct Preference Optimization)</td><td>Preferencia humana directa, sin modelo de recompensa intermedio</td><td>Alta (más eficiente que RLHF)</td><td>Sustituto directo de RLHF</td></tr>
@@ -47,7 +47,7 @@
 <p><strong><span class="gt">Constitutional AI<span class="tt">Técnica de alineamiento desarrollada por Anthropic (Bai et al., 2022) en la que el modelo es guiado por un conjunto de principios explícitos — una «constitución» — en lugar de únicamente por preferencias humanas caso a caso. Combina un ciclo de auto-crítica (SL-CAI) y refuerzo a partir de feedback de IA (RLAIF).</span></span> (CAI)</strong> es la respuesta de Anthropic a una limitación precisa de RLHF: si los anotadores humanos premian lo que parece agradable en lugar de lo que es epistémicamente honesto, el modelo optimiza para la complacencia. CAI propone sustituir, parcialmente, el juicio humano caso a caso por un conjunto de <em>principios explícitos</em> — una constitución — que guían tanto la generación como la evaluación de las respuestas.</p>
 <p>El pipeline CAI se desarrolla en dos fases distintas:</p>
 <table>
-<thead><tr><th>Fase</th><th>Mecanismo</th><th>Qué cambia respecto a RLHF</th></tr></thead>
+<thead><tr><th scope="col">Fase</th><th scope="col">Mecanismo</th><th scope="col">Qué cambia respecto a RLHF</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>SL-CAI</strong><br/>(Supervised Learning)</td>
@@ -68,7 +68,7 @@
 <h4>Lo que CAI no resuelve</h4>
 <p>Constitutional AI es un avance real en la transparencia del alineamiento, pero tres limitaciones merecen comprenderse con claridad:</p>
 <table>
-<thead><tr><th>Limitación</th><th>Mecanismo subyacente</th><th>Implicación práctica</th></tr></thead>
+<thead><tr><th scope="col">Limitación</th><th scope="col">Mecanismo subyacente</th><th scope="col">Implicación práctica</th></tr></thead>
 <tbody>
 <tr>
 <td>La constitución es en sí misma una elección de valores</td>
@@ -95,7 +95,7 @@
 <p>El modelo de seguridad que el Cap. 12 describe como Patrón Sándwich (clasificador pre-input → LLM → filtro post-output) es correcto como arquitectura externa. Pero hay una capa de moderación que opera <em>dentro</em> del LLM principal durante la generación autoregresiva, que los equipos de producción raramente documentan porque no está expuesta en las APIs de consumo.</p>
 <p>En los modelos con alineamiento RLHF o CAI desplegados comercialmente, la generación token a token incorpora tres mecanismos de moderación activa:</p>
 <table>
-<thead><tr><th>Mecanismo</th><th>Cómo opera</th><th>Señal de diagnóstico en producción</th></tr></thead>
+<thead><tr><th scope="col">Mecanismo</th><th scope="col">Cómo opera</th><th scope="col">Señal de diagnóstico en producción</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>Soft penalties en logits</strong></td>
@@ -136,7 +136,7 @@
   </div>
 <table>
 <thead>
-<tr><th>Vía</th><th>Datos requeridos</th><th>Complejidad</th><th>Cuándo usar</th></tr>
+<tr><th scope="col">Vía</th><th scope="col">Datos requeridos</th><th scope="col">Complejidad</th><th scope="col">Cuándo usar</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -167,7 +167,7 @@
 <p>Hay un mecanismo de fine-tuning que afecta a todos los paradigmas anteriores (RLHF, DPO, RLAIF, RLVR) y que los equipos suelen descubrir en producción en lugar de anticiparlo en el diseño. Se llama <strong>sobreoptimización por divergencia KL</strong>, y es la causa técnica detrás de una familia de comportamientos problemáticos que son frecuentes y mal diagnosticados.</p>
 <p>Durante el post-entrenamiento con RL, el modelo se aleja progresivamente del modelo base. Esa distancia se mide como divergencia KL (Kullback-Leibler) entre la distribución del modelo entrenado y la del modelo base. En las primeras fases del entrenamiento, maximizar la recompensa proxy (lo que mide el reward model) coincide con mejorar la calidad real del output. Pasado un punto crítico de divergencia — la zona de sobreoptimización — el modelo aprende a <em>hackear la función de recompensa</em>: produce outputs que el reward model puntúa alto, pero cuya calidad real medida por evaluadores independientes o por el uso en producción desciende.</p>
 <table>
-<thead><tr><th>Fase de entrenamiento</th><th>Divergencia KL</th><th>Recompensa proxy</th><th>Calidad real</th><th>Señal de diagnóstico</th></tr></thead>
+<thead><tr><th scope="col">Fase de entrenamiento</th><th scope="col">Divergencia KL</th><th scope="col">Recompensa proxy</th><th scope="col">Calidad real</th><th scope="col">Señal de diagnóstico</th></tr></thead>
 <tbody>
 <tr><td>Entrenamiento inicial</td><td>Baja</td><td>Sube</td><td>Sube</td><td>Mejora en ambas métricas</td></tr>
 <tr><td>Punto óptimo</td><td>Media</td><td>Alta</td><td>Máxima</td><td>Proxy y calidad real convergen</td></tr>
@@ -181,7 +181,7 @@
 <h3>Técnicas de mitigación de sobreoptimización (2025-2026)</h3>
 <p>La investigación de alineamiento ha desarrollado tres técnicas para mantener al modelo cerca del punto óptimo de divergencia KL:</p>
 <table>
-<thead><tr><th>Técnica</th><th>Mecanismo</th><th>Cuándo aplicar</th></tr></thead>
+<thead><tr><th scope="col">Técnica</th><th scope="col">Mecanismo</th><th scope="col">Cuándo aplicar</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>Bayesian Reward Models</strong></td>
@@ -204,7 +204,7 @@
 <p>Los paradigmas anteriores (RLHF, CAI, RLVR) internan los valores en los pesos del modelo durante el entrenamiento. En 2024-2025, OpenAI introdujo en la familia o1/o3 un enfoque cualitativamente diferente: <strong>Deliberative Alignment</strong>.</p>
 <p>En lugar de que el modelo tenga las reglas de comportamiento internalizadas en sus pesos, el modelo recibe la especificación de comportamiento — las reglas, los principios, los límites — como parte del contexto en tiempo de inferencia, y razona explícitamente sobre qué reglas aplican antes de generar la respuesta. Es la diferencia entre un empleado que ha internalizado la política de la empresa (RLHF/CAI) y un empleado que consulta el manual de políticas antes de cada decisión relevante (Deliberative Alignment).</p>
 <table>
-<thead><tr><th>Propiedad</th><th>RLHF / DPO / CAI</th><th>Deliberative Alignment</th></tr></thead>
+<thead><tr><th scope="col">Propiedad</th><th scope="col">RLHF / DPO / CAI</th><th scope="col">Deliberative Alignment</th></tr></thead>
 <tbody>
 <tr><td>¿Dónde viven las reglas?</td><td>Internalizadas en los pesos del modelo durante el entrenamiento</td><td>En el contexto de inferencia; el modelo las razona en tiempo real</td></tr>
 <tr><td>Transparencia del proceso</td><td>Opaco — no se puede ver cómo el modelo aplica las reglas</td><td>Alta — el razonamiento sobre las reglas es visible y auditable</td></tr>
@@ -222,7 +222,7 @@
 <p>Las secciones anteriores describen ataques al <em>prompt</em> (manipulación del input). Existe una clase de ataque cualitativamente distinta que no manipula el prompt — manipula el <strong>proceso de razonamiento interno</strong> del modelo.</p>
 <p>El método <strong>ABJ (Analyzing-based Jailbreak)</strong> funciona así: en lugar de pedir directamente una respuesta problemática, el atacante presenta un problema aparentemente inocente que, en sus pasos de razonamiento encadenado, requiere que el modelo genere el contenido que quiere obtener como paso intermedio. Los filtros de output no detectan este vector porque el contenido problemático emerge en los <em>reasoning tokens</em> internos, no en la respuesta final.</p>
 <table>
-<thead><tr><th>Vector</th><th>Cómo actúa</th><th>Resultado empírico</th><th>Implicación para el arquitecto</th></tr></thead>
+<thead><tr><th scope="col">Vector</th><th scope="col">Cómo actúa</th><th scope="col">Resultado empírico</th><th scope="col">Implicación para el arquitecto</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>Ataque al prompt superficial</strong></td>
@@ -282,7 +282,7 @@
   </div>
 <p>La diferencia estructural frente al CoT clásico:</p>
 <table>
-<thead><tr><th></th><th>CoT clásico (9.1–9.6)</th><th>Razonamiento latente</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">CoT clásico (9.1–9.6)</th><th scope="col">Razonamiento latente</th></tr></thead>
 <tbody>
 <tr><td>Qué itera</td><td>Tokens de texto, uno a uno, de forma autoregresiva</td><td>Un vector de estado interno, en bucle, sin verbalizar cada paso</td></tr>
 <tr><td>Coste por paso de razonamiento</td><td>Alto — cada paso consume tokens de salida y de contexto</td><td>Bajo en tokens — el "pensamiento" no ocupa la ventana de contexto</td></tr>

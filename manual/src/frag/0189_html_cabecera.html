@@ -1,7 +1,7 @@
 
 <p>Cuando un sistema RAG produce una respuesta incorrecta, el error está en uno de cinco lugares. Diagnosticarlos en orden —de upstream a downstream— te ahorra horas de búsqueda equivocada.</p>
 <table>
-<thead><tr><th>#</th><th>Punto de fallo</th><th>Síntoma</th><th>Diagnóstico rápido</th></tr></thead>
+<thead><tr><th scope="col">#</th><th scope="col">Punto de fallo</th><th scope="col">Síntoma</th><th scope="col">Diagnóstico rápido</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Corpus de entrada</td><td>Respuestas correctas pero desactualizadas, o ausencia de respuesta para preguntas que deberían estar cubiertas</td><td>¿Existe el documento correcto en el corpus? ¿Cuándo fue indexado?</td></tr>
 <tr><td>2</td><td>Chunking</td><td>Los fragmentos recuperados tienen el tema correcto pero les falta contexto para responder completamente</td><td>Inspecciona manualmente los chunks recuperados. ¿Están completos? ¿Cortan ideas a mitad?</td></tr>

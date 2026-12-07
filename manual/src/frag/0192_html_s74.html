@@ -1,7 +1,7 @@
 <h2 id="s74">7.4 Evaluación continua en producción</h2>
 <p>La evaluación no acaba cuando el sistema se despliega. El corpus cambia, las preguntas evolucionan, y los modelos de embedding y LLM se actualizan. Sin monitorización continua, la degradación es silenciosa.</p>
 <table>
-<thead><tr><th>Qué monitorizar</th><th>Frecuencia</th><th>Señal de alerta</th></tr></thead>
+<thead><tr><th scope="col">Qué monitorizar</th><th scope="col">Frecuencia</th><th scope="col">Señal de alerta</th></tr></thead>
 <tbody>
 <tr><td>Hit Rate@5 sobre golden dataset</td><td>Diario (automatizable)</td><td>Caída &gt; 5 puntos porcentuales respecto al baseline</td></tr>
 <tr><td>Faithfulness score sobre muestra de producción</td><td>Semanal</td><td>&lt; 0.75 en promedio semanal</td></tr>

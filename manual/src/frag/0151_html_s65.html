@@ -1,7 +1,7 @@
 <h2 id="s65">6.5 Métricas de evaluación del retrieval</h2>
 <p>Antes de evaluar la calidad de la respuesta del LLM, evalúa la calidad del retrieval. Son problemas independientes con soluciones independientes. Si el retrieval falla, el LLM no puede compensarlo.</p>
 <table>
-<thead><tr><th>Métrica</th><th>Qué mide</th><th>Umbral orientativo en producción</th></tr></thead>
+<thead><tr><th scope="col">Métrica</th><th scope="col">Qué mide</th><th scope="col">Umbral orientativo en producción</th></tr></thead>
 <tbody>
 <tr><td>Hit Rate@5</td><td>¿El documento correcto aparece en los 5 primeros resultados?</td><td>&gt; 0.85</td></tr>
 <tr><td>MRR (Mean Reciprocal Rank)</td><td>Media, sobre las consultas, del inverso del puesto del primer resultado relevante (1/puesto)</td><td>&gt; 0.70</td></tr>
@@ -17,7 +17,7 @@
 <strong>🔎 Ejemplo (2026-11) · Las cuatro métricas sobre una misma consulta, calculadas a mano</strong>
 <p>Una consulta, K = 5 y tres documentos relevantes en el corpus (relevancia binaria: relevante o no). El sistema devuelve cinco resultados y solo dos son relevantes, en los puestos 2 y 3.</p>
 <table>
-<thead><tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+<thead><tr><th scope="col">Métrica</th><th scope="col">Cálculo</th><th scope="col">Resultado</th></tr></thead>
 <tbody>
 <tr><td>Precision@5</td><td>2 relevantes entre los 5 devueltos</td><td>0,40</td></tr>
 <tr><td>Recall@5</td><td>2 de los 3 relevantes</td><td>0,67</td></tr>
@@ -39,7 +39,7 @@
 <p>Las cuatro métricas anteriores miden lo mismo desde ángulos distintos: <strong>si el fragmento correcto llega</strong>. Ninguna responde a la pregunta anterior, que es la que decide dónde invertir: <strong>¿podría el modelo responder si le llegara?</strong> Sin esa segunda cifra, un Hit Rate del 100% es perfectamente compatible con un sistema que falla la mitad de las veces, y no tendrás forma de saber por qué.</p>
 <p>La medida es barata y no necesita juez. Pasa al modelo <em>únicamente</em> el fragmento correcto —sin buscador, sin distractores, sin compresión— y hazle la pregunta. Lo que salga es el techo del sistema: <strong>lo que falta hasta el 100% no lo puede arreglar ninguna capa de recuperación</strong>, porque en esa condición no hay recuperación que arreglar.</p>
 <table>
-<thead><tr><th>Medida</th><th>Qué mide</th><th>Cómo se obtiene</th></tr></thead>
+<thead><tr><th scope="col">Medida</th><th scope="col">Qué mide</th><th scope="col">Cómo se obtiene</th></tr></thead>
 <tbody>
 <tr><td><strong>Techo del oráculo</strong></td><td>¿Puede el modelo extraer el dato cuando el fragmento correcto es lo único que ve?</td><td>Una llamada por caso, solo con el pasaje de referencia. Sin retrieval, sin reranker, sin compresor.</td></tr>
 <tr><td><strong>Suelo sin contexto</strong></td><td>¿Responde el modelo desde memoria paramétrica, sin ningún fragmento?</td><td>La misma pregunta con el contexto vacío.</td></tr>
@@ -48,7 +48,7 @@
 <p>La fila del suelo importa tanto como la del techo y casi nadie la mide: <strong>si el modelo acierta sin ningún documento, tu evaluación no está midiendo el sistema RAG</strong> — está midiendo lo que el modelo ya sabía. Es el problema de procedencia de §4.7b aplicado al dataset de evaluación, y contamina hacia arriba: infla el Hit Rate aparente del sistema completo sin tocar una sola métrica de retrieval.</p>
 <p>Con las dos cifras, el diagnóstico deja de tener dos ramas y pasa a tener tres:</p>
 <table>
-<thead><tr><th>Techo del oráculo</th><th>Hit Rate@k</th><th>Dónde está el problema</th><th>Qué <em>no</em> hacer</th></tr></thead>
+<thead><tr><th scope="col">Techo del oráculo</th><th scope="col">Hit Rate@k</th><th scope="col">Dónde está el problema</th><th scope="col">Qué <em>no</em> hacer</th></tr></thead>
 <tbody>
 <tr><td>Bajo</td><td>Cualquiera</td><td>El modelo o la pregunta. Ni el mejor retrieval del mundo levanta un techo bajo.</td><td>No optimices el retrieval. No re-trocees.</td></tr>
 <tr><td>Alto</td><td>Bajo</td><td>Recuperación. Aquí sí aplica todo este capítulo.</td><td>No cambies de modelo ni reescribas el prompt todavía.</td></tr>

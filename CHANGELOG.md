@@ -2,6 +2,17 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · F3 — 7 diciembre 2026 · consistencia y accesibilidad barata
+
+Cambios de contenido mínimos, solo los del §7 del encargo (`manual/tools/f3_aplicar.py`; `tests/test_solo_cambios_f3.py` comprueba que el resto es idéntico a v189):
+- Fecha de edición única generada por el build desde `manual/src/edicion.json` (versión `v189`, «diciembre 2026»): el `<title>` decía «rev. octubre 2026» y la barra superior «dic 2026». **Cambio visible:** el título pasa a «rev. diciembre 2026».
+- Nº de términos del glosario (`{{N_TERMINOS}}`) contado por el build: 111 `gterm` dentro del glosario (los 134 de un análisis previo incluyen 23 `gterm` de fuera del glosario; el «111» era correcto).
+- 40 de los 41 `h1` pasan a `<h2 class="h1">`; solo queda el título del manual como `h1`. El aspecto no cambia (reglas `h2:where(.h1)` en `base.css` y en los widgets `ragw72`, `hibw72`, `entw72` y `labtok`; mismo cálculo de estilos en los 41 encabezados). Los capítulos siguen al mismo nivel que sus secciones `h2`.
+- `scope="row|col"` en las 828 `<th>` (`row` si la fila tiene `<td>`).
+- `aria-label` en el botón 🌙 (único botón sin nombre accesible).
+- `<meta name="description">` y Open Graph básico (texto tomado de la portada del manual; sin `og:url` ni imagen).
+Verificado en navegador (build externo): 0 errores JS, 35 globales presentes, huellas de estilo y 248 capturas idénticas a v189. Obsoleto: la comprobación «SHA de v189» de F1/F2; ahora `tests/baseline/index.f3.sha256`.
+
 ## Refactor sistema · F2 — 7 diciembre 2026 · CSS y JS externos (sin cambios en `index.html`)
 
 `manual/tools/externalizar.py` saca el contenido de los 28 `<style>` y 58 `<script>` a `manual/src/css/` y `manual/src/js/` (86 archivos) y deja en cada fragmento un `<link rel="stylesheet">` o `<script src>` en el mismo sitio, sin `defer`/`async`. Cambio respecto al encargo: los estilos 1–26 no se fusionan en un `widgets.css` único porque cada `<style>` está junto a su widget y fusionarlos movería su posición en la cascada; quedan uno por archivo en `css/widgets/` (fusión posible más adelante, en F6). Estilo 0 → `css/base.css`; estilo 27 → `css/parche-v146-contraste-widgets-oscuros.css` (sin cambios); JS 50–57 → `js/core/`, JS 0–49 → `js/widgets/`. `manual/src/externos.json` guarda las etiquetas originales. `build.py` genera el modo externo (por defecto) y `--inline`, que reintegra todo y reproduce el SHA-256 de v189 (`tests/test_reensamblado.py`). Verificado en navegador: cero errores JS, las 35 globales de `onclick` existen, y huellas de estilo y capturas (claro/oscuro, escritorio/móvil) idénticas a v189. Las huellas ya no cuentan las etiquetas `style`/`link`/`script`. Nada queda obsoleto.

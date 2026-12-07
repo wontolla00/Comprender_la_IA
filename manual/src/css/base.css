@@ -1103,3 +1103,9 @@ body.dark .exec-mode dt{color:#cbd5e1;}
     @media print{ .stub-profundidad,.banner-modo,.modo-btn{display:none!important}
                   .oculto-nucleo{display:block!important} }
   
+/* F3 · los h1 de capítulo pasan a h2.h1 (un único h1 por página) sin cambiar su aspecto.
+   :where() mantiene la especificidad de las reglas h1 originales (líneas 102, 233 y 354). */
+h2:where(.h1) { font-size: 1.9rem; margin: 0 0 10px; color: #0f172a; line-height: 1.25; border-bottom: 0; padding-bottom: 0; scroll-margin-top: 0; }
+.hero h2:where(.h1) { color: white; font-size: 1.8rem; margin-bottom: 10px; }
+.chapter-header h2:where(.h1) { color: white; font-size: 1.6rem; margin-bottom: 8px; }
+.modulo-hero h2:where(.h1) { color: white; font-size: 2rem; margin-bottom: 8px; }

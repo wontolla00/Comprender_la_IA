@@ -2,7 +2,7 @@
 <p>El <a href="#lab-mod2">Caso 2-2 del laboratorio de errores</a> de este módulo diagnostica un patrón muy frecuente: un agente que entra en bucle porque su única condición de parada es "busca hasta tener una respuesta completa" — un criterio que el propio LLM puede justificar indefinidamente. La corrección apuntada allí (<code>max_steps</code> explícito, timeout con respuesta parcial) es necesaria pero incompleta: un agente en producción no tiene una sola salida, tiene que tener varias, cada una vigilando una forma distinta de fallo. Un loop con una sola condición de parada se cuelga; un loop con varias es un sistema.</p>
 <p>Las ocho salidas siguientes son un catálogo práctico, no una jerarquía: cada una vigila un tipo de fallo que las demás no cubren, y todas deben vivir en el harness — el código que envuelve al LLM — nunca en el prompt. Es la misma disciplina que articula el patrón sándwich de la sección siguiente: el LLM propone, el código decide cuándo parar.</p>
 <table>
-<thead><tr><th>Salida</th><th>Mecanismo</th><th>Dispara cuando…</th></tr></thead>
+<thead><tr><th scope="col">Salida</th><th scope="col">Mecanismo</th><th scope="col">Dispara cuando…</th></tr></thead>
 <tbody>
 <tr><td><strong>1. Objetivo cumplido</strong></td><td>Un evaluador puntúa el output contra una rúbrica explícita (mismo principio que el golden dataset del Cap. 13, aplicado turno a turno). El evaluador es otro componente —código, pruebas u otro modelo— y no ve el historial de razonamiento del agente que hizo el trabajo; si el mismo modelo se puntúa a sí mismo, esta salida se convierte en autorrefinamiento sin crítica externa (§9.7b).</td><td>El trabajo está medible y demostrablemente terminado — no cuando el modelo <em>dice</em> que ha terminado.</td></tr>
 <tr><td><strong>2. Tope de turnos</strong></td><td><code>max_steps</code> contado y forzado por el harness, no por una instrucción en el prompt.</td><td>La tarea nunca iba a converger — y lo descubres antes de haber pagado por ello.</td></tr>
@@ -61,7 +61,7 @@
 <strong>🔎 Matiz (2026-11) · ¿Y si el proceso se cae a mitad del loop? Ejecución duradera: cuándo hace falta y cuándo no</strong>
 <p>Las ocho salidas de arriba describen cómo para el agente cuando <em>decide</em> parar. No cubren lo que pasa cuando lo para el entorno: un reinicio, un despliegue, una caída mientras espera tres días una aprobación. Para eso existe la <strong>ejecución duradera</strong>. Según un artículo de Kiran Prakash (Thoughtworks, publicado en martinfowler.com el 10 de noviembre de 2026), es un modelo en el que el runtime registra el resultado de cada paso que toca el exterior; tras un fallo, el programa se relanza desde el principio, devuelve los resultados registrados de los pasos ya completados y reconstruye su estado a partir de ese registro.</p>
 <table>
-<thead><tr><th>Situación</th><th>¿Hace falta?</th><th>Por qué</th></tr></thead>
+<thead><tr><th scope="col">Situación</th><th scope="col">¿Hace falta?</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
 <tr><td>Una llamada, o un loop corto que se puede relanzar de cero sin coste ni efectos</td><td>Normalmente no</td><td>Reintentar basta; un proveedor del sector lo reconoce en su documentación (fuente interesada)</td></tr>
 <tr><td>Loop largo y caro</td><td>Probablemente sí</td><td>Relanzar de cero repite trabajo ya hecho y vuelve a pagar sus llamadas; con el registro, los pasos completados no se repiten (razonamiento, no medida)</td></tr>

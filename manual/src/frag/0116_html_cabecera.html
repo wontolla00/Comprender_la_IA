@@ -15,10 +15,10 @@
 <table style="border-radius:0 0 8px 8px;border-top:none;">
 <thead>
 <tr>
-<th>Rango de contexto</th>
-<th>Modelos pre-2025<br/><span style="font-weight:400;font-size:.8rem;color:var(--muted);">Liu et al. 2024</span></th>
-<th>Modelos 2025-2026<br/><span style="font-weight:400;font-size:.8rem;color:var(--muted);">Gemini 2.0, Claude 3.7, GPT-4o</span></th>
-<th>Implicación práctica</th>
+<th scope="col">Rango de contexto</th>
+<th scope="col">Modelos pre-2025<br/><span style="font-weight:400;font-size:.8rem;color:var(--muted);">Liu et al. 2024</span></th>
+<th scope="col">Modelos 2025-2026<br/><span style="font-weight:400;font-size:.8rem;color:var(--muted);">Gemini 2.0, Claude 3.7, GPT-4o</span></th>
+<th scope="col">Implicación práctica</th>
 </tr>
 </thead>
 <tbody>
@@ -49,7 +49,7 @@
 <h3>Marco de decisión: contexto largo vs. RAG<span class="version-badge">2025-11</span></h3>
 <p>La metáfora más útil para entender el rol de cada arquitectura es esta: RAG es el disco duro del sistema (recupera fragmentos específicos de un corpus grande), y el contexto largo es la memoria de trabajo (mantiene activo un conjunto de documentos para análisis conjunto). Son complementarios, no alternativos. La confusión viene de usarlos para el mismo propósito.</p>
 <table>
-<thead><tr><th>Tipo de tarea</th><th>Arquitectura adecuada</th><th>Por qué</th></tr></thead>
+<thead><tr><th scope="col">Tipo de tarea</th><th scope="col">Arquitectura adecuada</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
 <tr><td>Recuperar un dato específico de un corpus grande</td><td>RAG</td><td>El retrieval localiza el fragmento correcto. El contexto largo lo haría competir con miles de fragmentos irrelevantes.</td></tr>
 <tr><td>Analizar globalmente un documento único y largo</td><td>Contexto largo (si cabe)</td><td>La tarea requiere visión de conjunto, no recuperación de un hecho puntual.</td></tr>

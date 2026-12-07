@@ -14,7 +14,7 @@
 <h3>Chunking contextual: más allá del tamaño fijo</h3>
 <p>Las estrategias anteriores deciden <em>dónde</em> cortar. El chunking contextual añade otra dimensión: <em>qué información acompañar al chunk</em> para que el retrieval sea más preciso. Un chunk cortado correctamente puede seguir siendo semánticamente ambiguo si el retriever no sabe en qué contexto apareció.</p>
 <table>
-<thead><tr><th>Técnica</th><th>Cómo funciona</th><th>Cuándo usarla</th><th>Coste adicional</th></tr></thead>
+<thead><tr><th scope="col">Técnica</th><th scope="col">Cómo funciona</th><th scope="col">Cuándo usarla</th><th scope="col">Coste adicional</th></tr></thead>
 <tbody>
 <tr><td><strong>Chunking semántico</strong></td><td>En vez de cortar por tamaño fijo, detecta cambios de tema midiendo la similitud coseno entre frases consecutivas. Corta cuando la similitud cae bruscamente.</td><td>Documentos narrativos largos con temas variables (informes, transcripts, artículos)</td><td>Medio (embedding de cada frase durante indexación)</td></tr>
 <tr><td><strong>Prefixing con contexto sintético</strong></td><td>Un LLM genera un resumen de 1-2 frases del documento original y lo antepone a cada chunk. El chunk queda como: "[Contexto: documento sobre normativa GDPR sección 4.3 sobre transferencias internacionales] [chunk original…]"</td><td>Corpus con muchos documentos similares donde el chunk pierde significado fuera de su documento origen</td><td>Medio-alto (llamada LLM por chunk durante indexación; amortizable con modelos baratos)</td></tr>
@@ -45,7 +45,7 @@
 <h4>Query expansion: recuperar lo que el usuario no formuló bien</h4>
 <p>La query del usuario rara vez es la mejor formulación para el sistema de retrieval. <strong>Query expansion</strong> genera variantes de la pregunta original y recupera la unión de resultados, ampliando el espacio de búsqueda.</p>
 <table>
-<thead><tr><th>Técnica</th><th>Cómo funciona</th><th>Mejor para</th><th>Coste adicional</th></tr></thead>
+<thead><tr><th scope="col">Técnica</th><th scope="col">Cómo funciona</th><th scope="col">Mejor para</th><th scope="col">Coste adicional</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>Multi-query retrieval</strong></td>

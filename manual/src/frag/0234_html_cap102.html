@@ -1,7 +1,7 @@
 <h2 id="cap102">10.2 El principio del agente mínimo viable</h2>
 <p>La tentación al descubrir los agentes es añadir complejidad. La disciplina de arquitectura correcta es la opuesta: empieza con el sistema más simple que resuelva el problema, y añade agentes solo cuando ese sistema más simple haya demostrado ser insuficiente.</p>
 <table>
-<thead><tr><th>Antes de añadir un agente, pregunta</th><th>Si la respuesta es…</th><th>Entonces</th></tr></thead>
+<thead><tr><th scope="col">Antes de añadir un agente, pregunta</th><th scope="col">Si la respuesta es…</th><th scope="col">Entonces</th></tr></thead>
 <tbody>
 <tr><td>¿Se resuelve con una regla, una consulta, una API, un script o un modelo clásico? (ver la nota bajo la tabla)</td><td>Sí</td><td>No uses un LLM. Una regla se prueba, cuesta menos y no varía entre ejecuciones.</td></tr>
 <tr><td>¿Puede resolverse con un único LLM call bien diseñado?</td><td>Sí</td><td>No añadas un agente. Diseña el prompt.</td></tr>
@@ -14,7 +14,7 @@
 <strong>🔎 Matiz (2026-11) · La pregunta anterior a la tabla: ¿hace falta un LLM?</strong>
 <p>La primera fila de la tabla añade un peldaño que suele darse por supuesto. Antes de elegir entre una llamada, un pipeline o un agente conviene preguntarse de qué naturaleza es el problema. Esta ordenación es una regla de criterio, no un resultado medido:</p>
 <table>
-<thead><tr><th>Naturaleza del problema</th><th>Lo que suele bastar</th><th>Dónde entra el LLM</th></tr></thead>
+<thead><tr><th scope="col">Naturaleza del problema</th><th scope="col">Lo que suele bastar</th><th scope="col">Dónde entra el LLM</th></tr></thead>
 <tbody>
 <tr><td>Reglas conocidas y datos estructurados</td><td>Una regla, una consulta, una API o un script</td><td>Solo si hay que interpretar una entrada que no llega estructurada</td></tr>
 <tr><td>Hay que analizar o predecir con datos</td><td>Un modelo estadístico o de aprendizaje clásico, un cálculo, o una persona experta con buenos datos</td><td>Para ayudar a explorar o a explicar el resultado, no para sustituir el modelo</td></tr>
@@ -34,7 +34,7 @@
 <strong>🔎 Matiz (2026-11) · Entre una llamada y un agente hay peldaños: los cinco workflows de Anthropic</strong>
 <p>La tabla de arriba salta de «una llamada» o «un pipeline» a «un agente». Anthropic (<em>Building effective agents</em>, 19 de diciembre de 2024) llena ese hueco con una distinción y cinco patrones. Un <strong>workflow</strong> orquesta LLM y herramientas por caminos de código predefinidos; un <strong>agente</strong> deja que el LLM dirija su propio proceso y su uso de herramientas. Su recomendación coincide con la de 10.2: buscar la solución más simple y añadir complejidad solo cuando mejore los resultados de forma demostrable, y para muchas aplicaciones basta una llamada bien optimizada con recuperación y ejemplos en contexto.</p>
 <table>
-<thead><tr><th>Patrón</th><th>Qué hace</th><th>Cuándo, según el artículo</th><th>Ejemplo del artículo</th></tr></thead>
+<thead><tr><th scope="col">Patrón</th><th scope="col">Qué hace</th><th scope="col">Cuándo, según el artículo</th><th scope="col">Ejemplo del artículo</th></tr></thead>
 <tbody>
 <tr><td>Encadenamiento de prompts</td><td>Cada llamada procesa la salida de la anterior; se pueden poner comprobaciones de código entre pasos</td><td>La tarea se descompone limpiamente en subtareas fijas; se cambia latencia por precisión</td><td>Escribir un esquema, comprobar que cumple unos criterios y redactar el documento</td></tr>
 <tr><td>Enrutado</td><td>Clasifica la entrada y la envía a una tarea especializada</td><td>Hay categorías distintas que se tratan mejor por separado y la clasificación es fiable (un LLM o un clasificador clásico)</td><td>Consultas de atención al cliente a flujos distintos; preguntas fáciles a un modelo pequeño y difíciles a uno mayor</td></tr>
@@ -51,7 +51,7 @@
 <strong>🔎 Matiz (2026-12) · ¿Uno o varios agentes? Seis fuentes, y lo que ninguna prueba</strong>
 <p>La última fila de la tabla («Considera arquitectura multi-agente. Con mucha precaución») avisa de que hay que ir con cuidado, pero no dice cuándo compensa. Seis fuentes leídas en diciembre de 2026 permiten dar criterios. Son de dos clases de fuerza distinta: tres de proveedores de modelos (la guía de OpenAI sobre agentes y dos textos de Anthropic: su artículo de enero de 2026 sobre cuándo usar varios agentes y la descripción de su sistema de investigación) y tres estudios (Kim et al., Tran y Kiela, y Jwalapuram et al.).</p>
 <table>
-<thead><tr><th>Pregunta</th><th>Qué dicen las fuentes</th></tr></thead>
+<thead><tr><th scope="col">Pregunta</th><th scope="col">Qué dicen las fuentes</th></tr></thead>
 <tbody>
 <tr><td>¿Cuál es el punto de partida?</td><td>Un solo agente. OpenAI recomienda maximizar primero las capacidades de un solo agente. Anthropic (23/01/2026) pide empezar por lo más simple que funcione y cuenta equipos que invirtieron meses en arquitecturas multiagente y lograron lo mismo mejorando las instrucciones de un solo agente.</td></tr>
 <tr><td>¿Cuándo compensan varios?</td><td>Anthropic: cuando el contexto se contamina con información irrelevante, cuando el trabajo se puede paralelizar y cuando la especialización mejora la elección de herramientas; fuera de esos casos, el coste de coordinar suele superar el beneficio. OpenAI: cuando las instrucciones acumulan muchas ramas condicionales o hay muchas herramientas, o muy parecidas entre sí.</td></tr>

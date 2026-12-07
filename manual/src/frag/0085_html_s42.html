@@ -1,7 +1,7 @@
 <h2 id="s42">4.2 Qué necesitas loggear: el mínimo irrenunciable</h2>
 <p>En producción, necesitas un nivel de logging que permita reconstruir cualquier respuesta posterior a su generación. Esto es el equivalente al audit trail de tus sistemas de datos.</p>
 <table>
-<thead><tr><th>Qué loggear</th><th>Por qué</th><th>Formato recomendado</th></tr></thead>
+<thead><tr><th scope="col">Qué loggear</th><th scope="col">Por qué</th><th scope="col">Formato recomendado</th></tr></thead>
 <tbody>
 <tr><td>Query original del usuario</td><td>Sin ella, no puedes reproducir el contexto</td><td>Texto completo + timestamp + user_id seudonimizado (estable, y que no sea el nombre ni el correo)</td></tr>
 <tr><td>Documentos recuperados</td><td>Para saber qué vio el modelo antes de responder</td><td>IDs de chunks + similitud coseno + versión del índice</td></tr>

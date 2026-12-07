@@ -7,7 +7,7 @@
 <h3>El mecanismo de construcción de datos de entrenamiento</h3>
 <p>El dataset de entrenamiento RAFT no es una colección de pares (pregunta, respuesta). Cada ejemplo de entrenamiento tiene cuatro componentes:</p>
 <table>
-<thead><tr><th>Componente</th><th>Qué contiene</th><th>Función</th></tr></thead>
+<thead><tr><th scope="col">Componente</th><th scope="col">Qué contiene</th><th scope="col">Función</th></tr></thead>
 <tbody>
 <tr><td><strong>Pregunta (Q)</strong></td><td>Pregunta real sobre el corpus de dominio</td><td>Entrada del sistema</td></tr>
 <tr><td><strong><span class="gt">Documento oráculo (D*)<span class="tt">En RAFT: el fragmento del corpus que realmente responde la pregunta de entrenamiento. El modelo aprende a identificarlo y citarlo correctamente entre los distractores recuperados.</span></span></strong></td><td>El fragmento del corpus que realmente responde Q</td><td>La fuente correcta que el modelo debe aprender a identificar</td></tr>
