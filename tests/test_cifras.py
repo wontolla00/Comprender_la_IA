@@ -12,7 +12,11 @@ if idx.count(esperado) < 3: err.append("la cifra del Módulo 3 (%s) no aparece e
 if "~%s h en modo núcleo" % fh(m3["modo_nucleo"]) not in idx: err.append("falta la cifra de modo núcleo en la cabecera del Módulo 3")
 n16 = str(max(1, round(c["capitulos"]["cap16"]["nucleo"])))
 if idx.count("≈ %s min" % n16) < 2: err.append("meta/TOC del Cap. 16 no llevan los %s min calculados" % n16)
-if c["modulos"]["1"]["completo"] != 280: err.append("el método original no se reproduce: Caps. 0–4 deberían sumar 280 min")
+dd = json.loads((raiz / "manual/src/duraciones.json").read_text("utf-8")); esp1 = sum(max(dd["capitulos"][k]["min"], dd["capitulos"][k]["palabras_v189"] / dd["ritmo_ppm"]) for k in dd["modulos"]["1"])
+if abs(c["modulos"]["1"]["completo"] - esp1) > 0.01: err.append("v191: Caps. 0–4 deberían sumar max(declarado, palabras/ritmo) = %.1f min" % esp1)
+for k, v in dd["capitulos"].items():
+    if "min" in v and c["capitulos"][k]["completo"] + 0.01 < v["palabras_v189"] / dd["ritmo_ppm"]: err.append("%s: dura menos de lo que permiten sus palabras" % k)
+if re.search(r"⏱ (?!20 minutos)\d+ minutos", idx): err.append("queda un «⏱ N minutos» tecleado en una cabecera de capítulo")
 for viejo in ("~6 horas", "~7 horas", "~7 h ·"):
     if viejo in idx[idx.index("Cuando el sistema importa de verdad"):][:3000] if "Cuando el sistema importa de verdad" in idx else False: err.append("queda una cifra tecleada del Módulo 3: " + viejo)
 # etiqueta de caducidad del TOC

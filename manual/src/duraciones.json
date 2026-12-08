@@ -1,5 +1,5 @@
 {
- "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás.",
+ "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás. v191 (08/12/2026): el tiempo de cada capítulo es max(minutos declarados, palabras/ritmo_ppm). El ritmo (150 palabras/min, lectura atenta de texto técnico sin ejecutar el código) hace que las ~21 h de los Módulos 1–4 que ya anunciaba el manual cuadren con las palabras reales; los minutos declarados solo se conservan cuando son mayores (incluyen práctica: Caps. 17–19).",
  "modulos": {
   "1": [
    "cap0",
@@ -1771,5 +1771,6 @@
    "cap9",
    0
   ]
- }
+ },
+ "ritmo_ppm": 150
 }

@@ -19,6 +19,10 @@ import html as _html
 def _palabras(t):
     t = re.sub(r"<(script|style)\b.*?</\1>", " ", t, flags=re.S); t = re.sub(r"<[^>]+>", " ", t)
     return len(re.findall(r"\S+", _html.unescape(t)))
+def _fmt_t(min_):                    # tiempo de lectura de un capítulo: múltiplos de 5 min; «2 h 20 min» a partir de 90 min
+    m = max(5, int(round(min_ / 5.0)) * 5)
+    if m < 90: return "%d min" % m
+    h, r = divmod(m, 60); return "%d h %02d min" % (h, r) if r else "%d h" % h
 def _fmt_h(min_):                    # horas redondeadas a la media hora más cercana, con coma decimal
     h = round(min_ / 30) / 2; return str(int(h)) if h == int(h) else ("%.1f" % h).replace(".", ",")
 dur = json.loads((src / "duraciones.json").read_text("utf-8")) if (src / "duraciones.json").exists() else None
@@ -37,7 +41,7 @@ def calcular_cifras(orden_nucleo, temas_vol):
     res = {"capitulos": {}, "modulos": {}, "volatil": {}}
     for c, d in dur["capitulos"].items():
         if "min" not in d: continue
-        base = d["palabras_v189"]; p = pal.get(c, {"nuc": 0, "modo": 0, "vol": 0}); m_ = d["min"]
+        base = d["palabras_v189"]; p = pal.get(c, {"nuc": 0, "modo": 0, "vol": 0}); m_ = max(d["min"], base / dur.get("ritmo_ppm", 1e9))   # v191: nunca por debajo de lo que permiten las palabras
         res["capitulos"][c] = {"completo": m_, "nucleo": m_ * p["nuc"] / base, "modo_nucleo": m_ * p["modo"] / base, "volatil": m_ * p["vol"] / base, "palabras": p}
     for mod, caps in dur["modulos"].items():
         res["modulos"][mod] = {k: sum(res["capitulos"][c][k] for c in caps if c in res["capitulos"]) for k in ("completo", "nucleo", "modo_nucleo")}
@@ -140,10 +144,12 @@ if dur:
     rep = {}
     for c, d in cifras["capitulos"].items():
         rep["MIN_NUCLEO_" + c.upper()] = str(max(1, round(d["completo" if completo else "nucleo"])))
+        rep["T_" + c.upper()] = _fmt_t(d["completo" if completo else "nucleo"])
     for mod, d in cifras["modulos"].items():
         rep["H_M%s_COMPLETO" % mod] = _fmt_h(d["completo"]); rep["H_M%s_NUCLEO" % mod] = _fmt_h(d["nucleo"]); rep["H_M%s_MODO" % mod] = _fmt_h(d["modo_nucleo"])
+    rep["H_M14_COMPLETO"] = _fmt_h(sum(d["completo"] for d in cifras["modulos"].values()))
     for k, v in rep.items(): nuc_txt = nuc_txt.replace("{{" + k + "}}", v)
-    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|H_M\d_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
+    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+|H_M\d_\w+|H_M14_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
     for tema, v in temas.items():   # minutos del material volátil de cada tema, por el ritmo de cada capítulo de origen
         m_ = 0.0; sin = []
         for n, cont in v["frs"]:

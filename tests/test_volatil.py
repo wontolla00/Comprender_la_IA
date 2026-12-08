@@ -50,7 +50,9 @@ EDITADOS = ("El AI Act europeo (en vigor desde agosto 2024;", "Lección de dise�
             # etiqueta de la cabecera del Apéndice D (decisión del autor, 07/12/2026): la caja que anunciaba la revisión de enero 2027 viaja a las páginas volátiles de D.1 y D.2
             "⚠️ Alta caducidad — revisar enero 2027",
             # número de versión del pie, subido a v190 con el refactor (08/12/2026)
-            "Comprender la IA · Edición 2026 v189")
+            "Comprender la IA · Edición 2026 v189",
+            # v191 (08/12/2026): tiempos de módulo y de ruta completa calculados por el build (palabras / ritmo)
+            "~5 h · Obligatorio todos los perfiles", "~8 h · Ingeniero / Arquitecto", "Sesiones de 45–60 minutos, dos o tres veces por semana")
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
