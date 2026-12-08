@@ -3,10 +3,12 @@
 **Propósito.** Disponer de un corpus y de preguntas que no haya redactado yo (Claude) para probar (1) la recuperación con varios modelos de embeddings en inglés, español y francés y (2) más adelante el chunking. Este registro documenta de dónde sale cada dato, qué falló y qué se descartó. Archivos en `taller/datos_evaluacion/`.
 
 ## Procedencia
-- **Prompt común** (redactado por Claude, dado por el autor a dos LLM externos, cuyos nombres figuran por confirmar con el autor): 40 documentos × 3 idiomas, 300 preguntas con respuesta, 150 sin respuesta (75 generales C1 + 75 cercanas al dominio C2), hechos literales, autocomprobación.
-- **Fuente A** (`raw/A_cha_bruto.json`): modelo con abono; entrega única, en 5 tandas.
-- **Fuente B** (`raw/B_met_bruto.json`): modelo gratuito; entrega por tandas pequeñas en varios chats, con continuaciones guiadas por prompts de Claude (resumen de hechos con nº de preguntas por hecho, tandas 1, 2A, 2B y 3).
+- **Prompt común** (redactado por Claude, dado por el autor a dos LLM externos): 40 documentos × 3 idiomas, 300 preguntas con respuesta, 150 sin respuesta (75 generales C1 + 75 cercanas al dominio C2), hechos literales, autocomprobación.
+- **Fuente A** (`raw/A_cha_bruto.json`): generada por **Meta** (según el autor, 08/12/2026); entrega en 5 tandas dentro de un mismo chat.
+- **Fuente B** (`raw/B_met_bruto.json`): generada por **ChatGPT** (según el autor, 08/12/2026), en su versión gratuita; entrega por tandas pequeñas en varios chats, con continuaciones guiadas por prompts de Claude (resumen de hechos con nº de preguntas por hecho, tandas 1, 2A, 2B y 3).
 - **`raw/A_reparacion_fallida.json`**: intento de reparar A (ver fallos). No se usa.
+
+**Nota sobre la etiqueta.** Los nombres de los archivos («cha» y «met») sugieren lo contrario de lo que declara el autor (A = Meta, B = ChatGPT). Se anota la procedencia tal como la declara el autor, que es quien lanzó las generaciones; las letras A y B corresponden a los archivos `A_cha_bruto.json` y `B_met_bruto.json`.
 
 ## Resultado de la validación (`prep_corpus.py`, `informe_validacion.md`)
 - **B:** 29 documentos (8 largos de 1.739–2.305 palabras, 6 solo en inglés), 159 hechos, 300 preguntas con respuesta (290 utilizables), 300 sin respuesta (287 utilizables).
