@@ -8,6 +8,10 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 - **Contenido.** Sin cambios editoriales salvo los textos nuevos listados en «F5 (parte 2, cierre)». v189 queda en `archivo/Comprender_la_IA_2026_v189.html`.
 - **Fuente vigente.** `manual/src`. El `index.html` de la raíz sigue siendo el de v189 hasta que el autor decida qué se publica (pregunta abierta).
 
+## Informe de densidad por capítulo (08/12/2026, sin cambio de versión)
+
+- Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
+
 ## v193 — Ritmo de lectura a 100 palabras por minuto (08/12/2026)
 
 - **Decisión del autor (08/12/2026):** bajar `ritmo_ppm` de 150 a 100 en `manual/src/duraciones.json`, por la densidad del texto. Todo se recalcula: capítulos (Cap. 5 ≈ 3 h 30 min, Cap. 6 ≈ 3 h 40 min, Cap. 10 ≈ 4 h 05 min, Cap. 13 ≈ 3 h 45 min en el archivo completo), módulos (M1 5,5 h; M2 16,5 h; M3 9,5 h; M4 2,5 h; Módulos 1–4 ≈ 34 h) y rutas del Módulo 0: Ingeniero 18 h (6–12 semanas), Gobernanza 5 h (2–3), Arquitecto 24 h (8–16), Manager 8 h (3–5).

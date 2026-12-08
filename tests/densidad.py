@@ -37,7 +37,6 @@ for k, (pos, cid) in enumerate(hs):
         parrafo_medio=round(st.mean(lp)) if lp else 0, parrafos_largos=sum(1 for x in lp if x > 120), inflesz=round(inflesz),
         terminos_nuevos=len(nuevos), nuevos_x1000=round(1000 * len(nuevos) / nw, 1), secciones=h2, h3=h3, pal_por_h2=round(st.median(ps)) if ps else 0, h2_largas=sum(1 for x in ps if x > 2500),
         codigo=pre, tablas=tablas, figuras=svg, interactivos=widgets, ejemplos_x1000=round(1000 * ej / nw, 1), andamios=andamios))
-json.dump(filas, open(raiz / "build" / "densidad.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1) if (raiz / "build").exists() else None
 VARS = ["frase_media", "frases_largas", "parrafo_medio", "inflesz_inv", "nuevos_x1000", "pal_por_h2", "largos_x1000"]
 for r in filas: r["inflesz_inv"] = 100 - r["inflesz"]; r["largos_x1000"] = round(1000 * r["parrafos_largos"] / r["palabras"], 1)
 for v in VARS:
@@ -47,4 +46,5 @@ for r in filas: r["indice"] = round(sum(r["z"].values()) / len(VARS), 2)
 filas.sort(key=lambda r: int(r["cap"][3:]))
 for k, r in enumerate(filas): r["salto"] = round(r["indice"] - filas[k - 1]["indice"], 2) if k else 0
 cab = ["cap", "total", "palabras", "frase_media", "frases_largas", "parrafo_medio", "parrafos_largos", "inflesz", "nuevos_x1000", "pal_por_h2", "h2_largas", "codigo", "tablas", "figuras", "interactivos", "ejemplos_x1000", "andamios", "indice", "salto"]
+json.dump([{k: v for k, v in r.items() if k != "z"} for r in filas], open(raiz / "build" / "densidad.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1) if (raiz / "build").exists() else None
 print(" | ".join(cab)); [print(" | ".join(str(r[c]) for c in cab)) for r in filas]
