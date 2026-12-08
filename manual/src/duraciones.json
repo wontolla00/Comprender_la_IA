@@ -1,5 +1,5 @@
 {
- "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás. v191 (08/12/2026): el tiempo de cada capítulo es max(minutos declarados, palabras/ritmo_ppm). El ritmo (150 palabras/min, lectura atenta de texto técnico sin ejecutar el código) hace que las ~21 h de los Módulos 1–4 que ya anunciaba el manual cuadren con las palabras reales; los minutos declarados solo se conservan cuando son mayores (incluyen práctica: Caps. 17–19).",
+ "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás. v191 (08/12/2026): el tiempo de cada capítulo es max(minutos declarados, palabras/ritmo_ppm). El ritmo (150 palabras/min, lectura atenta de texto técnico sin ejecutar el código) hace que las ~21 h de los Módulos 1–4 que ya anunciaba el manual cuadren con las palabras reales; los minutos declarados solo se conservan cuando son mayores (incluyen práctica: Caps. 17–19). Rutas del Módulo 0: suma de los capítulos y apéndices de cada ruta (palabras de apéndice medidas en v189); semanas = horas ÷ 3 y horas ÷ 1,5 (1,5–3 h/semana, el calendario que ya declaraba el manual).",
  "modulos": {
   "1": [
    "cap0",
@@ -1772,5 +1772,66 @@
    0
   ]
  },
- "ritmo_ppm": 150
+ "ritmo_ppm": 150,
+ "apendices": {
+  "costes": 2700,
+  "autoevaluacion": 2543
+ },
+ "rutas": {
+  "ING": {
+   "caps": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    12,
+    13,
+    15
+   ],
+   "apendices": [
+    "costes"
+   ]
+  },
+  "GOB": {
+   "caps": [
+    0,
+    11,
+    14,
+    16
+   ],
+   "apendices": [
+    "autoevaluacion"
+   ]
+  },
+  "ARQ": {
+   "caps": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16
+   ],
+   "apendices": [
+    "costes"
+   ]
+  },
+  "MAN": {
+   "caps": [
+    0,
+    10,
+    11,
+    14
+   ],
+   "apendices": [
+    "autoevaluacion"
+   ]
+  }
+ }
 }

@@ -147,9 +147,12 @@ if dur:
         rep["T_" + c.upper()] = _fmt_t(d["completo" if completo else "nucleo"])
     for mod, d in cifras["modulos"].items():
         rep["H_M%s_COMPLETO" % mod] = _fmt_h(d["completo"]); rep["H_M%s_NUCLEO" % mod] = _fmt_h(d["nucleo"]); rep["H_M%s_MODO" % mod] = _fmt_h(d["modo_nucleo"])
+    for r_, v_ in dur.get("rutas", {}).items():   # rutas de lectura del Módulo 0: horas de lectura y semanas a 1,5–3 h/semana
+        m_ = sum(cifras["capitulos"]["cap%d" % i]["completo"] for i in v_["caps"]) + sum(dur["apendices"][x] / dur["ritmo_ppm"] for x in v_["apendices"])
+        rep["H_RUTA_" + r_] = _fmt_h(m_); rep["S_RUTA_" + r_] = "%d–%d" % (int(m_ / 60 / 3 + .5), int(m_ / 60 / 1.5 + .5))
     rep["H_M14_COMPLETO"] = _fmt_h(sum(d["completo"] for d in cifras["modulos"].values()))
     for k, v in rep.items(): nuc_txt = nuc_txt.replace("{{" + k + "}}", v)
-    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+|H_M\d_\w+|H_M14_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
+    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+|H_M\d_\w+|H_M14_\w+|[HS]_RUTA_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
     for tema, v in temas.items():   # minutos del material volátil de cada tema, por el ritmo de cada capítulo de origen
         m_ = 0.0; sin = []
         for n, cont in v["frs"]:

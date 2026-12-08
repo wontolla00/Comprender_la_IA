@@ -8,6 +8,13 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 - **Contenido.** Sin cambios editoriales salvo los textos nuevos listados en «F5 (parte 2, cierre)». v189 queda en `archivo/Comprender_la_IA_2026_v189.html`.
 - **Fuente vigente.** `manual/src`. El `index.html` de la raíz sigue siendo el de v189 hasta que el autor decida qué se publica (pregunta abierta).
 
+## v192 — Rutas de lectura del Módulo 0 calculadas (08/12/2026)
+
+- **Qué cambia.** Las horas y las semanas de las cuatro rutas («Ingeniero / Datos», «Gobernanza / Compliance», «Arquitecto / Producción», «Manager / Producto») salen ahora del build: suma de los tiempos de sus capítulos (método de v191) y de sus apéndices (A: 2.700 palabras, B: 2.543, medidas en v189), y semanas = horas ÷ 3 y horas ÷ 1,5, que es el calendario de 1,5–3 h/semana que el manual ya declaraba. Definición de rutas en `manual/src/duraciones.json` (`rutas`).
+- **Antes → ahora.** Ingeniero 20 h (7–13 sem.) → 13,5 h (4–9); Gobernanza 12 h (4–8) → 4 h (1–3); Arquitecto 30 h (10–20) → 17,5 h (6–12); Manager 8 h (3–5) → 6 h (2–4).
+- **Aviso.** Las cifras antiguas eran más altas que la suma de los tiempos de sus capítulos, incluso con los minutos declarados de v190 (9,0 h, 3,7 h, 10,4 h y 3,8 h para las cuatro rutas, sin apéndices); eran estimaciones tuyas que probablemente incluían práctica y ritmo de lector no experto. Las nuevas son solo lectura a 150 palabras/min. Si 150 es optimista, basta cambiar `ritmo_ppm` y todo se recalcula (a 100 palabras/min, p. ej., sale Gobernanza ≈ 6 h y Arquitecto ≈ 26 h). Sin medición con lectores.
+- **Pruebas.** `test_cifras` falla si el fragmento 0003 vuelve a llevar horas de ruta tecleadas; `test_volatil` admite las cuatro cifras antiguas como texto sustituido a propósito. v191 queda en `archivo/Comprender_la_IA_2026_v191.html`.
+
 ## v191 — Tiempos de lectura corregidos (08/12/2026)
 
 - **Por qué.** Varios lectores dicen que el manual es muy denso y poco gradual. Los minutos por capítulo eran estimaciones sin método y no escalaban con la longitud: los capítulos van de 1.500 a 24.400 palabras (16 veces) y los minutos declarados solo de 50 a 90. El Cap. 10 prometía 60 min para 24.412 palabras (unas 400 palabras/min, ritmo que no corresponde a texto técnico); Caps. 5, 6, 9 y 13, entre 260 y 400. Además el índice y las cabeceras discrepaban (Cap. 5: 90 en el índice, 80 en la cabecera; Cap. 1: 90 y 55).
