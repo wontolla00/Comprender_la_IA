@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v196</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v197</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v196 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v197 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -8134,8 +8134,7 @@ def rag_query(pregunta, top_k=3, temperatura=0.2):
     distancias = resultados['distances'][0]
 
     # 3c. Construcción del prompt con contexto (patrón sándwich)
-    contexto = "
-".join([f"[{i+1}] {frag}" for i, frag in enumerate(fragmentos_recuperados)])
+    contexto = "\n".join([f"[{i+1}] {frag}" for i, frag in enumerate(fragmentos_recuperados)])
     prompt_sistema = """Eres un asistente que responde preguntas basándose ÚNICAMENTE en el contexto proporcionado.
 Si la información no está en el contexto, indica claramente que no tienes esa información.
 No inventes datos ni uses conocimiento externo al contexto."""
@@ -8171,8 +8170,7 @@ preguntas_test = [
 ]
 
 for pregunta in preguntas_test:
-    print(f"
-Pregunta: {pregunta}")
+    print(f"\nPregunta: {pregunta}")
     resultado = rag_query(pregunta)
     print(f"Respuesta: {resultado['respuesta']}")
     print(f"Fuentes usadas: {len(resultado['fragmentos'])} fragmentos")
@@ -18745,15 +18743,13 @@ queries = [
 ]
 
 for query in queries:
-    print(f"
-Query: '{query}'")
+    print(f"\nQuery: '{query}'")
     resultados = busqueda_hibrida(query, k=2, alpha=0.5)
     for doc, score in resultados:
         print(f"  [{score:.3f}] {doc[:70]}...")
 
 # ── Comparar alpha values ────────────────────────────────────────
-print("
-=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
+print("\n=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
 for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
     top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
     print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
@@ -20143,8 +20139,7 @@ print(f"Context Recall (contexto cubre la respuesta esperada): {resultado['conte
 print(f"Context Precision (contexto recuperado es relevante): {resultado['context_precision']:.2f}")
 
 # Diagnóstico accionable automático
-print("
-=== DIAGNÓSTICO ACCIONABLE ===")
+print("\n=== DIAGNÓSTICO ACCIONABLE ===")
 if resultado['faithfulness'] &lt; 0.7:
     print("⚠️  Faithfulness bajo → el LLM está generando más allá del contexto.")
     print("   Acción: añade instrucción explícita de grounding ('responde SOLO con el contexto').")

@@ -57,15 +57,13 @@ queries = [
 ]
 
 for query in queries:
-    print(f"
-Query: '{query}'")
+    print(f"\nQuery: '{query}'")
     resultados = busqueda_hibrida(query, k=2, alpha=0.5)
     for doc, score in resultados:
         print(f"  [{score:.3f}] {doc[:70]}...")
 
 # ── Comparar alpha values ────────────────────────────────────────
-print("
-=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
+print("\n=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
 for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
     top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
     print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")

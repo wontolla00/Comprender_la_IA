@@ -50,8 +50,7 @@ print(f"Context Recall (contexto cubre la respuesta esperada): {resultado['conte
 print(f"Context Precision (contexto recuperado es relevante): {resultado['context_precision']:.2f}")
 
 # Diagnóstico accionable automático
-print("
-=== DIAGNÓSTICO ACCIONABLE ===")
+print("\n=== DIAGNÓSTICO ACCIONABLE ===")
 if resultado['faithfulness'] &lt; 0.7:
     print("⚠️  Faithfulness bajo → el LLM está generando más allá del contexto.")
     print("   Acción: añade instrucción explícita de grounding ('responde SOLO con el contexto').")

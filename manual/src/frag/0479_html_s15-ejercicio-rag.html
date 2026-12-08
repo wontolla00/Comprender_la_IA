@@ -50,8 +50,7 @@ def rag_query(pregunta, top_k=3, temperatura=0.2):
     distancias = resultados['distances'][0]
 
     # 3c. Construcción del prompt con contexto (patrón sándwich)
-    contexto = "
-".join([f"[{i+1}] {frag}" for i, frag in enumerate(fragmentos_recuperados)])
+    contexto = "\n".join([f"[{i+1}] {frag}" for i, frag in enumerate(fragmentos_recuperados)])
     prompt_sistema = """Eres un asistente que responde preguntas basándose ÚNICAMENTE en el contexto proporcionado.
 Si la información no está en el contexto, indica claramente que no tienes esa información.
 No inventes datos ni uses conocimiento externo al contexto."""
@@ -87,8 +86,7 @@ preguntas_test = [
 ]
 
 for pregunta in preguntas_test:
-    print(f"
-Pregunta: {pregunta}")
+    print(f"\nPregunta: {pregunta}")
     resultado = rag_query(pregunta)
     print(f"Respuesta: {resultado['respuesta']}")
     print(f"Fuentes usadas: {len(resultado['fragmentos'])} fragmentos")

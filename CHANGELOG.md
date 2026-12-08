@@ -12,6 +12,11 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v197 — Código de ejemplo: saltos de línea corregidos en tres bloques (08/12/2026)
+
+- **Qué es.** En tres bloques de código Python el texto tenía un salto de línea real dentro de una cadena (`"\n".join(...)`, `print(f"\nPregunta…")`), de modo que al copiar el código daba `SyntaxError`. Corregido en §1.5 (ejercicio RAG: 3 cadenas), en §6.x (búsqueda híbrida: 2 `print`) y en §7.x (diagnóstico RAG: 1 `print`). Ahora los tres bloques compilan. No cambia ningún otro texto.
+- **Cómo se buscó.** Revisión de todos los bloques `<pre>` de `manual/src` en busca de líneas con comilla abierta sin cerrar. Se descartó el caso de §8.7b (cadena YAML entre comillas partida en dos líneas: es válida). Verificado solo que compilan; ninguno se ha ejecutado. Detalle en `taller/Registro_manual_v196_a_v197.md`.
+
 ## v196 — Cap. 1: ejercicio como §1.5, RAFT opcional, cifras y remisión corregidas (08/12/2026)
 
 - **Qué es.** Propuestas 1–9 y 11 de `manual/informes/capitulos/cap01.md`, con la 10 en su opción A (retomar el caso ancla) y la 12 en su opción A (aviso de «no verificado»). Aprobadas por el autor.
