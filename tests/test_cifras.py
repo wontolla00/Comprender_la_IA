@@ -17,7 +17,7 @@ if abs(c["modulos"]["1"]["completo"] - esp1) > 0.01: err.append("v191: Caps. 0�
 for k, v in dd["capitulos"].items():
     if "min" in v and c["capitulos"][k]["completo"] + 0.01 < v["palabras_v189"] / dd["ritmo_ppm"]: err.append("%s: dura menos de lo que permiten sus palabras" % k)
 import glob
-if re.search(r"~\d+(?:,\d)? h de lectura", "".join(open(f, encoding="utf-8").read() for f in glob.glob(str(raiz / "manual/src/frag/0003_*")))): err.append("queda una ruta de lectura con horas tecleadas en el fragmento 0003")
+if re.search(r"~\d+(?:,\d)? h(?: de lectura|\))|\d–\d meses", "".join(open(f, encoding="utf-8").read() for f in glob.glob(str(raiz / "manual/src/frag/0003_*")) + glob.glob(str(raiz / "manual/src/frag/0009_*")))): err.append("queda una ruta de lectura con horas tecleadas en el fragmento 0003 o 0009")
 if re.search(r"⏱ (?!20 minutos)\d+ minutos", idx): err.append("queda un «⏱ N minutos» tecleado en una cabecera de capítulo")
 for viejo in ("~6 horas", "~7 horas", "~7 h ·"):
     if viejo in idx[idx.index("Cuando el sistema importa de verdad"):][:3000] if "Cuando el sistema importa de verdad" in idx else False: err.append("queda una cifra tecleada del Módulo 3: " + viejo)

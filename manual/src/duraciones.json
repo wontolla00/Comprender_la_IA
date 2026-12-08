@@ -1,5 +1,5 @@
 {
- "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás. v191 (08/12/2026): el tiempo de cada capítulo es max(minutos declarados, palabras/ritmo_ppm). El ritmo (150 palabras/min, lectura atenta de texto técnico sin ejecutar el código) hace que las ~21 h de los Módulos 1–4 que ya anunciaba el manual cuadren con las palabras reales; los minutos declarados solo se conservan cuando son mayores (incluyen práctica: Caps. 17–19). Rutas del Módulo 0: suma de los capítulos y apéndices de cada ruta (palabras de apéndice medidas en v189); semanas = horas ÷ 3 y horas ÷ 1,5 (1,5–3 h/semana, el calendario que ya declaraba el manual).",
+ "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás. v191 (08/12/2026): el tiempo de cada capítulo es max(minutos declarados, palabras/ritmo_ppm). El ritmo (150 palabras/min en v191; 100 desde v193 por decisión del autor, 08/12/2026, al ser el texto denso: lectura atenta de texto técnico con tablas y código, sin ejecutarlo) sustituye a estimaciones sin método; los minutos declarados solo se conservan cuando son mayores (incluyen práctica: Caps. 17–19). Rutas del Módulo 0: suma de los capítulos y apéndices de cada ruta (palabras de apéndice medidas en v189); semanas = horas ÷ 3 y horas ÷ 1,5 (1,5–3 h/semana, el calendario que ya declaraba el manual).",
  "modulos": {
   "1": [
    "cap0",
@@ -1772,7 +1772,7 @@
    0
   ]
  },
- "ritmo_ppm": 150,
+ "ritmo_ppm": 100,
  "apendices": {
   "costes": 2700,
   "autoevaluacion": 2543

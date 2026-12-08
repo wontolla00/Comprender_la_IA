@@ -8,6 +8,13 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 - **Contenido.** Sin cambios editoriales salvo los textos nuevos listados en «F5 (parte 2, cierre)». v189 queda en `archivo/Comprender_la_IA_2026_v189.html`.
 - **Fuente vigente.** `manual/src`. El `index.html` de la raíz sigue siendo el de v189 hasta que el autor decida qué se publica (pregunta abierta).
 
+## v193 — Ritmo de lectura a 100 palabras por minuto (08/12/2026)
+
+- **Decisión del autor (08/12/2026):** bajar `ritmo_ppm` de 150 a 100 en `manual/src/duraciones.json`, por la densidad del texto. Todo se recalcula: capítulos (Cap. 5 ≈ 3 h 30 min, Cap. 6 ≈ 3 h 40 min, Cap. 10 ≈ 4 h 05 min, Cap. 13 ≈ 3 h 45 min en el archivo completo), módulos (M1 5,5 h; M2 16,5 h; M3 9,5 h; M4 2,5 h; Módulos 1–4 ≈ 34 h) y rutas del Módulo 0: Ingeniero 18 h (6–12 semanas), Gobernanza 5 h (2–3), Arquitecto 24 h (8–16), Manager 8 h (3–5).
+- **Error mío de v192, corregido.** «Gestión del tiempo» (fragmento 0009) todavía llevaba tecleadas las horas y semanas de las cuatro rutas antiguas («~8 h ≈ 3–5 semanas; ~12 h; ~20 h; ~30 h») y los «2–4 meses» de la ruta completa; no las había visto en v192, así que el manual se contradecía. Ahora usan los mismos valores calculados que las rutas del Módulo 0. También salen del build los meses de ruta completa (Módulos 1–4, 3–5 meses) y del manual íntegro (4–7 meses, +4–8 semanas de Módulos 5 y 6, como decía el texto); antes ponían «2–4» y «4–5». Se corrige además «las 4–5 meses… citadas» → «los … meses… citados» (concordancia).
+- **Pruebas:** `test_cifras` vigila ahora los fragmentos 0003 y 0009 (sin horas de ruta ni «N–N meses» tecleados). v192 queda en `archivo/Comprender_la_IA_2026_v192.html`.
+- **Sin validar:** 100 palabras/min es un ritmo supuesto, no medido con lectores.
+
 ## v192 — Rutas de lectura del Módulo 0 calculadas (08/12/2026)
 
 - **Qué cambia.** Las horas y las semanas de las cuatro rutas («Ingeniero / Datos», «Gobernanza / Compliance», «Arquitecto / Producción», «Manager / Producto») salen ahora del build: suma de los tiempos de sus capítulos (método de v191) y de sus apéndices (A: 2.700 palabras, B: 2.543, medidas en v189), y semanas = horas ÷ 3 y horas ÷ 1,5, que es el calendario de 1,5–3 h/semana que el manual ya declaraba. Definición de rutas en `manual/src/duraciones.json` (`rutas`).

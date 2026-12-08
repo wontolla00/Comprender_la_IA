@@ -150,9 +150,11 @@ if dur:
     for r_, v_ in dur.get("rutas", {}).items():   # rutas de lectura del Módulo 0: horas de lectura y semanas a 1,5–3 h/semana
         m_ = sum(cifras["capitulos"]["cap%d" % i]["completo"] for i in v_["caps"]) + sum(dur["apendices"][x] / dur["ritmo_ppm"] for x in v_["apendices"])
         rep["H_RUTA_" + r_] = _fmt_h(m_); rep["S_RUTA_" + r_] = "%d–%d" % (int(m_ / 60 / 3 + .5), int(m_ / 60 / 1.5 + .5))
+    _h14 = sum(d["completo"] for d in cifras["modulos"].values()) / 60   # horas de los Módulos 1–4 → meses a 1,5–3 h/semana; íntegro = + 4–8 semanas de Módulos 5 y 6 (texto de «Gestión del tiempo»)
+    rep["MESES_M14"] = "%d–%d" % (int(_h14 / 3 / 4.345 + .5), int(_h14 / 1.5 / 4.345 + .5)); rep["MESES_TOTAL"] = "%d–%d" % (int(_h14 / 3 / 4.345 + 4 / 4.345 + .5), int(_h14 / 1.5 / 4.345 + 8 / 4.345 + .5))
     rep["H_M14_COMPLETO"] = _fmt_h(sum(d["completo"] for d in cifras["modulos"].values()))
     for k, v in rep.items(): nuc_txt = nuc_txt.replace("{{" + k + "}}", v)
-    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+|H_M\d_\w+|H_M14_\w+|[HS]_RUTA_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
+    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+|H_M\d_\w+|H_M14_\w+|[HS]_RUTA_\w+|MESES_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
     for tema, v in temas.items():   # minutos del material volátil de cada tema, por el ritmo de cada capítulo de origen
         m_ = 0.0; sin = []
         for n, cont in v["frs"]:
