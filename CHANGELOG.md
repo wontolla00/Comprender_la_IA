@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · código en línea en móvil (08/12/2026)
+
+- **Una regla CSS** en `manual/src/css/base.css`: `:not(pre) > code { overflow-wrap: anywhere; }`. A 320 px la página desbordaba 9 px en horizontal por un `<code>` largo; tras la regla, 0 px (a 375 px ya era 0). Medido sobre el archivo único en Chromium. No toca texto. Referencia de `test_reensamblado` regenerada (cambia el CSS).
+
 ## Refactor sistema · dos artefactos desde la misma fuente (08/12/2026)
 
 - **`python -I manual/dist.py`** genera `dist/web/` (núcleo `index.html` + `css/` + `js/` + `volatil/*.html`, modo externo) y `dist/manual-completo.html` (un solo archivo, 3,4 MB, núcleo y material volátil **en su sitio original**, como en v189). Ambos salen de `manual/src`; `dist/` es salida generada y no se versiona (como `build/`).
