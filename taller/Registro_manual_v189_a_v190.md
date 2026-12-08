@@ -9,6 +9,8 @@
 
 **Fallos y malos resultados registrados.** Recuadros «Resultado» del Cap. 13 ocultos en modo núcleo (regresión corregida); avisos de «caduca rápido» que activaban la etiqueta del índice en el Cap. 16 (corregido); falsos positivos de la prueba de resultados; comparación de texto palabra a palabra contra v189 que no terminó (sustituida por una comparación por bloques: 50 frente a 60 diferencias, todas revisadas); el índice del Cap. 16 conservaba texto de F5 en el archivo único (corregido); desbordamiento de 9 px a 320 px (corregido).
 
-**No verificado.** Firefox y Safari (no disponibles en el entorno de pruebas; lo prueba el autor); dispositivos físicos; qué publica el repositorio (no se halló configuración de despliegue).
+**Verificado por el autor (08/12/2026).** Archivo único en Firefox: funciona correctamente.
 
-**Pendiente del autor.** Qué artefacto sustituye al `index.html` de la raíz; revisión de Firefox.
+**No verificado.** Safari y WebKit (no disponibles en el entorno de pruebas); dispositivos físicos; qué publica el repositorio (no se halló configuración de despliegue).
+
+**Pendiente del autor.** Qué artefacto sustituye al `index.html` de la raíz.
