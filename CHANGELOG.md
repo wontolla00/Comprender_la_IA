@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v190 — Refactor del sistema (08/12/2026)
+
+- **Qué es.** El manual pasa de un único `index.html` (v189) a un sistema de fragmentos (`manual/src`) con un núcleo y 6 páginas de material volátil (ai-act, ciberseguridad-casos, herramientas, modelos, modelos-multimodales, precios-costes), y dos artefactos publicables: `dist/web/` y `dist/manual-completo.html`. El detalle por fase está en las entradas «Refactor sistema» siguientes; las decisiones, pruebas y fallos, en `taller/Registro_manual_v189_a_v190.md`.
+- **Contenido.** Sin cambios editoriales salvo los textos nuevos listados en «F5 (parte 2, cierre)». v189 queda en `archivo/Comprender_la_IA_2026_v189.html`.
+- **Fuente vigente.** `manual/src`. El `index.html` de la raíz sigue siendo el de v189 hasta que el autor decida qué se publica (pregunta abierta).
+
 ## Refactor sistema · código en línea en móvil (08/12/2026)
 
 - **Una regla CSS** en `manual/src/css/base.css`: `:not(pre) > code { overflow-wrap: anywhere; }`. A 320 px la página desbordaba 9 px en horizontal por un `<code>` largo; tras la regla, 0 px (a 375 px ya era 0). Medido sobre el archivo único en Chromium. No toca texto. Referencia de `test_reensamblado` regenerada (cambia el CSS).

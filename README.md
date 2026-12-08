@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v189** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v190** (diciembre 2026)
 
 ---
 
@@ -125,6 +125,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v187** | §0.4.6: FACTS Grounding añadido a la nota de medidas de alucinación |
 | **v188** | §0.4.6: Context Rot añadido y matiz de RIKER (Qwen3) en la nota de medidas de alucinación |
 | **v189** | §8.8: ámbito de la caché semántica (usuario, memoria, borrado y controles de salida) |
+| **v190** | Refactor del sistema: manual en fragmentos, material volátil en 6 páginas, archivo único `manual-completo.html` (sin cambios de contenido, salvo los textos nuevos listados en el CHANGELOG) |
 | **v181** | Tablas con desplazamiento horizontal propio en pantallas de hasta 768 px (regla de estilo); sin cambios de contenido |
 | **v180** | Corrección visual de la figura de 11 pasos del Cap. 0 (etiquetas que se solapaban); sin cambios de contenido |
 | **v179** | §12.4b: párrafo con un estudio independiente sobre modelos de decisión tipada (modelos abiertos; no evalúa Jev), con sus límites. |
