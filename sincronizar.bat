@@ -81,10 +81,10 @@ if "%AHEAD%"=="0" (
 
 REM 3. Ensenar lo que se va a subir y pedir confirmacion.
 echo Commits que se van a subir:
-git log origin/%BRANCH%..HEAD --oneline
+git --no-pager log origin/%BRANCH%..HEAD --oneline
 echo.
 echo Archivos tocados:
-git diff --stat origin/%BRANCH%..HEAD
+git --no-pager diff --stat origin/%BRANCH%..HEAD
 echo.
 set /p "OK=Subir estos commits a GitHub? (s/N): "
 if /i not "%OK%"=="s" (
