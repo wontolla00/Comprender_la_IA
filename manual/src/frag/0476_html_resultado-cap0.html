@@ -1,0 +1,19 @@
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
+<p>Entiendes qué es un LLM desde dentro: predicción estadística, tokenización, no-determinismo y alucinaciones estructurales. Tienes el modelo mental para diagnosticar fallos en producción. Ahora puedes abordar el Capítulo 1 con base sólida.</p>
+</div>
+<div class="nav-caps">
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 1</div>
+<div class="lr-title">RAG en producción: cuando el retrieval correcto no impide la alucinación</div>
+<div class="lr-body">Un equipo desplegó un chatbot de atención al cliente con RAG sobre documentación técnica. El retrieval era preciso (Recall@5 &gt; 0.85 en evaluación offline). Sin embargo, en producción, el 12% de las respuestas contenían afirmaciones incorrectas. Investigación post-mortem: el LLM combinaba fragmentos recuperados correctos con conocimiento de preentrenamiento contradictorio cuando los fragmentos no cubrían completamente la pregunta. El modelo "completaba los huecos" con información plausible pero falsa.<br/><br/>Contramedidas que funcionaron: (1) instrucción explícita "responde únicamente con información presente en los fragmentos"; (2) añadir un paso de verificación que compara cada afirmación clave de la respuesta contra los fragmentos recuperados; (3) umbral de confianza de retrieval — si el score máximo era &lt;0.72, responder "no tengo información suficiente" en lugar de sintetizar.</div>
+<div class="lr-lesson"><strong>Lección:</strong> Un retrieval de alta precisión es condición necesaria pero no suficiente. El LLM puede alucinoar incluso con contexto correcto. La defensa en profundidad (instrucción + verificación post-generación + umbral de confianza) es lo que funciona en producción.</div>
+</div>
+<a class="nav-cap" href="#parte1"><div class="nav-dir">← Inicio Módulo 1</div><div class="nav-title">Módulo 1 · El puente</div></a>
+<a class="nav-cap" href="#cap1"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 1 — Tu pipeline ETL, pero semántico</div></a>
+</div>
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CAPÍTULO 1 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="chapter-header" id="cap1">
+<div class="chapter-tag">Capítulo 1 · Módulo 1</div>

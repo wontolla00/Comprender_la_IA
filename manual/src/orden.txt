@@ -28,6 +28,8 @@
 0016_html_cabecera.html
 0472_html_sep-seccion-0-3.html
 0023_html_temperatura-muestreo-y-no-determinismo.html
+0473_html_figura-sintesis-11-pasos.html
+0474_html_sep-seccion-0-4.html
 0024_html_alucinaciones-inevitables-y-contenibles.html
 0025_css03.css.html
 0026_html_cabecera.html
@@ -36,6 +38,8 @@
 0029_html_nivel-operativo-gobernanza-se-gestionan-.html
 0030_js02.js.html
 0031_html_cabecera.html
+0475_html_s0466-opcional-abduccion.html
+0476_html_resultado-cap0.html
 0032_html_tu-pipeline-etl-pero-semantico.html
 0033_html_s11.html
 0034_html_s12.html

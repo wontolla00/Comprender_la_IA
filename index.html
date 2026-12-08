@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v194</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v195</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v194 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v195 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1317,7 +1317,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0463">· 0.4.6.3 La ilusión de temperatura cero como solución</a></div>
 <div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0464">· 0.4.6.4 Lo que sí es posible: contención y gestión</a></div>
 <div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0465">· 0.4.6.5 Implicación sistémica: diseñar para el error</a></div>
-<div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0466">· 0.4.6.6 El tercer término: por qué faltaba nombrar la abducción</a></div>
+<div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0466">· 0.4.6.6 El tercer término: por qué faltaba nombrar la abducción</a> <span style="font-size:.8em;">— avanzado · opcional</span></div>
 <div class="toc-item"><a href="#cap1">Cap. 1 — Tu pipeline ETL, pero semántico <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· incl. 1.6b LoRA/RAFT + 1.8 RAFT en profundidad</span></a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 70 min</span></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s11">· 1.1 El problema que RAG resuelve</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s12">· 1.2 El pipeline RAG frente a tu pipeline ETL</a></div>
@@ -2208,8 +2208,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Explicar</strong> — Explicarás con tus palabras por qué un LLM no es una base de datos ni un motor de búsqueda — y qué consecuencias tiene eso para la fiabilidad de sus respuestas.</p>
 </div>
 <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
-<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Explicar</span><span>por qué un LLM predice en lugar de "saber" — y qué implica eso para la fiabilidad de sus respuestas.</span></li>
-<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Identificar</span><span>las tres causas estructurales de las alucinaciones y distinguirlas de errores de prompt.</span></li>
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Identificar</span><span>las causas estructurales de las alucinaciones y distinguirlas de errores de prompt.</span></li>
 <li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Diagnosticar</span><span>si un output inesperado viene de la temperatura, el contexto o los pesos del modelo.</span></li>
 </ul>
 <div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;"><span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.1 · Cap. 0 — Módulo 1</span><h2 style="margin:0 0 6px;font-size:1.45rem;">¿Qué es realmente un modelo de lenguaje?</h2><p style="color:var(--muted);font-size:.88rem;margin:0 0 4px;">La ilusión del conocimiento, la arquitectura Transformer y el mecanismo de atención.</p></div>
@@ -2230,13 +2229,17 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <h3 id="s021">0.2.1 El lenguaje como secuencia de unidades</h3>
 <p>Para que una máquina procese el lenguaje humano, debe transformarlo en unidades numéricas manejables llamadas <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> puede ser una palabra entera, una subpalabra, un signo de puntuación o un fragmento corto de texto.</p>
 <h3 id="s022">0.2.2 Tokenización: de las palabras a los números</h3>
-<p>Los sistemas de tokenización más comunes son Byte-Pair Encoding (BPE), que fusiona pares de caracteres más frecuentes; WordPiece, optimizado para maximizar la probabilidad de los datos de entrenamiento; y SentencePiece, que trata el texto como secuencia de caracteres sin asumir que los espacios separan palabras (útil para idiomas sin segmentación clara). El vocabulario típico oscila entre 30.000 y 200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Una variante distinta de estos tres —el <strong>BPE a nivel de byte</strong>— es la que usan los tokenizadores de los modelos más recientes (ver 2.3b).</p>
+<p>Los sistemas de tokenización más comunes son Byte-Pair Encoding (BPE), que fusiona pares de caracteres más frecuentes; WordPiece, optimizado para maximizar la probabilidad de los datos de entrenamiento; y SentencePiece, que trata el texto como secuencia de caracteres sin asumir que los espacios separan palabras (útil para idiomas sin segmentación clara). El vocabulario típico oscila entre 30.000 y 200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Una variante distinta de estos tres —el <strong>BPE a nivel de byte</strong>— es la que usan los tokenizadores de los modelos más recientes (ver §0.2.3b).</p>
 <h3 id="s023">0.2.3 Vocabularios y subpalabras</h3>
 <p>La tokenización por subpalabras tiene tres ventajas clave. Primera: manejo de palabras desconocidas, una palabra no vista se descompone en subpalabras conocidas. Segunda: eficiencia, vocabulario reducido sin perder capacidad expresiva. Tercera: morfología, se capturan regularidades como plurales, conjugaciones y prefijos.</p>
 <p>Ejemplo: "inconstitucionalmente" nunca vista puede descomponerse en "in + constitucional + mente", que sí existen en el vocabulario y permiten al modelo procesarla correctamente.</p>
 <h3 id="s023b">0.2.3b Tokenización a nivel de byte: la garantía de cero desconocidos</h3>
-<p>Los tres sistemas de 2.2 (BPE, WordPiece, SentencePiece) operan sobre <em>caracteres</em>: aprenden qué secuencias de caracteres fusionar en un token. Los tokenizadores de los modelos más recientes —<code>tiktoken</code> en GPT-4, el tokenizador de Llama 3— dan un paso más: aplican BPE directamente sobre los <strong>bytes UTF-8</strong> del texto, no sobre caracteres Unicode. La diferencia parece técnica pero tiene una consecuencia práctica directa: como cualquier carácter de cualquier idioma, emoji o símbolo se puede descomponer en su representación de bytes [0-255], el vocabulario nunca necesita un token de "desconocido" (&lt;unk&gt;) — cualquier entrada, por rara que sea, es representable. Ojo con lo que esto <em>no</em> garantiza: que el texto se represente sin &lt;unk&gt; no significa que se represente bien. Una escritura poco frecuente en el corpus del tokenizador se descompone en muchos tokens casi byte a byte, con más coste y peor rendimiento. Y no todos los tokenizadores lo hacen: SentencePiece puede incluir un «byte fallback» opcional, pero no es el comportamiento por defecto de todas las configuraciones.</p>
-<p>Este es también el mecanismo exacto detrás del "coste multilingüe" que verás con casos concretos en los recuadros de producción de 2.7: caracteres como "ñ", "á" o los signos "¡"/"¿" ocupan 2 bytes en UTF-8 frente al byte único de las letras ASCII. Eso explica una parte del sobrecoste solo cuando el tokenizador no tiene un token para esa secuencia; en la práctica, los tokenizadores modernos suelen fusionar los acentos más comunes en un único token. La causa principal es otra: el vocabulario se aprende sobre un corpus dominado por el inglés, de modo que las palabras españolas se parten en más subpalabras. Cuánto más cuesta depende del tokenizador y del texto; mídelo con el tuyo en lugar de asumir una cifra.</p>
+<p>Los tres sistemas de §0.2.2 (BPE, WordPiece, SentencePiece) operan sobre <em>caracteres</em>: aprenden qué secuencias de caracteres fusionar en un token. Los tokenizadores de los modelos más recientes —<code>tiktoken</code> en GPT-4, el tokenizador de Llama 3— dan un paso más: aplican BPE directamente sobre los <strong>bytes UTF-8</strong> del texto, no sobre caracteres Unicode. La diferencia parece técnica pero tiene una consecuencia práctica directa: como cualquier carácter de cualquier idioma, emoji o símbolo se puede descomponer en su representación de bytes [0-255], el vocabulario nunca necesita un token de "desconocido" (&lt;unk&gt;) — cualquier entrada, por rara que sea, es representable. Ojo con lo que esto <em>no</em> garantiza: que el texto se represente sin &lt;unk&gt; no significa que se represente bien. Una escritura poco frecuente en el corpus del tokenizador se descompone en muchos tokens casi byte a byte, con más coste y peor rendimiento. Y no todos los tokenizadores lo hacen: SentencePiece puede incluir un «byte fallback» opcional, pero no es el comportamiento por defecto de todas las configuraciones.</p>
+<p>Este es también el mecanismo exacto detrás del "coste multilingüe" que verás con casos concretos en el recuadro de producción que sigue: caracteres como "ñ", "á" o los signos "¡"/"¿" ocupan 2 bytes en UTF-8 frente al byte único de las letras ASCII. Eso explica una parte del sobrecoste solo cuando el tokenizador no tiene un token para esa secuencia; en la práctica, los tokenizadores modernos suelen fusionar los acentos más comunes en un único token. La causa principal es otra: el vocabulario se aprende sobre un corpus dominado por el inglés, de modo que las palabras españolas se parten en más subpalabras. Cuánto más cuesta depende del tokenizador y del texto; mídelo con el tuyo en lugar de asumir una cifra.</p>
+<div class="warning">
+<strong>🔧 Esto rompe en producción cuando…</strong>
+  La tokenización afecta directamente al coste y al comportamiento. Cuatro casos concretos: (1) los idiomas con morfología rica (español, árabe, turco) consumen más tokens por palabra que el inglés; cuántos más depende del tokenizador y del texto, así que mídelo con el tuyo antes de calibrar presupuestos de contexto; (2) los números, fechas y códigos se tokenizan de forma imprevisible: una misma fecha puede dividirse en pocos o en bastantes tokens según el tokenizador, lo que afecta a las tareas de extracción de datos estructurados; (3) el límite de contexto se mide en tokens, no en palabras: para saber si un documento «cabe», cuenta sus tokens con el tokenizador del modelo en lugar de multiplicar las palabras por un factor fijo; (4) los modelos con vocabulario pequeño tienen peor rendimiento en terminología técnica de dominio específico. Antes de elegir modelo, prueba siempre tu corpus representativo en el tokenizador del modelo objetivo.
+</div>
 <div class="callout" style="margin:16px 0;">
 <strong>🔬 Pruébalo tú mismo</strong>
   El laboratorio interactivo siguiente compara los cuatro enfoques (carácter, palabra, subpalabra simulada y byte real) sobre el mismo texto. Escribe una frase con acentos o signos de apertura ("¡", "¿") y compara cuántos elementos produce cada modo — el modo "Byte-Level" calcula bytes UTF-8 reales con la misma API que usa un navegador, no una aproximación.
@@ -2483,20 +2486,11 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <h2 class="h1">LABORATORIO INTERACTIVO: TOKENIZACIÓN EN LLMs</h2>
 <p>Herramienta Dinámica de Soporte • Manual de Formación (Capítulo 0 — Adición Técnica 0.2.2/0.2.3)</p>
 </header>
-<div class="tech-note">
-<h3>💡 Nota de Corrección Técnica (Sección 0.2.2 / 0.2.3)</h3>
-<p><strong>Fe de erratas integrada:</strong> Históricamente, ciertas versiones del manual atribuían la robustez ante caracteres desconocidos de forma nativa a <em>SentencePiece</em>. <strong>Aclaración:</strong> Esta propiedad no es un rasgo de la envoltura de SentencePiece, sino una consecuencia mecánica directa del diseño de <strong>BPE a nivel de byte (Byte-Level BPE)</strong> utilizado por tokenizadores modernos como <code>tiktoken</code> (GPT-4) o Llama 3.</p>
-<p>Al mapear el texto directamente a secuencias de bytes <strong>UTF-8</strong> [0-255] en lugar de caracteres completos:</p>
-<ul>
-<li>Se garantiza un vocabulario compacto inicial y <strong>cero tokens desconocidos (&lt;unk&gt;)</strong> (todo es representable, aunque no necesariamente de forma eficiente).</li>
-<li>Contribuye al <strong>sobrecoste multilingüe</strong> (el español suele consumir más tokens que el inglés; la cifra depende del tokenizador, y el manual no fija un porcentaje): los caracteres como "ñ", "á", "¡" o "¿" ocupan 2 bytes en UTF-8, pero el factor principal es que el vocabulario está sesgado hacia el inglés.</li>
-</ul>
-</div>
 <div class="grid-layout">
 <div class="card">
 <div class="card-title">🔬 Simulador en Tiempo Real</div>
 <p style="font-size: 13px; margin-bottom: 12px; color: #64748b;">Prueba a escribir palabras complejas (ej: <code>unbelievable</code>) o frases en español con caracteres especiales (ej: <code>¡Hola el software costará más!</code>) para observar el impacto mecánico real.</p>
-<textarea id="input-text" oninput="processTokenization()">¡Hola Mundo! El coste del español es un 30% mayor.</textarea>
+<textarea id="input-text" oninput="processTokenization()">¡Hola Mundo! El coste del español puede ser mayor.</textarea>
 <div class="tokenizer-selector">
 <div class="token-btn" id="btn-char" onclick="setMode('char')">Carácter</div>
 <div class="token-btn" id="btn-word" onclick="setMode('word')">Palabra</div>
@@ -2510,7 +2504,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <span id="stat-count">Total Tokens / Bytes: 0</span>
 <span id="stat-impact">Impacto: -</span>
 </div>
-<p id="subword-disclaimer" style="display:none;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin-top:10px;">⚠️ Simulación ilustrativa con vocabulario fijo de ejemplo. Un tokenizador BPE real aprende sus fusiones a partir de estadísticas del corpus de entrenamiento (ver 2.2) — esta demo no reproduce ese algoritmo.</p>
+<p id="subword-disclaimer" style="display:none;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin-top:10px;">⚠️ Simulación ilustrativa con vocabulario fijo de ejemplo. Un tokenizador BPE real aprende sus fusiones a partir de estadísticas del corpus de entrenamiento (ver §0.2.2) — esta demo no reproduce ese algoritmo.</p>
 </div>
 <div class="card">
 <div class="card-title">📈 Evolución de Técnicas</div>
@@ -2741,7 +2735,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
     };
 </script>
 <h3 id="s024">0.2.4 Aprender las regularidades del lenguaje</h3>
-<p>El entrenamiento consiste en un ejercicio masivo de predicción: el modelo recibe millones de fragmentos de texto y debe predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> de cada secuencia. Inicialmente sus predicciones son erróneas; tras millones de iteraciones y ajustes de parámetros mediante optimización, desarrolla una representación estadística rica de las regularidades del lenguaje.</p>
+<p>El entrenamiento consiste en un ejercicio masivo de predicción: el modelo recibe millones de fragmentos de texto y debe predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> de cada secuencia. Inicialmente sus predicciones son erróneas; tras millones de iteraciones y ajustes de parámetros mediante optimización (cómo se ajustan se ve en el bloque opcional «Cómo aprende una red neuronal», más abajo), desarrolla una representación estadística rica de las regularidades del lenguaje.</p>
 <h3 id="s025">0.2.5 Distribuciones de probabilidad</h3>
 <p>En cada paso de generación, el modelo calcula una distribución de probabilidad completa sobre los 30.000–200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> posibles del vocabulario. Contexto: "La capital de Francia es".</p>
 <table>
@@ -2753,17 +2747,9 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <tr><td>[otros ~199.996]</td><td>0.02</td><td>Larga cola de alternativas improbables</td></tr>
 </table>
 <h3 id="s026">0.2.6 Generación de texto paso a paso</h3>
-<p>El proceso de generación es iterativo. El sistema comienza con el <span class="gt">prompt<span class="tt">El texto de entrada proporcionado al modelo. Prompt engineering es la disciplina de diseñar prompts que maximizan la calidad y fiabilidad de las respuestas.</span></span> inicial y repite el ciclo: analiza todos los <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> del contexto disponible mediante el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span>; calcula la distribución de probabilidad sobre el vocabulario completo; aplica los parámetros de muestreo (<span class="gt">temperatura<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span>, <span class="gt">top-p, top-k<span class="tt">Métodos de muestreo que limitan la selección de tokens al subconjunto de mayor probabilidad. Top-k limita a los k tokens más probables; top-p selecciona el conjunto cuya probabilidad acumulada alcanza el umbral p.</span></span>) para seleccionar un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>; añade ese token al texto generado; usa el nuevo contexto completo y repite hasta EOS o límite de tokens.</p>
+<p>El proceso de generación es iterativo. El sistema comienza con el <span class="gt">prompt<span class="tt">El texto de entrada proporcionado al modelo. Prompt engineering es la disciplina de diseñar prompts que maximizan la calidad y fiabilidad de las respuestas.</span></span> inicial y repite el ciclo: analiza todos los <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> del contexto disponible mediante el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span> (se explica en <a href="#s015">§0.1.5</a>; por ahora basta saber que cada token «mira» al resto del contexto); calcula la distribución de probabilidad sobre el vocabulario completo; aplica los parámetros de muestreo (<span class="gt">temperatura<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span>, <span class="gt">top-p, top-k<span class="tt">Métodos de muestreo que limitan la selección de tokens al subconjunto de mayor probabilidad. Top-k limita a los k tokens más probables; top-p selecciona el conjunto cuya probabilidad acumulada alcanza el umbral p.</span></span>) para seleccionar un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>; añade ese token al texto generado; usa el nuevo contexto completo y repite hasta EOS o límite de tokens.</p>
 <h3 id="s027">0.2.7 De la predicción a la ilusión de inteligencia</h3>
 <p>Esta aparente inteligencia emerge de la escala del entrenamiento (billones de <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>) y de la complejidad de las representaciones internas (miles de millones de parámetros). En su núcleo, el sistema sigue realizando la misma operación fundamental: predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>.</p>
-<div class="warning">
-<strong>🔧 Esto rompe en producción cuando…</strong>
-  La tokenización afecta directamente al coste y al comportamiento. Tres casos concretos: (1) los idiomas con morfología rica (español, árabe, turco) consumen más tokens por palabra que el inglés — un sistema calibrado en inglés puede triplicar su coste al migrar a español; (2) los números, fechas y códigos se tokenizan de forma imprevisible — "2024-03-15" puede dividirse en 4–6 tokens según el tokenizador, lo que afecta a tareas de extracción de datos estructurados; (3) los modelos con vocabulario pequeño tienen peor rendimiento en terminología técnica de dominio específico. Antes de elegir modelo, prueba siempre tu corpus representativo en el tokenizador del modelo objetivo.
-</div>
-<div class="warning" style="border-color:#7c3aed;background:var(--purple-light);">
-<strong style="color:#7c3aed;">🔧 Esto afecta directamente a tus decisiones de ingeniería (tokens)</strong>
-  La tokenización tiene tres consecuencias prácticas que debes conocer antes de diseñar un sistema: (1) <strong>Idiomas no occidentales consumen más tokens por palabra</strong> — un contrato en español o árabe puede costar 30–50% más tokens que el mismo documento en inglés; calibra tus presupuestos de contexto en consecuencia. (2) <strong>Los números y fechas se tokenizan de forma impredecible</strong> — "2024-01-15" puede ser 3 o 6 tokens según el modelo, lo que afecta a cómo el modelo "ve" los datos estructurados. (3) <strong>El límite de contexto es en tokens, no en palabras</strong> — cuando calcules si un documento "cabe" en el contexto, multiplica el número de palabras por 1.3 (inglés) o 1.6 (español) para estimar tokens.
-</div>
 <h2 id="s013-continuacion" data-nivel="profundidad">Sección 0.1 (continuación) · Cómo aprende una red neuronal <small>— Avanzado · Opcional</small></h2>
 <div class="nota"><strong>📌 Avanzado · Opcional.</strong> Las tres piezas siguientes (una neurona, la retropropagación y las redes recurrentes) explican <em>por dentro</em> cómo se entrena una red. Puedes saltarlas ahora, ya con tokens, probabilidad y generación (§0.2) en la cabeza, y volver cuando quieras: el resto del manual no las exige.</div>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
@@ -5877,7 +5863,7 @@ render();
 de referencia y de distancia.</p>
 <div class="warning">
 <strong>🔧 Esto afecta directamente a tus decisiones de ingeniería</strong>
-  Que el modelo no "conozca la verdad" sino frecuencias estadísticas tiene tres consecuencias prácticas inmediatas: (1) no puedes confiar en el modelo para hechos que cambian con el tiempo — necesitas RAG o retrieval externo; (2) si tu corpus de entrenamiento o de retrieval contiene información contradictoria, el modelo puede producir respuestas que mezclan ambas versiones (como el ejemplo del plazo de reclamación del Módulo 0); (3) la temperatura baja no garantiza corrección — solo garantiza mayor consistencia en repeticiones. Estos tres puntos determinan cuándo necesitas RAG, cuándo necesitas validación determinista y cuándo temperatura 0 es insuficiente como salvaguarda.
+  Que el modelo no "conozca la verdad" sino frecuencias estadísticas tiene tres consecuencias prácticas inmediatas: (1) no puedes confiar en el modelo para hechos que cambian con el tiempo — necesitas RAG o retrieval externo; (2) si tu corpus de entrenamiento o de retrieval contiene información contradictoria, el modelo puede producir respuestas que mezclan ambas versiones; (3) la temperatura baja no garantiza corrección — solo garantiza mayor consistencia en repeticiones. Estos tres puntos determinan cuándo necesitas RAG, cuándo necesitas validación determinista y cuándo temperatura 0 es insuficiente como salvaguarda.
 </div>
 <div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;">
 <span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.3 · Cap. 0 — Módulo 1</span>
@@ -7079,6 +7065,73 @@ renderDistribution();
 <strong>🔧 Esto afecta directamente a tus decisiones de ingeniería (temperatura)</strong>
   El parámetro de temperatura no es un dial de "creatividad": es una decisión de arquitectura con consecuencias auditables. Tres reglas prácticas: (1) <strong>Temperatura 0 para extracción de datos estructurados</strong> (extraer JSON de un contrato, clasificar en categorías fijas) — maximiza consistencia, aunque no garantiza corrección. (2) <strong>Temperatura 0.3–0.7 para generación de texto con restricciones</strong> (resumir, explicar, comunicar una decisión ya tomada) — permite naturalidad sin dispersión excesiva. (3) <strong>Temperatura alta (0.8–1.0) solo cuando la variabilidad es el objetivo</strong> (brainstorming, generación creativa) — no en sistemas de producción con requisitos de consistencia. La temperatura no afecta solo a la calidad: afecta a la reproducibilidad de las pruebas de regresión. Un sistema con temperatura alta puede superar el 80% de faithfulness en tu evaluación y bajar al 65% la semana siguiente con las mismas consultas.
 </div>
+<div style="margin:1.4rem 0;">
+<svg aria-label="Pipeline completo de inferencia en 11 pasos" role="img" style="max-width:100%;height:auto;" viewbox="0 0 940 716" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr9" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 z" fill="#94a3b8"></path></marker></defs>
+<text fill="#1f2937" font-size="15" font-weight="bold" text-anchor="middle" x="470" y="18">El pipeline completo de inferencia — los 11 pasos que este módulo explica por partes</text>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="34"></rect>
+<circle cx="274" cy="57" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="61">1</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="61">Entrada: el prompt del usuario</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="80" y2="96"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="96"></rect>
+<circle cx="274" cy="119" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="123">2</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="123">Tokenización → IDs numéricos</text>
+<text fill="#64748b" font-size="12" x="664" y="123">§0.2.2–0.2.3</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="142" y2="158"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="158"></rect>
+<circle cx="274" cy="181" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="185">3</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="185">Embeddings: cada token, un vector</text>
+<text fill="#64748b" font-size="12" x="664" y="185">§0.2.4</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="204" y2="220"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="220"></rect>
+<circle cx="274" cy="243" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="247">4</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="247">Posición: suma al embedding o, con RoPE, rota Q y K</text>
+<text fill="#64748b" font-size="11" x="662" y="247">§0.1.4 · 5.5d</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="266" y2="282"></line>
+<rect fill="#ecfdf5" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="282"></rect>
+<circle cx="274" cy="305" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="309">5</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="309">Prefill: contexto en paralelo, llena el KV cache</text>
+<text fill="#64748b" font-size="12" x="664" y="309">§5.5c</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="328" y2="344"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="344"></rect>
+<circle cx="274" cy="367" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="371">6</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="371">Atención sobre el contexto (con KV cache)</text>
+<text fill="#64748b" font-size="12" x="664" y="371">§0.1.5 · §5.2</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="390" y2="406"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="406"></rect>
+<circle cx="274" cy="429" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="433">7</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="433">Logits: una puntuación por token del vocabulario</text>
+<text fill="#64748b" font-size="12" x="664" y="433">§0.2.5</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="452" y2="468"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="468"></rect>
+<circle cx="274" cy="491" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="495">8</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="495">Softmax: logits → probabilidades</text>
+<text fill="#64748b" font-size="11" x="662" y="495">§0.2.5 · 0.3.3</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="514" y2="530"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="530"></rect>
+<circle cx="274" cy="553" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="557">9</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="557">Muestreo: temperatura, top-k, top-p</text>
+<text fill="#64748b" font-size="12" x="664" y="557">§0.3.3–0.3.4</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="576" y2="592"></line>
+<rect fill="#fdf2f8" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="592"></rect>
+<circle cx="274" cy="615" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="619">10</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="619">Aceleración opcional: inferencia especulativa</text>
+<text fill="#64748b" font-size="12" x="664" y="619">§5.7d</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="638" y2="654"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="654"></rect>
+<circle cx="274" cy="677" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="681">11</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="681">Detokenización y streaming al usuario</text>
+<text fill="#64748b" font-size="12" x="664" y="681">§0.2.6 · A.3</text>
+<path d="M 250 553 C 160 553 160 367 250 367" fill="none" marker-end="url(#arr9)" stroke="#b45309" stroke-dasharray="6 4" stroke-width="2"></path>
+<text fill="#b45309" font-size="11.5" x="132" y="456">bucle decode:</text>
+<text fill="#b45309" font-size="11.5" x="132" y="472">un token por vuelta</text>
+<line stroke="#1e3a5f" stroke-width="3" x1="740" x2="740" y1="34" y2="328"></line>
+<text fill="#1e3a5f" font-size="12" font-weight="bold" x="750" y="181">PREFILL</text><text fill="#475569" font-size="11" x="750" y="197">paralelo · limitado por cómputo</text>
+<line stroke="#b45309" stroke-width="3" x1="740" x2="740" y1="344" y2="638"></line>
+<text fill="#b45309" font-size="12" font-weight="bold" x="750" y="491">DECODE</text><text fill="#475569" font-size="11" x="750" y="507">secuencial · limitado por memoria</text>
+</svg>
+<p style="font-size:.85em;color:var(--muted);margin-top:.3rem;">Figura-síntesis del módulo: cada paso remite a la sección donde se explica. Las dos fases — prefill y decode — tienen economías físicas distintas (<a href="#s57d">§5.7d</a>). La posición se muestra como paso aparte porque conviene no olvidarla, pero en los LLM actuales con RoPE no se suma al embedding: actúa dentro de la atención, en cada capa (§5.5d). La temperatura reescala los logits antes de la softmax.</p>
+</div>
 <div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;">
 <span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.4 · Cap. 0 — Módulo 1</span>
 <h2 style="margin:0 0 6px;font-size:1.45rem;">Alucinaciones: inevitables y contenibles</h2>
@@ -7167,9 +7220,6 @@ renderDistribution();
 <tr data-id="cot"><td>Chain-of-thought</td><td>Media</td><td>Bajo</td></tr>
 <tr data-id="hitl"><td>Human-in-the-loop</td><td>Máxima (contexto)</td><td>Muy alto</td></tr>
 </table>
-<div class="warn yellow" style="margin-top:10px">
-<strong>Por qué la tabla ya no lleva porcentajes:</strong> hasta esta edición, la columna mostraba rangos ("Alta 60-80%", "Media 30-50%") sin fuente — la misma inconsistencia que motivó la retractación explícita de la cifra "60-90%" del diagrama anterior, pero que entonces no se corrigió aquí. Los rangos siguen visibles al pulsar cada fila, donde van acompañados del aviso "orientativo, sin fuente validada"; en la tabla se han retirado porque un lector que solo mira la tabla nunca llegaba a ver ese aviso. Las etiquetas (Alta/Media/Muy alta) son orden relativo declarado por el autor, no métrica empírica validada.
-</div>
 <div class="detail" id="al-det-ing">
 <div id="al-ing-detail" style="background:#fff;border:1px solid #fde047;border-radius:10px;padding:12px;margin-top:10px">
 <h3 style="font-size:.9rem">Selecciona una estrategia</h3>
@@ -7345,86 +7395,20 @@ renderCrit(); showCrit(crits[0]);
 <strong>🔧 Esto afecta directamente a tus decisiones de ingeniería (alucinaciones)</strong>
   Las alucinaciones no son un bug que se va a resolver en la próxima versión del modelo: son una propiedad estructural de los LLMs. Diseña asumiendo que ocurrirán. Tres implicaciones prácticas inmediatas: (1) <strong>Para datos críticos (números, fechas, citas legales), añade validación determinista post-LLM</strong> — el LLM extrae, el código verifica contra fuentes de verdad. (2) <strong>RAG reduce alucinaciones pero no las elimina</strong> — el modelo puede ignorar el fragmento recuperado y "completar" desde su distribución estadística si el fragmento no es suficientemente relevante o si hay información contradictoria en el corpus. (3) <strong>La fluidez del output no es señal de corrección</strong> — las alucinaciones de mayor riesgo son las que suenan más seguras y coherentes. Diseña tu golden dataset para incluir específicamente casos donde la respuesta correcta es contraintuitiva o infrecuente en el corpus de entrenamiento.
 </div>
+<h2 id="s0466-opcional" data-nivel="profundidad">Sección 0.4 (continuación) · La abducción y las siete pruebas públicas de alucinación <small>— Avanzado · Opcional</small></h2>
 <h4 id="s0466">0.4.6.6 El tercer término: por qué faltaba nombrar la abducción</h4>
 <p>La "ausencia de modelo del mundo" que la sección 0.4.6.1 identificó como causa estructural tiene un nombre en la tradición filosófica, y darlo hace el diagnóstico citable. Peirce (1934) distinguió tres formas de inferencia que en términos funcionales son exactamente las tres operaciones que este capítulo lleva describiendo sin nombrar:</p>
 <table>
 <tr><th scope="col">Inferencia</th><th scope="col">Esquema</th><th scope="col">Equivalente en IA</th><th scope="col">¿Lo hace un LLM?</th></tr>
 <tr><td><strong>Deducción</strong></td><td>Regla + Caso → Resultado</td><td>Verificar: aplicar reglas conocidas a un caso</td><td>Sí, con acoplamiento simbólico (§9.8: AlphaGeometry, AlphaProof)</td></tr>
 <tr><td><strong>Inducción</strong></td><td>Caso + Resultado → Regla</td><td>Entrenar: generalizar regularidades desde ejemplos</td><td>Sí — es literalmente lo que hace el preentrenamiento</td></tr>
-<tr><td><strong>Abducción</strong></td><td>Regla + Resultado → Caso</td><td>Hipotetizar: inferir una causa <em>nueva</em> para un resultado sorprendente</td><td>Solo dentro del marco de sus datos (ver Vulcano, abajo); revisar el marco requiere el modelo del mundo que 4.6.1 declaró ausente</td></tr>
+<tr><td><strong>Abducción</strong></td><td>Regla + Resultado → Caso</td><td>Hipotetizar: inferir una causa <em>nueva</em> para un resultado sorprendente</td><td>Solo dentro del marco de sus datos (ver Vulcano, abajo); revisar el marco requiere el modelo del mundo que §0.4.6.1 declaró ausente</td></tr>
 </table>
-<p>Lo que en 4.6.1 llamamos ausencia de oráculo es, en términos de Peirce, la incapacidad de abducción: el modelo puede verificar contra reglas que le des y puede generalizar desde los datos que vio, pero no puede salir del marco que le dieron sus datos: como mucho, postula dentro de él la entidad que salva la teoría; no revisa la teoría para que el dato deje de ser una anomalía. La paradoja de 4.6.2 gana precisión con este vocabulario: lo que la moneda estadística produce por ambas caras — creatividad y alucinación — es <em>recombinación</em> dentro de la distribución, no abducción fuera de ella.</p>
+<p>Lo que en §0.4.6.1 llamamos ausencia de oráculo es, en términos de Peirce, la incapacidad de abducción: el modelo puede verificar contra reglas que le des y puede generalizar desde los datos que vio, pero no puede salir del marco que le dieron sus datos: como mucho, postula dentro de él la entidad que salva la teoría; no revisa la teoría para que el dato deje de ser una anomalía. La paradoja de §0.4.6.2 gana precisión con este vocabulario: lo que la moneda estadística produce por ambas caras — creatividad y alucinación — es <em>recombinación</em> dentro de la distribución, no abducción fuera de ella.</p>
 <p>El ejemplo histórico portátil de por qué "más datos" no resuelve esto: hacia 1900, la mecánica newtoniana acumulaba dos siglos de confirmaciones y la única anomalía seria era el perihelio de Mercurio. La respuesta de la época fue una abducción impecable: postular un planeta no observado, Vulcano — el mismo movimiento con el que Le Verrier había predicho Neptuno en 1846, y que entonces acertó. Esa es la abducción que el marco permite: añadir una entidad para salvar la teoría. Lo que resolvió Mercurio fue otra operación, la revisión del marco mismo: la Relatividad General no salió de un gradiente sobre más observaciones, sino de un experimento mental — caer en un ascensor — que <em>precedió</em> a toda validación empírica. Un sistema entrenado sobre toda la física de 1900 habría producido, en el mejor caso, la primera operación: habría propuesto Vulcano. La segunda es la que este apartado llama incapacidad de abducción.</p>
 <div class="callout">
 <strong>💡 La dirección de investigación que intenta responder</strong>
   Los <em>world models</em> accionables tipo Genie (Bruce et al., 2024) — modelos generativos donde el sistema puede <em>actuar</em> sobre el entorno simulado y observar consecuencias, no solo predecir el siguiente frame — son el intento más serio de construir el eslabón que falta: un lugar donde generar y verificar dejen de ser operaciones separadas. Si esa línea madura, el diagnóstico de esta sección tendrá que revisarse; mientras tanto, la implicación de ingeniería no cambia — la sección 0.4.6.4 sigue siendo tu caja de herramientas, porque la contención de un sistema sin abducción es un problema de arquitectura, no de espera al siguiente modelo.</div>
-<div style="margin:1.4rem 0;">
-<svg aria-label="Pipeline completo de inferencia en 11 pasos" role="img" style="max-width:100%;height:auto;" viewbox="0 0 940 716" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="arr9" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 z" fill="#94a3b8"></path></marker></defs>
-<text fill="#1f2937" font-size="15" font-weight="bold" text-anchor="middle" x="470" y="18">El pipeline completo de inferencia — los 11 pasos que este módulo explica por partes</text>
-<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="34"></rect>
-<circle cx="274" cy="57" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="61">1</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="61">Entrada: el prompt del usuario</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="80" y2="96"></line>
-<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="96"></rect>
-<circle cx="274" cy="119" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="123">2</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="123">Tokenización → IDs numéricos</text>
-<text fill="#64748b" font-size="12" x="664" y="123">§0.2.2–0.2.3</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="142" y2="158"></line>
-<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="158"></rect>
-<circle cx="274" cy="181" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="185">3</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="185">Embeddings: cada token, un vector</text>
-<text fill="#64748b" font-size="12" x="664" y="185">§0.2.4</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="204" y2="220"></line>
-<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="220"></rect>
-<circle cx="274" cy="243" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="247">4</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="247">Posición: suma al embedding o, con RoPE, rota Q y K</text>
-<text fill="#64748b" font-size="11" x="662" y="247">§0.1.4 · 5.5d</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="266" y2="282"></line>
-<rect fill="#ecfdf5" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="282"></rect>
-<circle cx="274" cy="305" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="309">5</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="309">Prefill: contexto en paralelo, llena el KV cache</text>
-<text fill="#64748b" font-size="12" x="664" y="309">§5.5c</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="328" y2="344"></line>
-<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="344"></rect>
-<circle cx="274" cy="367" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="371">6</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="371">Atención sobre el contexto (con KV cache)</text>
-<text fill="#64748b" font-size="12" x="664" y="371">§0.1.5 · §5.2</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="390" y2="406"></line>
-<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="406"></rect>
-<circle cx="274" cy="429" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="433">7</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="433">Logits: una puntuación por token del vocabulario</text>
-<text fill="#64748b" font-size="12" x="664" y="433">§0.2.5</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="452" y2="468"></line>
-<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="468"></rect>
-<circle cx="274" cy="491" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="495">8</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="495">Softmax: logits → probabilidades</text>
-<text fill="#64748b" font-size="11" x="662" y="495">§0.2.5 · 0.3.3</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="514" y2="530"></line>
-<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="530"></rect>
-<circle cx="274" cy="553" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="557">9</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="557">Muestreo: temperatura, top-k, top-p</text>
-<text fill="#64748b" font-size="12" x="664" y="557">§0.3.3–0.3.4</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="576" y2="592"></line>
-<rect fill="#fdf2f8" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="592"></rect>
-<circle cx="274" cy="615" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="619">10</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="619">Aceleración opcional: inferencia especulativa</text>
-<text fill="#64748b" font-size="12" x="664" y="619">§5.7d</text>
-<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="638" y2="654"></line>
-<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="654"></rect>
-<circle cx="274" cy="677" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="681">11</text>
-<text fill="#1f2937" font-size="13.5" x="296" y="681">Detokenización y streaming al usuario</text>
-<text fill="#64748b" font-size="12" x="664" y="681">§0.2.6 · A.3</text>
-<path d="M 250 553 C 160 553 160 367 250 367" fill="none" marker-end="url(#arr9)" stroke="#b45309" stroke-dasharray="6 4" stroke-width="2"></path>
-<text fill="#b45309" font-size="11.5" x="132" y="456">bucle decode:</text>
-<text fill="#b45309" font-size="11.5" x="132" y="472">un token por vuelta</text>
-<line stroke="#1e3a5f" stroke-width="3" x1="740" x2="740" y1="34" y2="328"></line>
-<text fill="#1e3a5f" font-size="12" font-weight="bold" x="750" y="181">PREFILL</text><text fill="#475569" font-size="11" x="750" y="197">paralelo · limitado por cómputo</text>
-<line stroke="#b45309" stroke-width="3" x1="740" x2="740" y1="344" y2="638"></line>
-<text fill="#b45309" font-size="12" font-weight="bold" x="750" y="491">DECODE</text><text fill="#475569" font-size="11" x="750" y="507">secuencial · limitado por memoria</text>
-</svg>
-<p style="font-size:.85em;color:var(--muted);margin-top:.3rem;">Figura-síntesis del módulo: cada paso remite a la sección donde se explica. Las dos fases — prefill y decode — tienen economías físicas distintas (<a href="#s57d">§5.7d</a>). La posición se muestra como paso aparte porque conviene no olvidarla, pero en los LLM actuales con RoPE no se suma al embedding: actúa dentro de la atención, en cada capa (§5.5d). La temperatura reescala los logits antes de la softmax.</p>
-</div>
 <hr class="sep"/>
 <div class="nota" id="s046-medidas-2026-12">
 <strong>🔎 Matiz (2026-12) · Cuánto alucinan los modelos depende de qué se mide</strong>

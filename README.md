@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v194** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v195** (diciembre 2026)
 
 ---
 
@@ -130,6 +130,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v192** | Rutas de lectura del Módulo 0: horas y semanas calculadas por el build (capítulos y apéndices de cada ruta, 150 palabras/min) |
 | **v193** | Ritmo de lectura a 100 palabras/min (texto denso): tiempos de capítulo, módulos, rutas y meses recalculados por el build |
 | **v194** | Cap. 0 reordenado: §0.2 (tokens, probabilidad, generación) antes de neurona/retropropagación/RNN, que pasan a «Avanzado · Opcional» |
+| **v195** | Cap. 0: remisiones con «§0.», cifras de tokenización retiradas, §0.4.6.6 y nota de siete pruebas «Avanzado · Opcional», figura de 11 pasos al final de §0.3 |
 | **v181** | Tablas con desplazamiento horizontal propio en pantallas de hasta 768 px (regla de estilo); sin cambios de contenido |
 | **v180** | Corrección visual de la figura de 11 pasos del Cap. 0 (etiquetas que se solapaban); sin cambios de contenido |
 | **v179** | §12.4b: párrafo con un estudio independiente sobre modelos de decisión tipada (modelos abiertos; no evalúa Jev), con sus límites. |

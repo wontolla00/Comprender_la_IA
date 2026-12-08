@@ -12,6 +12,17 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v195 — Cap. 0: remisiones, cifras de tokenización y alivio del final de §0.4 (08/12/2026)
+
+- **Qué es.** Las siete propuestas de `manual/informes/capitulos/cap00.md`, aprobadas por el autor («haz todo»; para las cifras, opción A).
+- **Remisiones.** Siete referencias sin «§0.» corregidas («ver 2.3b» → «§0.2.3b», «4.6.1» → «§0.4.6.1», etc.); retirado el paréntesis a «el ejemplo del plazo de reclamación del Módulo 0», que no existía.
+- **Cifras de tokenización (opción A).** Los dos recuadros duplicados del final de §0.2.7 se funden en uno, que pasa a estar tras §0.2.3b. Se retiran «30–50 %», «triplicar», «×1,3 / ×1,6» y los dos recuentos de tokens de una fecha, sin fuente, que contradecían a §0.2.3b («el manual no fija un porcentaje»). La frase de ejemplo del laboratorio deja de decir «un 30 % mayor».
+- **Alivio de §0.4.** §0.4.6.6 (abducción) y la nota de las siete pruebas de alucinación pasan a «Avanzado · Opcional» (oculto en modo núcleo). Se queda **sin marcar** la nota «deriva de identidad» de §0.4.3: el mecanismo de ocultar solo funciona por bloques de sección y habría que partir §0.4.3. La figura de 11 pasos pasa del final del capítulo al final de §0.3.
+- **Avisos de adelanto.** §0.2.4 y §0.2.6 remiten al bloque opcional y a §0.1.5.
+- **Objetivos.** «las tres causas» → «las causas»; retirado el objetivo duplicado.
+- **Notas de proceso retiradas del texto del alumno** (el texto literal queda en `taller/Registro_manual_v194_a_v195.md`).
+- **Comprobado.** Nueve pruebas y `test_completo` (1.082 ids) en verde; navegador: orden, ocultación en núcleo, `#s0466` abre el bloque, sin errores de página. v194 queda en `archivo/`.
+
 ## v194 — Capítulo 0: tokens y probabilidad antes de las redes neuronales (08/12/2026)
 
 - **Qué es.** Propuesta 1 de `manual/informes/coherencia-dificultad.md`, por una queja de lectores («salto brusco de lo básico a las redes neuronales»). El orden del Cap. 0 pasa de 0.1 (incl. neurona, retropropagación, RNN/LSTM/GRU, Transformer y atención) → 0.2 → 0.3 a: 0.1.1–0.1.3 (primer párrafo) → **0.2 completo (tokens, probabilidad, generación)** → bloque «neurona, retropropagación, redes recurrentes» → 0.1.4 Transformer y 0.1.5 atención → 0.3.

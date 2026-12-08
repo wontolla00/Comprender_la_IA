@@ -1,0 +1,67 @@
+<div style="margin:1.4rem 0;">
+<svg aria-label="Pipeline completo de inferencia en 11 pasos" role="img" style="max-width:100%;height:auto;" viewbox="0 0 940 716" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr9" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 z" fill="#94a3b8"></path></marker></defs>
+<text fill="#1f2937" font-size="15" font-weight="bold" text-anchor="middle" x="470" y="18">El pipeline completo de inferencia — los 11 pasos que este módulo explica por partes</text>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="34"></rect>
+<circle cx="274" cy="57" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="61">1</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="61">Entrada: el prompt del usuario</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="80" y2="96"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="96"></rect>
+<circle cx="274" cy="119" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="123">2</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="123">Tokenización → IDs numéricos</text>
+<text fill="#64748b" font-size="12" x="664" y="123">§0.2.2–0.2.3</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="142" y2="158"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="158"></rect>
+<circle cx="274" cy="181" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="185">3</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="185">Embeddings: cada token, un vector</text>
+<text fill="#64748b" font-size="12" x="664" y="185">§0.2.4</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="204" y2="220"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="220"></rect>
+<circle cx="274" cy="243" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="247">4</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="247">Posición: suma al embedding o, con RoPE, rota Q y K</text>
+<text fill="#64748b" font-size="11" x="662" y="247">§0.1.4 · 5.5d</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="266" y2="282"></line>
+<rect fill="#ecfdf5" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="282"></rect>
+<circle cx="274" cy="305" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="309">5</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="309">Prefill: contexto en paralelo, llena el KV cache</text>
+<text fill="#64748b" font-size="12" x="664" y="309">§5.5c</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="328" y2="344"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="344"></rect>
+<circle cx="274" cy="367" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="371">6</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="371">Atención sobre el contexto (con KV cache)</text>
+<text fill="#64748b" font-size="12" x="664" y="371">§0.1.5 · §5.2</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="390" y2="406"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="406"></rect>
+<circle cx="274" cy="429" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="433">7</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="433">Logits: una puntuación por token del vocabulario</text>
+<text fill="#64748b" font-size="12" x="664" y="433">§0.2.5</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="452" y2="468"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="468"></rect>
+<circle cx="274" cy="491" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="495">8</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="495">Softmax: logits → probabilidades</text>
+<text fill="#64748b" font-size="11" x="662" y="495">§0.2.5 · 0.3.3</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="514" y2="530"></line>
+<rect fill="#fff7ed" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="530"></rect>
+<circle cx="274" cy="553" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="557">9</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="557">Muestreo: temperatura, top-k, top-p</text>
+<text fill="#64748b" font-size="12" x="664" y="557">§0.3.3–0.3.4</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="576" y2="592"></line>
+<rect fill="#fdf2f8" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="592"></rect>
+<circle cx="274" cy="615" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="619">10</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="619">Aceleración opcional: inferencia especulativa</text>
+<text fill="#64748b" font-size="12" x="664" y="619">§5.7d</text>
+<line marker-end="url(#arr9)" stroke="#94a3b8" stroke-width="2" x1="450" x2="450" y1="638" y2="654"></line>
+<rect fill="#eef2ff" height="46" rx="9" stroke="#94a3b8" width="400" x="250" y="654"></rect>
+<circle cx="274" cy="677" fill="#1e3a5f" r="13"></circle><text fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" x="274" y="681">11</text>
+<text fill="#1f2937" font-size="13.5" x="296" y="681">Detokenización y streaming al usuario</text>
+<text fill="#64748b" font-size="12" x="664" y="681">§0.2.6 · A.3</text>
+<path d="M 250 553 C 160 553 160 367 250 367" fill="none" marker-end="url(#arr9)" stroke="#b45309" stroke-dasharray="6 4" stroke-width="2"></path>
+<text fill="#b45309" font-size="11.5" x="132" y="456">bucle decode:</text>
+<text fill="#b45309" font-size="11.5" x="132" y="472">un token por vuelta</text>
+<line stroke="#1e3a5f" stroke-width="3" x1="740" x2="740" y1="34" y2="328"></line>
+<text fill="#1e3a5f" font-size="12" font-weight="bold" x="750" y="181">PREFILL</text><text fill="#475569" font-size="11" x="750" y="197">paralelo · limitado por cómputo</text>
+<line stroke="#b45309" stroke-width="3" x1="740" x2="740" y1="344" y2="638"></line>
+<text fill="#b45309" font-size="12" font-weight="bold" x="750" y="491">DECODE</text><text fill="#475569" font-size="11" x="750" y="507">secuencial · limitado por memoria</text>
+</svg>
+<p style="font-size:.85em;color:var(--muted);margin-top:.3rem;">Figura-síntesis del módulo: cada paso remite a la sección donde se explica. Las dos fases — prefill y decode — tienen economías físicas distintas (<a href="#s57d">§5.7d</a>). La posición se muestra como paso aparte porque conviene no olvidarla, pero en los LLM actuales con RoPE no se suma al embedding: actúa dentro de la atención, en cada capa (§5.5d). La temperatura reescala los logits antes de la softmax.</p>
+</div>
