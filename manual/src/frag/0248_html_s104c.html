@@ -1,0 +1,29 @@
+<h2 id="s104c" data-nivel="profundidad">10.4c Admission control proactivo: negarse a empezar</h2>
+<p>Las ocho salidas de §10.4b son todas <strong>reactivas</strong>: vigilan una ejecución que ya está en marcha y la cortan cuando algo va mal. Eso basta cuando el peor caso de un incumplimiento es una respuesta tardía o parcial. No basta cuando el agente compite por un plazo duro en un bucle de control físico o casi-síncrono — un robot con VLA (<a href="#mm10">§22.10</a>), un sistema de percepción con ciclo de refresco fijo, cualquier caso donde "detectar el retraso y cortar" llega después de que el retraso ya causó daño. Ahí hace falta una salida más, que no vigila la ejecución sino la <strong>admisión</strong>: decidir <em>antes de empezar el turno</em> si va a caber en el tiempo que queda, y negarse a arrancarlo si no.</p>
+<p>El nombre viene de redes de telecomunicaciones: <em>call admission control</em> en redes celulares/ATM solo acepta una llamada nueva si la red puede garantizar su calidad de servicio sin degradar las llamadas ya en curso — la decisión se toma en el momento de admisión, no corrigiendo después. El mismo principio aplicado a un agente: estimar el coste del siguiente paso con una media móvil exponencial (EMA) del coste de los pasos anteriores del mismo tipo, y rechazar el paso si <code>tiempo_transcurrido + coste_estimado &gt; plazo</code>.</p>
+<pre><span class="pseudo-badge">⚠ Pseudocódigo — no ejecutable sin adaptar</span><br/>class AdmissionController:
+    def __init__(self, deadline_s, ema_alpha=0.3):
+        self.deadline = time.time() + deadline_s
+        self.ema_alpha = ema_alpha
+        self.ema_cost_s = None          # sin historial todavía
+
+    def puede_admitir(self, tipo_paso):
+        margen = self.deadline - time.time()
+        if self.ema_cost_s is None:     # primer paso: sin estimación, admite con cautela
+            return margen &gt; 0
+        return margen &gt;= self.ema_cost_s
+
+    def registrar_coste(self, coste_s):
+        if self.ema_cost_s is None:
+            self.ema_cost_s = coste_s
+        else:                            # EMA: pesa el historial reciente más que el antiguo
+            self.ema_cost_s = self.ema_alpha * coste_s + (1 - self.ema_alpha) * self.ema_cost_s</pre>
+<div class="callout">
+<strong>💡 Complementario a las ocho salidas, no un sustituto</strong>
+    <code>AdmissionController</code> resuelve un problema distinto al de <code>AgentLoopGuard</code> (§10.4b): uno decide si <em>empezar</em> el siguiente paso, el otro decide si <em>cortar</em> el que ya está en marcha. Un sistema con plazos duros necesita los dos — la admisión proactiva reduce cuántas veces se dispara la salida reactiva por reloj de pared, pero no la sustituye, porque un paso ya admitido puede seguir saliéndose de presupuesto por una estimación de coste equivocada.
+  </div>
+<p>Por qué <code>puede_admitir()</code> compara contra una EMA y un umbral binario, en vez de intentar predecir el coste exacto del paso: BAGEN (2026, arXiv:2606.00198) entrena modelos específicamente para esto y encuentra una asimetría marcada entre dos preguntas que suenan parecidas. <em>"¿Esta trayectoria todavía puede terminar dentro del presupuesto que queda?"</em> (predicción de viabilidad, binaria) alcanza ~90% de acierto tras ajuste fino. <em>"¿Cuántos tokens exactos van a faltar?"</em> (estimación de intervalo, numérica) se queda en apenas ~47% de cobertura incluso con el mismo entrenamiento — y ni la habilidad general del agente para completar la tarea predice esta capacidad (r=0,35 de correlación entre ambas). <code>AdmissionController</code> solo intenta responder la primera pregunta, la más fácil y la que ya tiene evidencia de que funciona; ningún método conocido responde la segunda con fiabilidad suficiente para justificar el coste de intentarlo.</p>
+<div class="warning" style="font-size:.85rem;">
+<strong>⚠️ Qué no se afirma aquí</strong>
+    El patrón (EMA de coste + rechazo de admisión, con la analogía de control de admisión de telecom) aparece documentado en implementaciones públicas de inferencia de borde para robótica con plazos de ciclo del orden de decenas de milisegundos. No se citan aquí cifras concretas de ningún proyecto externo (deadline exacto, tasa de acierto del kernel, etc.) porque no se verificaron de primera mano contra su código fuente en esta edición — el patrón en sí es independiente de esa fuente y se sostiene por su propia lógica de control de admisión.
+  </div>

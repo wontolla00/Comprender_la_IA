@@ -1,0 +1,24 @@
+<h2 style="color:#92400e">NIVEL INGENIERÍA — Contención (tabla real §0.4.6.4) — Haz clic en fila <span class="toggle">▼</span></h2>
+<table>
+<tr><th scope="col">Estrategia</th><th scope="col">Reducción estimada (manual)</th><th scope="col">Coste</th></tr>
+<tr data-id="rag"><td>RAG con grounding</td><td>Alta</td><td>Medio</td></tr>
+<tr data-id="valid"><td>Validación determinista</td><td>Muy alta</td><td>Alto</td></tr>
+<tr data-id="umbral"><td>Umbrales de confianza</td><td>Media</td><td>Bajo</td></tr>
+<tr data-id="consenso"><td>Conjunto + consenso</td><td>Media</td><td>Alto</td></tr>
+<tr data-id="cot"><td>Chain-of-thought</td><td>Media</td><td>Bajo</td></tr>
+<tr data-id="hitl"><td>Human-in-the-loop</td><td>Máxima (contexto)</td><td>Muy alto</td></tr>
+</table>
+<div class="warn yellow" style="margin-top:10px">
+<strong>Por qué la tabla ya no lleva porcentajes:</strong> hasta esta edición, la columna mostraba rangos ("Alta 60-80%", "Media 30-50%") sin fuente — la misma inconsistencia que motivó la retractación explícita de la cifra "60-90%" del diagrama anterior, pero que entonces no se corrigió aquí. Los rangos siguen visibles al pulsar cada fila, donde van acompañados del aviso "orientativo, sin fuente validada"; en la tabla se han retirado porque un lector que solo mira la tabla nunca llegaba a ver ese aviso. Las etiquetas (Alta/Media/Muy alta) son orden relativo declarado por el autor, no métrica empírica validada.
+</div>
+<div class="detail" id="al-det-ing">
+<div id="al-ing-detail" style="background:#fff;border:1px solid #fde047;border-radius:10px;padding:12px;margin-top:10px">
+<h3 style="font-size:.9rem">Selecciona una estrategia</h3>
+<p style="font-size:.82rem;color:#475569">Cada fila explica mecanismo real del manual, límite y cuándo falla.</p>
+</div>
+<div class="chips" id="al-plan"></div>
+<p style="font-size:.76rem;color:#92400e">Construye tu plan: activa estrategias (no suma porcentajes, son rangos orientativos). El plan se conecta con nivel operativo.</p>
+</div>
+</div>
+
+<div class="level op" id="al-lvl-op">

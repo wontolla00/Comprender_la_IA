@@ -1,0 +1,162 @@
+<h2 id="s69">6.9 Arquitectura híbrida: PageIndex + LightRAG + embeddings</h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Cada paradigma de indexación responde bien a un tipo diferente de pregunta. La arquitectura híbrida combina los tres en un sistema donde la query determina dinámicamente qué capa(s) se activan. Esta sección describe el diseño completo, sus flujos de datos, y cuándo la complejidad añadida está justificada.
+  </div>
+<h3 id="s691">6.9.1 Diagrama de la arquitectura híbrida</h3>
+<!-- INFOGRAFÍA: Arquitectura híbrida -->
+<div id="w-hybrid-arch" style="margin:24px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:24px;overflow:hidden;">
+<div style="font-weight:700;font-size:.95rem;color:var(--text);margin-bottom:20px;text-align:center;">🏗 Arquitectura híbrida de tres capas</div>
+<!-- Documento → Indexación -->
+<div style="display:flex;justify-content:center;margin-bottom:8px;">
+<div style="background:var(--accent);color:white;padding:10px 24px;border-radius:8px;font-size:.82rem;font-weight:700;">📄 Documento PDF / Markdown</div>
+</div>
+<div style="display:flex;justify-content:center;margin-bottom:16px;">
+<div style="width:2px;height:20px;background:var(--border);"></div>
+</div>
+<!-- Tres ramas de indexación -->
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+<div style="text-align:center;">
+<div style="width:2px;height:16px;background:var(--border);margin:0 auto 8px;"></div>
+<div style="background:var(--green-light);border:2px solid var(--green);border-radius:10px;padding:14px 10px;">
+<div style="font-size:.8rem;font-weight:700;color:var(--green);margin-bottom:6px;">🌲 Capa 1</div>
+<div style="font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:4px;">PageIndex</div>
+<div style="font-size:.7rem;color:var(--muted);">Árbol jerárquico<br/>+ texto de páginas<br/>cacheado en JSON</div>
+</div>
+</div>
+<div style="text-align:center;">
+<div style="width:2px;height:16px;background:var(--border);margin:0 auto 8px;"></div>
+<div style="background:var(--teal-light);border:2px solid var(--teal);border-radius:10px;padding:14px 10px;">
+<div style="font-size:.8rem;font-weight:700;color:var(--teal);margin-bottom:6px;">🕸 Capa 2</div>
+<div style="font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:4px;">LightRAG</div>
+<div style="font-size:.7rem;color:var(--muted);">Grafo de entidades<br/>+ community summaries<br/>+ vector store</div>
+</div>
+</div>
+<div style="text-align:center;">
+<div style="width:2px;height:16px;background:var(--border);margin:0 auto 8px;"></div>
+<div style="background:var(--accent-light);border:2px solid var(--accent);border-radius:10px;padding:14px 10px;">
+<div style="font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:6px;">🔢 Capa 3</div>
+<div style="font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:4px;">Embeddings</div>
+<div style="font-size:.7rem;color:var(--muted);">nomic-embed-text<br/>+ búsqueda semántica<br/>interna a LightRAG</div>
+</div>
+</div>
+</div>
+<!-- Query flow -->
+<div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+<div style="text-align:center;flex:1;min-width:120px;">
+<div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+<div style="margin-top:4px;font-size:.7rem;color:var(--muted);">↓ cacheado en disco</div>
+</div>
+<div style="text-align:center;flex:1;min-width:120px;">
+<div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+<div style="margin-top:4px;font-size:.7rem;color:var(--muted);">↓ graph + vectors</div>
+</div>
+<div style="text-align:center;flex:1;min-width:120px;">
+<div style="width:2px;height:16px;background:var(--border);margin:0 auto;"></div>
+<div style="margin-top:4px;font-size:.7rem;color:var(--muted);">↓ integrado en LightRAG</div>
+</div>
+</div>
+<div style="border-top:1px dashed var(--border);margin:16px 0;"></div>
+<!-- Query side -->
+<div style="display:flex;justify-content:center;margin-bottom:8px;">
+<div style="background:var(--purple);color:white;padding:10px 24px;border-radius:8px;font-size:.82rem;font-weight:700;">❓ Pregunta del usuario</div>
+</div>
+<div style="display:flex;justify-content:center;margin-bottom:8px;">
+<div style="width:2px;height:16px;background:var(--border);"></div>
+</div>
+<div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:.78rem;">
+<div style="font-weight:700;color:var(--purple);margin-bottom:8px;">🔀 Router de retrieval (multi-señal)</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--text);">
+<div>✦ <strong>Señal 1 — Títulos de sección</strong><br/><span style="color:var(--muted);">Matching accent-normalizado entre pregunta y títulos del árbol PageIndex (peso ×3)</span></div>
+<div>✦ <strong>Señal 2 — Texto de páginas</strong><br/><span style="color:var(--muted);">Token overlap log-normalizado contra texto cacheado de cada página</span></div>
+<div>✦ <strong>Señal 3 — Grafo LightRAG</strong><br/><span style="color:var(--muted);">Entidades + relaciones del grafo de conocimiento (modo local/global/hybrid)</span></div>
+<div>✦ <strong>Fallback distribuido</strong><br/><span style="color:var(--muted);">Si score combinado &lt; umbral → muestreo distribuido de páginas (portada, cuartos, final)</span></div>
+</div>
+</div>
+<!-- Resultados -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+<div style="background:var(--green-light);border:1px solid var(--green);border-radius:8px;padding:12px;font-size:.75rem;">
+<div style="font-weight:700;color:var(--green);margin-bottom:4px;">📄 Contexto PageIndex</div>
+<div style="color:var(--muted);">Índice de secciones + texto completo de páginas relevantes</div>
+</div>
+<div style="background:var(--teal-light);border:1px solid var(--teal);border-radius:8px;padding:12px;font-size:.75rem;">
+<div style="font-weight:700;color:var(--teal);margin-bottom:4px;">🕸 Contexto LightRAG</div>
+<div style="color:var(--muted);">Entidades, relaciones y community summaries relevantes a la query</div>
+</div>
+</div>
+<div style="display:flex;justify-content:center;margin-bottom:8px;">
+<div style="width:2px;height:16px;background:var(--border);"></div>
+</div>
+<div style="display:flex;justify-content:center;margin-bottom:8px;">
+<div style="background:var(--accent);color:white;padding:10px 24px;border-radius:8px;font-size:.82rem;font-weight:700;">🤖 Contexto fusionado → LLM → Respuesta</div>
+</div>
+<div style="margin-top:12px;font-size:.75rem;color:var(--muted);text-align:center;">Una sola llamada al LLM final con ambos contextos. Sin generación intermedia en LightRAG (<code>only_need_context=True</code>).</div>
+</div>
+</div>
+<h3 id="s692">6.9.2 Qué resuelve cada capa</h3>
+<div style="margin:16px 0;display:grid;grid-template-columns:1fr;gap:10px;font-size:.82rem;">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--green-light);border-radius:10px;border:1px solid var(--green);">
+<div style="font-size:1.3rem;flex-shrink:0;">🌲</div>
+<div><strong style="color:var(--green);">PageIndex responde a:</strong> <em>"¿Qué dice la sección 3.2?"</em>, <em>"Resume el capítulo 4"</em>, <em>"¿Cuál es el argumento de la parte II?"</em> — preguntas que siguen la lógica estructural del documento.</div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--teal-light);border-radius:10px;border:1px solid var(--teal);">
+<div style="font-size:1.3rem;flex-shrink:0;">🕸</div>
+<div><strong style="color:var(--teal);">LightRAG responde a:</strong> <em>"¿Cómo se relaciona la domesticación con la cognición?"</em>, <em>"¿Quién menciona a Budiansky?"</em> — preguntas relacionales que cruzan secciones distantes.</div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);">
+<div style="font-size:1.3rem;flex-shrink:0;">🔢</div>
+<div><strong style="color:var(--accent);">Embeddings (dentro de LightRAG) responden a:</strong> <em>"domesticación"</em> → encuentra <em>"wolf domestication"</em> — similitud semántica que salva barreras léxicas y de idioma.</div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--orange-light);border-radius:10px;border:1px solid var(--border);">
+<div style="font-size:1.3rem;flex-shrink:0;">↔️</div>
+<div><strong style="color:var(--orange);">Fallback distribuido responde a:</strong> <em>"¿Cuál es el tema central del libro?"</em> — preguntas temáticas donde no hay keywords dominantes ni entidades específicas.</div>
+</div>
+</div>
+<h3 id="s693">6.9.3 Cuándo justifica la complejidad añadida</h3>
+<p>La arquitectura de tres capas no es la respuesta correcta para todos los casos. Usar las tres capas simultáneamente añade latencia, coste de indexación y complejidad operativa. La regla de decisión es simple:</p>
+<!-- WIDGET: Árbol de decisión interactivo -->
+<div id="w-decision" style="margin:24px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:var(--card-bg);border:2px solid var(--border);border-radius:14px;padding:24px;">
+<div style="font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:20px;">🎯 ¿Qué arquitectura necesitas? — árbol de decisión</div>
+<div id="dec-step" style="font-size:.85rem;">
+<div id="dec-q0">
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Los documentos tienen estructura jerárquica clara (TOC, capítulos, secciones)?</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button onclick="decGo(1)" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
+<button onclick="decGo(5)" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>
+</div>
+</div>
+<div id="dec-q1" style="display:none;">
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Las preguntas esperadas cruzan secciones distantes o requieren razonamiento relacional?</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button onclick="decGo(2)" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
+<button onclick="decGo(3)" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>
+</div>
+</div>
+<div id="dec-q2" style="display:none;">
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Tienes modelo ≥14B o acceso a cloud para la extracción del grafo?</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button onclick="decRes('R_FULL')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
+<button onclick="decRes('R_PI_ONLY')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>
+</div>
+</div>
+<div id="dec-q3" style="display:none;">
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Las preguntas son semánticas (sinónimos, idiomas distintos)?</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button onclick="decRes('R_PI_EMB')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
+<button onclick="decRes('R_PI_ONLY')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>
+</div>
+</div>
+<div id="dec-q5" style="display:none;">
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Las relaciones entre entidades son importantes para las respuestas?</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button onclick="decRes('R_LRAG')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
+<button onclick="decRes('R_VEC')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>
+</div>
+</div>
+<div id="dec-result" style="display:none;"></div>
+</div>
+<button id="dec-reset-btn" onclick="decReset()" style="display:none;margin-top:14px;padding:8px 16px;background:var(--bg);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.78rem;color:var(--muted);">↩ Volver al inicio</button>
+</div>
+</div>

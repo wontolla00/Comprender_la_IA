@@ -1,0 +1,23 @@
+
+#cal64{--bg:#0e1a2b;--card:#13253a;--line:#1e3350;--txt:#e8f0f8;--mut:#9fb3c8;--ok:#6ee7a0;--bad:#ff9e9e;--acc:#4cc9f0;
+ font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);
+ border:1px solid var(--line);border-radius:14px;padding:22px;max-width:1060px;margin:24px auto}
+#cal64 .tit{margin:0 0 4px;font-size:1.1rem;font-weight:700;color:var(--txt)}
+#cal64 .sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
+#cal64 .pre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#cal64 button{cursor:pointer;font:inherit;font-size:.86rem;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 13px}
+#cal64 button:focus-visible,#cal64 input:focus-visible,#cal64 select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#cal64 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+#cal64 label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--mut)}
+#cal64 input,#cal64 select{font:inherit;font-size:.92rem;color:var(--txt);background:#0f2033;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:100%;box-sizing:border-box}
+#cal64 .der{font-size:.88rem;color:var(--txt);margin:0 0 12px}
+#cal64 .err{color:var(--bad);font-size:.88rem;min-height:1.3em}
+#cal64 table{width:100%;border-collapse:collapse;font-size:.88rem;border:0;margin:0}
+#cal64 th,#cal64 td{border-left:0;border-right:0;border-top:0}
+#cal64 th{text-align:left;color:var(--mut);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line);background:transparent}
+#cal64 td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--txt);background:transparent;vertical-align:middle}
+#cal64 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+#cal64 .bar{height:10px;border-radius:5px;background:var(--acc);min-width:2px}
+#cal64 .si{color:var(--ok);font-weight:700}
+#cal64 .no{color:var(--bad);font-weight:700}
+#cal64 .fic{margin:10px 0 0;font-size:.78rem;color:var(--mut)}

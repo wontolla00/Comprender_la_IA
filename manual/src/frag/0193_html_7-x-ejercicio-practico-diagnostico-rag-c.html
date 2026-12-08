@@ -1,0 +1,83 @@
+<h2>7.x Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
+<p>El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sistema RAG. Incluye las cuatro métricas principales de RAGAS y un informe accionable automático. Requiere <code>pip install ragas langchain-openai datasets</code>.</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install ragas langchain-openai datasets
+from ragas import evaluate
+from ragas.metrics import (
+    faithfulness,
+    answer_relevancy,
+    context_recall,
+    context_precision,
+)
+from datasets import Dataset
+
+# Dataset de evaluación: preguntas, respuestas generadas y contextos recuperados
+# En producción, estos vienen de tu sistema RAG real.
+datos_eval = {
+    "question": [
+        "¿Cuál es el plazo del RGPD para responder a solicitudes de acceso?",
+        "¿Qué garantía legal tienen los productos en la UE?",
+        "¿Cuándo entra en vigor el AI Act?",
+    ],
+    "answer": [
+        "Según el RGPD, el plazo es de un mes, prorrogable dos meses en casos complejos.",
+        "La garantía legal mínima es de dos años desde la fecha de entrega.",
+        "El AI Act entró en vigor en agosto de 2024 con un periodo de transición escalonado.",
+    ],
+    "contexts": [
+        ["El artículo 12.3 del RGPD establece que el responsable responderá en el plazo de un mes..."],
+        ["La Directiva (UE) 2019/771 establece una garantía mínima de dos años..."],
+        ["El Reglamento (UE) 2024/1689 (AI Act) fue publicado en el DOUE el 12 de julio de 2024..."],
+    ],
+    "ground_truth": [
+        "Un mes, prorrogable dos meses adicionales previa notificación.",
+        "Dos años desde la entrega del producto.",
+        "Publicado julio 2024, en vigor agosto 2024, con fases de implementación hasta 2027.",
+    ],
+}
+
+dataset = Dataset.from_dict(datos_eval)
+
+# Evaluar con las 4 métricas clave
+resultado = evaluate(
+    dataset,
+    metrics=[faithfulness, answer_relevancy, context_recall, context_precision],
+)
+
+print("=== DIAGNÓSTICO RAG ===")
+print(f"Faithfulness (respuesta soportada por contexto): {resultado['faithfulness']:.2f}")
+print(f"Answer Relevancy (respuesta responde la pregunta): {resultado['answer_relevancy']:.2f}")
+print(f"Context Recall (contexto cubre la respuesta esperada): {resultado['context_recall']:.2f}")
+print(f"Context Precision (contexto recuperado es relevante): {resultado['context_precision']:.2f}")
+
+# Diagnóstico accionable automático
+print("
+=== DIAGNÓSTICO ACCIONABLE ===")
+if resultado['faithfulness'] &lt; 0.7:
+    print("⚠️  Faithfulness bajo → el LLM está generando más allá del contexto.")
+    print("   Acción: añade instrucción explícita de grounding ('responde SOLO con el contexto').")
+    print("   Considera temperatura más baja (0.1–0.2) o patrón sándwich.")
+if resultado['context_recall'] &lt; 0.7:
+    print("⚠️  Context Recall bajo → el retriever no recupera los fragmentos necesarios.")
+    print("   Acción: revisa chunk_size y overlap. Prueba búsqueda híbrida (BM25 + semántica).")
+    print("   Aumenta top_k de 3 a 5 o 7.")
+if resultado['context_precision'] &lt; 0.7:
+    print("⚠️  Context Precision bajo → se recuperan fragmentos irrelevantes.")
+    print("   Acción: añade filtrado por metadatos. Revisa el modelo de embedding.")
+    print("   Considera reranking (Cohere Rerank, cross-encoder).")
+if resultado['answer_relevancy'] &lt; 0.7:
+    print("⚠️  Answer Relevancy bajo → respuestas que no responden la pregunta.")
+    print("   Acción: revisa el prompt de sistema. Añade instrucción de foco ('responde directamente').")
+if all(v &gt;= 0.8 for v in [resultado['faithfulness'], resultado['answer_relevancy'],
+                            resultado['context_recall'], resultado['context_precision']]):
+    print("✅  Todas las métricas superan 0.8. Sistema en buen estado.")
+</pre>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap6"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="7"></div>
+<div class="nav-title">Cap. 6 · Búsqueda vectorial avanzada</div></a>
+</div>
+<!-- ═══ CAP 8 ═══ -->
+<!-- ═══ CAP 8 — AMPLIADO ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>El diagnóstico también revela cuánto depende la calidad del prompt. El Cap. 8 cubre cómo escribirlos con criterio, no por ensayo y error.</span></div>
+<div class="chapter-header c8" id="cap8">
+<div class="chapter-tag">Capítulo 8 · Módulo 2</div>

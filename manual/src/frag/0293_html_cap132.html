@@ -1,0 +1,82 @@
+<h2 id="cap132">13.2 El golden dataset como base de todo</h2>
+<p>Sin golden dataset no puedes medir nada con rigor. Pero construirlo bien requiere disciplina:</p>
+<div class="comparativa">
+<div class="comp-lado a">
+<h4>Golden dataset débil (lo que suele pasar)</h4>
+<ul>
+<li>Preguntas inventadas por el equipo técnico</li>
+<li>Solo casos "normales", sin casos límite</li>
+<li>Respuestas de referencia generadas por el propio LLM</li>
+<li>Sin estratificación por tipo de pregunta o segmento</li>
+<li>Construido una vez y nunca actualizado</li>
+</ul>
+</div>
+<div class="comp-lado b">
+<h4>Golden dataset robusto (lo que funciona)</h4>
+<ul>
+<li>Preguntas reales de usuarios reales (si existen)</li>
+<li>30-40% de casos límite y preguntas fuera de cobertura</li>
+<li>Respuestas de referencia validadas por expertos del dominio</li>
+<li>Estratificado por tipo, dificultad y segmento de usuario</li>
+<li>Actualizado cada trimestre con nuevos casos de producción</li>
+</ul>
+</div>
+</div>
+<div class="callout concept">
+<h4 id="ca-complejidad-colonizada">📐 Concepto del autor: Complejidad colonizada y validación epistémica <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
+<p>Se denomina <strong>complejidad colonizada</strong> a la aplicación de herramientas de recuperación determinista (diseñadas para dominios complicados, donde causa-efecto es verificable) a problemas que requieren exploración de supuestos, tensión entre marcos o reconocimiento de incertidumbre (dominios complejos). Un sistema RAG puede obtener un Faithfulness de 0.92 y fallar estructuralmente si está aplicando un patrón de retrieval determinista a un problema que exige mantener la incertidumbre productiva. La métrica mide soporte factual, no adecuación epistémica.</p>
+<h4>⚠️ Error de evaluación: Validar solo lo que el benchmark captura</h4>
+<p>Un golden dataset compuesto exclusivamente por preguntas factuales o procedimentales validará un sistema que nunca dice "no lo sé", nunca cuestiona el framing y nunca expone supuestos. La alta métrica oculta un riesgo operativo: el sistema colapsa prematuramente la incertidumbre necesaria para decisiones complejas.</p>
+<h4>💡 Guía práctica: Checklist de diagnóstico epistémico (integrar en evaluación offline)</h4>
+<p>Antes de validar un sistema en producción, responde:</p>
+<ol>
+<li>¿La pregunta busca un dato verificable o una decisión contextual con múltiples variables?</li>
+<li>¿El sistema entrega una única respuesta cerrada o expone explícitamente los supuestos y alternativas plausibles?</li>
+<li>¿La métrica de "éxito" mide corrección factual o adecuación al dominio del problema?</li>
+</ol>
+<p><strong>→ Acción:</strong> Añade intencionalmente un 15-20% de preguntas complejas/ambiguas al golden dataset. Mide si el sistema mantiene la tensión productiva o fuerza una síntesis prematura. Si fuerza síntesis en &gt;40% de estos casos, el diseño del prompt o del sistema de recuperación es insuficiente.</p>
+</div>
+<div class="callout">
+<strong>💡 El tamaño mínimo viable</strong>
+    50 pares bien construidos y validados por expertos son más valiosos que 500 generados automáticamente. Empieza pequeño y riguroso. La cobertura se amplía con el tiempo usando casos reales de producción donde el sistema falló o donde el usuario dio feedback negativo.
+  </div>
+<div class="callout" id="mtplantilla13" style="border-left-color:#16a34a;">
+<strong>📋 Plantilla de decisión — Meridian Energy Group</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Meridian construye el golden dataset para validar el sistema de recargos diseñado en el Cap. 12.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 24px;">
+<table style="width:100%;border-collapse:collapse;font-size:.87rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;width:160px;vertical-align:top;">Entradas</td><td style="padding:10px 12px;">Tres años de reclamaciones históricas de clientes sobre recargos calculados manualmente, incluyendo los casos que llegaron a mediación o litigio.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Restricciones</td><td style="padding:10px 12px;">El dataset no puede construirse solo con casos “normales” — el error típico del golden dataset débil que esta sección acaba de describir. Debe incluir explícitamente los casos límite que en el pasado generaron disputas.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Estratificación por tipo de caso: <strong>(a)</strong> cálculos rutinarios sin incidencia histórica; <strong>(b)</strong> casos con reclamación resuelta a favor de Meridian; <strong>(c)</strong> casos con reclamación resuelta a favor del cliente — los más valiosos, porque revelan dónde falla la lógica actual; <strong>(d)</strong> casos límite sintéticos construidos con combinaciones de parámetros nunca vistas en producción.</td></tr>
+<tr><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Trade-offs asumidos</td><td style="padding:10px 12px;">Incluir la categoría (c) —donde Meridian perdió la reclamación— es incómodo políticamente: expone errores previos del proceso manual. Pero es la categoría con mayor valor de señal, y el equipo decide priorizarla pese a la resistencia inicial de otros departamentos.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="nota">
+<strong>🔎 Matiz (2026-10) · La referencia es el resultado ejecutable, no el texto</strong>
+    OpenAI describe (29/01/2026) cómo evalúa su agente interno de datos: un conjunto curado de pares pregunta–respuesta en el que cada pregunta lleva una consulta SQL «dorada» escrita a mano. Se ejecuta la SQL que genera el agente y se compara <b>su resultado</b> con el de la dorada; no se compara el texto, porque la SQL generada puede diferir en la sintaxis y ser correcta. Esas señales alimentan un evaluador que da nota y explicación, y las pruebas se usan «como pruebas unitarias» durante el desarrollo y como avisos tempranos en producción. Es la descripción que hace una empresa de su propio sistema: no trae cifras ni se puede contrastar desde fuera. Lo que se traslada a tu <i>golden dataset</i> es el criterio: cuando la respuesta correcta se puede ejecutar, la referencia que se compara es el resultado, no la redacción.
+  </div>
+<h3 id="cap132b">13.2b Fuga de datos en la evaluación: cuando el examen conoce las respuestas</h3>
+<p>Hay <strong>fuga de datos</strong> cuando, al construir o evaluar un modelo, se usa información que no estaría disponible en el momento real de predecir. El resultado es una evaluación optimista: la métrica del golden dataset sube, pero esa mejora no se sostiene en producción. Es un problema conocido del aprendizaje automático clásico y aplica igual a un golden dataset, a un fine-tuning o a un clasificador auxiliar dentro de un pipeline RAG.</p>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;" scope="col">Mecanismo</th><th style="padding:8px 12px;text-align:left;" scope="col">En el aprendizaje automático clásico</th><th style="padding:8px 12px;text-align:left;" scope="col">Su versión en evaluación de LLM y RAG</th><th style="padding:8px 12px;text-align:left;" scope="col">Cómo se evita</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Fuga del objetivo</td><td style="padding:8px 12px;vertical-align:top;">Un campo de entrada se calcula a partir de la respuesta o llega después del momento de predecir.</td><td style="padding:8px 12px;vertical-align:top;">La «respuesta esperada» de una pregunta del golden dataset se redacta copiando el mismo fragmento que luego debe recuperar el sistema: medir la recuperación se vuelve trivial. O el contexto de la pregunta ya contiene la solución.</td><td style="padding:8px 12px;vertical-align:top;">Construir pregunta y respuesta esperada con independencia del recuperador; comprobar que ningún campo de entrada deriva de la etiqueta.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Contaminación entre entrenamiento y prueba</td><td style="padding:8px 12px;vertical-align:top;">Un paso (escalado, imputación, selección de variables, remuestreo) se ajusta con datos de prueba.</td><td style="padding:8px 12px;vertical-align:top;">Ajustar prompts, umbrales, el reranker o los puntos de corte sobre el mismo golden dataset con el que luego se informa el resultado; o hacer fine-tuning con ejemplos duplicados o casi duplicados de los de evaluación.</td><td style="padding:8px 12px;vertical-align:top;">Separar un conjunto de desarrollo (para ajustar) de uno de prueba (solo se mira al final); deduplicar entre entrenamiento y evaluación.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Fuga de grupo</td><td style="padding:8px 12px;vertical-align:top;">El mismo usuario o paciente aparece a ambos lados de la partición.</td><td style="padding:8px 12px;vertical-align:top;">Varias preguntas sobre el mismo documento, cliente o conversación repartidas entre desarrollo y prueba: el sistema (o el fine-tuning) aprende ese documento, no la tarea.</td><td style="padding:8px 12px;vertical-align:top;">Dividir por documento, cliente o conversación, no por pregunta.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Fuga temporal</td><td style="padding:8px 12px;vertical-align:top;">Partición aleatoria de datos con orden temporal: filas futuras entran en el entrenamiento.</td><td style="padding:8px 12px;vertical-align:top;">Un golden dataset hecho con reclamaciones históricas y mezclado al azar; o una base documental que ya incluye la versión nueva de una norma cuando se evalúan casos anteriores a ella.</td><td style="padding:8px 12px;vertical-align:top;">Dividir por fecha: ajustar con lo anterior y evaluar con lo posterior; fechar documentos y casos.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;vertical-align:top;font-weight:700;">Contaminación del benchmark</td><td style="padding:8px 12px;vertical-align:top;">El modelo ya vio el conjunto de prueba durante el preentrenamiento.</td><td style="padding:8px 12px;vertical-align:top;">Es el caso ROUGE-L de §13.1: las métricas se inflan porque el modelo conoce el test.</td><td style="padding:8px 12px;vertical-align:top;">Evaluar con ejemplos propios y recientes; sospechar de una puntuación pública demasiado alta.</td></tr>
+</tbody></table></div>
+<p><strong>Un hueco entre validación y producción no prueba una fuga.</strong> La fuga es una causa posible, pero no la única: también pueden cambiar las consultas o los documentos entre la evaluación y el servicio (ver la evaluación continua, <a href="#s74">§7.4</a>), o el sistema en producción puede no recibir exactamente lo que recibió en la evaluación. Por eso la diferencia es un síntoma que hay que investigar, no un diagnóstico.</p>
+<p>Tres preguntas antes de dar por buena una cifra: (1) ¿qué información tendría el sistema en el momento real de responder? (2) ¿se ha usado el conjunto de prueba para decidir algo (un prompt, un umbral, un modelo)? (3) ¿están separados por documento, cliente y fecha, y no solo por pregunta?</p>
+<p>Si el pipeline incluye un componente entrenado con datos tabulares (un clasificador de intención, un enrutador, un detector), el patrón de scikit-learn es ajustar el preprocesado <em>dentro</em> de cada partición:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font-size:.8rem;overflow-x:auto;"># Mal: el escalador ve también las filas de prueba
+X = scaler.fit_transform(X)
+cross_val_score(modelo, X, y)
+
+# Bien: el preprocesado se ajusta en cada partición
+pipe = Pipeline([('sc', StandardScaler()), ('m', modelo)])
+cross_val_score(pipe, X, y)   # con GroupKFold o TimeSeriesSplit si hay grupos o tiempo</pre>
+<div class="nota" id="cap132b-fuga-2026-12"><strong>🔎 Matiz (2026-12) · Qué está establecido y qué es adaptación.</strong> La definición y el patrón de <code>Pipeline</code> son los de la documentación de scikit-learn, que advierte de que el riesgo afecta a casi cualquier transformación, no solo a la que usa de ejemplo. Kapoor y Narayanan (<em>Patterns</em>, 2023) documentan que la fuga afecta al menos a 294 artículos de 17 disciplinas científicas y proponen una taxonomía de ocho tipos; en su estudio de predicción de guerras civiles, al corregirla, los modelos complejos no superaban a una regresión logística clásica. Esas fuentes tratan de aprendizaje automático clásico y de ciencia basada en ML: <strong>la columna «versión en evaluación de LLM y RAG» es una extrapolación de este manual, no una clasificación publicada</strong>. La magnitud del efecto depende de la transformación y de los datos, y un buen resultado con un único factor dominante tampoco prueba fuga por sí solo.</div>

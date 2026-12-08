@@ -1,0 +1,60 @@
+<h2 id="s82">8.2 Las técnicas con mayor impacto</h2>
+<h3>Few-shot prompting: el instrumento más potente</h3>
+<p>Proporcionar 2-5 ejemplos del par (input, output esperado) dentro del prompt es la técnica con mayor retorno por inversión. El modelo aprende el patrón de tus ejemplos mucho mejor que de cualquier descripción abstracta.</p>
+<pre>Tarea: Clasifica el sentimiento de estas reseñas como POSITIVO, NEGATIVO o NEUTRO.
+
+Ejemplos:
+Reseña: "El producto llegó en perfectas condiciones, muy satisfecho."
+Sentimiento: POSITIVO
+
+Reseña: "Tardó 3 semanas en llegar, pero la calidad es aceptable."
+Sentimiento: NEUTRO
+
+Reseña: "Completamente diferente a la foto. No lo recomiendo."
+Sentimiento: NEGATIVO
+
+Ahora clasifica:
+Reseña: "{{reseña_a_clasificar}}"
+Sentimiento:</pre>
+<h3>Chain-of-Thought (CoT): fuerza al modelo a razonar</h3>
+<p>Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que "piense paso a paso" antes de dar la respuesta mejora significativamente la calidad. El razonamiento visible también facilita detectar cuándo el modelo comete un error intermedio.</p>
+<pre>Analiza si este contrato cumple las tres condiciones siguientes.
+Razona cada condición por separado antes de dar tu conclusión final.
+
+Condición 1: El plazo de entrega no puede superar 30 días.
+Condición 2: La garantía debe ser de mínimo 2 años.
+Condición 3: El precio no puede variar más de un 5% sin preaviso escrito.
+
+Contrato: {{texto_del_contrato}}
+
+Análisis por condición:
+1.</pre>
+<div class="warning">
+<strong>⚠️ Chain-of-Thought contraproducente en modelos de razonamiento</strong>
+    Modelos como o1, o3 (OpenAI) o Gemini 2.0 Flash Thinking ya realizan razonamiento interno antes de responder. Añadir "piensa paso a paso" puede ser contraproducente: duplica el trabajo y a veces empeora el resultado. Ver Capítulo 9 para las reglas específicas de cada tipo de modelo.
+  </div>
+<h3>Structured output: JSON garantizado</h3>
+<p>Cuando necesitas que el output sea parseable por código, no confíes en que el modelo produzca JSON correctamente por instrucción. Usa el modo de salida estructurada de la API:</p>
+<pre>// OpenAI — structured output garantizado por API
+const response = await openai.chat.completions.create({
+  model: "gpt-4o",
+  response_format: { type: "json_object" },  // garantiza JSON válido
+  messages: [{
+    role: "system",
+    content: "Extrae los campos: nombre, fecha, importe. Devuelve SOLO JSON."
+  }, {
+    role: "user",
+    content: texto_factura
+  }]
+});</pre>
+<div class="callout">
+<strong>💡 Structured output local: gramática restringida (GBNF) en vez de API alojada</strong>
+    El ejemplo anterior asume una API alojada (OpenAI, Anthropic, Google) con <code>response_format</code> gestionado por el proveedor. En despliegue local (llama.cpp, Ollama) la garantía es distinta pero igual de real: <strong>decodificación restringida por gramática</strong> (GBNF — Grammar-Based Neural Format — o directamente JSON Schema) enmascara los tokens candidatos en cada paso de generación para que el modelo sea incapaz de emitir uno que rompa el schema. No es post-validación: es restricción token a token, antes de que el token se emita. La garantía es sobre la <em>sintaxis</em>, no sobre el <em>contenido</em> — un modelo con salida restringida sigue pudiendo poner un verbo donde el schema esperaba un sustantivo, solo que ya no puede romper las comillas o los corchetes al hacerlo. Caso real, verificado en agosto de 2026: HyperRAG (motor RAG del mismo autor de este manual) sustituyó en su capa de extracción de grafo un patrón de generación libre + reparación por regex + reintento por chunk fallido, por decodificación restringida vía <code>response_format</code> (litellm 1.90.4 + Ollama local) — verificado contra la batería de tests del proyecto (666 casos, sin regresiones) y con una extracción real de dos chunks que produjo el grafo correcto en un único intento, sin caer al reintento que el patrón anterior necesitaba.
+  </div>
+<h3>El prompt de sistema: tu configuración permanente</h3>
+<p>El prompt de sistema se ejecuta antes que cualquier mensaje del usuario y define el comportamiento base del modelo para toda la conversación. Es donde configuras el rol, las restricciones globales, el tono, el formato por defecto y las reglas de grounding si usas RAG.</p>
+<div class="callout">
+<strong>💡 Qué va en el prompt de sistema vs. en el mensaje de usuario</strong>
+<strong>Sistema:</strong> rol, restricciones permanentes, instrucciones de grounding, formato de output, idioma. Reglas que no cambian entre consultas.<br/>
+<strong>Usuario:</strong> la tarea específica, el contexto de esta consulta, los fragmentos RAG recuperados, el input a procesar. Cambia en cada llamada.
+  </div>

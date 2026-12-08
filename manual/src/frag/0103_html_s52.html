@@ -1,0 +1,526 @@
+<h2 id="s52">5.2 El mecanismo de atención: por qué el contexto importa</h2>
+<p>La pieza central de la arquitectura Transformer es el <span class="gt">mecanismo de atención<span class="tt">Mecanismo que permite al modelo ponderar la importancia de cada token del contexto al generar el siguiente. "Prestar atención" a las partes relevantes del input.</span></span>. Para entenderlo sin matemáticas, usa esta imagen:</p>
+<p>Imagina que estás leyendo la frase: <em>"El banco estaba lleno de gente porque había cola"</em>. Para entender "banco" (¿financiero o asiento de parque?), tu cerebro mira al resto de la frase y pondera la importancia de cada palabra. "Gente", "cola" y "lleno" tienen mucho peso. "había" y "de" tienen poco. Eso es la atención.</p>
+<p>El modelo hace lo mismo para cada token, mirando a los demás tokens del contexto (en un modelo generativo, a los anteriores) y calculando cuánto "peso" darle a cada uno. Esto ocurre en múltiples capas paralelas llamadas "cabezas de atención", cada una especializada en detectar distintos tipos de relación: sintáctica, semántica, de referencia, temporal.</p>
+<div style="margin:32px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(16,185,129,.3);background:var(--card,#fff)">
+<div style="background:rgba(16,185,129,.06);padding:8px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(16,185,129,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#059669;font-weight:700">🎮 SIMULADOR AVANZADO</span>
+<span style="font-size:.8rem;color:var(--muted)">6 paradigmas de atención — selecciona, ajusta y observa la matriz en tiempo real</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Simulador de Paradigmas de Atención (Transformers)&lt;/title&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+    &lt;style&gt;
+        .cell-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cell-transition:hover {
+            transform: scale(1.08);
+            z-index: 20;
+            box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;bg-slate-950 text-slate-100 min-h-screen font-sans&quot;&gt;
+    &lt;div class=&quot;max-w-7xl mx-auto px-4 py-8&quot;&gt;
+        &lt;!-- Header --&gt;
+        &lt;header class=&quot;border-b border-slate-800 pb-6 mb-8 flex flex-col md:flex-row justify-between items-center gap-4&quot;&gt;
+            &lt;div&gt;
+                &lt;h1 class=&quot;text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-400 to-blue-500&quot;&gt;
+ Simulador Avanzado de Paradigmas de Atención 🧠✨
+&lt;/h1&gt;
+                &lt;p class=&quot;text-slate-400 mt-1&quot;&gt;
+                    Interactúa con los 6 bloques fundamentales de la atención moderna en Redes Neuronales.
+                &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl text-sm font-semibold text-teal-400&quot;&gt;
+                Arquitectura Transformer • Interactiva
+            &lt;/div&gt;
+        &lt;/header&gt;
+
+        &lt;!-- Main Layout --&gt;
+        &lt;div class=&quot;grid grid-cols-1 lg:grid-cols-12 gap-8&quot;&gt;
+            
+            &lt;!-- CONTROLES (Col: 4) --&gt;
+            &lt;div class=&quot;lg:col-span-4 bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-2xl space-y-6&quot;&gt;
+                &lt;div&gt;
+                    &lt;h2 class=&quot;text-lg font-bold text-teal-400 mb-2&quot;&gt;1. Selecciona el Paradigma&lt;/h2&gt;
+                    &lt;select id=&quot;paradigm-select&quot; class=&quot;w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-3 text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 transition font-medium&quot;&gt;
+                        &lt;option value=&quot;dense&quot;&gt;Atención Densa Estándar (Self-Attention)&lt;/option&gt;
+                        &lt;option value=&quot;causal&quot;&gt;Atención Causal (Masked / Generativa)&lt;/option&gt;
+                        &lt;option value=&quot;sliding&quot;&gt;Ventana Deslizante (Sliding Window)&lt;/option&gt;
+                        &lt;option value=&quot;cross&quot;&gt;Atención Cruzada (Cross-Attention)&lt;/option&gt;
+                        &lt;option value=&quot;block&quot;&gt;Atención Dispersa en Bloques (Block-Sparse)&lt;/option&gt;
+                        &lt;option value=&quot;rope&quot;&gt;Efecto Posicional Rotatorio / Sesgo (RoPE / ALiBi)&lt;/option&gt;
+                    &lt;/select&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;border-t border-slate-800 pt-4 space-y-4&quot;&gt;
+                    &lt;h2 class=&quot;text-lg font-bold text-teal-400&quot;&gt;2. Parámetros Semánticos&lt;/h2&gt;
+                    
+                    &lt;!-- Input de Frase 1 --&gt;
+                    &lt;div id=&quot;input-q-container&quot; class=&quot;space-y-1&quot;&gt;
+                        &lt;label class=&quot;block text-xs font-semibold text-slate-400 uppercase tracking-wider&quot;&gt;Secuencia Query (Eje Y):&lt;/label&gt;
+                        &lt;input type=&quot;text&quot; id=&quot;input-q&quot; value=&quot;El modelo procesa la información&quot; 
+                               class=&quot;w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-teal-500 transition&quot;&gt;
+                    &lt;/div&gt;
+
+                    &lt;!-- Input de Frase 2 (Para Cross Attention) --&gt;
+                    &lt;div id=&quot;input-k-container&quot; class=&quot;space-y-1 hidden&quot;&gt;
+                        &lt;label class=&quot;block text-xs font-semibold text-slate-400 uppercase tracking-wider&quot;&gt;Secuencia Key/Value (Eje X):&lt;/label&gt;
+                        &lt;input type=&quot;text&quot; id=&quot;input-k&quot; value=&quot;The model processes information&quot; 
+                               class=&quot;w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-teal-500 transition&quot;&gt;
+                    &lt;/div&gt;
+
+                    &lt;!-- Parámetros específicos según modo --&gt;
+                    &lt;div id=&quot;dynamic-params&quot; class=&quot;space-y-4 border-t border-slate-800 pt-4&quot;&gt;
+                        &lt;!-- Se poblará por JS según el paradigma activo --&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Caja de Fórmula Dinámica --&gt;
+                &lt;div class=&quot;bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2&quot;&gt;
+                    &lt;span class=&quot;text-xs font-semibold text-teal-500 uppercase tracking-wider block&quot;&gt;Fórmula Matemática Activa:&lt;/span&gt;
+                    &lt;div id=&quot;formula-box&quot; class=&quot;font-mono text-xs text-slate-300 leading-relaxed bg-slate-900/60 p-2 rounded border border-slate-800/40 text-center&quot;&gt;
+                        &lt;!-- Dinámico --&gt;
+                    &lt;/div&gt;
+                    &lt;p id=&quot;formula-desc&quot; class=&quot;text-[11px] text-slate-500 leading-normal&quot;&gt;
+                        &lt;!-- Dinámico --&gt;
+                    &lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- VISUALIZACIÓN (Col: 8) --&gt;
+            &lt;div class=&quot;lg:col-span-8 bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-2xl flex flex-col justify-between min-h-[550px]&quot;&gt;
+                &lt;div&gt;
+                    &lt;div class=&quot;flex justify-between items-center mb-6&quot;&gt;
+                        &lt;h2 class=&quot;text-xl font-bold text-teal-400 flex items-center gap-2&quot;&gt;
+ &lt;span id=&quot;paradigm-title&quot;&gt;Atención Densa Estándar&lt;/span&gt;
+ &lt;span class=&quot;text-xs font-normal text-slate-500&quot;&gt;| Simulación en tiempo real&lt;/span&gt;
+&lt;/h2&gt;
+                        &lt;div class=&quot;flex items-center gap-2 text-xs text-slate-400&quot;&gt;
+                            &lt;span class=&quot;w-3 h-3 rounded-full bg-teal-400 inline-block&quot;&gt;&lt;/span&gt; 1.0 (Atención Máxima)
+                            &lt;span class=&quot;w-3 h-3 rounded-full bg-slate-950 inline-block border border-slate-800 ml-2&quot;&gt;&lt;/span&gt; 0.0 (Nula)
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;!-- Canvas/Grid de la Matriz --&gt;
+                    &lt;div class=&quot;flex flex-col items-center justify-center py-6 overflow-auto&quot;&gt;
+                        &lt;div class=&quot;inline-block&quot;&gt;
+                            &lt;!-- Cabeceras Columnas (Keys) --&gt;
+                            &lt;div id=&quot;cols-header&quot; class=&quot;flex pl-24 mb-3&quot;&gt;&lt;/div&gt;
+                            
+                            &lt;div class=&quot;flex&quot;&gt;
+                                &lt;!-- Cabeceras Filas (Queries) --&gt;
+                                &lt;div id=&quot;rows-header&quot; class=&quot;flex flex-col justify-around pr-4 text-right select-none text-xs text-slate-400&quot; style=&quot;height: 320px; width: 96px;&quot;&gt;
+                                &lt;/div&gt;
+                                
+                                &lt;!-- Cuadrícula de Atención --&gt;
+                                &lt;div id=&quot;matrix-grid&quot; class=&quot;grid bg-slate-950 p-3 rounded-2xl border border-slate-850 shadow-inner&quot; style=&quot;height: 320px; width: 320px;&quot;&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Panel de Estado / Hover Info --&gt;
+                &lt;div id=&quot;hover-panel&quot; class=&quot;bg-slate-950 p-4 rounded-xl border border-slate-800 text-center text-sm text-slate-400 min-h-[56px] flex items-center justify-center transition-all duration-300&quot;&gt;
+                    Pasa el ratón por encima de cualquier celda para inspeccionar el flujo matemático de los pesos.
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // Selectores de Elementos
+        const paradigmSelect = document.getElementById('paradigm-select');
+        const inputQ = document.getElementById('input-q');
+        const inputK = document.getElementById('input-k');
+        const inputKContainer = document.getElementById('input-k-container');
+        const dynamicParams = document.getElementById('dynamic-params');
+        const formulaBox = document.getElementById('formula-box');
+        const formulaDesc = document.getElementById('formula-desc');
+        const paradigmTitle = document.getElementById('paradigm-title');
+        const colsHeader = document.getElementById('cols-header');
+        const rowsHeader = document.getElementById('rows-header');
+        const matrixGrid = document.getElementById('matrix-grid');
+        const hoverPanel = document.getElementById('hover-panel');
+
+        // Estados
+        let qWords = [];
+        let kWords = [];
+        let activeParadigm = 'dense';
+        let attentionMatrix = [];
+
+        // Configuraciones dinámicas de sliders por paradigma
+        const paramsConfig = {
+            dense: {
+                title: &quot;Atención Densa Estándar&quot;,
+                formula: &quot;Attention(Q, K, V) = softmax(Q K^T / √d_k) V&quot;,
+                desc: &quot;Cada token en Query atiende a absolutamente todos los tokens de la secuencia original sin restricciones. El patrón de colores muestra dependencias semánticas simétricas de contexto completo.&quot;,
+                paramsHtml: `
+                    &lt;div class=&quot;space-y-1&quot;&gt;
+                        &lt;div class=&quot;flex justify-between text-xs font-semibold text-slate-300&quot;&gt;
+                            &lt;span&gt;Sensibilidad Semántica (Escala):&lt;/span&gt;
+                            &lt;span id=&quot;val-p1&quot; class=&quot;text-teal-400&quot;&gt;1.5&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;input type=&quot;range&quot; id=&quot;param-1&quot; min=&quot;0.5&quot; max=&quot;4&quot; step=&quot;0.1&quot; value=&quot;1.5&quot; class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                    &lt;/div&gt;
+                `,
+                getVals: () =&gt; [parseFloat(document.getElementById('param-1').value)]
+            },
+            causal: {
+                title: &quot;Atención Causal / Enmascarada&quot;,
+                formula: &quot;Attention(Q, K, V) = softmax(Q K^T / √d_k + M) V&quot;,
+                desc: &quot;Donde M_ij = -∞ si j &gt; i. Esto previene que el token en la posición actual preste atención a palabras del futuro. Indispensable en modelos autorregresivos generativos tipo GPT.&quot;,
+                paramsHtml: `
+                    &lt;div class=&quot;space-y-1&quot;&gt;
+                        &lt;div class=&quot;flex justify-between text-xs font-semibold text-slate-300&quot;&gt;
+                            &lt;span&gt;Ruido de atención en el pasado:&lt;/span&gt;
+                            &lt;span id=&quot;val-p1&quot; class=&quot;text-teal-400&quot;&gt;1.0&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;input type=&quot;range&quot; id=&quot;param-1&quot; min=&quot;0&quot; max=&quot;3&quot; step=&quot;0.2&quot; value=&quot;1.0&quot; class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                    &lt;/div&gt;
+                `,
+                getVals: () =&gt; [parseFloat(document.getElementById('param-1').value)]
+            },
+            sliding: {
+                title: &quot;Atención por Ventana Deslizante (Local)&quot;,
+                formula: &quot;Attention_ij = softmax(Q_i K_j^T) if |i - j| &lt;= W else 0&quot;,
+                desc: &quot;Limita el cálculo a un vecindario local cercano de tamaño 'W' a cada lado. Reduce la complejidad computacional en textos extremadamente largos de cuadrática a lineal.&quot;,
+                paramsHtml: `
+                    &lt;div class=&quot;space-y-1&quot;&gt;
+                        &lt;div class=&quot;flex justify-between text-xs font-semibold text-slate-300&quot;&gt;
+                            &lt;span&gt;Tamaño de Ventana (W a cada lado):&lt;/span&gt;
+                            &lt;span id=&quot;val-p1&quot; class=&quot;text-teal-400&quot;&gt;1&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;input type=&quot;range&quot; id=&quot;param-1&quot; min=&quot;1&quot; max=&quot;3&quot; step=&quot;1&quot; value=&quot;1&quot; class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                    &lt;/div&gt;
+                `,
+                getVals: () =&gt; [parseInt(document.getElementById('param-1').value)]
+            },
+            cross: {
+                title: &quot;Atención Cruzada (Cross-Attention)&quot;,
+                formula: &quot;CrossAttention(Q_dec, K_enc, V_enc)&quot;,
+                desc: &quot;Las consultas (Queries) proceden de una secuencia destino (p.ej., traducción), mientras que las Claves (Keys) y Valores proceden de una secuencia de origen codificada.&quot;,
+                paramsHtml: `
+                    &lt;div class=&quot;space-y-1&quot;&gt;
+                        &lt;div class=&quot;flex justify-between text-xs font-semibold text-slate-300&quot;&gt;
+                            &lt;span&gt;Afinidad Cruzada de Traducción:&lt;/span&gt;
+                            &lt;span id=&quot;val-p1&quot; class=&quot;text-teal-400&quot;&gt;2.0&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;input type=&quot;range&quot; id=&quot;param-1&quot; min=&quot;0.5&quot; max=&quot;5&quot; step=&quot;0.5&quot; value=&quot;2.0&quot; class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                    &lt;/div&gt;
+                `,
+                getVals: () =&gt; [parseFloat(document.getElementById('param-1').value)]
+            },
+            block: {
+                title: &quot;Atención Dispersa por Bloques (Block-Sparse)&quot;,
+                formula: &quot;Attention_ij = softmax(...) inside active block B_k&quot;,
+                desc: &quot;Los tokens se agrupan en macro-bloques de longitud fija. La atención se calcula de forma compacta solo dentro de los límites de dichos bloques, saltándose la periferia.&quot;,
+                paramsHtml: `
+                    &lt;div class=&quot;space-y-1&quot;&gt;
+                        &lt;div class=&quot;flex justify-between text-xs font-semibold text-slate-300&quot;&gt;
+                            &lt;span&gt;Tamaño de bloque de tokens:&lt;/span&gt;
+                            &lt;span id=&quot;val-p1&quot; class=&quot;text-teal-400&quot;&gt;2&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;input type=&quot;range&quot; id=&quot;param-1&quot; min=&quot;2&quot; max=&quot;4&quot; step=&quot;1&quot; value=&quot;2&quot; class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                    &lt;/div&gt;
+                `,
+                getVals: () =&gt; [parseInt(document.getElementById('param-1').value)]
+            },
+            rope: {
+                title: &quot;Sesgo de Distancia Lineal (ALiBi / RoPE)&quot;,
+                formula: &quot;Attention_ij = softmax(Q_i K_j^T / √d_k - m · |i - j|)&quot;,
+                desc: &quot;Introduce de forma directa una penalización o rotación que aumenta conforme se incrementa la distancia relativa entre las posiciones físicas de los dos tokens analizados.&quot;,
+                paramsHtml: `
+                    &lt;div class=&quot;space-y-1&quot;&gt;
+                        &lt;div class=&quot;flex justify-between text-xs font-semibold text-slate-300&quot;&gt;
+                            &lt;span&gt;Penalización por distancia (m):&lt;/span&gt;
+                            &lt;span id=&quot;val-p1&quot; class=&quot;text-teal-400&quot;&gt;0.8&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;input type=&quot;range&quot; id=&quot;param-1&quot; min=&quot;0.1&quot; max=&quot;2.0&quot; step=&quot;0.1&quot; value=&quot;0.8&quot; class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                    &lt;/div&gt;
+                `,
+                getVals: () =&gt; [parseFloat(document.getElementById('param-1').value)]
+            }
+        };
+
+        function init() {
+            setupParadigm();
+            
+            paradigmSelect.addEventListener('change', (e) =&gt; {
+                activeParadigm = e.target.value;
+                setupParadigm();
+            });
+
+            inputQ.addEventListener('input', calculateAndRender);
+            inputK.addEventListener('input', calculateAndRender);
+        }
+
+        function setupParadigm() {
+            const conf = paramsConfig[activeParadigm];
+            
+            // Título, fórmula y descripción del panel
+            paradigmTitle.textContent = conf.title;
+            formulaBox.textContent = conf.formula;
+            formulaDesc.textContent = conf.desc;
+
+            // Mostrar u ocultar input secundario para Cross Attention
+            if (activeParadigm === 'cross') {
+                inputKContainer.classList.remove('hidden');
+            } else {
+                inputKContainer.classList.add('hidden');
+            }
+
+            // Inyectar HTML de parámetros dinámicos
+            dynamicParams.innerHTML = conf.paramsHtml;
+
+            // Enlazar listeners dinámicos de los sliders inyectados
+            const slider = document.getElementById('param-1');
+            const valDisplay = document.getElementById('val-p1');
+            slider.addEventListener('input', (e) =&gt; {
+                valDisplay.textContent = e.target.value;
+                calculateAndRender();
+            });
+
+            calculateAndRender();
+        }
+
+        function calculateAndRender() {
+            // Tokenización básica
+            qWords = inputQ.value.trim().split(/\s+/).slice(0, 8);
+            if (activeParadigm === 'cross') {
+                kWords = inputK.value.trim().split(/\s+/).slice(0, 8);
+            } else {
+                kWords = [...qWords];
+            }
+
+            const rows = qWords.length;
+            const cols = kWords.length;
+
+            if (rows === 0 || cols === 0) {
+                matrixGrid.innerHTML = '';
+                colsHeader.innerHTML = '';
+                rowsHeader.innerHTML = '';
+                return;
+            }
+
+            // Recuperar valores del Slider activo
+            const [param1] = paramsConfig[activeParadigm].getVals();
+
+            // 1. Crear matriz de afinidades (Logits)
+            let logits = Array(rows).fill(0).map(() =&gt; Array(cols).fill(0));
+
+            for (let r = 0; r &lt; rows; r++) {
+                for (let c = 0; c &lt; cols; c++) {
+                    let score = 0;
+
+                    // Patrón base semántico artificial (simulado por similitud)
+                    score += Math.cos(r * 1.5 - c * 0.8) * 0.8;
+
+                    // Alterar el patrón base según la lógica de cada paradigma
+                    if (activeParadigm === 'dense') {
+                        score *= param1; // Multiplicador de escala semántica
+                    } 
+                    else if (activeParadigm === 'causal') {
+                        if (c &gt; r) {
+                            score = -999999; // Causal Masking (M = -inf)
+                        } else {
+                            score += param1 * 0.3; // Pequeño booster al pasado
+                        }
+                    } 
+                    else if (activeParadigm === 'sliding') {
+                        const windowSize = param1;
+                        if (Math.abs(r - c) &gt; windowSize) {
+                            score = -999999; // Fuera de la ventana se anula la atención
+                        } else {
+                            score += 1.5; // Foco local incrementado
+                        }
+                    } 
+                    else if (activeParadigm === 'cross') {
+                        // Cruce artificial entre lenguajes (Alineación diagonal)
+                        const crossScore = 5.0 - Math.abs(r - c) * param1;
+                        score = crossScore;
+                    } 
+                    else if (activeParadigm === 'block') {
+                        const blockSize = param1;
+                        const rBlock = Math.floor(r / blockSize);
+                        const cBlock = Math.floor(c / blockSize);
+                        if (rBlock !== cBlock) {
+                            score = -999999; // Bloque no coincidente se oculta
+                        } else {
+                            score += 2.0;
+                        }
+                    } 
+                    else if (activeParadigm === 'rope') {
+                        // Añadir penalización lineal por distancia de ALiBi
+                        const distance = Math.abs(r - c);
+                        score -= distance * param1;
+                    }
+
+                    logits[r][c] = score;
+                }
+            }
+
+            // 2. Aplicar Softmax por fila (Las probabilidades deben sumar exactamente 1.0 por query)
+            attentionMatrix = Array(rows).fill(0).map((_, r) =&gt; {
+                const exps = logits[r].map(v =&gt; Math.exp(v));
+                const sum = exps.reduce((a, b) =&gt; a + b, 0);
+                return exps.map(exp =&gt; sum &gt; 0 ? exp / sum : 0);
+            });
+
+            // 3. RENDERIZADO VISUAL
+            renderVisual(rows, cols);
+        }
+
+        function renderVisual(rows, cols) {
+            // Estructura grid CSS
+            matrixGrid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+            matrixGrid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+            // Renderizar etiquetas de columnas (Keys)
+            colsHeader.innerHTML = '';
+            colsHeader.style.width = '320px';
+            colsHeader.style.display = 'grid';
+            colsHeader.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            kWords.forEach(word =&gt; {
+                const col = document.createElement('div');
+                col.className = 'text-[11px] font-bold text-slate-400 text-center truncate px-1 uppercase select-none';
+                col.textContent = word;
+                colsHeader.appendChild(col);
+            });
+
+            // Renderizar etiquetas de filas (Queries)
+            rowsHeader.innerHTML = '';
+            qWords.forEach(word =&gt; {
+                const rowLabel = document.createElement('div');
+                rowLabel.className = 'text-[11px] font-bold text-slate-400 truncate text-right flex items-center justify-end select-none uppercase h-full';
+                rowLabel.textContent = word;
+                rowsHeader.appendChild(rowLabel);
+            });
+
+            // Limpiar y poblar celdas de la cuadrícula
+            matrixGrid.innerHTML = '';
+            for (let r = 0; r &lt; rows; r++) {
+                for (let c = 0; c &lt; cols; c++) {
+                    const val = attentionMatrix[r][c];
+                    const cell = document.createElement('div');
+                    
+                    cell.className = 'cell-transition m-[2px] rounded-lg cursor-pointer flex items-center justify-center font-extrabold text-[11px]';
+                    
+                    // Fondo gradual basado en el peso
+                    cell.style.backgroundColor = `rgba(45, 212, 191, ${val})`; // Teal-400 con opacidad
+
+                    // Bordes discretos o efectos especiales
+                    if (val === 0) {
+                        cell.style.border = '1px solid rgba(255, 255, 255, 0.05)';
+                        cell.classList.add('text-slate-800');
+                        cell.textContent = '';
+                    } else {
+                        cell.style.border = 'none';
+                        cell.classList.add(val &gt; 0.45 ? 'text-slate-950' : 'text-teal-200');
+                        cell.textContent = val.toFixed(2);
+                    }
+
+                    // Hover funcional
+                    cell.addEventListener('mouseenter', () =&gt; {
+                        let text = '';
+                        if (val === 0) {
+                            text = `🛑 El token &lt;strong class=&quot;text-red-400&quot;&gt;&quot;${qWords[r]}&quot;&lt;/strong&gt; no puede prestar atención a &lt;strong class=&quot;text-red-400&quot;&gt;&quot;${kWords[c]}&quot;&lt;/strong&gt; por restricciones del paradigma.`;
+                        } else {
+                            text = `🔍 El Query &lt;strong class=&quot;text-teal-400&quot;&gt;&quot;${qWords[r]}&quot;&lt;/strong&gt; asocia un &lt;strong class=&quot;text-teal-400&quot;&gt;${(val * 100).toFixed(1)}%&lt;/strong&gt; de su peso semántico al Key &lt;strong class=&quot;text-teal-400&quot;&gt;&quot;${kWords[c]}&quot;&lt;/strong&gt;.`;
+                        }
+                        hoverPanel.innerHTML = text;
+                    });
+
+                    cell.addEventListener('mouseleave', () =&gt; {
+                        hoverPanel.textContent = 'Pasa el ratón por encima de cualquier celda para inspeccionar el flujo matemático de los pesos.';
+                    });
+
+                    matrixGrid.appendChild(cell);
+                }
+            }
+        }
+
+        init();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:640px;border:none;display:block;" title="Simulador de Paradigmas de Atención"></iframe>
+</div>
+<div class="qa-box">
+<div class="qa-label">💬 El arquitecto pregunta</div>
+<div class="qa-q">Si la atención "ajusta" el significado de una palabra según el contexto, ¿el token de "banco" cambia dependiendo de las palabras que lo rodean?</div>
+<div class="qa-a">
+<p>No exactamente — y entender por qué importa para diseñar sistemas RAG. La confusión es habitual. Lo que cambia no es el <em>token</em> (el identificador numérico), sino su <em>representación vectorial</em> tras pasar por la capa de atención. Son tres niveles distintos que el modelo procesa en secuencia:</p>
+<table>
+<thead><tr><th scope="col">Nivel</th><th scope="col">Qué es</th><th scope="col">¿Depende del contexto?</th><th scope="col">Ejemplo con "banco"</th></tr></thead>
+<tbody>
+<tr><td><strong>Token ID</strong></td><td>Identificador numérico asignado por el tokenizador</td><td>No — siempre el mismo</td><td>ID 4021, en cualquier frase</td></tr>
+<tr><td><strong>Embedding estático</strong></td><td>Vector de base aprendido durante el entrenamiento</td><td>No — valor fijo en los pesos del modelo</td><td>Mismo vector inicial en "voy al banco" y "me siento en el banco"</td></tr>
+<tr><td><strong>Embedding contextualizado</strong></td><td>Vector modificado tras pasar por las capas de atención</td><td>Sí — recalculado para cada frase</td><td>Vector con "traza" de finanzas en Frase A; "traza" de naturaleza en Frase B</td></tr>
+</tbody>
+</table>
+<p>En la frase <em>"deposité dinero en el banco"</em>, el mecanismo de atención (Q/K/V) hace que el token "banco" preste alta atención a "dinero" y "deposité", y el vector resultante captura matemáticamente ese sesgo financiero. En <em>"me senté en el banco del parque"</em>, el mismo token presta atención a "senté" y "parque", y el vector resultante captura el sentido físico.</p>
+<p>El token ID no cambia. Lo que cambia es su <em>definición matemática activa</em> en esa frase concreta.</p>
+</div>
+<div class="qa-coda">
+      ↳ <strong>Implicación para RAG:</strong> cuando inyectas documentos en el prompt, el mecanismo de atención los "lee" activamente y ajusta cómo interpreta cada token de la query en función del contenido recuperado. No es que el modelo "recuerde" el documento — es que la atención lo integra en tiempo real con el resto del contexto. Eso es exactamente lo que hace que el grounding funcione.
+    </div>
+</div>
+<div class="qa-box" style="margin-top:0;">
+<div class="qa-label">💬 El arquitecto pregunta</div>
+<div class="qa-q">Cuando dices "contexto", ¿te refieres al prompt que escribo ahora o al corpus con el que se entrenó el modelo?</div>
+<div class="qa-a">
+<p>Son dos cosas radicalmente distintas que operan en momentos distintos. Confundirlas es el malentendido más frecuente al diseñar sistemas RAG:</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Contexto de atención (el prompt)</th><th scope="col">Corpus de entrenamiento (los pesos)</th></tr></thead>
+<tbody>
+<tr><td><strong>Cuándo opera</strong></td><td>En tiempo real, al generar cada token</td><td>Solo durante el entrenamiento, no en producción</td></tr>
+<tr><td><strong>Qué contiene</strong></td><td>Tu pregunta + documentos recuperados + historial de conversación</td><td>Miles de millones de páginas, libros, código — ya no accesibles directamente</td></tr>
+<tr><td><strong>Analogía</strong></td><td>Tu memoria de trabajo mientras lees esta frase</td><td>Todo lo que aprendiste en la universidad — reflexes adquiridos, no textos que relees</td></tr>
+<tr><td><strong>Se puede modificar</strong></td><td>Sí — tú decides qué metes en el prompt</td><td>No — requeriría reentrenar el modelo</td></tr>
+</tbody>
+</table>
+<p>El modelo no "relee" su corpus de entrenamiento cuando te responde. Lo que hace es usar las conexiones neuronales que formó a partir de ese corpus — están grabadas en sus pesos. Cuando "alucina" un dato que no está en tu corpus, no está inventando algo nuevo: está activando un patrón estadístico aprendido durante el entrenamiento que resulta incorrecto para tu caso concreto.</p>
+</div>
+<div class="qa-coda">
+      ↳ <strong>Por qué RAG funciona:</strong> RAG no "enseña" cosas nuevas al modelo — no modifica sus pesos. Lo que hace es meter información actualizada y específica directamente en el prompt, para que la atención trabaje sobre ella en tiempo real en lugar de depender solo del conocimiento estático de los pesos. Si quieres cambiar lo que el modelo "sabe" de forma permanente, necesitas fine-tuning o reentrenamiento, no RAG.
+    </div>
+</div>
+<div class="qa-box" style="margin-top:0;">
+<div class="qa-label">💬 El negocio pregunta</div>
+<div class="qa-q">En las reuniones de proyecto, arquitectura dice que "falta contexto", producto dice que "falta contexto" y negocio dice que "falta contexto" — y cada uno propone una solución distinta. ¿Es la misma palabra?</div>
+<div class="qa-a">
+<p>No. "Contexto" se usa hoy para tres cosas que operan en capas distintas, resueltas por perfiles distintos, con herramientas distintas. Confundirlas es la causa más frecuente de que un proyecto de IA empresarial se estanque discutiendo la palabra equivocada:</p>
+<table>
+<thead><tr><th scope="col">Altitud</th><th scope="col">Qué pregunta</th><th scope="col">Quién la posee</th><th scope="col">Se resuelve con</th></tr></thead>
+<tbody>
+<tr><td><strong>Intent</strong> (negocio)</td><td>¿Para qué existe esto? ¿Hacia dónde apunta la decisión?</td><td>Producto, negocio, dirección</td><td>Objetivos explícitos, políticas, criterios de priorización</td></tr>
+<tr><td><strong>Meaning</strong> (arquitectura de la información)</td><td>¿Qué significa "cliente", "riesgo", "calidad" en esta organización?</td><td>Arquitectos de datos, gobierno del dato</td><td>Glosarios, ontologías, modelos conceptuales, grafos de entidades</td></tr>
+<tr><td><strong>Window</strong> (ingeniería)</td><td>¿Qué tokens caben realmente en la llamada al modelo, y en qué orden?</td><td>Ingenieros de IA/ML</td><td>Chunking, recuperación, re-ranking, compresión de contexto (ver 5.2 más abajo)</td></tr>
+</tbody>
+</table>
+<p>Las tres son necesarias y ninguna sustituye a las otras. Un glosario de negocio impecable (meaning) no ayuda si el prompt satura la ventana con ruido (window). Una ventana de contexto perfectamente diseñada no sirve de nada si nadie ha decidido qué se supone que el sistema debe priorizar cuando dos objetivos entran en conflicto (intent). Y un "intent" bien redactado en un documento no es meaning: sigue necesitando definiciones sólidas debajo para no quedarse en aspiración vacía.</p>
+</div>
+<div class="qa-coda">
+      ↳ <strong>Señal de alarma:</strong> si en una reunión alguien dice "necesitamos añadir contexto a la IA" y nadie pregunta "¿a qué altitud te refieres?", es probable que el proyecto termine resolviendo la altitud equivocada — casi siempre la más fácil de medir (window), no la que realmente estaba bloqueando el resultado (intent).
+    </div>
+</div>
+<div class="callout" style="border-left:5px solid #f59e0b;background:#fffbeb;">
+<strong>⚠️ El error simétrico: "intent-first" como nueva ortodoxia</strong>
+    Una corriente de pensamiento reciente reacciona contra el exceso de "ontología" y "contexto" como palabras de moda proponiendo lo contrario: que lo único que de verdad necesita un agente es <em>intent</em> — bien escrito, dirigido, "hacia dónde apunta la decisión" — y que context/semántica son pasivos, secundarios. El diagnóstico de origen es correcto (intent mal formulado es la causa más común de fracaso en transformación); la conclusión no se sigue. Es el mismo error que el recuadro anterior nombra, con el signo cambiado: declarar ganadora una altitud en vez de diagnosticar cuál falta. Un intent impecable sin meaning (glosario, ontología, definiciones acordadas) es aspiración vacía — el propio argumento intent-first lo admite de pasada y luego lo olvida. Y un intent perfecto que no quepa o se pierda en la window sigue sin llegar al modelo. Las tres altitudes son co-necesarias; no hay "-first" que valga. Lo que sí es aprovechable de esa corriente: su definición operativa de un buen intent —lenguaje natural, markdown, enlaces, legible por humano y máquina— coincide, punto por punto, con la definición de <a href="#s612">DocLang (§6.12)</a> de este manual, con la ventaja de que aquí ya está resuelta la gobernanza documental asociada (§6.12.4) que esa corriente todavía no aborda.
+  </div>
+<div class="callout">
+<strong>💡 Por qué esto importa para la arquitectura</strong>
+    La ventana de contexto (context window) es el límite de cuántos tokens puede "ver" el modelo simultáneamente. Lo que queda fuera de esa ventana no existe para el modelo: ni recuerdos, ni instrucciones anteriores, ni documentos que recuperaste hace tres turnos. Diseñar para este límite —qué pones dentro, qué dejas fuera y en qué orden— es una decisión de arquitectura crítica que muchos equipos descuidan. Esta es la altitud <strong>window</strong> de la caja anterior — la única de las tres que se resuelve puramente con ingeniería.
+  </div>
+<hr class="sep"/>
+<details class="sec-plegada" style="border:1px solid var(--border,#e2e8f0);border-radius:10px;margin:28px 0;padding:0 18px 12px;background:#fffdf5;">
+<summary style="cursor:pointer;padding:14px 0;font-weight:700;color:#92400e;font-size:.95rem;">📕 5.2b Taxonomía completa de mecanismos de atención <span style="font-weight:400;color:var(--muted,#64748b);font-size:.82rem;">— sección avanzada, plegada por defecto · clic para desplegar</span></summary>

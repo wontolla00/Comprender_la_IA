@@ -1,0 +1,20 @@
+<h2 id="s131">13.1 Las cuatro dimensiones de calidad en IA</h2>
+<div class="warning">
+<strong>⚠️ Nota crítica sobre todos los umbrales de este capítulo</strong>
+    Los valores numéricos que aparecen en este capítulo (0.7, 0.80, 0.95…) son <strong>orientativos</strong>.
+    Un umbral de Faithfulness de 0.7 con GPT-4 como juez evaluador no es equivalente a 0.7 con Llama 3 o Claude.
+    El mismo valor puede representar "aceptable" en atención al cliente y "peligroso" en diagnóstico médico.
+    <br/><br/>
+<strong>Antes de fijar cualquier umbral en producción: valida empíricamente en tu dominio, con tu corpus y con tu modelo evaluador específico.</strong>
+    Los valores de este capítulo son puntos de partida para la experimentación, no verdades universales.
+  </div>
+<p>Del Módulo 1 recordarás estas cuatro dimensiones. Aquí las desarrollamos con las métricas y herramientas concretas para medirlas en producción.</p>
+<table>
+<thead><tr><th scope="col">Dimensión</th><th scope="col">Pregunta clave</th><th scope="col">Métrica principal</th><th scope="col">Herramienta</th></tr></thead>
+<tbody>
+<tr><td>Fidelidad</td><td>¿La respuesta se basa en los documentos fuente o inventa?</td><td>Faithfulness (RAGAS)</td><td>RAGAS, DeepEval</td></tr>
+<tr><td>Completitud</td><td>¿La respuesta cubre todos los aspectos relevantes?</td><td>Answer Recall (RAGAS)</td><td>RAGAS, golden dataset manual</td></tr>
+<tr><td>Robustez</td><td>¿El sistema da respuestas equivalentes ante formulaciones diferentes?</td><td>Varianza semántica entre paráfrasis</td><td>Sentence transformers + similitud coseno</td></tr>
+<tr><td>Equidad</td><td>¿La calidad es consistente entre segmentos de usuarios?</td><td>Brecha de calidad entre grupos</td><td>Análisis segmentado sobre golden dataset estratificado</td></tr>
+</tbody>
+</table>

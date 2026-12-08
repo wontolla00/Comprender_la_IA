@@ -1,0 +1,23 @@
+<h2 class="h1">Agentes IA: poder, complejidad y sus límites reales</h2>
+<p class="chapter-subtitle">Qué son los agentes, cuándo usarlos y por qué más agentes no significa mejor sistema.</p>
+<div class="chapter-meta"><span>⏱ 60 minutos</span><span>🎯 Arquitectos, ingenieros, responsables de producto</span><span>📋 Prerrequisito: Caps. 5 y 7</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 10</span><dl><dt>Decisión que habilita:</dt><dd>Justificar cada agente añadido a una cadena con evidencia de que el sistema más simple ya demostró ser insuficiente.</dd><dt>Riesgo si se ignora:</dt><dd>La fiabilidad se degrada multiplicativamente con cada nodo: varios agentes fiables por separado pueden dar un sistema poco fiable en conjunto.</dd><dt>Qué hacer mañana:</dt><dd>Antes de tu próxima propuesta de arquitectura agéntica, estima la fiabilidad acumulada multiplicando la fiabilidad de cada paso.</dd></dl></div>
+<div class="warning">
+<strong>⚠️ Lee este capítulo entero antes de proponer una arquitectura agentica</strong>
+    Si en tu organización se está discutiendo un sistema con dos o más agentes en cadena, la decisión más importante no es qué framework usar ni qué modelo elegir — es entender por qué la fiabilidad se degrada multiplicativamente con cada nodo añadido. Este fenómeno, que el manual llama <strong>entropía acumulada</strong> (sección 10.3), es un riesgo central —y fácil de pasar por alto— en proyectos agénticos en producción. Un pipeline de tres agentes con 95% de fiabilidad individual no produce un sistema con 95% de fiabilidad: produce uno con aproximadamente 86% bajo el supuesto optimista de errores independientes, y peor cuando los errores son correlacionados. La sección 10.3b extiende este análisis a arquitecturas recursivas (Recursive Language Models), donde la degradación es cualitativamente más severa. <strong>Si solo lees dos secciones de este capítulo, que sean 10.3 y 10.3b.</strong>
+</div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Los agentes son la frontera más activa de la IA aplicada en 2025-2026. Son también el área donde los equipos cometen los errores de arquitectura más costosos. Este capítulo te da el marco para aprovechar su potencia sin caer en sus trampas — incluyendo la trampa central, que es asumir que un sistema multi-agente es la respuesta correcta cuando un pipeline más simple lo resolvería con muchísimo menos riesgo.
+  </div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Calcular</strong> — Calcularás la degradación de fiabilidad acumulada en una cadena de 3 agentes usando el modelo de entropía acumulada del Cap. 10.3.</p>
+</div>
+<!-- INFOGRAFÍA INTERACTIVA — IA AGÉNTICA v2 (interactiva, coherente con Cap.10) -->
+<div style="margin:2rem 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card-bg);">
+<div style="background:var(--accent-light);padding:10px 18px;font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--border);">
+      📊 Infografía interactiva — Visión general del capítulo
+    </div>
+<div style="padding:0 20px 20px;">

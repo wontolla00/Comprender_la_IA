@@ -1,0 +1,118 @@
+<h2 id="s71">7.1 Los cinco puntos de fallo en un pipeline RAG</h2>
+<div id="w-fallos-rag" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#450a0a,#7f1d1d,#450a0a);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">🔴 Los cinco puntos de fallo RAG — diagnóstico en producción</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">¿Tu sistema falla? Haz clic en la capa donde el error se origina para ver síntomas y correcciones.</p>
+<div style="display:flex;align-items:center;gap:4px;margin-bottom:18px;flex-wrap:wrap;">
+<div class="fallo-node" data-f="0" onclick="falloShow(0)" style="background:rgba(220,38,38,.8);border:2px solid #f87171;border-radius:8px;padding:8px 12px;text-align:center;cursor:pointer;transition:all .2s;min-width:80px;font-size:.72rem;font-weight:700;">📄<br/>CORPUS</div>
+<div style="color:rgba(255,255,255,.3);font-size:1rem;">→</div>
+<div class="fallo-node" data-f="1" onclick="falloShow(1)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;text-align:center;cursor:pointer;transition:all .2s;min-width:80px;font-size:.72rem;font-weight:700;">✂️<br/>CHUNKING</div>
+<div style="color:rgba(255,255,255,.3);font-size:1rem;">→</div>
+<div class="fallo-node" data-f="2" onclick="falloShow(2)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;text-align:center;cursor:pointer;transition:all .2s;min-width:80px;font-size:.72rem;font-weight:700;">🔍<br/>RETRIEVAL</div>
+<div style="color:rgba(255,255,255,.3);font-size:1rem;">→</div>
+<div class="fallo-node" data-f="3" onclick="falloShow(3)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;text-align:center;cursor:pointer;transition:all .2s;min-width:80px;font-size:.72rem;font-weight:700;">📝<br/>PROMPT</div>
+<div style="color:rgba(255,255,255,.3);font-size:1rem;">→</div>
+<div class="fallo-node" data-f="4" onclick="falloShow(4)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;text-align:center;cursor:pointer;transition:all .2s;min-width:80px;font-size:.72rem;font-weight:700;">🤖<br/>GENERACIÓN</div>
+</div>
+<div id="fallo-panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div class="fallo-content" id="fallo-f0">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#f87171;font-weight:700;margin-bottom:6px;">📄 Fallo 1 — Corpus</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:6px 9px;"><strong>Síntomas:</strong> Respuestas correctas para documentos anteriores, incorrectas para los recientes</div>
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:6px 9px;"><strong>Causa raíz:</strong> corpus desactualizado, documentos corruptos, PDFs escaneados sin OCR</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Audita la fecha de última actualización de cada fuente</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide el porcentaje de documentos legibles vs. ininteligibles para el modelo</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Implementa validación de calidad en el pipeline de ingesta</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Pipeline de ingesta con validación automática: longitud mínima del documento, score de legibilidad, detección de duplicados, y fecha de modificación como metadato obligatorio para invalidación.</p>
+</div>
+</div>
+</div>
+<div class="fallo-content" id="fallo-f1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#fb923c;font-weight:700;margin-bottom:6px;">✂️ Fallo 2 — Chunking</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(249,115,22,.2);border-radius:5px;padding:6px 9px;"><strong>Síntomas:</strong> Fragmentos recuperados sin contexto suficiente, respuestas correctas pero incompletas</div>
+<div style="background:rgba(249,115,22,.2);border-radius:5px;padding:6px 9px;"><strong>Causa raíz:</strong> chunks demasiado pequeños (contexto insuficiente) o demasiado grandes (ruido dilutivo)</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Inspecciona manualmente 20 fragmentos recuperados para queries problemáticas</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Context Recall: ¿el fragmento contiene la información necesaria para responder?</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Prueba overlapping entre chunks (stride)</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Chunking semántico o jerárquico (padre→hijo) para preservar contexto estructural. Añadir metadata del documento al chunk (título, sección, página). Chunk overlap de 10-15% para queries que cruzan límites de chunk.</p>
+</div>
+</div>
+</div>
+<div class="fallo-content" id="fallo-f2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#a78bfa;font-weight:700;margin-bottom:6px;">🔍 Fallo 3 — Retrieval</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(124,58,237,.2);border-radius:5px;padding:6px 9px;"><strong>Síntomas:</strong> Los fragmentos correctos existen pero no se recuperan. Bajo Recall@k.</div>
+<div style="background:rgba(124,58,237,.2);border-radius:5px;padding:6px 9px;"><strong>Causa raíz:</strong> mismatch léxico (BM25), espacio vectorial inadecuado, threshold de similitud mal calibrado</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Recall@5 y MRR en el golden dataset</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Prueba búsqueda híbrida (BM25 + vectorial) si el retrieval semántico solo es insuficiente</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Analiza queries con Recall@5=0: ¿el fragmento correcto está en el índice?</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Búsqueda híbrida BM25+vectorial con re-ranking. Query expansion para queries cortas. HyDE (Hypothetical Document Embeddings) para queries donde el gap semántico entre pregunta y documento es grande.</p>
+</div>
+</div>
+</div>
+<div class="fallo-content" id="fallo-f3" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#22d3ee;font-weight:700;margin-bottom:6px;">📝 Fallo 4 — Prompt</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(14,116,144,.2);border-radius:5px;padding:6px 9px;"><strong>Síntomas:</strong> Los fragmentos correctos se recuperan pero la respuesta es incorrecta o incompleta</div>
+<div style="background:rgba(14,116,144,.2);border-radius:5px;padding:6px 9px;"><strong>Causa raíz:</strong> instrucciones ambiguas, formato de contexto confuso, sin instrucción de grounding</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Context Precision: ¿el modelo usa el contexto correcto o ignora fragmentos relevantes?</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Prueba few-shot con ejemplos de cómo usar el contexto correctamente</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Instrucción explícita de grounding: "Responde SOLO con información del contexto. Si no está en el contexto, di que no lo sabes." Formato estructurado del contexto con separadores claros. Chain-of-thought para queries complejas.</p>
+</div>
+</div>
+</div>
+<div class="fallo-content" id="fallo-f4" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:6px;">🤖 Fallo 5 — Generación</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(16,185,129,.2);border-radius:5px;padding:6px 9px;"><strong>Síntomas:</strong> Respuesta fluida y plausible pero factualmente incorrecta. Grounding falso.</div>
+<div style="background:rgba(16,185,129,.2);border-radius:5px;padding:6px 9px;"><strong>Causa raíz:</strong> modelo alucina más allá del contexto, temperatura alta, sin verificación post-output</div>
+</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
+<div style="display:flex;flex-direction:column;gap:5px;">
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Faithfulness: ¿el claim en el output está respaldado por el contexto recuperado?</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Clustering de consistencia: ¿el modelo da la misma respuesta a la misma pregunta reformulada?</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Temperatura más baja para dominios de hechos verificables. Filtro post-output con NLI (Natural Language Inference) para detectar contradicciones con el contexto. Citar fuentes con número de fragmento para permitir verificación humana.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

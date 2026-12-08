@@ -1,0 +1,49 @@
+
+<p>La búsqueda vectorial estándar trata cada fragmento de forma independiente. Pero algunos tipos de conocimiento son inherentemente relacionales: "¿qué departamentos dependen del sistema X?" o "¿qué proveedores trabajan con el cliente Y?" requieren navegar relaciones, no encontrar fragmentos similares.</p>
+<p><span class="gt">GraphRAG<span class="tt">Arquitectura que combina un grafo de conocimiento con búsqueda vectorial. Permite recuperar información respetando la estructura relacional del conocimiento (jerarquías, dependencias, causalidades).</span></span> complementa la búsqueda vectorial con un grafo de conocimiento que preserva esas relaciones. No es un reemplazo: es un complemento para casos donde la estructura relacional es esencial para la respuesta correcta.</p>
+<table>
+<thead><tr><th scope="col">Tipo de pregunta</th><th scope="col">Mejor enfoque</th></tr></thead>
+<tbody>
+<tr><td>"¿Qué dice el manual sobre mantenimiento preventivo?"</td><td>Búsqueda vectorial</td></tr>
+<tr><td>"¿Cuándo fue el último mantenimiento del equipo A-23?"</td><td>Text-to-SQL sobre BD operacional</td></tr>
+<tr><td>"¿Qué equipos dependen del componente C-7 que está en reparación?"</td><td>GraphRAG (relaciones de dependencia)</td></tr>
+<tr><td>"Encuentra todas las facturas del proveedor X del Q3"</td><td>BM25 + filtros de metadatos</td></tr>
+</tbody>
+</table>
+<h3>Pipeline operativo de GraphRAG<span class="version-badge">2025-11</span></h3>
+<p>Construir GraphRAG tiene cuatro pasos bien diferenciados. Cada uno tiene un coste y un punto de fallo propio:</p>
+<table>
+<thead><tr><th scope="col">Paso</th><th scope="col">Qué ocurre</th><th scope="col">Herramienta recomendada</th><th scope="col">Coste orientativo</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Extracción de entidades y relaciones</strong></td><td>Un LLM lee cada chunk e identifica entidades (personas, sistemas, productos) y relaciones entre ellas (depende_de, pertenece_a, provee_a)</td><td>Microsoft GraphRAG SDK, LLMGraphTransformer (LangChain)</td><td>0.8–5 USD / 1K páginas según modelo. El mayor coste del pipeline.</td></tr>
+<tr><td><strong>2. Construcción del grafo</strong></td><td>Las entidades y relaciones se almacenan en un grafo de conocimiento</td><td>Neo4j, KuzuDB (embebible, sin servidor), NetworkX (prototipos)</td><td>Infraestructura: bajo si KuzuDB embebido; medio si Neo4j gestionado</td></tr>
+<tr><td><strong>3. Community detection</strong></td><td>Se detectan comunidades temáticas en el grafo para responder preguntas globales ("¿de qué trata este corpus?")</td><td>Leiden algorithm (incluido en MS GraphRAG)</td><td>CPU local, sin coste adicional</td></tr>
+<tr><td><strong>4. Query híbrida</strong></td><td>Las queries se enrutan entre búsqueda vectorial (preguntas locales) y traversal del grafo (preguntas relacionales)</td><td>LlamaIndex PropertyGraphIndex, MS GraphRAG query engine</td><td>+150-400 ms de latencia vs. vectorial puro</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ Cuándo NO usar GraphRAG</strong>
+    GraphRAG tiene un coste de construcción alto (extracción de entidades en todo el corpus) y un overhead de mantenimiento real (el grafo se desactualiza si el corpus cambia frecuentemente). No lo uses cuando: (1) las preguntas son mayoritariamente factuales directas, no relacionales; (2) el corpus cambia diariamente; (3) el presupuesto de indexación inicial es limitado; (4) el equipo no tiene experiencia con grafos de conocimiento. En esos casos, RAG vectorial con buenos metadatos resuelve el 90% de los casos de uso a una fracción del coste.
+  </div>
+<div class="callout">
+<strong>💡 Cuándo SÍ merece el coste de GraphRAG</strong>
+    Los tres casos donde GraphRAG supera claramente al vectorial puro: (1) preguntas multi-hop que requieren conectar información de múltiples documentos ("¿qué proveedores de la empresa X están relacionados con el proyecto Y que usa la tecnología Z?"); (2) análisis de impacto en sistemas con dependencias explícitas; (3) corpus legal o de compliance donde las referencias cruzadas entre artículos, leyes y casos son constitutivas del análisis. Si tu caso de uso cae aquí, el coste de extracción se amortiza desde la primera semana en producción.
+
+  <!-- ═══ BLOQUE INTERACTIVO: Mecánica RAG ═══ -->
+<div class="callout" style="background:none;border-left:4px solid #6366f1;padding:0 0 0 18px;margin:28px 0 0 0;">
+<strong style="color:#6366f1;font-size:1rem;">🔬 Laboratorio visual · Cómo funciona la mecánica RAG+Grafo</strong>
+</div>
+<p style="margin:10px 0 14px;font-size:0.95rem;line-height:1.7;color:#374151;">
+    El diagrama interactivo siguiente desglosa los cinco mecanismos que intervienen
+    en cada consulta de un sistema RAG con expansión por grafo. Navega las pestañas
+    en orden: cada paso recibe el output del anterior. Los paneles <em>Embedding</em>
+    y <em>FAISS + BM25</em> muestran por qué se necesitan dos búsquedas en
+    paralelo; <em>CrossEncoder</em> explica el cálculo del <code>drift_score</code> y
+    su relación con el Protocolo T6; <em>Grafo ESCO</em> ilustra cómo
+    Neo4j navega la jerarquía <code>BROADER_THAN</code> para encontrar evidencias
+    que el embedding habría perdido por diferencias de idioma o terminología; y
+    <em>Pipeline completo</em> muestra el encadenamiento final hasta el
+    scoring Mistral.
+    <br/><span style="font-size:0.85rem;color:#6b7280;">💡 Haz clic en cualquier pestaña para explorar cada capa de forma independiente.</span>
+</p>
+<div id="rag-mec-es" style="border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:28px;font-family:'Space Mono',monospace;">

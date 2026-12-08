@@ -1,0 +1,32 @@
+<h2 class="h1" id="tabla-equivalencias" style="font-size:1.3rem;">Tabla de equivalencias: conceptos del autor ↔ terminología estándar</h2>
+<p class="chapter-subtitle">Para contrastar este manual con papers, documentación de proveedores u otras fuentes. Los conceptos marcados ★ en el cuerpo del texto son propuestas pedagógicas del autor, no terminología establecida del sector.</p>
+</div>
+<div style="overflow-x:auto">
+<div id="eq-buscador-box" style="margin:14px 0 10px;">
+<input autocomplete="off" id="eq-buscador" placeholder="🔍 Filtrar equivalencias… (concepto del autor o término estándar)" style="width:100%;box-sizing:border-box;padding:9px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-size:.9rem;background:var(--bg,#fff);color:inherit;" type="search"/>
+<div id="eq-buscador-n" style="font-size:.75rem;color:var(--muted,#64748b);margin-top:4px;"></div>
+</div>
+<table class="term-equiv-table" id="tabla-equiv-main">
+<thead><tr><th scope="col">Concepto del autor (★)</th><th scope="col">Equivalente o término relacionado en el sector</th><th scope="col">Dónde se define</th></tr></thead>
+<tbody>
+<tr><td>Entropía acumulada</td><td>Cascading generation error / drift en sesiones largas y sistemas agénticos</td><td><a href="#cap10">Cap. 10.3</a> (aplicado a sesiones en 5.5e)</td></tr>
+<tr><td>Puerta de promoción</td><td>Staged deployment gate / promotion gate en pipelines de memoria y despliegue</td><td><a href="#cap6">Cap. 6.13.4</a></td></tr>
+<tr><td>Patrón sándwich</td><td>LLM-as-NLU + capa de ejecución determinista (patrón arquitectónico, sin nombre estándar único)</td><td><a href="#cap9">Cap. 9.10.3</a></td></tr>
+<tr><td>Doble vía de promoción</td><td>Human-in-the-loop gate + validación automática en paralelo</td><td><a href="#cap4">Cap. 4.6</a></td></tr>
+<tr><td>Silence rate</td><td>Abstention rate / refusal rate en literatura de evaluación de LLMs</td><td><a href="#cap13">Cap. 13.9</a></td></tr>
+<tr><td>Golden dataset (uso específico del manual)</td><td>Coincide en gran medida con el uso estándar del sector (evaluation set curado); el manual añade disciplina de mantenimiento y versionado</td><td><a href="#cap13">Cap. 13.2</a></td></tr>
+<tr><td>Grey alignment</td><td>Sin equivalente estándar único; términos relacionados: <em>alignment tax</em>, sesgo de complacencia (sycophancy bias), regresión hacia la media en RLHF. (No confundir con "fricción cognitiva intencional", una mitigación distinta descrita en el mismo capítulo.)</td><td><a href="#cap20">Cap. 20</a></td></tr>
+<tr><td>Deriva de identidad</td><td>Sin equivalente estándar único con esta definición exacta; términos relacionados en literatura de agentes: <em>identity drift</em>, <em>persona drift</em>, <em>context-induced role drift</em>. Basado en un único caso documentado, no en literatura revisada por pares.</td><td><a href="#ca-deriva-identidad">Cap. 4.3</a></td></tr>
+<tr><td>DecisionRecord</td><td>«Governance evidence» / «Enforcement Tracking» en plataformas de proveedor (p. ej. IBM watsonx.governance, 2026); en observabilidad general, <em>audit trail</em> o <em>structured decision log</em>. Ningún término del sector distingue todavía, dentro de la evidencia capturada, el nivel de fuerza probatoria E0–E4 que este manual sí separa — ver caso aplicado en <a href="#s13147">§13.14.7</a>.</td><td><a href="#s12-decision-record">Cap. 12</a> (escala E0–E4 en <a href="#cap13">Cap. 13</a>)</td></tr>
+</tbody>
+</table>
+</div>
+<!-- fin glosario -->
+<!-- ═══ PIE ═══ -->
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     APÉNDICE R — Referencia rápida para equipos senior
+     Insertar antes del Apéndice C (bibliografía)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<hr class="sep"/>
+<div class="chapter-header" id="apendice-r" style="background:linear-gradient(135deg,#1e1b4b,#312e81,#1e3a5f);">
+<div class="chapter-tag">Apéndice R · Referencia senior</div>

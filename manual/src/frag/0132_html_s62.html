@@ -1,0 +1,45 @@
+<h2 id="s62">6.2 La búsqueda híbrida: BM25 + vectorial</h2>
+<p id="mthilo6">El equipo de Meridian (Cap. 1) descubrió este punto ciego a las pocas semanas de lanzar su buscador interno para técnicos de campo (400-500 consultas/día sobre ~35.000 chunks de documentación técnica): la búsqueda semántica pura resolvía bien las preguntas conceptuales ("¿cómo aislar un tramo de media tensión?"), pero fallaba sistemáticamente cuando la consulta contenía un código de equipo exacto o la referencia precisa de una norma técnica — el embedding no distingue entre dos códigos de transformador que solo difieren en un sufijo, igual que no distingue sub-apartados del mismo artículo legal. La solución no fue mejorar el modelo de embedding: fue añadir BM25 y fusionar ambos rankings. Es la arquitectura de esta sección.</p>
+<div id="w-hibrida" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#052e16,#14532d,#052e16);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="position:absolute;bottom:0;right:0;width:180px;height:180px;background:radial-gradient(circle,rgba(34,197,94,.1),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">⚡ Búsqueda híbrida — BM25 léxica vs. Vectorial semántica</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">Cada query tiene un perfil distinto. Selecciona un ejemplo para ver qué motor lo resuelve mejor y por qué.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;">
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="font-size:.82rem;font-weight:700;color:#86efac;margin-bottom:10px;">🔵 BM25 — Léxica (TF-IDF mejorado)</div>
+<p style="font-size:.76rem;color:rgba(255,255,255,.75);line-height:1.6;margin-bottom:8px;">Busca coincidencia exacta de términos. Puntúa por frecuencia del término en el documento (TF) e infrecuencia en el corpus (IDF). Determinista, sin GPU, muy rápido.</p>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:.74rem;">
+<div style="background:rgba(34,197,94,.15);border-radius:4px;padding:5px 9px;color:#86efac;"><strong>✓ Gana con:</strong> términos técnicos exactos, números, códigos, siglas, nombres propios poco frecuentes, queries donde la palabra exacta importa.</div>
+<div style="background:rgba(220,38,38,.1);border-radius:4px;padding:5px 9px;color:#fca5a5;"><strong>✗ Pierde con:</strong> sinónimos, paráfrasis, preguntas conceptuales, lenguaje natural sin coincidencia léxica.</div>
+</div>
+</div>
+<div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
+<div style="font-size:.82rem;font-weight:700;color:#60a5fa;margin-bottom:10px;">🔴 Vectorial — Semántica (embedding)</div>
+<p style="font-size:.76rem;color:rgba(255,255,255,.75);line-height:1.6;margin-bottom:8px;">Convierte query y documentos a vectores y busca por similitud coseno. Captura semántica: "coche" y "automóvil" son similares aunque no compartan términos.</p>
+<div style="display:flex;flex-direction:column;gap:4px;font-size:.74rem;">
+<div style="background:rgba(37,99,235,.15);border-radius:4px;padding:5px 9px;color:#93c5fd;"><strong>✓ Gana con:</strong> sinónimos, preguntas conceptuales, queries en lenguaje natural, búsqueda cross-lingual, intención semántica.</div>
+<div style="background:rgba(220,38,38,.1);border-radius:4px;padding:5px 9px;color:#fca5a5;"><strong>✗ Pierde con:</strong> términos raros, códigos exactos, números específicos, siglas no vistas en preentrenamiento.</div>
+</div>
+</div>
+</div>
+<div style="margin-bottom:14px;">
+<div style="font-size:.8rem;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:8px;">🔍 Prueba con ejemplos de queries:</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button class="hib-btn" data-h="0" onclick="hibShow(0)" style="background:rgba(34,197,94,.2);border:1px solid rgba(34,197,94,.4);color:#86efac;padding:6px 12px;border-radius:6px;font-size:.74rem;cursor:pointer;transition:all .2s;">Art. 6(2)(b) AI Act</button>
+<button class="hib-btn" data-h="1" onclick="hibShow(1)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 12px;border-radius:6px;font-size:.74rem;cursor:pointer;transition:all .2s;">¿Cómo saber si un sistema es de alto riesgo?</button>
+<button class="hib-btn" data-h="2" onclick="hibShow(2)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 12px;border-radius:6px;font-size:.74rem;cursor:pointer;transition:all .2s;">BERT-family domain adaptation</button>
+<button class="hib-btn" data-h="3" onclick="hibShow(3)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 12px;border-radius:6px;font-size:.74rem;cursor:pointer;transition:all .2s;">¿Qué requisitos hay para los proveedores de IA?</button>
+<button class="hib-btn" data-h="4" onclick="hibShow(4)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 12px;border-radius:6px;font-size:.74rem;cursor:pointer;transition:all .2s;">error 429 rate limit exceeded</button>
+<button class="hib-btn" data-h="5" onclick="hibShow(5)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:6px 12px;border-radius:6px;font-size:.74rem;cursor:pointer;transition:all .2s;">¿Cómo manejar errores de la API?</button>
+</div>
+</div>
+<div id="hib-panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:16px 18px;color:rgba(255,255,255,.88);">
+<div style="color:rgba(255,255,255,.4);font-size:.8rem;font-style:italic;">Selecciona una query para ver el análisis comparativo.</div>
+</div>
+<div style="margin-top:14px;background:rgba(255,255,255,.06);border-radius:8px;padding:12px 14px;font-size:.76rem;">
+<div style="font-weight:700;color:#fbbf24;margin-bottom:6px;">⚙ Fusión de resultados: Reciprocal Rank Fusion (RRF)</div>
+<p style="color:rgba(255,255,255,.75);line-height:1.6;margin:0;">BM25 y vectorial devuelven listas de ranking independientes. RRF las combina asignando a cada documento una puntuación inversamente proporcional a su posición en cada lista: <code style="background:rgba(0,0,0,.3);padding:1px 4px;border-radius:3px;font-size:.72rem;">score = Σ 1/(k + rank_i)</code> donde k=60 es una constante de suavizado. Documentos bien posicionados en ambas listas puntúan alto; los buenos en una sola también se incluyen.</p>
+</div>
+</div>
+</div>

@@ -1,0 +1,45 @@
+<h2>14.x El dashboard de compliance operacional</h2>
+<p>El cumplimiento normativo formal (AI Act, RGPD) requiere documentación legal y procesos de auditoría periódica. El dashboard de compliance operacional es algo distinto y complementario: es el sistema de alerta temprana cotidiano que un equipo técnico puede monitorizar sin un abogado en el loop, y que nutre la documentación formal cuando llega el momento de la auditoría.</p>
+<p>La distinción clave: el cumplimiento formal es binario (cumples o no cumples). El dashboard operacional es continuo y proporciona la señal de qué áreas merecen atención antes de que se conviertan en incumplimientos.</p>
+<h3>Los cinco indicadores del dashboard operacional</h3>
+<table>
+<thead>
+<tr><th scope="col">Indicador</th><th scope="col">Qué mide</th><th scope="col">Umbral de acción</th><th scope="col">Acción</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tasa de PII</strong></td>
+<td>% de interacciones con datos personales identificativos detectados</td>
+<td>&gt;15% o riesgo ALTO en cualquier interacción</td>
+<td>Revisar flujos que generan esas consultas. Activar anonimización pre-API si no está activa.</td>
+</tr>
+<tr>
+<td><strong>Score de proxies discriminatorios</strong></td>
+<td>Detección de variables proxy para atributos protegidos (género, origen, religión) en prompts de RRHH o crédito</td>
+<td>Cualquier detección en sistemas de Nivel 3</td>
+<td>Escalado inmediato al equipo legal. Verificar base legal del tratamiento.</td>
+</tr>
+<tr>
+<td><strong>Tasa de drift elevado</strong></td>
+<td>% de respuestas con deriva semántica alta respecto al corpus</td>
+<td>&gt;25%</td>
+<td>Revisar si el corpus se ha desactualizado. Evaluar calidad del retrieval.</td>
+</tr>
+<tr>
+<td><strong>Alertas de consistencia</strong></td>
+<td>Clústers con outliers detectados por el sistema de clustering semántico</td>
+<td>Cualquier alucinación factual confirmada por NLI</td>
+<td>Revisión humana de la respuesta outlier. Añadir caso al golden dataset.</td>
+</tr>
+<tr>
+<td><strong>Tasa de reformulación</strong></td>
+<td>Proporción de turnos donde el usuario reformuló la misma pregunta dentro de la misma sesión</td>
+<td>&gt;20%</td>
+<td>Investigar qué tipos de preguntas generan reformulación. Revisar retrieval o prompt.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La diferencia entre score de compliance y cumplimiento legal</strong>
+    Un score de compliance operacional de "Riesgo Bajo" no significa que el sistema cumpla el AI Act — significa que los indicadores monitorizados automáticamente no muestran señales de alarma. El cumplimiento legal requiere revisión humana, documentación y en muchos casos certificación de terceros. El dashboard operacional es la capa de detección temprana que hace esa revisión humana más eficiente: cuando llega el auditor, ya tienes los datos organizados.
+  </div>

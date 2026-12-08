@@ -1,0 +1,13 @@
+<h2 id="s103b" data-nivel="profundidad">10.3b Recursive Language Models: cuando el modelo se llama a sí mismo</h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Los <span class="gt">Recursive Language Models (RLM)<span class="tt">Patrón arquitectural donde un LLM descompone una tarea en subtareas delegadas jerárquicamente, produciendo un árbol de llamadas. No es una familia de modelos: cualquier LLM puede usarse en una arquitectura recursiva.</span></span> son una familia de arquitecturas donde un LLM descompone una tarea compleja en subtareas y delega cada una —a sí mismo u a otros modelos— de forma jerárquica y anidada. Entender cómo funcionan es esencial porque amplifican el problema de entropía acumulada de la sección anterior de formas que los pipelines lineales no producen.
+  </div>
+<div class="warning">
+<strong>⚡ Nota terminológica</strong>
+    "Recursive Language Model" no es una denominación de producto ni un estándar del sector: es un término arquitectural que describe un <em>patrón</em> de uso, no una familia de modelos específica. Cualquier LLM —GPT-4o, Claude, Llama— puede usarse en una arquitectura recursiva. Lo que es recursivo es el sistema, no el modelo.
+  </div>
+<h3>Qué es la recursividad en este contexto</h3>
+<p>En programación clásica, una función es recursiva cuando se llama a sí misma. En arquitecturas de IA, un sistema es recursivo cuando un LLM genera un plan de subtareas y cada subtarea es resuelta por una nueva llamada al mismo (u otro) LLM, que puede a su vez generar sus propias subtareas. El resultado es un árbol de llamadas en lugar de una cadena lineal.</p>
+<p>La diferencia estructural respecto a un pipeline multi-agente lineal es crítica:</p>
+<section id="arb10" aria-label="Figura interactiva: lineal vs recursivo, error y coste">

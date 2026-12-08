@@ -1,0 +1,42 @@
+
+<div class="tsr68q-widget" id="tsr68q-root">
+<div class="tsr68q-inner">
+<div class="tsr68q-controls">
+<div class="tsr68q-group">
+<span class="tsr68q-glabel">Explorar</span>
+<nav class="tsr68q-tabs" id="tsr68q-tabs">
+<button type="button" data-d="0" class="tsr68q-active">0D · escalar</button>
+<button type="button" data-d="1">1D · vector</button>
+<button type="button" data-d="2">2D · matriz</button>
+<button type="button" data-d="3">3D · tensor</button>
+<button type="button" data-d="4">4D · lote</button>
+</nav>
+</div>
+<div class="tsr68q-group">
+<span class="tsr68q-glabel">Comprender</span>
+<button type="button" id="tsr68q-addAxis" class="tsr68q-addaxis">Añadir un eje</button>
+</div>
+</div>
+<main class="tsr68q-main">
+<section id="tsr68q-stage" class="tsr68q-card tsr68q-stage"></section>
+<aside class="tsr68q-card tsr68q-info">
+<div class="tsr68q-k">Forma (shape)</div>
+<div class="tsr68q-v tsr68q-mono" id="tsr68q-shape">()</div>
+<div class="tsr68q-chips"><span class="tsr68q-chip" id="tsr68q-ndim">ndim = 0</span><span class="tsr68q-chip" id="tsr68q-elems">1 elemento</span></div>
+<p id="tsr68q-desc"></p>
+<p class="tsr68q-extra" id="tsr68q-extra"></p>
+<div class="tsr68q-k" style="margin-top:14px">Inspector</div>
+<div class="tsr68q-readout" id="tsr68q-readout">Pasa el cursor por una celda…</div>
+<div class="tsr68q-btns">
+<button type="button" id="tsr68q-regen">Regenerar valores</button>
+<button type="button" id="tsr68q-spin" class="tsr68q-ghost">Pausar giro</button>
+</div>
+<details class="tsr68q-rigor">
+<summary>Nota sobre la palabra "tensor"</summary>
+<p>En ML/IA usamos "tensor" para referirnos a <b>arrays multidimensionales de valores</b>. Matemáticamente, <em>tensor</em> tiene un significado bastante más rico (objetos definidos por cómo se transforman al cambiar de base). Para este manual basta la intuición práctica: un contenedor de números con N dimensiones.</p>
+</details>
+</aside>
+</main>
+<div class="tsr68q-footer">La idea clave: al añadir dimensiones no cambia <b>qué</b> es un tensor, solo cuántos índices necesitas para llegar a cada número.<br>En las vistas 3D/4D puedes arrastrar para girar las capas.</div>
+</div>
+</div>

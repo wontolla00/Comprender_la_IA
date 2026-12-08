@@ -1,0 +1,59 @@
+<h2 id="s86">8.6 Automatización de pruebas de prompt en CI/CD<span class="version-badge">2025-11</span></h2>
+<p>Los prompts son código. Un cambio de prompt sin pruebas automáticas es un cambio sin revisión. Integra la evaluación de prompts en tu pipeline de CI/CD:</p>
+<pre># evaluate_prompt.py — script de evaluación para CI/CD
+import json, sys, argparse
+import dspy
+from dspy.evaluate import Evaluate
+
+def cargar_golden_dataset(path):
+    with open(path) as f:
+        data = json.load(f)
+    return [dspy.Example(**ex).with_inputs("contexto", "pregunta") for ex in data]
+
+def metric_exactitud(example, prediction, trace=None):
+    return example.respuesta.strip().lower() == prediction.respuesta.strip().lower()
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--golden-dataset", required=True)
+    parser.add_argument("--prompt-path", required=True)
+    parser.add_argument("--min-exactitud", type=float, default=0.85)
+    args = parser.parse_args()
+
+    lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=200)
+    dspy.settings.configure(lm=lm)
+
+    dataset = cargar_golden_dataset(args.golden_dataset)
+    modelo = RAGModule()
+    modelo.load(args.prompt_path)
+
+    evaluador = Evaluate(devset=dataset, metric=metric_exactitud, num_threads=4)
+    score = evaluador(modelo)
+
+    print(f"Exactitud: {score:.1%} (mínimo requerido: {args.min_exactitud:.1%})")
+    if score &lt; args.min_exactitud:
+        print("❌ El prompt no supera el umbral mínimo. PR rechazado.")
+        sys.exit(1)
+    print("✅ Prompt validado. Listo para producción.")
+
+if __name__ == "__main__":
+    main()</pre>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># .github/workflows/prompt_tests.yml
+name: Prompt Validation
+on: [pull_request]
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias
+        run: pip install dspy-ai ragas sentence-transformers datasets
+      - name: Evaluar prompt contra golden dataset
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python evaluate_prompt.py             --golden-dataset tests/golden_prompts.json             --prompt-path prompts/rag_v2.json             --min-exactitud 0.85</pre>
+<div class="callout">
+<strong>💡 Regla de oro: canary deployments de prompts</strong>
+    Antes de desplegar un nuevo prompt al 100% del tráfico, despliégalo al 1–5% durante 24 horas y mide faithfulness, latencia y feedback de usuarios. Si las métricas no empeoran, aumenta el porcentaje gradualmente. El mismo principio que usas para desplegar código nuevo.
+  </div>

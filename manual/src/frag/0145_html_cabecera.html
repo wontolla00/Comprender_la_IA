@@ -1,0 +1,17 @@
+
+</div>
+<!-- ═══ FIN DIAGRAMA: MMR ═══ -->
+<h3>Cuándo MMR importa — y cuándo no</h3>
+<table>
+<thead><tr><th scope="col">Situación</th><th scope="col">¿MMR aporta?</th><th scope="col">Por qué</th></tr></thead>
+<tbody>
+<tr><td>Corpus con muchos documentos casi idénticos (KB empresarial con versiones de políticas, FAQs duplicadas)</td><td>✅ Sí, imprescindible</td><td>Sin MMR, el top-K estará dominado por copias del mismo documento</td></tr>
+<tr><td>Preguntas exploratorias ("¿cuáles son los riesgos de X?")</td><td>✅ Sí</td><td>La respuesta ideal requiere múltiples perspectivas; MMR las garantiza</td></tr>
+<tr><td>Preguntas factuales exactas ("¿cuál es el plazo del artículo 17?")</td><td>⚠️ Opcional</td><td>La respuesta correcta es única; diversidad puede añadir ruido</td></tr>
+<tr><td>Corpus pequeño y bien curado (&lt;5K docs) sin redundancia</td><td>❌ No necesario</td><td>La redundancia no existe; el overhead no se justifica</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ El error clásico con MMR</strong>
+    Activar MMR sin ajustar el pool de candidatos inicial. Si recuperas solo 5 documentos y luego aplicas MMR, el resultado es casi igual al retrieval estándar — no hay suficientes candidatos para seleccionar. MMR necesita un pool amplio (mínimo 3-4× el top-K final) para que la selección por diversidad tenga efecto real. Recupera 20-50, filtra a 5-10 con MMR.
+  </div>

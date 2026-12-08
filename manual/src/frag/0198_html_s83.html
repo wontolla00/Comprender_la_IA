@@ -1,0 +1,12 @@
+<h2 id="s83">8.3 Errores sistemáticos de prompting</h2>
+<table>
+<thead><tr><th scope="col">Error</th><th scope="col">Qué ocurre</th><th scope="col">Corrección</th></tr></thead>
+<tbody>
+<tr><td>Instrucción negativa sola</td><td>"No uses lenguaje técnico" → el modelo sabe qué evitar pero no qué hacer</td><td>Añade la alternativa: "Usa lenguaje accesible para alguien sin formación técnica"</td></tr>
+<tr><td>Prompt ambiguo</td><td>"Resume esto" → ¿en cuántas palabras? ¿para qué audiencia? ¿con qué foco?</td><td>Especifica: "Resume en máximo 3 párrafos para un director de negocio sin contexto técnico, enfocando en el impacto económico"</td></tr>
+<tr><td>Más instrucciones ≠ mejor</td><td>20 instrucciones contradictorias diluyen las importantes</td><td>Máximo 5-7 instrucciones claras. Prioriza explícitamente si hay conflicto posible.</td></tr>
+<tr><td>No incluir ejemplos</td><td>La descripción abstracta del tono que quieres no se transfiere bien</td><td>Un ejemplo del output deseado vale más que un párrafo de descripción</td></tr>
+<tr><td>Prompt no versionado</td><td>El equipo modifica el prompt sin registro; los cambios de calidad son inexplicables</td><td>Trata el prompt como código: versiona, documenta cambios, mide impacto antes de cambiar en producción</td></tr>
+<tr><td>Instrucciones contradictorias</td><td>"Responde en una sola frase. Cubre todos los aspectos." → el modelo elige impredeciblemente</td><td>Elimina la contradicción: "Responde en el menor número de frases posible sin omitir información esencial"</td></tr>
+</tbody>
+</table>

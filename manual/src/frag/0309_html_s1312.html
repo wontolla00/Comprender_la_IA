@@ -1,0 +1,122 @@
+<h2 id="s1312" data-nivel="profundidad">13.12 El problema del ground truth: epistemología de la referencia <span class="badge-propuesta">★ Propuesta del autor</span></h2>
+<div class="aviso-propuesta"><strong>Marco propio de este manual, no terminología del sector.</strong> Esta sección propone un concepto que no tiene adopción externa ni literatura de referencia. Es útil como herramienta de pensamiento aquí dentro; no la cites como estándar en una licitación, una auditoría o una entrevista sin traducirla antes al término equivalente.<span class="ap-que">Antes de usarla fuera: comprueba en el Índice de conceptos del autor cuál es su equivalencia estándar.</span></div>
+<div class="callout">
+<strong>🧵 Por qué esta sección existe en un manual técnico</strong>
+    «Ground truth» es el término más usado y menos cuestionado de la evaluación de IA. Esta sección lo cuestiona — no para complicar, sino para que puedas construir datasets de calibración que aguanten una auditoría técnica, y para que entiendas por qué los porcentajes de precisión sin respaldo metodológico son indefendibles ante cualquier revisor serio.
+  </div>
+<h3 id="s13121">13.12.1 Origen y trampa del nombre</h3>
+<p>El término viene de la teledetección y la cartografía militar: cuando un satélite fotografía un terreno, la <em>verdad del suelo</em> era literalmente eso — alguien iba físicamente al lugar a verificar que lo que la imagen clasificaba como bosque era bosque. El ML heredó la metáfora.</p>
+<p>El problema es que en teledetección, el suelo existe antes que el satélite. En NLP, casi nunca: alguien tiene que <strong>decidir</strong> cuál es la respuesta correcta a «resume las obligaciones del EU AI Act», y esa decisión es un juicio humano con todo lo que ello implica — criterio, cansancio, sesgo, desacuerdo. La traducción francesa <em>vérité fondamentale</em> lo hace peor: no hay nada fundamental en ella. Es verdad <strong>convencional</strong>, estabilizada por procedimiento y acuerdo.</p>
+<div class="concepto-autor">
+<div class="concepto-badge">★ Concepto del autor</div>
+<p><strong>Ground truth como consenso congelado.</strong> Un dataset de evaluación no es una colección de verdades; es un conjunto de juicios humanos estabilizados por procedimiento, documentados y disputables. Funciona no porque sea Verdad sino porque es compartido, inspeccionable y tiene fecha. El ground truth caduca — los textos legales cambian, la terminología evoluciona — y su autoridad depende de la transparencia del procedimiento que lo generó, no de la certeza de su contenido.</p>
+</div>
+<h3 id="s13122">13.12.2 Las tres funciones del ground truth</h3>
+<table>
+<thead>
+<tr><th scope="col">Función</th><th scope="col">Descripción</th><th scope="col">Implicación para el diseño</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entrenamiento supervisado</strong></td>
+<td>Etiquetas de las que el modelo aprende.</td>
+<td>El error en las etiquetas se propaga al modelo. La limpieza del ground truth de entrenamiento es calidad de datos clásica.</td>
+</tr>
+<tr>
+<td><strong>Evaluación offline</strong></td>
+<td>Vara de medir: no enseña nada, permite calcular precision, recall, faithfulness. Es el uso del golden dataset y de context recall en RAGAS.</td>
+<td>Necesita ser independiente del corpus de entrenamiento. La contaminación del test set infla métricas artificialmente — ver caso ROUGE-L en sección 13.1.</td>
+</tr>
+<tr>
+<td><strong>Calibración de métricas automáticas</strong></td>
+<td>Referencia para medir si una métrica automática (NLI, LLM-as-judge, similitud coseno) se correlaciona con el juicio humano.</td>
+<td>La función más frecuentemente omitida — y la que convierte porcentajes de precisión en afirmaciones auditables en lugar de afirmaciones de fe. Sin esta función, los porcentajes del README son ruido.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s13123">13.12.3 Construir ground truth auditable: los cinco elementos</h3>
+<div style="display:grid;gap:12px;margin:16px 0;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;">
+<strong style="color:var(--accent);">1. Anotación múltiple y acuerdo inter-anotador</strong>
+<p style="margin:8px 0 0;font-size:.88rem;">Nunca un solo juez. Varios anotadores etiquetan los mismos ítems y se mide cuánto coinciden más allá del azar: el <strong>kappa de Cohen</strong> (dos anotadores) o el <strong>alpha de Krippendorff</strong> (varios). Un κ ≥ 0.8 indica tarea bien definida. Un κ de 0.4 indica que ni los humanos se ponen de acuerdo — y entonces exigirle 95% de precisión a una métrica automática es absurdo. El acuerdo humano es el techo de cristal de toda la evaluación: ninguna métrica puede ser más fiable que el ground truth contra el que se mide.</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;">
+<strong style="color:var(--accent);">2. Guías de anotación con casos límite resueltos</strong>
+<p style="margin:8px 0 0;font-size:.88rem;">El instrumento real no es el anotador sino el documento que define qué significa cada etiqueta. «¿Responde esta respuesta a la pregunta?» parece binario hasta que llega una respuesta que responde a medias, o que responde a una pregunta mejor que la formulada. La calidad del ground truth es la calidad de sus guías.</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;">
+<strong style="color:var(--accent);">3. Estratificación deliberada de dificultad</strong>
+<p style="margin:8px 0 0;font-size:.88rem;">Un ground truth compuesto solo por casos fáciles infla las métricas. Incluye deliberadamente: respuestas on-topic que no responden, respuestas que responden mejor de lo preguntado, alucinaciones fluidas, preguntas fuera de cobertura del corpus. Recomendación operativa: 30-40% de casos difíciles o ambiguos. Si no tienes casos difíciles, no estás midiendo el comportamiento que importa.</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;">
+<strong style="color:var(--accent);">4. Fecha, versión y política de revisión</strong>
+<p style="margin:8px 0 0;font-size:.88rem;">El ground truth caduca. Una respuesta correcta sobre «obligaciones del EU AI Act» anotada en 2024 puede ser parcialmente incorrecta en 2026. Versiona el dataset como versionarías el código. Y versiona también las métricas: si cambias el modelo de embeddings, los scores históricos dejan de ser comparables — es degradación silenciosa en el eje de la evaluación.</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;">
+<strong style="color:var(--accent);">5. Calibración de métricas automáticas contra el ground truth humano</strong>
+<p style="margin:8px 0 0;font-size:.88rem;">Mide la correlación de Spearman o Pearson entre tu métrica automática y las puntuaciones de los anotadores sobre el mismo subconjunto. Si la correlación es alta (r ≥ 0.75), puedes afirmar que la métrica es un proxy válido del juicio humano. Un porcentaje sin correlación publicada es precisión manufacturada. Un porcentaje con correlación documentada es una afirmación auditable.</p>
+</div>
+</div>
+<h3 id="s13124">13.12.4 Patologías del ground truth</h3>
+<table>
+<thead>
+<tr><th scope="col">Patología</th><th scope="col">Descripción</th><th scope="col">Consecuencia</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Circularidad</strong></td>
+<td>Usar un LLM para generar el ground truth con el que luego evalúas LLMs.</td>
+<td>Las métricas miden coherencia interna del sistema, no calidad real. El contable que audita sus propios libros.</td>
+</tr>
+<tr>
+<td><strong>Ground truth podrido</strong></td>
+<td>Los benchmarks canónicos tienen tasas de error documentadas (Northcutt et al. sobre ImageNet, MNIST y otros). A partir de cierto rendimiento, el modelo que «falla» puede tener razón contra la etiqueta.</td>
+<td>Medirse contra referencia errónea penaliza la corrección. Verifica periódicamente una muestra aleatoria del golden dataset.</td>
+</tr>
+<tr>
+<td><strong>Sesgo del evaluador LLM</strong></td>
+<td>Los LLM-as-judge tienden a favorecer respuestas largas, similares a su entrenamiento, y modelos de su misma familia.</td>
+<td>Si usas Mistral para evaluar respuestas de Mistral, el juicio está sesgado a favor. Usa un juez de familia distinta o complementa con evaluación humana.</td>
+</tr>
+<tr>
+<td><strong>Deriva temporal</strong></td>
+<td>El conocimiento del dominio cambia, pero el ground truth no se actualiza.</td>
+<td>Métricas altas sobre un ground truth obsoleto. La evaluación mide el pasado, no el sistema actual.</td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ La trampa de los porcentajes sin respaldo metodológico</strong>
+    Afirmar «precisión del 93%» sin especificar dataset de calibración, metodología, tamaño de muestra, acuerdo inter-anotador ni fecha de validación es equivalente a no afirmar nada auditable. Para un cliente técnico o un regulador, esa cifra es ruido. La versión honesta — «correlación r=0.81 con juicio humano (κ=0.74 entre anotadores, N=200, corpus EU AI Act, mayo 2026)» — es más larga pero es la única defendible. Un porcentaje sin procedimiento es <strong>precisión manufacturada</strong>.
+  </div>
+<h3 id="s13125">13.12.5 El atajo estratégico: anclar métricas propias a referencias establecidas</h3>
+<p>No es necesario validar métricas heurísticas desde cero. RAGAS y DeepEval tienen papers con correlaciones publicadas contra juicio humano. Esto crea un atajo de tres pasos:</p>
+<ol>
+<li>Construye un subconjunto de evaluación (50-100 pares) con anotación humana.</li>
+<li>Calcula sobre ese subconjunto tanto tu métrica propia (ej. cross-entailment NLI) como la métrica RAGAS equivalente (ej. answer relevancy).</li>
+<li>Mide la correlación entre ambas. Si r ≥ 0.75, tu métrica barata y determinista queda anclada a una referencia con validación independiente y publicada.</li>
+</ol>
+<p>El resultado es una cadena de calibración: tu métrica operacional queda anclada a una referencia con credibilidad establecida. En la documentación de cualquier herramienta de auditoría, esa cadena vale más que cualquier porcentaje sin metodología.</p>
+<div class="callout concept">
+<h4>📐 Antipatrón de comunicación: vocabulario clínico-dramático para fallos de LLM</h4>
+<p>Es cada vez más frecuente encontrar fallos de coherencia de un LLM descritos con vocabulario clínico —"psicosis", "delirio", "el modelo cree que..."— a veces acompañado de una taxonomía propia con códigos que suenan a estándar (p. ej. "E31") pero que no corresponden a ningún marco publicado o revisado por pares. Vale la pena nombrar por qué este vocabulario es un antipatrón, no solo una cuestión de estilo:</p>
+<ul>
+<li><strong>Comete un error categorial.</strong> "Creer" y "psicosis" son términos fenomenológicos que presuponen un sujeto con estados internos accesibles a la introspección. Un LLM no tiene eso; tiene una distribución de probabilidad sobre tokens. Describir su fallo con vocabulario de sujeto es la misma antropomorfización que este manual evita en el sentido opuesto (§14.2, sesgo de automatización): igual que el humano no debe tratar al modelo como oráculo infalible, tampoco debe tratarlo como paciente con estados mentales.</li>
+<li><strong>La literatura seria que sí existe en este espacio es explícitamente cautelosa</strong> con el término "psicosis" aplicado a IA — lo trata como metáfora funcional útil para ciertos patrones de interacción usuario-modelo (no de introspección del modelo sobre sí mismo), y advierte específicamente contra la conflación de fenómenos distintos bajo una sola etiqueta dramática.</li>
+<li><strong>No es medible, y este manual mide.</strong> "El modelo confunde el mapa con el territorio" no genera ningún test reproducible. La alternativa de este manual sí: <a href="#s1312">ground truth epistemológico (arriba)</a>, <a href="#cap13">silence rate (§13.9)</a>, tasa de aceptación ciega (§14.2). Si un fallo de coherencia es real, alguna de estas métricas debe poder detectarlo; si ninguna lo detecta, la etiqueta dramática no añadió información — solo urgencia retórica.</li>
+</ul>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Regla práctica: cuando encuentres una taxonomía de fallos de IA con nombre propio y código alfanumérico, la pregunta de una línea que la desarma o la confirma es "¿qué mide, y qué reproduce el resultado?". Si la respuesta es otra metáfora, no es una taxonomía — es una etiqueta.</p>
+<div class="callout concept">
+<h4>🧠 La versión fuerte del argumento: conceder la estructura interna y sostener igual la distinción</h4>
+<p>La formulación anterior —"un LLM no tiene estados internos; tiene una distribución de probabilidad sobre tokens"— es correcta como corrección de vocabulario y frágil como argumento. Un interlocutor puede responder que un cerebro tampoco tiene creencias, sino gradientes electroquímicos, y que describir el nivel de implementación no refuta el nivel superior. La objeción es buena y conviene no exponerse a ella, porque además la evidencia empírica se ha movido.</p>
+<p><strong>Lo que se sabe a mediados de 2026.</strong> El equipo de interpretabilidad de Anthropic publicó el 6 de julio de 2026 evidencia de que los modelos de lenguaje mantienen un subespacio representacional privilegiado —lo llaman <em>J-space</em>— (<a href="https://transformer-circuits.pub/2026/workspace/" rel="noopener" target="_blank"><em>Verbalizable Representations Form a Global Workspace in Language Models</em>, Transformer Circuits Thread</a>) con propiedades funcionales de espacio de trabajo global: contiene representaciones que el modelo puede reportar, modular, usar en razonamiento interno y generalizar, y está separado del procesamiento automático. Con el J-space suprimido el modelo sigue hablando con fluidez y haciendo inferencia automática, pero pierde capacidad de razonamiento interno complejo. Es decir: <strong>sí hay estructura interna privilegiada, y es medible</strong>.</p>
+<p><strong>Por qué esto no cambia el antipatrón, y lo refuerza.</strong> La distinción que hay que sostener no es "tiene estados internos / no los tiene", sino la que la filosofía de la mente lleva décadas separando: <em>consciencia de acceso</em> —que información esté disponible para reporte, control y razonamiento— frente a <em>consciencia fenoménica</em> —que haya algo que se sienta como ser ese sistema. El resultado del J-space es evidencia de la primera. No es evidencia de la segunda, y sus propios autores no lo presentan como tal.</p>
+<p>La formulación defendible, entonces, es más precisa que la negación: el error de <em>"el modelo cree que…"</em> o <em>"el modelo delira"</em> no consiste en atribuir estados internos —los tiene, y ahora sabemos bastante sobre su estructura— sino en atribuirles <strong>carácter fenoménico</strong>. "Creer" y "psicosis" son términos que presuponen un sujeto para el que hay algo que se siente; lo que hay documentado es un mecanismo de acceso. La posición se vuelve mucho más difícil de atacar cuando concede todo lo que la evidencia sostiene y traza la línea en el punto exacto donde la evidencia se acaba.</p>
+<p><strong>La regla del apartado anterior no se toca, pero gana un matiz.</strong> Sigue siendo cierto que ninguna etiqueta del vocabulario de sujeto añade información operativa sobre tu sistema. La diferencia es que ahora hay una asimetría que conviene conocer: la consciencia de acceso <em>sí</em> tiene métodos de estudio publicados y revisables —los de interpretabilidad—, mientras que la fenoménica no tiene ninguno. De modo que si alguien defiende el vocabulario clínico apelando a "lo que pasa dentro del modelo", la respuesta ya no es que dentro no pasa nada: es que lo que pasa dentro se estudia con herramientas que existen, y ninguna de ellas mide lo que ese vocabulario presupone.</p>
+</div>
+</div>
+<hr class="sep"/>
+
+<h3>Un verificador presupone una especificación: verificación vs. descubrimiento</h3>
+<p>Hay una distinción que este capítulo ha rozado varias veces y conviene fijar con nombre. Toda la maquinaria de este módulo — golden dataset, RAGAS, jueces LLM, crítica multi-modelo, red teaming — es maquinaria de <strong>verificación</strong>: comprueba una salida contra un estándar que ya existe. Pero un verificador presupone una especificación; solo puede funcionar porque «correcto» quedó definido antes de que empezara la comprobación. Y una parte sustancial del trabajo de conocimiento serio ocurre <em>antes</em> de ese momento: decidir qué pregunta merece hacerse, qué cuenta como respuesta, qué dimensiones importan. Eso es <strong>descubrimiento</strong>, y ningún verificador lo hace — ni humano ni automático — porque no hay estándar contra el que compilar lo que aún no tiene estándar.</p>
+<p>La consecuencia práctica tiene dos filos. Primero: construir el golden dataset <em>es</em> escribir la especificación — por eso §13.2 insiste en que es la actividad de más valor del pipeline y por eso no se puede delegar en un LLM: no es verificación disfrazada de anotación, es la definición de «correcto» que toda la verificación posterior presupone. Segundo: cuando alguien proponga «automatizar la evaluación de punta a punta», la pregunta que desarma la propuesta es: ¿qué parte es verificar contra la especificación y qué parte es decidir la especificación? La primera se automatiza; la segunda solo se puede hacer auditable. Confundirlas es la versión epistemológica del error de este capítulo entero: creer que el ground truth estaba ahí fuera, esperando, cuando alguien tuvo que decidirlo.</p>

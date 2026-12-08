@@ -1,0 +1,123 @@
+<h2 id="s20x">20.x ¿Para quién se escribe el conocimiento? La pregunta que DocLang no responde</h2>
+<div class="callout-autor">
+<strong>★ Debate abierto — sin posición establecida del manual</strong><br/>
+  Esta sección no tiene respuestas. Tiene una pregunta que merece estar en cualquier formación seria sobre IA. Se presenta como debate, no como doctrina.
+</div>
+<p>La historia de los estándares de comunicación es la historia de quién se adapta a quién. El libro impreso se adaptó al ojo humano — márgenes, tipografía, paginación, todo diseñado para la lectura humana. HTML se adaptó al navegador — estructura lógica, hipertextualidad, renderizado por máquina. DocLang propone que el documento corporativo se adapte al modelo de lenguaje.</p>
+<p>Esto parece un paso técnico más en esa evolución. Pero hay una diferencia que vale la pena articular.</p>
+<h3>La diferencia entre legibilidad y destinatario</h3>
+<p>Un libro impreso era legible por humanos y solo por humanos. HTML era legible por humanos <em>y</em> por navegadores — la doble legibilidad era su punto. Un documento DocLang es legible por humanos en teoría, pero está optimizado para su lectura por agentes. El destinatario primario ha cambiado.</p>
+<p>¿Qué cambia cuando el destinatario primario de un documento es una máquina?</p>
+<p>En primer lugar, cambia qué tipo de contenido sobrevive la escritura. Un autor que sabe que su texto será leído por un humano puede escribir con ambigüedad productiva, alusión, contexto implícito, ironía, contradicción sostenida. Un autor que sabe que su texto será procesado por un tokenizador tiene incentivos estructurales para evitar todo eso — no por censura, sino porque sabe que esos elementos se perderán o se malinterpretarán en la recuperación. La presión sobre la forma del texto es real aunque nadie la imponga explícitamente.</p>
+<p>En segundo lugar, cambia quién puede cuestionar el documento. Un contrato escrito para un abogado puede ser impugnado por otro abogado que entiende sus convenciones, sus silencios, sus ambigüedades deliberadas. Un contrato escrito para ser procesado por un agente jurídico — optimizado para recuperación y ejecución automática — puede ser perfectamente ejecutable y perfectamente imposible de impugnar por alguien que no tiene acceso al sistema que lo interpreta. La legibilidad técnica no garantiza la legibilidad crítica.</p>
+<!-- The central tension -->
+<div style="margin:28px 0;font-family:system-ui,sans-serif;border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;padding:14px 20px;font-weight:700;font-size:.9rem;">
+    🔍 La tensión central — eficiencia vs. legibilidad crítica
+  </div>
+<div style="padding:20px;background:var(--card-bg);display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:.82rem;">
+<div>
+<div style="font-weight:700;color:var(--green);margin-bottom:10px;">Lo que DocLang optimiza</div>
+<ul style="padding-left:16px;line-height:1.9;color:var(--text);">
+<li>Velocidad de recuperación</li>
+<li>Consistencia de interpretación por máquina</li>
+<li>Reducción de coste del pipeline RAG</li>
+<li>Interoperabilidad entre sistemas</li>
+<li>Gobernanza técnica del uso</li>
+</ul>
+</div>
+<div>
+<div style="font-weight:700;color:var(--orange);margin-bottom:10px;">Lo que puede quedar fuera del diseño</div>
+<ul style="padding-left:16px;line-height:1.9;color:var(--text);">
+<li>Ambigüedad productiva y deliberada</li>
+<li>Contexto implícito no estructurable</li>
+<li>Legibilidad crítica por humanos no expertos</li>
+<li>Razonamiento de excepción (el caso que no encaja)</li>
+<li>Responsabilidad interpretativa del lector humano</li>
+</ul>
+</div>
+</div>
+</div>
+<h3>El retorno de una pregunta antigua</h3>
+<p>Esta tensión no es nueva. Latour describió cómo los artefactos técnicos inscriben políticas que luego se vuelven invisibles. Wittgenstein argumentó que el significado de una expresión no es una propiedad del texto sino de su uso en una forma de vida. Winner preguntó si los artefactos tienen política — y su respuesta fue que sí, que el diseño de un sistema presupone ciertos usuarios, ciertas capacidades, ciertos contextos, y excluye otros.</p>
+<p>DocLang no inventa ese problema. Lo hace más urgente y más visible. Porque el ecosistema de agentes que está emergiendo — capaz de leer, redactar, ejecutar y modificar documentos a velocidades humanas imposibles — multiplica el impacto de cada decisión sobre el formato en que se escribe el conocimiento.</p>
+<p>En un mundo donde los agentes de IA actúan sobre documentos en nombre de organizaciones, la pregunta "¿para quién se escribe este documento?" tiene consecuencias que van más allá de la arquitectura técnica. Tiene consecuencias sobre quién puede cuestionar, quién puede impugnar, quién puede exigir una lectura diferente.</p>
+<h3>Lo que esto implica para un profesional de datos en 2026</h3>
+<p>No se trata de rechazar DocLang ni de rechazar la idea de documentos nativos para IA. Se trata de reconocer que la decisión de adoptar un estándar de documento no es solo una decisión técnica. Es una decisión sobre qué tipo de conocimiento preservamos y para quién.</p>
+<div style="margin:24px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:.8rem;font-family:system-ui,sans-serif;">
+<div style="padding:14px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:8px;">Preguntas técnicas</div>
+<ul style="padding-left:14px;line-height:1.8;color:var(--text);">
+<li>¿Qué información pierde este documento al estructurarse para IA?</li>
+<li>¿Quién puede leerlo críticamente además del agente?</li>
+<li>¿Los controles de gobernanza son auditables?</li>
+</ul>
+</div>
+<div style="padding:14px;background:var(--yellow-light);border:1px solid var(--yellow);border-radius:8px;">
+<div style="font-weight:700;color:var(--yellow);margin-bottom:8px;">Preguntas organizativas</div>
+<ul style="padding-left:14px;line-height:1.8;color:var(--text);">
+<li>¿Quién decide qué documentos adoptan DocLang?</li>
+<li>¿Existe un proceso de revisión humana para excepciones?</li>
+<li>¿La adopción es reversible si el estándar evoluciona?</li>
+</ul>
+</div>
+<div style="padding:14px;background:var(--purple-light);border:1px solid var(--purple);border-radius:8px;">
+<div style="font-weight:700;color:var(--purple);margin-bottom:8px;">Preguntas de fondo</div>
+<ul style="padding-left:14px;line-height:1.8;color:var(--text);">
+<li>¿Qué conocimiento de esta organización no puede estructurarse sin pérdida constitutiva?</li>
+<li>¿Hay documentos que deben seguir siendo ilegibles por máquinas?</li>
+<li>¿El lector previsto de este documento tiene capacidad de impugnarlo?</li>
+</ul>
+</div>
+</div>
+<h3>El patrón histórico que hace urgente esta pregunta</h3>
+<p>Esta no es una preocupación filosófica abstracta. Es un patrón con tres instancias documentadas en los últimos treinta años, en sectores muy distintos:</p>
+<div style="margin:20px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--slate);color:white;">
+<th style="padding:9px 14px;text-align:left;" scope="col">Sistema</th>
+<th style="padding:9px 14px;text-align:left;" scope="col">Lo que se optimizó</th>
+<th style="padding:9px 14px;text-align:left;" scope="col">Lo que se perdió</th>
+<th style="padding:9px 14px;text-align:left;" scope="col">Cómo se descubrió</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;font-weight:700;">ERP (años 90–2000)</td>
+<td style="padding:8px 14px;color:var(--muted);">Procesos como rutinas de "mejores prácticas"</td>
+<td style="padding:8px 14px;color:var(--muted);">La capacidad de negociar el proceso. "¿Por qué hacemos esto así?" ya no tenía respuesta humana.</td>
+<td style="padding:8px 14px;color:var(--muted);">Cuando algo fallaba y solo consultores podían leer el sistema (Van Stijn y Wensley, 2005)</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:8px 14px;font-weight:700;">Historia clínica electrónica (2009–2018)</td>
+<td style="padding:8px 14px;color:var(--muted);">Datos estructurados y facturación</td>
+<td style="padding:8px 14px;color:var(--muted);">El razonamiento clínico. Bajo presión de tiempo, el médico dejó de escribir la duda aunque el campo existiera.</td>
+<td style="padding:8px 14px;color:var(--muted);">Note bloat documentado: &gt;50% del texto duplicado, información clave enterrada</td>
+</tr>
+<tr>
+<td style="padding:8px 14px;font-weight:700;">Certificación Boeing 737 MAX (2019)</td>
+<td style="padding:8px 14px;color:var(--muted);">Entregables de certificación</td>
+<td style="padding:8px 14px;color:var(--muted);">La deliberación sobre condiciones de fallo. El sistema no tenía campo para la duda.</td>
+<td style="padding:8px 14px;color:var(--muted);">Cuando la FAA pidió el razonamiento, Boeing entregó requisitos. No encontraron la duda. (JATR, 2019)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DocLang no inventa ese mecanismo. Pero lo mueve aguas arriba: en lugar de que la pérdida ocurra en la transformación del documento, ocurre en el momento en que se escribe. Esa es la razón por la que esta pregunta — ¿para quién se escribe el conocimiento? — tiene consecuencias prácticas, no solo filosóficas.</p>
+<div class="resultado-final">
+<strong>💡 La posición del manual — abierta, no neutral</strong>
+<p style="margin:10px 0 0;line-height:1.8;">
+    DocLang es una propuesta técnicamente sólida para un problema real. Adoptarlo para documentación operacional, manuales y procedimientos tiene sentido. Adoptarlo indiscriminadamente, sin preguntar qué tipo de lectura hace posible y qué tipo elimina, es una decisión con consecuencias que van más allá del presupuesto del pipeline RAG.
+    <br/><br/>
+    La pregunta "¿para quién se escribe el conocimiento?" no tiene una respuesta técnica. Pero todo profesional que diseña sistemas de información que procesan documentos está respondiendo esa pregunta — aunque no se la haya formulado.
+  </p>
+</div>
+<div class="callout" style="border-left:3px solid #6366f1;background:rgba(99,102,241,.06);padding:16px 20px;margin:32px 0;">
+<strong>✅ Resultado de este capítulo</strong>
+<p style="margin:8px 0 0;">Comprendes las consecuencias epistemológicas del uso cotidiano de IA: delegación cognitiva, homogeneización lingüística y la pregunta de para quién se escribe el conocimiento cuando el destinatario primario pasa a ser una máquina. Conoces el debate DocLang en su doble dimensión — técnica y filosófica — y puedes distinguir los casos donde adoptarlo tiene sentido de aquellos donde su adopción indiscriminada tiene consecuencias que van más allá del pipeline. Tienes una posición propia ante la pregunta central del capítulo, y sabes vincularla a decisiones concretas de diseño de sistemas de información.</p>
+</div>
+<div data-lab-ref="20"></div>
+<!-- ═══ MÓDULO 6 — CIBERSEGURIDAD DE LLM ═══ -->
+<div class="part-header" id="parte6"><h2>Módulo 6 · Ciberseguridad de LLM</h2></div>
+<div class="modulo-hero m6">

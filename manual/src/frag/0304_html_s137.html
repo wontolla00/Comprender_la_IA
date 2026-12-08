@@ -1,0 +1,56 @@
+<h2 id="s137">13.7 Evaluación online y A/B testing: más allá del golden dataset</h2>
+<p>El golden dataset es el estándar de evaluación offline: mide el comportamiento del sistema sobre un conjunto de preguntas controladas. Es imprescindible, pero no es suficiente. Un sistema puede superar el 80% de faithfulness en el golden dataset y degradarse al 65% sobre el tráfico real, porque el golden dataset no captura la distribución real de preguntas de usuarios, los casos extremos no anticipados, ni los cambios en el comportamiento del sistema a lo largo del tiempo.</p>
+<h3>Evaluación offline vs. online: qué mide cada una</h3>
+<table>
+<thead><tr><th scope="col">Dimensión</th><th scope="col">Evaluación offline (golden dataset)</th><th scope="col">Evaluación online (tráfico real)</th></tr></thead>
+<tbody>
+<tr><td>Qué mide</td><td>Comportamiento sobre casos conocidos y controlados</td><td>Comportamiento sobre la distribución real de uso</td></tr>
+<tr><td>Cuándo ejecutar</td><td>Antes de desplegar cualquier cambio</td><td>Continuamente en producción</td></tr>
+<tr><td>Ventaja</td><td>Reproducible, comparable entre versiones, detectable antes del despliegue</td><td>Refleja el uso real; detecta degradación gradual y casos no anticipados</td></tr>
+<tr><td>Limitación</td><td>No predice el rendimiento sobre preguntas no previstas</td><td>Resultados más ruidosos; el ground truth es más difícil de obtener</td></tr>
+<tr><td>Métricas típicas</td><td>Faithfulness, Hit Rate@K, MRR sobre el golden dataset</td><td>Tasa de feedback negativo, tiempo de sesión, tasa de reformulación de pregunta, escalado a humano</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 El indicador proxy más útil en producción cuando no hay feedback explícito</strong>
+    La <strong><span class="gt">tasa de reformulación de pregunta<span class="tt">Proporción de turnos donde el usuario reformuló la misma pregunta en la misma sesión. Proxy de 'respuesta no útil' cuando no hay feedback explícito. &gt;20% es señal de fallo sistémico.</span></span></strong> — cuántos usuarios vuelven a preguntar sobre el mismo tema tras recibir una respuesta — es el proxy más fiable de "la respuesta no fue útil" cuando el usuario no da feedback explícito. Una tasa de reformulación elevada sobre un tipo de pregunta específico señala exactamente dónde el sistema está fallando, sin necesitar anotación humana.
+  </div>
+<h3>A/B testing en sistemas RAG</h3>
+<p>El A/B testing permite comparar dos versiones del sistema (cambio de modelo de embedding, nuevo chunking, prompt modificado, modelo LLM distinto) sobre tráfico real, midiendo cuál produce mejores resultados. A diferencia del software determinista, en sistemas RAG el A/B testing tiene particularidades que hay que gestionar:</p>
+<ul>
+<li>El mismo usuario puede recibir respuestas de ambas versiones en sesiones distintas, lo que contamina la señal si el usuario cambia su comportamiento por la primera respuesta</li>
+<li>El tamaño de muestra necesario para detectar diferencias pequeñas en faithfulness es grande — las diferencias de 5 puntos requieren miles de consultas para ser estadísticamente significativas</li>
+<li>Las métricas de comportamiento del usuario (reformulación, tiempo, escalado) son señales más rápidas de obtener que las métricas de calidad evaluadas por LLM-as-judge</li>
+</ul>
+<table>
+<thead><tr><th scope="col">Cambio a testear</th><th scope="col">Métrica primaria</th><th scope="col">Tamaño mínimo de muestra orientativo</th><th scope="col">Duración típica</th></tr></thead>
+<tbody>
+<tr><td>Cambio de modelo LLM</td><td>Faithfulness evaluada con LLM-as-judge</td><td>500-1000 consultas por variante</td><td>1-2 semanas según tráfico</td></tr>
+<tr><td>Cambio de chunking o embedding</td><td>Hit Rate@5 + tasa de reformulación</td><td>300-500 por variante</td><td>1 semana</td></tr>
+<tr><td>Cambio de prompt de sistema</td><td>Feedback negativo + faithfulness</td><td>200-300 por variante</td><td>3-5 días</td></tr>
+<tr><td>Cambio de re-ranking</td><td>MRR + tasa de escalado a humano</td><td>300-500 por variante</td><td>1 semana</td></tr>
+</tbody>
+</table>
+<div class="warning">
+<strong>⚠️ El error más frecuente en A/B testing de IA: concluir demasiado pronto</strong>
+    Detener un test en cuanto aparece una diferencia estadísticamente significativa (p &lt; 0.05) produce tasas de falso positivo elevadas — el fenómeno del "<span class="gt">peeking<span class="tt">Error en A/B testing: detener el experimento en cuanto aparece p&lt;0.05 sin haber alcanzado el tamaño de muestra objetivo. Produce tasas de falso positivo elevadas.</span></span>". Define el tamaño de muestra objetivo antes de iniciar el test y no tomes decisiones hasta alcanzarlo. En sistemas RAG con tráfico bajo, esto puede significar esperar semanas. Una diferencia de 3 puntos en faithfulness que no alcanza el tamaño de muestra objetivo no es evidencia de mejora: es ruido.
+  </div>
+<hr class="sep"/>
+
+<h3>Qué test estadístico usar al comparar variantes</h3>
+<p>El A/B testing sobre métricas de LLM tiene una particularidad que los tutoriales genéricos ignoran: casi ninguna métrica de calidad (faithfulness, relevancia, scores de juez) se distribuye normalmente — suelen estar acotadas, sesgadas y con masas en los extremos. Eso decide el test por ti:</p>
+<table>
+<thead><tr><th scope="col">Comparas…</th><th scope="col">Distribución</th><th scope="col">Test</th></tr></thead>
+<tbody>
+<tr><td>2 grupos, métrica continua</td><td>No normal (el caso típico en LLM)</td><td>Mann-Whitney U</td></tr>
+<tr><td>2 grupos, métrica continua</td><td>Normal verificada</td><td>t-test de Welch</td></tr>
+<tr><td>3+ grupos</td><td>No normal / normal</td><td>Kruskal-Wallis / ANOVA</td></tr>
+<tr><td>Proporciones (tasa de error, 👍/👎)</td><td>—</td><td>Chi-cuadrado; Fisher exacto si hay pocas observaciones</td></tr>
+<tr><td>Varias métricas a la vez</td><td>—</td><td>El test que toque + corrección por comparaciones múltiples (Bonferroni u Holm)</td></tr>
+</tbody>
+</table>
+<p>La corrección por comparaciones múltiples no es opcional: si comparas dos variantes en ocho métricas con α=0.05, la probabilidad de al menos un «hallazgo» espurio ronda el 34%. El patrón por defecto para sistemas LLM es Mann-Whitney + Bonferroni: conservador, sin supuestos de normalidad, y defendible ante cualquiera que revise el análisis.</p>
+<div class="nota">
+<strong>🔎 Matiz (2026-10) · La evaluación continua también cubre la documentación del agente</strong>
+    El equipo de ciencia e ingeniería de datos de Anthropic cuenta (blog, 03/06/2026) que su agente de analítica no pasaba del 21 % en sus evaluaciones sin «skills» (documentos de contexto sobre el modelo de datos) y, con ellas, quedaba «por encima del 95 % en conjunto». También que vieron derivar su precisión offline «de ~95 % en el lanzamiento a ~65 % en un mes», y lo atribuyen a que esos documentos describen un modelo de datos que cambia a diario, de modo que sin mantenimiento activo «están mal en semanas». Salvedades: es el relato de un equipo sobre su propio sistema; no define el conjunto de evaluaciones, su tamaño ni el modelo, y el «95 %» de su introducción es la cuota de consultas automatizadas, no una precisión. Lo que se traslada es el hábito: ejecuta tu conjunto de evaluación de forma continua y trata la documentación de contexto como parte del sistema, con versión y revisión, no como un anexo que se escribe una vez.
+  </div>

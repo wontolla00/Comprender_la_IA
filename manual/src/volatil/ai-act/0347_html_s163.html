@@ -1,0 +1,41 @@
+<h2 id="s163" data-vida="volatil">16.3 Sistemas de alto riesgo: las obligaciones concretas <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
+<p>Si tu sistema cae en la categoría de alto riesgo (Anexo III del AI Act), estas son las obligaciones del sistema, que deberán cumplirse antes de que se apliquen las obligaciones completas del Anexo III (2 de diciembre de 2027 según el Digital Omnibus; ver el calendario del §4 y el clasificador de §16.1). Las de diseño y conformidad (gestión de riesgos, documentación técnica, evaluación de conformidad, registro) corresponden al proveedor del sistema; las de uso (supervisión humana en la operación, logs bajo tu control, información a los afectados), al deployer; si construyes y usas el sistema, a ti te tocan ambas:</p>
+<div style="margin:24px 0;">
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Documentación técnica:</strong> descripción del sistema, datos de entrenamiento usados (si aplica), arquitectura, capacidades y limitaciones conocidas, métricas de rendimiento.</span>
+</div>
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Sistema de gestión de riesgos:</strong> identificación, análisis y mitigación de riesgos del sistema. Debe actualizarse durante toda la vida útil del sistema.</span>
+</div>
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Trazabilidad de logs:</strong> conservación de registros de funcionamiento durante al menos 6 meses (o el período que establezca la legislación sectorial aplicable). Los logs deben incluir inputs, outputs y metadatos de sistema.</span>
+</div>
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Supervisión humana:</strong> medidas técnicas y organizativas que permitan la supervisión efectiva. No basta con que exista: debe ser real y documentada.</span>
+</div>
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Transparencia hacia los afectados:</strong> informar a las personas afectadas de que un sistema de IA ha intervenido en la decisión, y de su derecho a solicitar revisión humana.</span>
+</div>
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Evaluación de conformidad y registro:</strong> para la mayoría de sistemas de alto riesgo, auto-evaluación según los requisitos del AI Act + registro en la base de datos de la UE antes del despliegue.</span>
+</div>
+<div class="checklist-item">
+<div class="check-box"></div>
+<span><strong>Alfabetización en IA:</strong> formación adecuada para las personas que usan o supervisan el sistema. Obligatoria desde febrero de 2025.</span>
+</div>
+</div>
+<div class="callout">
+<h4>💡 Guía práctica: explicabilidad operativa para modelos clásicos (no solo LLMs)</h4>
+<p>Muchos sistemas de alto riesgo del Anexo III (scoring de crédito, selección de personal, asignación de prestaciones) no son LLMs: son modelos tabulares clásicos (regresión logística, gradient boosting). Para estos, los puntos "transparencia hacia los afectados" y "documentación técnica" de arriba se resuelven mejor con técnicas de explicabilidad post-hoc específicas para tabular — no con chain-of-thought, que es la vía que este manual usa para sistemas basados en LLM (→ 16.2, 12.4b):</p>
+<ul>
+<li><strong>SHAP / LIME:</strong> atribuyen la predicción a las features de entrada — responden "qué pesó más en esta decisión".</li>
+<li><strong>Explicaciones contrafactuales (p. ej. la librería DiCE):</strong> responden la pregunta que de verdad le importa a la persona afectada — "¿qué tendría que cambiar para que la decisión fuera distinta?" — buscando el cambio mínimo (sparsity), realista (proximidad) y, si es posible, con varias rutas alternativas (diversidad).</li>
+</ul>
+<p>Cuidado con un error común: validar el contrafactual solo con esas tres propiedades geométricas no garantiza que sea <em>accionable</em> en la práctica (p. ej. "sube tus ingresos un 40% en un mes" es matemáticamente válido y prácticamente inútil). Y si automatizas la evaluación de estas explicaciones con un LLM-as-judge, aplica la misma cautela de 13.2/13.3 sobre calibración del juez — y la distinción piso/techo del Cap. 13 sobre qué significa realmente "coincidir con la referencia".</p>
+</div>

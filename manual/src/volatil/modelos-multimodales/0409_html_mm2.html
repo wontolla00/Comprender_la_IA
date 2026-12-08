@@ -1,0 +1,61 @@
+<h2 id="mm2" data-vida="volatil">22.2 Modelos de visión-lenguaje (VLM): CLIP, GPT-4V y Gemini <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
+<h3 id="s2221">22.2.1 CLIP — aprendizaje contrastivo imagen-texto</h3>
+<p><strong>CLIP</strong> (Contrastive Language–Image Pretraining, OpenAI 2021) es el modelo fundacional que estableció el paradigma del espacio de embeddings compartido imagen-texto. Se entrena maximizando la similitud coseno entre pares (imagen, descripción) correctos y minimizándola para pares incorrectos en un batch grande.</p>
+<p>CLIP no genera texto — produce <strong>embeddings</strong>. Sus casos de uso en producción son:</p>
+<ul>
+<li><strong>Búsqueda semántica de imágenes</strong>: dado un texto, recuperar imágenes por similitud en el espacio CLIP.</li>
+<li><strong>Clasificación zero-shot</strong>: sin fine-tuning, comparar la imagen con embeddings de etiquetas textuales.</li>
+<li><strong>Componente encoder</strong> en pipelines downstream (Stable Diffusion usa CLIP como encoder de texto).</li>
+</ul>
+<table>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros encoder visual</th><th scope="col">Dim. embedding</th><th scope="col">Licencia</th></tr></thead>
+<tbody>
+<tr><td>CLIP ViT-B/32</td><td>86 M</td><td>512</td><td>MIT</td></tr>
+<tr><td>CLIP ViT-L/14</td><td>307 M</td><td>768</td><td>MIT</td></tr>
+<tr><td>SigLIP (Google)</td><td>400 M</td><td>1152</td><td>Apache 2.0</td></tr>
+<tr><td>OpenCLIP ViT-H/14</td><td>632 M</td><td>1024</td><td>MIT</td></tr>
+</tbody>
+</table>
+<h3 id="s2222">22.2.2 GPT-4V y GPT-4o — visión integrada en el LLM</h3>
+<div class="nota"><strong>🔎 Matiz (2026-10) · sección histórica</strong> Describe modelos de 2023–2024. Las familias de OpenAI vigentes a octubre de 2026 son otras (p. ej. gpt-6.x, véase Apéndice A.2); lo que sigue sirve para entender el patrón, no como lista de modelos actuales.</div>
+<p><strong>GPT-4V</strong> (2023) y su sucesor <strong>GPT-4o</strong> (2024) integran capacidades visuales en el propio modelo. OpenAI no ha publicado su arquitectura interna: el esquema «encoder visual + proyección a tokens» que se usa más abajo es la forma habitual de los VLM abiertos (p. ej. LLaVA), no una descripción verificada de estos modelos. OpenAI presenta GPT-4o como un modelo único que unifica además voz nativa (sin conversión a texto intermedia), video y texto en un único modelo de extremo a extremo.</p>
+<div class="comparativa">
+<div class="comp-lado viejo">
+<h4>GPT-4V (2023)</h4>
+<ul>
+<li>Imagen → encoder visual → tokens adicionales en el contexto del LLM</li>
+<li>Solo imágenes estáticas</li>
+<li>Respuesta únicamente texto</li>
+<li>No tiene voz nativa</li>
+<li>Alta latencia en imágenes detalladas</li>
+</ul>
+</div>
+<div class="comp-lado nuevo">
+<h4>GPT-4o (2024)</h4>
+<ul>
+<li>Modelo unificado: texto + imagen + audio en el mismo espacio</li>
+<li>Procesamiento de voz en tiempo real (~300 ms)</li>
+<li>Generación de audio (texto → habla nativa)</li>
+<li>Análisis de vídeo por frames</li>
+<li>Misma calidad que GPT-4V a menor coste</li>
+</ul>
+</div>
+</div>
+<div class="warning">
+<strong>⚠️ Límites reales de los VLM en producción</strong>
+    Los modelos de visión-lenguaje fallan de forma sistemática en: (1) OCR de texto manuscrito o con fuentes inusuales; (2) recuento preciso de objetos en imágenes densas; (3) razonamiento espacial preciso (izquierda/derecha, dentro/fuera en escenas complejas); (4) consistencia entre ejecuciones con la misma imagen. No asumas que si el modelo "ve" una imagen puede procesar cualquier tarea visual.
+  </div>
+<h3 id="s2223">22.2.3 Gemini 1.0 / 1.5 / 2.0 — el enfoque nativo multimodal de Google</h3>
+<div class="nota"><strong>🔎 Matiz (2026-10) · sección histórica</strong> Las versiones citadas (1.0–2.0) son anteriores; en octubre de 2026 la API de Google lista, entre otras, gemini-4-argon y la serie 3.x (Apéndice A.2). El contexto de 1M tokens ya no es una rareza de un solo modelo.</div>
+<p>Los modelos <strong>Gemini</strong> de Google (DeepMind, 2023–2025) fueron diseñados desde cero como modelos multimodales nativos, según Google (en contraste con enfoques que añaden un módulo visual a un LLM ya entrenado). Google describe una arquitectura multimodal nativa, pero los detalles internos de las versiones recientes no son públicos; no los asumas.</p>
+<p><strong>Gemini 1.5 Pro</strong> es notable por su ventana de contexto de hasta 1M tokens (en preview: 2M), que permite procesar:</p>
+<ul>
+<li>Vídeos de hasta ~1 hora completos</li>
+<li>Repositorios de código enteros</li>
+<li>Libros completos en un solo prompt</li>
+<li>Combinaciones de todos los anteriores</li>
+</ul>
+<div class="nota">
+<strong>📝 Nota de vigencia</strong>
+    Los benchmarks de modelos multimodales cambian cada trimestre. Las comparaciones de rendimiento en esta sección son orientativas para 2025–2026. Antes de decidir qué modelo usar en producción, compara siempre en tus datos reales, no en benchmarks genéricos.
+  </div>

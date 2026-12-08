@@ -1,0 +1,8 @@
+{
+ "tema": "modelos",
+ "titulo": "Modelos y su servicio: embeddings, MoE, cuantización, inferencia, hardware y cómputo en inferencia",
+ "revision": "pendiente",
+ "publico": "Ingenieros de producción, arquitectos y quien elige o sirve modelos",
+ "prerrequisito": "Caps. 2, 5, 6 y 9",
+ "descripcion": "Lo que depende de qué modelo, chip o servidor exista hoy: la elección de un modelo de embedding, la viabilidad real de GraphRAG con modelos locales (6.10), el recuadro ARC-AGI-3 de 9.1, la guía de selección de modelos de razonamiento, MoE y su servicio, cuantización y destilación, optimización de inferencia, arquitecturas de hardware y el cómputo en inferencia. Los principios (qué es un embedding, cómo funciona la atención, qué hace un modelo de razonamiento) siguen en el cuerpo del manual."
+}

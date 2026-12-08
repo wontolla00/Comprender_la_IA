@@ -1,0 +1,109 @@
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h2 id="r-m1">R.1 — Módulo 1: RAG, arquitecturas y fine-tuning</h2>
+<!-- ══════════════════════════════════════════════════════════════════════════ -->
+<h3>Árbol de decisión de arquitectura</h3>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:8px 12px;text-align:left;" scope="col">Condición</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Arquitectura</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Por qué</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">→ Sección</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;">Corpus cambia diario + trazabilidad requerida</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--accent);">RAG vectorial + BM25</td>
+<td style="padding:7px 12px;color:var(--muted);">Actualización incremental, snippet exacto, sin reentrenamiento</td>
+<td style="padding:7px 12px;"><a href="#s11" style="color:var(--accent);">1.1–1.4</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;">Corpus estable + dominio muy específico + calidad crítica</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--purple);">RAFT (fine-tuning con distractores)</td>
+<td style="padding:7px 12px;color:var(--muted);">El modelo aprende a ignorar ruido, no solo a recuperar</td>
+<td style="padding:7px 12px;"><a href="#cap18" style="color:var(--accent);">1.8</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;">Corpus &lt; 200 pág + cambia frecuentemente</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--teal);">Contexto largo directo</td>
+<td style="padding:7px 12px;color:var(--muted);">Sin pipeline de indexación, sin latencia de retrieval</td>
+<td style="padding:7px 12px;"><a href="#s17" style="color:var(--accent);">1.7</a></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;">Comportamiento predecible en dominio específico estable</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--orange);">Fine-tuning (SFT/LoRA)</td>
+<td style="padding:7px 12px;color:var(--muted);">El modelo internaliza el patrón; inferencia más rápida y barata</td>
+<td style="padding:7px 12px;"><a href="#s-puente-lora" style="color:var(--accent);">1.6b, 5.7</a></td>
+</tr>
+<tr>
+<td style="padding:7px 12px;">Corpus &gt; 50k docs + corpus cambia mensual</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--green);">RAG híbrido + re-ranking</td>
+<td style="padding:7px 12px;color:var(--muted);">BM25 para exactitud léxica, vectorial para semántica, CrossEncoder para precisión</td>
+<td style="padding:7px 12px;"><a href="#s62" style="color:var(--accent);">6.2–6.3</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Anti-patrones — Módulo 1</h3>
+<div style="overflow-x:auto;margin:20px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--red);color:white;">
+<th style="padding:8px 12px;text-align:left;" scope="col">Anti-patrón</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Síntoma</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Causa raíz</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Chunking de tamaño fijo en documentos estructurados</td>
+<td style="padding:7px 12px;color:var(--muted);">Preguntas multi-sección fallan; coherencia semántica rota</td>
+<td style="padding:7px 12px;color:var(--muted);">Chunks cortan cláusulas o argumentos a mitad</td>
+<td style="padding:7px 12px;">Chunking semántico o jerárquico (PageIndex)</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Fine-tuning para conocimiento nuevo</td>
+<td style="padding:7px 12px;color:var(--muted);">El modelo "recuerda" datos de entrenamiento, no el corpus actualizado</td>
+<td style="padding:7px 12px;color:var(--muted);">Fine-tuning no es actualización de conocimiento, es ajuste de comportamiento</td>
+<td style="padding:7px 12px;">RAG para conocimiento dinámico; fine-tuning solo para estilo/tarea</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:7px 12px;font-weight:700;">Golden dataset solo con preguntas simples</td>
+<td style="padding:7px 12px;color:var(--muted);">Métricas altas en eval, fallos en producción</td>
+<td style="padding:7px 12px;color:var(--muted);">El dataset no mide lo que importa en el dominio real</td>
+<td style="padding:7px 12px;">≥30% de preguntas multi-documento o multi-hop en el golden dataset</td>
+</tr>
+<tr>
+<td style="padding:7px 12px;font-weight:700;">RAFT sin suficientes datos de entrenamiento</td>
+<td style="padding:7px 12px;color:var(--muted);">Overfitting al corpus de entrenamiento; generalización pobre</td>
+<td style="padding:7px 12px;color:var(--muted);">r alto con pocos ejemplos; el modelo memoriza en lugar de aprender el patrón</td>
+<td style="padding:7px 12px;">Mínimo 10k pares QA; monitoriza val loss vs train loss</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Invariantes de RAG</h3>
+<div style="margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.8rem;font-family:system-ui,sans-serif;">
+<div style="padding:12px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:8px;">✅ Invariantes positivos</div>
+<ul style="padding-left:14px;line-height:1.9;color:var(--text);">
+<li>La calidad del chunking impacta más que el modelo de embedding en la mayoría de casos</li>
+<li>Context Recall mide si recuperaste lo necesario; Faithfulness mide si lo usaste bien — necesitas ambas</li>
+<li>Un golden dataset mal construido produce métricas altas en eval y fallos en producción</li>
+<li>RAG no elimina alucinaciones — puede producir grounding falso</li>
+</ul>
+</div>
+<div style="padding:12px 16px;background:var(--red-light);border:1px solid var(--red);border-radius:8px;">
+<div style="font-weight:700;color:var(--red);margin-bottom:8px;">❌ Invariantes negativos</div>
+<ul style="padding-left:14px;line-height:1.9;color:var(--text);">
+<li>Un modelo más grande no compensa un retrieval deficiente</li>
+<li>Fine-tuning no es sustituto de RAG para corpus que cambian</li>
+<li>Más dimensiones de embedding no implican mejor retrieval en todos los dominios</li>
+<li>Top-k más alto no mejora calidad si el reranker no está calibrado</li>
+</ul>
+</div>
+</div>
+<hr class="sep" style="margin:32px 0;"/>

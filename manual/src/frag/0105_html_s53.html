@@ -1,0 +1,14 @@
+<h2 id="s53">5.3 El proceso de generación token a token</h2>
+<p>El modelo no genera toda la respuesta a la vez. La construye un token cada vez, de izquierda a derecha, en un proceso iterativo:</p>
+<div class="pipeline">
+<div class="pipe-step hi"><span class="pi">📥</span><div class="pl">Input</div><div class="ps">Prompt completo</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">⚖️</span><div class="pl">Atención</div><div class="ps">Pondera contexto</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">📊</span><div class="pl">Distribución</div><div class="ps">Probabilidad por token</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🎲</span><div class="pl">Muestreo</div><div class="ps">Elige 1 token</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🔁</span><div class="pl">Repite</div><div class="ps">Con el nuevo token</div></div>
+</div>
+<p>La consecuencia más importante de este proceso: <strong>el modelo se compromete con cada token que genera</strong>. Una vez que ha escrito "La respuesta es correcta", los siguientes tokens están condicionados por esa elección. Si el primer token era incorrecto, el modelo construirá un argumento coherente en torno a ese error, no lo corregirá.</p>

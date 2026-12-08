@@ -1,0 +1,20 @@
+
+<p class="sub">Ajusta los parámetros y haz clic en cualquier nodo para inyectar un error: verás qué parte del sistema queda contaminada. La cadena multiplica la fiabilidad; el árbol multiplica las llamadas.</p>
+<div class="ctl">
+  <span class="seg"><button id="arbLin">Lineal</button><button id="arbRec" class="on">Recursivo</button></span>
+  <label>Fiabilidad/nodo <input type="range" id="arbR" min="70" max="99" value="95"><span id="arbRv">95%</span></label>
+  <label id="arbNw">Pasos <input type="range" id="arbN" min="2" max="8" value="5"><span id="arbNv">5</span></label>
+  <label id="arbDw" style="display:none">Profundidad <input type="range" id="arbD" min="1" max="3" value="3"><span id="arbDv">3</span></label>
+  <label id="arbKw" style="display:none">Ramificación <input type="range" id="arbK" min="2" max="3" value="3"><span id="arbKv">3</span></label>
+  <label>Coste/llamada <select id="arbC"><option value="0.05">estándar 0,05 €</option><option value="0.6">razonamiento 0,60 €</option></select></label>
+</div>
+<div class="zona" id="arbZona"></div>
+<p class="ley"><i style="background:var(--bad)"></i>error inyectado<i style="background:var(--der)"></i>construye sobre premisa falsa<i style="background:var(--sin)"></i>síntesis contaminada</p>
+<div class="res">
+  <div>Llamadas al LLM<b id="arbCalls">—</b></div>
+  <div>Coste estimado<b id="arbCost">—</b></div>
+  <div>P(ningún nodo falle)*<b id="arbP">—</b></div>
+  <div id="arbEqW">Lineal equivalente<b id="arbEq">—</b></div>
+</div>
+<p class="vered" id="arbVered" aria-live="polite"></p>
+<p class="nota">*Modelo simplificado de intuición (★): asume errores independientes. En la práctica los errores se correlacionan y la degradación es peor. En producción: max_depth, max_calls, poda activa y validación de la descomposición antes de ejecutar las ramas.</p>

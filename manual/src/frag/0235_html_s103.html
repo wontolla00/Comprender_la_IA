@@ -1,0 +1,16 @@
+<h2 id="s103">10.3 La entropía acumulada: por qué más agentes ≠ mejor sistema</h2>
+<div class="callout-autor">
+<strong>★ Concepto del autor</strong><br/>
+    "Entropía acumulada" es terminología propia de este manual para describir la degradación de fiabilidad en cadenas de agentes. El fenómeno está documentado en la literatura técnica bajo distintos nombres. La fórmula multiplicativa del Cap. 10.3 es una <strong>intuición ilustrativa</strong>, no un modelo empírico validado — los errores reales se correlacionan y amplifican de forma no lineal.
+  </div>
+<p>Cada agente en un pipeline introduce variabilidad. La variabilidad no se suma: se multiplica. Un error del 3% en el agente 1 que alimenta al agente 2 que alimenta al agente 3 puede producir un error del 15-20% en el output final, incluso si cada agente individual es razonablemente fiable.</p>
+<div class="warning">
+<strong>⚠️ Antes de leer esta fórmula: un límite importante</strong>
+    El modelo matemático que sigue asume que los errores de cada agente son <strong>eventos independientes</strong>. En la práctica, no lo son. Un agente que toma una decisión equivocada en el paso 2 condiciona y sesga la decisión del paso 3 —el siguiente agente recibe una premisa falsa y construye sobre ella. Los errores se correlacionan y pueden amplificarse de forma no lineal. La fórmula es útil para desarrollar la intuición, no para hacer predicciones de fiabilidad en producción.
+  </div>
+<p><strong>Una medida, con sus límites.</strong> Kim et al. (<em>Towards a Science of Scaling Agent Systems</em>, arXiv 2512.08296; 260 configuraciones con presupuesto de tokens igualado) miden cuánto se amplifica un error según la arquitectura: 1,0 con un solo agente, 4,4 con un orquestador que supervisa, 7,8 con agentes que debaten entre sí y 17,2 con agentes independientes sin comunicación. Es una medida del fenómeno que este capítulo llama entropía acumulada, con una cautela de los propios autores: tras controlar las demás métricas de coordinación, el efecto de la amplificación no es estadísticamente significativo (p = 0,658), y atribuyen las diferencias entre arquitecturas sobre todo a la eficiencia y al sobrecoste. Se lee como un patrón descriptivo, no como una ley; la fórmula multiplicativa de más abajo sigue siendo una intuición, no un modelo validado.</p>
+<div class="callout">
+<strong>🧪 La matemática de la entropía acumulada — modelo simplificado (errores independientes)</strong>
+<span class="tag" style="background:var(--purple-light);color:var(--purple);margin-left:6px;">★ intuición pedagógica</span><br/>
+    Supón, como ilustración, que cada agente tiene un 5% de tasa de error <strong>y que esos errores fueran independientes</strong> —lo cual, como se explicó arriba, no ocurre en la práctica: los errores se correlacionan y amplifican no linealmente. Este modelo sirve para desarrollar la intuición del problema, no para calcular fiabilidad real en producción. El modelo simplificado nos da:<br/><br/>
+<div id="entw72" style="margin:18px 0;">

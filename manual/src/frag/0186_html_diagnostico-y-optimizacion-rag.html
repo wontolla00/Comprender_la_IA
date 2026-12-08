@@ -1,0 +1,18 @@
+<h2 class="h1">Diagnóstico y optimización RAG</h2>
+<p class="chapter-subtitle">Cómo encontrar exactamente dónde falla un sistema RAG y qué hacer en cada caso.</p>
+<div class="chapter-meta"><span>⏱ 60 minutos</span><span>🎯 Ingenieros, arquitectos, QA</span><span>📋 Prerrequisito: Caps. 5 y 6</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 7</span><dl><dt>Decisión que habilita:</dt><dd>Diagnosticar en qué eslabón de la cadena (recuperación, síntesis, ruido, alucinación, formato) está el fallo, no "probar cosas" al azar.</dd><dt>Riesgo si se ignora:</dt><dd>Aplicar la solución equivocada (p. ej. reranking) a un problema que en realidad es de recuperación, perdiendo semanas de iteración.</dd><dt>Qué hacer mañana:</dt><dd>Usa el árbol de diagnóstico interactivo de este capítulo la próxima vez que un usuario reporte una respuesta rara del sistema.</dd></dl></div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    Un sistema RAG en producción que "a veces falla" es la situación más frustrante en IA aplicada. Este capítulo te da el framework de diagnóstico sistemático para encontrar el eslabón roto en cinco pasos y las técnicas de optimización probadas para cada tipo de fallo.
+  </div>
+<div style="background:linear-gradient(135deg,#450a0a,#7f1d1d);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">El sistema RAG de un banco para consultas de clientes tiene Faithfulness = 0.82 y Answer Relevance = 0.79 en el golden dataset. En producción, el equipo de soporte reporta que cada semana aparecen 3-4 casos donde el sistema responde con información correcta pero de un producto diferente al que preguntó el cliente. Las métricas globales no detectan el problema.</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo sabrás exactamente dónde buscar este tipo de fallo silencioso — y los cuatro anteriores — antes de culpar al LLM.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Diagnosticar</strong> — Diagnosticarás un RAG fallido aplicando los 5 pasos del Cap.6.5 y producirás un informe de causa raíz con propuesta de corrección.</p>
+</div>

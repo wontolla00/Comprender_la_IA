@@ -1,0 +1,19 @@
+<h2 id="s152">15.2 El pipeline de actualización del corpus</h2>
+<p>Este es tu pipeline ETL de siempre, con dos pasos adicionales al final: embedding y carga en la BD vectorial.</p>
+<div class="pipeline">
+<div class="pipe-step"><span class="pi">📄</span><div class="pl">Fuente</div><div class="ps">SharePoint, GDrive, BD</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🔍</span><div class="pl">Detección</div><div class="ps">Docs nuevos o modificados</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">✂️</span><div class="pl">Chunking</div><div class="ps">Según tipo de doc</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🔢</span><div class="pl">Embedding</div><div class="ps">Modelo versionado</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step det"><span class="pi">✅</span><div class="pl">Validación</div><div class="ps">Calidad del chunk</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🗄️</span><div class="pl">Índice</div><div class="ps">BD vectorial</div></div>
+</div>
+<div class="callout">
+<strong>💡 Actualización incremental vs. re-indexación completa</strong>
+    Cuando un documento se actualiza, debes eliminar los chunks de la versión anterior del índice antes de añadir los nuevos. Si no lo haces, el sistema tendrá dos versiones del mismo documento y producirá respuestas contradictorias. Usa IDs de chunk basados en hash del contenido + metadatos de fuente para detectar cambios de forma eficiente sin re-indexar todo el corpus cada vez.
+  </div>

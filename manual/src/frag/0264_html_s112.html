@@ -1,0 +1,106 @@
+<h2 id="s112">11.2 Los cuatro niveles de criticidad</h2>
+<div id="w-criticidad" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">🎯 Los cuatro niveles de criticidad — árbol de decisión</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">Selecciona el nivel de tu sistema para ver los requisitos mínimos en cada dimensión.</p>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px;">
+<div class="crit-card" data-lv="0" onclick="critShow(0)" style="background:rgba(37,99,235,.7);border:2px solid #3b82f6;border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.1rem;">ℹ️</div><div style="font-weight:700;font-size:.75rem;margin-top:4px;">NIVEL 1</div><div style="font-size:.65rem;color:rgba(255,255,255,.7);margin-top:2px;">Informativo</div>
+</div>
+<div class="crit-card" data-lv="1" onclick="critShow(1)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.1rem;">💰</div><div style="font-weight:700;font-size:.75rem;margin-top:4px;">NIVEL 2</div><div style="font-size:.65rem;color:rgba(255,255,255,.55);margin-top:2px;">Económico</div>
+</div>
+<div class="crit-card" data-lv="2" onclick="critShow(2)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.1rem;">⚖️</div><div style="font-weight:700;font-size:.75rem;margin-top:4px;">NIVEL 3</div><div style="font-size:.65rem;color:rgba(255,255,255,.55);margin-top:2px;">Social/Jurídico</div>
+</div>
+<div class="crit-card" data-lv="3" onclick="critShow(3)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;">
+<div style="font-size:1.1rem;">🏥</div><div style="font-weight:700;font-size:.75rem;margin-top:4px;">NIVEL 4</div><div style="font-size:.65rem;color:rgba(255,255,255,.55);margin-top:2px;">Vital</div>
+</div>
+</div>
+<div id="crit-panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div class="crit-content" id="crit-lv0">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#93c5fd;font-weight:700;margin-bottom:6px;">ℹ️ Nivel 1 — Informativo</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Errores reversibles, consecuencias limitadas, bajo impacto por output individual.</p>
+<div style="background:rgba(37,99,235,.2);border-radius:5px;padding:7px 10px;"><strong>Ejemplos:</strong> FAQ, búsqueda interna, recomendaciones de contenido, resúmenes internos</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📋 Requisitos mínimos</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Supervisión estadística</div>
+<div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Golden dataset básico (50+ casos)</div>
+<div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Logging de errores</div>
+<div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Botón de feedback usuario</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">📜 AI Act</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Mínimo riesgo. Sin obligaciones específicas más allá de las obligaciones generales de transparencia.</p>
+<div style="background:rgba(16,185,129,.1);border-radius:5px;padding:7px 10px;font-size:.75rem;"><strong>HITL requerido:</strong> No</div>
+</div>
+</div>
+</div>
+<div class="crit-content" id="crit-lv1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">💰 Nivel 2 — Económico</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Errores con impacto económico directo. Reversibles pero con coste real. Mayor superficie de fraude.</p>
+<div style="background:rgba(251,191,36,.15);border-radius:5px;padding:7px 10px;"><strong>Ejemplos:</strong> scoring de riesgo, optimización de precios, recomendaciones financieras, gestión de inventario automatizada</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📋 Requisitos mínimos</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">HOTL (Human On The Loop)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Golden dataset robusto (200+ casos)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Patrón sándwich completo</div>
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Circuit breaker configurado</div>
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Audit trail de decisiones</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">📜 AI Act</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Riesgo limitado o alto según dominio. Vigilar categorías de riesgo limitado (Art. 6-7).</p>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:7px 10px;font-size:.75rem;"><strong>HITL requerido:</strong> Para decisiones de alto impacto individual</div>
+</div>
+</div>
+</div>
+<div class="crit-content" id="crit-lv2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#f9a8d4;font-weight:700;margin-bottom:6px;">⚖️ Nivel 3 — Social/Jurídico</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Errores con impacto en derechos, empleo o libertad. Reversibilidad costosa. Alto riesgo de sesgo discriminatorio.</p>
+<div style="background:rgba(219,39,119,.15);border-radius:5px;padding:7px 10px;"><strong>Ejemplos:</strong> selección de personal, acceso a crédito, moderación de contenido masiva, asignación de recursos públicos</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📋 Requisitos mínimos</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(219,39,119,.1);border-radius:4px;padding:5px 8px;">HITL obligatorio en decisiones individuales</div>
+<div style="background:rgba(219,39,119,.1);border-radius:4px;padding:5px 8px;">Evaluación de sesgo (género, etnia, edad)</div>
+<div style="background:rgba(219,39,119,.1);border-radius:4px;padding:5px 8px;">Explicabilidad del output</div>
+<div style="background:rgba(219,39,119,.1);border-radius:4px;padding:5px 8px;">Mecanismo de recurso para el afectado</div>
+<div style="background:rgba(219,39,119,.1);border-radius:4px;padding:5px 8px;">Documentación técnica completa (AI Act)</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">📜 AI Act</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Alto riesgo (Anexo III). Evaluación de conformidad antes del deployment. Registro en base de datos UE.</p>
+<div style="background:rgba(219,39,119,.15);border-radius:5px;padding:7px 10px;font-size:.75rem;"><strong>HITL requerido:</strong> Sí, en todas las decisiones que afecten individualmente</div>
+</div>
+</div>
+</div>
+<div class="crit-content" id="crit-lv3" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">🏥 Nivel 4 — Vital</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Errores con riesgo para la vida o la salud. Irreversibles. Margen de error prácticamente cero.</p>
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:7px 10px;"><strong>Ejemplos:</strong> diagnóstico médico, conducción autónoma, control de infraestructura crítica, dosificación farmacológica</div>
+</div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📋 Requisitos mínimos</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(220,38,38,.15);border-radius:4px;padding:5px 8px;">HITL completo + revisión doble</div>
+<div style="background:rgba(220,38,38,.15);border-radius:4px;padding:5px 8px;">Certificación previa al despliegue</div>
+<div style="background:rgba(220,38,38,.15);border-radius:4px;padding:5px 8px;">Sistema de fallback determinista</div>
+<div style="background:rgba(220,38,38,.15);border-radius:4px;padding:5px 8px;">Audit inmutable de toda decisión</div>
+<div style="background:rgba(220,38,38,.15);border-radius:4px;padding:5px 8px;">Kill switch verificado</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">📜 AI Act</div>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Alto riesgo máximo. Evaluación de conformidad por tercero notificado. Supervisión post-mercado continua.</p>
+<div style="background:rgba(220,38,38,.2);border-radius:5px;padding:7px 10px;font-size:.75rem;"><strong>HITL requerido:</strong> Siempre. Sin excepción.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

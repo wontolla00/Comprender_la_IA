@@ -1,0 +1,351 @@
+<h2 id="s-puente-lora" data-nivel="profundidad">1.6b Lo mínimo que necesitas antes de LoRA y RAFT</h2>
+<p style="color:var(--muted);font-size:.82rem;margin:-8px 0 16px;font-style:italic;">(Nota de numeración: esta sección puente se referencia como "1.6b" por su posición justo antes de 1.7 — el capítulo no contempla secciones 1.5 ni 1.6 independientes.)</p>
+<div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
+<strong>⚠ Por qué existe esta sección</strong>
+  El manual promete "sin matemáticas del entrenamiento". Esa promesa es honesta para la mayor parte del contenido. Pero los capítulos 1.8 (RAFT en profundidad) y 5 (fine-tuning y LoRA) presuponen tres ideas que nadie te explicó. Sin ellas vas a llegar al Cap. 5 y a copiar <code>r=8, alpha=16</code> de un blog sin saber qué estás haciendo. Esta sección son 15 minutos. No hay derivadas. Hay tres ideas y cuatro números.
+</div>
+<div class="callout" style="border-color:#0891b2;background:#f0f9ff;">
+<strong>🧭 Puedes saltarte esta sección ahora mismo — y volver antes del Cap. 5</strong>
+  1.6b y 1.8 están marcadas "Obligatorio" porque cierran el arco del Cap. 1, no porque haga falta dominarlas hoy. Si tu objetivo inmediato es entender el pipeline RAG (el resto del Cap. 1) y todavía no vas a tocar fine-tuning, salta directamente a <a href="#s18raft" style="color:#0891b2;">1.x — Ejercicio práctico</a> o al <a href="#cap2">Cap. 2</a>, y vuelve aquí justo antes de abrir el <a href="#cap5">Cap. 5</a> — es exactamente el prerrequisito que ese capítulo necesita, ni antes ni después. No pierdes nada por leerlo más tarde; sí pierdes contexto si lo lees ahora sin necesidad inmediata de aplicarlo.
+</div>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>Idea 1 — Un modelo es una hoja de cálculo de 4.000 millones de celdas</h3>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<p>Olvida por un momento la palabra "inteligencia". Un LLM de 7B parámetros es, en su capa más desnuda, un conjunto de <strong>matrices de números decimales</strong>. Una capa típica de atención tiene dimensión 4096 × 4096: 16,7 millones de celdas, cada una con un valor como 0.0023 o −0.847. Cuando el modelo "responde", está haciendo multiplicaciones de matrices muy rápidas.</p>
+<!-- Visualización: matriz como hoja de cálculo -->
+<div style="margin:28px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:var(--accent);color:white;padding:12px 20px;font-weight:700;font-size:.88rem;">
+      📊 Una capa de atención — visualizada como hoja de cálculo
+    </div>
+<div style="padding:20px;background:var(--card-bg);">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+<!-- Matriz visual -->
+<div>
+<div style="font-size:.78rem;color:var(--muted);margin-bottom:10px;font-weight:600;">CAPA REAL (4096 × 4096)</div>
+<div style="position:relative;background:#f1f5f9;border-radius:8px;padding:12px;overflow:hidden;">
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px;opacity:.6;font-size:.55rem;font-family:'IBM Plex Mono',monospace;color:var(--text);">
+<!-- Row samples -->
+<div style="background:#dbeafe;padding:3px;text-align:center;border-radius:2px;">0.023</div>
+<div style="background:#fee2e2;padding:3px;text-align:center;border-radius:2px;">-0.84</div>
+<div style="background:#dcfce7;padding:3px;text-align:center;border-radius:2px;">0.001</div>
+<div style="background:#dbeafe;padding:3px;text-align:center;border-radius:2px;">0.192</div>
+<div style="background:#ede9fe;padding:3px;text-align:center;border-radius:2px;">-0.03</div>
+<div style="background:#dcfce7;padding:3px;text-align:center;border-radius:2px;">0.774</div>
+<div style="background:#fee2e2;padding:3px;text-align:center;border-radius:2px;">-0.12</div>
+<div style="background:#fefce8;padding:3px;text-align:center;border-radius:2px;">0.044</div>
+<div style="background:#ede9fe;padding:3px;text-align:center;border-radius:2px;">-0.55</div>
+<div style="background:#dcfce7;padding:3px;text-align:center;border-radius:2px;">0.318</div>
+<div style="background:#fefce8;padding:3px;text-align:center;border-radius:2px;">-0.09</div>
+<div style="background:#dbeafe;padding:3px;text-align:center;border-radius:2px;">0.006</div>
+<div style="background:#fee2e2;padding:3px;text-align:center;border-radius:2px;">-0.71</div>
+<div style="background:#dcfce7;padding:3px;text-align:center;border-radius:2px;">0.234</div>
+<div style="background:#ede9fe;padding:3px;text-align:center;border-radius:2px;">-0.48</div>
+<div style="background:#fefce8;padding:3px;text-align:center;border-radius:2px;">0.119</div>
+<div style="background:#fee2e2;padding:3px;text-align:center;border-radius:2px;">0.887</div>
+<div style="background:#dbeafe;padding:3px;text-align:center;border-radius:2px;">-0.02</div>
+<div style="background:#fefce8;padding:3px;text-align:center;border-radius:2px;">0.456</div>
+<div style="background:#ede9fe;padding:3px;text-align:center;border-radius:2px;">0.033</div>
+<div style="background:#dcfce7;padding:3px;text-align:center;border-radius:2px;">-0.89</div>
+<div style="background:#dbeafe;padding:3px;text-align:center;border-radius:2px;">0.201</div>
+<div style="background:#fee2e2;padding:3px;text-align:center;border-radius:2px;">-0.34</div>
+<div style="background:#fefce8;padding:3px;text-align:center;border-radius:2px;">0.078</div>
+</div>
+<div style="position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,#f1f5f9);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;">
+<span style="font-size:.65rem;color:var(--muted);">… 16.777.216 celdas en total …</span>
+</div>
+</div>
+<div style="margin-top:10px;font-size:.75rem;color:var(--muted);">Cada celda es un número decimal. <strong>Fine-tuning = cambiar esos números</strong> para que el modelo responda diferente.</div>
+</div>
+<!-- Explicación -->
+<div style="font-size:.82rem;line-height:1.8;">
+<div style="margin-bottom:14px;padding:12px;background:var(--red-light);border-radius:8px;">
+<div style="font-weight:700;color:var(--red);margin-bottom:6px;">❌ Fine-tuning completo</div>
+<div style="color:var(--text);">Reescribir <strong>todas las celdas</strong> de <strong>todas las capas</strong>. Un modelo de 7B tiene ~280 matrices de este tamaño. Necesitas 80 GB de VRAM mínimo. Cuesta miles de euros.</div>
+</div>
+<div style="padding:12px;background:var(--green-light);border-radius:8px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:6px;">✅ LoRA</div>
+<div style="color:var(--text);">No tocas esas celdas. <strong>Añades dos matrices pequeñas al lado</strong> y solo entrenas esas. La hoja original queda congelada. Cabe en 8 GB de VRAM.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>Idea 2 — LoRA añade dos matrices pequeñas. Su producto es el cambio.</h3>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<p>En lugar de reescribir la matriz original W₀, LoRA añade dos matrices A y B mucho más pequeñas. La actualización efectiva del modelo es:</p>
+<!-- Fórmula visual -->
+<div style="margin:24px 0;font-family:'IBM Plex Mono',monospace;text-align:center;">
+<div style="display:inline-block;background:var(--card-bg);border:2px solid var(--accent);border-radius:12px;padding:20px 32px;">
+<div style="font-size:1.1rem;color:var(--text);letter-spacing:.02em;">
+<span style="color:var(--accent);font-weight:700;">W</span>
+<span style="color:var(--muted);font-size:.9rem;"> = </span>
+<span style="color:var(--slate);">W₀</span>
+<span style="color:var(--muted);font-size:.9rem;"> + </span>
+<span style="color:var(--orange);font-weight:700;">α/r</span>
+<span style="color:var(--muted);font-size:.9rem;"> · </span>
+<span style="color:var(--purple);font-weight:700;">B·A</span>
+</div>
+<div style="display:flex;justify-content:space-around;margin-top:14px;font-size:.7rem;gap:12px;">
+<div style="text-align:center;color:var(--slate);">
+<div style="font-size:1rem;">W₀</div>
+<div style="color:var(--muted);margin-top:2px;">congelada<br/>nunca cambia</div>
+</div>
+<div style="text-align:center;color:var(--orange);">
+<div style="font-size:1rem;">α/r</div>
+<div style="color:var(--muted);margin-top:2px;">amplificador<br/>controla escala</div>
+</div>
+<div style="text-align:center;color:var(--purple);">
+<div style="font-size:1rem;">B·A</div>
+<div style="color:var(--muted);margin-top:2px;">lo que aprendes<br/>solo esto entrenas</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Diagrama de las dos matrices -->
+<div style="margin:28px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:var(--purple);color:white;padding:12px 20px;font-weight:700;font-size:.88rem;">
+      🔬 Las dos matrices de LoRA — visualizadas a escala real
+    </div>
+<div style="padding:24px;background:var(--card-bg);">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
+<!-- W0 -->
+<div style="text-align:center;">
+<div style="width:80px;height:80px;background:linear-gradient(135deg,#94a3b8,#64748b);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:white;font-weight:700;margin:0 auto;">W₀<br/>4096×4096</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:6px;">16.7M pesos<br/><span style="color:var(--red);">congelada ❄</span></div>
+</div>
+<div style="font-size:1.4rem;color:var(--muted);">+</div>
+<!-- Scale -->
+<div style="text-align:center;">
+<div style="width:36px;height:36px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:white;font-weight:700;margin:0 auto;">α/r</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:6px;">amplificador</div>
+</div>
+<!-- B -->
+<div style="text-align:center;">
+<div style="width:20px;height:80px;background:linear-gradient(180deg,#7c3aed,#a855f7);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:white;writing-mode:vertical-rl;margin:0 auto;">B 4096×r</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:6px;">32k pesos<br/><span style="color:var(--green);">entrenas ✓</span></div>
+</div>
+<div style="font-size:1rem;color:var(--muted);">·</div>
+<!-- A -->
+<div style="text-align:center;">
+<div style="width:80px;height:20px;background:linear-gradient(90deg,#7c3aed,#a855f7);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:white;margin:0 auto;">A r×4096</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:6px;">32k pesos<br/><span style="color:var(--green);">entrenas ✓</span></div>
+</div>
+<div style="font-size:1.4rem;color:var(--accent);">=</div>
+<!-- Result -->
+<div style="text-align:center;">
+<div style="width:80px;height:80px;background:linear-gradient(135deg,#2563eb,#0891b2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:white;font-weight:700;margin:0 auto;">W<br/>actualizada</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:6px;">65k pesos<br/>0,39% del original</div>
+</div>
+</div>
+<div style="margin-top:20px;padding:14px;background:var(--purple-light);border-radius:8px;font-size:.8rem;line-height:1.7;">
+<strong>Por qué funciona:</strong> el producto B·A es una matriz del mismo tamaño que W₀, pero construida como la multiplicación de dos matrices muy delgadas. Matemáticamente, eso se llama "proyección de rango bajo". La intuición: en lugar de editar el mapa entero de España, editas solo 8 carreteras principales. El resto del territorio no cambia.
+      </div>
+</div>
+</div>
+</div>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>Idea 3 — r controla capacidad, α controla volumen</h3>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<p>Estos son los dos hiperparámetros que vas a elegir siempre. No son intercambiables y confundirlos es el error más común.</p>
+<!-- Analogía del ecualizador -->
+<div style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;padding:14px 20px;font-weight:700;font-size:.88rem;">
+      🎛 La analogía del ecualizador de audio
+    </div>
+<div style="padding:20px;background:var(--card-bg);display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+<div>
+<div style="font-weight:700;color:var(--purple);font-size:.88rem;margin-bottom:10px;">r — cuántas bandas tocas</div>
+<!-- Equalizer visual r=8 -->
+<div style="background:#f1f5f9;border-radius:8px;padding:14px;margin-bottom:12px;">
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:8px;font-weight:600;">r = 8 (dominio estrecho: ej. adaptar estilo)</div>
+<div style="display:flex;align-items:flex-end;gap:4px;height:50px;">
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:60%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:40%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:75%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:30%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:55%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:45%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:65%;"></div>
+<div style="flex:1;background:var(--purple);border-radius:2px 2px 0 0;height:35%;"></div>
+</div>
+<div style="font-size:.68rem;color:var(--muted);margin-top:6px;">8 frecuencias independientes. Suficiente para adaptar tono, vocabulario técnico, formato de respuesta.</div>
+</div>
+<div style="background:#f1f5f9;border-radius:8px;padding:14px;">
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:8px;font-weight:600;">r = 64 (tarea muy distinta: ej. chat → código legal)</div>
+<div style="display:flex;align-items:flex-end;gap:2px;height:50px;">
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:70%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:45%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:80%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:35%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:60%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:50%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:75%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:40%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:55%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:65%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:30%;"></div>
+<div style="flex:1;background:#0891b2;border-radius:1px 1px 0 0;height:70%;"></div>
+</div>
+<div style="font-size:.68rem;color:var(--muted);margin-top:6px;">64 frecuencias. Más capacidad de cambio, más riesgo de overfitting con pocos datos.</div>
+</div>
+</div>
+<div>
+<div style="font-weight:700;color:var(--orange);font-size:.88rem;margin-bottom:10px;">α — cuánto subes el volumen master</div>
+<div style="background:#f1f5f9;border-radius:8px;padding:14px;margin-bottom:12px;">
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:10px;font-weight:600;">α/r = el multiplicador efectivo</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:.75rem;">
+<div style="display:flex;align-items:center;gap:8px;">
+<div style="width:100px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;">r=8, α=16</div>
+<div style="flex:1;background:var(--border);border-radius:4px;height:16px;overflow:hidden;">
+<div style="background:var(--orange);height:100%;width:50%;"></div>
+</div>
+<div style="font-weight:700;color:var(--orange);width:30px;">×2.0</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<div style="width:100px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;">r=8, α=8</div>
+<div style="flex:1;background:var(--border);border-radius:4px;height:16px;overflow:hidden;">
+<div style="background:var(--yellow);height:100%;width:25%;"></div>
+</div>
+<div style="font-weight:700;color:var(--yellow);width:30px;">×1.0</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<div style="width:100px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;">r=64, α=16</div>
+<div style="flex:1;background:var(--border);border-radius:4px;height:16px;overflow:hidden;">
+<div style="background:var(--red);height:100%;width:6%;"></div>
+</div>
+<div style="font-weight:700;color:var(--red);width:30px;">×0.25</div>
+</div>
+</div>
+<div style="margin-top:10px;font-size:.72rem;color:var(--muted);padding:8px;background:var(--orange-light);border-radius:6px;">
+<strong>Regla práctica:</strong> α = 2×r mantiene el multiplicador en ×2.0 independientemente del rango que elijas. Es el default más común porque da estabilidad.
+          </div>
+</div>
+<div style="background:var(--yellow-light);border:1px solid var(--yellow);border-radius:8px;padding:12px;font-size:.78rem;line-height:1.7;">
+<strong>⚠ El error más frecuente:</strong> subir r de 8 a 64 creyendo que tendrás "más capacidad de aprendizaje" sin ajustar α. Si mantienes α=16, el multiplicador cae de ×2 a ×0.25 — el modelo aprende 8 veces más despacio. Para mantener la misma velocidad de aprendizaje con r=64, necesitas α=128.
+        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>Idea 3b — Por qué la inicialización importa (sin álgebra)</h3>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<p>Al inicio del entrenamiento, LoRA inicializa B en cero y A con números pequeños aleatorios. ¿Por qué? La respuesta tiene intuición directa:</p>
+<div style="margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:system-ui,sans-serif;font-size:.82rem;">
+<div style="border:1px solid var(--green);border-radius:10px;overflow:hidden;">
+<div style="background:var(--green);color:white;padding:8px 14px;font-weight:700;font-size:.78rem;">✅ LoRA: B=0, A=pequeño</div>
+<div style="padding:14px;background:var(--green-light);">
+<p style="margin-bottom:8px;">Al principio, B·A = 0. La actualización inicial es <strong>cero</strong>. El modelo empieza exactamente donde el preentrenamiento lo dejó.</p>
+<p>Resultado: el optimizador puede explorar gradualmente, sin saltar a un territorio desconocido desde el primer paso. El entrenamiento es estable.</p>
+</div>
+</div>
+<div style="border:1px solid var(--red);border-radius:10px;overflow:hidden;">
+<div style="background:var(--red);color:white;padding:8px 14px;font-weight:700;font-size:.78rem;">❌ Si inicializaras B con valores grandes</div>
+<div style="padding:14px;background:var(--red-light);">
+<p style="margin-bottom:8px;">El primer paso de entrenamiento aplicaría un cambio grande al modelo. Los pesos del preentrenamiento quedarían "borrados" antes de que el optimizador encuentre su dirección.</p>
+<p>Resultado: el modelo "olvida" lo que sabía antes de ver un solo ejemplo de tu dataset. Catastrophic forgetting desde el primer batch.</p>
+</div>
+</div>
+</div>
+<div class="callout" style="border-color:var(--purple);background:var(--purple-light);">
+<strong>💡 LoRA+ y el límite de lo que la intuición puede darte</strong><br/>
+  Existe una variante llamada LoRA+ que usa <em>learning rates distintos</em> para A y B. La justificación teórica viene del análisis del espacio de gradientes — no es algo que puedas entender completamente sin al menos la idea de cómo el optimizador actualiza pesos según su magnitud. Si llegas a necesitar LoRA+, ese es el momento de hacer el prerrequisito de 1 hora que enlazamos al final de esta sección. Para el 95% de los casos de uso, la inicialización estándar con B=0 y α=2r es suficiente.
+</div>
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!-- CALCULADORA INTERACTIVA -->
+<!-- ─────────────────────────────────────────────────────────────── -->
+<h3>Calculadora de parámetros LoRA</h3>
+<p>Antes de abrir un script de fine-tuning, usa esta calculadora para saber exactamente cuántos parámetros estás entrenando y qué multiplicador de escala estás aplicando.</p>
+<div id="w-lora-calc" style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="border:2px solid var(--accent);border-radius:14px;overflow:hidden;">
+<div style="background:linear-gradient(135deg,#1e40af,#1e3a5f);padding:16px 20px;color:white;">
+<div style="font-weight:700;font-size:.95rem;">🧮 Calculadora LoRA — parámetros y escala</div>
+<div style="font-size:.75rem;color:rgba(255,255,255,.6);margin-top:2px;">Ajusta los parámetros y ve el impacto en tiempo real</div>
+</div>
+<div style="padding:24px;background:var(--card-bg);">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:24px;">
+<!-- d_model -->
+<div>
+<label style="font-size:.8rem;font-weight:600;color:var(--text);display:block;margin-bottom:8px;">Dimensión del modelo (d)</label>
+<select id="lc-dim" onchange="loraCalc()" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;background:var(--card-bg);color:var(--text);">
+<option value="768">768 — BERT-base / pequeño</option>
+<option value="1024">1024 — GPT2-large</option>
+<option value="2048">2048 — Llama 1B</option>
+<option selected="" value="4096">4096 — Llama 7B / Qwen 7B</option>
+<option value="5120">5120 — Llama 13B</option>
+<option value="8192">8192 — Llama 70B</option>
+</select>
+</div>
+<!-- r -->
+<div>
+<label style="font-size:.8rem;font-weight:600;color:var(--purple);display:block;margin-bottom:8px;">Rango r</label>
+<div style="display:flex;align-items:center;gap:10px;">
+<input id="lc-r" max="128" min="1" oninput="loraCalc()" style="flex:1;accent-color:var(--purple);" type="range" value="8"/>
+<span id="lc-r-val" style="font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--purple);min-width:30px;">8</span>
+</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:4px;">1–128. Típico: 4, 8, 16, 32, 64</div>
+</div>
+<!-- alpha -->
+<div>
+<label style="font-size:.8rem;font-weight:600;color:var(--orange);display:block;margin-bottom:8px;">Alpha (α)</label>
+<div style="display:flex;align-items:center;gap:10px;">
+<input id="lc-alpha" max="256" min="1" oninput="loraCalc()" style="flex:1;accent-color:var(--orange);" type="range" value="16"/>
+<span id="lc-alpha-val" style="font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--orange);min-width:30px;">16</span>
+</div>
+<div style="font-size:.7rem;color:var(--muted);margin-top:4px;">Típico: igual a r o 2×r</div>
+</div>
+</div>
+<!-- Results -->
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+<div style="background:var(--accent-light);border-radius:10px;padding:14px;text-align:center;">
+<div style="font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;">PESOS ORIGINALES</div>
+<div id="lc-orig" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.95rem;color:var(--text);">16.8M</div>
+<div style="font-size:.65rem;color:var(--muted);margin-top:2px;">por capa</div>
+</div>
+<div style="background:var(--purple-light);border-radius:10px;padding:14px;text-align:center;">
+<div style="font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;">PESOS LoRA (A+B)</div>
+<div id="lc-lora" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.95rem;color:var(--purple);">65.5K</div>
+<div style="font-size:.65rem;color:var(--muted);margin-top:2px;">entrenable</div>
+</div>
+<div style="background:var(--green-light);border-radius:10px;padding:14px;text-align:center;">
+<div style="font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;">AHORRO</div>
+<div id="lc-saving" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.95rem;color:var(--green);">99.6%</div>
+<div style="font-size:.65rem;color:var(--muted);margin-top:2px;">menos parámetros</div>
+</div>
+<div style="background:var(--orange-light);border-radius:10px;padding:14px;text-align:center;">
+<div style="font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;">MULTIPLICADOR α/r</div>
+<div id="lc-scale" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.95rem;color:var(--orange);">×2.00</div>
+<div style="font-size:.65rem;color:var(--muted);margin-top:2px;">escala efectiva</div>
+</div>
+</div>
+<!-- Diagnosis -->
+<div id="lc-diagnosis" style="padding:12px 16px;border-radius:8px;font-size:.8rem;line-height:1.6;background:var(--green-light);border:1px solid var(--green);color:var(--text);">
+        ✅ Configuración equilibrada. r=8 con α=16 (×2.0) es el punto de partida recomendado para adaptación de dominio o estilo.
+      </div>
+<!-- Guide -->
+<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.75rem;">
+<div style="padding:10px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;">
+<div style="font-weight:700;color:var(--text);margin-bottom:6px;">¿Cuándo subir r?</div>
+<ul style="padding-left:14px;color:var(--muted);line-height:1.8;">
+<li>La tarea es muy diferente al preentrenamiento</li>
+<li>Loss de entrenamiento <em>y</em> validación se estancan</li>
+<li>Tienes muchos datos de calidad (&gt;50k ejemplos)</li>
+</ul>
+</div>
+<div style="padding:10px 14px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;">
+<div style="font-weight:700;color:var(--text);margin-bottom:6px;">¿Cuándo NO subir r?</div>
+<ul style="padding-left:14px;color:var(--muted);line-height:1.8;">
+<li>Train loss baja pero val loss sube → overfitting</li>
+<li>Pocos datos (&lt;10k ejemplos)</li>
+<li>Solo adaptas estilo o vocabulario de dominio</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>

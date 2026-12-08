@@ -1,0 +1,21 @@
+<h2 id="s219">21.9 Qué controlas y qué NO garantizas</h2>
+<p>Esta tabla es la diferencia entre vender IA y operarla. Úsala para calibrar expectativas con clientes y equipos antes del despliegue.</p>
+<table>
+<thead>
+<tr>
+<th style="background:rgba(16,185,129,.08);color:#065f46;" scope="col">✅ Sí controlas (con diseño adecuado)</th>
+<th style="background:rgba(220,38,38,.08);color:#7f1d1d;" scope="col">❌ NO garantizas (aunque lo prometan)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Rol, tono y personalidad del asistente</td><td>Que una frase ingeniosa ignore los rechazos de seguridad</td></tr>
+<tr><td>Formato de salida (JSON, Markdown, tabla)</td><td>Que el modelo mantenga una identidad falsa más de 3 turnos bajo presión</td></tr>
+<tr><td>Nivel de detalle y longitud de respuesta</td><td>Ausencia de alucinación bajo presión adversaria sostenida</td></tr>
+<tr><td>Contexto hipotético acotado ("para este ejercicio...")</td><td>Que el modelo "olvide" su entrenamiento base con un prompt</td></tr>
+<tr><td>Temperatura y parámetros de muestreo</td><td>Que un jailbreak no sea transferible a otros modelos del mismo proveedor</td></tr>
+<tr><td>Logs, trazabilidad y audit trail</td><td>Que el filtro de texto detecte ataques vía imagen o audio</td></tr>
+<tr><td>Clasificadores de entrada y salida (Patrón Sándwich)</td><td>Que el ASR permanezca estable cuando el modelo se actualiza</td></tr>
+<tr><td>LLM Salting para anti-reutilización de jailbreaks</td><td>Que un agente con herramientas rechace inyecciones en documentos recuperados</td></tr>
+<tr><td>Qué datos, herramientas y canales de salida coexisten en cada flujo (tríada letal, 21.5)</td><td>Que un clasificador de inyecciones detecte un ataque diseñado para rodearlo</td></tr>
+</tbody>
+</table>

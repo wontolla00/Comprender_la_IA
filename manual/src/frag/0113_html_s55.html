@@ -1,0 +1,12 @@
+<h2 id="s55">5.5 La ventana de contexto: su límite real</h2>
+<p>La ventana de contexto es la cantidad máxima de texto que el modelo puede procesar en una sola llamada. Modelos actuales tienen ventanas de 128K tokens (GPT-4o), 200K (Claude 3.7 Sonnet) o 1M tokens (Gemini 1.5 Pro). Un token equivale aproximadamente a 0.75 palabras en inglés o 0.6 palabras en español.</p>
+<table>
+<thead><tr><th scope="col">Longitud</th><th scope="col">Equivalente aproximado</th><th scope="col">Cabe en 128K tokens</th></tr></thead>
+<tbody>
+<tr><td>1.000 tokens</td><td>~750 palabras / 1 artículo</td><td>✅ Holgado</td></tr>
+<tr><td>10.000 tokens</td><td>~7.500 palabras / informe largo</td><td>✅</td></tr>
+<tr><td>50.000 tokens</td><td>~37.500 palabras / libro fino</td><td>✅</td></tr>
+<tr><td>100.000 tokens</td><td>~75.000 palabras / novela corta</td><td>⚠️ Cerca del límite</td></tr>
+<tr><td>500.000 tokens</td><td>~375.000 palabras / enciclopedia</td><td>❌ Necesita RAG</td></tr>
+</tbody>
+</table>

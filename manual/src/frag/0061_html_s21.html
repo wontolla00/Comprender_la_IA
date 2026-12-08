@@ -1,0 +1,4 @@
+<h2 id="s21">2.1 El problema del esquema en IA</h2>
+<p>Tu trabajo con datos siempre comienza por el esquema. Defines tipos, relaciones, restricciones. El esquema es la razón por la que dos registros son comparables: ambos tienen una columna <code>precio</code> de tipo <code>float</code>, y puedes comparar 3.50 con 12.99 directamente.</p>
+<p>Ahora considera esta pregunta: ¿cómo comparas "el sistema falla cuando hay mucho tráfico" con "la plataforma se cae bajo carga alta"? Son la misma idea. Ningún esquema las conecta. No hay columna común. No hay foreign key. No hay JOIN posible.</p>
+<p>Este es el problema que los embeddings resuelven: <strong>crear un esquema implícito para el significado</strong>. Un esquema que no defines tú, sino que el modelo aprende del lenguaje.</p>

@@ -1,0 +1,14 @@
+<h2 id="s91">9.1 Qué son los modelos de razonamiento nativo<span class="version-badge">2026-08</span></h2>
+<p>Los modelos de razonamiento nativo son una familia de LLMs que realizan una fase de "pensamiento interno" antes de generar la respuesta visible. Este pensamiento —invisible para el usuario por defecto— funciona como un borrador donde el modelo explora múltiples caminos, detecta inconsistencias, corrige errores intermedios y sintetiza una respuesta más robusta.</p>
+<p>No es Chain-of-Thought externo. Es un proceso interno del modelo, entrenado específicamente para razonar antes de responder, no para razonar mientras responde.</p>
+<table>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Proveedor</th><th scope="col">Razonamiento</th><th scope="col">Disponibilidad</th></tr></thead>
+<tbody>
+<tr><td>o1</td><td>OpenAI</td><td>Cadena de pensamiento interna, no visible</td><td>API + ChatGPT Pro</td></tr>
+<tr><td>o3 / o3-mini</td><td>OpenAI</td><td>Razonamiento más potente que o1, ajustable</td><td>API (2025)</td></tr>
+<tr><td>Gemini 2.0 Flash Thinking</td><td>Google</td><td>Pensamiento visible en la respuesta</td><td>API + AI Studio</td></tr>
+<tr><td>Claude 3.7 Sonnet (extended thinking)</td><td>Anthropic</td><td>Budget de "thinking tokens" configurable</td><td>API</td></tr>
+<tr><td>DeepSeek R1</td><td>DeepSeek</td><td>Cadena de pensamiento visible, open weights</td><td>Open source + API</td></tr>
+</tbody>
+</table>
+<p class="vida-enlace"><em>Material volátil: <a href="#s91-arc-agi3">§9.1 (Concepto del autor: ARC-AGI-3 — el límite arquitectónico de los LLMs)</a>, en volatil/modelos.</em></p>

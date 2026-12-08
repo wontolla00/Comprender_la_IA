@@ -1,0 +1,225 @@
+<h2 id="s99">9.9 La escalera de la IA: el marco de decisión antes de escribir código</h2>
+<div class="callout-autor">
+<strong>★ Marco conceptual del autor</strong><br/>
+    "La Escalera de la IA" es un marco de decisión propio de este manual, no terminología del sector. Otros profesionales pueden usar clasificaciones distintas. El valor del marco está en la lógica de progresión, no en los nombres de los peldaños.
+  </div>
+<div class="callout concept">
+<h4>📐 Concepto externo integrado</h4>
+<p>Las secciones anteriores han descrito qué son y cómo funcionan las distintas arquitecturas. Esta sección responde una pregunta previa: <em>¿cuál es la arquitectura mínima que resuelve el problema?</em></p>
+<p>La arquitectura incorrecta no es solo un gasto innecesario — es también un sistema más frágil, más difícil de depurar y con mayor superficie de ataque. El principio que lo articula: quedarse siempre en el nivel más bajo que resuelva el problema real.</p>
+</div>
+<table style="margin-top:16px;">
+<thead>
+<tr><th scope="col">Nivel</th><th scope="col">Cuándo usarlo</th><th scope="col">Ejemplos reales</th><th scope="col">Perfil de coste</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nivel 0</strong> — Sin LLM</td>
+<td>Input acotado, lógica estable, reglas definibles</td>
+<td>Validar un IBAN, enrutar ticket por palabras clave, detectar fraude con modelo tabular, calcular descuento con reglas de negocio</td>
+<td>Prácticamente cero. Cero tokens. CPU, microsegundos.</td>
+</tr>
+<tr>
+<td><strong>Nivel 1</strong> — Llamada única</td>
+<td>Se necesita comprensión de lenguaje natural pero la tarea es una transformación única</td>
+<td>Resumir un correo, clasificar sentimiento, extraer datos de factura, traducir un párrafo</td>
+<td>Variable según contexto. Una llamada no implica coste fijo — lo marcan los tokens. Con RAG, los documentos inyectados pueden disparar los tokens de entrada por encima de un workflow entero.</td>
+</tr>
+<tr>
+<td><strong>Nivel 2</strong> — Workflow</td>
+<td>Varios pasos conocidos de antemano. El flujo no depende de resultados intermedios.</td>
+<td>Generar informe (extraer → redactar → revisar tono), clasificador que deriva a prompts especializados, moderación en dos fases</td>
+<td>~3–5× una llamada simple, pero <strong>predecible</strong>. Pasos fijos: el coste total es estimable antes de ejecutar.</td>
+</tr>
+<tr>
+<td><strong>Nivel 3</strong> — Agente</td>
+<td>El camino no se puede predefinir porque depende de resultados intermedios <em>y</em> el espacio de acciones es abierto</td>
+<td>Investigar un tema decidiendo qué buscar a continuación, depurar código iterativamente, orquestar APIs sin guion fijo</td>
+<td>Crecimiento cuasi-cuadrático (→ ver 9.7). Cada herramienta y permiso adicional amplía también la superficie de ataque.</td>
+</tr>
+</tbody>
+</table>
+<p style="margin-top:14px;"><strong>La pregunta que debe preceder a cualquier decisión de arquitectura:</strong> ¿cuál es el peldaño más bajo que resuelve el problema? El Nivel 3 no es «la versión avanzada» — es la opción más cara, más frágil y con mayor riesgo de seguridad, justificada solo cuando los niveles inferiores genuinamente no alcanzan. El salto del Nivel 2 al Nivel 3 no es un peldaño más: es un cambio de presupuesto, de complejidad técnica y de decisiones de seguridad.</p>
+<div class="warning" style="margin-top:10px;margin-bottom:0;">
+<strong>⚠️ Trampa frecuente — el agente que no debería serlo</strong>
+      Una parte importante de los sistemas etiquetados como «agentes de IA» en proyectos reales no necesita ser agente (impresión del autor, sin dato de mercado) — y una parte significativa ni siquiera necesita un LLM. La primera pregunta no es «¿cómo construyo el agente?» sino «¿qué problema resuelve, y cuál es el nivel mínimo que lo resuelve?»
+    </div>
+<p style="font-size:.82rem;color:var(--muted);font-family:system-ui,sans-serif;margin-top:8px;margin-bottom:0;">Marco basado en: Valenzuela, J. (2026). «Por qué tu agente de IA cuesta más de lo que debería.»</p><div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(233,69,96,.25);background:var(--card,#fff)">
+<div style="background:rgba(233,69,96,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(233,69,96,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">🪜 ÁRBOL DE DECISIÓN INTERACTIVO</span>
+<span style="font-size:.8rem;color:var(--muted)">Responde 4 preguntas y descubre el nivel mínimo de arquitectura que resuelve tu caso</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Árbol de decisión — La Escalera de la IA&lt;/title&gt;
+&lt;style&gt;
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; color: #e8e8f0; }
+  .widget-container { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
+  .widget-header { background: linear-gradient(135deg, rgba(233,69,96,0.3) 0%, rgba(162,155,254,0.1) 100%); padding: 22px 30px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .widget-header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; background: linear-gradient(135deg, #fff 0%, #ff6b8a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .widget-header p { color: rgba(255,255,255,0.6); font-size: 13px; line-height: 1.5; }
+  .widget-body { padding: 24px 30px 30px; }
+  .progress-container { display: flex; align-items: center; margin-bottom: 24px; gap: 8px; }
+  .progress-step { flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; transition: all 0.4s ease; }
+  .progress-step.active { background: linear-gradient(90deg, #e94560, #ff6b8a); }
+  .progress-step.completed { background: #00b894; }
+  .question-card { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; margin-bottom: 16px; animation: slideIn 0.4s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .question-number { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #e94560; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .question-text { font-size: 16px; font-weight: 600; margin-bottom: 16px; line-height: 1.5; color: #fff; }
+  .question-hint { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 16px; padding: 10px 14px; background: rgba(233,69,96,0.08); border-left: 3px solid #e94560; border-radius: 0 8px 8px 0; line-height: 1.5; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .option-btn { padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s; text-align: left; font-family: 'Inter', sans-serif; line-height: 1.4; }
+  .option-btn:hover { background: rgba(233,69,96,0.15); border-color: #e94560; transform: translateY(-2px); }
+  .option-btn.selected { background: rgba(233,69,96,0.2); border-color: #e94560; box-shadow: 0 4px 12px rgba(233,69,96,0.2); }
+  .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .btn { padding: 11px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: 'Inter', sans-serif; border: none; }
+  .btn-primary { background: linear-gradient(135deg, #e94560 0%, #ff6b8a 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,69,96,0.4); }
+  .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #fff; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+  .result-card { background: linear-gradient(135deg, rgba(0,184,148,0.15) 0%, rgba(0,206,201,0.05) 100%); border: 1px solid rgba(0,184,148,0.3); border-radius: 16px; padding: 26px; margin-top: 16px; animation: slideIn 0.5s ease; }
+  .result-level { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .level-badge { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+  .level-0 { background: linear-gradient(135deg, #00b894, #55efc4); color: #000; }
+  .level-1 { background: linear-gradient(135deg, #0984e3, #74b9ff); color: #fff; }
+  .level-2 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; }
+  .level-3 { background: linear-gradient(135deg, #e94560, #ff6b8a); color: #fff; }
+  .result-title { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .result-subtitle { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .result-description { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .metric-box { background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; text-align: center; }
+  .metric-value { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #55efc4; margin-bottom: 3px; }
+  .metric-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
+  .examples-title { font-size: 12px; font-weight: 600; color: #55efc4; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .example-item { padding: 10px 14px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 6px; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.8); border-left: 3px solid rgba(0,184,148,0.5); }
+  .warning-box { background: rgba(253,203,110,0.1); border: 1px solid rgba(253,203,110,0.3); border-radius: 10px; padding: 14px; margin-top: 16px; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+  .warning-box strong { color: #fdcb6e; }
+  @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } .metrics-grid { grid-template-columns: 1fr 1fr; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;widget-container&quot;&gt;
+  &lt;div class=&quot;widget-header&quot;&gt;
+    &lt;h1&gt;🪜 La Escalera de la IA — árbol de decisión&lt;/h1&gt;
+    &lt;p&gt;Responde 4 preguntas y descubre el nivel mínimo de arquitectura que resuelve tu problema (§9.9). Complementa la tabla comparativa ya presente en esta sección con una herramienta interactiva.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;widget-body&quot;&gt;
+    &lt;div class=&quot;progress-container&quot;&gt;
+      &lt;div class=&quot;progress-step&quot; id=&quot;prog-1&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;progress-step&quot; id=&quot;prog-2&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;progress-step&quot; id=&quot;prog-3&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;progress-step&quot; id=&quot;prog-4&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;question-container&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;nav-buttons&quot;&gt;
+      &lt;button class=&quot;btn btn-secondary&quot; id=&quot;btn-back&quot; onclick=&quot;goBack()&quot; disabled&gt;← Anterior&lt;/button&gt;
+      &lt;button class=&quot;btn btn-secondary&quot; id=&quot;btn-reset&quot; onclick=&quot;resetDecision()&quot;&gt;↺ Reiniciar&lt;/button&gt;
+      &lt;button class=&quot;btn btn-primary&quot; id=&quot;btn-next&quot; onclick=&quot;goNext()&quot; disabled&gt;Siguiente →&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;result-container&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const questions = [
+  { id: 1, text: &quot;¿Puede resolverse con un único LLM call bien diseñado?&quot;, hint: &quot;Tareas como resumir un correo, clasificar sentimiento, extraer datos de una factura, traducir un párrafo. Si la respuesta es una transformación única de texto a texto, probablemente sí.&quot;,
+    options: [ { text: &quot;Sí, una sola llamada basta&quot;, value: &quot;yes&quot;, icon: &quot;✅&quot; }, { text: &quot;No, necesito más pasos o contexto externo&quot;, value: &quot;no&quot;, icon: &quot;❌&quot; } ] },
+  { id: 2, text: &quot;¿Puede resolverse con un pipeline RAG estándar?&quot;, hint: &quot;¿Necesitas acceder a información externa (documentos, base de conocimiento) que no cabe en el prompt fijo? Si la respuesta requiere buscar en un corpus y sintetizar, RAG es el camino.&quot;,
+    options: [ { text: &quot;Sí, RAG lo resuelve&quot;, value: &quot;rag&quot;, icon: &quot;📚&quot; }, { text: &quot;No, RAG no es suficiente&quot;, value: &quot;no-rag&quot;, icon: &quot;🚫&quot; } ] },
+  { id: 3, text: &quot;¿La tarea requiere múltiples pasos con decisiones intermedias?&quot;, hint: &quot;¿El flujo tiene pasos conocidos de antemano (extraer → redactar → revisar tono)? ¿O el camino depende de resultados intermedios?&quot;,
+    options: [ { text: &quot;Pasos fijos conocidos (workflow)&quot;, value: &quot;workflow&quot;, icon: &quot;🔗&quot; }, { text: &quot;Decisiones intermedias dinámicas&quot;, value: &quot;dynamic&quot;, icon: &quot;🌊&quot; } ] },
+  { id: 4, text: &quot;¿Requiere coordinación entre especialistas con roles distintos?&quot;, hint: &quot;¿Necesitas un 'investigador', un 'validador' y un 'redactor' trabajando en paralelo o en secuencia con roles diferenciados? ¿O un solo LLM con herramientas basta?&quot;,
+    options: [ { text: &quot;Un LLM + herramientas es suficiente&quot;, value: &quot;single-agent&quot;, icon: &quot;🤖&quot; }, { text: &quot;Sí, necesito múltiples agentes especializados&quot;, value: &quot;multi-agent&quot;, icon: &quot;👥&quot; } ] }
+];
+let currentStep = 0, answers = [], selectedOption = null;
+
+function renderQuestion() {
+  const container = document.getElementById('question-container');
+  document.getElementById('result-container').innerHTML = '';
+  if (currentStep &gt;= questions.length) { showResult(); return; }
+  const q = questions[currentStep];
+  selectedOption = null;
+  for (let i = 1; i &lt;= 4; i++) {
+    const step = document.getElementById(`prog-${i}`);
+    step.classList.remove('active', 'completed');
+    if (i &lt; currentStep + 1) step.classList.add('completed');
+    if (i === currentStep + 1) step.classList.add('active');
+  }
+  container.innerHTML = `&lt;div class=&quot;question-card&quot;&gt;&lt;div class=&quot;question-number&quot;&gt;Pregunta ${q.id} de 4&lt;/div&gt;&lt;div class=&quot;question-text&quot;&gt;${q.text}&lt;/div&gt;&lt;div class=&quot;question-hint&quot;&gt;${q.hint}&lt;/div&gt;&lt;div class=&quot;options-grid&quot;&gt;${q.options.map((opt, idx) =&gt; `&lt;button class=&quot;option-btn&quot; onclick=&quot;selectOption(${idx})&quot; id=&quot;opt-${idx}&quot;&gt;&lt;span style=&quot;font-size:16px;margin-right:6px;&quot;&gt;${opt.icon}&lt;/span&gt;${opt.text}&lt;/button&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;`;
+  document.getElementById('btn-back').disabled = currentStep === 0;
+  document.getElementById('btn-next').disabled = true;
+}
+function selectOption(idx) {
+  document.querySelectorAll('.option-btn').forEach(b =&gt; b.classList.remove('selected'));
+  document.getElementById(`opt-${idx}`).classList.add('selected');
+  selectedOption = questions[currentStep].options[idx].value;
+  document.getElementById('btn-next').disabled = false;
+}
+function goNext() { if (selectedOption === null) return; answers[currentStep] = selectedOption; currentStep++; renderQuestion(); }
+function goBack() { if (currentStep === 0) return; currentStep--; answers.pop(); renderQuestion(); }
+function resetDecision() { currentStep = 0; answers = []; selectedOption = null; renderQuestion(); }
+
+function showResult() {
+  const container = document.getElementById('question-container');
+  const resultContainer = document.getElementById('result-container');
+  let level, levelName, levelDesc, examples, cost, latency, risk, warning;
+  const [q1, q2, q3, q4] = answers;
+  if (q1 === 'yes') {
+    level = 1; levelName = &quot;Nivel 1 — Llamada única&quot;;
+    levelDesc = &quot;Se resuelve con una sola llamada al LLM. No hace falta RAG, ni workflow, ni agente.&quot;;
+    cost = &quot;~0,001-0,01 €&quot;; latency = &quot;1-3 s&quot;; risk = &quot;Bajo&quot;;
+    examples = [&quot;Resumir un correo en 3 líneas&quot;, &quot;Clasificar sentimiento de una reseña&quot;, &quot;Extraer nombre, fecha e importe de una factura&quot;, &quot;Traducir un párrafo&quot;];
+    warning = &quot;Si la tarea requiere datos que el modelo no tiene en sus pesos (documentos internos, normativa reciente), pasa al menos a Nivel 2 con RAG.&quot;;
+  } else if (q2 === 'rag') {
+    level = 1; levelName = &quot;Nivel 1+ — RAG estándar&quot;;
+    levelDesc = &quot;Necesita acceso a información externa. Un pipeline RAG (recuperar + sintetizar) es la arquitectura correcta. No hace falta agente.&quot;;
+    cost = &quot;~0,005-0,02 €&quot;; latency = &quot;2-5 s&quot;; risk = &quot;Bajo-Medio&quot;;
+    examples = [&quot;Preguntas sobre políticas internas de RRHH&quot;, &quot;Asistente sobre documentación técnica&quot;, &quot;Chatbot sobre base de conocimiento corporativa&quot;];
+    warning = &quot;Si las preguntas cruzan información de varios documentos no relacionados (multi-hop), añade re-ranking antes de subir de nivel.&quot;;
+  } else if (q3 === 'workflow') {
+    level = 2; levelName = &quot;Nivel 2 — Workflow&quot;;
+    levelDesc = &quot;Varios pasos conocidos de antemano: extraer → transformar → validar → generar. El coste total es predecible.&quot;;
+    cost = &quot;~0,01-0,05 €&quot;; latency = &quot;3-15 s&quot;; risk = &quot;Medio&quot;;
+    examples = [&quot;Generar informe: extraer → redactar → revisar tono&quot;, &quot;Clasificador que deriva a prompts especializados&quot;, &quot;Moderación en dos fases&quot;];
+    warning = &quot;No confundas workflow con agente: en un workflow los pasos son fijos; en un agente el siguiente paso depende del resultado del anterior.&quot;;
+  } else if (q4 === 'single-agent') {
+    level = 3; levelName = &quot;Nivel 3 — Agente simple&quot;;
+    levelDesc = &quot;El camino no está predefinido: depende de lo que el LLM encuentre en cada paso. Un solo agente con herramientas bien definidas.&quot;;
+    cost = &quot;~0,05-0,20 €&quot;; latency = &quot;10-60 s&quot;; risk = &quot;Alto&quot;;
+    examples = [&quot;Investigar un tema decidiendo qué buscar&quot;, &quot;Depurar código iterativamente&quot;, &quot;Agente que consulta CRM y genera propuesta&quot;];
+    warning = &quot;Aplica el Patrón Sándwich (§10.5): el LLM propone, el código determinista decide. Define max_steps y presupuesto explícitos.&quot;;
+  } else {
+    level = 3; levelName = &quot;Nivel 3 — Multi-agente&quot;;
+    levelDesc = &quot;Coordinación entre especialistas con roles distintos. La arquitectura más cara y compleja — justifícala con evidencia de que un agente simple no alcanza.&quot;;
+    cost = &quot;~0,20-1,00 €&quot;; latency = &quot;30-300 s&quot;; risk = &quot;Muy alto&quot;;
+    examples = [&quot;Investigador + validador + redactor&quot;, &quot;Análisis financiero: extracción + modelado + revisión&quot;, &quot;Orquestador que delega a agentes especializados&quot;];
+    warning = &quot;Calcula antes la fiabilidad acumulada (§10.3): con varios agentes en cadena, la fiabilidad del sistema cae multiplicativamente, no se mantiene igual que la de cada nodo.&quot;;
+  }
+  container.innerHTML = '';
+  const levelClass = 'level-' + level;
+  resultContainer.innerHTML = `&lt;div class=&quot;result-card&quot;&gt;&lt;div class=&quot;result-level&quot;&gt;&lt;div class=&quot;level-badge ${levelClass}&quot;&gt;${level}&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;result-title&quot;&gt;${levelName}&lt;/div&gt;&lt;div class=&quot;result-subtitle&quot;&gt;Nivel recomendado para tu caso&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;result-description&quot;&gt;${levelDesc}&lt;/div&gt;&lt;div class=&quot;metrics-grid&quot;&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${cost}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Coste/consulta&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${latency}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Latencia típica&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${risk}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Riesgo&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;examples-title&quot;&gt;Ejemplos de uso&lt;/div&gt;${examples.map(ex =&gt; `&lt;div class=&quot;example-item&quot;&gt;${ex}&lt;/div&gt;`).join('')}&lt;div class=&quot;warning-box&quot;&gt;&lt;strong&gt;💡 Consideración clave:&lt;/strong&gt; ${warning}&lt;/div&gt;&lt;/div&gt;`;
+  for (let i = 1; i &lt;= 4; i++) { document.getElementById(`prog-${i}`).classList.add('completed'); document.getElementById(`prog-${i}`).classList.remove('active'); }
+  document.getElementById('btn-next').disabled = true;
+  document.getElementById('btn-back').disabled = false;
+}
+renderQuestion();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:750px;border:none;display:block;" title="Árbol de Decisión — La Escalera de la IA"></iframe>
+</div>
+
+<hr class="sep"/>
+<hr class="sep"/>
+<!-- ═══ SECCIÓN 9.10 — IA NEUROSIMBÓLICA: EL PUENTE DE VUELTA ═══ -->
+<details class="sec-plegada" style="border:1px solid var(--border,#e2e8f0);border-radius:10px;margin:28px 0;padding:0 18px 12px;background:#fffdf5;">
+<summary style="cursor:pointer;padding:14px 0;font-weight:700;color:#92400e;font-size:.95rem;">📕 9.10 IA neurosimbólica: el puente de vuelta <span style="font-weight:400;color:var(--muted,#64748b);font-size:.82rem;">— sección avanzada, plegada por defecto · clic para desplegar</span></summary>

@@ -1,0 +1,47 @@
+{
+ "_nota": "Dónde vuelve cada pieza volátil en el archivo único (--completo). Sin entrada: va a su sitio por el número del fragmento (sustituye la remisión del fragmento con el mismo número; si no lo hay, va tras el último fragmento del núcleo con número menor). 'aviso': la caja literal sustituye al aviso breve del núcleo cuyo texto contiene esa cadena. 'omitir': la pieza no se incluye (su contenido ya está en otra pieza o en la cabecera original).",
+ "ai-act/01_cap16_intro.html": {
+  "omitir": "su contenido está en la cabecera original del Cap. 16 (cabecera-cap16-v189.html)"
+ },
+ "ai-act/00_s45_calendario.html": {
+  "sustituye": "0088_html_s45.html"
+ },
+ "ciberseguridad-casos/01_s215_caso4.html": {
+  "sustituye": "0393_html_s215.html"
+ },
+ "ciberseguridad-casos/02_s215_matiz-2026-10.html": {
+  "sustituye": "0393_html_s215.html"
+ },
+ "ciberseguridad-casos/03_s215_aepd-2026-11.html": {
+  "sustituye": "0393_html_s215.html"
+ },
+ "modelos/00_caja-alta-caducidad-cap9.html": {
+  "aviso": "Los modelos de razonamiento evolucionan"
+ },
+ "precios-costes/00_caja-alta-caducidad-cap15.html": {
+  "aviso": "El MLOps para RAG evoluciona"
+ },
+ "precios-costes/00_caja-alta-caducidad-apdA.html": {
+  "aviso": "La tabla de precios (A.2)"
+ },
+ "precios-costes/00_caja-alta-caducidad-apd.html": {
+  "aviso": "D.3 es un patrón de diseño"
+ },
+ "herramientas/00_caja-alta-caducidad-apd.html": {
+  "omitir": "es la misma caja del Apéndice D que lleva precios-costes"
+ },
+ "modelos-multimodales/00_caja-alta-caducidad.html": {
+  "aviso": "Ejemplos, no una lista vigente"
+ },
+ "_cabeceras": {
+  "0340_html_ai-act-en-la-practica.html": "cabecera-cap16-v189.html"
+ },
+ "_textos": {
+  "0004_html_indice-general-2025-11.html": [
+   [
+    "Cap. 16 — Detección técnica de proxies discriminatorios <span style=\"font-size:0.78em;color:#64748b;font-weight:normal;\">· el AI Act, en el material volátil</span>",
+    "Cap. 16 — AI Act en la práctica <span style=\"font-size:0.78em;color:#64748b;font-weight:normal;\">· señalización normativa actualizada</span>"
+   ]
+  ]
+ }
+}

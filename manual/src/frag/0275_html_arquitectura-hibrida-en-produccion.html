@@ -1,0 +1,35 @@
+<h2 class="h1">Arquitectura híbrida en producción</h2>
+<p class="chapter-subtitle">Cómo combinar IA probabilística con código determinista para construir sistemas auditables, seguros y certificables.</p>
+<div class="chapter-meta"><span>⏱ 60 minutos</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 11</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 12</span><dl><dt>Decisión que habilita:</dt><dd>Adoptar el patrón híbrido (LLM + capa determinista) como estándar para cualquier sistema de Nivel 2 o superior.</dd><dt>Riesgo si se ignora:</dt><dd>Construir un sistema que no puede certificarse ni auditarse porque toda la lógica crítica vive dentro del LLM.</dd><dt>Qué hacer mañana:</dt><dd>Identifica qué parte de tu sistema actual debería vivir en una capa determinista y hoy vive solo en el prompt.</dd></dl></div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    La arquitectura híbrida es el patrón de producción más importante en IA aplicada para sistemas de Nivel 2 o superior. No es opcional: es lo que hace la diferencia entre un sistema que puede certificarse y auditarse, y uno que no puede.
+  </div>
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">El chatbot de Air Canada prometió a un pasajero en duelo una tarifa especial por fallecimiento de un familiar que no existía en la política real. El LLM generó la respuesta de buena fe: era lo estadísticamente más probable dado el contexto. Nadie puso una capa entre la respuesta del modelo y el compromiso contractual con el cliente. El tribunal falló en contra de Air Canada.</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo sabrás exactamente qué capa arquitectónica habría evitado ese fallo — y cómo implementarla.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Diseñar</strong> — Diseñarás una arquitectura sándwich para un sistema de Nivel 2, especificando la capa de verificación simbólica y el mecanismo de circuit-breaker.</p>
+</div>
+<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Diseñar</span><span>una arquitectura sándwich (LLM + capa simbólica) adecuada al nivel de criticidad del sistema.</span></li>
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Justificar</span><span>cuándo una arquitectura híbrida es necesaria frente a un LLM puro, con criterios auditables.</span></li>
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Implementar</span><span>el patrón circuit-breaker para garantizar que el sistema sándwich falla de forma segura en producción.</span></li>
+</ul>
+<div class="callout concept" style="margin-bottom:32px;background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(37,99,235,.06));border-left:4px solid #7c3aed;">
+<h4 style="color:#7c3aed;margin-top:0;">📐 Principio organizador de este capítulo: la seguridad es un gradiente de coste, no un interruptor</h4>
+<p>La pregunta correcta sobre la seguridad de un sistema de IA no es <em>"¿se puede romper?"</em> — técnicamente, todo puede romperse. La pregunta correcta es <em>"¿cuánto cuesta romperlo?"</em>.</p>
+<p>Los equipos de seguridad no diseñan para la imposibilidad técnica, sino para hacer que cada vector de ataque sea lo suficientemente costoso como para no valer la pena en uso normal. El atacante necesita más tokens, más turnos, más rodeos, más ingeniería específica. Cada capa de defensa no elimina el riesgo — lo encarece.</p>
+<p>Este reencuadre tiene tres consecuencias prácticas para el arquitecto:</p>
+<ol style="margin-bottom:0;">
+<li><strong>El Patrón Sándwich</strong> no existe para prevenir ataques — existe para multiplicar su coste estructural añadiendo capas que el atacante debe superar en secuencia.</li>
+<li><strong>El LLM Salting</strong> (→ ver Cap. 9.6) no elimina jailbreaks — hace que el mismo jailbreak no pueda reutilizarse gratis porque la superficie de rechazo cambia entre sesiones.</li>
+<li><strong>La inversión en seguridad</strong> se calibra contra el coste estimado del ataque que se quiere encarecer, no contra la probabilidad abstracta de que "algo malo ocurra".</li>
+</ol>
+<p style="margin-bottom:0;margin-top:10px;font-size:.82rem;color:var(--muted);">Este principio, formulado por Meta AI en análisis comparativo de modelos (2025), es la perspectiva que unifica todas las técnicas de este capítulo bajo un solo marco decisional.</p>
+</div>

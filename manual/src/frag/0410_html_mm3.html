@@ -1,0 +1,8 @@
+<h2 id="mm3">22.3 Audio: Whisper (STT) y TTS en producción</h2>
+<p class="vida-enlace"><em>Whisper, los modelos TTS, sus tablas de WER y los precios de los proveedores caducan rápido y viven en <a href="#mm3-detalle">volatil/modelos-multimodales</a>. Lo que sigue es el pipeline y sus fallos, que cambian más despacio.</em></p>
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real</div>
+<div class="lr-title">TTS en producción: el problema de la latencia percibida</div>
+<div class="lr-body">Un equipo de producto lanzó un asistente de voz con ElevenLabs para respuestas largas. La calidad era excelente pero los usuarios abandonaban antes de que terminara de cargarse la primera frase: ElevenLabs generaba el audio completo antes de enviarlo (latencia &gt;2 s en respuestas de &gt;100 palabras). La solución fue cambiar a streaming TTS con chunking por oraciones: el primer chunk llega en ~400 ms y el audio continúa mientras el LLM sigue generando texto.</div>
+<div class="lr-lesson"><strong>Lección:</strong> El TTS sin streaming streaming es inadecuado para diálogo en tiempo real. Verifica siempre si el proveedor soporta chunked audio streaming antes de integrar.</div>
+</div>

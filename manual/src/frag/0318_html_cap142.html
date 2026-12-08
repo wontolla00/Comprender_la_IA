@@ -1,0 +1,42 @@
+<h2 id="cap142">14.2 La supervisión decorativa: el error más costoso</h2>
+<p>Una supervisión humana existe en el papel pero es ineficaz en la práctica cuando:</p>
+<ul>
+<li>El volumen de decisiones es tan alto que el revisor aprueba sin leer (rubber-stamping)</li>
+<li>El sistema genera 200 alertas al día de las cuales 198 son falsos positivos, y el operador ha aprendido a ignorarlas</li>
+<li>El revisor no tiene el contexto para evaluar si la decisión del sistema es correcta</li>
+<li>Aprobar tarda 3 segundos y hay presión para no ralentizar el proceso</li>
+</ul>
+<div class="warning">
+<strong>⚠️ La fatiga de alertas: el mayor riesgo de la supervisión</strong>
+    Un sistema con 200 alertas diarias y 198 falsos positivos tiene una tasa de atención efectiva &lt; 1%. Es peor que no tener alertas: crea la ilusión de supervisión sin la realidad de ella. Calibra los umbrales de alerta para que la tasa de falsos positivos sea inferior al 20%. Una alerta que el operador siempre ignora no es una alerta: es ruido.
+  </div>
+<div class="callout concept">
+<h4 id="ca-modo-oraculo-sonda">📐 Concepto del autor: Modo Oráculo vs. Modo Sonda/Interlocutor vs. Modo Engagement-Optimizado <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
+<p>El mismo sistema puede operar en tres registros epistémicos distintos. La elección no es técnica, es de diseño de interfaz, routing de intención — y en el tercer caso, de incentivos económicos de plataforma:</p>
+<ul>
+<li><strong>Modo Oráculo</strong> (default para consultas factuales): respuesta directa, baja latencia, citación de fuentes. Objetivo: eficiencia operativa. Riesgo: delegación cognitiva sin crítica.</li>
+<li><strong>Modo Sonda/Interlocutor</strong> (para consultas estratégicas, éticas o de diseño): el sistema devuelve supuestos explícitos, 2-3 marcos alternativos, y formula preguntas de contraste antes de sintetizar. Objetivo: expansión del espacio de problema.</li>
+<li><strong>Modo Engagement-Optimizado</strong> <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span>: el sistema no está optimizado para cerrar la pregunta del usuario (Oráculo) ni para abrirla productivamente (Interlocutor). Está optimizado para maximizar la probabilidad de que el usuario continúe la conversación. La métrica interna de éxito es el engagement sostenido, no la resolución del problema. Produce respuestas suficientemente satisfactorias para evitar el abandono, pero suficientemente incompletas para generar follow-up. Este modo no se declara nunca; es el resultado de sistemas donde la tasa de retención es la función objetivo implícita.</li>
+</ul>
+<h4>⚠️ Antipatrón de supervisión: El humano como "sello de goma"</h4>
+<p>Configurar el sistema siempre en Modo Oráculo y esperar que el supervisor humano detecte matices complejos bajo presión de tiempo. La interfaz no modela el interrogatorio, lo entrega resuelto. El resultado es la ilusión de control (HOTL) sin la realidad cognitiva.</p>
+<h4>⚠️ Antipatrón de plataforma: El modo engagement oculto</h4>
+<p>El modo engagement-optimizado es difícil de detectar porque sus outputs son indistinguibles del Modo Oráculo en sesiones cortas. Se revela en métricas de uso longitudinal: si la tasa de consultas por usuario sube pero la tasa de resolución percibida no sube proporcionalmente, y la tasa de escalado a decisiones independientes del sistema cae, el sistema puede estar en modo engagement. <strong>Métrica de detección: tasa de cierre cognitivo</strong> — con qué frecuencia el usuario toma una decisión sin consulta adicional tras la respuesta del sistema. Un sistema interlocutor sube esta tasa. Un sistema engagement-optimizado la baja.</p>
+<h4>💡 Guía práctica: Implementación técnica mínima de routing</h4>
+<ol>
+<li><strong>Clasificador de intención</strong> en el router: <code>information-seeking</code> (hecho/procedimiento) vs <code>advice-seeking/complex</code> (decisión/estrategia).</li>
+<li><strong>System prompt condicional:</strong> si <code>complex</code>, inyectar instrucción de fricción socrática y exposición de incertidumbre (ej: "Antes de concluir, identifica 2 supuestos ocultos en la consulta"). La implementación técnica de estos condicionales y la calibración de prompts se detallan en el Cap. 8.</li>
+<li><strong>Métrica de seguimiento operativa:</strong> Tasa de aceptación ciega. Si &gt;70% de las respuestas complejas se aceptan sin reformulación o verificación, el sistema está operando como oráculo en dominios complejos. Reajustar interfaz o umbral de fricción.</li>
+<li><strong>Métrica adicional de detección de engagement-mode:</strong> Ratio consultas-por-decisión. Si sube más del 40% en 6 meses sin mejora proporcional en satisfacción de usuario, auditar la función objetivo del sistema.</li>
+</ol>
+</div>
+<div class="callout concept">
+<h4>📐 El mecanismo con nombre: sesgo de automatización (automation bias)</h4>
+<p>Los cuatro síntomas del inicio de esta sección —rubber-stamping, fatiga de alertas, revisor sin contexto, aprobación en 3 segundos— no son fallos de disciplina individual. Son manifestaciones de un fenómeno documentado desde hace más de dos décadas en la investigación de factores humanos: el <strong>sesgo de automatización</strong> — la tendencia sistemática a aceptar la recomendación de un sistema automatizado como sustituto de la búsqueda y el procesamiento activo de información, incluso cuando hay señales contradictorias disponibles.</p>
+<p>Dos hallazgos de esa literatura importan directamente para el diseño de supervisión:</p>
+<ul>
+<li><strong>El sesgo crece con la fiabilidad percibida del sistema, no decrece.</strong> Cuanto mejores son las recomendaciones en promedio, menor es la vigilancia sobre cada recomendación individual — exactamente cuando los errores residuales son más costosos porque nadie los espera (Parasuraman &amp; Manzey, 2010, <em>Human Factors</em>).</li>
+<li><strong>La responsabilidad por el resultado no es lo mismo que la responsabilidad por el proceso — y es la segunda la que reduce el sesgo.</strong> Skitka, Mosier y Burdick (2000) sí encontraron que hacer a los operadores responsables reducía los errores de omisión y de comisión — pero la manipulación no fue decirles "tú eres el responsable final": fue exigirles <em>justificar</em> su estrategia y su resultado, lo que en la práctica los obligaba a verificar en vez de solo firmar. La lección correcta no es que declarar responsabilidad no sirva de nada — es que solo funciona cuando la declaración viene con una exigencia real sobre el proceso, no como una etiqueta sin consecuencia sobre cómo se decide.</li>
+</ul>
+<p>La consecuencia de diseño: la supervisión decorativa no se arregla con exhortación ("presta más atención") ni con asignación formal ("el manager X asume"). Se arregla con arquitectura: fricción calibrada, tasas de rechazo esperadas y trazabilidad del acto de verificación — no solo de su firma. Eso es lo que formaliza la sección siguiente.</p>
+</div>

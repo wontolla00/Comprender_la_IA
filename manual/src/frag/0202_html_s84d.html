@@ -1,0 +1,61 @@
+<h2 id="s84d" data-nivel="profundidad">8.4d Confidencialidad de los artefactos de producción: qué proteger y por qué</h2>
+<p>La ingeniería de prompts cubre habitualmente el diseño y la iteración de los prompts. Pero no aborda una cuestión crítica para los sistemas en producción: <strong>¿qué artefactos del sistema IA deben ser tratados como secretos operativos?</strong> Esta pregunta no es teórica — tiene implicaciones directas sobre la seguridad del sistema.</p>
+<div class="callout concept">
+<h4 id="ca-brechas-sistema">📐 Concepto del autor: La carta de las brechas del sistema <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>El system prompt de producción de un sistema de moderación contiene, necesariamente, los criterios exactos que activan cada nivel de alerta, las formulaciones que distinguen un contenido problemático de uno legítimo, y los ejemplos frontera que calibran el modelo. Estos criterios son, desde la perspectiva de un actor malicioso, una <em>carta de las brechas del sistema</em>: un mapa de qué formulaciones evitar para no ser detectado.</p>
+<p>Esta información tiene un estatuto diferente al resto del conocimiento técnico del proyecto. No es confidencial porque sea un secreto empresarial — es confidencial porque su difusión degrada activamente la eficacia del sistema de protección de los usuarios.</p>
+</div>
+<h3>La distinción fundamental: artefactos de diseño vs artefactos operativos</h3>
+<table>
+<thead>
+<tr><th scope="col">Artefacto</th><th scope="col">Clasificación</th><th scope="col">¿Puede circular fuera de la infraestructura segura?</th><th scope="col">Justificación</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquitectura de la pipeline (capas, latencias, herramientas elegidas)</td>
+<td><span style="color:var(--green);font-weight:600">Público / Diseño</span></td>
+<td>Sí — documentación, reuniones, herramientas de colaboración externas</td>
+<td>Información genérica, no revela los criterios de activación</td>
+</tr>
+<tr>
+<td>Elección de modelos (NudeNet, Llama 3, umbrales generales &gt;95%)</td>
+<td><span style="color:var(--green);font-weight:600">Público / Diseño</span></td>
+<td>Sí</td>
+<td>Estándares técnicos publicados, sin valor de ingeniería inversa</td>
+</tr>
+<tr>
+<td>Estructura del system prompt (rol, formato de salida, lógica general)</td>
+<td><span style="color:var(--gold);font-weight:600">Interno / Diseño</span></td>
+<td>Sí, durante la fase de desarrollo</td>
+<td>La estructura sin el contenido no revela los criterios reales</td>
+</tr>
+<tr>
+<td><strong>System prompt de producción</strong> con criterios reales y formulaciones exactas</td>
+<td><span style="color:var(--red);font-weight:600">Confidencial / Operativo</span></td>
+<td><strong>No</strong> — solo en la infraestructura segura</td>
+<td>Carta de las brechas: revela exactamente qué formulaciones evitan la detección</td>
+</tr>
+<tr>
+<td><strong>Ejemplos few-shot de producción</strong> con casos límite reales de la plataforma</td>
+<td><span style="color:var(--red);font-weight:600">Confidencial / Operativo</span></td>
+<td><strong>No</strong></td>
+<td>Revela los comportamientos en el límite de lo tolerable</td>
+</tr>
+<tr>
+<td><strong>Corpus etiquetado</strong> de casos reales de moderación</td>
+<td><span style="color:var(--red);font-weight:600">Confidencial / Datos</span></td>
+<td><strong>No</strong> — puede contener datos indirectamente identificables</td>
+<td>RGPD Art. 9 + riesgo de identificación indirecta de usuarios sancionados</td>
+</tr>
+</tbody>
+</table>
+<h3>El error operativo más frecuente</h3>
+<p>La fricción de tener que acceder al entorno seguro para ajustar el prompt de producción lleva a los equipos a "testar rápidamente" una variación en un chat externo (ChatGPT, Gemini, Claude.ai). Este reflejo es la brecha más común. El sistema prompt de producción con criterios reales ha salido de la infraestructura, ha sido procesado por un tercero, y puede haber quedado en los logs de entrenamiento del proveedor.</p>
+<div class="nota">
+<strong>💡 Implementación práctica para evitar este error</strong>
+    La solución no es prohibir el testing — es crear un entorno de staging seguro que permita iterar sin salir de la infraestructura. Un repositorio Git privado con dos ramas es suficiente para la mayoría de proyectos: una rama <code>prompt-design</code> con ejemplos ficticios (iterable con herramientas externas), y una rama protegida <code>prompt-production</code> solo accesible desde el entorno de producción. La regla de una frase: <em>"si el prompt contiene criterios que, conocidos por un actor malicioso, le permitirían eludir la moderación — ese prompt no sale de la infraestructura segura"</em>.
+  </div>
+<div class="warning">
+<strong>⚠️ Alcance de esta regla: no solo el código</strong>
+    La confidencialidad de los artefactos operativos se aplica también a los canales de comunicación del equipo. El system prompt de producción no debería circular por Slack, email no cifrado o documentos compartidos sin control de acceso. Esto es independiente de si la plataforma cumple con el RGPD sobre datos de usuarios — es una cuestión de seguridad operativa del sistema de moderación.
+  </div>

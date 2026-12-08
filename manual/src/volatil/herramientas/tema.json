@@ -1,0 +1,8 @@
+{
+ "tema": "herramientas",
+ "titulo": "Herramientas y estándares en evolución: ecosistema MLOps, RAGAS, proxies de caching e identidad de agente",
+ "revision": "pendiente",
+ "publico": "Ingenieros de producción, arquitectos, evaluación y gobernanza",
+ "prerrequisito": "Caps. 8 (8.8), 13 y 15, y Apéndice D",
+ "descripcion": "Lo que depende de qué herramienta o estándar exista hoy: la tabla de herramientas del ecosistema MLOps, RAGAS y su geometría, el protocolo de crítica multi-modelo (13.14, propuesta del autor, con el caso de IBM watsonx.governance de agosto 2026), los proxies transparentes de caching y la identidad de agente. Los principios de evaluación, caching y trazabilidad siguen en el cuerpo del manual."
+}

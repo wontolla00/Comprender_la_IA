@@ -1,0 +1,8 @@
+{
+ "tema": "modelos-multimodales",
+ "titulo": "Modelos multimodales: visión, audio, imagen, vídeo y Physical AI",
+ "revision": "pendiente",
+ "publico": "Ingenieros, arquitectos, responsables de producto",
+ "prerrequisito": "Caps. 5, 6 y 9 (Cap. 22, §22.1)",
+ "descripcion": "Los modelos concretos de visión-lenguaje, voz (Whisper y TTS con sus tablas y precios), generación de imagen, vídeo, modelos abiertos locales y Physical AI. Lo estable del Cap. 22 (por qué es multimodal, patrones de producción, arquitectura de referencia, checklist) sigue en el cuerpo del manual."
+}

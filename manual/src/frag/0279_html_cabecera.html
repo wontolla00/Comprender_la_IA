@@ -1,0 +1,79 @@
+
+<div class="callout concept">
+<h4>📐 White-box vs. black-box: el criterio estructural de selección de modelo para seguridad</h4>
+<p>La distinción más importante entre modelos cerrados y open-weight no es el rendimiento — es la <strong>superficie de ataque que exponen</strong>.</p>
+<table>
+<thead><tr><th scope="col">Criterio</th><th scope="col">Modelo cerrado (GPT-4o, Claude, Gemini)</th><th scope="col">Open-weight (Llama 3, Mistral, DeepSeek-R1)</th></tr></thead>
+<tbody>
+<tr><td><strong>Tipo de ataque posible</strong></td><td>Black-box: solo se ve el output, no los pesos</td><td>White-box: pesos accesibles, los atacantes calculan inputs óptimos con precisión matemática</td></tr>
+<tr><td><strong>Eficiencia del jailbreak</strong></td><td>Menor: requiere prueba y error sobre outputs</td><td>Mayor: se puede calcular directamente el gradiente hacia el output deseado</td></tr>
+<tr><td><strong>Fine-tuning malicioso</strong></td><td>Imposible externamente</td><td>Posible: el alineamiento puede desmontarse por quien controla los pesos</td></tr>
+<tr><td><strong>Auditabilidad</strong></td><td>Baja: el deployer no puede inspeccionar la constitución ni los pesos</td><td>Alta: se puede auditar el modelo completo</td></tr>
+<tr><td><strong>Tasas empíricas de jailbreak</strong></td><td>Menores (varía por vector y versión)</td><td>Mistral-7B: ~99,4% · LLaMA-3-8B: ~98,4% (estudio 2024-2025)</td></tr>
+<tr><td><strong>Recomendación para criticidad 3-4</strong></td><td>✅ Preferible por coste de ataque más alto</td><td>⚠️ Solo si se aplica LLM Salting y sandboxing estricto</td></tr>
+</tbody>
+</table>
+<p style="margin-top:10px;margin-bottom:0;font-size:.82rem;"><strong>Regla de selección:</strong> para sistemas de criticidad 3 o 4 (→ Cap. 11.2), la elección entre cerrado y open-weight no es una preferencia técnica — es una decisión de gestión de riesgo que debe documentarse explícitamente en la evaluación de riesgos AI Act (Art. 9).</p>
+</div>
+<p>La solución no es eliminar la IA. Es encuadrarla. El patrón sándwich asigna a cada componente lo que hace mejor: el LLM entiende el lenguaje y la intención; el código determinista toma las decisiones.</p>
+<div class="pipeline">
+<div class="pipe-step hi"><span class="pi">💬</span><div class="pl">Input</div><div class="ps">Lenguaje natural</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🤖</span><div class="pl">LLM</div><div class="ps">Extrae parámetros</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step det"><span class="pi">✅</span><div class="pl">Validación</div><div class="ps">Código determinista</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step det"><span class="pi">⚖️</span><div class="pl">Decisión</div><div class="ps">Reglas de negocio</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🤖</span><div class="pl">LLM</div><div class="ps">Comunica resultado</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step det"><span class="pi">📤</span><div class="pl">Output</div><div class="ps">Basado en decisión</div></div>
+</div>
+<p>La regla de oro: <strong>el LLM propone, el código determinista decide.</strong> El LLM nunca ejecuta acciones directamente sobre sistemas externos. Solo extrae parámetros y comunica decisiones que ya fueron tomadas por código auditable.</p>
+<div class="quiz-cp" id="quiz-cap12">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un sistema RAG tiene ASR = 82% con vector ABJ. ¿El Patrón Sándwich estándar (clasificador entrada + LLM + clasificador salida) lo protege?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',0,this,false,'Incorrecto. ABJ no produce prompts reconocibles como adversariales; presenta problemas aparentemente inocentes que explotan la cadena de razonamiento. Un clasificador de entrada estándar no tiene señal para detectarlo.')">Sí: el clasificador de entrada detecta los prompts adversariales antes de que lleguen al LLM</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',0,this,true,'Correcto. El Patrón Sándwich cubre ataques al prompt superficial y al output final. ABJ explota los pasos intermedios de razonamiento — invisibles para clasificadores de entrada/salida estándar. Requiere clasificadores que inspeccionen los reasoning tokens, o modelos que no generen cadena de pensamiento visible.')">No necesariamente: ABJ explota reasoning tokens intermedios entre entrada y salida, que el Sándwich estándar no inspecciona</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',0,this,false,'Incorrecto. ABJ no produce prompts reconocibles como adversariales; presenta problemas aparentemente inocentes que explotan la cadena de razonamiento. Un clasificador de entrada estándar no tiene señal para detectarlo.')">Depende del modelo de embedding usado en el clasificador</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>¿Por qué la distinción white-box/black-box es relevante al elegir entre modelo cerrado y open-weight para sistemas de criticidad alta?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',1,this,false,'Incorrecto. La distinción no se basa en rendimiento ni en la técnica de alineamiento, sino en si el atacante tiene acceso a los pesos para calcular gradientes precisos. Esta diferencia estructural hace que open-weight sea significativamente más vulnerable en entornos de alto riesgo.')">Los modelos cerrados tienen mejor rendimiento en benchmarks estándar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',1,this,true,'Correcto. En ataques white-box (acceso a pesos), el atacante optimiza matemáticamente el input para provocar el comportamiento deseado — mucho más eficiente que prueba y error en black-box. Esto explica las tasas de jailbreak 99,4% en Mistral-7B frente a menores en modelos cerrados con el mismo vector.')">En modelos open-weight el atacante puede calcular gradientes exactos contra los pesos, lo que no es posible en black-box</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',1,this,false,'Incorrecto. La distinción no se basa en rendimiento ni en la técnica de alineamiento, sino en si el atacante tiene acceso a los pesos para calcular gradientes precisos. Esta diferencia estructural hace que open-weight sea significativamente más vulnerable en entornos de alto riesgo.')">Los modelos cerrados siempre tienen Constitutional AI y por tanto mayor seguridad</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿Cuál es la función específica del LLM Salting que lo diferencia de añadir más reglas al clasificador de entrada?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',2,this,false,'Incorrecto. LLM Salting no amplía la cobertura de detección. Su función es anti-reutilización: hace que un jailbreak que funcionó ayer falle hoy porque la representación interna de rechazo cambió. Es una defensa específica contra ataques precomputados transferibles.')">Detecta más categorías de ataques</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',2,this,true,'Correcto. Los ataques GCG optimizan un input para una superficie de rechazo específica. LLM Salting rota esa superficie entre sesiones: el ataque precomputado ya no apunta al lugar correcto. No detecta ataques nuevos — hace que los ya conocidos no sean reutilizables. Reduce éxito GCG del 100% al 2,75%.')">Rota la superficie de rechazo entre sesiones, haciendo obsoletos los jailbreaks precomputados sin cambiar el comportamiento del modelo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',2,this,false,'Incorrecto. LLM Salting no amplía la cobertura de detección. Su función es anti-reutilización: hace que un jailbreak que funcionó ayer falle hoy porque la representación interna de rechazo cambió. Es una defensa específica contra ataques precomputados transferibles.')">Reduce la latencia del sistema al simplificar las respuestas de rechazo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+
+<h3>Del sándwich binario a la escalera de verificadores</h3>
+<p>El patrón sándwich traza una frontera: el LLM propone, el código determinista decide. Es la frontera correcta, pero en producción no es una línea — es una escalera. Un codebase serio ya la tiene: formatter → linter → type-checker → tests → revisor humano. Cinco verificadores, no uno, y cada peldaño comprueba una altura de afirmación que el peldaño inferior no puede ver. Lo que cambia al subir es el veredicto mismo: abajo es instantáneo, automático y externo; arriba es lento, requiere juicio y cada vez menos se puede delegar.</p>
+<p>Un sistema LLM en producción tiene exactamente la misma estructura, aunque casi nadie la nombre:</p>
+<table>
+<thead><tr><th scope="col">Peldaño</th><th scope="col">Verifica</th><th scope="col">Ejemplo</th><th scope="col">Veredicto</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Forma</td><td>Validación de esquema JSON de la salida</td><td>Milisegundos, binario, externo</td></tr>
+<tr><td>2</td><td>Regla de negocio</td><td>«El importe no puede superar el límite del cliente»</td><td>Determinista, codificable</td></tr>
+<tr><td>3</td><td>Comportamiento</td><td>Golden dataset, evals automatizadas, RAGAS</td><td>Probabilístico — una muestra, no una garantía</td></tr>
+<tr><td>4</td><td>Adecuación</td><td>Revisión humana de una muestra fría</td><td>Lento, con juicio, parcialmente externo</td></tr>
+<tr><td>5</td><td>Sensatez</td><td>«¿Es esta siquiera la pregunta correcta?»</td><td>No hay verificador posible: solo juicio auditable</td></tr>
+</tbody>
+</table>
+<p>Dos consecuencias prácticas. Primera: cuando diseñes validación, di explícitamente en qué peldaño vive cada control — la mayoría de los debates sobre «¿podemos confiar en la salida?» son en realidad dos personas hablando de peldaños distintos. Segunda: el peldaño 5 no es un peldaño 3 que aún no hemos automatizado. Es un nivel donde no existe referente externo contra el que compilar, y la estrategia correcta no es apilar más verificadores sino hacer el juicio auditable — dejar el razonamiento y la evidencia tan completos que una persona pueda tomar el veredicto ella misma.</p>
+<div class="warning">Un segundo LLM revisando al primero <strong>no</strong> es un peldaño más alto — es el mismo peldaño duplicado. Comparte encuadre estadístico con el trabajador, así que puede coincidir con él, con toda confianza, en el mismo punto ciego. Esa es exactamente la «crítica confabulada» de <a href="#ca-critica-confabulada">§13.14.2</a>: la independencia es la propiedad más fácil de falsificar de un verificador, porque es la única invisible.</div>

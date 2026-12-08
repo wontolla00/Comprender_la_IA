@@ -1,0 +1,7210 @@
+{
+ "resumen": {
+  "unidades": 298,
+  "por_etiqueta": {
+   "núcleo": 254,
+   "volátil": 36,
+   "se parte por dentro": 8
+  },
+  "palabras_por_etiqueta": {
+   "núcleo": 210912,
+   "volátil": 29414,
+   "se parte por dentro": 6997
+  }
+ },
+ "unidades": [
+  {
+   "fragmentos": [
+    "0000_html_cabecera.html",
+    "0001_css00.css.html",
+    "0002_html_cabecera.html",
+    "0002a_js_almacen.js.html",
+    "0002b_html_topbar.html"
+   ],
+   "capitulo": null,
+   "nivel": "preambulo",
+   "id": null,
+   "titulo": "",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 44,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 45.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0003_html_comprender-la-inteligencia-artificial.html"
+   ],
+   "capitulo": null,
+   "nivel": "h1.h1",
+   "id": null,
+   "titulo": "Comprender la Inteligencia Artificial",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 637,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 1.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0004_html_indice-general-2025-11.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Índice General",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 4696,
+   "caduc": 13,
+   "autor": 49,
+   "ai_act": 8,
+   "senal_volatil": 3.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0005_html_antes-de-empezar-tu-mapa-de-viaje.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Antes de empezar: tu mapa de viaje",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 432,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0006_html_la-estructura-6-modulos-referencia.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2",
+   "id": null,
+   "titulo": "La estructura: 6 módulos + referencia",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1189,
+   "caduc": 3,
+   "autor": 2,
+   "ai_act": 1,
+   "senal_volatil": 1.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0007_html_tu-ruta-segun-tu-punto-de-partida-2026-0.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Tu ruta según tu punto de partida",
+   "sellos": [
+    "2026-08"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1316,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 2,
+   "senal_volatil": 0.8,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0008_html_modo-consulta.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2",
+   "id": "modo-consulta",
+   "titulo": "Modo consulta: si llegas con un problema concreto",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 567,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0009_html_gestion-del-tiempo.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Gestión del tiempo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 130,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0010_html_como-leer-los-bloques-del-manual-2026-04.html"
+   ],
+   "capitulo": null,
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Cómo leer los bloques del manual",
+   "sellos": [
+    "2026-04"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 252,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0011_html_de-datos-a-ia.html"
+   ],
+   "capitulo": "parte1",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "De datos a IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 101,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0012_html_como-funciona-un-llm-lo-que-necesitas-sa.html",
+    "0013_css01.css.html",
+    "0014_html_cabecera.html",
+    "0015_js00.js.html",
+    "0016_html_cabecera.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Cómo funciona un LLM: lo que necesitas saber antes de construir",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 2440,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0017_html_el-lenguaje-como-distribucion-estadistic.html",
+    "0018_css02.css.html",
+    "0019_html_cabecera.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "El lenguaje como distribución estadística",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 664,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0020_html_laboratorio-interactivo-tokenizacion-en-.html",
+    "0021_js01.js.html",
+    "0022_html_cabecera.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "LABORATORIO INTERACTIVO: TOKENIZACIÓN EN LLMs",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1223,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0023_html_temperatura-muestreo-y-no-determinismo.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Temperatura, muestreo y no-determinismo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1283,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0024_html_alucinaciones-inevitables-y-contenibles.html",
+    "0025_css03.css.html",
+    "0026_html_cabecera.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Alucinaciones: inevitables y contenibles",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 265,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0027_html_nivel-teorico-son-inevitables-interactiv.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "NIVEL TEÓRICO — Son inevitables ▼ Interactivo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 55,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0028_html_nivel-ingenieria-contencion-tabla-real-0.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "NIVEL INGENIERÍA — Contención (tabla real §0.4.6.4) — Haz clic en fila ▼",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 174,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0029_html_nivel-operativo-gobernanza-se-gestionan-.html",
+    "0030_js02.js.html",
+    "0031_html_cabecera.html"
+   ],
+   "capitulo": "cap0",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "NIVEL OPERATIVO / GOBERNANZA — Se gestionan según criticidad ▼ Interactivo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 4223,
+   "caduc": 0,
+   "autor": 3,
+   "ai_act": 0,
+   "senal_volatil": 6.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0032_html_tu-pipeline-etl-pero-semantico.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Tu pipeline ETL, pero semántico",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 198,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0033_html_s11.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s11",
+   "titulo": "1.1 El problema que RAG resuelve",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "1.1",
+   "palabras": 245,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0034_html_s12.html",
+    "0035_css04.css.html",
+    "0036_html_cabecera.html",
+    "0037_js03.js.html",
+    "0038_html_cabecera.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s12",
+   "titulo": "1.2 El pipeline RAG frente a tu pipeline ETL",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "1.2",
+   "palabras": 294,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0039_html_s13.html",
+    "0040_js04.js.html",
+    "0041_html_cabecera.html",
+    "0042_css05.css.html",
+    "0043_html_cabecera.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s13",
+   "titulo": "1.3 Las fases del pipeline RAG en detalle",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "1.3",
+   "palabras": 722,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0044_html_pipeline-rag-interactivo.html",
+    "0045_js05.js.html",
+    "0046_html_cabecera.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Pipeline RAG — interactivo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 194,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0047_html_s14.html",
+    "0048_js06.js.html",
+    "0049_html_cabecera.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s14",
+   "titulo": "1.4 El chunking: el particionado que más importa",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "1.4",
+   "palabras": 991,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0050_html_s-puente-lora.html",
+    "0051_js07.js.html",
+    "0052_html_cabecera.html",
+    "0053_js08.js.html",
+    "0054_html_cabecera.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s-puente-lora",
+   "titulo": "1.6b Lo mínimo que necesitas antes de LoRA y RAFT",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "1.6b",
+   "palabras": 2252,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0055_html_s17.html",
+    "0056_js09.js.html",
+    "0057_html_cabecera.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s17",
+   "titulo": "1.7 Comparativa de arquitecturas: RAG, fine-tuning, contexto largo y RAFT",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "1.7",
+   "palabras": 530,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0058_html_s18raft.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": "s18raft",
+   "titulo": "1.8 RAFT en profundidad: cómo se construye y cuándo merece el coste",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "1.8",
+   "palabras": 1300,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 10.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0059_html_1-x-ejercicio-practico-pipeline-rag-mini.html"
+   ],
+   "capitulo": "cap1",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "1.x Ejercicio práctico: pipeline RAG mínimo ejecutable",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 510,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0060_html_de-esquemas-a-espacios-vectoriales.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "De esquemas a espacios vectoriales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 115,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0061_html_s21.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s21",
+   "titulo": "2.1 El problema del esquema en IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.1",
+   "palabras": 118,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0062_html_s22.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s22",
+   "titulo": "2.2 Un vector es una posición en un mapa",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.2",
+   "palabras": 175,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0063_html_s23.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s23",
+   "titulo": "2.3 La similitud coseno: tu nuevo \"EQUALS\"",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.3",
+   "palabras": 202,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0064_html_s24.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s24",
+   "titulo": "2.4 Cómo se generan los embeddings",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.4",
+   "palabras": 294,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0065_html_s24b.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s24b",
+   "titulo": "2.4b Elegir un modelo de embedding: la decisión que más impacta",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "2.4b",
+   "palabras": 237,
+   "caduc": 3,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 12.7,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0066_html_s24c.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s24c",
+   "titulo": "2.4c Dimensiones truncables: embeddings Matryoshka",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "2.4c",
+   "palabras": 347,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0067_html_s25.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s25",
+   "titulo": "2.5 Por qué fracasó la Web Semántica, y qué cambió con los LLM",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.5",
+   "palabras": 1565,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0068_html_s255.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s255",
+   "titulo": "2.5.5 Cuándo sí: el test del punto de equilibrio ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.5",
+   "palabras": 1676,
+   "caduc": 1,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 2.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0069_html_s26.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s26",
+   "titulo": "2.6 Lo que el espacio vectorial no puede representar",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.6",
+   "palabras": 281,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0070_html_s27.html"
+   ],
+   "capitulo": "cap2",
+   "nivel": "h2",
+   "id": "s27",
+   "titulo": "2.7 Embeddings de imágenes, código y datos tabulares",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "2.7",
+   "palabras": 213,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0071_html_de-la-calidad-del-dato-a-la-evaluacion-p.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "De la calidad del dato a la evaluación probabilística",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 129,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0072_html_s31.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s31",
+   "titulo": "3.1 El gran cambio: de certeza binaria a confianza probabilística",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.1",
+   "palabras": 523,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0073_html_s32.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s32",
+   "titulo": "3.2 Las cuatro dimensiones de calidad en IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.2",
+   "palabras": 255,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "autor: definición canónica (par 3.2↔13.1)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0074_html_s33.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s33",
+   "titulo": "3.3 El golden dataset: tu tabla de referencia",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.3",
+   "palabras": 154,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0075_html_s34.html",
+    "0076_css06.css.html",
+    "0077_html_cabecera.html",
+    "0078_js10.js.html",
+    "0079_html_cabecera.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s34",
+   "titulo": "3.4 Métricas de evaluación: el nuevo vocabulario",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.4",
+   "palabras": 1128,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.8,
+   "destino": null,
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0080_html_s35.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s35",
+   "titulo": "3.5 El pipeline de evaluación continua",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.5",
+   "palabras": 125,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [
+    "marcar data-vida en frases volátiles"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0081_html_s36.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s36",
+   "titulo": "3.6 El problema de la calidad del corpus de entrada",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.6",
+   "palabras": 210,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0082_html_s37.html"
+   ],
+   "capitulo": "cap3",
+   "nivel": "h2",
+   "id": "s37",
+   "titulo": "3.7 Umbrales y acciones: el diseño de guardarraíles",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "3.7",
+   "palabras": 789,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0083_html_de-la-trazabilidad-de-datos-a-la-trazabi.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "De la trazabilidad de datos a la trazabilidad en IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 110,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0084_html_s41.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s41",
+   "titulo": "4.1 El linaje en sistemas de IA: más complejo, no diferente",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "4.1",
+   "palabras": 170,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0085_html_s42.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s42",
+   "titulo": "4.2 Qué necesitas loggear: el mínimo irrenunciable",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "4.2",
+   "palabras": 218,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0086_html_s43.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s43",
+   "titulo": "4.3 El problema de la reproducibilidad",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "4.3",
+   "palabras": 500,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 12.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0087_html_s44.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s44",
+   "titulo": "4.4 Gobernanza de modelos: el catálogo que necesitas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "4.4",
+   "palabras": 115,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0088_html_s45.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s45",
+   "titulo": "4.5 El AI Act y lo que implica para ti",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "4.5",
+   "palabras": 789,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 5,
+   "senal_volatil": 17.7,
+   "destino": "ai-act",
+   "pendiente": [
+    "una sola fuente de verdad del AI Act en volatil/ai-act",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "autor: núcleo corto (qué te afecta) + calendario y actualización al volátil",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0089_html_s46.html",
+    "0090_css07.css.html",
+    "0091_html_cabecera.html",
+    "0092_js11.js.html",
+    "0093_html_cabecera.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s46",
+   "titulo": "4.6 Verificabilidad y reversibilidad: el marco para decisiones de riesgo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "4.6",
+   "palabras": 217,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0094_html_s47.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s47",
+   "titulo": "4.7 Procedencia del contenido: el linaje que los pipelines destruyen por higiene",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "4.7",
+   "palabras": 1320,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 2.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0095_html_s47b.html"
+   ],
+   "capitulo": "cap4",
+   "nivel": "h2",
+   "id": "s47b",
+   "titulo": "4.7b Procedencia declarada: el caso donde la semántica sí se paga sola ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "4.7b",
+   "palabras": 3797,
+   "caduc": 1,
+   "autor": 4,
+   "ai_act": 4,
+   "senal_volatil": 2.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0096_html_como-funciona-un-llm-por-dentro.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Cómo funciona un LLM por dentro",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 594,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0097_html_s50.html",
+    "0098_css08.css.html",
+    "0099_html_cabecera.html",
+    "0100_js12.js.html",
+    "0101_html_cabecera.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s50",
+   "titulo": "5.0 Prerrequisito: qué es un tensor",
+   "sellos": [],
+   "nivel_lectura": "fundamento",
+   "numero": "5.0",
+   "palabras": 492,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0102_html_s51.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s51",
+   "titulo": "5.1 Cómo \"conoce\" el modelo: distribución estadística y representaciones internas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.1",
+   "palabras": 295,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0103_html_s52.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s52",
+   "titulo": "5.2 El mecanismo de atención: por qué el contexto importa",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.2",
+   "palabras": 1364,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0104_html_s52b.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s52b",
+   "titulo": "5.2b Taxonomía completa de mecanismos de atención Avanzado · Referencia",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "5.2b",
+   "palabras": 989,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 11.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0105_html_s53.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s53",
+   "titulo": "5.3 El proceso de generación token a token",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.3",
+   "palabras": 114,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0106_html_cap54.html",
+    "0107_js13.js.html",
+    "0108_html_cabecera.html",
+    "0109_css09.css.html",
+    "0110_html_cabecera.html",
+    "0111_js14.js.html",
+    "0112_html_cabecera.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "cap54",
+   "titulo": "5.4 Temperatura y muestreo: la palanca que más usarás",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.4",
+   "palabras": 257,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0113_html_s55.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s55",
+   "titulo": "5.5 La ventana de contexto: su límite real",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.5",
+   "palabras": 111,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 27.0,
+   "destino": null,
+   "pendiente": [
+    "marcar data-vida en frases volátiles"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0114_html_cap55b.html",
+    "0115_js15.js.html",
+    "0116_html_cabecera.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "cap55b",
+   "titulo": "5.5b El fenómeno \"lost in the middle\": mecanismo, umbrales y decisión",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "5.5b",
+   "palabras": 1676,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 6.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0117_html_s55c.html",
+    "0118_js16.js.html",
+    "0119_html_cabecera.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s55c",
+   "titulo": "5.5c Capas de atención híbridas: por qué los contextos largos no son gratis",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "5.5c",
+   "palabras": 1209,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 19.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": [
+    "densidad de señales volátiles alta (19.9/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0120_html_s55d.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s55d",
+   "titulo": "5.5d RoPE y YaRN: cómo se extiende el contexto sin reentrenar",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "5.5d",
+   "palabras": 934,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 17.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": [
+    "densidad de señales volátiles alta (17.1/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0121_html_s55e.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s55e",
+   "titulo": "5.5e Erosión de contexto: la degradación longitudinal en sesiones y agentes ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "5.5e",
+   "palabras": 1166,
+   "caduc": 0,
+   "autor": 3,
+   "ai_act": 1,
+   "senal_volatil": 2.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0122_html_s56.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s56",
+   "titulo": "5.6 Knowledge cutoff: lo que el modelo no puede saber",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.6",
+   "palabras": 120,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0123_html_s57.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57",
+   "titulo": "5.7 Fine-tuning: cómo un modelo inmenso aprende de pocos ejemplos",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "5.7",
+   "palabras": 2111,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0124_html_s57b.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57b",
+   "titulo": "5.7b MoE — Mixture of Experts: cuando el tamaño nominal engaña",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": "profundidad",
+   "numero": "5.7b",
+   "palabras": 816,
+   "caduc": 1,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 9.8,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0125_html_s57c.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57c",
+   "titulo": "5.7c Cuantización y destilación: cómo caben los modelos grandes en hardware pequeño",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": "profundidad",
+   "numero": "5.7c",
+   "palabras": 1564,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.8,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0126_html_s57d.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57d",
+   "titulo": "5.7d Optimización de inferencia: FlashAttention e inferencia especulativa Avanzado · Infraestructura",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": "profundidad",
+   "numero": "5.7d",
+   "palabras": 4028,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.5,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0127_html_s57e.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57e",
+   "titulo": "5.7e Arquitecturas de hardware: por qué el chip importa tanto como el modelo Avanzado · Infraestructura",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": "profundidad",
+   "numero": "5.7e",
+   "palabras": 512,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.0,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0128_html_s57f.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57f",
+   "titulo": "5.7f Leyes de escalado: cuántos datos necesita tu modelo",
+   "sellos": [],
+   "nivel_lectura": "fundamento",
+   "numero": "5.7f",
+   "palabras": 647,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "leída completa: leyes de escalado (Kaplan, Chinchilla) y su lectura práctica; sin datos que caduquen",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0129_html_s57g.html"
+   ],
+   "capitulo": "cap5",
+   "nivel": "h2",
+   "id": "s57g",
+   "titulo": "5.7g Cómo se sirve un modelo MoE: routing, expert parallelism y desequilibrio de carga Avanzado · Infraestructura",
+   "sellos": [
+    "2026-09 · caduca rápido"
+   ],
+   "nivel_lectura": "profundidad",
+   "numero": "5.7g",
+   "palabras": 2075,
+   "caduc": 2,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.3,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0130_html_busqueda-vectorial-avanzada.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Búsqueda vectorial avanzada",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 462,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0131_html_s61.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s61",
+   "titulo": "6.1 El punto ciego de la búsqueda semántica",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.1",
+   "palabras": 136,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0132_html_s62.html",
+    "0133_js17.js.html",
+    "0134_html_cabecera.html",
+    "0135_css10.css.html",
+    "0136_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s62",
+   "titulo": "6.2 La búsqueda híbrida: BM25 + vectorial",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.2",
+   "palabras": 436,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0137_html_busqueda-hibrida-ponderada-vs-rrf.html",
+    "0138_js18.js.html",
+    "0139_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Búsqueda híbrida — ponderada vs RRF",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 180,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0140_html_s63.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s63",
+   "titulo": "6.3 Re-ranking: el paso que separa lo bueno de lo excelente",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "6.3",
+   "palabras": 872,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0141_html_s63b.html",
+    "0142_css11.css.html",
+    "0143_html_cabecera.html",
+    "0144_js19.js.html",
+    "0145_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s63b",
+   "titulo": "6.3b Re-ranking con diversidad: cuando la relevancia no es suficiente",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "6.3b",
+   "palabras": 599,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0146_html_s64.html",
+    "0147_css12.css.html",
+    "0148_html_cabecera.html",
+    "0149_js20.js.html",
+    "0150_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s64",
+   "titulo": "6.4 Índices ANN: la ingeniería detrás de la velocidad",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.4",
+   "palabras": 618,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0151_html_s65.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s65",
+   "titulo": "6.5 Métricas de evaluación del retrieval",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.5",
+   "palabras": 1489,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0152_html_s65b.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s65b",
+   "titulo": "6.5b Antes de GraphRAG: seis términos que se confunden — de la resolución de entidades al grafo de conocimiento",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "6.5b",
+   "palabras": 990,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0153_html_s66.html",
+    "0154_js21.js.html",
+    "0155_html_cabecera.html",
+    "0156_css13.css.html",
+    "0157_html_cabecera.html",
+    "0158_js22.js.html",
+    "0159_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s66",
+   "titulo": "6.6 GraphRAG: cuando las relaciones importan más que los fragmentos",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.6",
+   "palabras": 2144,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 6.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0160_html_s66b.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s66b",
+   "titulo": "6.6b Lo que un grafo plano no puede representar — y qué hacer con eso ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.6b",
+   "palabras": 1514,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0161_html_s67.html",
+    "0162_js23.js.html",
+    "0163_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s67",
+   "titulo": "6.7 Indexación jerárquica: cuando la estructura del documento es el índice",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.7",
+   "palabras": 1797,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0164_html_s68.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s68",
+   "titulo": "6.8 LightRAG: GraphRAG ligero para entornos locales y privados",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.8",
+   "palabras": 381,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 7.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0165_html_s69.html",
+    "0166_js24.js.html",
+    "0167_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s69",
+   "titulo": "6.9 Arquitectura híbrida: PageIndex + LightRAG + embeddings",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.9",
+   "palabras": 1588,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0168_html_s610.html",
+    "0169_js25.js.html",
+    "0170_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s610",
+   "titulo": "6.10 Viabilidad real de GraphRAG con modelos locales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.10",
+   "palabras": 801,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 12.5,
+   "destino": null,
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0171_html_s611.html",
+    "0172_js26.js.html",
+    "0173_html_cabecera.html",
+    "0174_js27.js.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s611",
+   "titulo": "6.11 Memoria compilada: de la búsqueda al conocimiento internalizado",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.11",
+   "palabras": 1343,
+   "caduc": 2,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0175_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s612",
+   "titulo": "6.12 DocLang: cuando el documento se escribe para la máquina",
+   "sellos": [
+    "2026-08"
+   ],
+   "nivel_lectura": null,
+   "numero": "6.12",
+   "palabras": 2805,
+   "caduc": 3,
+   "autor": 1,
+   "ai_act": 1,
+   "senal_volatil": 4.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0176_html_s6x.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s6x",
+   "titulo": "6.x Ejercicio práctico: búsqueda híbrida BM25 + semántica",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 442,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0177_html_s613.html",
+    "0178_css14.css.html",
+    "0179_html_cabecera.html",
+    "0180_js28.js.html",
+    "0181_html_cabecera.html",
+    "0182_css15.css.html",
+    "0183_html_cabecera.html",
+    "0184_js29.js.html",
+    "0185_html_cabecera.html"
+   ],
+   "capitulo": "cap6",
+   "nivel": "h2",
+   "id": "s613",
+   "titulo": "6.13 De RAG a sistemas de memoria: cuándo el retrieval no es suficiente",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "6.13",
+   "palabras": 3403,
+   "caduc": 1,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 1.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0186_html_diagnostico-y-optimizacion-rag.html"
+   ],
+   "capitulo": "cap7",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Diagnóstico y optimización RAG",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 280,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0187_html_s71.html",
+    "0188_js30.js.html",
+    "0189_html_cabecera.html"
+   ],
+   "capitulo": "cap7",
+   "nivel": "h2",
+   "id": "s71",
+   "titulo": "7.1 Los cinco puntos de fallo en un pipeline RAG",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "7.1",
+   "palabras": 854,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0190_html_s72.html"
+   ],
+   "capitulo": "cap7",
+   "nivel": "h2",
+   "id": "s72",
+   "titulo": "7.2 Técnicas de optimización por capa",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "7.2",
+   "palabras": 1766,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.8,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0191_html_s73.html"
+   ],
+   "capitulo": "cap7",
+   "nivel": "h2",
+   "id": "s73",
+   "titulo": "7.3 El problema del grounding falso",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "7.3",
+   "palabras": 1866,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0192_html_s74.html"
+   ],
+   "capitulo": "cap7",
+   "nivel": "h2",
+   "id": "s74",
+   "titulo": "7.4 Evaluación continua en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "7.4",
+   "palabras": 1068,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0193_html_7-x-ejercicio-practico-diagnostico-rag-c.html"
+   ],
+   "capitulo": "cap7",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "7.x Ejercicio práctico: diagnóstico RAG con RAGAS",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 497,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 4,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0194_html_prompt-engineering.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Prompt engineering",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 350,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0195_html_s80b.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s80b",
+   "titulo": "8.0b Antes de optimizar el prompt: ¿qué capa del problema tienes realmente?",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "8.0b",
+   "palabras": 311,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0196_html_s81.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s81",
+   "titulo": "8.1 El prompt como especificación técnica",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.1",
+   "palabras": 112,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0197_html_s82.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s82",
+   "titulo": "8.2 Las técnicas con mayor impacto",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.2",
+   "palabras": 661,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 6.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0198_html_s83.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s83",
+   "titulo": "8.3 Errores sistemáticos de prompting",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.3",
+   "palabras": 178,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0199_html_s84.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s84",
+   "titulo": "8.4 Evaluación de prompts: de A/B testing a métricas sistemáticas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.4",
+   "palabras": 202,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0200_html_s84b.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s84b",
+   "titulo": "8.4b Zero-shot prompting: alcance y límites reales",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "8.4b",
+   "palabras": 336,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0201_html_s84c.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s84c",
+   "titulo": "8.4c Few-shot como técnica de calibración cultural y de dominio",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "8.4c",
+   "palabras": 615,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0202_html_s84d.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s84d",
+   "titulo": "8.4d Confidencialidad de los artefactos de producción: qué proteger y por qué",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "8.4d",
+   "palabras": 602,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0203_html_s85.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s85",
+   "titulo": "8.5 Optimización algorítmica de prompts: DSPy",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.5",
+   "palabras": 713,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0204_html_s86.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s86",
+   "titulo": "8.6 Automatización de pruebas de prompt en CI/CD",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "8.6",
+   "palabras": 246,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0205_html_cap87.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "cap87",
+   "titulo": "8.7 Gestión de prompts en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.7",
+   "palabras": 222,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0206_html_s87b.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s87b",
+   "titulo": "8.7b El prompt como deuda técnica: la caducidad que no depende de ti ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.7b",
+   "palabras": 1442,
+   "caduc": 4,
+   "autor": 3,
+   "ai_act": 0,
+   "senal_volatil": 2.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0207_html_s88.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s88",
+   "titulo": "8.8 Reducción de coste y latencia",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "8.8",
+   "palabras": 1470,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.7,
+   "destino": "herramientas",
+   "pendiente": [
+    "el caching de prefijo ya está en 15.4b/c: dejar el enlace, no mover",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "leída: técnicas (compresión, caching, caché semántica) al núcleo; solo el bloque «proxies transparentes» (categoría reciente) al volátil",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0208_html_s88b.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s88b",
+   "titulo": "8.8b Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "8.8b",
+   "palabras": 846,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0209_html_s89.html"
+   ],
+   "capitulo": "cap8",
+   "nivel": "h2",
+   "id": "s89",
+   "titulo": "8.9 Ejercicios prácticos",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "8.9",
+   "palabras": 602,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0210_html_modelos-de-razonamiento-nativo.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Modelos de razonamiento nativo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 302,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 49.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": [
+    "densidad de señales volátiles alta (49.7/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0211_html_s91.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s91",
+   "titulo": "9.1 Qué son los modelos de razonamiento nativo",
+   "sellos": [
+    "2026-08"
+   ],
+   "nivel_lectura": null,
+   "numero": "9.1",
+   "palabras": 518,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 30.9,
+   "destino": null,
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0212_html_s92.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s92",
+   "titulo": "9.2 En qué son superiores: el perfil de tareas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.2",
+   "palabras": 285,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0213_html_s93.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s93",
+   "titulo": "9.3 Las reglas de prompting que cambian",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.3",
+   "palabras": 149,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 13.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0214_html_s94.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s94",
+   "titulo": "9.4 Cuándo el razonamiento visible importa",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.4",
+   "palabras": 134,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 22.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0215_html_s95.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s95",
+   "titulo": "9.5 Guía de selección: ¿qué modelo para qué tarea?",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "9.5",
+   "palabras": 257,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 50.6,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0216_html_s96.html",
+    "0217_js31.js.html",
+    "0218_html_cabecera.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s96",
+   "titulo": "9.6 Cómo se entrenan: del RLHF al razonamiento por refuerzo Avanzado · Opcional",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.6",
+   "palabras": 5892,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 3,
+   "senal_volatil": 7.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0219_html_s97.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s97",
+   "titulo": "9.7 Modelos de razonamiento en pipelines agenticos: la entropía del pensamiento",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.7",
+   "palabras": 1075,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0220_html_s97b.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s97b",
+   "titulo": "9.7b Cómputo en inferencia: generar y elegir",
+   "sellos": [
+    "2026-10 · caduca rápido"
+   ],
+   "nivel_lectura": "profundidad",
+   "numero": "9.7b",
+   "palabras": 1060,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.5,
+   "destino": "modelos",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "sello «caduca rápido» (no estaba en la lista del encargo); data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0221_html_s98.html",
+    "0222_css16.css.html",
+    "0223_html_cabecera.html",
+    "0224_js32.js.html",
+    "0225_html_cabecera.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s98",
+   "titulo": "9.8 Tendencias híbridas: RAG + RAFT + modelos de razonamiento",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.8",
+   "palabras": 1848,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 3.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0226_html_s99.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s99",
+   "titulo": "9.9 La escalera de la IA: el marco de decisión antes de escribir código",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "9.9",
+   "palabras": 544,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 3.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0227_html_s910neuro.html"
+   ],
+   "capitulo": "cap9",
+   "nivel": "h2",
+   "id": "s910neuro",
+   "titulo": "9.10 IA neurosimbólica: el puente de vuelta ★ Propuesta del autor Avanzado · Opcional",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "9.10",
+   "palabras": 2314,
+   "caduc": 0,
+   "autor": 7,
+   "ai_act": 1,
+   "senal_volatil": 3.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0228_html_agentes-ia-poder-complejidad-y-sus-limit.html",
+    "0229_css17.css.html",
+    "0230_html_cabecera.html",
+    "0231_js33.js.html",
+    "0232_html_cabecera.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Agentes IA: poder, complejidad y sus límites reales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 746,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 1,
+   "senal_volatil": 1.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0233_html_s101.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s101",
+   "titulo": "10.1 Qué hace que un sistema sea un agente",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.1",
+   "palabras": 151,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0234_html_cap102.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "cap102",
+   "titulo": "10.2 El principio del agente mínimo viable",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.2",
+   "palabras": 2185,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0235_html_s103.html",
+    "0236_css18.css.html",
+    "0237_html_cabecera.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s103",
+   "titulo": "10.3 La entropía acumulada: por qué más agentes ≠ mejor sistema",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.3",
+   "palabras": 419,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0238_html_10-3-entropia-acumulada-por-que-mas-agen.html",
+    "0239_js34.js.html",
+    "0240_html_cabecera.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "10.3 Entropía acumulada — por qué más agentes ≠ mejor sistema",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.3",
+   "palabras": 1267,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0241_html_s103b.html",
+    "0242_css19.css.html",
+    "0243_html_cabecera.html",
+    "0244_js35.js.html",
+    "0245_html_cabecera.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s103b",
+   "titulo": "10.3b Recursive Language Models: cuando el modelo se llama a sí mismo",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "10.3b",
+   "palabras": 1865,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 7.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0246_html_s104.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s104",
+   "titulo": "10.4 Arquitecturas de agentes en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.4",
+   "palabras": 1221,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0247_html_s104b.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s104b",
+   "titulo": "10.4b Condiciones de parada del loop de agente: las ocho salidas",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "10.4b",
+   "palabras": 1669,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0248_html_s104c.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s104c",
+   "titulo": "10.4c Admission control proactivo: negarse a empezar",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "10.4c",
+   "palabras": 621,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0249_html_s105.html",
+    "0250_css20.css.html",
+    "0251_html_cabecera.html",
+    "0252_js36.js.html",
+    "0253_html_cabecera.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s105",
+   "titulo": "10.5 El patrón sándwich: la arquitectura de producción segura",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.5",
+   "palabras": 1220,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.8,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0254_html_s106.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s106",
+   "titulo": "10.6 Trazabilidad en sistemas multi-agente: el mínimo irrenunciable",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.6",
+   "palabras": 824,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0255_html_s107.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s107",
+   "titulo": "10.7 Human-in-the-loop en agentes: cuándo y cómo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.7",
+   "palabras": 114,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0256_html_s108.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s108",
+   "titulo": "10.8 Frameworks vs. custom: el marco de decisión completo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.8",
+   "palabras": 851,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0257_html_s10mem.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s10mem",
+   "titulo": "10.9 Memoria persistente en agentes: del contexto efímero a la continuidad real",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.9",
+   "palabras": 5574,
+   "caduc": 1,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 2.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0258_html_s10mcp.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": "s10mcp",
+   "titulo": "10.10 Interoperabilidad entre agentes: MCP, A2A y la cuestión de la identidad",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "10.10",
+   "palabras": 5685,
+   "caduc": 2,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0259_html_checkpoint-del-modulo-2.html"
+   ],
+   "capitulo": "cap10",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "🏁 Checkpoint del Módulo 2",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 693,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0260_html_cuando-el-sistema-importa-de-verdad.html"
+   ],
+   "capitulo": "parte3",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Cuando el sistema importa de verdad",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 314,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0261_html_el-mapa-de-complejidad-que-necesitas-rea.html"
+   ],
+   "capitulo": "parte3",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "El mapa de complejidad: qué necesitas realmente según lo que construyes",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 473,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0262_html_sistemas-criticos-clasificar-antes-de-di.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Sistemas críticos: clasificar antes de diseñar",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 206,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0263_html_s111.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2",
+   "id": "s111",
+   "titulo": "11.1 El test rápido de criticidad",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "11.1",
+   "palabras": 122,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0264_html_s112.html",
+    "0265_js37.js.html",
+    "0266_html_cabecera.html",
+    "0267_css21.css.html",
+    "0268_html_cabecera.html",
+    "0269_js38.js.html",
+    "0270_html_cabecera.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2",
+   "id": "s112",
+   "titulo": "11.2 Los cuatro niveles de criticidad",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "11.2",
+   "palabras": 1132,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 6,
+   "senal_volatil": 12.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0271_html_s113.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2",
+   "id": "s113",
+   "titulo": "11.3 Requisitos mínimos por nivel",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "11.3",
+   "palabras": 514,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 3,
+   "senal_volatil": 1.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0272_html_s114.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2",
+   "id": "s114",
+   "titulo": "11.4 El error de escala: cuando Nivel 2 es realmente Nivel 3",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "11.4",
+   "palabras": 113,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0273_html_s115.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2",
+   "id": "s115",
+   "titulo": "11.5 Casos reales: lo que pasa cuando la clasificación falla",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "11.5",
+   "palabras": 520,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0274_html_s115b.html"
+   ],
+   "capitulo": "cap11",
+   "nivel": "h2",
+   "id": "s115b",
+   "titulo": "11.5b Arquitectura de moderación de contenido: el pipeline en cascada",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "11.5b",
+   "palabras": 1378,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 2.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0275_html_arquitectura-hibrida-en-produccion.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Arquitectura híbrida en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 530,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0276_html_s121.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s121",
+   "titulo": "12.1 El problema del LLM que decide directamente",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "12.1",
+   "palabras": 84,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0277_html_s122.html",
+    "0278_js39.js.html",
+    "0279_html_cabecera.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s122",
+   "titulo": "12.2 El modelo sándwich: la solución",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "12.2",
+   "palabras": 1180,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 5.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0280_html_s123.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s123",
+   "titulo": "12.3 Implementación del patrón sándwich",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "12.3",
+   "palabras": 844,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0281_html_s124.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s124",
+   "titulo": "12.4 El circuit breaker para IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "12.4",
+   "palabras": 163,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0282_html_s124b.html",
+    "0283_css22.css.html",
+    "0284_html_cabecera.html",
+    "0285_js40.js.html",
+    "0286_html_cabecera.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s124b",
+   "titulo": "12.4b Clasificadores especializados vs LLMs: la tercera vía que falta en la mayoría de debates",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "12.4b",
+   "palabras": 973,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0287_html_s124c.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s124c",
+   "titulo": "12.4c Model routing y cascading: la misma pregunta, aplicada a qué LLM, no solo a qué herramienta",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "12.4c",
+   "palabras": 935,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0288_html_s125.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s125",
+   "titulo": "12.5 Antipatrones críticos del sistema sándwich",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "12.5",
+   "palabras": 147,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0289_html_cap12x.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "cap12x",
+   "titulo": "12.x La PII como problema de arquitectura, no de gobernanza",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1646,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 1,
+   "senal_volatil": 2.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0290_html_s126.html"
+   ],
+   "capitulo": "cap12",
+   "nivel": "h2",
+   "id": "s126",
+   "titulo": "12.6 Observabilidad en sistemas agentic: más allá de la telemetría",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "12.6",
+   "palabras": 3192,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 5,
+   "senal_volatil": 2.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0291_html_validacion-y-qa-en-produccion.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Validación y QA en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1098,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 5.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0292_html_s131.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s131",
+   "titulo": "13.1 Las cuatro dimensiones de calidad en IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.1",
+   "palabras": 198,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 15.2,
+   "destino": null,
+   "pendiente": [
+    "cambiar el título repetido y acortar (edición: aprobación aparte)"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: puente corto hacia 3.2 con su ángulo de producción",
+   "avisos": [
+    "densidad de señales volátiles alta (15.2/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0293_html_cap132.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "cap132",
+   "titulo": "13.2 El golden dataset como base de todo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.2",
+   "palabras": 1486,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0294_html_cap133.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "cap133",
+   "titulo": "13.3 El pipeline de evaluación automatizada",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.3",
+   "palabras": 239,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.4,
+   "destino": null,
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0295_html_s133b.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s133b",
+   "titulo": "13.3b El determinismo en LLMs: qué se puede y qué no se puede garantizar",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.3b",
+   "palabras": 552,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0296_html_s133c.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s133c",
+   "titulo": "13.3c Dashboard de KPIs para sistemas de moderación en producción",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.3c",
+   "palabras": 664,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0297_html_s134.html",
+    "0298_css23.css.html",
+    "0299_html_cabecera.html",
+    "0300_js41.js.html",
+    "0301_html_cabecera.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s134",
+   "titulo": "13.4 Taxonomía de errores: no todos los fallos son iguales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.4",
+   "palabras": 86,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0302_html_s135.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s135",
+   "titulo": "13.5 Pruebas de robustez y adversariales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.5",
+   "palabras": 339,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0303_html_s136.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s136",
+   "titulo": "13.6 Monitorización en producción: el dashboard mínimo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.6",
+   "palabras": 190,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0304_html_s137.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s137",
+   "titulo": "13.7 Evaluación online y A/B testing: más allá del golden dataset",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.7",
+   "palabras": 964,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0305_html_s138.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s138",
+   "titulo": "13.8 Detección de alucinaciones sin ground truth: clustering de consistencia",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.8",
+   "palabras": 575,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0306_html_s139.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s139",
+   "titulo": "13.9 Silence rate: la métrica de gobernanza que falta en la mayoría de sistemas métrica operativa · sin marca autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.9",
+   "palabras": 783,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0307_html_s13vibe.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s13vibe",
+   "titulo": "13.10 Vibe coding y deuda de comprensión: el riesgo de calidad que RAGAS no mide",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.10",
+   "palabras": 795,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 3.8,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0308_html_s1311.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s1311",
+   "titulo": "13.11 RAGAS en profundidad: geometría de la evaluación y sus límites ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.11",
+   "palabras": 1102,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 0.9,
+   "destino": "herramientas",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0309_html_s1312.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s1312",
+   "titulo": "13.12 El problema del ground truth: epistemología de la referencia ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.12",
+   "palabras": 2287,
+   "caduc": 2,
+   "autor": 3,
+   "ai_act": 3,
+   "senal_volatil": 2.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0310_html_s1313.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s1313",
+   "titulo": "13.13 Red teaming: marco conceptual completo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "13.13",
+   "palabras": 2694,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 5.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0311_html_s1314.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s1314",
+   "titulo": "13.14 Crítica multi-modelo: el protocolo de intersección verificada ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.14",
+   "palabras": 2940,
+   "caduc": 0,
+   "autor": 10,
+   "ai_act": 0,
+   "senal_volatil": 1.4,
+   "destino": "herramientas",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0312_html_s1315.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s1315",
+   "titulo": "13.15 El arnés que miente: procedencia perdida en la capa de evaluación ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.15",
+   "palabras": 3658,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 3.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0313_html_s1316.html"
+   ],
+   "capitulo": "cap13",
+   "nivel": "h2",
+   "id": "s1316",
+   "titulo": "13.16 Fiabilidad de agente: cuando el éxito medio esconde el fallo real",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "13.16",
+   "palabras": 2095,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0314_html_supervision-humana-y-gobernanza-operativ.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Supervisión humana y gobernanza operativa",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 354,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0315_html_s141.html",
+    "0316_js42.js.html",
+    "0317_html_cabecera.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": "s141",
+   "titulo": "14.1 Tres paradigmas de supervisión humana",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "14.1",
+   "palabras": 373,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0318_html_cap142.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": "cap142",
+   "titulo": "14.2 La supervisión decorativa: el error más costoso",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "14.2",
+   "palabras": 938,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0319_html_s142b.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": "s142b",
+   "titulo": "14.2b Derechos de decisión: la capa que la supervisión no resuelve ★ Propuesta del autor",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "14.2b",
+   "palabras": 3353,
+   "caduc": 0,
+   "autor": 4,
+   "ai_act": 3,
+   "senal_volatil": 4.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0320_html_s143.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": "s143",
+   "titulo": "14.3 Diseño de interfaces de supervisión que funcionan",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "14.3",
+   "palabras": 90,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0321_html_s144.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": "s144",
+   "titulo": "14.4 Cuándo escalar automáticamente a revisión humana",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "14.4",
+   "palabras": 142,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0322_html_s145.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": "s145",
+   "titulo": "14.5 Infraestructura de gobernanza: los seis elementos",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "14.5",
+   "palabras": 748,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 2.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0323_html_14-x-el-dashboard-de-compliance-operacio.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "14.x El dashboard de compliance operacional",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 341,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0324_html_14-y-el-perimetro-real-de-la-ia-en-tu-or.html"
+   ],
+   "capitulo": "cap14",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "14.y El perímetro real de la IA en tu organización",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 854,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0325_html_mlops-para-sistemas-rag.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "MLOps para sistemas RAG",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1035,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0326_html_s151.html",
+    "0327_js43.js.html",
+    "0328_html_cabecera.html",
+    "0329_css24.css.html",
+    "0330_html_cabecera.html",
+    "0331_js44.js.html",
+    "0332_html_cabecera.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s151",
+   "titulo": "15.1 Los tres ciclos de vida que hay que gestionar",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "15.1",
+   "palabras": 422,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0333_html_s152.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s152",
+   "titulo": "15.2 El pipeline de actualización del corpus",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "15.2",
+   "palabras": 130,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0334_html_cap153.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "cap153",
+   "titulo": "15.3 Versionado de modelos: el riesgo silencioso",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "15.3",
+   "palabras": 156,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [
+    "marcar data-vida en frases volátiles"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: <200 palabras, se queda en núcleo con data-vida en las frases volátiles",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0335_html_s154.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s154",
+   "titulo": "15.4 CI/CD para sistemas RAG",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "15.4",
+   "palabras": 143,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0336_html_s154b.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s154b",
+   "titulo": "15.4b Optimización de costes: prompt caching",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "15.4b",
+   "palabras": 825,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 19.4,
+   "destino": "precios-costes",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0337_html_s154c.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s154c",
+   "titulo": "15.4c Prefix caching: la reutilización que ocurre antes de que pagues por ella",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "15.4c",
+   "palabras": 1992,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.5,
+   "destino": "precios-costes",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0338_html_s155.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s155",
+   "titulo": "15.5 Gestión de índices: estrategias para evitar downtime",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "15.5",
+   "palabras": 95,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0339_html_s156.html"
+   ],
+   "capitulo": "cap15",
+   "nivel": "h2",
+   "id": "s156",
+   "titulo": "15.6 Herramientas del ecosistema MLOps para IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "15.6",
+   "palabras": 339,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 2.9,
+   "destino": "herramientas",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0340_html_ai-act-en-la-practica.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "AI Act en la práctica",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 667,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 9,
+   "senal_volatil": 3.0,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "cabecera del Cap. 16 (AI Act en la práctica)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0341_html_s161.html",
+    "0342_css25.css.html",
+    "0343_html_cabecera.html",
+    "0344_js45.js.html",
+    "0345_html_cabecera.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s161",
+   "titulo": "16.1 La arquitectura del AI Act en cinco minutos",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "16.1",
+   "palabras": 126,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 3,
+   "senal_volatil": 23.8,
+   "destino": "ai-act",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0346_html_s162.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s162",
+   "titulo": "16.2 ¿Qué eres tú según el AI Act?",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "16.2",
+   "palabras": 470,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 3,
+   "senal_volatil": 4.3,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0347_html_s163.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s163",
+   "titulo": "16.3 Sistemas de alto riesgo: las obligaciones concretas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "16.3",
+   "palabras": 508,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 0.0,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0348_html_s164.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s164",
+   "titulo": "16.4 Modelos de propósito general (GPAI): lo que aplica a los proveedores de API",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "16.4",
+   "palabras": 212,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 18.9,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0349_html_s165.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s165",
+   "titulo": "16.5 El plan de acción en tres horizontes",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "16.5",
+   "palabras": 340,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 5.9,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0350_html_s166.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s166",
+   "titulo": "16.6 El ecosistema regulatorio global: más allá del AI Act",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "16.6",
+   "palabras": 517,
+   "caduc": 1,
+   "autor": 2,
+   "ai_act": 9,
+   "senal_volatil": 3.9,
+   "destino": "ai-act",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0351_html_s166b.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s166b",
+   "titulo": "16.6b El Data Act y la portabilidad de datos: lo que el AI Act no regula",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "16.6b",
+   "palabras": 496,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 0.0,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación); data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0352_html_s167.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": "s167",
+   "titulo": "16.7 Métricas de riesgo: de la obligación regulatoria al dashboard operacional",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "16.7",
+   "palabras": 597,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 5,
+   "senal_volatil": 0.0,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "Cap. 16 (regulación)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0353_html_16-x-deteccion-tecnica-de-proxies-discri.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "16.x Detección técnica de proxies discriminatorios en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 2182,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 5,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [
+    "leer el cuerpo antes de mover; si es sobre todo legal, volátil"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: técnica, núcleo por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0354_html_checkpoint-del-modulo-3.html"
+   ],
+   "capitulo": "cap16",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "🏁 Checkpoint del Módulo 3",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 729,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [
+    "Escenario 3 y entregable «Clasificación AI Act» dependen del AI Act (volátil): enlazar y revisar con la normativa"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: cierre del Módulo 3, fuera del Cap. 16",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0355_html_tu-lugar-en-la-era-de-la-ia.html"
+   ],
+   "capitulo": "parte4",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Tu lugar en la era de la IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 137,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0356_html_los-roles-que-emergen-en-los-equipos-de-.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Los roles que emergen en los equipos de IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 240,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0357_html_s171.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2",
+   "id": "s171",
+   "titulo": "17.1 El contexto: por qué los equipos de IA necesitan a gente de datos",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "17.1",
+   "palabras": 95,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0358_html_s172.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2",
+   "id": "s172",
+   "titulo": "17.2 Los cuatro roles emergentes",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "17.2",
+   "palabras": 335,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 3,
+   "senal_volatil": 3.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0359_html_s173.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2",
+   "id": "s173",
+   "titulo": "17.3 Competencias por rol: la brecha real",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "17.3",
+   "palabras": 180,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0360_html_s174.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2",
+   "id": "s174",
+   "titulo": "17.4 Roles híbridos: la combinación que más valor genera",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "17.4",
+   "palabras": 176,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 5.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0361_html_s175.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2",
+   "id": "s175",
+   "titulo": "17.5 Roles emergentes de riesgo de IA: el horizonte profesional",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "17.5",
+   "palabras": 704,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 4,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0362_html_s176.html"
+   ],
+   "capitulo": "cap17",
+   "nivel": "h2",
+   "id": "s176",
+   "titulo": "17.6 Lo que no necesitas para estos roles",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "17.6",
+   "palabras": 245,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 4.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0363_html_la-transicion-plan-de-6-meses.html"
+   ],
+   "capitulo": "cap18",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "La transición: plan de 6 meses",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 219,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0364_html_s181.html"
+   ],
+   "capitulo": "cap18",
+   "nivel": "h2",
+   "id": "s181",
+   "titulo": "18.1 La trampa del aprendizaje infinito",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "18.1",
+   "palabras": 151,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0365_html_s182.html"
+   ],
+   "capitulo": "cap18",
+   "nivel": "h2",
+   "id": "s182",
+   "titulo": "18.2 El principio de la transición en paralelo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "18.2",
+   "palabras": 114,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0366_html_s183.html"
+   ],
+   "capitulo": "cap18",
+   "nivel": "h2",
+   "id": "s183",
+   "titulo": "18.3 El mapa de la transición: lo que cambia y lo que permanece",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "18.3",
+   "palabras": 90,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0367_html_s184.html",
+    "0368_js46.js.html",
+    "0369_html_cabecera.html"
+   ],
+   "capitulo": "cap18",
+   "nivel": "h2",
+   "id": "s184",
+   "titulo": "18.4 El plan de 6 meses (sesiones de 45 min, 3 veces por semana)",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "18.4",
+   "palabras": 724,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 5.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0370_html_s185.html"
+   ],
+   "capitulo": "cap18",
+   "nivel": "h2",
+   "id": "s185",
+   "titulo": "18.5 La pregunta de la velocidad: ¿y si tardo más?",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "18.5",
+   "palabras": 228,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0371_html_como-demostrar-competencia-real.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Cómo demostrar competencia real",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 249,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0372_html_s191.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2",
+   "id": "s191",
+   "titulo": "19.1 Lo que el mercado valora vs. lo que cree que valora",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "19.1",
+   "palabras": 174,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0373_html_s192.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2",
+   "id": "s192",
+   "titulo": "19.2 Proyectos de portfolio: los que tienen impacto real",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "19.2",
+   "palabras": 304,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 3.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0374_html_s193.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2",
+   "id": "s193",
+   "titulo": "19.3 Lo que debe tener un proyecto de portfolio para generar señal",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "19.3",
+   "palabras": 193,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0375_html_s194.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2",
+   "id": "s194",
+   "titulo": "19.4 Cómo responder las preguntas de entrevista que más importan",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "19.4",
+   "palabras": 300,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 6.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0376_html_s195.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2",
+   "id": "s195",
+   "titulo": "19.5 La señal que más importa a largo plazo: construir en público",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "19.5",
+   "palabras": 338,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0377_html_checkpoint-del-modulo-4-2025-11.html"
+   ],
+   "capitulo": "cap19",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "🏁 Checkpoint del Módulo 4",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1504,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 6.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0378_html_mas-alla-de-lo-tecnico.html"
+   ],
+   "capitulo": "parte5",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Más allá de lo técnico",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 134,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0379_html_las-consecuencias-epistemologicas-de-la-.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Las consecuencias epistemológicas de la IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 172,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0380_html_s201.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s201",
+   "titulo": "20.1 El conservadurismo estadístico del conocimiento",
+   "sellos": [
+    "2026-08"
+   ],
+   "nivel_lectura": null,
+   "numero": "20.1",
+   "palabras": 1801,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 1,
+   "senal_volatil": 4.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0381_html_s202.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s202",
+   "titulo": "20.2 El aplanamiento de la estructura argumentativa",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "20.2",
+   "palabras": 157,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0382_html_s203.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s203",
+   "titulo": "20.3 La delegación cognitiva y sus efectos documentados",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "20.3",
+   "palabras": 2624,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0383_html_s204.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s204",
+   "titulo": "20.4 La geometría cultural de los embeddings",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "20.4",
+   "palabras": 152,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0384_html_s205.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s205",
+   "titulo": "20.5 El model collapse: el riesgo del corpus autopoyético",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "20.5",
+   "palabras": 1268,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0385_html_s206.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s206",
+   "titulo": "20.6 Respuestas prácticas: diseñar contra la domesticación cognitiva",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "20.6",
+   "palabras": 3091,
+   "caduc": 1,
+   "autor": 4,
+   "ai_act": 0,
+   "senal_volatil": 2.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0386_html_s20x.html"
+   ],
+   "capitulo": "cap20",
+   "nivel": "h2",
+   "id": "s20x",
+   "titulo": "20.x ¿Para quién se escribe el conocimiento? La pregunta que DocLang no responde",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 1131,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 0.9,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0387_html_modulo-6-ciberseguridad-de-llm.html"
+   ],
+   "capitulo": "parte6",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Módulo 6 — Ciberseguridad de LLM",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 59,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0388_html_ciberseguridad-de-llm-atacar-medir-y-def.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Ciberseguridad de LLM: atacar, medir y defender",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 156,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 3,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0389_html_s211.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s211",
+   "titulo": "21.1 ASR y FRR: las dos métricas que importan",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.1",
+   "palabras": 441,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 6.8,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 21 del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0390_html_s212.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s212",
+   "titulo": "21.2 Casos reales documentados",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.2",
+   "palabras": 556,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.8,
+   "destino": "ciberseguridad-casos",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0391_html_s213.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s213",
+   "titulo": "21.3 Ataques multimodales: la superficie que los filtros de texto no ven",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.3",
+   "palabras": 271,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 21 del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0392_html_s214.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s214",
+   "titulo": "21.4 Inyección de prompt indirecta: el vector dominante en RAG y agentes",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.4",
+   "palabras": 808,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "leída completa: mecanismo y límites, sin hechos con fecha que mover",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0393_html_s215.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s215",
+   "titulo": "21.5 Exfiltración: la \"tríada letal\" y los canales de salida que no parecen canales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.5",
+   "palabras": 1352,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.9,
+   "destino": "ciberseguridad-casos",
+   "pendiente": [
+    "decisión A (autor, 07/12/2026): la «Lección de diseño» del Caso 4 se queda en núcleo como recuadro «Por qué el clasificador no basta»; su línea de fuente (CVE-2025-32711, MSRC, Aim Labs) viaja al volátil con el caso y el núcleo deja un enlace",
+    "marcar data-vida en 3 bloques (Caso 4 sin la lección, Matiz 2026-10, Matiz 2026-11); enlace desde la fila «La salida del agente…» que cita «el matiz tras el Caso 4»",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "leída: principio (tríada letal, canales) al núcleo; Caso 4 EchoLeak y dos recuadros «Matiz» fechados al volátil",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0394_html_s216.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s216",
+   "titulo": "21.6 Seguridad de agentes y MCP: cuando el atacante escribe tus herramientas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.6",
+   "palabras": 449,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "leída completa: taxonomía de ataques estable (las demostraciones de 2025 son citas)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0395_html_s217.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s217",
+   "titulo": "21.7 Patrones de diseño que sí reducen el riesgo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.7",
+   "palabras": 535,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 21 del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0396_html_s218.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s218",
+   "titulo": "21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026) → dónde lo cubre este manual",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.8",
+   "palabras": 1016,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 10.8,
+   "destino": "ciberseguridad-casos",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0397_html_s219.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s219",
+   "titulo": "21.9 Qué controlas y qué NO garantizas",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.9",
+   "palabras": 195,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 21 del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0398_html_s2110.html",
+    "0399_js47.js.html",
+    "0400_html_cabecera.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s2110",
+   "titulo": "21.10 El protocolo de 5 pasos: atacar → medir → defender → verificar → documentar",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.10",
+   "palabras": 458,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 21 del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0401_html_s2111.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s2111",
+   "titulo": "21.11 AI Act, RGPD y CNIL: qué obligación es de quién",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "21.11",
+   "palabras": 720,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 10,
+   "senal_volatil": 4.2,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "reparto Cap. 21: fusionar con el AI Act del Cap. 16 (fuente única)",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0402_html_s2112.html"
+   ],
+   "capitulo": "cap21",
+   "nivel": "h2",
+   "id": "s2112",
+   "titulo": "21.12 Referencias",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "21.12",
+   "palabras": 609,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 2,
+   "senal_volatil": 13.1,
+   "destino": "ciberseguridad-casos",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0403_html_sistemas-multimodales-vision-audio-e-ima.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Sistemas multimodales: visión, audio e imagen en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 296,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 20.3,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": [
+    "densidad de señales volátiles alta (20.3/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0404_html_mm1.html",
+    "0405_css26.css.html",
+    "0406_html_cabecera.html",
+    "0407_js48.js.html",
+    "0408_html_cabecera.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm1",
+   "titulo": "22.1 El giro multimodal: de texto a percepción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.1",
+   "palabras": 284,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 24.6,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 22 del encargo",
+   "avisos": [
+    "densidad de señales volátiles alta (24.6/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0409_html_mm2.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm2",
+   "titulo": "22.2 Modelos de visión-lenguaje (VLM): CLIP, GPT-4V y Gemini",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.2",
+   "palabras": 600,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 30.0,
+   "destino": "modelos-multimodales",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0410_html_mm3.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm3",
+   "titulo": "22.3 Audio: Whisper (STT) y TTS en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.3",
+   "palabras": 700,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 12.9,
+   "destino": "modelos-multimodales",
+   "pendiente": [
+    "marcar data-vida; el texto no tiene un apartado de pipeline STT/TTS genérico: lo estable es solo la lección",
+    "sello «caduca rápido · revisión pendiente» solo en el fragmento volátil"
+   ],
+   "etiqueta": "se parte por dentro",
+   "razon": "leída: Whisper, tabla WER, precios y proveedores TTS al volátil; la «Lección del mundo real» (latencia percibida y streaming) al núcleo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0411_html_mm4.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm4",
+   "titulo": "22.4 Generación de imagen: Stable Diffusion y la familia de modelos de difusión",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.4",
+   "palabras": 750,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 6.7,
+   "destino": "modelos-multimodales",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0412_html_mm5.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm5",
+   "titulo": "22.5 Multimodalidad en producción: arquitecturas y patrones",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.5",
+   "palabras": 750,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 18.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 22 del encargo",
+   "avisos": [
+    "densidad de señales volátiles alta (18.7/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0413_html_mm6.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm6",
+   "titulo": "22.6 Modelos de vídeo y el horizonte 2025–2026",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "22.6",
+   "palabras": 306,
+   "caduc": 2,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 29.4,
+   "destino": "modelos-multimodales",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0414_html_mm7.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm7",
+   "titulo": "22.7 LLaVA y los modelos multimodales open source locales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.7",
+   "palabras": 302,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 53.0,
+   "destino": "modelos-multimodales",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0415_html_mm8.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm8",
+   "titulo": "22.8 Arquitectura de referencia: pipeline de análisis de documento multimodal",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.8",
+   "palabras": 240,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 16.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 22 del encargo",
+   "avisos": [
+    "densidad de señales volátiles alta (16.7/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0416_html_mm9.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm9",
+   "titulo": "22.9 Checklist de producción multimodal",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "22.9",
+   "palabras": 156,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "reparto Cap. 22 del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0417_html_mm10.html"
+   ],
+   "capitulo": "cap22",
+   "nivel": "h2",
+   "id": "mm10",
+   "titulo": "22.10 Physical AI: cuando el modelo multimodal actúa en el mundo físico Avanzado · Contexto",
+   "sellos": [],
+   "nivel_lectura": "profundidad",
+   "numero": "22.10",
+   "palabras": 969,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 7.2,
+   "destino": "modelos-multimodales",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "autor: Physical AI, tema de frontera; va al volátil y conserva data-nivel=profundidad; data-nivel=profundidad",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0418_html_guia-de-costes-y-latencia-de-inferencia.html"
+   ],
+   "capitulo": "apendice-costes",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Guía de costes y latencia de inferencia",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 247,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 16.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": [
+    "densidad de señales volátiles alta (16.2/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0419_html_a-1-la-formula-basica-del-coste-mensual.html",
+    "0420_js49.js.html",
+    "0421_html_cabecera.html"
+   ],
+   "capitulo": "apendice-costes",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "A.1 La fórmula básica del coste mensual",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "A.1",
+   "palabras": 476,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 48.3,
+   "destino": null,
+   "pendiente": [
+    "leída: la calculadora y el ejemplo llevan precios y modelos con fecha (consultado 23/10/2026): marcar data-vida en esos tramos; no separar el widget de su CSS/JS"
+   ],
+   "etiqueta": "núcleo",
+   "razon": "autor: la fórmula es matemática, no caduca (los precios sí, A.2)",
+   "avisos": [
+    "densidad de señales volátiles alta (48.3/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0422_html_a-2-tabla-de-precios-de-lista-2026-consu.html"
+   ],
+   "capitulo": "apendice-costes",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "A.2 Tabla de precios de lista (2026)",
+   "sellos": [
+    "consultado 2026-10-23 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "A.2",
+   "palabras": 489,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 26.6,
+   "destino": "precios-costes",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0423_html_a-2b-coste-de-arquitecturas-avanzadas-20.html"
+   ],
+   "capitulo": "apendice-costes",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "A.2b Coste de arquitecturas avanzadas",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "A.2b",
+   "palabras": 898,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 10.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0424_html_a-3-latencia-la-otra-dimension-de-la-via.html"
+   ],
+   "capitulo": "apendice-costes",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "A.3 Latencia: la otra dimensión de la viabilidad",
+   "sellos": [
+    "2026-08 · caduca rápido"
+   ],
+   "nivel_lectura": null,
+   "numero": "A.3",
+   "palabras": 589,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 10.2,
+   "destino": "precios-costes",
+   "pendiente": [],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0425_html_autoevaluacion-por-modulo.html"
+   ],
+   "capitulo": "autoevaluacion",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Autoevaluación por módulo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 361,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0426_html_modulo-1-el-puente.html"
+   ],
+   "capitulo": "autoevaluacion",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Módulo 1 — El puente",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 323,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0427_html_modulo-2-fundamentos-propios-de-la-ia.html"
+   ],
+   "capitulo": "autoevaluacion",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Módulo 2 — Fundamentos propios de la IA",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 554,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 1.8,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0428_html_modulo-3-produccion-y-gobernanza.html"
+   ],
+   "capitulo": "autoevaluacion",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Módulo 3 — Producción y gobernanza",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 594,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 1,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0429_html_modulos-4-y-5-datos-avanzados-riesgos-si.html"
+   ],
+   "capitulo": "autoevaluacion",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "Módulos 4 y 5 — Datos avanzados, riesgos sistémicos y conceptos del autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 712,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 0,
+   "senal_volatil": 1.4,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0430_html_indice-de-conceptos-del-autor.html"
+   ],
+   "capitulo": "indice-autor",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Índice de conceptos del autor",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 831,
+   "caduc": 1,
+   "autor": 4,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0431_html_glosario-extendido.html"
+   ],
+   "capitulo": "glosario",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Glosario extendido",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 9391,
+   "caduc": 1,
+   "autor": 12,
+   "ai_act": 6,
+   "senal_volatil": 4.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0432_html_tabla-equivalencias.html"
+   ],
+   "capitulo": "glosario",
+   "nivel": "h2.h1",
+   "id": "tabla-equivalencias",
+   "titulo": "Tabla de equivalencias: conceptos del autor ↔ terminología estándar",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 309,
+   "caduc": 0,
+   "autor": 2,
+   "ai_act": 0,
+   "senal_volatil": 3.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0433_html_referencia-rapida-criterios-de-decision-.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Referencia rápida — criterios de decisión por módulo",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 87,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0434_html_r-m1.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2",
+   "id": "r-m1",
+   "titulo": "R.1 — Módulo 1: RAG, arquitecturas y fine-tuning",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "R.1",
+   "palabras": 366,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0435_html_r-m2.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2",
+   "id": "r-m2",
+   "titulo": "R.2 — Módulo 2: Retrieval avanzado, prompting y agentes",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "R.2",
+   "palabras": 281,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 10.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0436_html_r-m3.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2",
+   "id": "r-m3",
+   "titulo": "R.3 — Módulo 3: Producción, calidad y gobernanza",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "R.3",
+   "palabras": 322,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0437_html_r-m4.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2",
+   "id": "r-m4",
+   "titulo": "R.4 — Módulo regulatorio: AI Act y gobernanza",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "R.4",
+   "palabras": 260,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 4,
+   "senal_volatil": 0.0,
+   "destino": "ai-act",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0438_html_r-patterns.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2",
+   "id": "r-patterns",
+   "titulo": "R.5 — Patrones y anti-patrones transversales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "R.5",
+   "palabras": 457,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0439_html_r-map.html",
+    "0440_js50.js.html",
+    "0441_html_cabecera.html",
+    "0442_js51.js.html",
+    "0443_html_cabecera.html"
+   ],
+   "capitulo": "apendice-r",
+   "nivel": "h2",
+   "id": "r-map",
+   "titulo": "R.6 — Mapa de orientación: dónde vive cada pieza del ciclo de vida",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "R.6",
+   "palabras": 306,
+   "caduc": 0,
+   "autor": 1,
+   "ai_act": 1,
+   "senal_volatil": 6.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0444_html_referencias-tecnicas-esenciales.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Referencias técnicas esenciales",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 82,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0445_html_c-1-retrieval-y-busqueda-2025-11.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "C.1 Retrieval y búsqueda",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": "C.1",
+   "palabras": 274,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0446_html_c-2-graphrag-y-recuperacion-relacional.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "C.2 GraphRAG y recuperación relacional",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "C.2",
+   "palabras": 176,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 5.7,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0447_html_c-3-chunking-avanzado.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "C.3 Chunking avanzado",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "C.3",
+   "palabras": 123,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0448_html_c-4-razonamiento-y-verificacion.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "C.4 Razonamiento y verificación",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "C.4",
+   "palabras": 185,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 16.2,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": [
+    "densidad de señales volátiles alta (16.2/1000): el autor la deja en núcleo; anotar para data-vida"
+   ]
+  },
+  {
+   "fragmentos": [
+    "0449_html_c-5-tool-use-y-agentes.html",
+    "0450_js52.js.html",
+    "0451_html_cabecera.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "C.5 Tool use y agentes",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "C.5",
+   "palabras": 195,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0452_html_indice-tematico-interactivo-2025-11.html",
+    "0453_js53.js.html",
+    "0454_html_cabecera.html",
+    "0455_js54.js.html",
+    "0456_html_cabecera.html"
+   ],
+   "capitulo": "apendice-referencias",
+   "nivel": "h2",
+   "id": null,
+   "titulo": "🔍 Índice Temático Interactivo",
+   "sellos": [
+    "2025-11"
+   ],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 40,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 0.0,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0457_html_junio-2026-lo-que-cambio-mientras-imprim.html"
+   ],
+   "capitulo": "apendice-notas-campo",
+   "nivel": "h2.h1",
+   "id": null,
+   "titulo": "Junio 2026: lo que cambió mientras imprimíamos",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": null,
+   "palabras": 123,
+   "caduc": 3,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 8.1,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "por defecto",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0458_html_apd-reasoning.html"
+   ],
+   "capitulo": "apendice-notas-campo",
+   "nivel": "h2",
+   "id": "apd-reasoning",
+   "titulo": "D.1 Facturación de razonamiento: el coste que no aparece en tu presupuesto",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "D.1",
+   "palabras": 289,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 17.3,
+   "destino": "precios-costes",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0459_html_apd-agentid.html"
+   ],
+   "capitulo": "apendice-notas-campo",
+   "nivel": "h2",
+   "id": "apd-agentid",
+   "titulo": "D.2 Identidad de agente: de convención a infraestructura",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "D.2",
+   "palabras": 279,
+   "caduc": 1,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 10.8,
+   "destino": "herramientas",
+   "pendiente": [
+    "sello «caduca rápido · revisión pendiente» (sin mes: nadie ha verificado; solo se mueve el sello)"
+   ],
+   "etiqueta": "volátil",
+   "razon": "lista del encargo",
+   "avisos": []
+  },
+  {
+   "fragmentos": [
+    "0460_html_apd-fallback.html",
+    "0461_js55.js.html",
+    "0462_html_cabecera.html",
+    "0463_js56.js.html",
+    "0464_html_cabecera.html",
+    "0465_js57.js.html",
+    "0466_html_cabecera.html",
+    "0467_css27.css.html",
+    "0468_html_cabecera.html"
+   ],
+   "capitulo": "apendice-notas-campo",
+   "nivel": "h2",
+   "id": "apd-fallback",
+   "titulo": "D.3 El fallback silencioso: la deuda de trazabilidad más común en producción",
+   "sellos": [],
+   "nivel_lectura": null,
+   "numero": "D.3",
+   "palabras": 616,
+   "caduc": 0,
+   "autor": 0,
+   "ai_act": 0,
+   "senal_volatil": 6.5,
+   "destino": null,
+   "pendiente": [],
+   "etiqueta": "núcleo",
+   "razon": "Módulos 0–5 = cap. 0–20, o D.3",
+   "avisos": []
+  }
+ ],
+ "bloques_largos": [
+  {
+   "fragmento": "0059_html_1-x-ejercicio-practico-pipeline-rag-mini.html",
+   "etiqueta": "pre",
+   "id": null,
+   "clase": null,
+   "palabras": 449
+  },
+  {
+   "fragmento": "0123_html_s57.html",
+   "etiqueta": "pre",
+   "id": null,
+   "clase": null,
+   "palabras": 583
+  },
+  {
+   "fragmento": "0193_html_7-x-ejercicio-practico-diagnostico-rag-c.html",
+   "etiqueta": "pre",
+   "id": null,
+   "clase": null,
+   "palabras": 421
+  },
+  {
+   "fragmento": "0209_html_s89.html",
+   "etiqueta": "pre",
+   "id": null,
+   "clase": null,
+   "palabras": 454
+  },
+  {
+   "fragmento": "0310_html_s1313.html",
+   "etiqueta": "div",
+   "id": null,
+   "clase": null,
+   "palabras": 515
+  },
+  {
+   "fragmento": "0310_html_s1313.html",
+   "etiqueta": "div",
+   "id": null,
+   "clase": null,
+   "palabras": 530
+  },
+  {
+   "fragmento": "0427_html_modulo-2-fundamentos-propios-de-la-ia.html",
+   "etiqueta": "div",
+   "id": null,
+   "clase": "callout",
+   "palabras": 416
+  },
+  {
+   "fragmento": "0428_html_modulo-3-produccion-y-gobernanza.html",
+   "etiqueta": "div",
+   "id": null,
+   "clase": "callout",
+   "palabras": 443
+  },
+  {
+   "fragmento": "0429_html_modulos-4-y-5-datos-avanzados-riesgos-si.html",
+   "etiqueta": "div",
+   "id": null,
+   "clase": "callout",
+   "palabras": 427
+  }
+ ],
+ "titulos_repetidos": {
+  "las cuatro dimensiones de calidad en ia": [
+   "3.2 3.2 Las cuatro dimensiones de calidad en IA",
+   "13.1 13.1 Las cuatro dimensiones de calidad en IA"
+  ]
+ },
+ "pares_del_encargo": {
+  "3.2↔13.1": [
+   {
+    "numero": "3.2",
+    "titulo": "3.2 Las cuatro dimensiones de calidad en IA",
+    "palabras": 255
+   },
+   {
+    "numero": "13.1",
+    "titulo": "13.1 Las cuatro dimensiones de calidad en IA",
+    "palabras": 198
+   }
+  ],
+  "3.3↔13.2": [
+   {
+    "numero": "3.3",
+    "titulo": "3.3 El golden dataset: tu tabla de referencia",
+    "palabras": 154
+   },
+   {
+    "numero": "13.2",
+    "titulo": "13.2 El golden dataset como base de todo",
+    "palabras": 1486
+   }
+  ],
+  "10.5↔12.2/12.3": [
+   {
+    "numero": "10.5",
+    "titulo": "10.5 El patrón sándwich: la arquitectura de producción segura",
+    "palabras": 1220
+   },
+   {
+    "numero": "12.2",
+    "titulo": "12.2 El modelo sándwich: la solución",
+    "palabras": 1180
+   },
+   {
+    "numero": "12.3",
+    "titulo": "12.3 Implementación del patrón sándwich",
+    "palabras": 844
+   }
+  ],
+  "2.4↔2.4b": [
+   {
+    "numero": "2.4",
+    "titulo": "2.4 Cómo se generan los embeddings",
+    "palabras": 294
+   },
+   {
+    "numero": "2.4b",
+    "titulo": "2.4b Elegir un modelo de embedding: la decisión que más impacta",
+    "palabras": 237
+   }
+  ],
+  "20.1–20.3": [
+   {
+    "numero": "20.1",
+    "titulo": "20.1 El conservadurismo estadístico del conocimiento",
+    "palabras": 1801
+   },
+   {
+    "numero": "20.2",
+    "titulo": "20.2 El aplanamiento de la estructura argumentativa",
+    "palabras": 157
+   },
+   {
+    "numero": "20.3",
+    "titulo": "20.3 La delegación cognitiva y sus efectos documentados",
+    "palabras": 2624
+   }
+  ],
+  "AI Act (4.5, Cap.16, 21.11, R.4)": [
+   {
+    "numero": "4.5",
+    "titulo": "4.5 El AI Act y lo que implica para ti",
+    "palabras": 789
+   },
+   {
+    "numero": "16.1",
+    "titulo": "16.1 La arquitectura del AI Act en cinco minutos",
+    "palabras": 126
+   },
+   {
+    "numero": "21.11",
+    "titulo": "21.11 AI Act, RGPD y CNIL: qué obligación es de quién",
+    "palabras": 720
+   },
+   {
+    "numero": "R.4",
+    "titulo": "R.4 — Módulo regulatorio: AI Act y gobernanza",
+    "palabras": 260
+   }
+  ]
+ },
+ "menciones_ai_act": [
+  {
+   "numero": null,
+   "capitulo": null,
+   "titulo": "Índice General",
+   "menciones": 8
+  },
+  {
+   "numero": "4.5",
+   "capitulo": "cap4",
+   "titulo": "4.5 El AI Act y lo que implica para ti",
+   "menciones": 5
+  },
+  {
+   "numero": "4.7b",
+   "capitulo": "cap4",
+   "titulo": "4.7b Procedencia declarada: el caso donde la semántica sí se",
+   "menciones": 4
+  },
+  {
+   "numero": null,
+   "capitulo": "cap7",
+   "titulo": "7.x Ejercicio práctico: diagnóstico RAG con RAGAS",
+   "menciones": 4
+  },
+  {
+   "numero": "9.6",
+   "capitulo": "cap9",
+   "titulo": "9.6 Cómo se entrenan: del RLHF al razonamiento por refuerzo ",
+   "menciones": 3
+  },
+  {
+   "numero": "11.2",
+   "capitulo": "cap11",
+   "titulo": "11.2 Los cuatro niveles de criticidad",
+   "menciones": 6
+  },
+  {
+   "numero": "11.3",
+   "capitulo": "cap11",
+   "titulo": "11.3 Requisitos mínimos por nivel",
+   "menciones": 3
+  },
+  {
+   "numero": "12.6",
+   "capitulo": "cap12",
+   "titulo": "12.6 Observabilidad en sistemas agentic: más allá de la tele",
+   "menciones": 5
+  },
+  {
+   "numero": "13.12",
+   "capitulo": "cap13",
+   "titulo": "13.12 El problema del ground truth: epistemología de la refe",
+   "menciones": 3
+  },
+  {
+   "numero": "14.2b",
+   "capitulo": "cap14",
+   "titulo": "14.2b Derechos de decisión: la capa que la supervisión no re",
+   "menciones": 3
+  },
+  {
+   "numero": null,
+   "capitulo": "cap16",
+   "titulo": "AI Act en la práctica",
+   "menciones": 9
+  },
+  {
+   "numero": "16.1",
+   "capitulo": "cap16",
+   "titulo": "16.1 La arquitectura del AI Act en cinco minutos",
+   "menciones": 3
+  },
+  {
+   "numero": "16.2",
+   "capitulo": "cap16",
+   "titulo": "16.2 ¿Qué eres tú según el AI Act?",
+   "menciones": 3
+  },
+  {
+   "numero": "16.6",
+   "capitulo": "cap16",
+   "titulo": "16.6 El ecosistema regulatorio global: más allá del AI Act",
+   "menciones": 9
+  },
+  {
+   "numero": "16.7",
+   "capitulo": "cap16",
+   "titulo": "16.7 Métricas de riesgo: de la obligación regulatoria al das",
+   "menciones": 5
+  },
+  {
+   "numero": null,
+   "capitulo": "cap16",
+   "titulo": "16.x Detección técnica de proxies discriminatorios en produc",
+   "menciones": 5
+  },
+  {
+   "numero": "17.2",
+   "capitulo": "cap17",
+   "titulo": "17.2 Los cuatro roles emergentes",
+   "menciones": 3
+  },
+  {
+   "numero": "17.5",
+   "capitulo": "cap17",
+   "titulo": "17.5 Roles emergentes de riesgo de IA: el horizonte profesio",
+   "menciones": 4
+  },
+  {
+   "numero": null,
+   "capitulo": "cap21",
+   "titulo": "Ciberseguridad de LLM: atacar, medir y defender",
+   "menciones": 3
+  },
+  {
+   "numero": "21.11",
+   "capitulo": "cap21",
+   "titulo": "21.11 AI Act, RGPD y CNIL: qué obligación es de quién",
+   "menciones": 10
+  },
+  {
+   "numero": null,
+   "capitulo": "glosario",
+   "titulo": "Glosario extendido",
+   "menciones": 6
+  },
+  {
+   "numero": "R.4",
+   "capitulo": "apendice-r",
+   "titulo": "R.4 — Módulo regulatorio: AI Act y gobernanza",
+   "menciones": 4
+  }
+ ]
+}

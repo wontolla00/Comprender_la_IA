@@ -1,0 +1,59 @@
+<h2 id="mm5">22.5 Multimodalidad en producción: arquitecturas y patrones</h2>
+<h3 id="s2251">22.5.1 El problema de la coherencia cross-modal</h3>
+<p>Cuando combinamos múltiples modalidades en un pipeline, emerge un problema específico: la <strong>coherencia cross-modal</strong>. Los fragmentos de información de diferentes modalidades pueden ser incoherentes entre sí, y el modelo puede no detectar la contradicción.</p>
+<div class="warning">
+<strong>⚠️ Alucinación cross-modal</strong>
+    Los VLM pueden describir elementos de una imagen que no están presentes si el texto del prompt los sugiere, y pueden ignorar elementos visuales si no son mencionados en el prompt. Este sesgo de confirmación visual es más pronunciado en GPT-4V que en Gemini 1.5, pero ningún modelo está libre de él. En aplicaciones médicas, legales o financieras donde la imagen es evidencia, siempre valida las descripciones del modelo con un segundo paso de verificación.
+  </div>
+<h3 id="s2252">22.5.2 Patrones de integración multimodal</h3>
+<p>Existen tres patrones principales para integrar múltiples modalidades en un sistema de producción:</p>
+<p><strong>Patrón 1 — Secuencial con enriquecimiento modal:</strong> cada modalidad se procesa en un paso dedicado y su output enriquece el contexto del paso siguiente. Ejemplo: audio → Whisper (texto) → LLM (análisis) → TTS (respuesta voz). Ventaja: simple de depurar. Desventaja: la latencia acumulada puede ser prohibitiva.</p>
+<p><strong>Patrón 2 — Parallel fan-out con fusión:</strong> todas las modalidades se procesan en paralelo y sus representaciones se fusionan antes del paso de razonamiento. Ejemplo: imagen + texto + audio procesados en paralelo, embeddings concatenados o promediados, luego LLM unificado. Ventaja: menor latencia. Desventaja: la fusión trivial (concatenación) a menudo degrada la calidad respecto a modelos nativamente multimodales.</p>
+<p><strong>Patrón 3 — Modelo nativo multimodal:</strong> usar un único modelo que procese todas las modalidades de forma unificada (modelos de las familias GPT o Gemini por API, o Qwen3-VL y Gemma 4 en abierto). Ventaja: coherencia cross-modal máxima. Desventaja: vendor lock-in, coste por token elevado, latencia de round-trip a API.</p>
+<h3 id="s2253">22.5.3 Evaluación de sistemas multimodales<span class="version-badge caducidad-alta">2026-07</span><span class="version-badge">2026-07</span></h3>
+<p>Los sistemas multimodales requieren métricas específicas por modalidad más una evaluación de integración:</p>
+<table>
+<thead><tr><th scope="col">Modalidad</th><th scope="col">Métricas automáticas</th><th scope="col">Evaluación humana</th></tr></thead>
+<tbody>
+<tr><td>Visión → Texto (captioning)</td><td>BLEU-4, CIDEr, SPICE, CLIPScore</td><td>Fidelidad visual, completitud, alucinaciones</td></tr>
+<tr><td>Texto → Imagen (generación)</td><td>FID, IS, CLIP score text-image alignment</td><td>Coherencia con prompt, calidad visual, artefactos</td></tr>
+<tr><td>Audio → Texto (ASR)</td><td>WER (Word Error Rate), CER (carácter)</td><td>Legibilidad en dominio específico</td></tr>
+<tr><td>Texto → Audio (TTS)</td><td>MOS (Mean Opinion Score), naturalidad, inteligibilidad</td><td>Calidad de voz, prosodia, artefactos</td></tr>
+<tr><td>Sistema multimodal completo</td><td>Latencia end-to-end, consistencia entre runs</td><td>Coherencia cross-modal, experiencia de usuario</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>⚡ Frontera de investigación — RL y reward models para generación de imagen</strong>
+    El mismo aparato de RLHF/DPO/GRPO que el Cap. 9 (sección 9.6) describe para el post-entrenamiento de LLMs de razonamiento se está extendiendo a la generación de imagen. En 2026 empiezan a aparecer reward models basados en MLLMs — que puntúan una imagen generada por cuánto permite "reconstruir" el prompt original — para post-entrenar mediante RL modelos de difusión y, sobre todo, modelos multimodales unificados (UMM, ver <a href="#s2242">22.4.2</a>), donde la propia rama de comprensión del modelo puede hacer de reward model para su propia rama de generación. El hallazgo que se repite en esta literatura naciente —que un reward model más grande no es automáticamente mejor, y que la alineación entre el reward y la política importa más que la escala del juez— es el mismo principio de cautela que el Cap. 13 (LLM-as-judge) y el Cap. 14 ya aplican a la supervisión de LLMs de texto.
+  </div>
+<div class="warning">
+<strong>⚠️ Por qué esto no es (todavía) una técnica de producción</strong>
+<ul>
+<li>El estado del arte a mitad de 2026 son preprints individuales sin revisión por pares, validados solo contra los benchmarks de sus propios autores (GenEval, TIIF-Bench, WISE).</li>
+<li>Su variante más interesante (auto-recompensa) depende de modelos multimodales unificados (UMM); no aplica directamente a los modelos de difusión pura (SD, FLUX) que cubre este capítulo salvo con un reward model externo.</li>
+<li>Es post-entrenamiento por RL con infraestructura de decenas de GPUs — fuera del alcance de "producción" de este capítulo, que trata de integrar modelos ya entrenados, no de reentrenarlos.</li>
+</ul>
+    Documéntalo aquí como qué vigilar, no como qué implementar.
+  </div>
+<h3 id="s2254">22.5.4 El coste real de la multimodalidad</h3>
+<div class="comparativa">
+<div class="comp-lado" style="border-top:4px solid #7c3aed;">
+<h4>Coste visible</h4>
+<ul>
+<li>Tokens de imagen (GPT-4o: 765–1105 tok/imagen)</li>
+<li>Llamadas a API TTS por caracter</li>
+<li>Minutos de transcripción (según la página de precios de OpenAI, 23/10/2026: gpt-4o-transcribe $0.006/min, gpt-transcribe $0.0045/min, gpt-4o-mini-transcribe $0.003/min; whisper-1 ya no figura en esa página)</li>
+<li>Tiempo de GPU para generación de imagen local</li>
+</ul>
+</div>
+<div class="comp-lado" style="border-top:4px solid #dc2626;">
+<h4>Coste oculto</h4>
+<ul>
+<li>Almacenamiento y CDN de assets generados</li>
+<li>Latencia del encoder visual (100–500 ms por imagen)</li>
+<li>Moderación de contenido multimodal (safety filters)</li>
+<li>Re-procesamiento por fallos de coherencia cross-modal</li>
+<li>Licencias de contenido en datos de entrenamiento</li>
+</ul>
+</div>
+</div>

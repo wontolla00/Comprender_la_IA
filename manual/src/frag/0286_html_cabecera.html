@@ -1,0 +1,35 @@
+
+</section>
+<h3>La regla de decisión sobre herramientas</h3>
+<div class="comparativa">
+<div class="comp-lado a">
+<h4>Usa un clasificador cuando...</h4>
+<ul>
+<li>La tarea tiene N categorías fijas y bien definidas</li>
+<li>Los criterios de clasificación son estables (no cambian con el contexto de la frase)</li>
+<li>La latencia o el coste son restricciones reales</li>
+<li>La auditabilidad es crítica (el clasificador tiene un comportamiento más predecible que un LLM)</li>
+</ul>
+</div>
+<div class="comp-lado b">
+<h4>Usa un LLM cuando...</h4>
+<ul>
+<li>La clasificación depende del tono, la intención o el contexto de la conversación</li>
+<li>El lenguaje del dominio requiere calibración cultural específica</li>
+<li>La tarea puede cambiar gradualmente con el tiempo y requiere adaptabilidad</li>
+<li>Se necesita una explicación del razonamiento, no solo la categoría</li>
+</ul>
+</div>
+</div>
+<div class="warning">
+<strong>⚠️ El coste de usar la herramienta incorrecta</strong>
+    Usar un LLM multimodal para clasificar si una imagen contiene desnudez explícita (en lugar de un detector NSFW especializado) es entre 50x y 200x más caro, 10-20x más lento, y frecuentemente menos preciso en esa tarea específica. El LLM añade valor donde hay comprensión contextual que el clasificador no puede proporcionar — no donde la tarea es binaria y bien definida. El error es frecuente porque los LLMs son herramientas familiares; los clasificadores especializados, menos.
+  </div>
+<h3>Domain Adaptation para clasificadores BERT-family</h3>
+<p>Cuando un clasificador BERT estándar comete errores por desconocimiento del vocabulario específico del dominio (falsos positivos por argot no representado), la solución más eficiente antes del fine-tuning es el <strong>Domain Adaptation continuo</strong>: preentrenamiento adicional del modelo con textos del dominio <em>sin etiquetar</em>. El modelo amplía su vocabulario sin necesitar datos etiquetados, lo que permite hacerlo con mucho menos coste que un fine-tuning completo.</p>
+<h3 id="s124b-cardinalidad">Cardinalidad variable: cuando el número de opciones no está fijado en el entrenamiento</h3>
+<p>La tabla anterior sitúa al "clasificador especializado" en un compartimento con "categorías fijas" — entrenado para un conjunto cerrado de clases, <em>n</em> conocido de antemano. Existe una variante de la misma familia que rompe esa restricción: en vez de una cabeza de clasificación <code>d → n</code> con <em>n</em> fijado al entrenar, el modelo concatena estado, pregunta y candidatos en una sola secuencia, calcula una representación contextualizada por candidato mediante atención bidireccional, y aplica una proyección <code>d → 1</code> a cada uno — una función de pertinencia entre el estado y la <em>descripción</em> de la opción, no una clase memorizada. El número de candidatos puede variar libremente entre llamadas, incluidas opciones nunca vistas en el entrenamiento (Perez, "Les modèles de décision structurée, Jev", nota técnica académica, EPITA, sept. 2026 — no es material de proveedor).</p>
+<p>Es la misma formulación matemática que el ranking en recuperación de información — <code>sᵢ = f<sub>θ</sub>(x,c<sub>i</sub>)</code>, normalizado por softmax — aplicada a seleccionar una acción en vez de recuperar un documento. TypeSafe.ai comercializa esta variante bajo el nombre Jev, con las mismas cifras de rendimiento sin verificación independiente que el resto de menciones a proveedores en este manual (§20.6). Existe además una implementación independiente y de código abierto, Laya (ModernBERT-large, <a href="https://github.com/NandhaKishorM/laya" target="_blank" rel="noopener">github.com/NandhaKishorM/laya</a>), que no documenta la arquitectura interna de Jev pero comparte el mismo principio — con la ventaja epistémica, frente a un producto cerrado, de ser inspeccionable.</p>
+<p><strong>No es una técnica nueva para este manual — ya está en producción en el propio corpus, sin haber adoptado Jev ni Laya.</strong> El reranker CrossEncoder de HyperRAG puntúa exactamente así: el número de fragmentos recuperados varía por consulta y el modelo no se reentrena para cada cardinalidad — es la fila que faltaba en la tabla de arriba, entre "clasificador especializado" (categorías fijas) y "LLM generativo" (contexto abierto): <strong>puntuación de candidatos a cardinalidad variable, sin generación</strong>. Empreinte resuelve el mismo tipo de problema con un mecanismo distinto — REGEX + SLM local con confianza, arriba en esta misma sección — suficiente porque su espacio de categorías sí es fijo.</p>
+<p style="font-size:.85rem;color:var(--muted,#64748b);">La condición que hace operativa una cascada de este tipo — que una probabilidad de 0,9 corresponda de verdad a un 90% de aciertos — no la garantiza la arquitectura: debe medirse por dominio y mantenerse en el tiempo (Perez, ibid.). Es la misma razón por la que el <code>DecisionRecord</code> (§12.6) nunca registra <code>confidence_estimate</code> como probabilidad directa, sino junto a <code>calibrator_version</code>.</p>
+<p>Hay ya un estudio controlado, independiente de TypeSafe, sobre esta familia de modelos de decisión tipada, con modelos abiertos y no con Jev (Rastogi, arXiv 2611.15592, noviembre de 2026; solo se consultó el resumen). Con el mismo modelo base, los mismos datos de entrenamiento y la misma receta, la complejidad de la cabeza de lectura no cambió la precisión en dominio; responder todas las preguntas de un texto en un solo prompt igualó la precisión de una llamada por pregunta con una inferencia 1,6 veces más rápida; y lo que más pesó fue el tamaño del modelo base. Ese resumen no informa de la calibración ni compara el coste y la latencia con los LLM generativos, así que no respalda por sí solo las cifras de proveedor.</p>

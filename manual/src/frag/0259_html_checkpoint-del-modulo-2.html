@@ -1,0 +1,66 @@
+<h2 style="margin-top:0;border:none;padding:0;font-size:1.15rem;">🏁 Checkpoint del Módulo 2</h2>
+<p style="color:var(--muted);font-family:system-ui,sans-serif;font-size:0.9rem;margin-top:8px;">Tres preguntas integradoras. Si puedes responderlas sin mirar el manual, estás listo para el Módulo 3.</p>
+<div style="margin-top:20px;display:flex;flex-direction:column;gap:16px;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:8px;">Pregunta 1 — Diagnóstico (Caps. 6 y 7)</div>
+<p style="margin:0;font-size:0.95rem;">Un sistema RAG para búsqueda de normativas legales funciona bien con preguntas conceptuales ("¿qué dice la ley sobre X?") pero falla completamente cuando los usuarios buscan por número de artículo ("artículo 47.3 del Real Decreto 902/2020"). ¿Cuál es el diagnóstico? ¿Qué cambio de arquitectura propones?</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Pregunta 2 — Selección de modelo (Caps. 5, 8 y 9)</div>
+<p style="margin:0;font-size:0.95rem;">Tu equipo tiene dos tareas: (A) clasificar 50.000 tickets de soporte al día en 8 categorías, y (B) analizar contratos de fusión y adquisición para detectar cláusulas problemáticas. Para cada una, ¿qué tipo de modelo elegirías (estándar vs. razonamiento), qué temperatura usarías y qué técnicas de prompting aplicarías?</p>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:18px 20px;">
+<div style="font-family:system-ui,sans-serif;font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--purple);margin-bottom:8px;">Pregunta 3 — Arquitectura de agentes (Cap. 10)</div>
+<p style="margin:0;font-size:0.95rem;">Tu empresa quiere un agente que, dado el email de un cliente con una queja, (1) clasifique la urgencia, (2) consulte el historial del cliente en el CRM, (3) genere una respuesta personalizada y (4) la envíe automáticamente si la urgencia es baja, o la escale a un agente humano si es alta. Diseña la arquitectura aplicando el patrón sándwich. ¿Qué hace el LLM? ¿Qué hace el código determinista? ¿Dónde está el punto de control humano?</p>
+</div>
+</div>
+</div>
+<!-- ENTREGABLE MÓDULO 2 -->
+<div class="entregable" id="entregable-mod2">
+<div class="entregable-header">📄 Entregable del Módulo 2</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+<span style="background:#dbeafe;color:#1e40af;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:600;">⏱ 2–3 horas de trabajo</span>
+<span style="background:#dcfce7;color:#166534;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:600;">🎯 Ingenieros / Arquitectos</span>
+<span style="background:#f3f4f6;color:#374151;padding:2px 10px;border-radius:4px;font-size:.78rem;">📋 Prerrequisito: haber leído Caps. 5–10</span>
+</div>
+<h4>Informe de diagnóstico y decisión de arquitectura — 1 página</h4>
+<p style="font-size:.94rem;margin-bottom:14px;"><strong>Contexto:</strong> Un sistema RAG para consultas sobre legislación laboral lleva tres semanas en producción. Los abogados del equipo reportan dos problemas: (A) cuando buscan por número de artículo ("art. 52.c ET"), el sistema a veces devuelve fragmentos relacionados pero no el artículo exacto; (B) cuando preguntan sobre casos límite o jurisprudencia reciente, las respuestas son fluidas pero a veces contradicen la doctrina establecida.</p>
+<p style="font-size:.93rem;font-weight:700;margin-bottom:8px;">Tu documento debe contener:</p>
+<ol style="font-size:.92rem;line-height:1.85;margin-left:20px;">
+<li><strong>Diagnóstico del problema A</strong> — identifica la causa raíz (retrieval, embedding, chunking, otra) y justifícala.</li>
+<li><strong>Diagnóstico del problema B</strong> — identifica si es un problema de RAG, de knowledge cutoff, de temperatura o de grounding. Justifica.</li>
+<li><strong>Cambio de arquitectura para A</strong> — propón un cambio concreto, nombra las tecnologías o parámetros que modificarías.</li>
+<li><strong>Cambio de arquitectura para B</strong> — propón un cambio concreto. No vale "mejorar el prompt": especifica qué cambiarías exactamente y por qué.</li>
+<li><strong>Métrica de validación</strong> — ¿cómo sabrías que tu cambio funcionó? Nombra una métrica concreta y el umbral que considerarías éxito.</li>
+</ol>
+<div style="margin-top:16px;background:rgba(124,58,237,.1);border-radius:6px;padding:12px 16px;font-size:.88rem;color:#4c1d95;font-family:system-ui,sans-serif;">
+<strong>Criterio de calidad:</strong> Los dos diagnósticos deben ser distintos entre sí y no genéricos. Si aplicas la misma solución a ambos problemas sin justificación específica, el diagnóstico no está completo.
+
+      <!-- DILEMA M2 — sin respuesta correcta -->
+<div class="callout" style="margin-top:8px;">
+<p><strong>⚖️ Escenario sin respuesta correcta — elige y defiende</strong></p>
+<h4>Agente autónomo vs. humano en el loop: la presión del negocio<span class="version-badge">2026-07</span></h4>
+<p style="font-size:.93rem;margin-bottom:14px;">Tu sistema de agentes para gestión de incidencias técnicas funciona bien en el 91% de los casos. El 9% restante son casos ambiguos donde el agente solicita revisión humana. El equipo de operaciones se queja de que ese 9% genera demasiado trabajo. El director técnico propone bajar el umbral de confianza para que el agente gestione más casos automáticamente, estimando que pasaría del 91% al 97% de resolución autónoma. El sistema opera en infraestructura crítica (centros de datos).</p>
+<p>
+<strong>Opción A:</strong> Aceptar el cambio de umbral. El 3% de errores adicionales es manejable con un buen protocolo de rollback y el ahorro operativo es significativo.
+        </p></div>
+<p>
+<strong>Opción B:</strong> Rechazar el cambio. En infraestructura crítica, el 3% de errores autónomos sobre un volumen alto puede generar incidentes con consecuencias irreversibles. El coste operativo del 9% humano es el precio de la seguridad.
+        </p></div>
+<p>
+<strong>Opción C:</strong> Proponer una alternativa: mantener el umbral pero rediseñar el flujo de revisión humana para que sea más rápido (mejor interfaz, triaje automático de urgencia, SLA por tipo de incidencia). Abordar el problema de operaciones sin tocar el umbral de seguridad.
+        </p></div>
+<p style="font-size:.88rem;margin-top:14px;color:var(--muted);font-family:system-ui,sans-serif;"><strong>Tu tarea:</strong> Elige y defiende en 5 líneas. ¿Qué información adicional necesitarías para tomar esta decisión con más confianza? Nombra al menos dos datos concretos que pedirías antes de decidir.</p>
+</div>
+<div style="text-align:center;margin-top:64px;padding-top:32px;border-top:2px solid var(--accent-light);">
+<p style="font-family:system-ui,sans-serif;color:var(--muted);font-size:0.83rem;">
+      Módulo 2 — Fundamentos propios de la IA
+    </p>
+<div style="margin-top:12px;font-family:system-ui,sans-serif;font-size:0.9rem;color:var(--accent);font-weight:700;">
+      Siguiente → Módulo 3 · Construir en producción
+    </div>
+</div>
+</div>
+<div class="container">
+<div class="modulo-hero m3">
+<div class="part-header" id="parte3"><h2>Módulo 3 · Construir en producción</h2></div>

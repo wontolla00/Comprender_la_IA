@@ -1,0 +1,57 @@
+<h2 id="s97">9.7 Modelos de razonamiento en pipelines agenticos: la entropía del pensamiento</h2>
+<p>El Capítulo 10 trata la entropía acumulada en arquitecturas multi-agente. Los modelos de razonamiento introducen una dimensión adicional de riesgo que merece tratamiento específico: la <strong>entropía del pensamiento</strong>. Lo que sigue describe cómo los modelos de razonamiento, al ser nodos en un pipeline, no solo participan en la entropía acumulada general — la pueden amplificar de formas que un LLM estándar no produciría.</p>
+<h3>El problema de la elaboración convincente</h3>
+<p>Un LLM estándar que alucina tiende a producir respuestas incorrectas de forma relativamente directa. Un modelo de razonamiento que alucina puede producir una cadena de razonamiento interna larga, coherente y convincente que <em>llega a una conclusión incorrecta</em>. El razonamiento elaborado no aumenta la probabilidad de que el output sea correcto — aumenta la probabilidad de que parezca correcto.</p>
+<p>En un pipeline agentico, esto es especialmente peligroso porque:</p>
+<ul>
+<li>El output del modelo de razonamiento (con su razonamiento implícito o explícito) se convierte en el <strong>contexto de entrada del siguiente agente</strong></li>
+<li>El siguiente agente recibe una premisa que parece bien fundamentada (viene de un modelo que "razonó")</li>
+<li>El siguiente agente tiene más probabilidad de aceptarla sin cuestionar que si viniera de una respuesta directa sin razonamiento</li>
+</ul>
+<div class="warning">
+<strong>⚠️ El riesgo específico: alucinaciones con apariencia de rigor</strong>
+    En un pipeline donde el Agente A (modelo de razonamiento) produce un análisis con razonamiento visible y lo pasa al Agente B, el Agente B recibe no solo una respuesta sino un argumento. Si el argumento es internamente consistente pero parte de una premisa falsa, el Agente B es más probable que lo acepte y construya sobre él que si el Agente A hubiera dado simplemente una respuesta incorrecta sin justificación. El razonamiento elaborado puede <strong>amplificar</strong> la propagación del error en lugar de reducirla.
+  </div>
+<h3>El problema del "overthinking" (sobrerrazonamiento)</h3>
+<p>Los modelos de razonamiento exhiben un fenómeno documentado como <span class="gt">overthinking<span class="tt">Sobrerrazonamiento: el modelo explora demasiados caminos internos, puede auto-descartarse llegando a la respuesta correcta, y genera latencia y coste excesivos para preguntas simples que no necesitan razonamiento complejo.</span></span> (<em>sobrerrazonamiento</em>): al explorar múltiples caminos de razonamiento internamente, el modelo puede:</p>
+<ul>
+<li><strong>Descartarse a sí mismo:</strong> considerar la respuesta correcta, luego convencerse de que es incorrecta y cambiar a una respuesta equivocada</li>
+<li><strong>Generar razonamiento excesivo para preguntas simples:</strong> producir 2.000 tokens de cadena de pensamiento para una pregunta que requería 20</li>
+<li><strong>Resolver un problema diferente:</strong> interpretar la pregunta de una forma más compleja de lo que el usuario pretendía y razonar sobre esa versión más compleja</li>
+</ul>
+<p>En producción, el overthinking tiene consecuencias directas: latencia multiplicada, coste de tokens elevado y resultados degradados precisamente en las tareas más simples donde el modelo de razonamiento no añade valor.</p>
+<h3>Reglas de arquitectura para modelos de razonamiento en sistemas agenticos</h3>
+<table>
+<thead><tr><th scope="col">Principio</th><th scope="col">Implementación práctica</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Usar modelos de razonamiento en nodos de decisión de alto riesgo, no en el pipeline completo</strong></td>
+<td>Identifica los 1-2 pasos donde la calidad del razonamiento es el factor limitante. Usa LLM estándar (más rápido, más barato) en los pasos de extracción, clasificación o resumen. Reserva el modelo de razonamiento para el paso de análisis complejo o toma de decisión crítica.</td>
+</tr>
+<tr>
+<td><strong>No pasar cadenas de razonamiento internas entre agentes</strong></td>
+<td>Si usas un modelo de razonamiento con razonamiento visible, extrae solo el output final estructurado antes de pasarlo al siguiente agente. Pasar el razonamiento completo como contexto contamina al siguiente agente con el marco de análisis del anterior.</td>
+</tr>
+<tr>
+<td><strong>Validar outputs del modelo de razonamiento con verificación determinista</strong></td>
+<td>Un modelo de razonamiento que produce un resultado numérico, una clasificación o una decisión binaria debe pasar por una validación de rango o tipo antes de que ese output alimente el siguiente paso. El razonamiento elaborado no sustituye a la validación del output.</td>
+</tr>
+<tr>
+<td><strong>Establecer límites de budget de razonamiento (thinking budget)</strong></td>
+<td>Claude con extended thinking y algunos modelos de razonamiento permiten configurar un límite de tokens de pensamiento. En producción, establecer un límite explícito evita el overthinking y controla la latencia y el coste.</td>
+</tr>
+<tr>
+<td><strong>Auditar el ratio de acuerdo entre razonamiento y output</strong></td>
+<td>Si el modelo de razonamiento visible concluye X en su cadena de pensamiento pero produce Y como output final, algo ha fallado. Monitorizar esta discrepancia es una señal de calidad específica de los modelos de razonamiento que no existe en los LLM estándar.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout concept">
+<h4>📐 El coste cuasi-cuadrático de los agentes: por qué diez pasos no cuestan diez veces más</h4>
+<p>El mecanismo autoregresivo explicado en el Cap. 0 tiene una consecuencia de coste que se vuelve crítica en arquitecturas agenticas y que conviene formalizar antes de diseñar presupuestos.</p>
+<p>En una llamada única al LLM, el coste tiene dos componentes: tokens de entrada (procesados en paralelo, relativamente baratos) y tokens de salida (generados uno a uno, sin posibilidad de paralelización, típicamente x3–x5 más caros por token que la entrada en los proveedores principales). En un workflow de N pasos fijos, el coste escala linealmente: puedes estimar el total antes de ejecutar porque conoces el número de pasos y el contexto aproximado de cada uno.</p>
+<p>En un agente, el escalado es diferente. En cada iteración, el agente reenvía todo su historial acumulado como contexto de entrada. El paso 1 envía solo el prompt inicial. El paso 2 envía el prompt + el resultado del paso 1. El paso 3 envía todo lo anterior + el resultado del paso 2. El último paso de una cadena de N iteraciones envía la suma de todos los contextos anteriores. El coste de tokens de entrada en el paso N es proporcional a N × longitud_media_de_paso. Multiplicado por el coste de tokens de salida en cada paso, el gasto total crece aproximadamente como N², no como N.</p>
+<p>En la práctica: diez pasos de un agente no cuestan diez veces más que un paso — cuestan sustancialmente más, porque el último paso reenvía el historial acumulado de los nueve anteriores. Este crecimiento no es lineal sino cuasi-cuadrático, y es la razón técnica por la que los agentes requieren siempre un <code>max_iterations</code> explícito como control de presupuesto, no solo como control de calidad.</p>
+<p><strong>Regla de presupuesto:</strong> antes de desplegar un agente en producción, estima el coste no del caso medio sino del caso con el número máximo de iteraciones permitidas. Si ese número es tolerable, el agente es viable. Si no, reduce el límite de iteraciones o descompón el problema en un workflow con pasos fijos.</p>
+<p style="font-size:.82rem;color:var(--muted);font-family:system-ui,sans-serif;margin-top:8px;">Marco basado en: Valenzuela, J. (2026). «Por qué tu agente de IA cuesta más de lo que debería.»</p>
+</div>

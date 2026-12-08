@@ -1,0 +1,295 @@
+
+</div>
+<!-- ═══ FIN DIAGRAMA: Mecanismo de atención ═══ -->
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(20,184,166,.3);background:var(--card,#fff)">
+<div style="background:rgba(20,184,166,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(20,184,166,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#0d9488;font-weight:700">🎮 INTERACTIVO</span>
+<span style="font-size:.8rem;color:var(--muted)">Escribe tu propia frase y ajusta los pesos de la Softmax en tiempo real</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Visualizador Interactivo de Auto-Atención (Transformer)&lt;/title&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+    &lt;style&gt;
+        .matrix-cell {
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .matrix-cell:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;bg-slate-900 text-slate-100 min-h-screen font-sans&quot;&gt;
+    &lt;div class=&quot;max-w-6xl mx-auto px-4 py-8&quot;&gt;
+        &lt;!-- Encabezado --&gt;
+        &lt;header class=&quot;border-b border-slate-700 pb-6 mb-8 text-center&quot;&gt;
+            &lt;h1 class=&quot;text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500&quot;&gt;
+ Mecanismo de Auto-Atención Interactivo 🤖✨
+&lt;/h1&gt;
+            &lt;p class=&quot;text-slate-400 mt-2 max-w-2xl mx-auto&quot;&gt;
+                Explora cómo funciona la matriz de atención en un Transformer. Modifica la frase, selecciona una palabra (Query) y observa cómo se redistribuyen las probabilidades de la Softmax en tiempo real sin dependencias de Python.
+            &lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;div class=&quot;grid grid-cols-1 lg:grid-cols-3 gap-8&quot;&gt;
+            &lt;!-- Columna de Controles --&gt;
+            &lt;div class=&quot;bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl space-y-6&quot;&gt;
+                &lt;h2 class=&quot;text-xl font-bold text-teal-400 border-b border-slate-700 pb-2&quot;&gt;Configuración&lt;/h2&gt;
+                
+                &lt;!-- Entrada de frase --&gt;
+                &lt;div class=&quot;space-y-2&quot;&gt;
+                    &lt;label class=&quot;block text-sm font-semibold text-slate-300&quot;&gt;Frase de ejemplo:&lt;/label&gt;
+                    &lt;input type=&quot;text&quot; id=&quot;sentence-input&quot; value=&quot;El modelo de lenguaje procesa información&quot; 
+                           class=&quot;w-full bg-slate-950 border border-slate-600 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-teal-500 transition&quot;&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Selector Query --&gt;
+                &lt;div class=&quot;space-y-2&quot;&gt;
+                    &lt;label class=&quot;block text-sm font-semibold text-slate-300&quot;&gt;Palabra de origen (Query / Fila):&lt;/label&gt;
+                    &lt;select id=&quot;query-select&quot; class=&quot;w-full bg-slate-950 border border-slate-600 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-teal-500 transition&quot;&gt;
+                        &lt;!-- Generado dinámicamente --&gt;
+                    &lt;/select&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Selector Key --&gt;
+                &lt;div class=&quot;space-y-2&quot;&gt;
+                    &lt;label class=&quot;block text-sm font-semibold text-slate-300&quot;&gt;Palabra de destino (Key / Columna):&lt;/label&gt;
+                    &lt;select id=&quot;key-select&quot; class=&quot;w-full bg-slate-950 border border-slate-600 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-teal-500 transition&quot;&gt;
+                        &lt;!-- Generado dinámicamente --&gt;
+                    &lt;/select&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Slider de fuerza --&gt;
+                &lt;div class=&quot;space-y-2&quot;&gt;
+                    &lt;div class=&quot;flex justify-between text-sm font-semibold text-slate-300&quot;&gt;
+                        &lt;span&gt;Fuerza de la Atención (Score):&lt;/span&gt;
+                        &lt;span id=&quot;score-val&quot; class=&quot;text-teal-400 font-bold&quot;&gt;4.0&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;input type=&quot;range&quot; id=&quot;score-slider&quot; min=&quot;0&quot; max=&quot;10&quot; step=&quot;0.5&quot; value=&quot;4.0&quot; 
+                           class=&quot;w-full accent-teal-500 cursor-pointer&quot;&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Nota explicativa --&gt;
+                &lt;div class=&quot;bg-slate-900/50 p-4 rounded-lg border border-slate-700/50 text-xs text-slate-400 space-y-2&quot;&gt;
+                    &lt;p class=&quot;font-bold text-slate-300&quot;&gt;Fórmula aplicada por fila:&lt;/p&gt;
+                    &lt;p class=&quot;font-mono text-teal-400 text-center text-sm&quot;&gt;Softmax(Score) = e^(s_i) / Σ e^(s_j)&lt;/p&gt;
+                    &lt;p&gt;Al aumentar el Score de la palabra seleccionada, verás cómo esa celda absorbe casi todo el peso (se acerca a 1.0) y &quot;apaga&quot; las demás palabras de la misma fila.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Columna del Gráfico --&gt;
+            &lt;div class=&quot;lg:col-span-2 bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl flex flex-col items-center&quot;&gt;
+                &lt;h2 class=&quot;text-xl font-bold text-teal-400 mb-6 self-start&quot;&gt;Matriz de Atención (Pesos Softmax)&lt;/h2&gt;
+                
+                &lt;div class=&quot;relative w-full overflow-auto flex flex-col items-center justify-center min-h-[400px]&quot;&gt;
+                    &lt;!-- Contenedor de la Matriz con etiquetas --&gt;
+                    &lt;div class=&quot;flex flex-col items-center&quot;&gt;
+                        &lt;!-- Etiquetas de columnas (Keys) --&gt;
+                        &lt;div id=&quot;col-headers&quot; class=&quot;flex pl-24 mb-2&quot;&gt;&lt;/div&gt;
+                        
+                        &lt;div class=&quot;flex&quot;&gt;
+                            &lt;!-- Etiquetas de filas (Queries) --&gt;
+                            &lt;div id=&quot;row-headers&quot; class=&quot;flex flex-col justify-around pr-4 text-right select-none&quot; style=&quot;height: 320px; width: 96px;&quot;&gt;&lt;/div&gt;
+                            
+                            &lt;!-- Celdas de la Matriz --&gt;
+                            &lt;div id=&quot;matrix-grid&quot; class=&quot;grid bg-slate-950 p-2 rounded-xl border border-slate-700 shadow-inner&quot; style=&quot;height: 320px; width: 320px;&quot;&gt;&lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Detalle al pasar el ratón --&gt;
+                &lt;div id=&quot;info-hover&quot; class=&quot;mt-6 w-full bg-slate-900 p-4 rounded-xl border border-slate-700 text-center min-h-[56px] flex items-center justify-center text-sm text-slate-300&quot;&gt;
+                    Pasa el cursor sobre las celdas para ver los valores exactos.
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const sentenceInput = document.getElementById('sentence-input');
+        const querySelect = document.getElementById('query-select');
+        const keySelect = document.getElementById('key-select');
+        const scoreSlider = document.getElementById('score-slider');
+        const scoreVal = document.getElementById('score-val');
+        const colHeaders = document.getElementById('col-headers');
+        const rowHeaders = document.getElementById('row-headers');
+        const matrixGrid = document.getElementById('matrix-grid');
+        const infoHover = document.getElementById('info-hover');
+
+        let words = [];
+        let rawScores = [];
+        let attentionMatrix = [];
+
+        function init() {
+            updateWords();
+            sentenceInput.addEventListener('input', updateWords);
+            querySelect.addEventListener('change', calculateAttention);
+            keySelect.addEventListener('change', calculateAttention);
+            scoreSlider.addEventListener('input', (e) =&gt; {
+                scoreVal.textContent = parseFloat(e.target.value).toFixed(1);
+                calculateAttention();
+            });
+        }
+
+        function updateWords() {
+            const text = sentenceInput.value.trim();
+            words = text ? text.split(/\s+/) : [];
+            
+            // Limitar a máximo 8 palabras para mantener el diseño visual limpio
+            if (words.length &gt; 8) {
+                words = words.slice(0, 8);
+            }
+
+            // Actualizar Selectors
+            const currentQ = querySelect.value;
+            const currentK = keySelect.value;
+            
+            querySelect.innerHTML = '';
+            keySelect.innerHTML = '';
+            
+            words.forEach((word, idx) =&gt; {
+                const optQ = document.createElement('option');
+                optQ.value = idx;
+                optQ.textContent = `[${idx}] ${word}`;
+                querySelect.appendChild(optQ);
+
+                const optK = document.createElement('option');
+                optK.value = idx;
+                optK.textContent = `[${idx}] ${word}`;
+                keySelect.appendChild(optK);
+            });
+
+            // Intentar mantener selección anterior o poner por defecto
+            if (words.length &gt; 0) {
+                querySelect.value = Math.min(parseInt(currentQ) || 1, words.length - 1);
+                keySelect.value = Math.min(parseInt(currentK) || 4, words.length - 1);
+            }
+
+            calculateAttention();
+        }
+
+        function calculateAttention() {
+            const n = words.length;
+            if (n === 0) {
+                matrixGrid.innerHTML = '';
+                colHeaders.innerHTML = '';
+                rowHeaders.innerHTML = '';
+                return;
+            }
+
+            const activeQ = parseInt(querySelect.value) || 0;
+            const activeK = parseInt(keySelect.value) || 0;
+            const intensity = parseFloat(scoreSlider.value);
+
+            // 1. Inicializar matriz de logis base (diagonal un poco más alta por defecto)
+            rawScores = Array(n).fill(0).map((_, r) =&gt; {
+                return Array(n).fill(0).map((_, c) =&gt; {
+                    let base = (r === c) ? 1.0 : 0.0; // Auto-atención base
+                    // Añadir un pequeño patrón pseudo-aleatorio fijo basado en índices
+                    base += Math.sin(r * 2 + c) * 0.3;
+                    return base;
+                });
+            });
+
+            // 2. Aplicar el score interactivo del usuario
+            if (activeQ &lt; n &amp;&amp; activeK &lt; n) {
+                rawScores[activeQ][activeK] += intensity;
+            }
+
+            // 3. Calcular Softmax por fila
+            attentionMatrix = Array(n).fill(0).map((_, r) =&gt; {
+                const row = rawScores[r];
+                const exps = row.map(val =&gt; Math.exp(val));
+                const sumExps = exps.reduce((a, b) =&gt; a + b, 0);
+                return exps.map(exp =&gt; exp / sumExps);
+            });
+
+            renderMatrix();
+        }
+
+        function renderMatrix() {
+            const n = words.length;
+            
+            // Configurar Grid CSS
+            matrixGrid.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+            matrixGrid.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+            
+            // Render Headers Columnas (Keys)
+            colHeaders.innerHTML = '';
+            colHeaders.style.width = '320px';
+            colHeaders.style.display = 'grid';
+            colHeaders.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+            
+            words.forEach(word =&gt; {
+                const el = document.createElement('div');
+                el.className = 'text-xs text-slate-400 font-semibold text-center truncate px-1 select-none';
+                el.textContent = word;
+                colHeaders.appendChild(el);
+            });
+
+            // Render Headers Filas (Queries)
+            rowHeaders.innerHTML = '';
+            words.forEach(word =&gt; {
+                const el = document.createElement('div');
+                el.className = 'text-xs text-slate-400 font-semibold truncate select-none h-full flex items-center justify-end';
+                el.textContent = word;
+                rowHeaders.appendChild(el);
+            });
+
+            // Render Grid Celdas
+            matrixGrid.innerHTML = '';
+            for (let r = 0; r &lt; n; r++) {
+                for (let c = 0; c &lt; n; c++) {
+                    const weight = attentionMatrix[r][c];
+                    const cell = document.createElement('div');
+                    
+                    // Mapear el peso (0.0 a 1.0) a intensidad de color (escala de azules/verdes de Tailwind)
+                    // Usamos colores de fondo RGBA dinámicos basados en el valor para precisión milimétrica
+                    cell.className = 'matrix-cell m-[2px] rounded-md cursor-pointer border border-slate-800/30 flex items-center justify-center text-[10px] font-bold text-slate-900';
+                    cell.style.backgroundColor = `rgba(45, 212, 191, ${weight})`; // Color teal-400
+                    
+                    // Texto dentro de la celda si el espacio lo permite o si tiene peso alto
+                    cell.textContent = weight &gt; 0.05 ? weight.toFixed(2) : '';
+                    
+                    // Cambiar el color del texto para mejor legibilidad según la intensidad
+                    if (weight &gt; 0.5) {
+                        cell.classList.remove('text-slate-900');
+                        cell.classList.add('text-slate-950');
+                    } else {
+                        cell.classList.remove('text-slate-900');
+                        cell.classList.add('text-slate-200');
+                    }
+
+                    // Eventos Hover para info en vivo
+                    cell.addEventListener('mouseenter', () =&gt; {
+                        infoHover.innerHTML = `La palabra Query &lt;strong class=&quot;text-teal-400&quot;&gt;&quot;${words[r]}&quot;&lt;/strong&gt; presta un &lt;strong class=&quot;text-teal-400&quot;&gt;${(weight * 100).toFixed(1)}%&lt;/strong&gt; de atención a la Key &lt;strong class=&quot;text-teal-400&quot;&gt;&quot;${words[c]}&quot;&lt;/strong&gt;.`;
+                        cell.style.boxShadow = '0 0 10px rgba(45, 212, 191, 0.8)';
+                    });
+
+                    cell.addEventListener('mouseleave', () =&gt; {
+                        infoHover.textContent = 'Pasa el cursor sobre las celdas para ver los valores exactos.';
+                        cell.style.boxShadow = 'none';
+                    });
+
+                    matrixGrid.appendChild(cell);
+                }
+            }
+        }
+
+        init();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:500px;border:none;display:block;" title="Visualizador de Matriz de Atención"></iframe>
+</div>
+de referencia y de distancia.</p>
+<div class="warning">
+<strong>🔧 Esto afecta directamente a tus decisiones de ingeniería</strong>
+  Que el modelo no "conozca la verdad" sino frecuencias estadísticas tiene tres consecuencias prácticas inmediatas: (1) no puedes confiar en el modelo para hechos que cambian con el tiempo — necesitas RAG o retrieval externo; (2) si tu corpus de entrenamiento o de retrieval contiene información contradictoria, el modelo puede producir respuestas que mezclan ambas versiones (como el ejemplo del plazo de reclamación del Módulo 0); (3) la temperatura baja no garantiza corrección — solo garantiza mayor consistencia en repeticiones. Estos tres puntos determinan cuándo necesitas RAG, cuándo necesitas validación determinista y cuándo temperatura 0 es insuficiente como salvaguarda.
+</div>
+<div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;">
+<span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.2 · Cap. 0 — Módulo 1</span>

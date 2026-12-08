@@ -1,0 +1,32 @@
+<h2 id="s124">12.4 El circuit breaker para IA</h2>
+<p>Inspirado en el patrón de resiliencia de microservicios, el circuit breaker para IA suspende automáticamente el servicio del LLM cuando la tasa de errores supera un umbral, cayendo a una respuesta conservadora predefinida:</p>
+<pre><span class="pseudo-badge">⚠ Pseudocódigo — no ejecutable sin adaptar</span><br/>class CircuitBreakerIA:
+    def __init__(self, umbral_error=0.05, ventana_seg=300):
+        self.errores_recientes = []
+        self.umbral_error = umbral_error   # 5% de errores abre el circuito
+        self.ventana_seg  = ventana_seg    # ventana de 5 minutos
+        self.abierto      = False
+
+    def registrar_resultado(self, es_error: bool):
+        ahora = time.time()
+        self.errores_recientes.append((ahora, es_error))
+        # Limpiar entradas fuera de la ventana
+        self.errores_recientes = [
+            (t, e) for t, e in self.errores_recientes
+            if ahora - t &lt; self.ventana_seg
+        ]
+        tasa_error = sum(e for _, e in self.errores_recientes) / len(self.errores_recientes)
+        if tasa_error &gt; self.umbral_error:
+            self.abierto = True
+            alertar_equipo("Circuit breaker IA abierto. Tasa error: {:.1%}".format(tasa_error))
+
+    def llamar_con_fallback(self, fn_ia, fn_fallback, *args, **kwargs):
+        if self.abierto:
+            return fn_fallback(*args, **kwargs)   # Respuesta conservadora sin IA
+        try:
+            resultado = fn_ia(*args, **kwargs)
+            self.registrar_resultado(False)
+            return resultado
+        except Exception:
+            self.registrar_resultado(True)
+            return fn_fallback(*args, **kwargs)</pre>

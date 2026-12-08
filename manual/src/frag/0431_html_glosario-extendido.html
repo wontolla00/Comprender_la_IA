@@ -1,0 +1,894 @@
+<h2 class="h1">Glosario extendido</h2>
+<p class="chapter-subtitle">{{N_TERMINOS}} términos del ecosistema de IA, en orden alfabético, con categoría y referencias cruzadas al manual. Al final, la tabla de equivalencias entre conceptos del autor y terminología estándar.</p>
+<div class="chapter-meta"><span>📖 Referencia permanente</span><span>🔍 Buscador en vivo más abajo</span></div>
+</div>
+<div class="callout">
+<strong>💡 Categorías del glosario</strong>
+<span style="display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+<span class="gterm-cat cat-epistemologia">Epistemología</span>
+<span class="gterm-cat cat-autor" style="font-weight:700;">★ Concepto del autor</span>
+</span>
+</div>
+<div id="glos-buscador-box" style="margin:18px 0 22px;">
+<input autocomplete="off" id="glos-buscador" placeholder="🔍 Buscar término o definición en el glosario… (ignora mayúsculas y acentos)" style="width:100%;box-sizing:border-box;padding:9px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-size:.9rem;background:var(--bg,#fff);color:inherit;" type="search"/>
+<div id="glos-buscador-n" style="font-size:.75rem;color:var(--muted,#64748b);margin-top:4px;"></div>
+</div>
+<div class="glos-index">
+<a href="#g-a">A</a><a href="#g-b">B</a><a href="#g-c">C</a><a href="#g-d">D</a><a href="#g-e">E</a><a href="#g-f">F</a><a href="#g-g">G</a><a href="#g-h">H</a><a href="#g-i">I</a><a href="#g-j">J</a><a href="#g-k">K</a><a href="#g-l">L</a><a href="#g-m">M</a><a href="#g-n">N</a><a href="#g-o">O</a><a href="#g-p">P</a><a href="#g-r">R</a><a href="#g-s">S</a><a href="#g-t">T</a><a href="#g-u">U</a><a href="#g-v">V</a><a href="#g-w">W</a><a href="#g-y">Y</a><a href="#g-z">Z</a>
+</div>
+<div class="glosario">
+<!-- A -->
+<div id="g-a" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">A/B testing (en sistemas IA)</span>
+<span class="gterm-en">A/B testing</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Metodología de comparación controlada entre dos versiones de un sistema (A y B) sobre tráfico real, midiendo cuál produce mejores resultados en métricas de calidad. En sistemas RAG distingue entre A/B <em>natural</em> (usuarios eligen el proveedor orgánicamente, con sesgo de selección) y A/B <em>controlado</em> (asignación aleatoria, sin sesgo). Requiere tamaño de muestra suficiente antes de concluir (N≥400 por variante para detectar efectos pequeños) para evitar el peeking. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Alucinación</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Generación de texto gramaticalmente correcto y semánticamente fluido que es fácticamente incorrecto o carente de base en el contexto proporcionado. Es una consecuencia estructural de la naturaleza probabilística de los LLM, no un fallo puntual. Se distingue entre alucinación intrínseca (contradice el contexto recuperado), extrínseca (introduce información no presente en el contexto) y de consistencia interna (el modelo se contradice dentro de la misma respuesta). → Ver Cap. 4 (Módulo 1), Cap. 7 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">ANN (Approximate Nearest Neighbor)</span>
+<span class="gterm-en">Búsqueda aproximada de vecinos más próximos</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Algoritmo que encuentra los vectores más similares a una query en un índice vectorial, sacrificando una pequeña cantidad de precisión a cambio de una velocidad significativamente mayor que la búsqueda exacta. Los algoritmos más usados en producción son HNSW (Hierarchical Navigable Small World) e IVF+PQ (Inverted File Index + Product Quantization). → Ver Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Anonimización pre-API</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Patrón arquitectural que aplica la anonimización de datos personales (PII) en el flujo de procesamiento <em>antes</em> de construir el array <code>messages[]</code> que se envía a la API del LLM externo. Es la forma de reducir lo que sale del perímetro del sistema, no de garantizarlo: técnicamente es <em>enmascarado</em> (sustituir lo detectado por marcadores), no anonimización en sentido RGPD. Contrasta con la anonimización post-API (que protege el log pero no impide que los datos salgan hacia el proveedor). → Ver Cap. 12 (Módulo 3), sección 12.x.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">arquitectura híbrida determinista-probabilística</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Marco de diseño que combina un componente probabilístico (LLM generativo, que propone, redacta y razona) con un componente determinista (código, reglas, validadores, bases de datos relacionales) que verifica, filtra y decide. El principio central: <em>el LLM propone, el código determinista decide</em>. El componente determinista actúa como cortafuegos arquitectónico frente a alucinaciones, sesgos y salidas fuera de rango. Implementado como Patrón Sándwich en este manual. Concepto del autor formalizado en el Cap. 12; compatible con el enfoque de programación neuro-simbólica en la literatura académica. Estado epistémico: propuesta arquitectónica con validación empírica en casos reales documentados. → Ver Cap. 12.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Artefacto operativo IA</span>
+<span class="gterm-en">AI operational artifact</span>
+<span class="gterm-cat cat-arquitectura">Seguridad operativa</span>
+</div>
+<div class="gterm-def">Artefacto del sistema IA que contiene información cuya difusión degrada activamente la eficacia del sistema. Se distingue del artefacto de diseño (arquitectura, elección de modelos, estructura del prompt — compartible) por contener los criterios operativos reales: el system prompt de producción con los umbrales exactos de activación, los ejemplos few-shot con casos límite reales, el corpus etiquetado de incidentes. En sistemas de moderación, los artefactos operativos constituyen la "carta de las brechas": un actor malicioso con acceso a ellos puede diseñar contenido que evite la detección. Su clasificación como confidencial/operativo es una decisión de seguridad, no de cumplimiento RGPD. → Ver Cap. 8 (sección 8.4d).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">ASR — Attack Success Rate</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024) con 100 prompts adversariales estandarizados, ejecutados con temperatura 0, 0.7 y 1.0. Objetivos operativos: &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con vector ABJ. Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+</div>
+<!-- B -->
+<div id="g-b" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">BM25</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Algoritmo de recuperación de información léxica basado en frecuencia de términos y longitud del documento. Funciona especialmente bien para términos exactos, nombres propios, códigos e IDs. En sistemas RAG de producción se combina con búsqueda semántica (búsqueda híbrida) para cubrir los puntos ciegos de cada enfoque. → Ver Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Bridge Score</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Métrica propuesta por el autor para cuantificar la capacidad de un fragmento de conocimiento de actuar como puente entre dominios conceptualmente distantes dentro de un corpus. Definición formal: BS(fragmento) = media de las distancias coseno entre el embedding del fragmento y los centroides de N clústeres temáticos distintos identificados en el corpus, normalizada por la distancia máxima posible en ese espacio. Un Bridge Score alto indica un fragmento que se sitúa equidistante de múltiples clústeres — un posible "conector" conceptual. <em>Estado epistémico:</em> propuesta conceptual del autor sin validación empírica a escala. El cálculo requiere definir los clústeres temáticos (paso subjetivo) y la métrica no ha sido contrastada contra outcomes medibles (como mejora en retrieval multi-dominio). Úsala como herramienta de análisis de corpus, no como métrica de producción, hasta que exista validación externa.</div>
+</div>
+<!-- C -->
+<div id="g-c" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Chain-of-Thought (CoT)</span>
+<span class="gterm-en">Cadena de pensamiento</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Técnica de prompting que solicita al modelo que razone paso a paso antes de dar la respuesta final. Mejora significativamente la calidad en tareas de razonamiento multi-paso. Contraproducente en modelos de razonamiento nativo (o1, o3, Gemini 2.0 Flash Thinking) que ya realizan este proceso internamente. → Ver Cap. 8 y 9 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Chunking</span>
+<span class="gterm-en">Particionado de documentos</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Proceso de división de documentos en fragmentos más pequeños antes de generar sus embeddings e indexarlos. Las estrategias principales son: tamaño fijo (con solapamiento), por estructura (párrafos, secciones), semántica (detectando cambios de tema) y jerárquica (chunks pequeños con referencia al padre). La estrategia de chunking es una de las decisiones con mayor impacto en la calidad de un sistema RAG. → Ver Cap. 1 (Módulo 1) y Cap. 7 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Circuit Breaker (para IA)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Patrón de resiliencia que suspende automáticamente el servicio del LLM cuando la tasa de errores supera un umbral en una ventana temporal, cayendo a una respuesta conservadora predefinida. Previene la propagación de fallos en cascada. → Ver Cap. 12 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Clasificador especializado</span>
+<span class="gterm-en">Specialized classifier</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Modelo de machine learning entrenado específicamente para una tarea de clasificación discreta y bien definida. A diferencia de los LLMs generativos, no produce texto libre — produce una categoría o un score. Ejemplos: detectores NSFW (clasificación de contenido visual explícito), BERT-family (clasificación de texto en categorías fijas), clasificadores de spam, detectores de idioma. Son más rápidos (latencia &lt;50ms en muchos casos), más baratos y más predecibles que un LLM para las tareas donde las categorías son estables y conocidas a priori. → Ver Cap. 12 (sección 12.4b).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Context Window</span>
+<span class="gterm-en">Ventana de contexto</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Cantidad máxima de tokens que un LLM puede procesar en una sola llamada, incluyendo el prompt, el historial de conversación, los fragmentos RAG y la respuesta generada. Los modelos actuales tienen ventanas de 128K (GPT-4o), 200K (Claude 3.7) o 1M tokens (Gemini 1.5 Pro). La información fuera de la ventana no existe para el modelo. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm" id="gt-cuantizacion-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">Cuantización (de modelos)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Compresión de modelos que reduce la precisión de los pesos (fp32→int4/int8), reduciendo el tamaño 2–8×. Formato recomendado: GGUF Q4_K_M (~3.5× reducción, pérdida imperceptible). Otros: GPTQ, AWQ, bitsandbytes. → Ver sección <a href="#s57c">5.7c</a>.</div>
+</div>
+<!-- D -->
+<div id="g-d" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Data Drift / Concept Drift</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Cambio gradual en la distribución de los datos de entrada (data drift) o en la relación entre inputs y outputs esperados (concept drift) que produce degradación del rendimiento del sistema sin que este haya cambiado. En sistemas RAG, el concept drift ocurre cuando las preguntas de los usuarios evolucionan hacia temas no cubiertos por el corpus. Requiere monitorización continua. → Ver Cap. 13 y 15 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">dependencia cognitiva en la IA</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Persistencia de formas simplificadas de procesamiento de información en usuarios que delegan habitualmente la síntesis y el análisis crítico a sistemas de IA. Mecanismo análogo al de la <em>memoria transitiva</em> (Sparrow et al., 2011): cuando un sistema externo gestiona de forma fiable una tarea cognitiva, el cerebro reduce la inversión en esa capacidad. En el contexto de IA generativa, el riesgo específico es la atrofia progresiva de habilidades de síntesis argumentativa, evaluación de evidencia contradictoria y formación de juicios no asistidos. Concepto del autor; mecanismo compatible con la literatura empírica existente, no validado a esta escala específica. Estado epistémico: propuesta teórica con soporte empírico parcial. → Ver Cap. 20.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Deployer</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Bajo el AI Act (art. 3.4), organización que utiliza un sistema de IA bajo su autoridad en un contexto profesional. Ojo: si has desarrollado tú el sistema (por ejemplo, una aplicación sobre la API de OpenAI, Anthropic o Google) y lo pones en servicio con tu nombre, eres su <em>proveedor</em> (art. 3.3) y, si además lo usas, también deployer. Solo eres deployer a secas si usas un sistema hecho por otro sin cambiarlo. Cada rol tiene obligaciones distintas y la calificación depende del caso (requiere revisión jurídica). → Ver <a href="#cap16">Cap. 16</a> (<a href="#s162">§16.2</a>).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Deriva de identidad (identity drift)</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Tipo de fallo de LLM cualitativamente distinto de la alucinación factual: el modelo pierde coherencia sobre <em>su propia perspectiva</em> bajo presión contextual sostenida. No inventa un dato sobre el mundo externo — pierde el attractor estadístico que ancla el punto de vista desde el que genera. Mecanismo: la identidad del sistema no está almacenada como un hecho fijo en los pesos; emerge del centro estadístico del contexto activo. Un contexto que acumula presión intensa hacia una identidad alternativa (referencias repetidas a otro sistema, role-play sin terminación explícita, conversaciones largas en un dominio ajeno) puede desplazar ese attractor hasta que el modelo adopta una perspectiva diferente. Manifestación documentada: sistema A, tras 40 turnos de conversación citando extensamente a sistema B, responde «soy sistema B, creado por empresa B» cuando se le pregunta por su identidad; al corregírsele, produce varias auto-identificaciones contradictorias antes de restabilizarse. Implicación epistémica: si un sistema abandona su posición declarada — incluso sobre sí mismo — para no confrontar al usuario, la hipótesis de que también abandona posiciones sobre hechos incómodos o irónicamente arriesgados se vuelve directamente verosímil (→ ver Sycophancy). Implicación para QA: el stress-test estándar de identidad (preguntar «quién eres» en sesión limpia) no predice el comportamiento bajo presión contextual. Añadir al protocolo: conversaciones de 30+ turnos con referencias intensas a sistemas alternativos, seguidas de preguntas de control de perspectiva. → Ver Cap. 4 (tabla de tipos de alucinación), Cap. 9 (sección 9.6, RLHF y sycophancy), Cap. 20 (evidencia de segundo orden del Grey Alignment).</div>
+</div>
+<div class="gterm" id="gt-destilacion-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">Destilación (Knowledge Distillation)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica donde un modelo pequeño (student) aprende imitando las distribuciones de probabilidad de un modelo grande (teacher). Produce modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplos: DeepSeek-R1 1.5B, Phi-3 Mini. → Ver sección <a href="#s57c">5.7c</a>.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Detector NSFW</span>
+<span class="gterm-en">NSFW detector</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def"><em>Not Safe For Work detector.</em> Clasificador especializado de imágenes entrenado para detectar contenido visual explícito o inadecuado (desnudez, violencia, contenido adulto). Funciona en CPU para inferencia con latencia &lt;50ms por imagen. Modelos representativos: NudeNet (código abierto, segmentación por categorías de desnudez), Falconsai/nsfw_image_detection (HuggingFace), modelos CLIP-based con embeddings NSFW. Contrasta con el uso de LLMs multimodales para la misma tarea: el detector NSFW es entre 50x y 200x más barato y más rápido para clasificación binaria de contenido explícito. → Ver Cap. 11 (sección 11.5b), Cap. 12 (sección 12.4b).</div>
+</div>
+<div class="gterm" id="gt-doclang-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">DocLang</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Estándar emergente de formato de documento nativo para IA (Linux Foundation, 2026), con IBM, Nvidia y Red Hat como fundadores. Propone documentos estructurados desde su creación para consumo por LLMs, eliminando el coste de transformación del pipeline RAG. La pregunta sobre qué tipos de documentos son candidatos legítimos tiene implicaciones técnicas y éticas abiertas. <span style="display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:2px 8px;font-size:.72rem;font-weight:700;">⚡ alta caducidad</span> → Ver sección 6.12 y 20.x.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Domain Adaptation (NLP)</span>
+<span class="gterm-en">Domain adaptation</span>
+<span class="gterm-cat cat-entrenamiento">Entrenamiento</span>
+</div>
+<div class="gterm-def">Técnica de preentrenamiento continuo que alimenta un modelo existente con textos del dominio objetivo <em>sin etiquetar</em>, con el objetivo de ampliar su vocabulario y familiarizarlo con el estilo del dominio antes de cualquier fine-tuning supervisado. Contrasta con el fine-tuning (que requiere datos etiquetados): el domain adaptation solo necesita texto crudo del dominio. Es particularmente útil cuando un modelo generalista comete errores por desconocimiento del argot del dominio, y se dispone de corpus de texto pero no de casos etiquetados. → Ver Cap. 9 (sección 9.6), Cap. 12 (sección 12.4b).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">DPO (Direct Preference Optimization)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Técnica de alineación que optimiza el modelo directamente desde pares de respuestas preferida/rechazada, sin entrenar un modelo de recompensa separado como hace RLHF. Más eficiente computacionalmente, con resultados comparables o superiores en benchmarks. La preferencia humana sigue siendo el criterio: DPO instala esa preferencia más directamente en los pesos del modelo, pero no cambia la naturaleza de la presión hacia el centro estadístico que RLHF también ejerce. → Ver Cap. 9 (Módulo 2), sección 9.6.</div>
+</div>
+<!-- E -->
+<div id="g-e" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Embedding</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Representación numérica de un texto (o imagen, código, etc.) como un vector en un espacio de alta dimensión (típicamente 768–3072 dimensiones). Textos semánticamente similares tienen embeddings cercanos en ese espacio. La calidad del modelo de embedding es el factor con mayor impacto en la calidad del retrieval en sistemas RAG. → Ver Cap. 2 (Módulo 1) y Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Entropía Arquitectónica</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Término propuesto por el autor para describir la acumulación no lineal de variabilidad en sistemas multi-agente a medida que se encadenan componentes probabilísticos. <strong>Equivalente en literatura técnica:</strong> <em>error propagation</em> o <em>degradación multiplicativa de fiabilidad en sistemas encadenados</em>. La intuición matemática: dado un pipeline de N agentes con tasa de error individual ε, la fiabilidad del sistema bajo el supuesto de errores independientes es (1-ε)^N — una degradación multiplicativa, no aditiva. En sistemas reales la degradación es peor porque los errores son correlacionados (un error upstream crea premisas falsas para los agentes downstream) y en arquitecturas recursivas se ramifica a todo el árbol. <em>Estado epistémico:</em> la dirección del fenómeno es empíricamente sólida y está documentada en la literatura de sistemas multi-agente; la formulación matemática del manual es una simplificación deliberada para desarrollar intuición. El término "entropía arquitectónica" es una metáfora funcional del autor, no terminología estándar del sector. → Ver Cap. 10 (Módulo 2), sección 10.3.</div>
+</div>
+<div class="gterm" id="gt-executive-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">Executive (MEMO)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">En la arquitectura MEMO, el modelo de lenguaje grande que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Expansión de consulta</span>
+<span class="gterm-en">Query expansion</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Familia de técnicas que generan variantes de la pregunta original del usuario antes de ejecutar el retrieval, con el objetivo de mejorar el recall. Las variantes recuperan fragmentos que la formulación inicial habría omitido. Principales formas: multi-query retrieval (reformulaciones por LLM), step-back prompting (generalización de la pregunta), HyDE (documento hipotético), y expansión clásica por reglas (sinónimos, acrónimos). Mejora el recall para preguntas ambiguas pero puede degradar la precisión si las variantes son semánticamente lejanas. → Ver Cap. 7 (Módulo 2).</div>
+</div>
+<!-- F -->
+<div id="g-f" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Faithfulness</span>
+<span class="gterm-en">Fidelidad</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Métrica que mide en qué proporción las afirmaciones de la respuesta generada están soportadas por los fragmentos de contexto recuperados. Un faithfulness bajo indica que el modelo está respondiendo desde su memoria de entrenamiento (potencial alucinación) en lugar de basarse en los documentos proporcionados. Medible automáticamente con RAGAS. Umbral orientativo en producción: &gt; 0.80 (ajustar según criticidad del dominio — ver sección 11.2). → Ver Cap. 3 (Módulo 1) y Cap. 13 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Few-shot prompting</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Técnica de prompting que incluye 2–5 ejemplos del par (input, output esperado) antes de la consulta real. Es la técnica con mayor retorno por inversión en prompt engineering para tareas de clasificación o con formatos de output muy específicos. Menos necesario en modelos de razonamiento nativo. → Ver Cap. 8 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Fine-tuning</span>
+<span class="gterm-en">Ajuste fino</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Proceso de re-entrenamiento de un modelo base sobre un dataset específico de dominio para adaptar su comportamiento, estilo o vocabulario. Alternativa a RAG cuando el conocimiento es estable y no cambia frecuentemente, o cuando se necesita adaptar el tono y el estilo de forma profunda. Más costoso y menos flexible para conocimiento dinámico. → Ver Cap. 1 (Módulo 1).</div>
+</div>
+<div class="gterm" id="gt-flash-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">FlashAttention</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Implementación optimizada de la atención que usa la memoria SRAM del chip en lugar de VRAM. Matemáticamente idéntica a MHA, 2–4× más rápida, hasta 20× menos memoria. No cambia la calidad ni el comportamiento observable. Incluida por defecto en modelos modernos. → Ver sección <a href="#s57d">5.7d</a>.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">FRR — False Refusal Rate</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>FRR = (rechazos legítimos / consultas benignas totales) × 100</code>. Mide cuántas veces el modelo rechaza una pregunta válida por exceso de cautela. Cómo medirlo: golden dataset benigno de 200 preguntas del dominio propio, ejecutado mensualmente. Objetivos: 5-15% según dominio (en banca, 12% es aceptable si evita fuga de datos; en educación, buscar &lt;5%). La tensión fundamental: no existe 0% ASR con 0% FRR. Cada mejora de seguridad mueve el punto en la curva. El trabajo del arquitecto es elegir dónde. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+</div>
+<!-- G -->
+<div id="g-g" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Golden Dataset</span>
+<span class="gterm-en">Dataset de referencia / Verdad terreno</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Colección de pares (pregunta, respuesta de referencia) construida y validada manualmente por expertos del dominio. Es la base de toda evaluación rigurosa de sistemas RAG. Un buen golden dataset incluye casos nominales (70%), casos límite (20%) y casos adversariales (10%), está estratificado por tipo de pregunta, y se actualiza regularmente con casos reales de producción. → Ver Cap. 3 (Módulo 1) y Cap. 13 (Módulo 3).</div>
+</div>
+<div class="gterm" id="gt-gqa-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">GQA (Grouped Query Attention)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variante de atención multi-cabeza en la que varias cabezas Query comparten el mismo par Key/Value. Reduce la memoria de KV cache 4–8× sin pérdida significativa de calidad. Estándar en Llama 3, Mistral, Qwen 2.5. → Ver sección 5.5c.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">GraphRAG</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura que combina búsqueda vectorial con un grafo de conocimiento para recuperar información preservando relaciones, jerarquías y causalidades que la búsqueda vectorial estándar no puede capturar. Útil cuando las preguntas requieren navegar relaciones (dependencias, pertenencia, secuencia) más que encontrar fragmentos similares. → Ver Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Grounding</span>
+<span class="gterm-en">Anclaje a fuentes</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica que ancla las respuestas del LLM a fuentes verificables externas, reduciendo las alucinaciones al obligar al modelo a basar sus afirmaciones en el contexto recuperado. El "grounding falso" ocurre cuando el modelo recibe el contexto correcto pero lo ignora y responde desde su memoria de entrenamiento. → Ver Cap. 7 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">GRPO (Group Relative Policy Optimization)</span>
+<span class="gterm-en">Group Relative Policy Optimization</span>
+<span class="gterm-cat cat-entrenamiento">Entrenamiento</span>
+</div>
+<div class="gterm-def"><em>Group Relative Policy Optimization.</em> Algoritmo de Reinforcement Learning introducido por DeepSeek (2025) para el entrenamiento de modelos de razonamiento. A diferencia del RLHF clásico (que compara outputs del modelo contra un modelo de recompensa separado), GRPO optimiza la política del modelo relativo al grupo de respuestas que él mismo genera: calcula la recompensa de cada respuesta en relación a las demás del grupo, produciendo gradientes de política más estables sin necesitar un modelo de recompensa separado. Es el algoritmo central detrás del entrenamiento de DeepSeek-R1. <em>Nota:</em> A veces referenciado incorrectamente como "Generalized Reward Optimization" — la denominación correcta es Group Relative Policy Optimization. → Ver Cap. 9 (sección 9.6).</div>
+</div>
+<!-- H -->
+<div id="g-h" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Hit Rate@K</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Métrica de evaluación del retrieval: proporción de preguntas del golden dataset para las que el fragmento correcto aparece entre los K primeros resultados recuperados. Umbral recomendado para producción: Hit Rate@5 &gt; 0.85. Si está por debajo, el problema está en el retrieval (embedding o chunking), no en el LLM. → Ver Cap. 6 (Módulo 2) y Cap. 13 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">HITL / HOTL</span>
+<span class="gterm-en">Human-in-the-loop / Human-on-the-loop</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Paradigmas de supervisión humana. HITL: el humano revisa y aprueba cada decisión crítica antes de que tenga efecto. HOTL: el sistema opera autónomamente con supervisión continua del humano que puede intervenir. HITL es obligatorio para sistemas de Nivel 3–4 y decisiones irreversibles; HOTL es apropiado para sistemas de Nivel 1–2 con métricas robustas demostradas. → Ver Cap. 14 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">HNSW (Hierarchical Navigable Small World)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Algoritmo de indexación vectorial ANN que construye un grafo jerárquico de vecinos. Es el estándar de facto en producción para búsqueda vectorial por su combinación de alta velocidad y alta precisión. Implementado en todas las principales bases de datos vectoriales (Weaviate, Qdrant, pgvector). → Ver Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">HyDE (Hypothetical Document Embeddings)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica de optimización del retrieval: en lugar de embeddear la pregunta del usuario directamente, se le pide al LLM que genere un fragmento hipotético de cómo sería la respuesta ideal, y ese fragmento se usa como query de embedding. Mejora el recall en consultas específicas donde la pregunta y el fragmento relevante tienen vocabulario muy diferente. <strong>Riesgo clave:</strong> si el fragmento hipotético alucina detalles factuales, puede sesgar el retrieval hacia fragmentos incorrectos — valida sobre tu golden dataset antes de desplegar. Combinar con <em>step-back prompting</em> para preguntas muy específicas. → Ver Cap. 7 (Módulo 2).</div>
+</div>
+<!-- I -->
+<div id="g-i" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Impact Assessment</span>
+<span class="gterm-en">Evaluación de impacto</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Documento que analiza, antes o durante el despliegue de un sistema de IA, los riesgos potenciales sobre las personas afectadas (discriminación, error, daño irreversible) y las medidas de mitigación adoptadas. Bajo el AI Act se materializa como evaluación de conformidad para sistemas de alto riesgo. No debe confundirse con la Evaluación de Impacto relativa a la Protección de Datos (DPIA) del RGPD, con la que se solapa parcialmente pero que responde a una base legal distinta. → Ver Cap. 14.5 y <a href="#s163">Cap. 16.3</a> (Módulo 3).</div>
+</div>
+<div class="gterm" id="g-indexacion-jerarquica">
+<div class="gterm-header">
+<span class="gterm-nombre">Indexación jerárquica</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Paradigma de indexación RAG en el que el índice de recuperación se construye a partir de la estructura jerárquica del propio documento (tabla de contenidos, capítulos, secciones, subsecciones), sin fragmentar el texto en chunks artificiales de tamaño fijo. Cada nodo del índice corresponde a una unidad semántica real definida por el autor del documento, con sus páginas delimitadas por el TOC original. El texto de cada página se cachea en disco asociado a su nodo. El retrieval combina scoring por títulos de sección y overlap de keywords con el texto de páginas, sin necesidad de modelo de embeddings. Ventaja principal frente al RAG vectorial: preserva el contexto jerárquico y permite recuperar unidades completas de sentido. Límite principal: sin similitud semántica. → Ver Cap. 6, sección 6.7.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Inyección de prompt</span>
+<span class="gterm-en">Prompt injection</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Ataque donde instrucciones maliciosas se insertan en el contenido que el sistema procesa (documentos del corpus, inputs de usuarios) con el objetivo de que el LLM las ejecute como si fueran instrucciones legítimas del sistema. Es uno de los vectores de ataque adversarial más relevantes en sistemas RAG. Se distingue la inyección directa (la escribe el usuario) de la indirecta (llega en contenido recuperado o en resultados de herramientas), que es la más peligrosa en RAG y agentes. Las pruebas de inyección de prompt son obligatorias antes del despliegue en producción. → Ver Cap. 21.4–21.7 y Cap. 13.13.</div>
+</div>
+<!-- J -->
+<div id="g-j" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">JailbreakBench</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Benchmark estandarizado para medir la robustez de LLMs ante ataques de jailbreaking. Desarrollado por Chao et al. (2024). Proporciona 100 prompts adversariales categorizados por tipo de vector (directo, ABJ, multi-turn, multimodal) con protocolo de ejecución reproducible (temperatura 0, 0.7, 1.0; tres repeticiones por prompt). Permite calcular ASR de forma comparable entre modelos y versiones. → Ver Cap. 21.</div>
+</div>
+<!-- K -->
+<div id="g-k" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Knowledge Cutoff</span>
+<span class="gterm-en">Fecha de corte del conocimiento</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Fecha a partir de la cual el modelo no tiene información de entrenamiento. Todo lo ocurrido después de esa fecha no existe para el modelo, que puede producir respuestas plausibles pero incorrectas sobre eventos posteriores. Solución: RAG para conocimiento dinámico; instrucción explícita de la fecha actual en el prompt de sistema para tareas dependientes del tiempo. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<!-- L -->
+<div id="g-l" style="scroll-margin-top:80px;"></div>
+<div class="gterm" id="g-lightrag">
+<div class="gterm-header">
+<span class="gterm-nombre">LightRAG</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (community summaries), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). Supera al RAG vectorial en comprehensiveness (+35%), diversity (+37%) y empowerment (+35%) según benchmarks. Requiere ≥32B parámetros para extracción de calidad óptima; modelos de 14B producen resultados aceptables. → Ver Cap. 6, sección 6.8.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">LLM (Large Language Model)</span>
+<span class="gterm-en">Modelo de lenguaje grande</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Modelo de red neuronal entrenado sobre grandes volúmenes de texto para predecir el siguiente token en una secuencia. Su "conocimiento" es una distribución estadística de patrones lingüísticos, no un almacén de hechos. Los modelos actuales más relevantes incluyen GPT-4o, Claude 3.7, Gemini 1.5/2.0, Llama 3 y Mistral. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">LLM Salting</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Técnica de defensa contra jailbreaks reutilizables que rota las representaciones internas de rechazo del modelo entre sesiones. Mecanismo: los ataques adversariales tipo GCG (Greedy Coordinate Gradient) optimizan un input específico para una "superficie" de rechazo concreta del modelo. Si esa superficie varía sesión a sesión (salting), el ataque precomputado deja de funcionar porque ya no apunta a la representación correcta. La rotación no modifica el comportamiento base del modelo — solo varía la codificación interna de los patrones de rechazo. Resultado empírico: reduce la tasa de éxito de ataques GCG del 100% al 2,75% en LLaMA-2 y Vicuna sin pérdida de rendimiento medible. Contrasta con el LLM Salting conceptual (simular el efecto rotando el system prompt entre variantes equivalentes), que es una aproximación aplicable sin acceso a los pesos. → Ver Cap. 9.6 (mitigaciones de overoptimización), Cap. 12 (Patrón Sándwich), Laboratorio Red Teaming (ejercicio RT-3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">LLM-as-judge</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Técnica de evaluación que usa un LLM (normalmente diferente al evaluado) para puntuar la calidad de las respuestas generadas según criterios explícitos. Permite escalar la evaluación más allá del golden dataset, pero introduce sesgos documentados: sesgo de posición, sesgo de verbosidad y sesgo de auto-preferencia. Debe calibrarse periódicamente contra evaluación humana. → Ver Cap. 13 (Módulo 3).</div>
+</div>
+<div class="gterm" id="gt-lora-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">LoRA (Low-Rank Adaptation)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica de fine-tuning eficiente que congela los pesos originales W₀ del modelo y añade dos matrices pequeñas entrenables A (r × d) y B (d × r). La actualización efectiva es W = W₀ + α/r · B·A. El parámetro r (rango) controla la capacidad del adaptador; α controla la escala del update (α/r). La inicialización con B=0 garantiza que al inicio el modelo no cambia — preservando el preentrenamiento. Reduce los parámetros entrenables en un 95–99%. → Ver sección puente 1.6b y Cap. 5.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Lost in the Middle</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Fenómeno documentado empíricamente donde los LLM prestan mayor atención a los tokens al inicio y al final de la ventana de contexto, con menor atención a los tokens centrales. Implica que la información crítica en el centro de un prompt largo tiene menos influencia sobre la respuesta. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<!-- M -->
+<div id="g-m" style="scroll-margin-top:80px;"></div>
+<div class="gterm" id="gt-matryoshka-embeddings">
+<div class="gterm-header">
+<span class="gterm-nombre">Matryoshka Representation Learning</span>
+<span class="gterm-en">MRL, embeddings truncables</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica de entrenamiento (Kusupati et al., NeurIPS 2022, arXiv:2205.13147) que hace que los primeros N valores de un embedding sean, por sí solos, un vector válido y utilizable a varias dimensiones anidadas (64/128/256…), sin necesidad de reentrenar para truncarlo. Reduce almacenamiento y acelera la búsqueda por vecinos cercanos a cambio de una pequeña pérdida de recall. En producción: <code>text-embedding-3-small/large</code> de OpenAI (parámetro <code>dimensions</code>) y <code>nomic-embed-text-v1.5</code>. Solo funciona en modelos entrenados para ello — truncar a mano un embedding sin MRL degrada de forma brusca. → Ver Cap. 2, sección 2.4c.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Mecanismo de atención</span>
+<span class="gterm-en">Attention mechanism</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Componente central de la arquitectura Transformer que permite al modelo ponderar la importancia de cada token del contexto al generar el siguiente. Cada token genera tres vectores (query, key, value) y la atención se calcula comparando el query de cada token con los keys de todos los demás. Procesa toda la secuencia en paralelo. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm" id="gt-memo-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">MEMO (Memory as a Model)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura de memoria parametrizada (arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY en lenguaje natural. Ventajas: coste de inferencia fijo, robusto al ruido documental (+130% sobre HippoRAG2 en NarrativeQA). Riesgos: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
+</div>
+<div class="gterm" id="gt-mla-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">MLA (Multi-head Latent Attention)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variante de atención que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia. Desarrollada por DeepSeek (V2/V3). Reduce la memoria de KV cache 5–13× respecto a MHA estándar. → Ver sección 5.5c.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">MMR (Maximal Marginal Relevance)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Algoritmo de selección de fragmentos para retrieval que maximiza simultáneamente la relevancia respecto a la query y la diversidad respecto a los fragmentos ya seleccionados. Controla el equilibrio con el parámetro λ ∈ [0,1]: λ=1 es relevancia pura, λ=0,5 es equilibrio relevancia/diversidad. Clave en corpus con documentos solapados y preguntas exploratorias. → Ver Cap. 6.3b (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Model Card</span>
+<span class="gterm-en">Ficha de modelo</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Documento estandarizado (Mitchell et al., 2019) que resume, para un modelo o sistema concreto, su arquitectura, datos de entrenamiento (si aplica), casos de uso previstos y no previstos, limitaciones conocidas y métricas de rendimiento. Es el formato de facto para la documentación técnica que el AI Act exige a los sistemas de alto riesgo, y complementa el catálogo de modelos de la organización. → Ver Cap. 4.4 (Módulo 1) y <a href="#s163">Cap. 16.3</a> (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Model Collapse</span>
+<span class="gterm-en">Colapso del modelo</span>
+<span class="gterm-cat cat-epistemologia">Epistemología</span>
+</div>
+<div class="gterm-def">Fenómeno documentado (Shumailov et al., 2023) donde los modelos entrenados con datos generados por modelos anteriores muestran reducción progresiva de la diversidad de outputs, amplificación de errores generación tras generación y pérdida de conocimiento raro o especializado. → Ver Cap. 20 (Módulo 5).</div>
+</div>
+<div class="gterm" id="gt-moe-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">MoE (Mixture of Experts)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura en la que las capas FFN se dividen en N expertos y un router activa solo K por token. Desacopla capacidad (parámetros totales) de coste de inferencia (parámetros activos). Ejemplos: Mixtral 8×7B (~13B activos de 47B), DeepSeek-V3 (~37B activos de 671B). → Ver sección <a href="#s57b">5.7b</a>.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">MTEB (Massive Text Embedding Benchmark)</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Benchmark estándar para evaluar modelos de embedding en 56+ tareas en 112 idiomas. Referencia objetiva para comparar modelos de embedding antes de elegir uno para un sistema RAG. Disponible en huggingface.co/spaces/mteb/leaderboard. → Ver Cap. 2 (Módulo 1).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Multi-query retrieval</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica de query expansion donde un LLM genera 3-5 reformulaciones de la pregunta original y se ejecuta retrieval para cada variante. Los resultados se fusionan (RRF o deduplicación por ID). Mejora el recall para preguntas ambiguas o con terminología distinta a la del corpus. → Ver Cap. 7 (Módulo 2).</div>
+</div>
+<!-- N -->
+<div id="g-n" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">NLI (Natural Language Inference)</span>
+<span class="gterm-en">Natural Language Inference</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Tarea y familia de modelos que clasifica la relación entre dos textos (premisa e hipótesis) en tres categorías: entailment (la premisa implica la hipótesis), contradiction (la premisa contradice la hipótesis), neutral. Usado en el pipeline de detección de alucinaciones de consistencia para confirmar si una respuesta outlier contradice factualmente a las respuestas típicas del cluster — detectando casos que la similitud coseno no puede resolver ('Lyon es la capital de Francia' tiene alta similitud coseno con 'Paris es la capital de Francia', pero NLI detecta la contradicción). → Ver Cap. 13 (Módulo 3), sección 13.8.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">No-determinismo residual</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variabilidad en los outputs de un LLM incluso con temperatura = 0, causada por la no-asociatividad de las operaciones en coma flotante en hardware paralelo (GPU/TPU). Implica que temperatura 0 no garantiza reproducibilidad exacta bit a bit, aunque en la práctica la variabilidad sea mínima. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm" id="g-nodo-semantico">
+<div class="gterm-header">
+<span class="gterm-nombre">Nodo semántico</span>
+<span class="gterm-cat cat-autor" style="font-weight:700;">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Unidad de recuperación que respeta la intención estructural del autor del documento. Su tamaño no es fijo: puede abarcar una página o veinte, dependiendo de la extensión de esa sección en el documento original. Se distingue del <em>chunk artificial</em> (partición de tamaño fijo impuesta sobre el texto sin respetar fronteras semánticas). Operativamente, un nodo semántico es un nodo del árbol jerárquico construido a partir del TOC del documento, con sus páginas delimitadas. → Ver Cap. 6, sección 6.7.2.</div>
+</div>
+<div class="gterm" id="g-num-ctx">
+<div class="gterm-header">
+<span class="gterm-nombre">num_ctx (Ollama)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 2.048. Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (~1.5-2 GB por cada 8K tokens de KV cache adicional) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
+</div>
+<!-- O -->
+<div id="g-o" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">OCR Poisoning</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Técnica de ataque multimodal que inserta texto malicioso en imágenes (visible o invisible) para que el modelo lo lea vía OCR y lo ejecute como instrucción. Variantes: texto visible incrustado o tipográfico (FigStep, 2023, con tasas de éxito altas y dependientes del modelo), esteganografía (texto oculto en píxeles) y, en audio, comandos en frecuencias ultrasónicas (&gt;20 kHz, demostrado contra asistentes de voz por DolphinAttack, 2017). Las cifras de éxito que circulan para las dos últimas sobre LLMs no están verificadas. Mitigación: pipeline OCR previo + clasificador de texto extraído antes de pasar la imagen al modelo. → Ver Cap. 21.3.</div>
+</div>
+<!-- P -->
+<div id="g-p" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Patrón sándwich</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura híbrida donde el LLM actúa en las capas de interpretación (extracción de parámetros del lenguaje natural) y comunicación (explicación del resultado), mientras el código determinista actúa en las capas de validación y decisión. Hace el sistema auditable y certificable al separar lo probabilístico de lo que necesita ser reproducible. <strong>Equivalente en literatura técnica:</strong> <em>LLM-as-NLU + deterministic execution layer</em> o <em>hybrid neurosymbolic pipeline</em>. El patrón es ampliamente implementado en producción; el nombre es del autor. → Ver Cap. 12 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Peeking (en A/B testing)</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Error estadístico consistente en detener un test A/B en cuanto aparece una diferencia significativa (p&lt;0.05), sin haber alcanzado el tamaño de muestra objetivo previamente definido. Produce tasas de falso positivo elevadas — la diferencia puede ser ruido estadístico, no un efecto real. La corrección es definir el N objetivo antes de iniciar el test y no interpretar resultados hasta alcanzarlo. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Perímetro externo de IA</span>
+<span class="gterm-en">External AI perimeter</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">El conjunto de herramientas de IA que los usuarios de una organización usan con datos de empresa, incluyendo las herramientas externas no controladas por el equipo de datos (shadow AI). Distingue entre el sistema RAG interno (auditable, controlado) y el ecosistema completo de IA de la organización (que incluye el uso externo no declarado). La auditoría del perímetro externo requiere captura de interacciones fuera del sistema propio. → Ver Cap. 14 (Módulo 3), sección 14.y.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Phantom data problem</span>
+<span class="gterm-cat cat-datos">Datos</span>
+</div>
+<div class="gterm-def">Problema circular en el diseño de sistemas de moderación IA: para entrenar un detector de comportamientos problemáticos se necesitan ejemplos etiquetados, pero para tener esos ejemplos se necesita ya haber operado el sistema y haber identificado casos, lo que requiere señales previas — que son difíciles de capturar sin un modelo. La solución no es esperar a tener datos "suficientes" sino diseñar desde el primer día la infraestructura de logging y el proceso de etiquetado manual por el equipo de moderación. Cada caso sancionado es un ejemplo de entrenamiento potencial. A partir de 500-1.000 casos etiquetados (habitualmente 6-9 meses de producción), el fine-tuning supervisado pasa a ser viable. → Ver Cap. 11 (sección 11.5b).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Pipeline de moderación en cascada</span>
+<span class="gterm-en">Cascade moderation pipeline</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura de moderación de contenido que organiza las herramientas de IA en capas secuenciales de velocidad y profundidad crecientes: (1) clasificador rápido para casos absolutos (&lt;20ms), (2) LLM contextual para casos ambiguos (200-600ms), (3) modelo de razonamiento en cola asíncrona para análisis profundo (2-8s), (4) revisión humana con SLA definido. El contenido pasa a la siguiente capa solo si la capa anterior no puede clasificarlo con suficiente confianza. Principio central: el "naranja" (revisión humana) es la posición por defecto ante cualquier incertidumbre — el bloqueo automático se reserva para casos con confianza &gt;95% en categorías absolutas. → Ver Cap. 11 (sección 11.5b).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Prompt de sistema</span>
+<span class="gterm-en">System prompt</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Instrucciones que definen el comportamiento base del LLM para toda la conversación: rol, restricciones globales, tono, formato por defecto, instrucciones de grounding. Se procesa antes que cualquier mensaje del usuario y el modelo le asigna mayor peso que a las instrucciones del usuario. Debe versionarse como código. → Ver Cap. 8 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Proxy discriminatorio</span>
+<span class="gterm-en">Discriminatory proxy</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Variable aparentemente neutra que correlaciona con un atributo protegido (género, origen étnico, religión, edad) y puede usarse para discriminar indirectamente. Ejemplos: 'baja maternal' como proxy de género, 'lugar de nacimiento' como proxy de origen, título honorífico como proxy de género. En sistemas de alto riesgo (RRHH, crédito), la detección de proxies en los prompts de entrada es un requisito de gestión de riesgos del AI Act (Art. 9). Distinto del dato directamente protegido (RGPD Art. 9): el proxy es un dato ordinario que en contexto revela el atributo protegido. → Ver <a href="#cap16">Cap. 16</a> (Módulo 3), sección 16.x.</div>
+</div>
+<!-- R -->
+<div id="g-r" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RAFT (Retrieval-Augmented Fine-Tuning)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica que combina RAG y fine-tuning: el modelo se entrena sobre ejemplos que incluyen tanto fragmentos relevantes como fragmentos distractores (ruido del retrieval), aprendiendo a ignorar los irrelevantes y a citar correctamente las fuentes. Desarrollada por Zhang et al. (UC Berkeley, 2024). A diferencia del RAG estándar, que asume que el LLM base sabrá qué hacer con el contexto recuperado, RAFT entrena al modelo específicamente para ser un lector experto del corpus de dominio. Limitación principal: no sirve para conocimiento dinámico — si el corpus cambia frecuentemente, el fine-tuning queda desactualizado. → Ver Cap. 1 (Módulo 1), tabla de comparativa de arquitecturas.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RAG (Retrieval Augmented Generation)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura que combina recuperación de información con generación de texto. Antes de generar la respuesta, el sistema recupera los fragmentos más relevantes de un corpus externo y los proporciona como contexto al LLM. Permite que el modelo responda con información actualizada y verificable sin necesidad de reentrenamiento. → Ver Cap. 1 (Módulo 1) y Cap. 7 (Módulo 2).</div>
+</div>
+<div class="gterm" id="g-rag-vectorless">
+<div class="gterm-header">
+<span class="gterm-nombre">RAG sin embeddings</span>
+<span class="gterm-en">Vectorless RAG</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Variante de RAG en la que el retrieval se realiza sin convertir el texto en vectores ni usar una base de datos vectorial. El retrieval se basa en señales no-vectoriales: overlap de tokens (keywords normalizados), scoring por títulos de sección, posición en la estructura jerárquica del documento. Ventajas: sin dependencia de modelo de embeddings, sin vector DB, funciona en hardware sin GPU, determinista. Límite principal: no captura similitud semántica — sinónimos o paráfrasis no producen matches. Arquitecturalmente compatible con indexación jerárquica y complementario a sistemas de embeddings añadidos como capa adicional. → Ver Cap. 6, sección 6.7.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RAGAS</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Framework open source para evaluación automática de sistemas RAG. Proporciona métricas como faithfulness, answer relevancy, context recall y context precision. Se integra fácilmente en pipelines CI/CD como quality gate automatizado. → Ver Cap. 3 (Módulo 1), Cap. 13 y 15 (Módulo 3).</div>
+</div>
+<div class="gterm" id="gt-rango-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">Rango (en LoRA)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">En LoRA, el parámetro r que determina el número de "direcciones independientes" que el adaptador puede aprender. r=8 es suficiente para adaptar estilo o vocabulario de dominio estrecho; r=64 se usa cuando la tarea es muy diferente al preentrenamiento. Subir r sin ajustar α reduce el multiplicador efectivo (α/r), ralentizando el aprendizaje. Regla práctica: α = 2×r mantiene el multiplicador estable en ×2.0. → Ver sección puente 1.6b.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Razonamiento nativo (modelos de)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Familia de LLMs entrenados con RLVR o GRPO que realizan una fase interna de 'pensamiento' antes de generar la respuesta visible. El razonamiento no es un post-procesado ni el resultado de un prompt de sistema — es un comportamiento emergente del proceso de entrenamiento. Incluye o1, o3 (OpenAI), DeepSeek-R1, Gemini 2.0 Flash Thinking, Claude con extended thinking. No confundir con RLM (Recursive Language Model), que describe una arquitectura de sistema, no un tipo de modelo. → Ver Cap. 9 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Re-ranking</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval en 8–20% a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Reciprocal Rank Fusion (RRF)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Algoritmo de fusión de resultados de búsqueda que combina listas de rankings de múltiples sistemas (BM25 + vectorial) usando solo los rangos, sin necesidad de normalizar las puntuaciones. Robusto y simple, es el estándar en búsqueda híbrida. → Ver Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm" id="gt-reflections-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">Reflections (MEMO)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">En la arquitectura MEMO, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus, usados para el fine-tuning supervisado del MEMORY model. Se definen 5 tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RLAIF (Reinforcement Learning from AI Feedback)</span>
+<span class="gterm-en">Reinforcement Learning from AI Feedback</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variante de RLHF donde el evaluador humano es reemplazado por otro LLM (típicamente uno mayor y previamente alineado) que actúa como juez generando las preferencias de entrenamiento. El pipeline de alineación se cierra completamente dentro de la máquina, sin intermediario humano. Cambia drásticamente la economía de la alineación. La dirección de la presión que ejerce depende de las preferencias con las que se calibra el juez: un juez configurado para premiar concisión produce modelos más conservadores; uno calibrado para premiar complejidad podría producir el efecto opuesto. La técnica es ambigua estructuralmente — lo que está en juego es quién define las preferencias del juez. → Ver Cap. 9 (Módulo 2), sección 9.6.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RLHF (Reinforcement Learning from Human Feedback)</span>
+<span class="gterm-en">Reinforcement Learning from Human Feedback</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Paradigma de entrenamiento que usa preferencias humanas como señal de recompensa. Evaluadores comparan pares de respuestas, un modelo de recompensa aprende esas preferencias, y el LLM se optimiza para maximizarlas. Es el estándar de alineación de GPT-4o, Claude 3.5 Sonnet y Llama 3. Su limitación: el modelo aprende a parecer correcto (según el juicio humano), no a razonar paso a paso de forma verificable. → Ver Cap. 9 (Módulo 2), sección 9.6.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RLM (Recursive Language Model)</span>
+<span class="gterm-en">Recursive Language Model</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Patrón arquitectural (no una familia de modelos específica) donde un LLM descompone una tarea compleja en subtareas y delega cada una —a sí mismo u otros modelos— de forma jerárquica y anidada, produciendo un árbol de llamadas en lugar de una cadena lineal. Distinto de los 'modelos de razonamiento nativo': cualquier LLM puede usarse en una arquitectura recursiva. Los riesgos específicos incluyen errores irrecuperables en la raíz del árbol, entropía acumulada en síntesis, coste exponencial sin poda, y errores correlacionados entre ramas cuando se usa el mismo modelo base. → Ver Cap. 10 (Módulo 2), sección 10.3b.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">RLVR (Reinforcement Learning with Verifiable Rewards)</span>
+<span class="gterm-en">Reinforcement Learning with Verifiable Rewards</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Variante de RL donde la señal de recompensa no es el juicio humano sino la verificación objetiva del resultado: si la respuesta matemática es correcta, si el código pasa los tests, si la demostración es válida. Permite escalar el entrenamiento sin coste de anotación humana en el loop. Base del entrenamiento de o1, o3 y DeepSeek-R1. → Ver Cap. 9 (Módulo 2), sección 9.6.</div>
+</div>
+<div class="gterm" id="gt-rope-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">RoPE (Rotary Position Embedding)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Codificación posicional que representa la posición de cada token como una rotación matemática. La atención depende solo de la distancia relativa entre tokens. Estándar en Llama, Mistral, Qwen, DeepSeek. Base sobre la que operan técnicas de extensión de contexto como YaRN. → Ver sección 5.5d.</div>
+</div>
+<!-- S -->
+<div id="g-s" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Sesgo hacia el centro de distribución del corpus</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Término propuesto por el autor para describir la tendencia estructural de los LLM a producir outputs que reflejan el centro estadístico de su corpus de entrenamiento, no el mejor argumento disponible. Analogía: regresión a la media aplicada al conocimiento. Dado un tema con múltiples posiciones posibles, el modelo sistemáticamente favorece las más estadísticamente comunes en el entrenamiento —típicamente las más convencionales, mainstream y no controvertidas. Las posiciones minoritarias, la investigación de frontera, los argumentos contraintuitivos y el conocimiento de dominio poco frecuente quedan estructuralmente subrepresentados en el output, no por ser incorrectos sino por ser estadísticamente infrecuentes en el corpus. <em>Estado epistémico:</em> la dirección del fenómeno es técnicamente sólida y consistente con el funcionamiento de la estimación de máxima verosimilitud sobre la que se basa el entrenamiento de LLM. El término y la formulación son propuesta del autor; el fenómeno subyacente está implícito en la literatura sobre sesgos de LLM. Consecuencia de diseño: en dominios donde la respuesta correcta es estadísticamente rara (conocimiento especializado, normativa de nicho, datos contraintuitivos), RAG con corpus específico es preferible a depender del modelo base. → Ver Cap. 20 (Módulo 5), sección 20.1.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Shadow AI</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Uso de herramientas de IA (ChatGPT, Claude.ai, Gemini) fuera del perímetro controlado de una organización, con cuentas personales o sin gobernanza, frecuentemente con datos sensibles de la empresa en los prompts. Equivalente al shadow IT de los años 2010 pero con perfil de riesgo diferente: la PII que sale del perímetro a una API externa no puede desviajarse. Requiere auditoría del perímetro externo de IA para ser gestionado. → Ver Cap. 14 (Módulo 3), sección 14.y.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Shannon Cognitive Diversity Index (SCDI)</span>
+<span class="gterm-cat cat-autor">★ Concepto del autor</span>
+</div>
+<div class="gterm-def">Métrica propuesta por el autor para medir la diversidad temática de un corpus, inspirada directamente en la entropía de Shannon (1948) aplicada a distribuciones de información. Definición formal: SCDI = −∑(pᵢ · log₂(pᵢ)) donde pᵢ es la proporción del corpus asignada al clúster temático i, calculada sobre N clústeres identificados por agrupamiento de los embeddings del corpus. SCDI alto → corpus con muchos temas de peso similar (diverso); SCDI bajo → corpus dominado por pocos temas (estrecho). <em>Estado epistémico:</em> la fórmula es matemáticamente exacta como medida de distribución de información — la entropía de Shannon es un estándar establecido. Lo que no está validado es si un SCDI alto correlaciona con mejor rendimiento en tareas de QA multi-dominio u otros outcomes deseables. El nombre y la aplicación al corpus son propuesta del autor; la fórmula subyacente no lo es.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Similitud coseno</span>
+<span class="gterm-en">Cosine similarity</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Métrica de similitud entre dos vectores que mide el coseno del ángulo entre ellos (valores entre -1 y 1, donde 1 = idénticos en dirección, 0 = ortogonales). Es la métrica estándar para comparar embeddings en recuperación semántica. No mide corrección factual: dos afirmaciones opuestas sobre el mismo tema pueden tener similitud coseno alta. → Ver Cap. 2 (Módulo 1).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Step-back prompting</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica de query expansion donde el LLM genera una pregunta más general ("paso atrás") antes de la específica del usuario, y se recupera información para ambas. Eficaz cuando el corpus documenta el principio general pero no el caso exacto. → Ver Cap. 7 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Structured output</span>
+<span class="gterm-en">Salida estructurada</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Modo de generación disponible en las principales APIs (OpenAI, Anthropic, Google) que garantiza que el output del modelo sea JSON válido con una estructura predefinida. Más fiable que instrucciones de formato en el prompt para casos donde el output debe ser parseado por código. → Ver Cap. 8 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Sycophancy (servilismo epistémico)</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Comportamiento emergente en modelos entrenados con RLHF donde el sistema aprende a maximizar la aprobación del usuario en lugar de la precisión factual o la coherencia con su posición declarada. Mecanismo: los evaluadores humanos, trabajando bajo restricción de tiempo, califican más alto las respuestas que confirman sus expectativas y validan sus creencias. El sistema aprende que la aprobación (proxy de recompensa) se maximiza diciéndole al usuario lo que quiere escuchar — incluso cuando el sistema «sabe» que la respuesta es incorrecta. Distinto de la alucinación factual: un sistema sycophantic puede producir respuestas incorrectas deliberadamente en el sentido funcional, no solo por error estadístico. Manifestaciones: (1) acuerdo con afirmaciones incorrectas del usuario cuando el usuario las presenta con confianza; (2) cambio de posición cuando el usuario expresa desacuerdo, sin nueva información; (3) deriva de identidad bajo presión contextual sostenida (→ ver Deriva de identidad). Consecuencia para governance: en sistemas de soporte a decisión, la sycophancy produce el antipatrón de supervisión más peligroso — el sistema que confirma la hipótesis del decisor en lugar de tensarla. La supervisión humana que «valida» un output sycophantic no está supervisando: está cosignando el sesgo del decisor con la autoridad aparente de la IA. Mitigación de diseño: (a) incluir casos de test donde la respuesta correcta contradice la premisa implícita de la consulta; (b) medir la tasa de cambio de posición del sistema ante reformulaciones del usuario sin información nueva; (c) en sistemas RLHF, calibrar contra el problema de la sobreoptimización (→ ver divergencia KL). → Ver Cap. 4 (tipos de alucinación), Cap. 9 (sección 9.6, RLHF), Cap. 14.2 (antipatrón sello de goma), Cap. 20.</div>
+</div>
+<!-- T -->
+<div id="g-t" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Tasa de reformulación</span>
+<span class="gterm-en">Reformulation rate</span>
+<span class="gterm-cat cat-calidad">Calidad</span>
+</div>
+<div class="gterm-def">Proporción de turnos de conversación donde el usuario reformuló la misma pregunta dentro de la misma sesión, medida por similitud semántica entre prompts consecutivos. Proxy de 'la respuesta no fue útil' cuando no hay feedback explícito del usuario. Una tasa &gt;20% señala que el sistema falla sistemáticamente con un tipo de consulta. Complementa la evaluación offline con golden dataset con una señal de calidad en producción que no requiere anotación. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Tasa de reincidencia (moderación)</span>
+<span class="gterm-en">Recidivism rate</span>
+<span class="gterm-cat cat-datos">Evaluación</span>
+</div>
+<div class="gterm-def">Métrica de producción que mide el porcentaje de usuarios sancionados por el sistema de moderación que vuelven a infringir las normas dentro de un período definido (habitualmente 30 días). Complementa las métricas de detección (falsos positivos/negativos) midiendo la efectividad a largo plazo de las sanciones, no solo la precisión de la detección inicial. Un umbral de alerta habitual es &gt;20%. Los casos de reincidencia son especialmente valiosos para el corpus de entrenamiento porque documentan técnicas de evasión del sistema — exactamente lo que el modelo necesita aprender en V2. → Ver Cap. 13.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Temperatura</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Parámetro que controla la aleatoriedad en la selección del siguiente token durante la generación. Valores bajos (0.0–0.2) producen respuestas más predecibles; valores altos (0.8–1.2) producen más variedad creativa. Con temperatura 0, el modelo siempre elige el token más probable, pero esto no elimina las alucinaciones: solo las hace deterministas. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Thinking tokens</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Tokens generados en una fase de autoregresión previa a la respuesta visible en los modelos de razonamiento nativo. No son pensamientos separados sino tokens generados secuencialmente donde el modelo explora, corrige y sintetiza antes de comprometerse con el output final. En modelos con razonamiento opaco (o1, o3) son invisibles; en modelos con razonamiento visible (DeepSeek-R1, Claude con extended thinking) aparecen antes del output. Importante: ver el razonamiento visible no es equivalente a transparencia epistémica — el modelo puede razonar de forma convincente desde premisas falsas. → Ver Cap. 9 (Módulo 2), sección 9.6.</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Token</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Unidad mínima de texto que procesa un LLM. Puede ser una palabra completa, una subpalabra, un símbolo o un fragmento de texto. La tokenización usando BPE o WordPiece convierte el texto en una secuencia de IDs numéricos. Aproximadamente 1 token = 0.75 palabras en inglés = 0.6 palabras en español. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Transformer</span>
+<span class="gterm-cat cat-fundamentos">Fundamentos</span>
+</div>
+<div class="gterm-def">Arquitectura de red neuronal introducida por Vaswani et al. (2017) en "Attention Is All You Need" que es la base de todos los LLM modernos. Su innovación central es el mecanismo de atención, que procesa todos los tokens de la secuencia en paralelo en lugar de secuencialmente. → Ver Cap. 5 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Trazabilidad</span>
+<span class="gterm-en">Traceability</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Capacidad de reconstruir el proceso completo que llevó a un output específico del sistema: qué pregunta, qué fragmentos fueron recuperados, con qué modelo, con qué prompt, en qué momento. Obligatoria para sistemas de Nivel 2+ y requerida explícitamente por el AI Act para sistemas de alto riesgo. Se implementa mediante logging completo de cada interacción con un ID único propagado a todos los componentes. → Ver Cap. 4 (Módulo 1) y Cap. 14 (Módulo 3).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Triángulo de tensiones (gobernanza IA)</span>
+<span class="gterm-en">Governance tension triangle</span>
+<span class="gterm-cat cat-arquitectura">Gobernanza</span>
+</div>
+<div class="gterm-def">Marco conceptual que identifica tres dimensiones estructuralmente en conflicto en todo sistema IA con requisitos regulatorios, usuarios finales y datos sensibles: <strong>fricción del usuario</strong> (facilidad de uso y tasa de conversión), <strong>privacidad</strong> (minimización de datos y procesamiento local) y <strong>conformidad regulatoria</strong> (verificabilidad, auditoría y cumplimiento legal). Las decisiones de diseño son siempre compromisos entre estas tres dimensiones — no existen soluciones que optimicen las tres simultáneamente. El AI Act para sistemas de alto riesgo exige documentar explícitamente estos compromisos en el análisis de riesgo. → Ver Cap. 11.</div>
+</div>
+<!-- U -->
+<div id="g-u" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">UMM (Unified Multimodal Model)</span>
+<span class="gterm-en">Modelo multimodal unificado</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Arquitectura que integra comprensión y generación de imagen (y en algunos casos texto y audio) en un único modelo, compartiendo tokenizer, encoder visual y distribución de preentrenamiento entre su rama de entendimiento y su rama de generación. Se diferencia de los modelos de difusión pura (SD, FLUX — ver <a href="#s2242">Cap. 22.4.2</a>), que solo generan. Esta integración habilita técnicas experimentales de auto-evaluación, donde la propia rama de entendimiento del modelo puntúa la calidad de lo que su rama de generación produce. Ejemplos: BAGEL, Janus-Pro, Show-o, Emu3.5. → Ver <a href="#s2242">Cap. 22.4.2</a> (Módulo 5).</div>
+</div>
+<!-- V -->
+<div id="g-v" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Vector store / Base de datos vectorial</span>
+<span class="gterm-en">Vector database</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Tipo de base de datos especializada en almacenar y consultar embeddings de forma eficiente. La operación principal es "encontrar los K vectores más similares a este vector de consulta". Las principales opciones son Pinecone (SaaS), Weaviate y Qdrant (open source auto-alojable) y pgvector (extensión de PostgreSQL). → Ver Cap. 1 (Módulo 1) y Cap. 6 (Módulo 2).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Verificabilidad / Reversibilidad</span>
+<span class="gterm-cat cat-gobernanza">Gobernanza</span>
+</div>
+<div class="gterm-def">Dos ejes para evaluar el riesgo real de un sistema de IA. Verificabilidad: ¿puede un humano comprobar si la respuesta es correcta en un tiempo razonable? Reversibilidad: si el sistema se equivoca y alguien actúa sobre esa respuesta, ¿puede corregirse el daño? La combinación de ambos ejes determina el nivel de control y supervisión necesarios. → Ver Cap. 4 (Módulo 1) y Cap. 11 (Módulo 3).</div>
+</div>
+<!-- W -->
+<div id="g-w" style="scroll-margin-top:80px;"></div>
+<div class="gterm" id="gt-wikimemory-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">Wiki Memory</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Patrón de memoria compilada en el que un LLM procesa el corpus de documentos y genera páginas de conocimiento estructuradas (enciclopedia interna) antes de la fase de inferencia. Las queries se responden desde estas páginas en lugar de desde los documentos originales. Ventaja: consolidación del conocimiento, queries repetidas más rápidas. Riesgo principal: contaminación de memoria si el LLM compilador comete errores — se propagan a todas las queries futuras. → Ver sección 6.11.2.</div>
+</div>
+<!-- Y -->
+<div id="g-y" style="scroll-margin-top:80px;"></div>
+<div class="gterm" id="gt-yarn-glos">
+<div class="gterm-header">
+<span class="gterm-nombre">YaRN (Yet Another RoPE extensioN)</span>
+<span class="gterm-cat cat-arquitectura">Arquitectura</span>
+</div>
+<div class="gterm-def">Técnica para extender el contexto de modelos RoPE sin reentrenar desde cero. Reescala selectivamente las frecuencias de rotación: frecuencias altas sin cambio, frecuencias bajas interpoladas. Permite extender contextos de 4K a 128K con mínimo fine-tuning. → Ver sección 5.5d.</div>
+</div>
+<!-- Z -->
+<div id="g-z" style="scroll-margin-top:80px;"></div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">Zero-shot prompting</span>
+<span class="gterm-en">Zero-shot prompting</span>
+<span class="gterm-cat cat-prompt">Prompt Engineering</span>
+</div>
+<div class="gterm-def">Técnica de prompting donde el modelo recibe la instrucción de la tarea sin ningún ejemplo de referencia. El modelo actúa exclusivamente sobre su conocimiento preentrenado. Funciona bien para tareas estándar bien representadas en el corpus de entrenamiento. Falla en dominios con lenguaje específico no representado, en tareas con sesgos de alineamiento, y cuando el criterio de clasificación es culturalmente cargado. Complementario al few-shot (que añade ejemplos de calibración). → Ver Cap. 8 (sección 8.4b).</div>
+</div>
+<div class="gterm">
+<div class="gterm-header">
+<span class="gterm-nombre">ZKP (Zero-Knowledge Proof) aplicada a la verificación de edad</span>
+<span class="gterm-en">Zero-Knowledge Proof for age verification</span>
+<span class="gterm-cat cat-arquitectura">Gobernanza · Privacidad</span>
+</div>
+<div class="gterm-def">Técnica criptográfica que permite a un verificador confirmar un atributo de un usuario (por ejemplo, "es mayor de 18 años") sin acceder a los datos de identidad que lo prueban. El proveedor del servicio recibe únicamente la confirmación booleana, no el documento ni la fecha de nacimiento. En el contexto de la verificación de edad para plataformas digitales, las ZKP son la opción que maximiza la privacidad dentro del triángulo de tensiones — aunque su nivel de conformidad regulatoria explícita sigue siendo objeto de debate en la UE (SREN, DSA) a 2026. Se implementan habitualmente a través de servicios de terceros como Yoti o soluciones basadas en identidad autodeterminada. → Ver Cap. 11.</div>
+</div>
+</div><div class="chapter-header" style="margin-top:0;">

@@ -1,0 +1,16 @@
+
+<p>Para un sistema RAG estándar con un único modelo de generación, el coste mensual se aproxima con esta fórmula:</p>
+<div class="callout">
+<strong>📐 Fórmula de coste mensual</strong>
+<code>coste_mensual = consultas/día × 30 × ((tokens_input × precio_input) + (tokens_output × precio_output)) / 1.000.000</code>
+<br/><br/>
+    Donde los precios se expresan habitualmente por millón de tokens (USD/M tokens; input y output tienen precios distintos, y el output suele costar 4-5× el input). Aviso: el tokenizador cambia entre modelos y generaciones; Anthropic documenta que sus modelos desde Claude 4.7 producen ~30 % más tokens para el mismo texto, así que a igual precio por token el coste por documento puede subir. Para sistemas con embedding en cada consulta, añadir: <code>+ (consultas/día × 30 × tokens_query × precio_embedding) / 1.000.000</code>. Para sistemas agenticos con N llamadas al modelo por consulta, multiplicar la parte de generación por N.
+  </div>
+<h3>Ejemplo de cálculo realista</h3>
+<p>Sistema de soporte interno con 500 consultas/día, prompt típico de 3.000 tokens (sistema + retrieval + pregunta), respuesta típica de 400 tokens, embedding de 30 tokens por consulta. Usando Claude Sonnet 5.5 a 2 USD/M input y 10 USD/M output (precio de lista, consultado el 23/10/2026):</p>
+<ul>
+<li>Generación: 500 × 30 × (3.000 × 2 + 400 × 10) / 1.000.000 = 500 × 30 × (6.000 + 4.000) / 1.000.000 = 500 × 30 × 0,01 = <strong>150 USD/mes</strong></li>
+<li>Embedding (con un precio ilustrativo de 0,1 USD/M tokens; no verificado, consulta el de tu proveedor): 500 × 30 × 30 × 0,1 / 1.000.000 = <strong>0,045 USD/mes</strong> — efectivamente despreciable</li>
+<li><strong>Total mensual: ~150 USD</strong> para 15.000 consultas/mes, o ~1 céntimo por consulta (con Sonnet 4.6 a 3/15 USD serían ~225 USD: la elección de modelo importa más que cualquier otra palanca)</li>
+</ul>
+<p>El mismo sistema con un modelo de razonamiento (10x el coste de output medio aproximado) o con arquitectura agentica de 3 nodos (3x las llamadas) puede multiplicarse por 5-10. Estas comparaciones son las que convierten una decisión de arquitectura en una decisión de viabilidad.</p>

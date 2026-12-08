@@ -1,0 +1,130 @@
+
+<hr class="sep"/>
+<h3 id="s69-caso">6.9.4 Caso real: grafo de conocimiento personal con Obsidian + Claude Code</h3>
+<div class="callout">
+<strong>🧭 Por qué este caso</strong>
+    Los tres paradigmas de indexación se suelen ilustrar con corpus empresariales abstractos. Este caso documenta una implementación real y completa de la arquitectura híbrida sobre un problema concreto: convertir documentos PDF dispersos en una base de conocimiento navegable por agentes, usando exclusivamente herramientas locales y Claude Code como orquestador.
+  </div>
+<div style="background:linear-gradient(135deg,#1e293b,#334155);border-radius:12px;padding:22px 26px;margin:20px 0 28px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:10px;">📋 Contexto del problema</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 12px;">Un profesional acumula durante meses PDFs sobre IA (Custom GPTs, Automatizaciones, Relevance AI, Método CASCADE, NFTs, Copilot, Pickaxe) en una carpeta de descarga. Los archivos son independientes, no tienen ninguna relación explícita entre sí, y el único acceso posible es buscar por nombre de archivo o abrir cada PDF manualmente.</p>
+<p style="color:rgba(255,255,255,.7);margin:0;font-style:italic;">Objetivo: transformar ese conjunto de archivos aislados en una base de conocimiento donde un agente pueda responder "¿qué relación hay entre las automatizaciones y los custom GPTs?" o "¿qué camino conecta NFTs con IA Generativa?" con una sola llamada.</p>
+</div>
+<h4>La solución: pipeline de tres skills en Claude Code</h4>
+<p>En lugar de un sistema RAG con embeddings y base de datos vectorial, la arquitectura elegida usa <strong>Obsidian como grafo de conocimiento</strong>: cada nota `.md` es un nodo semántico, los backlinks <code>[[nota]]</code> son aristas, y el grafo de Obsidian es la estructura de recuperación. No hay embeddings. No hay base de datos. El índice es el grafo mismo.</p>
+<div style="margin:20px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:.82rem;">
+<div style="background:var(--card-bg);border:2px solid var(--green);border-radius:10px;padding:16px;">
+<div style="font-weight:700;color:var(--green);margin-bottom:8px;">① /organiza-inbox</div>
+<div style="color:var(--muted);font-size:.78rem;line-height:1.6;">Lee cada PDF con <code>pdftotext</code>. Genera una nota <code>.md</code> compañera con frontmatter (tags, source, status, created). Extrae resumen de 5-10 líneas. Detecta si ya existe nota para ese PDF y la salta.</div>
+<div style="margin-top:10px;padding:6px 10px;background:var(--green-light);border-radius:6px;font-size:.72rem;color:var(--green);">Resultado: 9 notas .md generadas en paralelo</div>
+</div>
+<div style="background:var(--card-bg);border:2px solid var(--accent);border-radius:10px;padding:16px;">
+<div style="font-weight:700;color:var(--accent);margin-bottom:8px;">② /clasifica-inbox</div>
+<div style="color:var(--muted);font-size:.78rem;line-height:1.6;">Lee el contenido de cada nota. Clasifica por área temática (IA y Agentes, Prompt Engineering, Productividad, Web3). Mueve el par .md + PDF a <code>10-Areas/&lt;área&gt;/</code>. Actualiza el frontmatter con el área asignada.</div>
+<div style="margin-top:10px;padding:6px 10px;background:var(--accent-light);border-radius:6px;font-size:.72rem;color:var(--accent);">Resultado: inbox vacío, 4 carpetas temáticas pobladas</div>
+</div>
+<div style="background:var(--card-bg);border:2px solid var(--purple);border-radius:10px;padding:16px;">
+<div style="font-weight:700;color:var(--purple);margin-bottom:8px;">③ /enriquece-grafo</div>
+<div style="color:var(--muted);font-size:.78rem;line-height:1.6;">Analiza tags compartidos y solapamiento conceptual entre notas. Propone nuevos backlinks con justificación. Los añade con confirmación del usuario. El grafo de Obsidian se convierte en un grafo de conocimiento real.</div>
+<div style="margin-top:10px;padding:6px 10px;background:var(--purple-light);border-radius:6px;font-size:.72rem;color:var(--purple);">Resultado: 4 nuevas aristas semánticas añadidas</div>
+</div>
+</div>
+<h4>El salto: de grafo local a memoria de agente vía MCP</h4>
+<p>Un grafo de Obsidian sin interfaz de consulta programática es solo una herramienta visual. El paso que convierte este sistema en memoria de agente es exponer el grafo como un <strong>servidor MCP</strong> con 7 herramientas:</p>
+<div style="margin:16px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:9px 13px;text-align:left;" scope="col">Herramienta MCP</th>
+<th style="padding:9px 13px;text-align:left;" scope="col">Qué hace</th>
+<th style="padding:9px 13px;text-align:left;" scope="col">Equivalente en RAG clásico</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:9px 13px;"><code>search_notes(query, by)</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Busca notas por texto o tag</td>
+<td style="padding:9px 13px;color:var(--muted);">Retrieval semántico / BM25</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:9px 13px;"><code>get_note(name)</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Obtiene el contenido de una nota</td>
+<td style="padding:9px 13px;color:var(--muted);">Recuperación de documento completo</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:9px 13px;"><code>get_backlinks(name)</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Qué notas enlazan a esta</td>
+<td style="padding:9px 13px;color:var(--muted);">Sin equivalente en RAG vectorial</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:9px 13px;"><code>graph_neighbors(name, depth)</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Vecindad a N saltos en el grafo</td>
+<td style="padding:9px 13px;color:var(--muted);">Sin equivalente — razonamiento multi-salto</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:9px 13px;"><code>shortest_path(source, target)</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Camino más corto entre dos notas</td>
+<td style="padding:9px 13px;color:var(--muted);">Sin equivalente</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:9px 13px;"><code>list_notes</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Inventario completo del vault</td>
+<td style="padding:9px 13px;color:var(--muted);">Metadata store</td>
+</tr>
+<tr>
+<td style="padding:9px 13px;"><code>vault_stats</code></td>
+<td style="padding:9px 13px;color:var(--muted);">Nodos, aristas, áreas, huérfanos, centralidad</td>
+<td style="padding:9px 13px;color:var(--muted);">Sin equivalente</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout concept">
+<strong>📐 La diferencia operativa clave: coste de contexto por consulta</strong>
+<p>En un RAG vectorial sobre 9 documentos, una pregunta como "¿qué sé sobre agentes IA?" devuelve 5 chunks de ~800 tokens cada uno = ~4.000 tokens de contexto. Con el grafo MCP, la misma pregunta se resuelve con <code>search_notes(tag='agentes')</code> → devuelve 6 notas con sus títulos y resúmenes → el agente decide cuál leer completa con <code>get_note()</code>. Coste total: ~500 tokens. La reducción es de ~8× porque el grafo separa la señal (qué existe y cómo está relacionado) del contenido (qué dice exactamente).</p>
+<p>Esta separación es la esencia del paradigma de indexación jerárquica aplicado a conocimiento personal: la estructura de relaciones navega el espacio; el contenido solo se carga cuando es necesario.</p>
+</div>
+<div class="callout concept">
+<strong>🔌 El mismo patrón aplicado a código: MCP servers de "codebase memory"</strong>
+<p>El paradigma grafo-como-memoria-MCP no es exclusivo de vaults de notas. En el ecosistema de asistentes de código (p. ej. sesiones de Claude Code) han empezado a aparecer servidores MCP que aplican la misma idea a un repositorio: en vez de volcar ficheros completos al contexto, indexan símbolos y sus dependencias en un grafo y exponen herramientas equivalentes a las de la tabla anterior — <code>search_graph</code> (≈ <code>search_notes</code>), <code>trace_path</code> (≈ <code>shortest_path</code> / <code>graph_neighbors</code>) y <code>get_code_snippet</code> (≈ <code>get_note</code>). El coste de contexto se reduce por el mismo mecanismo: el agente navega la estructura de dependencias antes de decidir qué fragmento de código merece cargarse completo.</p>
+<p>La limitación operativa es simétrica a la de un vault: el grafo describe el estado del código en el momento de indexarlo, así que este tipo de flujo necesita un paso explícito de reindexación tras crear o modificar ficheros — el equivalente a <code>/enriquece-grafo</code>, pero disparado por cambios en el repositorio en lugar de por revisión manual.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Nota: es una categoría de herramientas emergente en el ecosistema MCP, no un estándar consolidado — verifica mantenimiento y procedencia antes de incorporarla a un flujo de producción.</p>
+</div>
+<h4>Qué revelan los datos del vault resultante</h4>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0;font-size:.82rem;">
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;">
+<div style="font-size:1.6rem;font-weight:700;color:var(--accent);">11</div>
+<div style="color:var(--muted);font-size:.75rem;">notas centrales del vault</div>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;">
+<div style="font-size:1.6rem;font-weight:700;color:var(--accent);">59</div>
+<div style="color:var(--muted);font-size:.75rem;">aristas detectadas</div>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;">
+<div style="font-size:1.6rem;font-weight:700;color:var(--teal);">custom_gpts</div>
+<div style="color:var(--muted);font-size:.75rem;">nodo más conectado (9 vecinos directos)</div>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;">
+<div style="font-size:1.6rem;font-weight:700;color:var(--red);">NFTs</div>
+<div style="color:var(--muted);font-size:.75rem;">nodo más aislado (1 vecino)</div>
+</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;">
+<div style="font-size:1.6rem;font-weight:700;color:var(--purple);">1 hop</div>
+<div style="color:var(--muted);font-size:.75rem;">distancia MOC→Prompt Engineering</div>
+</div>
+</div>
+<p>El análisis de centralidad (degree-centrality normalizada, sustituta de PageRank para grafos pequeños sin dependencias pesadas) revela que <code>custom_gpts</code> y <code>Automatizaciones</code> son los hubs temáticos reales del vault — no porque el usuario los haya designado así, sino porque el grafo emergió de las relaciones entre contenidos. <code>NFTs</code>, en cambio, tiene un solo vecino directo (Automatizaciones), lo que indica que ese tema está subrepresentado en el corpus y necesita más notas para quedar integrado en el grafo.</p>
+<div class="warning">
+<strong>⚠️ Limitación real de este enfoque: el grafo solo es tan bueno como las notas que lo alimentan</strong>
+    El sistema asume que el LLM que genera los backlinks en <code>/enriquece-grafo</code> detecta relaciones semánticas reales. Con corpus pequeños (menos de 20 notas) esto funciona bien. Con corpus grandes o temáticamente dispersos, el LLM empieza a proponer conexiones espurias o a perder relaciones sutiles. La validación humana de las aristas propuestas es obligatoria antes de añadirlas al grafo — exactamente como la validación del golden dataset en RAG clásico.
+  </div>
+<h4>Cuándo este patrón es la elección correcta</h4>
+<p>El patrón Obsidian+MCP+pipeline de skills no compite con LightRAG ni con RAG vectorial: sirve un caso de uso diferente. Es la elección correcta cuando:</p>
+<ul style="font-size:.88rem;line-height:1.9;color:var(--text);">
+<li>El corpus crece incrementalmente (nuevos PDFs cada semana) y necesitas ingesta automatizada pero supervisada</li>
+<li>Las preguntas son relacionales más que semánticas: "¿qué conecta X con Y?" más que "¿qué dice el documento sobre Z?"</li>
+<li>Quieres memoria persistente entre sesiones de agente sin mantener una base de datos vectorial</li>
+<li>El corpus tiene entre 10 y ~500 documentos — por encima de ese tamaño, LightRAG con un modelo ≥14B es más eficiente</li>
+<li>Operas en local sin acceso a APIs de cloud por razones de privacidad</li>
+</ul>
+<hr class="sep"/>

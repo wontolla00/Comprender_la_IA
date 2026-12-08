@@ -1,0 +1,58 @@
+<h2 id="s141">14.1 Tres paradigmas de supervisión humana</h2>
+<div id="w-supervision" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#1c1917,#292524,#1c1917);border-radius:14px;padding:24px 24px 20px;color:#fff;overflow:hidden;position:relative;">
+<div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(251,191,36,.1),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">👁 Tres paradigmas de supervisión humana</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">Cada paradigma implica un coste, una latencia y una cobertura distintos. Ninguno es universalmente correcto.</p>
+<div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
+<button class="sup-tab" data-s="0" onclick="supShow(0)" style="background:rgba(220,38,38,.8);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;">HITL — Human in the Loop</button>
+<button class="sup-tab" data-s="1" onclick="supShow(1)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;">HOTL — Human on the Loop</button>
+<button class="sup-tab" data-s="2" onclick="supShow(2)" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:none;padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;">Supervisión estadística</button>
+</div>
+<div id="sup-panel" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);">
+<div class="sup-content" id="sup-s0">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#f87171;font-weight:700;margin-bottom:6px;">⚙ Mecanismo</div><p style="color:rgba(255,255,255,.8);line-height:1.6;">Un humano revisa y aprueba CADA output antes de que llegue al usuario final. La IA propone; el humano decide.</p></div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📊 Perfil</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(220,38,38,.2);border-radius:4px;padding:5px 8px;"><strong>Cobertura:</strong> 100%</div>
+<div style="background:rgba(220,38,38,.2);border-radius:4px;padding:5px 8px;"><strong>Latencia:</strong> alta (horas-días)</div>
+<div style="background:rgba(220,38,38,.2);border-radius:4px;padding:5px 8px;"><strong>Coste:</strong> muy alto</div>
+<div style="background:rgba(220,38,38,.2);border-radius:4px;padding:5px 8px;"><strong>Escalabilidad:</strong> muy baja</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Cuándo usar</div><p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Criticidad nivel 3-4 (vital, jurídico). Decisiones que afectan derechos, salud o libertad. AI Act obligatorio para sistemas de alto riesgo en categorías específicas.</p><div style="background:rgba(16,185,129,.15);border-radius:4px;padding:5px 8px;font-size:.75rem;">Diagnóstico médico asistido, scoring crediticio, decisiones de RRHH</div></div>
+</div>
+</div>
+<div class="sup-content" id="sup-s1" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">⚙ Mecanismo</div><p style="color:rgba(255,255,255,.8);line-height:1.6;">La IA actúa automáticamente PERO un humano monitoriza el flujo en tiempo real y puede intervenir. El humano está disponible, no en cada decisión.</p></div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📊 Perfil</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(251,191,36,.15);border-radius:4px;padding:5px 8px;"><strong>Cobertura:</strong> muestreo + alertas</div>
+<div style="background:rgba(251,191,36,.15);border-radius:4px;padding:5px 8px;"><strong>Latencia:</strong> baja (segundos)</div>
+<div style="background:rgba(251,191,36,.15);border-radius:4px;padding:5px 8px;"><strong>Coste:</strong> moderado</div>
+<div style="background:rgba(251,191,36,.15);border-radius:4px;padding:5px 8px;"><strong>Escalabilidad:</strong> media</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Cuándo usar</div><p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Criticidad nivel 2. Sistemas con volumen medio, consecuencias reversibles, donde la velocidad importa pero el error tiene coste real.</p><div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;font-size:.75rem;">Moderación de contenido, soporte técnico, generación de informes internos</div></div>
+</div>
+</div>
+<div class="sup-content" id="sup-s2" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
+<div><div style="color:#34d399;font-weight:700;margin-bottom:6px;">⚙ Mecanismo</div><p style="color:rgba(255,255,255,.8);line-height:1.6;">La IA opera de forma autónoma. Un humano revisa métricas agregadas y muestras periódicas — no outputs individuales. Las alertas disparan revisión puntual.</p></div>
+<div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📊 Perfil</div>
+<div style="display:flex;flex-direction:column;gap:4px;">
+<div style="background:rgba(16,185,129,.15);border-radius:4px;padding:5px 8px;"><strong>Cobertura:</strong> estadística + alertas</div>
+<div style="background:rgba(16,185,129,.15);border-radius:4px;padding:5px 8px;"><strong>Latencia:</strong> muy baja (ms)</div>
+<div style="background:rgba(16,185,129,.15);border-radius:4px;padding:5px 8px;"><strong>Coste:</strong> bajo</div>
+<div style="background:rgba(16,185,129,.15);border-radius:4px;padding:5px 8px;"><strong>Escalabilidad:</strong> alta</div>
+</div>
+</div>
+<div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Cuándo usar</div><p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Criticidad nivel 1. Alto volumen, consecuencias limitadas por output individual, recuperación fácil. Requiere golden dataset robusto y alertas calibradas.</p><div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;font-size:.75rem;">Recomendaciones, FAQs, clasificación de tickets, búsqueda interna</div></div>
+</div>
+</div>
+</div>
+<div style="margin-top:12px;font-size:.75rem;color:rgba(255,255,255,.4);font-style:italic;">⚠ El antipatrón más costoso: supervisión estadística en sistemas de criticidad 2-3 porque "el sistema funciona bien en general".</div>
+</div>
+</div>

@@ -1,0 +1,121 @@
+<h2 id="s206">20.6 Respuestas prácticas: diseñar contra la domesticación cognitiva</h2>
+<p>El diagnóstico de los apartados anteriores no lleva a "no usar IA". Lleva a usarla de forma que preserve, en lugar de erosionar, la capacidad cognitiva del usuario. Hay tres niveles de intervención con diferente coste y alcance:</p>
+<h3>A nivel individual: el protocolo de lectura crítica</h3>
+<p>Antes de incorporar un output de IA a tu trabajo, identifica explícitamente: (1) qué afirmaciones son verificables y has comprobado, (2) qué afirmaciones son inferencias del modelo que no has verificado, (3) qué añadiste, modificaste o rechazaste del output y por qué. Este protocolo no es burocracia: es el ejercicio que mantiene activa la capacidad de análisis independiente.</p>
+<div class="callout concept">
+<h4>📐 El patrón de la cita fabricada: cifra redonda + institución + año</h4>
+<p>Hay un tipo de alucinación especialmente peligroso para el trabajo profesional porque imita la forma de la evidencia: la estadística con atribución vaga. El patrón es reconocible — <em>"un estudio de Nature (2023) mostró que entrenar con datos sintéticos reduce la diversidad léxica en un 15-30%"</em>, <em>"investigadores de Stanford (2023) demostraron que el modelo X genera respuestas un 40% más promedio"</em>. Cifra redonda o rango limpio, institución prestigiosa, año — y ni autor, ni título, ni venue. El modelo está rellenando el hueco de la evidencia con lo estadísticamente plausible, que es exactamente su función; el problema es que la forma resultante es indistinguible de una cita real para un lector con prisa.</p>
+<p>La heurística de verificación es barata: <strong>la cita real sobrevive a la búsqueda por autor + título + venue; la fabricada se disuelve</strong>. Si un output de IA sostiene una afirmación cuantitativa sobre una atribución que no incluye esos tres elementos, trátala como no citada. Y la regla de escritura simétrica: en tus propios documentos asistidos por IA, elimina toda cifra que no puedas rastrear a una fuente con autor y título — el fenómeno puede ser real (los papers existen) y las cifras concretas inventadas encima, que es la combinación más difícil de detectar.</p>
+</div>
+<div class="callout concept">
+<h4>📐 El patrón de la cita invertida: real, verificable y aun así falsa <span class="badge-propuesta">★ Propuesta del autor</span></h4>
+<p>El patrón anterior se detecta buscando. Este no. Es el modo de fallo que queda cuando el modelo <em>sí</em> ha usado fuentes reales, y es hoy el más frecuente en investigación asistida por IA de nivel profesional — precisamente porque supera todos los filtros de superficie: el paper existe, la URL resuelve, el título es correcto, el formato de la cita es impecable. Lo que falla es la relación entre la fuente y la afirmación que sostiene.</p>
+<p><strong>Caso auditado (agosto de 2026).</strong> Un documento generado con asistencia de IA sobre un tema técnico especializado, con dieciocho referencias y aspecto de trabajo académico. Se auditaron las ocho que cargaban las afirmaciones centrales. Cuatro fallaron, y ninguno de los cuatro fallos era detectable sin abrir la fuente:</p>
+<table>
+<thead><tr><th scope="col">Modo de fallo</th><th scope="col">Qué se observó</th><th scope="col">Por qué no lo detecta una revisión normal</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Tesis invertida</strong></td>
+<td>Un artículo multi-autor de referencia citado <em>dos veces</em>, en la afirmación más contestada del documento, para sostener exactamente lo contrario de lo que el artículo defiende: el paper adopta explícitamente una hipótesis de trabajo, y se le atribuía la posición opuesta.</td>
+<td>La cita es real, el paper es prestigioso y trata del tema. Solo se detecta leyendo la fuente y comparando su tesis con el uso que se le da.</td>
+</tr>
+<tr>
+<td><strong>Autoría fabricada sobre obra real</strong></td>
+<td>Un preprint existente, con DOI y fecha correctos, atribuido a un par de autores que no existe. El autor real es otra persona. Ese preprint contenía la demostración formal sobre la que descansaba la conclusión del documento.</td>
+<td>Buscar el título lo encuentra. Hay que mirar el campo de autoría, que es justo lo que nadie comprueba cuando el título encaja.</td>
+</tr>
+<tr>
+<td><strong>Deriva de fecha</strong></td>
+<td>Una obra de 2023 fechada en 2025. Trivial en apariencia — salvo que la conclusión del autor citado era considerablemente más matizada que el veredicto tajante junto al que aparecía, y la fecha errónea lo presentaba como respaldo contemporáneo.</td>
+<td>El error de año se lee como erratum tipográfico y no dispara ninguna alarma.</td>
+</tr>
+<tr>
+<td><strong>Fuente real, casilla equivocada</strong></td>
+<td>Un paper correctamente citado, colocado en la columna de una tabla comparativa a la que no corresponde: sostenía la ventaja de una arquitectura cuando el trabajo es agnóstico respecto de ella.</td>
+<td>Verificar la cita da positivo. El fallo está en la estructura del argumento, no en la referencia.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La heurística de verificación cambia de coste.</strong> Contra la cita fabricada bastaba una búsqueda: autor + título + venue. Contra la cita invertida no hay atajo — hay que abrir la fuente y responder tres preguntas que ninguna búsqueda contesta: <em>(1) ¿quién la firma realmente?</em> <em>(2) ¿qué defiende, en sus propias palabras, en el punto por el que se la cita?</em> <em>(3) ¿la afirmación que sostiene aquí es la suya, o su contraria?</em></p>
+<p>Como no es escalable a dieciocho referencias, la regla operativa es de <strong>triaje por carga</strong>: identifica las tres o cuatro citas que sostienen las afirmaciones sin las cuales el documento se cae, y audita solo esas a fondo. Las demás pueden quedarse en verificación de existencia. En el caso auditado, las cuatro citas defectuosas estaban <em>todas</em> entre las que cargaban peso — que es lo esperable, porque son los puntos donde el modelo más necesita respaldo y menos lo encuentra.</p>
+<p><strong>Regla de escritura simétrica.</strong> En documentos propios asistidos por IA, ninguna afirmación central debe apoyarse en una fuente que no hayas abierto. El criterio no es "¿existe la cita?" sino <em>"¿he leído el párrafo concreto que la sostiene?"</em>. Y una señal de alerta específica: si el documento cita una obra <em>panorámica</em> (un survey, un informe multi-autor, un marco general) en apoyo de una posición fuerte y específica, comprueba esa cita antes que ninguna. Los trabajos panorámicos suelen ser deliberadamente neutrales entre posiciones, lo que los convierte en el respaldo aparente perfecto para cualquiera de ellas.</p>
+</div>
+<div class="callout concept">
+<h4>🔬 Condiciones de falsación: la pregunta que ordena cualquier afirmación fuerte sobre IA</h4>
+<p>Este manual aplica en §13.9 una disciplina concreta: si ninguna métrica puede detectar un fallo, la etiqueta que lo nombra no añadió información. La versión general de esa regla sirve para las afirmaciones fuertes que circulan sobre IA —"los LLM nunca podrán X", "esto ya es Y", "el escalado resuelve Z"— y se formula en una pregunta: <strong>¿qué tendría que observarse para que esta afirmación fuera falsa?</strong></p>
+<p>Una afirmación sin respuesta a esa pregunta no es fuerte; es inmune, que es distinto. Pero el rendimiento real de la pregunta no está en descartar lo infalsable, sino en un segundo paso que casi nunca se da: <strong>separar el "todavía no" del "así no, nunca"</strong>.</p>
+<ul>
+<li><strong>Condición de ingeniería.</strong> Se puede enunciar qué habría que construir, y alguien lo construirá. Ejemplo: "los modelos actuales no revisan sus estados intermedios antes de emitir" — es una arquitectura, tiene coste de inferencia, y es cuestión de tiempo.</li>
+<li><strong>Condición de principio.</strong> No la puede satisfacer ningún sistema de esa clase, por construcción. Ejemplo: cualquier criterio que exija propiedades del sustrato físico es inalcanzable para <em>cualquier</em> programa, en <em>cualquier</em> hardware, porque la independencia del sustrato es precisamente lo que el criterio niega.</li>
+<li><strong>Condición no verificable.</strong> Se puede enunciar pero no comprobar con los métodos disponibles — ni en sistemas artificiales ni en el sistema de referencia con el que se los compara.</li>
+</ul>
+<p>Las tres suenan igual cuando se presentan en la misma tabla, y esa confusión es el fallo argumental más común en los documentos de estrategia sobre IA: un límite de ingeniería con calendario, uno de principio y uno inverificable, listados como si fueran la misma clase de obstáculo. La consecuencia práctica es directa — solo el primero admite hoja de ruta, y solo el tercero justifica suspender el juicio.</p>
+<p><strong>Aplicación al leer un informe.</strong> Ante cualquier veredicto tajante sobre lo que la IA puede o no puede hacer, localiza tres cosas antes de aceptarlo: <em>(1)</em> el marco del que depende —¿es una conclusión interna a una teoría concreta o un hecho independiente?—, <em>(2)</em> las condiciones que lo revertirían, y <em>(3)</em> a cuál de las tres clases pertenece cada una. Un informe que no permite reconstruir las tres no está informando sobre el mundo; está informando sobre el marco de quien lo escribió.</p>
+</div>
+<div class="callout concept">
+<h4>📐 El conteo sin método: la cifra honesta que nadie puede replicar <span class="badge-propuesta">★ Propuesta del autor</span></h4>
+<p>Los dos patrones anteriores describen cifras <em>falsas</em>. Este describe cifras <em>verdaderas</em> que aun así no valen como evidencia, y es el más difícil de ver porque quien la produce actuó de buena fe.</p>
+<p><strong>Caso documentado (agosto de 2026).</strong> Cinco evaluadores independientes auditaron el mismo fichero HTML y publicaron conteos de los mismos términos. Ninguno mintió. Ninguna cifra coincidió:</p>
+<table>
+<thead><tr><th scope="col">Término buscado</th><th scope="col">Cifras publicadas</th><th scope="col">Por qué difieren</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>«prompt injection»</strong></td>
+<td>4 · 14 · 15 · 18</td>
+<td>El 4 buscó solo la forma española; los demás variaron el ámbito: HTML en bruto (18), sin CSS ni scripts (15), solo texto visible (14).</td>
+</tr>
+<tr>
+<td><strong>«red team»</strong></td>
+<td>2 · 38 · 39</td>
+<td>Con límite de palabra son 2; sin él, 39 — porque 37 son «red teaming», y <code>\bred team\b</code> no captura la flexión.</td>
+</tr>
+<tr>
+<td><strong>«Concepto del autor»</strong></td>
+<td>49 · 53</td>
+<td>El 53 no se reproduce con ningún ámbito ni criterio. Es la única de las tres que sí está fabricada.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>El mecanismo.</strong> Un conteo sobre un corpus depende de dos decisiones que casi nunca se declaran: el <em>ámbito</em> (¿el fichero entero, el texto visible, un capítulo?) y el <em>criterio de coincidencia</em> (¿subcadena, palabra completa, con flexiones, sensible a mayúsculas?). Cambiar cualquiera de las dos mueve el resultado en un orden de magnitud. Sin declararlas, la cifra tiene la forma de un dato reproducible y la sustancia de una impresión.</p>
+<p>Esto importa más de lo que parece porque las cifras de conteo son las que mejor resisten el escrutinio superficial: nadie duda de un número entero. En el caso documentado, dos de las tres puntuaciones más bajas del informe descansaban sobre conteos que no se sostenían al replicarlos.</p>
+<p><strong>La regla de tres partes.</strong> Al dar un número sobre un corpus —propio o ajeno— declara siempre: <em>(1) el ámbito</em> exacto sobre el que contaste, <em>(2) el criterio</em> de coincidencia, y <em>(3) el comando o la consulta</em>, si cabe en una línea. Y al leer un número ajeno, la pregunta que lo desarma o lo confirma es una: <em>«¿sobre qué contaste y qué contaba como coincidencia?»</em>. Si la respuesta es una reformulación de la cifra en lugar de un método, trátala como estimación, no como medición.</p>
+<p><strong>Y la asimetría que este caso reveló.</strong> De los cinco evaluadores, el que dio la nota más alta fue el que menos leyó — se apoyó en la estructura del documento (hojas de estilo, índice, nombres de componentes) sin citar una sola frase del texto. Un evaluador que solo puede citar la infraestructura de un documento no lo ha leído. El test es barato: <strong>pide tres citas textuales de prosa</strong>. Quien no pueda darlas está evaluando el envoltorio.</p>
+<p><strong>La misma enfermedad, fuera del corpus: la probabilidad sin método.<span class="version-badge">2026-08</span></strong> El defecto no es exclusivo de contar términos en un documento — reaparece, con la misma forma exacta, en cualquier cifra que se presente con precisión numérica sin exponer de dónde sale. El caso público más visible de 2026 es el <em>p(doom)</em> (probabilidad estimada de catástrofe existencial por IA) que circula en el debate de seguridad de IA: el investigador Roman Yampolskiy ha dado en apariciones públicas distintas cifras para la misma estimación — 99,9 %, 99,999 % y 99,999999 % — sin que ninguna vaya acompañada de un método declarado: ¿qué modelo probabilístico, qué variables, qué proceso de agregación produce un número con seis nueves de precisión? No es un caso aislado ni exclusivo de una postura: la propia literatura sobre p(doom) documenta que no existe una metodología estandarizada — cada estimación refleja una evaluación subjetiva de factores (dificultad del alineamiento, ritmo de las capacidades, capacidad de gobernanza) sin precedente histórico contra el que calibrarse. Aplica aquí exactamente la misma pregunta que desarma un conteo: <em>¿sobre qué se calculó, y qué contaba como evidencia?</em> Si la respuesta es una reformulación de la cifra —«es mi estimación informada»— en lugar de un método reproducible, la cifra tiene autoridad retórica (seis dígitos de precisión) y sustancia de opinión. Esto no invalida la preocupación de fondo sobre riesgo existencial —puede ser legítima con cifra o sin ella—; invalida específicamente la cifra como si fuera medición.</p>
+<p style="font-size:.85rem;color:var(--muted);">Fuentes verificadas (agosto 2026): cobertura de las distintas cifras públicas de Yampolskiy — <a href="https://futurism.com/the-byte/researcher-99-percent-chance-ai-destroy-humankind" target="_blank" rel="noopener">Futurism</a>, <a href="https://theaiinsider.tech/2026/07/06/ai-safety-expert-roman-yampolskiy-believes-ai-has-a-99-9-chance-of-wiping-out-humanity/" target="_blank" rel="noopener">The AI Insider</a>, <a href="https://lironshapira.substack.com/p/debate-with-roman-yampolskiy-50-vs" target="_blank" rel="noopener">debate público «50% vs. 99,999% P(Doom)»</a>; sobre la ausencia de metodología estandarizada, <a href="https://arxiv.org/html/2502.14870v1" target="_blank" rel="noopener">«Why do Experts Disagree on Existential Risk and P(doom)? A Survey of AI Experts»</a> (arXiv 2502.14870).</p>
+</div>
+<h3>A nivel de equipo: la disensión estructurada</h3>
+<p>Cuando un equipo usa la IA para generar propuestas o análisis, reserva tiempo explícito en la reunión para que alguien argumente en contra de la propuesta del sistema, no para descreditarla sino para asegurarse de que el equipo ha pensado críticamente y no ha "validado automáticamente" por inercia. Los equipos que hacen esto producen outputs de mayor calidad y mantienen mejor su capacidad de análisis sin asistencia.</p>
+<p><strong>Extensión: la crítica multi-modelo como extracción de señal.</strong> Una variante de la disensión estructurada que no requiere reunión: someter el mismo artefacto (documento, análisis, diseño) a la crítica de varios modelos de distintos proveedores, y leer los resultados con dos reglas. Primera: <strong>la convergencia independiente es señal de alta confianza</strong> — cuando tres sistemas con entrenamientos distintos señalan el mismo defecto, trátalo como diagnóstico establecido. Segunda: <strong>la divergencia revela el sesgo característico de cada sistema</strong>, no una verdad intermedia — cada modelo critica desde el centro de su propia distribución (uno leerá como ingeniero, otro como editor, otro como analista complaciente), y ese patrón de divergencia es información sobre los evaluadores, no solo sobre lo evaluado. Y una advertencia estructural: aplicar <em>todas</em> las recomendaciones de varias IAs regresa el trabajo hacia la media de su género — cada sistema empuja hacia el centro de su distribución de "trabajo bien hecho". Cada recomendación debe pasar un filtro que ningún modelo puede aplicar por ti: <em>¿esto lo hace mejor, o solo más probable?</em> Y una condición previa que este apartado daba por supuesta y que la práctica ha demostrado que no lo es: antes de leer convergencias o divergencias hay que verificar que cada crítica <em>ocurrió</em> — un modelo puede producir una crítica fluida y estructurada de un material que no ha leído. El protocolo operativo completo (prueba de lectura, trampas de control, etiquetado del sesgo, intersección ponderada) está en la sección <a href="#s1314">13.14</a>.</p>
+<h3>A nivel de sistema: la fricción cognitiva intencional<span class="version-badge">2026-08</span></h3>
+<p>Un sistema de IA responsable para uso formativo o de toma de decisiones no debería buscar la fluidez total. Debería incluir fricción cognitiva intencional: momentos donde el sistema fuerza al usuario a pensar antes de recibir la respuesta. Ejemplos concretos: mostrar siempre las fuentes con su nivel de confianza antes de la síntesis, pedir al usuario que formule su hipótesis antes de que el sistema responda, mostrar argumentos en tensión en lugar de síntesis cuando el tema es genuinamente debatido.</p>
+<div class="callout">
+<strong>🧪 Experimento organizacional (4 semanas)</strong>
+    Divide un equipo en dos grupos. El grupo A usa IA sin restricciones. El grupo B aplica el protocolo: para cada output de IA, debe documentar en dos frases qué añadió, modificó o rechazó del output y por qué. Al cabo de cuatro semanas, compara no solo la calidad de los outputs de cada grupo, sino la capacidad de cada grupo para resolver el mismo tipo de tarea sin asistencia de IA. El objetivo no es demostrar que la IA es mala: es identificar en qué punto el uso se convierte en dependencia no declarada.
+  </div>
+<div class="callout concept">
+<div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> Grey Alignment es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h4 id="ca-grey-alignment">📐 Concepto del autor: El límite cultural del alineamiento y el "Grey Alignment" <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
+<p>Se denomina <strong>Grey Alignment</strong> a la tendencia que el autor identifica en los paradigmas de alineamiento actuales (no medida de forma sistemática) (RLHF, DPO, Constitutional AI) a optimizar las respuestas hacia la claridad, la neutralidad y la evitación de conflicto, premiando lo estadísticamente aceptable por encima de la fertilidad epistémica o la disensión productiva. Esto funciona en muchos contextos, pero puede colisionar con tradiciones que estructuran el conocimiento mediante consenso indirecto, humildad relacional o preservación del contexto jerárquico. Desplegar un modelo "alineado" globalmente sin auditoría impone un template cognitivo ajeno.</p>
+<p><strong>Estado epistémico:</strong> Esta es una advertencia basada en análisis de sesgos de corpus y literatura de equidad, no un hallazgo empírico definitivo. Úsese como hipótesis de trabajo para despliegues globales, no como regla arquitectónica.</p>
+<p style="font-size:.85rem;color:var(--muted,#64748b);"><strong>Nota:</strong> la observación de que distintas tradiciones estructuran el conocimiento mediante consenso indirecto, humildad relacional o preservación jerárquica del contexto — en vez de la afirmación directa que el alineamiento actual privilegia — se desarrolla en profundidad, con siete tradiciones documentadas (islam, Vedānta, historiografía china, khipu andino, griot de África occidental, Talmud, cristianismo primitivo), en <em>Ontologías del Testigo</em> del mismo autor.</p>
+<h4>💡 Checklist de auditoría cultural por despliegue</h4>
+<p>Antes de desplegar un sistema alineado en un nuevo mercado o cultura:</p>
+<ul>
+<li>¿Los evaluadores del golden dataset y los jueces de alineamiento reflejan la diversidad cultural y discursiva del público objetivo?</li>
+<li>¿El sistema penaliza sistemáticamente estilos de respuesta válidos en otras tradiciones (ej: respuestas circulares, basadas en consenso, o que priorizan la relación sobre la conclusión inmediata)?</li>
+<li>¿Existe un canal de feedback explícito para: "esta respuesta suena a imposición cultural, no a error factual"?</li>
+</ul>
+<p><strong>→ Acción:</strong> Incluir un 10-15% de consultas de "estilo discursivo local" en el golden dataset de validación pre-despliegue. Si la calidad percibida cae o el tono se vuelve defensivamente neutro, recalibrar los criterios de evaluación antes de producción.</p>
+</div>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Lo que este capítulo añade a tu perspectiva<span class="version-badge">2026-08</span></h3>
+<p>Entiendes por qué los sistemas de IA tienen un sesgo estructural hacia lo convencional, por qué los embeddings no son culturalmente neutros, y qué mecanismos concretos pueden contrarrestar la delegación cognitiva a nivel individual, de equipo y de sistema. Cuando diseñes un sistema de IA para usuarios que deben mantener su capacidad de análisis independiente —formación, decisiones complejas, trabajo creativo— tienes herramientas para pensar en cómo preservar esa capacidad, no solo en cómo maximizar la utilidad inmediata del sistema.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap21"><div class="nav-dir">→ Siguiente</div><div class="nav-title">Cap. 21 · Ciberseguridad de LLM: atacar, medir y defender</div></a>
+</div>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SECCIÓN 20.x — ¿Para quién se escribe el conocimiento?
+     Insertar al final de cap20, antes de cap21
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<hr class="sep"/>

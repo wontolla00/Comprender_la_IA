@@ -1,0 +1,66 @@
+<!-- CUÁNTO TIEMPO -->
+<h2 id="modo-consulta">Modo consulta: si llegas con un problema concreto</h2>
+<p>Las dos entradas siguientes sirven al lector que no viene a leer en orden, sino a resolver algo hoy. La primera entra por <em>lo que estás construyendo</em>; la segunda, por <em>lo que necesitas hacer ahora mismo</em>.</p>
+<div class="callout" id="rutas-proyecto" style="border-left-color:#0891b2;">
+<strong>🧭 Rutas por proyecto — si sabes qué estás construyendo</strong>
+<p style="margin-top:6px;font-size:.88rem;">Las cuatro tarjetas de la portada son rutas por <em>perfil</em>. Pero la unidad real de trabajo no es el rol, es el proyecto: un ingeniero que monta un RAG y otro que audita un sistema heredado necesitan capítulos distintos. Entra por lo que tengas delante:</p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 24px;">
+<table style="width:100%;border-collapse:collapse;font-size:.86rem;">
+<thead>
+<tr><th style="padding:9px 12px;text-align:left;background:var(--accent-light,#eff6ff);white-space:nowrap;" scope="col">Estoy…</th><th style="padding:9px 12px;text-align:left;background:var(--accent-light,#eff6ff);" scope="col">Recorrido</th><th style="padding:9px 12px;text-align:left;background:var(--accent-light,#eff6ff);" scope="col">Qué debes poder responder al final</th></tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+  <td style="padding:9px 12px;font-weight:700;">Construyendo un RAG desde cero</td>
+  <td style="padding:9px 12px;"><a href="#cap1">1</a> → <a href="#cap2">2</a> → <a href="#cap6">6</a> → <a href="#cap7">7</a> → <a href="#cap13">13</a> → <a href="#cap15">15</a> → <a href="#apendice-costes">Apéndice A</a></td>
+  <td style="padding:9px 12px;">Qué estrategia de chunking elegiste y por qué; cuál es tu <em>golden dataset</em>; qué coste mensual tiene el sistema a volumen previsto.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+  <td style="padding:9px 12px;font-weight:700;">Arreglando un RAG que responde mal</td>
+  <td style="padding:9px 12px;"><a href="#cap7">7</a> → <a href="#cap6">6.1–6.5</a> → <a href="#cap13">13.3–13.8</a> → <a href="#cap8">8.0b</a></td>
+  <td style="padding:9px 12px;">Si el fallo está en el <em>retrieval</em> o en la generación, con la métrica que lo demuestra — no con una impresión.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+  <td style="padding:9px 12px;font-weight:700;">Evaluando si necesito agentes</td>
+  <td style="padding:9px 12px;"><a href="#cap9">9.9</a> (la escalera) → <a href="#cap10">10.1–10.3</a> → <a href="#cap12">12</a> → <a href="#cap10">10.8</a></td>
+  <td style="padding:9px 12px;">Qué escalón de la escalera resuelve tu problema, y cuántos agentes puedes encadenar antes de que la fiabilidad caiga por debajo de tu umbral.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+  <td style="padding:9px 12px;font-weight:700;">Auditando un sistema de terceros</td>
+  <td style="padding:9px 12px;"><a href="#cap11">11</a> → <a href="#cap14">14.1–14.2b</a> → <a href="#cap4">4.2</a> → <a href="#cap16">16.2–16.3</a> → <a href="#cap13">13.14</a></td>
+  <td style="padding:9px 12px;">Qué nivel de criticidad tiene, si la supervisión humana deja huella verificable, y qué campos de log faltan para sostenerlo ante el AI&nbsp;Act.</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+  <td style="padding:9px 12px;font-weight:700;">Llevando a producción algo que ya funciona en piloto</td>
+  <td style="padding:9px 12px;"><a href="#cap11">11</a> → <a href="#cap12">12</a> → <a href="#cap13">13</a> → <a href="#cap15">15</a> → <a href="#cap21">21</a></td>
+  <td style="padding:9px 12px;">Dónde está el <em>circuit breaker</em>, qué dispara el escalado a humano, y cuál es tu ASR medida frente a los ataques del Cap.&nbsp;21.</td>
+</tr>
+<tr>
+  <td style="padding:9px 12px;font-weight:700;">Decidiendo si el proyecto es viable</td>
+  <td style="padding:9px 12px;"><a href="#cap9">9.9</a> → <a href="#cap1">1.7</a> → <a href="#cap11">11.1–11.2</a> → <a href="#apendice-costes">Apéndice A</a></td>
+  <td style="padding:9px 12px;">Si la IA generativa es la herramienta correcta, qué arquitectura, qué nivel de criticidad y qué coste — <em>en ese orden</em>. Si falla la primera pregunta, las otras tres sobran.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Si necesitas hacer esto ahora mismo…</h3>
+<p>Índice por tarea. Para el lector que llega con un problema concreto, no a leer en orden.</p>
+<div style="overflow-x:auto">
+<table class="task-nav-table">
+<thead><tr><th scope="col">Necesito…</th><th scope="col">Ve a</th></tr></thead>
+<tbody>
+<tr><td>Diagnosticar por qué mi RAG falla en producción</td><td><a href="#cap7">Cap. 7 — Diagnóstico y optimización RAG</a> (incluye asistente interactivo)</td></tr>
+<tr><td>Calcular cuánto cuesta mi sistema RAG al mes</td><td><a href="#cap15">Cap. 15 — MLOps</a> (calculadora de TCO interactiva)</td></tr>
+<tr><td>Decidir si necesito uno, varios o ningún agente</td><td><a href="#cap10">Cap. 10 — Agentes IA</a></td></tr>
+<tr><td>Saber si mi sistema es "crítico" antes de diseñarlo</td><td><a href="#cap11">Cap. 11 — Sistemas críticos: clasificar antes de diseñar</a></td></tr>
+<tr><td>Elegir entre búsqueda densa, híbrida o con reranking</td><td><a href="#cap6">Cap. 6 — Búsqueda vectorial avanzada</a></td></tr>
+<tr><td>Entender por qué mis prompts dejaron de funcionar bien</td><td><a href="#cap8">Cap. 8 — Prompt engineering</a></td></tr>
+<tr><td>Montar un golden dataset y validación continua</td><td><a href="#cap13">Cap. 13 — Validación y QA en producción</a></td></tr>
+<tr><td>Justificar ante compliance el diseño de mi sistema</td><td><a href="#s161">AI Act en la práctica (material volátil, §16.1–16.7)</a>, <a href="#cap12">Cap. 12 — Arquitectura híbrida</a></td></tr>
+<tr><td>Preparar una entrevista o transición de rol hacia IA</td><td><a href="#cap18">Cap. 18 — La transición: plan de 6 meses</a>, <a href="#cap19">Cap. 19 — Cómo demostrar competencia real</a></td></tr>
+<tr><td>Consultar qué mecanismo de atención usa un modelo concreto</td><td><a href="#s52b">Sección 5.2b — Taxonomía completa de mecanismos de atención</a></td></tr>
+<tr><td>Traducir un término de este manual a vocabulario estándar del sector</td><td><a href="#glosario">Glosario extendido</a> — tabla de equivalencias</td></tr>
+</tbody>
+</table>
+</div>

@@ -1,0 +1,103 @@
+
+<div style="padding:1rem 0 .5rem;font-family:system-ui,sans-serif">
+<div style="margin-bottom:14px">
+<div style="display:flex;gap:7px;margin-bottom:6px">
+<span class="ag-pill" style="background:#dbeafe;color:#1e40af">Módulo 3</span>
+<span class="ag-pill" style="background:#ede9fe;color:#5b21b6">Cap. 10</span>
+</div>
+<div style="font-size:19px;font-weight:700;color:#111827;line-height:1.2;margin-bottom:4px">IA agéntica — visión interactiva</div>
+<div style="font-size:12px;color:#6b7280;line-height:1.6">Ajusta los parámetros para explorar cómo cambia la fiabilidad del sistema. Haz clic en las capas del sándwich para más detalle.</div>
+</div>
+<div class="ag-g2" style="margin-bottom:2px">
+<div>
+<div class="ag-sec">LLM vs agente</div>
+<div class="ag-g2" style="gap:8px">
+<div class="ag-card">
+<div style="font-size:11px;font-weight:600;margin-bottom:7px;color:#6b7280">LLM / RAG</div>
+<div style="font-size:11px;color:#374151;line-height:1.9">
+<span style="color:#16a34a">✓</span> Recibe pregunta<br/>
+<span style="color:#16a34a">✓</span> Recupera contexto<br/>
+<span style="color:#16a34a">✓</span> Responde en texto<br/>
+<span style="opacity:.35;color:#dc2626">✗</span> <span style="opacity:.35">No actúa</span>
+</div>
+<div style="margin-top:7px"><span class="ag-pill" style="background:#dcfce7;color:#166534">Bajo riesgo</span></div>
+</div>
+<div class="ag-card" style="border-color:#fde68a">
+<div style="font-size:11px;font-weight:600;margin-bottom:7px;color:#d97706">Agente</div>
+<div style="font-size:11px;color:#374151;line-height:1.9">
+<span style="color:#2563eb">›</span> <strong>Planifica</strong><br/>
+<span style="color:#2563eb">›</span> <strong>Usa herramientas</strong><br/>
+<span style="color:#d97706">›</span> <strong>Actúa</strong> en el mundo<br/>
+<span style="color:#2563eb">›</span> <strong>Itera</strong> el plan
+          </div>
+<div style="margin-top:7px"><span class="ag-pill" style="background:#fef3c7;color:#92400e">Acciones irreversibles</span></div>
+</div>
+</div>
+</div>
+<div>
+<div class="ag-sec">¿Necesitas un agente?</div>
+<div class="ag-card" style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:7px;padding:5px 9px;background:#f0fdf4;border-radius:6px;font-size:11px"><span style="color:#16a34a;font-size:13px;flex-shrink:0">✓</span><div><strong>¿Un único LLM call resuelve el problema?</strong><br/><span style="color:#6b7280">→ diseña el prompt</span></div></div>
+<div style="display:flex;align-items:center;gap:7px;padding:5px 9px;background:#f0fdf4;border-radius:6px;font-size:11px"><span style="color:#16a34a;font-size:13px;flex-shrink:0">✓</span><div><strong>¿Un pipeline RAG lo resuelve?</strong><br/><span style="color:#6b7280">→ construye el pipeline</span></div></div>
+<div style="display:flex;align-items:center;gap:7px;padding:5px 9px;background:#eff6ff;border-radius:6px;font-size:11px"><span style="color:#2563eb;font-weight:700;flex-shrink:0">!</span><div><strong>¿Pasos con decisiones intermedias?</strong><br/><span style="color:#6b7280">→ agente simple (1 LLM + tools)</span></div></div>
+<div style="display:flex;align-items:center;gap:7px;padding:5px 9px;background:#fef2f2;border-radius:6px;font-size:11px"><span style="color:#dc2626;font-weight:700;flex-shrink:0">⚠</span><div><strong>¿Coordinación entre especialistas?</strong><br/><span style="color:#6b7280">→ multi-agente, con mucha precaución</span></div></div>
+</div>
+</div>
+</div>
+<div class="ag-sec">Entropía acumulada — <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">arrastra para ajustar la fiabilidad individual</span></div>
+<div class="ag-card" style="margin-bottom:8px;border-left:3px solid #ef4444;border-radius:0 10px 10px 0">
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+<label style="font-size:12px;color:#6b7280;white-space:nowrap">Fiabilidad / agente</label>
+<input id="ag-slider" max="99" min="50" step="1" style="flex:1;cursor:pointer" type="range" value="95"/>
+<span id="ag-rval" style="font-size:16px;font-weight:700;min-width:38px;text-align:right;color:#111827">95%</span>
+</div>
+<div id="ag-bars"></div>
+<div id="ag-formula" style="margin-top:7px;padding:6px 10px;background:#fef9c3;border-radius:7px;font-size:11px;color:#854d0e;line-height:1.5"></div>
+<div style="margin-top:5px;font-size:10px;color:#9ca3af;line-height:1.5">Modelo simplificado — asume errores independientes. Los errores reales se correlacionan y la degradación puede ser peor.</div>
+</div>
+<div class="ag-g2">
+<div>
+<div class="ag-sec">Agente simple — flujo</div>
+<div class="ag-card">
+<div class="ag-arow">
+<div class="ag-abox" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8"><div style="font-size:14px;margin-bottom:1px">💬</div>Tarea</div>
+<div class="ag-conn">→</div>
+<div class="ag-abox"><div style="font-size:14px;margin-bottom:1px">🤖</div>LLM decide</div>
+<div class="ag-conn">→</div>
+<div class="ag-abox" style="background:#fffbeb;border-color:#fde68a;color:#92400e"><div style="font-size:14px;margin-bottom:1px">🔧</div>Tool</div>
+<div class="ag-conn">→</div>
+<div class="ag-abox"><div style="font-size:14px;margin-bottom:1px">🤖</div>LLM evalúa</div>
+<div class="ag-conn">→</div>
+<div class="ag-abox" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534"><div style="font-size:14px;margin-bottom:1px">✅</div>Output</div>
+</div>
+<div class="ag-g4">
+<div class="ag-sm"><div style="font-size:10px;font-weight:600;margin-bottom:2px">Allowlist</div><div style="font-size:10px;color:#6b7280">URLs del modelo → filtro siempre</div></div>
+<div class="ag-sm"><div style="font-size:10px;font-weight:600;margin-bottom:2px">Pydantic</div><div style="font-size:10px;color:#6b7280">Output LLM = no confiable</div></div>
+<div class="ag-sm"><div style="font-size:10px;font-weight:600;margin-bottom:2px">Sandbox</div><div style="font-size:10px;color:#6b7280">Contenedores efímeros</div></div>
+<div class="ag-sm" style="border-color:#fca5a5"><div style="font-size:10px;font-weight:600;margin-bottom:2px;color:#dc2626">HITL</div><div style="font-size:10px;color:#6b7280">Irreversibles → humano</div></div>
+</div>
+</div>
+</div>
+<div>
+<div class="ag-sec">Patrón sándwich — <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af">clic para expandir</span></div>
+<div class="ag-card">
+<div class="ag-layer" onclick="agToggle('ag-l1')">
+<div class="ag-lb" style="background:#dbeafe;color:#1e40af">LLM</div>
+<div class="ag-lbody"><strong>Capa 1 · Extractor</strong><p>Lenguaje natural → estructura. Nunca decide. Validación Pydantic.</p><div class="ag-extra" id="ag-l1">Sin esta capa el sistema no puede entender lenguaje natural. El LLM actúa como interfaz de lenguaje — no como decisor.</div></div>
+</div>
+<div class="ag-layer" onclick="agToggle('ag-l2')">
+<div class="ag-lb" style="background:#dcfce7;color:#166534">COD</div>
+<div class="ag-lbody" style="border-color:#bbf7d0"><strong>Capa 2 · Decisor determinista</strong><p>Código Python puro. <code style="font-size:10px;font-family:monospace">ratio &gt; 0.45 → RECHAZADO</code>. Auditable.</p><div class="ag-extra" id="ag-l2">Capa crítica: un auditor puede leer el código y reproducir exactamente cualquier decisión pasada. El LLM nunca llega aquí.</div></div>
+</div>
+<div class="ag-layer" onclick="agToggle('ag-l3')">
+<div class="ag-lb" style="background:#dbeafe;color:#1e40af">LLM</div>
+<div class="ag-lbody"><strong>Capa 3 · Comunicador</strong><p>Redacta la respuesta. Decisión consumada — no puede alterarla.</p><div class="ag-extra" id="ag-l3">El LLM recibe: decisión = RECHAZADO, motivo = ratio 48% &gt; 45%. Solo puede comunicarlo con empatía. No puede invertir la decisión.</div></div>
+</div>
+<div class="ag-note" style="background:#fef2f2;color:#991b1b"><strong>Anti-patrón:</strong> si el LLM decide con razonamientos cualitativos, viola el AI Act para scoring crediticio y sus decisiones no son auditables.</div>
+</div>
+</div>
+</div>
+<div style="margin-top:14px;padding:12px 16px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:7px;font-size:.82rem;color:#78350f;line-height:1.6">
+    ⚠️ <strong>Aviso de simplificación:</strong> <strong>"Entropía acumulada"</strong> es terminología propia del manual (★ concepto del autor, Cap. 10.3), equivalente a <em>error propagation</em> en literatura técnica. La fórmula <strong>P = r<sup>N</sup></strong> es una <u>intuición pedagógica para visualizar el efecto multiplicativo</u>, no un modelo empírico validado — no la uses como fórmula de cálculo de fiabilidad real.
+  </div>
+</div>

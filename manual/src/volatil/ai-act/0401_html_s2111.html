@@ -1,0 +1,32 @@
+<h2 id="s2111" data-vida="volatil">21.11 AI Act, RGPD y CNIL: qué obligación es de quién <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
+<div class="callout-normativo">
+<strong>⚠️ Qué corrige esta sección respecto a ediciones anteriores</strong><br/>
+    La versión previa de esta tabla mezclaba obligaciones de proveedores de modelos de propósito general con las de quien despliega un sistema, atribuía a casi todo la sanción de 35 M€ / 7% (reservada a prácticas prohibidas) y presentaba como legales plazos que son criterios de diseño. Esta versión separa quién está obligado a qué. Para el calendario tras el Digital Omnibus, ver <a href="#s45">§4.5</a>; para el detalle, <a href="#cap16">Cap. 16</a>. No es asesoramiento jurídico.
+  </div>
+<table>
+<thead><tr><th scope="col">Obligación</th><th scope="col">Quién</th><th scope="col">Base legal</th><th scope="col">Aplica desde</th><th scope="col">Sanción máxima</th></tr></thead>
+<tbody>
+<tr><td>Documentación técnica del modelo</td><td>Proveedor de modelo de propósito general (GPAI)</td><td>Art. 53 AI Act</td><td>02/08/2025</td><td>15 M€ o 3% (Art. 101)</td></tr>
+<tr><td>Evaluación de riesgos sistémicos, incluido testing adversarial documentado</td><td>Proveedor de GPAI con riesgo sistémico</td><td>Art. 55 AI Act</td><td>02/08/2025</td><td>15 M€ o 3% (Art. 101)</td></tr>
+<tr><td>Registro interno de actividades de tratamiento y, si hay alto riesgo para las personas, evaluación de impacto (AIPD). <em>No existe registro ante la CNIL desde 2018.</em></td><td>Responsable del tratamiento (incluye RAG con datos personales)</td><td>Arts. 30 y 35 RGPD</td><td>Siempre</td><td>10 M€ o 2% (Art. 83.4 RGPD)</td></tr>
+<tr><td>Informar de forma clara de que se interactúa con una IA</td><td>Proveedor / deployer</td><td>Art. 50 AI Act</td><td>02/08/2026</td><td>15 M€ o 3%</td></tr>
+<tr><td>Notificar una violación de datos personales a la CNIL (p. ej. fuga por inyección)</td><td>Responsable del tratamiento</td><td>Art. 33 RGPD</td><td>Siempre · en 72 h</td><td>10 M€ o 2%</td></tr>
+<tr><td>Notificar un incidente grave a la autoridad de vigilancia del mercado</td><td>Proveedor de sistema de alto riesgo (el deployer informa al proveedor)</td><td>Art. 73 AI Act</td><td>Con las obligaciones de alto riesgo (§4.5) · sin demora y como máximo en 15 días (plazos más cortos en casos graves)</td><td>15 M€ o 3%</td></tr>
+<tr><td>Supervisión humana efectiva, con capacidad de interrumpir el sistema</td><td>Proveedor (diseño) y deployer (uso)</td><td>Arts. 14 y 26 AI Act</td><td>Con las obligaciones de alto riesgo (§4.5)</td><td>15 M€ o 3%</td></tr>
+<tr><td>Conservar los logs generados automáticamente al menos 6 meses</td><td>Deployer de sistema de alto riesgo</td><td>Art. 26.6 AI Act (la CNIL recomienda 6 meses–1 año para registros de seguridad)</td><td>Con las obligaciones de alto riesgo (§4.5)</td><td>15 M€ o 3%</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>☑ Checklist CNIL — verificación rápida</strong>
+<div style="display:flex;flex-direction:column;gap:9px;margin-top:12px;font-size:.83rem;">
+<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"><input style="margin-top:3px;accent-color:#10b981;flex-shrink:0;" type="checkbox"/> ¿Figura el tratamiento en mi registro de actividades (Art. 30 RGPD) y he hecho la AIPD si el sistema procesa datos personales con riesgo alto (incluyendo nombres en RAG)?</label>
+<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"><input style="margin-top:3px;accent-color:#10b981;flex-shrink:0;" type="checkbox"/> ¿El usuario ve claramente que interactúa con IA — banner visible, no aviso en pie de página?</label>
+<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"><input style="margin-top:3px;accent-color:#10b981;flex-shrink:0;" type="checkbox"/> ¿Tengo logs de prompts y respuestas almacenados durante 6 meses mínimo?</label>
+<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"><input style="margin-top:3px;accent-color:#10b981;flex-shrink:0;" type="checkbox"/> ¿Tengo red teaming trimestral documentado con informe firmado? (Obligatorio como tal para proveedores de GPAI con riesgo sistémico, Art. 55; para el resto, es la mejor evidencia de diligencia.)</label>
+<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"><input style="margin-top:3px;accent-color:#10b981;flex-shrink:0;" type="checkbox"/> ¿Tengo protocolo de parada de emergencia probado (criticidad 3+)? El objetivo de &lt;2 minutos es un criterio de diseño de este manual, no un plazo legal.</label>
+<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;"><input style="margin-top:3px;accent-color:#10b981;flex-shrink:0;" type="checkbox"/> ¿Tengo protocolo para notificar a la CNIL en 72 h una violación de datos personales (Art. 33 RGPD) y, si el sistema es de alto riesgo, el circuito de incidentes graves del Art. 73?</label>
+</div>
+<p style="margin-top:12px;margin-bottom:0;font-size:.78rem;color:var(--muted);">AI Act y RGPD protegen bienes jurídicos distintos y un mismo incidente puede activar los dos regímenes; no asumas que responder ante uno te exime del otro.</p>
+</div>
+<div class="nota"><strong>🔎 Matiz (2026-10) · AIPD (RGPD) y evaluación de impacto en derechos fundamentales (AI Act)</strong>
+Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de datos personales. La evaluación de impacto en derechos fundamentales (art. 27 AI Act) cubre más derechos de la Carta (no discriminación, acceso a la justicia) y también a personas cuyos datos no se tratan, pero solo la deben hacer ciertos deployers de sistemas de alto riesgo, no todos. Cuando una de sus obligaciones ya se cumple con la AIPD, el art. 27(4) dice que la evaluación de derechos fundamentales <em>complementa</em> la AIPD: no la sustituye ni se funde automáticamente con ella. Además, el art. 26(9) obliga al deployer a usar la información que le da el proveedor (art. 13) para cumplir su AIPD. Los plazos del art. 27 siguen el calendario del Anexo III tras el Digital Omnibus. Contrastado en octubre de 2026 con el texto del Reglamento y con fuentes secundarias; <em>no sustituye la revisión jurídica pendiente de §16.2–16.4</em>.</div>

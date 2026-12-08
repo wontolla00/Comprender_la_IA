@@ -1,0 +1,45 @@
+<h2 id="s138">13.8 Detección de alucinaciones sin ground truth: clustering de consistencia</h2>
+<p>El golden dataset detecta errores conocidos: preguntas para las que tienes la respuesta correcta. Pero el sistema puede alucinar sobre preguntas que no están en el golden dataset — y esas alucinaciones son invisibles hasta que un usuario las detecta. El clustering de consistencia es un segundo mecanismo de detección que opera sobre tráfico real, sin ground truth, usando el propio comportamiento histórico del sistema como referencia.</p>
+<h3>La intuición: el sistema debe ser consistente con sí mismo</h3>
+<p>Si el sistema ha respondido 20 veces a preguntas sobre "el plazo de respuesta del RGPD", las respuestas deberían ser semánticamente similares. Una respuesta que dice algo radicalmente diferente — aunque sea internamente coherente — es una señal de alucinación. No necesitas la respuesta correcta para detectarla: te basta con detectar que es inconsistente con lo que el sistema habitualmente responde sobre ese tema.</p>
+<div class="pipeline">
+<div class="pipe-step"><span class="pi">📝</span><div class="pl">Logs de producción</div><div class="ps">Respuestas reales</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🏷️</span><div class="pl">Extraer sujeto</div><div class="ps">Tema de cada respuesta</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">🔗</span><div class="pl">Agrupar por sujeto</div><div class="ps">Clústers temáticos</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">📐</span><div class="pl">Detectar outliers</div><div class="ps">Distancia al centroide</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step"><span class="pi">⚖️</span><div class="pl">Verificar con NLI</div><div class="ps">¿Contradicción factual?</div></div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step hi"><span class="pi">🚨</span><div class="pl">Alerta</div><div class="ps">Posible alucinación</div></div>
+</div>
+<h3>El pipeline en dos pasos: coseno → NLI<span class="version-badge">2025-11</span></h3>
+<p>El sistema usa dos filtros en cascada para reducir falsos positivos:</p>
+<p><strong>Paso 1 — detección semántica (coseno):</strong> se calcula el embedding de cada respuesta dentro de un clúster y se mide su distancia al centroide del grupo. Una respuesta con distancia significativamente mayor que la media del clúster es un outlier. El umbral se calcula dinámicamente con el método IQR (rango intercuartil), no con un valor fijo.</p>
+<p><strong>Paso 2 — verificación factual (NLI):</strong> solo para los outliers detectados en el paso 1, se aplica un modelo de <span class="gt">NLI<span class="tt">Natural Language Inference: clasifica la relación entre dos textos en entailment (la premisa implica la hipótesis), contradiction, o neutral. Detecta contradicciones factuales que la similitud coseno no puede ver.</span></span> (inferencia de lenguaje natural) liviano — <code>cross-encoder/nli-deberta-v3-xsmall</code>, 70MB, sin GPU — para comprobar si la respuesta outlier contradice factualmente a las respuestas representativas del clúster. Este segundo filtro detecta casos que el coseno no puede resolver: "Lyon es la capital de Francia" tiene alta similitud coseno con "Paris es la capital de Francia" (ambas son ciudades francesas), pero NLI detecta la contradicción factual.</p>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Lo que detecta el clustering</h4>
+<ul>
+<li>Respuestas semánticamente alejadas del comportamiento habitual sobre un tema</li>
+<li>Contradicciones factuales confirmadas por NLI (alucinaciones de tipo "Lyon es la capital")</li>
+<li>Degradación gradual de consistencia en un clúster a lo largo del tiempo</li>
+<li>Errores no anticipados, fuera del golden dataset</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Lo que NO detecta el clustering</h4>
+<ul>
+<li>Alucinaciones consistentes: si el sistema alucina siempre de la misma forma, el clúster es homogéneo y el outlier no aparece</li>
+<li>Errores en preguntas sobre temas con pocas respuestas (clústers de tamaño 1-2 no son analizables)</li>
+<li>Si la respuesta correcta y la incorrecta son semánticamente similares</li>
+<li>La evaluación confabulada de extremo a extremo: si el evaluador (humano o modelo) inventa el objeto que dice estar evaluando con coherencia interna, no hay outlier que detectar — el clúster confabulado es homogéneo. El único detector es el anclaje contra la fuente (ver <a href="#s1314">13.14</a>)</li>
+</ul>
+</div>
+</div>
+<div class="callout">
+<strong>💡 La relación con el golden dataset: capas complementarias</strong>
+    El golden dataset detecta errores conocidos de forma reproducible. El clustering detecta inconsistencias desconocidas en producción. No son alternativas: son capas. El clustering en producción te indica qué preguntas y temas deberías añadir a tu golden dataset para la siguiente iteración de evaluación offline.
+  </div>

@@ -1,0 +1,106 @@
+<h2 id="s68">6.8 LightRAG: GraphRAG ligero para entornos locales y privados</h2>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. LightRAG supera a RAG vectorial estándar en comprehensiveness (+35%), diversity (+37%) y empowerment (+35%) según benchmarks publicados.
+  </div>
+<h3 id="s681">6.8.1 GraphRAG estándar vs. LightRAG: diferencias arquitectónicas</h3>
+<!-- WIDGET: Comparación GraphRAG vs LightRAG -->
+<div id="w-gvsl" style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+<div style="background:var(--card-bg);padding:20px;">
+<div style="font-weight:700;color:#7c3aed;font-size:.9rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+<span style="background:#7c3aed;color:white;border-radius:6px;padding:3px 8px;font-size:.72rem;">Microsoft</span>
+          GraphRAG estándar
+        </div>
+<div style="font-size:.78rem;color:var(--text);line-height:1.7;">
+<div style="margin-bottom:8px;"><strong>Indexación:</strong></div>
+<ul style="padding-left:16px;color:var(--muted);margin-bottom:12px;">
+<li>1 LLM call por chunk (extracción)</li>
+<li>Multiple calls para community detection</li>
+<li>Community summarization (1 call/comunidad)</li>
+<li>Total: <span style="color:#dc2626;font-weight:700;">100-500+ LLM calls</span> por documento de 100 pág.</li>
+</ul>
+<div style="margin-bottom:8px;"><strong>Query:</strong></div>
+<ul style="padding-left:16px;color:var(--muted);margin-bottom:12px;">
+<li>Local search: 1-5 calls</li>
+<li>Global search: <span style="color:#dc2626;font-weight:700;">10-50 calls</span> (map-reduce sobre comunidades)</li>
+</ul>
+<div style="margin-bottom:8px;"><strong>Modelo mínimo recomendado:</strong></div>
+<div style="padding:8px 12px;background:var(--red-light);border-radius:6px;font-size:.75rem;">GPT-4o o equivalente cloud. Con modelos &lt;32B, extracción de entidades poco fiable.</div>
+</div>
+</div>
+<div style="background:var(--card-bg);padding:20px;">
+<div style="font-weight:700;color:#0891b2;font-size:.9rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+<span style="background:#0891b2;color:white;border-radius:6px;padding:3px 8px;font-size:.72rem;">HKUDS</span>
+          LightRAG
+        </div>
+<div style="font-size:.78rem;color:var(--text);line-height:1.7;">
+<div style="margin-bottom:8px;"><strong>Indexación:</strong></div>
+<ul style="padding-left:16px;color:var(--muted);margin-bottom:12px;">
+<li>1 LLM call por chunk (extracción)</li>
+<li>Deduplicación y co-referencia integradas</li>
+<li>Sin community summarization separada</li>
+<li>Total: <span style="color:#16a34a;font-weight:700;">30-150 LLM calls</span> por documento de 100 pág.</li>
+</ul>
+<div style="margin-bottom:8px;"><strong>Query:</strong></div>
+<ul style="padding-left:16px;color:var(--muted);margin-bottom:12px;">
+<li>Local: 1-3 calls</li>
+<li>Global: <span style="color:#ca8a04;font-weight:700;">3-8 calls</span> (community summaries pre-calculados)</li>
+<li>Hybrid / Mix: combina vector + grafo</li>
+</ul>
+<div style="margin-bottom:8px;"><strong>Modelo mínimo viable:</strong></div>
+<div style="padding:8px 12px;background:var(--teal-light);border-radius:6px;font-size:.75rem;">Qwen2.5:14B o Llama3.1:8B en local (calidad reducida). Recomendado ≥32B para extracción completa.</div>
+</div>
+</div>
+</div>
+</div>
+<h3 id="s682">6.8.2 Los cinco modos de query de LightRAG</h3>
+<p>LightRAG introduce cinco modos de retrieval, cada uno optimizado para un tipo diferente de pregunta. La elección del modo correcto es tan importante como la arquitectura del grafo:</p>
+<div style="margin:20px 0;overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:.82rem;font-family:system-ui,sans-serif;">
+<thead>
+<tr style="background:var(--accent);color:white;">
+<th style="padding:10px 14px;text-align:left;border-radius:8px 0 0 0;" scope="col">Modo</th>
+<th style="padding:10px 14px;text-align:left;" scope="col">Estrategia</th>
+<th style="padding:10px 14px;text-align:left;" scope="col">Tipo de pregunta ideal</th>
+<th style="padding:10px 14px;text-align:left;border-radius:0 8px 0 0;" scope="col">Coste</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;"><code style="background:var(--accent-light);color:var(--accent);padding:2px 6px;border-radius:4px;">naive</code></td>
+<td style="padding:10px 14px;color:var(--muted);">Búsqueda vectorial simple sobre chunks</td>
+<td style="padding:10px 14px;">Preguntas puntuales, hechos específicos</td>
+<td style="padding:10px 14px;color:#16a34a;">Muy bajo</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;"><code style="background:var(--teal-light);color:var(--teal);padding:2px 6px;border-radius:4px;">local</code></td>
+<td style="padding:10px 14px;color:var(--muted);">Grafo de vecinos de entidades mencionadas en la query</td>
+<td style="padding:10px 14px;">Preguntas sobre entidades concretas y sus relaciones directas</td>
+<td style="padding:10px 14px;color:#16a34a;">Bajo</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;"><code style="background:var(--purple-light);color:var(--purple);padding:2px 6px;border-radius:4px;">global</code></td>
+<td style="padding:10px 14px;color:var(--muted);">Community summaries — vista de pájaro del corpus</td>
+<td style="padding:10px 14px;">¿Cuáles son los temas dominantes? ¿Cuál es el argumento central?</td>
+<td style="padding:10px 14px;color:#ca8a04;">Medio</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border);">
+<td style="padding:10px 14px;"><code style="background:var(--orange-light);color:var(--orange);padding:2px 6px;border-radius:4px;">hybrid</code></td>
+<td style="padding:10px 14px;color:var(--muted);">Combina local + global</td>
+<td style="padding:10px 14px;">Preguntas complejas que mezclan entidades específicas y temas generales</td>
+<td style="padding:10px 14px;color:#ca8a04;">Medio-alto</td>
+</tr>
+<tr>
+<td style="padding:10px 14px;"><code style="background:var(--green-light);color:var(--green);padding:2px 6px;border-radius:4px;">mix</code></td>
+<td style="padding:10px 14px;color:var(--muted);">Grafo + vectores + reranking</td>
+<td style="padding:10px 14px;">Modo por defecto recomendado en producción (si hay modelo de reranking)</td>
+<td style="padding:10px 14px;color:#dc2626;">Alto</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="padding:16px 20px;background:var(--yellow-light);border:1px solid var(--yellow);border-radius:10px;margin:20px 0;font-size:.85rem;">
+<strong>⚠️ Nota de producción:</strong> LightRAG recomienda un LLM de <strong>mínimo 32B parámetros</strong> con ventana de contexto de 32K para extracción de calidad durante la indexación. Con modelos &lt;14B, la extracción de entidades es incompleta y el grafo resultante tiene baja cobertura. → Ver sección <a href="#s610">6.10</a> para guía detallada de viabilidad por tamaño de modelo.
+  </div>
+<hr class="sep"/>

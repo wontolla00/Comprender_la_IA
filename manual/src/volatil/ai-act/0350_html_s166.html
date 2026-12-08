@@ -1,0 +1,60 @@
+<h2 id="s166" data-vida="volatil">16.6 El ecosistema regulatorio global: más allá del AI Act <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
+<p>El AI Act es la regulación más completa en vigor, pero no opera en vacío. Si tu organización tiene operaciones internacionales o trabaja con clientes fuera de la UE, estos marcos complementarios son relevantes:</p>
+<table>
+<thead><tr><th scope="col">Marco</th><th scope="col">Jurisdicción</th><th scope="col">Naturaleza</th><th scope="col">Qué exige en la práctica</th><th scope="col">Relevancia para tu stack</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>AI Act</strong> (UE 2024/1689)</td>
+<td>Unión Europea</td>
+<td>Vinculante · Extraterritorial</td>
+<td>Clasificación por riesgo, documentación técnica, HITL, registro en BD UE, prohibiciones absolutas</td>
+<td>Obligatorio si eres proveedor o deployer de un sistema de IA en la UE, o si el resultado del sistema se usa en la UE aunque estés fuera (art. 2). El RGPD es otro régimen, con su propio alcance</td>
+</tr>
+<tr>
+<td><strong>NIST AI RMF 1.0</strong> (2023)</td>
+<td>Estados Unidos</td>
+<td>Voluntario (pero referencia de facto)</td>
+<td>Marco de gestión de riesgos en cuatro funciones: GOVERN, MAP, MEASURE, MANAGE. Adoptado por empresas del Fortune 500 y exigido en contratos federales.</td>
+<td>Relevante si tienes clientes en EEUU o aspiras a contratos con el sector público americano</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 42001</strong> (2023)</td>
+<td>Internacional</td>
+<td>Certificable · Voluntario</td>
+<td>Sistema de gestión de IA: políticas, objetivos, procesos, mejora continua. Estructura similar a ISO 27001 (seguridad de la información). La certificación es reconocida en contratos B2B como señal de madurez.</td>
+<td>Diferenciador competitivo en sectores B2B y licitaciones públicas internacionales</td>
+</tr>
+<tr>
+<td><strong>UK AI Safety Framework</strong></td>
+<td>Reino Unido</td>
+<td>No vinculante (por ahora)</td>
+<td>Evaluaciones de seguridad para modelos de frontera, coordinadas por el AI Safety Institute (AISI). Puede volverse vinculante en 2026-2027. <span style="display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:2px 8px;font-size:.72rem;font-weight:700;font-family:system-ui,sans-serif;vertical-align:middle;" title="Previsión del autor — no es un hecho consolidado">★ previsión</span> <span class="norm-vigencia" title="Previsión del autor — no es un hecho consolidado">★ previsión</span></td>
+<td>Vigilar si tienes operaciones en el Reino Unido post-Brexit</td>
+</tr>
+<tr>
+<td><strong>Executive Order on AI</strong> (EEUU, 2023)</td>
+<td>Estados Unidos</td>
+<td>Parcialmente vinculante (sector federal)</td>
+<td>Notificación obligatoria a la Casa Blanca para modelos de doble uso entrenados con más de 10²⁶ FLOP. Red teaming obligatorio para modelos del gobierno federal.</td>
+<td>Relevante para proveedores de modelos base; menos para deployers</td>
+</tr>
+<tr>
+<td><strong>GDPR / Protección de datos</strong></td>
+<td>UE (y adaptaciones nacionales)</td>
+<td>Vinculante · Ya en vigor</td>
+<td>Intersección directa con el AI Act: datos de entrenamiento, datos personales en prompts, derechos de los afectados por decisiones automatizadas (Art. 22 GDPR). No es opcional aunque no aplique el AI Act.</td>
+<td>Aplica a casi cualquier sistema que procese datos de usuarios europeos</td>
+</tr>
+<tr>
+<td><strong>Data Act</strong> (UE 2023/2854)</td>
+<td>Unión Europea</td>
+<td>Vinculante · Aplicable desde sept. 2025 (obligaciones de cambio de proveedor en fases hasta 2027)</td>
+<td>No regula el riesgo de la IA (eso es el AI Act): regula el acceso y portabilidad de los datos generados por productos conectados y servicios cloud, y obliga a eliminar progresivamente las tarifas de cambio de proveedor cloud</td>
+<td>Relevante si tu stack RAG depende de un proveedor cloud para vector store, almacenamiento o cómputo — afecta directamente a tu capacidad real de migrar de proveedor</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 La postura pragmática: diseña para el AI Act, el resto viene incluido</strong>
+    Si tu arquitectura cumple con el AI Act (trazabilidad, HITL, documentación técnica, gestión de riesgos), cubre en gran medida los requisitos del NIST AI RMF y de ISO/IEC 42001. Son marcos complementarios, no contradictorios. La inversión en cumplimiento del AI Act no se desperdicia si después buscas certificación ISO 42001 — es trabajo acumulado, no paralelo.
+  </div>

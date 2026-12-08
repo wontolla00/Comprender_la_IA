@@ -1,0 +1,1775 @@
+{
+ "nota": "Minutos declarados por el autor en las cabeceras de v189 (entrada); palabras de v189 por capítulo (excluye Checkpoint, Laboratorio y Entregable). El build calcula todo lo demás.",
+ "modulos": {
+  "1": [
+   "cap0",
+   "cap1",
+   "cap2",
+   "cap3",
+   "cap4"
+  ],
+  "2": [
+   "cap5",
+   "cap6",
+   "cap7",
+   "cap8",
+   "cap9",
+   "cap10"
+  ],
+  "3": [
+   "cap11",
+   "cap12",
+   "cap13",
+   "cap14",
+   "cap15",
+   "cap16"
+  ],
+  "4": [
+   "cap17",
+   "cap18",
+   "cap19"
+  ]
+ },
+ "capitulos": {
+  "cap0": {
+   "palabras_v189": 9104,
+   "min": 60
+  },
+  "cap1": {
+   "palabras_v189": 7236,
+   "min": 55
+  },
+  "cap2": {
+   "palabras_v189": 5223,
+   "min": 60
+  },
+  "cap3": {
+   "palabras_v189": 3313,
+   "min": 55
+  },
+  "cap4": {
+   "palabras_v189": 7236,
+   "min": 50
+  },
+  "cap5": {
+   "palabras_v189": 21074,
+   "min": 80
+  },
+  "cap6": {
+   "palabras_v189": 22000,
+   "min": 55
+  },
+  "cap7": {
+   "palabras_v189": 6331,
+   "min": 60
+  },
+  "cap8": {
+   "palabras_v189": 8908,
+   "min": 90
+  },
+  "cap9": {
+   "palabras_v189": 14378,
+   "min": 55
+  },
+  "cap10": {
+   "palabras_v189": 24412,
+   "min": 60
+  },
+  "cap11": {
+   "palabras_v189": 3985,
+   "min": 55
+  },
+  "cap12": {
+   "palabras_v189": 9694,
+   "min": 60
+  },
+  "cap13": {
+   "palabras_v189": 22745,
+   "min": 60
+  },
+  "cap14": {
+   "palabras_v189": 7193,
+   "min": 55
+  },
+  "cap15": {
+   "palabras_v189": 5137,
+   "min": 55
+  },
+  "cap16": {
+   "palabras_v189": 6115,
+   "min": 50
+  },
+  "cap17": {
+   "palabras_v189": 1975,
+   "min": 55
+  },
+  "cap18": {
+   "palabras_v189": 1526,
+   "min": 55
+  },
+  "cap19": {
+   "palabras_v189": 1558,
+   "min": 50
+  },
+  "cap20": {
+   "palabras_v189": 10396
+  },
+  "cap21": {
+   "palabras_v189": 7566
+  },
+  "cap22": {
+   "palabras_v189": 5353,
+   "min": 80
+  }
+ },
+ "fragmentos": {
+  "0012_html_como-funciona-un-llm-lo-que-necesitas-sa.html": [
+   "cap0",
+   0
+  ],
+  "0013_css01.css.html": [
+   "cap0",
+   0
+  ],
+  "0014_html_cabecera.html": [
+   "cap0",
+   0
+  ],
+  "0015_js00.js.html": [
+   "cap0",
+   0
+  ],
+  "0016_html_cabecera.html": [
+   "cap0",
+   0
+  ],
+  "0017_html_el-lenguaje-como-distribucion-estadistic.html": [
+   "cap0",
+   0
+  ],
+  "0018_css02.css.html": [
+   "cap0",
+   0
+  ],
+  "0019_html_cabecera.html": [
+   "cap0",
+   0
+  ],
+  "0023_html_temperatura-muestreo-y-no-determinismo.html": [
+   "cap0",
+   0
+  ],
+  "0024_html_alucinaciones-inevitables-y-contenibles.html": [
+   "cap0",
+   0
+  ],
+  "0025_css03.css.html": [
+   "cap0",
+   0
+  ],
+  "0026_html_cabecera.html": [
+   "cap0",
+   0
+  ],
+  "0027_html_nivel-teorico-son-inevitables-interactiv.html": [
+   "cap0",
+   0
+  ],
+  "0028_html_nivel-ingenieria-contencion-tabla-real-0.html": [
+   "cap0",
+   0
+  ],
+  "0029_html_nivel-operativo-gobernanza-se-gestionan-.html": [
+   "cap0",
+   0
+  ],
+  "0030_js02.js.html": [
+   "cap0",
+   0
+  ],
+  "0031_html_cabecera.html": [
+   "cap0",
+   0
+  ],
+  "0032_html_tu-pipeline-etl-pero-semantico.html": [
+   "cap1",
+   0
+  ],
+  "0033_html_s11.html": [
+   "cap1",
+   0
+  ],
+  "0034_html_s12.html": [
+   "cap1",
+   0
+  ],
+  "0035_css04.css.html": [
+   "cap1",
+   0
+  ],
+  "0036_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0037_js03.js.html": [
+   "cap1",
+   0
+  ],
+  "0038_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0039_html_s13.html": [
+   "cap1",
+   0
+  ],
+  "0040_js04.js.html": [
+   "cap1",
+   0
+  ],
+  "0041_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0042_css05.css.html": [
+   "cap1",
+   0
+  ],
+  "0043_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0044_html_pipeline-rag-interactivo.html": [
+   "cap1",
+   0
+  ],
+  "0045_js05.js.html": [
+   "cap1",
+   0
+  ],
+  "0046_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0047_html_s14.html": [
+   "cap1",
+   0
+  ],
+  "0048_js06.js.html": [
+   "cap1",
+   0
+  ],
+  "0049_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0050_html_s-puente-lora.html": [
+   "cap1",
+   1
+  ],
+  "0051_js07.js.html": [
+   "cap1",
+   1
+  ],
+  "0052_html_cabecera.html": [
+   "cap1",
+   1
+  ],
+  "0053_js08.js.html": [
+   "cap1",
+   1
+  ],
+  "0054_html_cabecera.html": [
+   "cap1",
+   1
+  ],
+  "0055_html_s17.html": [
+   "cap1",
+   0
+  ],
+  "0056_js09.js.html": [
+   "cap1",
+   0
+  ],
+  "0057_html_cabecera.html": [
+   "cap1",
+   0
+  ],
+  "0058_html_s18raft.html": [
+   "cap1",
+   0
+  ],
+  "0059_html_1-x-ejercicio-practico-pipeline-rag-mini.html": [
+   "cap1",
+   0
+  ],
+  "0060_html_de-esquemas-a-espacios-vectoriales.html": [
+   "cap2",
+   0
+  ],
+  "0061_html_s21.html": [
+   "cap2",
+   0
+  ],
+  "0062_html_s22.html": [
+   "cap2",
+   0
+  ],
+  "0063_html_s23.html": [
+   "cap2",
+   0
+  ],
+  "0064_html_s24.html": [
+   "cap2",
+   0
+  ],
+  "0065_html_s24b.html": [
+   "cap2",
+   0
+  ],
+  "0066_html_s24c.html": [
+   "cap2",
+   1
+  ],
+  "0067_html_s25.html": [
+   "cap2",
+   0
+  ],
+  "0068_html_s255.html": [
+   "cap2",
+   0
+  ],
+  "0069_html_s26.html": [
+   "cap2",
+   0
+  ],
+  "0070_html_s27.html": [
+   "cap2",
+   0
+  ],
+  "0071_html_de-la-calidad-del-dato-a-la-evaluacion-p.html": [
+   "cap3",
+   0
+  ],
+  "0072_html_s31.html": [
+   "cap3",
+   0
+  ],
+  "0073_html_s32.html": [
+   "cap3",
+   0
+  ],
+  "0074_html_s33.html": [
+   "cap3",
+   0
+  ],
+  "0075_html_s34.html": [
+   "cap3",
+   0
+  ],
+  "0076_css06.css.html": [
+   "cap3",
+   0
+  ],
+  "0077_html_cabecera.html": [
+   "cap3",
+   0
+  ],
+  "0078_js10.js.html": [
+   "cap3",
+   0
+  ],
+  "0079_html_cabecera.html": [
+   "cap3",
+   0
+  ],
+  "0080_html_s35.html": [
+   "cap3",
+   0
+  ],
+  "0081_html_s36.html": [
+   "cap3",
+   0
+  ],
+  "0082_html_s37.html": [
+   "cap3",
+   0
+  ],
+  "0083_html_de-la-trazabilidad-de-datos-a-la-trazabi.html": [
+   "cap4",
+   0
+  ],
+  "0084_html_s41.html": [
+   "cap4",
+   0
+  ],
+  "0085_html_s42.html": [
+   "cap4",
+   0
+  ],
+  "0086_html_s43.html": [
+   "cap4",
+   0
+  ],
+  "0087_html_s44.html": [
+   "cap4",
+   0
+  ],
+  "0088_html_s45.html": [
+   "cap4",
+   0
+  ],
+  "0089_html_s46.html": [
+   "cap4",
+   0
+  ],
+  "0090_css07.css.html": [
+   "cap4",
+   0
+  ],
+  "0091_html_cabecera.html": [
+   "cap4",
+   0
+  ],
+  "0092_js11.js.html": [
+   "cap4",
+   0
+  ],
+  "0093_html_cabecera.html": [
+   "cap4",
+   0
+  ],
+  "0094_html_s47.html": [
+   "cap4",
+   0
+  ],
+  "0095_html_s47b.html": [
+   "cap4",
+   0
+  ],
+  "0096_html_como-funciona-un-llm-por-dentro.html": [
+   "cap5",
+   0
+  ],
+  "0097_html_s50.html": [
+   "cap5",
+   0
+  ],
+  "0098_css08.css.html": [
+   "cap5",
+   0
+  ],
+  "0099_html_cabecera.html": [
+   "cap5",
+   0
+  ],
+  "0100_js12.js.html": [
+   "cap5",
+   0
+  ],
+  "0101_html_cabecera.html": [
+   "cap5",
+   0
+  ],
+  "0102_html_s51.html": [
+   "cap5",
+   0
+  ],
+  "0103_html_s52.html": [
+   "cap5",
+   0
+  ],
+  "0104_html_s52b.html": [
+   "cap5",
+   1
+  ],
+  "0105_html_s53.html": [
+   "cap5",
+   0
+  ],
+  "0106_html_cap54.html": [
+   "cap5",
+   0
+  ],
+  "0107_js13.js.html": [
+   "cap5",
+   0
+  ],
+  "0108_html_cabecera.html": [
+   "cap5",
+   0
+  ],
+  "0109_css09.css.html": [
+   "cap5",
+   0
+  ],
+  "0110_html_cabecera.html": [
+   "cap5",
+   0
+  ],
+  "0111_js14.js.html": [
+   "cap5",
+   0
+  ],
+  "0112_html_cabecera.html": [
+   "cap5",
+   0
+  ],
+  "0113_html_s55.html": [
+   "cap5",
+   0
+  ],
+  "0114_html_cap55b.html": [
+   "cap5",
+   1
+  ],
+  "0115_js15.js.html": [
+   "cap5",
+   1
+  ],
+  "0116_html_cabecera.html": [
+   "cap5",
+   1
+  ],
+  "0117_html_s55c.html": [
+   "cap5",
+   1
+  ],
+  "0118_js16.js.html": [
+   "cap5",
+   1
+  ],
+  "0119_html_cabecera.html": [
+   "cap5",
+   1
+  ],
+  "0120_html_s55d.html": [
+   "cap5",
+   1
+  ],
+  "0121_html_s55e.html": [
+   "cap5",
+   1
+  ],
+  "0122_html_s56.html": [
+   "cap5",
+   0
+  ],
+  "0123_html_s57.html": [
+   "cap5",
+   0
+  ],
+  "0124_html_s57b.html": [
+   "cap5",
+   0
+  ],
+  "0125_html_s57c.html": [
+   "cap5",
+   0
+  ],
+  "0126_html_s57d.html": [
+   "cap5",
+   0
+  ],
+  "0127_html_s57e.html": [
+   "cap5",
+   0
+  ],
+  "0128_html_s57f.html": [
+   "cap5",
+   0
+  ],
+  "0129_html_s57g.html": [
+   "cap5",
+   0
+  ],
+  "0130_html_busqueda-vectorial-avanzada.html": [
+   "cap6",
+   0
+  ],
+  "0131_html_s61.html": [
+   "cap6",
+   0
+  ],
+  "0132_html_s62.html": [
+   "cap6",
+   0
+  ],
+  "0133_js17.js.html": [
+   "cap6",
+   0
+  ],
+  "0134_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0135_css10.css.html": [
+   "cap6",
+   0
+  ],
+  "0136_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0137_html_busqueda-hibrida-ponderada-vs-rrf.html": [
+   "cap6",
+   0
+  ],
+  "0138_js18.js.html": [
+   "cap6",
+   0
+  ],
+  "0139_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0140_html_s63.html": [
+   "cap6",
+   0
+  ],
+  "0141_html_s63b.html": [
+   "cap6",
+   1
+  ],
+  "0142_css11.css.html": [
+   "cap6",
+   1
+  ],
+  "0143_html_cabecera.html": [
+   "cap6",
+   1
+  ],
+  "0144_js19.js.html": [
+   "cap6",
+   1
+  ],
+  "0145_html_cabecera.html": [
+   "cap6",
+   1
+  ],
+  "0146_html_s64.html": [
+   "cap6",
+   0
+  ],
+  "0147_css12.css.html": [
+   "cap6",
+   0
+  ],
+  "0148_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0149_js20.js.html": [
+   "cap6",
+   0
+  ],
+  "0150_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0151_html_s65.html": [
+   "cap6",
+   0
+  ],
+  "0152_html_s65b.html": [
+   "cap6",
+   1
+  ],
+  "0153_html_s66.html": [
+   "cap6",
+   0
+  ],
+  "0154_js21.js.html": [
+   "cap6",
+   0
+  ],
+  "0155_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0156_css13.css.html": [
+   "cap6",
+   0
+  ],
+  "0157_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0158_js22.js.html": [
+   "cap6",
+   0
+  ],
+  "0159_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0160_html_s66b.html": [
+   "cap6",
+   0
+  ],
+  "0161_html_s67.html": [
+   "cap6",
+   0
+  ],
+  "0162_js23.js.html": [
+   "cap6",
+   0
+  ],
+  "0163_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0164_html_s68.html": [
+   "cap6",
+   0
+  ],
+  "0165_html_s69.html": [
+   "cap6",
+   0
+  ],
+  "0166_js24.js.html": [
+   "cap6",
+   0
+  ],
+  "0167_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0168_html_s610.html": [
+   "cap6",
+   0
+  ],
+  "0169_js25.js.html": [
+   "cap6",
+   0
+  ],
+  "0170_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0171_html_s611.html": [
+   "cap6",
+   0
+  ],
+  "0172_js26.js.html": [
+   "cap6",
+   0
+  ],
+  "0173_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0174_js27.js.html": [
+   "cap6",
+   0
+  ],
+  "0175_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0176_html_s6x.html": [
+   "cap6",
+   0
+  ],
+  "0177_html_s613.html": [
+   "cap6",
+   0
+  ],
+  "0178_css14.css.html": [
+   "cap6",
+   0
+  ],
+  "0179_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0180_js28.js.html": [
+   "cap6",
+   0
+  ],
+  "0181_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0182_css15.css.html": [
+   "cap6",
+   0
+  ],
+  "0183_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0184_js29.js.html": [
+   "cap6",
+   0
+  ],
+  "0185_html_cabecera.html": [
+   "cap6",
+   0
+  ],
+  "0186_html_diagnostico-y-optimizacion-rag.html": [
+   "cap7",
+   0
+  ],
+  "0187_html_s71.html": [
+   "cap7",
+   0
+  ],
+  "0188_js30.js.html": [
+   "cap7",
+   0
+  ],
+  "0189_html_cabecera.html": [
+   "cap7",
+   0
+  ],
+  "0190_html_s72.html": [
+   "cap7",
+   0
+  ],
+  "0191_html_s73.html": [
+   "cap7",
+   0
+  ],
+  "0192_html_s74.html": [
+   "cap7",
+   0
+  ],
+  "0193_html_7-x-ejercicio-practico-diagnostico-rag-c.html": [
+   "cap7",
+   0
+  ],
+  "0194_html_prompt-engineering.html": [
+   "cap8",
+   0
+  ],
+  "0195_html_s80b.html": [
+   "cap8",
+   1
+  ],
+  "0196_html_s81.html": [
+   "cap8",
+   0
+  ],
+  "0197_html_s82.html": [
+   "cap8",
+   0
+  ],
+  "0198_html_s83.html": [
+   "cap8",
+   0
+  ],
+  "0199_html_s84.html": [
+   "cap8",
+   0
+  ],
+  "0200_html_s84b.html": [
+   "cap8",
+   1
+  ],
+  "0201_html_s84c.html": [
+   "cap8",
+   1
+  ],
+  "0202_html_s84d.html": [
+   "cap8",
+   1
+  ],
+  "0203_html_s85.html": [
+   "cap8",
+   0
+  ],
+  "0204_html_s86.html": [
+   "cap8",
+   0
+  ],
+  "0205_html_cap87.html": [
+   "cap8",
+   0
+  ],
+  "0206_html_s87b.html": [
+   "cap8",
+   0
+  ],
+  "0207_html_s88.html": [
+   "cap8",
+   0
+  ],
+  "0208_html_s88b.html": [
+   "cap8",
+   1
+  ],
+  "0209_html_s89.html": [
+   "cap8",
+   0
+  ],
+  "0210_html_modelos-de-razonamiento-nativo.html": [
+   "cap9",
+   0
+  ],
+  "0211_html_s91.html": [
+   "cap9",
+   0
+  ],
+  "0212_html_s92.html": [
+   "cap9",
+   0
+  ],
+  "0213_html_s93.html": [
+   "cap9",
+   0
+  ],
+  "0214_html_s94.html": [
+   "cap9",
+   0
+  ],
+  "0215_html_s95.html": [
+   "cap9",
+   0
+  ],
+  "0216_html_s96.html": [
+   "cap9",
+   0
+  ],
+  "0217_js31.js.html": [
+   "cap9",
+   0
+  ],
+  "0218_html_cabecera.html": [
+   "cap9",
+   0
+  ],
+  "0219_html_s97.html": [
+   "cap9",
+   0
+  ],
+  "0220_html_s97b.html": [
+   "cap9",
+   0
+  ],
+  "0221_html_s98.html": [
+   "cap9",
+   0
+  ],
+  "0222_css16.css.html": [
+   "cap9",
+   0
+  ],
+  "0223_html_cabecera.html": [
+   "cap9",
+   0
+  ],
+  "0224_js32.js.html": [
+   "cap9",
+   0
+  ],
+  "0225_html_cabecera.html": [
+   "cap9",
+   0
+  ],
+  "0226_html_s99.html": [
+   "cap9",
+   0
+  ],
+  "0227_html_s910neuro.html": [
+   "cap9",
+   1
+  ],
+  "0228_html_agentes-ia-poder-complejidad-y-sus-limit.html": [
+   "cap10",
+   0
+  ],
+  "0229_css17.css.html": [
+   "cap10",
+   0
+  ],
+  "0230_html_cabecera.html": [
+   "cap10",
+   0
+  ],
+  "0231_js33.js.html": [
+   "cap10",
+   0
+  ],
+  "0232_html_cabecera.html": [
+   "cap10",
+   0
+  ],
+  "0233_html_s101.html": [
+   "cap10",
+   0
+  ],
+  "0234_html_cap102.html": [
+   "cap10",
+   0
+  ],
+  "0235_html_s103.html": [
+   "cap10",
+   0
+  ],
+  "0236_css18.css.html": [
+   "cap10",
+   0
+  ],
+  "0237_html_cabecera.html": [
+   "cap10",
+   0
+  ],
+  "0238_html_10-3-entropia-acumulada-por-que-mas-agen.html": [
+   "cap10",
+   0
+  ],
+  "0239_js34.js.html": [
+   "cap10",
+   0
+  ],
+  "0240_html_cabecera.html": [
+   "cap10",
+   0
+  ],
+  "0241_html_s103b.html": [
+   "cap10",
+   1
+  ],
+  "0242_css19.css.html": [
+   "cap10",
+   1
+  ],
+  "0243_html_cabecera.html": [
+   "cap10",
+   1
+  ],
+  "0244_js35.js.html": [
+   "cap10",
+   1
+  ],
+  "0245_html_cabecera.html": [
+   "cap10",
+   1
+  ],
+  "0246_html_s104.html": [
+   "cap10",
+   0
+  ],
+  "0247_html_s104b.html": [
+   "cap10",
+   1
+  ],
+  "0248_html_s104c.html": [
+   "cap10",
+   1
+  ],
+  "0249_html_s105.html": [
+   "cap10",
+   0
+  ],
+  "0250_css20.css.html": [
+   "cap10",
+   0
+  ],
+  "0251_html_cabecera.html": [
+   "cap10",
+   0
+  ],
+  "0252_js36.js.html": [
+   "cap10",
+   0
+  ],
+  "0253_html_cabecera.html": [
+   "cap10",
+   0
+  ],
+  "0254_html_s106.html": [
+   "cap10",
+   0
+  ],
+  "0255_html_s107.html": [
+   "cap10",
+   0
+  ],
+  "0256_html_s108.html": [
+   "cap10",
+   0
+  ],
+  "0257_html_s10mem.html": [
+   "cap10",
+   0
+  ],
+  "0258_html_s10mcp.html": [
+   "cap10",
+   0
+  ],
+  "0262_html_sistemas-criticos-clasificar-antes-de-di.html": [
+   "cap11",
+   0
+  ],
+  "0263_html_s111.html": [
+   "cap11",
+   0
+  ],
+  "0264_html_s112.html": [
+   "cap11",
+   0
+  ],
+  "0265_js37.js.html": [
+   "cap11",
+   0
+  ],
+  "0266_html_cabecera.html": [
+   "cap11",
+   0
+  ],
+  "0267_css21.css.html": [
+   "cap11",
+   0
+  ],
+  "0268_html_cabecera.html": [
+   "cap11",
+   0
+  ],
+  "0269_js38.js.html": [
+   "cap11",
+   0
+  ],
+  "0270_html_cabecera.html": [
+   "cap11",
+   0
+  ],
+  "0271_html_s113.html": [
+   "cap11",
+   0
+  ],
+  "0272_html_s114.html": [
+   "cap11",
+   0
+  ],
+  "0273_html_s115.html": [
+   "cap11",
+   0
+  ],
+  "0274_html_s115b.html": [
+   "cap11",
+   1
+  ],
+  "0275_html_arquitectura-hibrida-en-produccion.html": [
+   "cap12",
+   0
+  ],
+  "0276_html_s121.html": [
+   "cap12",
+   0
+  ],
+  "0277_html_s122.html": [
+   "cap12",
+   0
+  ],
+  "0278_js39.js.html": [
+   "cap12",
+   0
+  ],
+  "0279_html_cabecera.html": [
+   "cap12",
+   0
+  ],
+  "0280_html_s123.html": [
+   "cap12",
+   0
+  ],
+  "0281_html_s124.html": [
+   "cap12",
+   0
+  ],
+  "0282_html_s124b.html": [
+   "cap12",
+   1
+  ],
+  "0283_css22.css.html": [
+   "cap12",
+   1
+  ],
+  "0284_html_cabecera.html": [
+   "cap12",
+   1
+  ],
+  "0285_js40.js.html": [
+   "cap12",
+   1
+  ],
+  "0286_html_cabecera.html": [
+   "cap12",
+   1
+  ],
+  "0287_html_s124c.html": [
+   "cap12",
+   1
+  ],
+  "0288_html_s125.html": [
+   "cap12",
+   0
+  ],
+  "0289_html_cap12x.html": [
+   "cap12",
+   0
+  ],
+  "0290_html_s126.html": [
+   "cap12",
+   0
+  ],
+  "0291_html_validacion-y-qa-en-produccion.html": [
+   "cap13",
+   0
+  ],
+  "0292_html_s131.html": [
+   "cap13",
+   0
+  ],
+  "0293_html_cap132.html": [
+   "cap13",
+   0
+  ],
+  "0294_html_cap133.html": [
+   "cap13",
+   0
+  ],
+  "0295_html_s133b.html": [
+   "cap13",
+   1
+  ],
+  "0296_html_s133c.html": [
+   "cap13",
+   1
+  ],
+  "0297_html_s134.html": [
+   "cap13",
+   0
+  ],
+  "0298_css23.css.html": [
+   "cap13",
+   0
+  ],
+  "0299_html_cabecera.html": [
+   "cap13",
+   0
+  ],
+  "0300_js41.js.html": [
+   "cap13",
+   0
+  ],
+  "0301_html_cabecera.html": [
+   "cap13",
+   0
+  ],
+  "0302_html_s135.html": [
+   "cap13",
+   0
+  ],
+  "0303_html_s136.html": [
+   "cap13",
+   0
+  ],
+  "0304_html_s137.html": [
+   "cap13",
+   0
+  ],
+  "0305_html_s138.html": [
+   "cap13",
+   0
+  ],
+  "0306_html_s139.html": [
+   "cap13",
+   0
+  ],
+  "0307_html_s13vibe.html": [
+   "cap13",
+   0
+  ],
+  "0308_html_s1311.html": [
+   "cap13",
+   1
+  ],
+  "0309_html_s1312.html": [
+   "cap13",
+   1
+  ],
+  "0310_html_s1313.html": [
+   "cap13",
+   0
+  ],
+  "0311_html_s1314.html": [
+   "cap13",
+   1
+  ],
+  "0312_html_s1315.html": [
+   "cap13",
+   1
+  ],
+  "0313_html_s1316.html": [
+   "cap13",
+   1
+  ],
+  "0314_html_supervision-humana-y-gobernanza-operativ.html": [
+   "cap14",
+   0
+  ],
+  "0315_html_s141.html": [
+   "cap14",
+   0
+  ],
+  "0316_js42.js.html": [
+   "cap14",
+   0
+  ],
+  "0317_html_cabecera.html": [
+   "cap14",
+   0
+  ],
+  "0318_html_cap142.html": [
+   "cap14",
+   0
+  ],
+  "0319_html_s142b.html": [
+   "cap14",
+   1
+  ],
+  "0320_html_s143.html": [
+   "cap14",
+   0
+  ],
+  "0321_html_s144.html": [
+   "cap14",
+   0
+  ],
+  "0322_html_s145.html": [
+   "cap14",
+   0
+  ],
+  "0323_html_14-x-el-dashboard-de-compliance-operacio.html": [
+   "cap14",
+   0
+  ],
+  "0324_html_14-y-el-perimetro-real-de-la-ia-en-tu-or.html": [
+   "cap14",
+   0
+  ],
+  "0325_html_mlops-para-sistemas-rag.html": [
+   "cap15",
+   0
+  ],
+  "0326_html_s151.html": [
+   "cap15",
+   0
+  ],
+  "0327_js43.js.html": [
+   "cap15",
+   0
+  ],
+  "0328_html_cabecera.html": [
+   "cap15",
+   0
+  ],
+  "0329_css24.css.html": [
+   "cap15",
+   0
+  ],
+  "0330_html_cabecera.html": [
+   "cap15",
+   0
+  ],
+  "0331_js44.js.html": [
+   "cap15",
+   0
+  ],
+  "0332_html_cabecera.html": [
+   "cap15",
+   0
+  ],
+  "0333_html_s152.html": [
+   "cap15",
+   0
+  ],
+  "0334_html_cap153.html": [
+   "cap15",
+   0
+  ],
+  "0335_html_s154.html": [
+   "cap15",
+   0
+  ],
+  "0336_html_s154b.html": [
+   "cap15",
+   1
+  ],
+  "0337_html_s154c.html": [
+   "cap15",
+   1
+  ],
+  "0338_html_s155.html": [
+   "cap15",
+   0
+  ],
+  "0339_html_s156.html": [
+   "cap15",
+   0
+  ],
+  "0340_html_ai-act-en-la-practica.html": [
+   "cap16",
+   0
+  ],
+  "0341_html_s161.html": [
+   "cap16",
+   0
+  ],
+  "0342_css25.css.html": [
+   "cap16",
+   0
+  ],
+  "0343_html_cabecera.html": [
+   "cap16",
+   0
+  ],
+  "0344_js45.js.html": [
+   "cap16",
+   0
+  ],
+  "0345_html_cabecera.html": [
+   "cap16",
+   0
+  ],
+  "0346_html_s162.html": [
+   "cap16",
+   0
+  ],
+  "0347_html_s163.html": [
+   "cap16",
+   0
+  ],
+  "0348_html_s164.html": [
+   "cap16",
+   0
+  ],
+  "0349_html_s165.html": [
+   "cap16",
+   0
+  ],
+  "0350_html_s166.html": [
+   "cap16",
+   0
+  ],
+  "0351_html_s166b.html": [
+   "cap16",
+   1
+  ],
+  "0352_html_s167.html": [
+   "cap16",
+   0
+  ],
+  "0353_html_16-x-deteccion-tecnica-de-proxies-discri.html": [
+   "cap16",
+   0
+  ],
+  "0356_html_los-roles-que-emergen-en-los-equipos-de-.html": [
+   "cap17",
+   0
+  ],
+  "0357_html_s171.html": [
+   "cap17",
+   0
+  ],
+  "0358_html_s172.html": [
+   "cap17",
+   0
+  ],
+  "0359_html_s173.html": [
+   "cap17",
+   0
+  ],
+  "0360_html_s174.html": [
+   "cap17",
+   0
+  ],
+  "0361_html_s175.html": [
+   "cap17",
+   0
+  ],
+  "0362_html_s176.html": [
+   "cap17",
+   0
+  ],
+  "0363_html_la-transicion-plan-de-6-meses.html": [
+   "cap18",
+   0
+  ],
+  "0364_html_s181.html": [
+   "cap18",
+   0
+  ],
+  "0365_html_s182.html": [
+   "cap18",
+   0
+  ],
+  "0366_html_s183.html": [
+   "cap18",
+   0
+  ],
+  "0367_html_s184.html": [
+   "cap18",
+   0
+  ],
+  "0368_js46.js.html": [
+   "cap18",
+   0
+  ],
+  "0369_html_cabecera.html": [
+   "cap18",
+   0
+  ],
+  "0370_html_s185.html": [
+   "cap18",
+   0
+  ],
+  "0371_html_como-demostrar-competencia-real.html": [
+   "cap19",
+   0
+  ],
+  "0372_html_s191.html": [
+   "cap19",
+   0
+  ],
+  "0373_html_s192.html": [
+   "cap19",
+   0
+  ],
+  "0374_html_s193.html": [
+   "cap19",
+   0
+  ],
+  "0375_html_s194.html": [
+   "cap19",
+   0
+  ],
+  "0376_html_s195.html": [
+   "cap19",
+   0
+  ],
+  "0379_html_las-consecuencias-epistemologicas-de-la-.html": [
+   "cap20",
+   0
+  ],
+  "0380_html_s201.html": [
+   "cap20",
+   0
+  ],
+  "0381_html_s202.html": [
+   "cap20",
+   0
+  ],
+  "0382_html_s203.html": [
+   "cap20",
+   0
+  ],
+  "0383_html_s204.html": [
+   "cap20",
+   0
+  ],
+  "0384_html_s205.html": [
+   "cap20",
+   0
+  ],
+  "0385_html_s206.html": [
+   "cap20",
+   0
+  ],
+  "0386_html_s20x.html": [
+   "cap20",
+   0
+  ],
+  "0388_html_ciberseguridad-de-llm-atacar-medir-y-def.html": [
+   "cap21",
+   0
+  ],
+  "0389_html_s211.html": [
+   "cap21",
+   0
+  ],
+  "0390_html_s212.html": [
+   "cap21",
+   0
+  ],
+  "0391_html_s213.html": [
+   "cap21",
+   0
+  ],
+  "0392_html_s214.html": [
+   "cap21",
+   0
+  ],
+  "0393_html_s215.html": [
+   "cap21",
+   0
+  ],
+  "0394_html_s216.html": [
+   "cap21",
+   0
+  ],
+  "0395_html_s217.html": [
+   "cap21",
+   0
+  ],
+  "0396_html_s218.html": [
+   "cap21",
+   0
+  ],
+  "0397_html_s219.html": [
+   "cap21",
+   0
+  ],
+  "0398_html_s2110.html": [
+   "cap21",
+   0
+  ],
+  "0399_js47.js.html": [
+   "cap21",
+   0
+  ],
+  "0400_html_cabecera.html": [
+   "cap21",
+   0
+  ],
+  "0401_html_s2111.html": [
+   "cap21",
+   0
+  ],
+  "0402_html_s2112.html": [
+   "cap21",
+   0
+  ],
+  "0403_html_sistemas-multimodales-vision-audio-e-ima.html": [
+   "cap22",
+   0
+  ],
+  "0404_html_mm1.html": [
+   "cap22",
+   0
+  ],
+  "0405_css26.css.html": [
+   "cap22",
+   0
+  ],
+  "0406_html_cabecera.html": [
+   "cap22",
+   0
+  ],
+  "0407_js48.js.html": [
+   "cap22",
+   0
+  ],
+  "0408_html_cabecera.html": [
+   "cap22",
+   0
+  ],
+  "0409_html_mm2.html": [
+   "cap22",
+   0
+  ],
+  "0410_html_mm3.html": [
+   "cap22",
+   0
+  ],
+  "0411_html_mm4.html": [
+   "cap22",
+   0
+  ],
+  "0412_html_mm5.html": [
+   "cap22",
+   0
+  ],
+  "0413_html_mm6.html": [
+   "cap22",
+   0
+  ],
+  "0414_html_mm7.html": [
+   "cap22",
+   0
+  ],
+  "0415_html_mm8.html": [
+   "cap22",
+   0
+  ],
+  "0416_html_mm9.html": [
+   "cap22",
+   0
+  ],
+  "0417_html_mm10.html": [
+   "cap22",
+   0
+  ],
+  "00_s45_calendario.html": [
+   "cap4",
+   0
+  ],
+  "01_cap16_intro.html": [
+   "cap16",
+   0
+  ],
+  "01_s215_caso4.html": [
+   "cap21",
+   0
+  ],
+  "02_s215_matiz-2026-10.html": [
+   "cap21",
+   0
+  ],
+  "03_s215_aepd-2026-11.html": [
+   "cap21",
+   0
+  ],
+  "0410_mm3_whisper-tts.html": [
+   "cap22",
+   0
+  ],
+  "0417_mm10_physical-ai.html": [
+   "cap22",
+   1
+  ],
+  "00_caja-alta-caducidad.html": [
+   "cap22",
+   0
+  ],
+  "00_caja-alta-caducidad-cap15.html": [
+   "cap15",
+   0
+  ],
+  "0207_s88-proxies.html": [
+   "cap8",
+   0
+  ],
+  "0339_s156_herramientas.html": [
+   "cap15",
+   0
+  ],
+  "0129_s57g_modelos.html": [
+   "cap5",
+   1
+  ],
+  "0215_s95_modelos.html": [
+   "cap9",
+   1
+  ],
+  "00_caja-alta-caducidad-cap9.html": [
+   "cap9",
+   0
+  ],
+  "0402_s2112_ciberseguridad.html": [
+   "cap21",
+   1
+  ],
+  "0170_s610_modelos.html": [
+   "cap6",
+   0
+  ],
+  "0211_s91_arc_modelos.html": [
+   "cap9",
+   0
+  ]
+ }
+}

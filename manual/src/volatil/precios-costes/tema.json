@@ -1,0 +1,8 @@
+{
+ "tema": "precios-costes",
+ "titulo": "Precios, costes y latencia: caching, tablas de precios y facturación de razonamiento",
+ "revision": "pendiente",
+ "publico": "Arquitectos, ingenieros de producción, responsables de coste",
+ "prerrequisito": "Apéndice A (A.1) y Cap. 15 (15.4)",
+ "descripcion": "Lo que se paga y cambia cada pocos meses: descuentos de prompt y prefix caching, la tabla de precios de lista, los tiempos de latencia por categoría y la facturación de los tokens de razonamiento. La fórmula del coste mensual (A.1) y el coste de arquitecturas avanzadas (A.2b) siguen en el cuerpo del manual."
+}

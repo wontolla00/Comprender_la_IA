@@ -1,0 +1,22 @@
+<h2 class="h1">Prompt engineering</h2>
+<p class="chapter-subtitle">No es magia ni intuición: es ingeniería sistemática con principios claros, métricas medibles y herramientas de producción.</p>
+<div class="chapter-meta"><span>⏱ 90 minutos</span><span>🎯 Todos los perfiles</span><span>📋 Prerrequisito: Cap. 5</span></div>
+</div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 8</span><dl><dt>Decisión que habilita:</dt><dd>Tratar el prompt como interfaz de programación con principios, no como texto libre ajustado por prueba y error.</dd><dt>Riesgo si se ignora:</dt><dd>Perder horas de iteración manual en prompts que un framework de optimización automática resolvería en minutos.</dd><dt>Qué hacer mañana:</dt><dd>Elige un prompt de producción que lleve tiempo sin revisarse y aplícale el checklist de principios de este capítulo.</dd></dl></div>
+<div class="callout">
+<strong>🧵 Para qué te sirve esto</strong>
+    El prompt es la interfaz de programación del LLM. Escribir buenos prompts no es talento: es conocer los principios que determinan cómo el modelo interpreta las instrucciones. Este capítulo te da esos principios, las técnicas de mayor impacto, las herramientas para optimizarlos automáticamente y el sistema para gestionarlos en producción. El prompt engineering mal hecho es la segunda causa principal de fallos en sistemas RAG en producción, después de los problemas de retrieval.
+  </div>
+<div style="background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
+<div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
+<p style="color:rgba(255,255,255,.9);margin:0 0 10px;">Caso ilustrativo: un equipo despliega un clasificador de correos para detectar quejas de clientes. En demos funciona perfectamente. En producción, el 23% de emails en inglés con mezcla de términos técnicos se clasifican mal. La causa: el prompt de prueba siempre usaba emails en español y con vocabulario formal. El modelo nunca fue evaluado con el rango real de inputs.</p>
+<p style="color:rgba(255,255,255,.65);margin:0;font-style:italic;">Al terminar este capítulo sabrás construir prompts robustos, medirlos sistemáticamente, y detectar la fragilidad antes de que llegue a producción.</p>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Evaluar</strong> — Evaluarás la fragilidad de un prompt con al menos 3 métricas de DSPy y rediseñarás el prompt más frágil para superar el umbral de robustez definido.</p>
+</div>
+<div class="callout">
+<strong>📌 Nota de alcance</strong>
+    Este capítulo cubre los fundamentos y las herramientas más establecidas a 2026. El prompt engineering evoluciona rápidamente: las secciones 8.5 en adelante tienen mayor caducidad que las secciones 8.1–8.4. Para técnicas emergentes y benchmarks actualizados, consulta el repositorio del manual y los canales de cada proveedor.
+  </div>

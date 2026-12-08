@@ -1,0 +1,38 @@
+<h2>El mapa de complejidad: qué necesitas realmente según lo que construyes</h2>
+<p>El Capítulo 11 explica los cuatro niveles de criticidad en detalle. Esta tabla te da la respuesta práctica antes de que leas ese capítulo: qué componentes son obligatorios en cada nivel según el marco de este manual (no en sentido legal), cuáles son recomendados y cuáles son directamente sobreingeniería. El criterio rápido de nivel: ¿qué pasa si el sistema falla? Si la respuesta es "el usuario se molesta un poco" → Nivel 1. "Alguien toma una decisión económica incorrecta" → Nivel 2. "Alguien es discriminado o sufre daño real" → Nivel 3.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Nivel 1<br/><span style="font-weight:400;font-size:.78rem;color:var(--muted);">Chatbot informativo, búsqueda semántica interna, asistente no crítico</span></th>
+<th scope="col">Nivel 2<br/><span style="font-weight:400;font-size:.78rem;color:var(--muted);">Soporte al cliente, recomendador, generación de docs internos</span></th>
+<th scope="col">Nivel 3<br/><span style="font-weight:400;font-size:.78rem;color:var(--muted);">RRHH, crédito, salud, legal, infraestructura crítica</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Pipeline RAG funcional</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Logging de queries y respuestas</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Golden dataset mínimo para arrancar (≥20 pares; insuficiente por sí solo para decidir un despliegue)</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Feedback del usuario (aunque sea un botón)</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Evaluación de faithfulness (offline)</td><td>⚠️ Recomendado</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Patrón sándwich (validación determinista del output)</td><td>⚠️ Si el output tiene efectos externos</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Monitorización continua con alertas</td><td>❌ Opcional</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Human-on-the-loop con protocolo definido</td><td>❌ Opcional</td><td>✅ Obligatorio</td><td>✅ Obligatorio</td></tr>
+<tr><td>Golden dataset ≥50 pares + evaluación adversarial</td><td>❌ Sobreingeniería</td><td>⚠️ Recomendado</td><td>✅ Obligatorio</td></tr>
+<tr><td>CI/CD para prompts y modelos</td><td>❌ Sobreingeniería</td><td>⚠️ Si hay despliegues frecuentes</td><td>✅ Obligatorio</td></tr>
+<tr><td>Circuit breaker</td><td>❌ Sobreingeniería</td><td>⚠️ Recomendado</td><td>✅ Obligatorio</td></tr>
+<tr><td>Gestión de índices blue-green</td><td>❌ Sobreingeniería</td><td>❌ Opcional</td><td>✅ Obligatorio</td></tr>
+<tr><td>Human-in-the-loop (revisión previa a acción)</td><td>❌ Sobreingeniería</td><td>❌ Solo en acciones irreversibles</td><td>✅ Obligatorio en decisiones irreversibles</td></tr>
+<tr><td>Trazabilidad completa + logs auditables</td><td>❌ Sobreingeniería</td><td>⚠️ Recomendado</td><td>✅ Obligatorio</td></tr>
+<tr><td>Evaluación online + A/B testing</td><td>❌ Sobreingeniería</td><td>⚠️ Antes de cambios mayores</td><td>✅ Obligatorio</td></tr>
+<tr><td>Documentación AI Act + registro</td><td>❌ No aplica salvo alto riesgo</td><td>⚠️ Depende del dominio</td><td>✅ Obligatorio si entra en alto riesgo</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>🧵 El stack mínimo real para arrancar en Nivel 1</strong>
+    Si tu sistema es Nivel 1 y quieres llegar a producción sin sobreingeniería, el path concreto es: (1) pipeline RAG con logging básico — Cap. 1 y 7; (2) golden dataset de 20-30 pares reales con medición inicial de faithfulness — Cap. 3 y 13; (3) un mecanismo de feedback del usuario que te diga cuándo algo falla. Con eso estás en producción responsablemente. Todo lo demás se añade cuando el volumen, el riesgo o la regulación lo exijan — no antes.
+  </div>
+<hr class="sep"/>
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Con la fiabilidad real de tu sistema estimada, el Cap. 11 da el marco para clasificar el riesgo de lo que estás construyendo — el primer paso antes de diseñar nada en producción.</span></div>
+<div class="chapter-header c11" id="cap11">
+<div class="chapter-tag">Capítulo 11 · Módulo 3</div>

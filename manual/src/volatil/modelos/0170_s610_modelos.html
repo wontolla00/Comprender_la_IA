@@ -1,0 +1,37 @@
+
+<h3 id="s6103">6.10.3 Recomendaciones por perfil de hardware</h3>
+<div style="margin:16px 0;display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:.8rem;">
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 3fr;background:var(--accent);color:white;padding:10px 14px;font-weight:700;font-size:.75rem;">
+<div>Hardware</div><div>Modelo recomendado</div><div>num_ctx viable</div><div>Arquitectura recomendada</div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 3fr;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--red-light);">
+<div style="font-weight:600;">CPU sin GPU dedicada, &lt;16 GB RAM</div>
+<div>3B-7B</div><div>8K</div>
+<div style="color:var(--green);font-weight:600;">PageIndex solo — sin LightRAG</div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 3fr;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--orange-light);">
+<div style="font-weight:600;">CPU, 32 GB RAM o GPU &lt;8 GB VRAM</div>
+<div>7B-14B</div><div>16K</div>
+<div style="color:var(--orange);font-weight:600;">PageIndex + LightRAG (calidad reducida, naive/local mode)</div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 3fr;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--yellow-light);">
+<div style="font-weight:600;">GPU 12-24 GB VRAM (RTX 3090/4090)</div>
+<div>14B-32B</div><div>32K</div>
+<div style="color:var(--yellow);font-weight:600;">Arquitectura híbrida completa (hybrid mode)</div>
+</div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 3fr;padding:12px 14px;background:var(--green-light);">
+<div style="font-weight:600;">GPU &gt;40 GB VRAM o cloud</div>
+<div>≥32B</div><div>64K</div>
+<div style="color:var(--green);font-weight:600;">Arquitectura híbrida completa + mix mode + reranking</div>
+</div>
+</div>
+<div style="padding:16px 20px;background:var(--teal-light);border:1px solid var(--teal);border-radius:10px;margin:20px 0;font-size:.85rem;">
+<strong>💡 Patrón de indexación asimétrica:</strong> Una estrategia avanzada es usar un <strong>modelo cloud (GPT-4o mini, Claude Haiku) solo para la fase de indexación</strong> de LightRAG — que ocurre una sola vez — y después usar un modelo local para todas las queries. El coste de indexación de un libro de 300 páginas con GPT-4o mini suele ser &lt;1$ (≈500 chunks × 400 tokens × $0.0006/1K tokens) <span class="norm-vigencia" title="Precio de lista a 2025–2026 — consulta la página de precios del proveedor antes de usar en estimaciones de producción">⚡ precio variable</span>. Esto elimina el cuello de botella de CPU sin comprometer la privacidad en producción (los datos ya están en el grafo local).
+  </div>
+<h3 id="s610b">6.10b El resurgir deliberado de los embeddings estáticos</h3>
+<p>El Cap. 0 explica por qué los embeddings estáticos (word2vec, GloVe) se abandonaron: un vector fijo por palabra no distingue "voy al banco" de "me siento en el banco". Esa limitación no ha desaparecido. Lo que ha cambiado en 2026 es que, para un uso concreto, deja de ser descalificante: un embedding estático entrenado a gran escala específicamente para retrieval —no un word2vec genérico— puede servir de <strong>primera etapa barata</strong> dentro de un pipeline de dos fases, con un reranker o un encoder contextual resolviendo después la ambigüedad que la primera etapa no distingue.</p>
+<p>El caso público que fija la cifra: <em>Lattice</em> (proyecto de retrieval estático, reproducido y verificado de forma independiente en agosto de 2026) sustituye la atención por una tabla de embeddings — una fila aprendida por token — con <em>mean pooling</em> y normalización, sin ninguna capa de atención. El artefacto de despliegue resultante, con 512 dimensiones y cuantización int4, ocupa <strong>7,94 MB</strong> y corre en CPU sin dependencia de inferencia remota. El coste de calidad frente al modelo contextual completo es de <strong>-1,1% relativo en NDCG@10</strong> sobre un benchmark BEIR de 12 tareas —cifra que mezcla la reducción de dimensión y la cuantización, no solo esta última—, y el propio proyecto documenta la limitación esperable: al no tener atención, pierde orden de palabras, polisemia y composicionalidad.</p>
+<div class="callout">
+<strong>💡 Cuándo tiene sentido, y cuándo no</strong>
+    Encaja donde este mismo apartado ya valora el despliegue 100% local — sin llamada externa, con restricción real de memoria o CPU, offline por diseño. No encaja como sustituto general de un encoder contextual: pierde exactamente en los casos donde el orden de las palabras cambia el significado ("el perro muerde al hombre" frente a "el hombre muerde al perro" quedan casi indistinguibles en el vector), y a fecha de esta edición la cobertura pública verificada es solo en inglés — sin evidencia de una variante multilingüe madura, un bloqueo real para cualquier corpus en varios idiomas.
+  </div>

@@ -1,0 +1,68 @@
+
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-mes">Mes 1 — Fundamentos aplicados</div>
+<div class="timeline-titulo">Monta tu primer sistema RAG local</div>
+<div class="timeline-desc">
+        Objetivo: tener un sistema RAG funcionando sobre un corpus que conozcas bien (documentación interna, normativas de tu sector, papers de tu área). No tiene que ser perfecto: tiene que funcionar y tú tienes que entender cada parte.<br/><br/>
+<strong>Stack mínimo viable:</strong> Python + LangChain o LlamaIndex + ChromaDB (local) + modelo de lenguaje (opciones abajo).<br/>
+<strong>Hito del mes:</strong> puedes hacer una pregunta en lenguaje natural y el sistema devuelve la respuesta con los fragmentos fuente identificados.
+      </div>
+<div style="background:var(--teal-light);border-left:4px solid var(--teal);padding:14px 18px;margin:12px 0;border-radius:0 6px 6px 0;font-size:.93rem;">
+<strong style="display:block;font-family:system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);margin-bottom:8px;">💰 Opciones de modelo según presupuesto</strong>
+<table style="margin:8px 0;font-size:.85rem;">
+<thead><tr><th scope="col">Opción</th><th scope="col">Coste</th><th scope="col">Cómo empezar</th><th scope="col">Limitación</th></tr></thead>
+<tbody>
+<tr><td><strong>Ollama (local)</strong></td><td>Gratis</td><td><code>ollama pull llama3.2</code> — funciona en un portátil moderno</td><td>Requiere 8–16 GB RAM; modelos más pequeños que los de API</td></tr>
+<tr><td><strong>Groq (free tier)</strong></td><td>Gratis hasta límite</td><td>Registra en <code>console.groq.com</code>; API compatible OpenAI</td><td>Límites de peticiones por minuto; modelos disponibles pueden cambiar</td></tr>
+<tr><td><strong>HuggingFace Inference API</strong></td><td>Gratis con límites</td><td>Token de HF + <code>InferenceClient</code>; acceso a miles de modelos</td><td>Latencia variable; no todos los modelos están siempre activos</td></tr>
+<tr><td><strong>OpenAI / Anthropic / Google</strong></td><td>De pago (pay-per-token)</td><td>API key; algunos proveedores han ofrecido crédito inicial gratuito (comprueba las condiciones vigentes en su página)</td><td>Coste que escala con el uso; requiere tarjeta</td></tr>
+</tbody>
+</table>
+<p style="margin:8px 0 0;font-size:.83rem;color:var(--muted);">Para el mes 1, Ollama con Llama 3.2 o Mistral 7B es suficiente para aprender la arquitectura. La calidad de las respuestas será inferior a GPT-4o, pero el pipeline es idéntico.</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-mes">Mes 2 — Evaluación y calidad</div>
+<div class="timeline-titulo">Añade evaluación sistemática al sistema del Mes 1</div>
+<div class="timeline-desc">
+        Objetivo: construir un golden dataset de 30-50 pares con expertos del dominio, integrar RAGAS en el pipeline, y tener un dashboard básico de métricas de calidad.<br/><br/>
+<strong>Qué aprendes:</strong> cómo detectar si tu sistema falla y exactamente dónde (retrieval vs. generación).<br/>
+<strong>Hito del mes:</strong> puedes medir faithfulness, Hit Rate@5 y answer relevancy de tu sistema. Sabes si el problema es el chunking, el embedding o el prompt.
+      </div>
+</div>
+<div class="timeline-item">
+<div class="timeline-mes">Mes 3 — Producción y robustez</div>
+<div class="timeline-titulo">Aplica el patrón sándwich y las pruebas adversariales</div>
+<div class="timeline-desc">
+        Objetivo: refactorizar el sistema para que el LLM no ejecute nada directamente, añadir validación determinista y ejecutar al menos cinco pruebas adversariales (inyección de prompt, límites de conocimiento, preguntas fuera de cobertura).<br/><br/>
+<strong>Hito del mes:</strong> tienes documentada la arquitectura con el flujo completo, los puntos de validación y los resultados de las pruebas adversariales. Ese documento ya es parte de tu portfolio.
+      </div>
+</div>
+<div class="timeline-item">
+<div class="timeline-mes">Mes 4 — Proyecto con impacto real</div>
+<div class="timeline-titulo">Propón y construye un proyecto dentro de tu organización actual</div>
+<div class="timeline-desc">
+        Objetivo: identificar un caso de uso real en tu trabajo donde un sistema RAG aportaría valor medible. Propónselo a tu manager o equipo, construye el prototipo, despliégalo internamente y mide el impacto.<br/><br/>
+<strong>Casos de uso típicos:</strong> búsqueda semántica en documentación técnica interna, asistente para políticas de RRHH, sistema de preguntas sobre datos de negocio, clasificación automatizada de incidencias.<br/>
+<strong>Hito del mes:</strong> tienes un sistema en uso real, aunque sea por un grupo pequeño. Tienes métricas de impacto (tiempo ahorrado, consultas resueltas, satisfacción del usuario).
+      </div>
+</div>
+<div class="timeline-item">
+<div class="timeline-mes">Mes 5 — Gobernanza y documentación</div>
+<div class="timeline-titulo">Clasifica tu sistema bajo el AI Act y documenta la arquitectura completa</div>
+<div class="timeline-desc">
+        Objetivo: aplicar la clasificación de criticidad del Capítulo 11 a tu sistema, completar la ficha de sistema IA (plantilla del Capítulo 13), identificar las obligaciones del AI Act que aplican y documentar los controles que ya tienes vs. los que faltan.<br/><br/>
+<strong>Por qué esto importa para tu carrera:</strong> muy pocos profesionales técnicos saben combinar la construcción con la documentación de gobernanza. Los que saben hacer ambas cosas son los que lideran proyectos, no solo los ejecutan.
+      </div>
+</div>
+<div class="timeline-item">
+<div class="timeline-mes">Mes 6 — Portfolio y visibilidad</div>
+<div class="timeline-titulo">Publica, presenta y conecta</div>
+<div class="timeline-desc">
+        Objetivo: hacer visible el trabajo de los últimos cinco meses. Esto no significa "publicar en LinkedIn todos los días": significa tener artefactos concretos que puedas mostrar.<br/><br/>
+<strong>Artefactos de portfolio:</strong> repositorio de GitHub con el código del sistema (sin datos sensibles), un post técnico explicando una decisión de arquitectura no obvia, una presentación interna de 15 minutos sobre lo que aprendiste construyendo el proyecto.<br/>
+<strong>Hito del mes:</strong> cuando alguien te pregunte "¿qué sabes de IA?", tienes una URL que mostrar, no solo una lista de cosas que has leído.
+      </div>
+</div>
+</div>

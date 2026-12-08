@@ -1,0 +1,22 @@
+<h2 id="s84b" data-nivel="profundidad">8.4b Zero-shot prompting: alcance y límites reales</h2>
+<p>El zero-shot prompting es la forma más básica de instrucción: se pide al modelo que realice una tarea sin proporcionar ningún ejemplo previo. El modelo actúa exclusivamente sobre su conocimiento preentrenado.</p>
+<div class="nota">
+<strong>📌 Definición técnica precisa</strong>
+    Zero-shot = inferencia sin ejemplos en el contexto. El modelo no aprende nada nuevo durante la llamada; aplica correlaciones estadísticas aprendidas durante el preentrenamiento. Su utilidad depende directamente de cuánta representación tiene la tarea en el corpus de entrenamiento.
+  </div>
+<h3>Cuándo funciona bien</h3>
+<ul>
+<li><strong>Tareas estándar bien representadas:</strong> traducción, resumen, clasificación de sentimiento, generación de texto genérico. Estas tareas aparecen millones de veces en el corpus de preentrenamiento.</li>
+<li><strong>Prototipos rápidos:</strong> cuando solo se necesita validar si el modelo entiende el concepto de la tarea antes de invertir en ingeniería de prompt.</li>
+<li><strong>Modelos de razonamiento nativo:</strong> con o1, o3 o DeepSeek-R1, los prompts concisos y directos funcionan mejor que los detallados (ver sección 9.3).</li>
+</ul>
+<h3>Cuándo falla sistemáticamente</h3>
+<ul>
+<li><strong>Lenguaje específico de comunidad o dominio:</strong> vocabulario que no aparece (o aparece con significado distinto) en el corpus de entrenamiento generalista. El modelo aplica el prior estadístico del corpus general, que puede ser completamente inadecuado para el dominio real.</li>
+<li><strong>Tareas con sesgos de alineamiento:</strong> los modelos alineados (RLHF/DPO) tienen tendencias conservadoras que pueden clasificar erróneamente contenido legítimo en dominios sensibles — incluso con instrucciones explícitas de no hacerlo.</li>
+<li><strong>Formatos de output muy específicos:</strong> el modelo tiende al formato estadísticamente más frecuente en su corpus, que puede no coincidir con el formato requerido.</li>
+</ul>
+<div class="warning">
+<strong>⚠️ Anti-patrón crítico: el "prompt determinista"</strong>
+    Afirmar que un buen system prompt convierte al LLM en un sistema determinista, reproducible y auditable es una simplificación incorrecta. El prompt comprime la distribución de outputs, pero no elimina la naturaleza probabilística del modelo. Con temperatura=0 y semilla fija en la misma infraestructura, se obtiene reproducibilidad funcional alta (el manual no fija una cifra medida), no determinismo absoluto. Las fuentes reales de variación en producción son: actualizaciones del modelo por el proveedor, cambios de infraestructura y llamadas concurrentes sin semilla fijada.
+  </div>

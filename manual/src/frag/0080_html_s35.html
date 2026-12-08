@@ -1,0 +1,25 @@
+<!-- ═══ FIN DIAGRAMA: RAGAS ═══ -->
+<h2 id="s35">3.5 El pipeline de evaluación continua</h2>
+<p>En tu pipeline de datos tienes monitorización de calidad continua: alertas cuando un porcentaje de nulos sube, cuando la distribución de un campo cambia, cuando aparecen valores fuera de rango. El equivalente en sistemas IA es un pipeline de evaluación continua sobre muestras de producción.</p>
+<div class="comparativa">
+<div class="comp-lado viejo">
+<h4>Lo que ya haces: <span>Monitorización de datos</span></h4>
+<ul>
+<li>Alertas sobre null rates</li>
+<li>Detección de data drift en distribuciones</li>
+<li>Validación de esquema en nuevas cargas</li>
+<li>Dashboards de completitud por tabla</li>
+<li>Tests de Great Expectations / dbt</li>
+</ul>
+</div>
+<div class="comp-lado nuevo">
+<h4>Lo que añadirás: <span>Monitorización de outputs IA</span></h4>
+<ul>
+<li>Alertas sobre faithfulness score bajo</li>
+<li>Detección de concept drift en preguntas</li>
+<li>Validación de respuestas contra golden dataset</li>
+<li>Dashboards de calidad por tipo de pregunta / segmento</li>
+<li>Evaluación con RAGAS / DeepEval / LangSmith</li>
+</ul>
+</div>
+</div>

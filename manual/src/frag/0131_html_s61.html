@@ -1,0 +1,27 @@
+<h2 id="s61">6.1 El punto ciego de la búsqueda semántica</h2>
+<p>Supón que tienes un corpus de contratos y el usuario busca el número de contrato <code>C-2024-0891</code>. La búsqueda semántica probablemente falle: ese código no tiene "significado" semántico, solo identidad exacta. Lo mismo ocurre con nombres de personas, códigos de producto, IDs de sistema o referencias legales.</p>
+<p>La búsqueda semántica brilla con conceptos y sinónimos. La búsqueda léxica clásica brilla con términos exactos. Los sistemas reales necesitan ambas.</p>
+<div class="comparativa">
+<div class="comp-lado a">
+<h4>Búsqueda léxica (BM25)</h4>
+<ul>
+<li>✅ Términos exactos: códigos, IDs, nombres</li>
+<li>✅ Reproducible y explicable</li>
+<li>✅ Sin coste de modelo</li>
+<li>❌ No entiende sinónimos</li>
+<li>❌ Falla con reformulaciones</li>
+<li>❌ Sensible a errores tipográficos</li>
+</ul>
+</div>
+<div class="comp-lado b">
+<h4>Búsqueda semántica (vectorial)</h4>
+<ul>
+<li>✅ Sinónimos y paráfrasis</li>
+<li>✅ Consultas en lenguaje natural</li>
+<li>✅ Robusta ante reformulaciones</li>
+<li>❌ Falla con términos exactos</li>
+<li>❌ Requiere modelo de embedding</li>
+<li>❌ Menos explicable</li>
+</ul>
+</div>
+</div>

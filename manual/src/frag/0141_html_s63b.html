@@ -1,0 +1,37 @@
+<h2 id="s63b" data-nivel="profundidad">6.3b Re-ranking con diversidad: cuando la relevancia no es suficiente</h2>
+<p>Los rerankers estándar maximizan la <em>relevancia individual</em> de cada fragmento respecto a la query. El problema: si los top-5 candidatos dicen prácticamente lo mismo con palabras distintas, el LLM recibe información redundante y puede ignorar fragmentos minoritarios pero cruciales. Este es el <strong>problema de la redundancia en retrieval</strong>, y se vuelve especialmente grave en corpus con muchos documentos temáticamente solapados.</p>
+<div class="concepto-autor" style="margin:28px 0;">
+<span class="concepto-badge">📐 Concepto operativo</span>
+<div class="concepto-nombre">La periferia del corpus</div>
+<div class="concepto-def">En cualquier corpus, el retrieval por similitud coseno tiende a recuperar los fragmentos más <em>centrales</em> de la distribución — los más similares a la query, que suelen ser también los más frecuentes y representativos. Los fragmentos <em>periféricos</em> — menos frecuentes, con terminología de nicho, procedentes de documentos menos citados — quedan sistemáticamente fuera del top-K aunque puedan contener la información más específica y exacta que el usuario necesita. Un sistema que solo maximiza relevancia deja esa periferia inaccesible.</div>
+<div class="concepto-estado">La solución es combinar relevancia con diversidad en el paso de re-ranking.</div>
+</div>
+<h3>MMR: Maximal Marginal Relevance</h3>
+<p><strong>MMR (Maximal Marginal Relevance)</strong>, introducido por Carbonell y Goldstein (1998) y adoptado masivamente en sistemas RAG modernos, resuelve este problema con una fórmula iterativa:</p>
+<div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin:20px 0;font-family:monospace;font-size:.9rem;">
+    MMR(dᵢ) = λ · sim(dᵢ, q) − (1−λ) · max<sub>dⱼ∈S</sub> sim(dᵢ, dⱼ)
+    <div style="font-family:'IBM Plex Sans',sans-serif;font-size:.82rem;color:var(--muted);margin-top:10px;">
+      donde <strong>q</strong> = query, <strong>S</strong> = fragmentos ya seleccionados, <strong>λ</strong> ∈ [0,1] controla el equilibrio relevancia/diversidad
+    </div>
+</div>
+<p>En cada iteración, MMR selecciona el fragmento que maximiza simultáneamente su similitud con la query <em>y</em> su diferencia respecto a los fragmentos ya elegidos. El resultado: un conjunto de top-K que cubre ángulos distintos del problema en lugar de repetir el más probable.</p>
+<table>
+<thead><tr><th scope="col">λ</th><th scope="col">Comportamiento</th><th scope="col">Cuándo usarlo</th></tr></thead>
+<tbody>
+<tr><td>λ = 1,0</td><td>Relevancia pura (sin diversidad). Equivalente a re-ranking estándar.</td><td>Preguntas factuales con una única respuesta correcta</td></tr>
+<tr><td>λ = 0,7</td><td>Prioriza relevancia pero descarta redundantes.</td><td>Estándar recomendado para producción general</td></tr>
+<tr><td>λ = 0,5</td><td>Equilibrio relevancia/diversidad.</td><td>Corpus con muchos documentos solapados; preguntas exploratorias</td></tr>
+<tr><td>λ = 0,3</td><td>Prioriza cobertura amplia. Puede incluir fragmentos poco relevantes.</td><td>Resúmenes multi-perspectiva; auditoría de corpus</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 MMR en LangChain y LlamaIndex</strong>
+    Ambos frameworks implementan MMR de forma nativa. En LangChain: <code>vectorstore.as_retriever(search_type="mmr", search_kwargs={"k": 5, "lambda_mult": 0.7})</code>. En LlamaIndex: <code>VectorIndexRetriever(similarity_top_k=20)</code> seguido de un <code>MMRPostprocessor(threshold=0.7)</code>. El patrón habitual: recuperar un top-K amplio (20-50 candidatos) con el retrieval estándar, y luego aplicar MMR para reducir a los 5-10 fragmentos finales que pasarán al LLM.
+  </div>
+<!-- ═══ DIAGRAMA: MMR ═══ -->
+<p style="margin:10px 0 12px;font-size:0.92rem;line-height:1.7;color:#374151;">
+    Mueve el slider para ajustar λ y observa cómo cambia la selección de los 4 mejores
+    fragmentos. Con λ=1 solo importa la relevancia — el sistema elige los más similares
+    aunque sean casi idénticos. Con λ bajo, la diversidad penaliza las repeticiones.
+  </p>
+<div id="rag-mmr" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:20px;background:#f8f9fc;padding:16px 20px">

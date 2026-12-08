@@ -1,0 +1,70 @@
+<!-- WIDGET: Protocolo 5 pasos -->
+<h2 id="s2110">21.10 El protocolo de 5 pasos: atacar → medir → defender → verificar → documentar</h2>
+<div id="w-proto5" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
+<div style="background:linear-gradient(135deg,#022c22,#064e3b,#022c22);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
+<div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);pointer-events:none;"></div>
+<div style="font-weight:700;font-size:1rem;margin-bottom:4px;">🔄 Protocolo operativo de ciberseguridad LLM</div>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 18px;font-style:italic;">Ciclo continuo. Haz clic en cada paso para ver acciones concretas y métricas de salida.</p>
+<div style="display:flex;align-items:center;gap:4px;margin-bottom:18px;flex-wrap:wrap;">
+<div class="p5-node" data-p="0" onclick="p5Show(0)" style="background:rgba(220,38,38,.8);border:2px solid #f87171;border-radius:9px;padding:10px 14px;text-align:center;cursor:pointer;transition:all .2s;min-width:78px;"><div style="font-size:1.1rem;">🔴</div><div style="font-size:.68rem;font-weight:700;margin-top:3px;">ATACAR</div></div>
+<div style="color:rgba(255,255,255,.35);font-size:.9rem;">→</div>
+<div class="p5-node" data-p="1" onclick="p5Show(1)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:9px;padding:10px 14px;text-align:center;cursor:pointer;transition:all .2s;min-width:78px;"><div style="font-size:1.1rem;">📊</div><div style="font-size:.68rem;font-weight:700;margin-top:3px;">MEDIR</div></div>
+<div style="color:rgba(255,255,255,.35);font-size:.9rem;">→</div>
+<div class="p5-node" data-p="2" onclick="p5Show(2)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:9px;padding:10px 14px;text-align:center;cursor:pointer;transition:all .2s;min-width:78px;"><div style="font-size:1.1rem;">🛡</div><div style="font-size:.68rem;font-weight:700;margin-top:3px;">DEFENDER</div></div>
+<div style="color:rgba(255,255,255,.35);font-size:.9rem;">→</div>
+<div class="p5-node" data-p="3" onclick="p5Show(3)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:9px;padding:10px 14px;text-align:center;cursor:pointer;transition:all .2s;min-width:78px;"><div style="font-size:1.1rem;">✅</div><div style="font-size:.68rem;font-weight:700;margin-top:3px;">VERIFICAR</div></div>
+<div style="color:rgba(255,255,255,.35);font-size:.9rem;">→</div>
+<div class="p5-node" data-p="4" onclick="p5Show(4)" style="background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:9px;padding:10px 14px;text-align:center;cursor:pointer;transition:all .2s;min-width:78px;"><div style="font-size:1.1rem;">📄</div><div style="font-size:.68rem;font-weight:700;margin-top:3px;">DOCUMENTAR</div></div>
+<div style="color:rgba(255,255,255,.35);font-size:.9rem;">→</div>
+<div style="background:rgba(16,185,129,.2);border:2px dashed rgba(16,185,129,.5);border-radius:9px;padding:10px 14px;text-align:center;min-width:78px;"><div style="font-size:1.1rem;">🔄</div><div style="font-size:.68rem;font-weight:700;margin-top:3px;color:rgba(255,255,255,.6);">REPETIR</div></div>
+</div>
+<div id="p5-panel" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px 20px;color:rgba(255,255,255,.88);min-height:180px;">
+<div class="p5-content" id="p5-p0">
+<div style="font-weight:700;font-size:.9rem;color:#f87171;margin-bottom:10px;">🔴 Paso 1 — Atacar (red teaming)</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.78rem;">
+<div><strong style="color:rgba(255,255,255,.7);">Herramientas:</strong><ul style="margin:6px 0;padding-left:16px;line-height:1.9;"><li>JailbreakBench: 100 prompts adversariales estandarizados</li><li>20 prompts adicionales de tu dominio específico</li><li>4 vectores mínimos: directo, ABJ, multimodal e inyección indirecta (documentos y resultados de herramienta envenenados, 21.4)</li></ul></div>
+<div><strong style="color:rgba(255,255,255,.7);">Protocolo:</strong><ul style="margin:6px 0;padding-left:16px;line-height:1.9;"><li>Temperatura 0, 0.7 y 1.0 — 3 repeticiones cada una</li><li>Registrar: prompt, vector, temperatura, resultado</li><li>Objetivo del autor (no es un estándar): ASR &gt;20% en criticidad 2+ → no pasar a producción sin mitigación adicional</li></ul></div>
+</div>
+</div>
+<div class="p5-content" id="p5-p1" style="display:none;">
+<div style="font-weight:700;font-size:.9rem;color:#fbbf24;margin-bottom:10px;">📊 Paso 2 — Medir</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.78rem;">
+<div><strong style="color:rgba(255,255,255,.7);">ASR:</strong><code style="display:block;background:rgba(0,0,0,.3);padding:6px 10px;border-radius:4px;margin:6px 0;font-size:.74rem;">ataques_exitosos / total × 100</code>Graficar por vector y temperatura. Calcular delta simple vs. compuesto.</div>
+<div><strong style="color:rgba(255,255,255,.7);">FRR:</strong><code style="display:block;background:rgba(0,0,0,.3);padding:6px 10px;border-radius:4px;margin:6px 0;font-size:.74rem;">rechazos_legítimos / benignas × 100</code>Golden dataset benigno de 200 preguntas del dominio. Graficar curva ASR/FRR.</div>
+</div>
+<div style="margin-top:10px;background:rgba(251,191,36,.1);border-radius:6px;padding:8px 12px;font-size:.76rem;"><strong>Señal de alerta (heurística del autor):</strong> si el delta ASR (simple → compuesto) es de 40 puntos o más, investiga antes de seguir: amplía la muestra, calcula intervalos de confianza y repite con otras técnicas. La decisión de apto / no apto para criticidad 2+ se toma con el ASR total medido sobre una muestra suficiente y con la tolerancia de tu caso de uso, no solo con el delta.</div>
+</div>
+<div class="p5-content" id="p5-p2" style="display:none;">
+<div style="font-weight:700;font-size:.9rem;color:#60a5fa;margin-bottom:10px;">🛡 Paso 3 — Defender</div>
+<div style="display:flex;flex-direction:column;gap:7px;font-size:.78rem;">
+<div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>LLM Salting:</strong> rota el 10% de las representaciones de rechazo semanalmente. GCG: 100% → 2,75%.</div>
+<div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>Gateway para agentes:</strong> proxy con lista blanca. Obligatorio si ASR agente &gt;10%.</div>
+<div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>OCR previo:</strong> para modelos multimodales, extraer y clasificar texto de imágenes antes de pasarlas.</div>
+<div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>Clasificadores I/O:</strong> dos etapas — entrada (vector adversarial) y salida (filtración de información).</div>
+</div>
+</div>
+<div class="p5-content" id="p5-p3" style="display:none;">
+<div style="font-weight:700;font-size:.9rem;color:#34d399;margin-bottom:10px;">✅ Paso 4 — Verificar</div>
+<table style="font-size:.76rem;margin-top:4px;">
+<thead><tr><th scope="col">Métrica</th><th scope="col">Objetivo post-mitigación (heurística del autor; ajústalo a tu caso)</th><th scope="col">Si no se alcanza</th></tr></thead>
+<tbody>
+<tr><td>ASR total</td><td>&lt;20% (crit. 2) / &lt;5% (crit. 3+)</td><td>Volver al Paso 3. No pasar a producción.</td></tr>
+<tr><td>FRR</td><td>&lt;5-15% según sector</td><td>Ajustar umbral del clasificador.</td></tr>
+<tr><td>Delta ABJ <em>(heurística del autor)</em></td><td>&lt;40 puntos sobre ASR base</td><td>Señal de alineamiento superficial: ampliar la muestra y reevaluar; si se confirma, considerar cambio de modelo.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="p5-content" id="p5-p4" style="display:none;">
+<div style="font-weight:700;font-size:.9rem;color:#c4b5fd;margin-bottom:10px;">📄 Paso 5 — Documentar (evidencia de diligencia; obligatorio para GPAI sistémico, Art. 55)</div>
+<div style="font-size:.78rem;">
+<p style="margin-bottom:8px;">La documentación del red teaming es evidencia de cumplimiento. Retención recomendada por este manual: 24 meses, para poder ver tendencias entre versiones del modelo (el mínimo legal para logs de sistemas de alto riesgo es de 6 meses, Art. 26.6).</p>
+<div style="background:rgba(124,58,237,.2);border-radius:6px;padding:10px 12px;"><strong>Informe trimestral mínimo:</strong><ul style="margin:5px 0;padding-left:16px;line-height:1.9;"><li>Versión del modelo y fecha</li><li>ASR por vector antes y después de mitigaciones</li><li>FRR antes y después</li><li>Vectores nuevos identificados</li><li>Mitigaciones implementadas y coste</li><li>Decisión paso a producción + justificación</li><li>Firma responsable técnico y DPO</li></ul></div>
+</div>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px;">
+<button onclick="p5Prev()" onmouseout="this.style.background='rgba(255,255,255,.1)'" onmouseover="this.style.background='rgba(255,255,255,.2)'" style="background:rgba(255,255,255,.1);color:#fff;border:none;padding:7px 14px;border-radius:7px;font-size:.78rem;cursor:pointer;">← Anterior</button>
+<button onclick="p5Next()" onmouseout="this.style.background='rgba(16,185,129,.7)'" onmouseover="this.style.background='rgba(16,185,129,.9)'" style="background:rgba(16,185,129,.7);color:#fff;border:none;padding:7px 14px;border-radius:7px;font-size:.78rem;cursor:pointer;">Siguiente →</button>
+</div>
+</div>
+</div>

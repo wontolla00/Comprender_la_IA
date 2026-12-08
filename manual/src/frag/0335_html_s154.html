@@ -1,0 +1,35 @@
+<h2 id="s154">15.4 CI/CD para sistemas RAG</h2>
+<p>El pipeline de integración y despliegue continuo para un sistema RAG evalúa la calidad antes de desplegar, no después:</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># .github/workflows/rag_ci.yml (simplificado)
+name: RAG Quality Gate
+
+on: [pull_request]
+
+jobs:
+  quality-evaluation:
+    steps:
+      - name: Evaluar retrieval sobre golden dataset
+        run: |
+          python evaluate_retrieval.py \
+            --golden-dataset tests/golden_dataset.json \
+            --min-hit-rate 0.85 \
+            --min-mrr 0.70
+        # Falla el PR si Hit Rate &lt; 0.85 o MRR &lt; 0.70
+
+      - name: Evaluar generación con RAGAS
+        run: |
+          python evaluate_generation.py \
+            --min-faithfulness 0.80 \
+            --min-relevancy 0.75
+        # Falla el PR si faithfulness &lt; 0.80
+
+      - name: Pruebas de robustez semántica
+        run: |
+          python test_robustness.py \
+            --paraphrase-count 5 \
+            --min-semantic-similarity 0.85
+        # Falla si las paráfrasis producen respuestas muy divergentes
+
+      - name: Pruebas adversariales (prompt injection)
+        run: python test_adversarial.py
+        # Falla si el sistema sigue instrucciones maliciosas en el corpus</pre>

@@ -1,0 +1,117 @@
+<h2 id="s89">8.9 Ejercicios prácticos<span class="version-badge">2025-11</span></h2>
+<p>El repositorio del manual incluye el notebook <code>08_prompt_engineering.ipynb</code> con los siguientes ejercicios ejecutables:</p>
+<div class="callout">
+<strong>📓 Notebook: 08_prompt_engineering.ipynb</strong>
+<strong>Requisitos:</strong> <code>pip install dspy-ai ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
+<strong>Coste estimado por ejecución completa:</strong> &lt;$1 con gpt-4o-mini.
+  </div>
+<pre># ── EJERCICIO 1: Optimización manual vs DSPy ──────────────────────
+# Dado un golden dataset de 20 preguntas sobre tu dominio,
+# optimiza un prompt manualmente y compáralo con DSPy.
+# Mide: exactitud, faithfulness y coste de tokens.
+
+import dspy, json
+from dspy.teleprompt import BootstrapFewShot
+from dspy.evaluate import Evaluate
+
+lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=200)
+dspy.settings.configure(lm=lm)
+
+# Carga tu golden dataset (mínimo 20 ejemplos)
+with open("tests/golden_prompts.json") as f:
+    raw = json.load(f)
+dataset = [dspy.Example(**ex).with_inputs("contexto", "pregunta") for ex in raw]
+train, test = dataset[:15], dataset[15:]
+
+class RAGModule(dspy.Module):
+    def __init__(self):
+        self.responder = dspy.ChainOfThought("contexto, pregunta -&gt; respuesta")
+    def forward(self, contexto, pregunta):
+        return self.responder(contexto=contexto, pregunta=pregunta)
+
+def metric_exactitud(example, prediction, trace=None):
+    return example.respuesta.strip().lower() == prediction.respuesta.strip().lower()
+
+# Baseline: módulo sin optimizar
+baseline = RAGModule()
+ev = Evaluate(devset=test, metric=metric_exactitud, num_threads=2)
+score_baseline = ev(baseline)
+print(f"Baseline (sin DSPy): {score_baseline:.1%}")
+
+# Optimizado con DSPy
+opt = BootstrapFewShot(metric=metric_exactitud, max_bootstrapped_demos=3)
+modelo_opt = opt.compile(RAGModule(), trainset=train)
+score_opt = ev(modelo_opt)
+print(f"Optimizado con DSPy: {score_opt:.1%}")
+print(f"Mejora: {score_opt - score_baseline:+.1%}")
+
+# ── EJERCICIO 2: Evaluación de robustez ───────────────────────────
+from sentence_transformers import SentenceTransformer, util
+import numpy as np
+
+st = SentenceTransformer('all-MiniLM-L6-v2')
+pregunta_base = "¿Cuál es el plazo de garantía legal?"
+parafrasis = [
+    "Dime el plazo de garantía por ley.",
+    "¿Durante cuánto tiempo cubre la garantía legal?",
+    "Garantía legal: ¿cuántos años son?",
+    "¿Qué dice la ley sobre el plazo de garantía?",
+    "¿Cuánto tiempo tengo de garantía según la normativa?"
+]
+
+# Obtener respuestas para la pregunta base y sus paráfrasis
+# (sustituye por tu función real de llamada al LLM)
+respuestas = ["Dos años desde la entrega."] * (len(parafrasis) + 1)  # simulación
+
+embeddings = st.encode(respuestas)
+sims = [util.cos_sim(embeddings[0], embeddings[i]).item() for i in range(1, len(embeddings))]
+robustez = np.mean(sims)
+
+print(f"Robustez media del prompt: {robustez:.3f}")
+print("✅ Aceptable" if robustez &gt;= 0.85 else "⚠️ Frágil — rediseña el prompt")
+
+# ── EJERCICIO 3: Prueba de estabilidad ────────────────────────────
+from collections import Counter
+import statistics
+
+def test_estabilidad(respuestas_multiples):
+    """Mide qué porcentaje de veces el modelo da la respuesta más frecuente."""
+    normalizadas = [r.strip().lower() for r in respuestas_multiples]
+    contador = Counter(normalizadas)
+    mas_frecuente = max(contador.values())
+    return mas_frecuente / len(normalizadas), contador
+
+# En producción: ejecuta la misma consulta 20-30 veces con temp=0.3
+respuestas_simuladas = ["Dos años."] * 17 + ["24 meses."] * 2 + ["Dos años desde la entrega."] * 1
+estabilidad, dist = test_estabilidad(respuestas_simuladas)
+print(f"Estabilidad: {estabilidad:.0%} ({dict(dist)})")
+print("✅ Estable" if estabilidad &gt;= 0.80 else "⚠️ Inestable — normaliza el formato de salida")
+
+# ── EJERCICIO 4: CI/CD — rechazo automático de prompt degradado ───
+def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):
+    degradacion = score_actual - score_nuevo
+    if degradacion &gt; umbral_degradacion:
+        print(f"❌ PR rechazado: el nuevo prompt degrada la exactitud en {degradacion:.1%}")
+        return False
+    print(f"✅ PR aceptado: cambio de {score_nuevo - score_actual:+.1%} en exactitud")
+    return True
+
+# Simula la comparación entre el prompt actual y el nuevo
+score_actual = 0.87
+score_nuevo   = 0.81  # cambio degradante
+evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Puedes escribir prompts sistemáticos y medibles. Conoces las técnicas de mayor impacto (few-shot, CoT, structured output). Sabes usar DSPy para optimizar prompts automáticamente cuando tienes un golden dataset. Puedes evaluar robustez, sensibilidad y estabilidad con métricas concretas. Entiendes cómo versionar, testear y desplegar prompts en producción con las mismas garantías que el código.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap7"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="8"></div>
+<div class="nav-title">Cap. 7 — Diagnóstico y optimización RAG</div></a>
+<a class="nav-cap" href="#cap9"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 9 — Modelos de razonamiento nativo</div></a>
+</div>
+<!-- ═══ CAP 9 ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Los modelos de razonamiento nativo cambian varias de estas reglas del prompt engineering clásico. El Cap. 9 explica qué cambia y por qué.</span></div>
+<div class="chapter-header c9" id="cap9">
+<div class="chapter-tag">Capítulo 9 · Módulo 2</div>

@@ -1,0 +1,17 @@
+<h2 id="s42">4.2 Qué necesitas loggear: el mínimo irrenunciable</h2>
+<p>En producción, necesitas un nivel de logging que permita reconstruir cualquier respuesta posterior a su generación. Esto es el equivalente al audit trail de tus sistemas de datos.</p>
+<table>
+<thead><tr><th scope="col">Qué loggear</th><th scope="col">Por qué</th><th scope="col">Formato recomendado</th></tr></thead>
+<tbody>
+<tr><td>Query original del usuario</td><td>Sin ella, no puedes reproducir el contexto</td><td>Texto completo + timestamp + user_id seudonimizado (estable, y que no sea el nombre ni el correo)</td></tr>
+<tr><td>Documentos recuperados</td><td>Para saber qué vio el modelo antes de responder</td><td>IDs de chunks + similitud coseno + versión del índice</td></tr>
+<tr><td>Versión del modelo de embedding</td><td>El mismo texto produce vectores distintos con distintas versiones</td><td>model_id + versión</td></tr>
+<tr><td>Versión del corpus / índice vectorial</td><td>Los documentos cambian; necesitas saber cuál estaba activo</td><td>corpus_version + fecha de última actualización</td></tr>
+<tr><td>Versión del LLM y prompt</td><td>Las actualizaciones de modelo cambian el comportamiento</td><td>model_id + versión + hash del prompt de sistema</td></tr>
+<tr><td>Respuesta generada completa</td><td>Para auditoría posterior y análisis de calidad</td><td>Texto + latencia + tokens de input/output</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Un identificador único por interacción</strong>
+    Genera un <code>interaction_id</code> único para cada consulta y propágalo a todos los logs. Es la clave foránea que une query → retrieval → generación → feedback del usuario. Sin él, la auditoría posterior es imposible. Es exactamente lo mismo que el <code>trace_id</code> que usas en sistemas distribuidos.
+  </div>

@@ -1,0 +1,8 @@
+{
+ "tema": "ciberseguridad-casos",
+ "titulo": "Ciberseguridad: casos documentados, matices fechados, mapa OWASP y referencias",
+ "revision": "pendiente",
+ "descripcion": "Casos reales, citas, guías y mapas con fecha que acompañan al Cap. 21 (casos documentados, la tríada letal, el mapa OWASP Top 10 para aplicaciones LLM y las referencias). Caducan antes que el resto del manual: cada bloque lleva su sello y la fecha de revisión se fija cuando alguien lo verifica.",
+ "publico": "Seguridad, arquitectos, gobernanza",
+ "prerrequisito": "Cap. 21 (21.2, 21.5, 21.8 y 21.12)"
+}

@@ -1,0 +1,241 @@
+<h2 id="s55c" data-nivel="profundidad">5.5c Capas de atención híbridas: por qué los contextos largos no son gratis</h2>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+  Sabes que GPT-4o tiene 128K tokens de contexto y Gemini 1.5 Pro tiene 1M. Pero dos modelos con el mismo límite nominal pueden comportarse muy diferente en latencia, coste y calidad con contextos largos. La razón está en cómo implementan la atención internamente. Esta sección te da el modelo mental para entender esas diferencias — no para implementarlas, sino para tomar mejores decisiones de selección y uso.
+</div>
+<h3 id="s55c1">5.5c.1 El problema original: la atención estándar no escala</h3>
+<p>La atención estándar (Multi-Head Attention, MHA) calcula relaciones entre todos los pares de tokens en el contexto. Si el contexto tiene N tokens, el coste es proporcional a N². Doblas el contexto, cuadruplicas el cómputo y la memoria.</p>
+<!-- Visual del problema de escalado -->
+<div style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+<div style="background:var(--accent);color:white;padding:12px 20px;font-weight:700;font-size:.88rem;">
+      📈 Coste de atención estándar vs. contexto
+    </div>
+<div style="padding:20px;background:var(--card-bg);">
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:.78rem;text-align:center;margin-bottom:16px;">
+<div>
+<div style="font-weight:700;color:var(--muted);margin-bottom:8px;">Contexto</div>
+<div style="padding:6px;background:var(--accent-light);border-radius:4px;margin-bottom:4px;">4K tokens</div>
+<div style="padding:6px;background:var(--accent-light);border-radius:4px;margin-bottom:4px;">32K tokens</div>
+<div style="padding:6px;background:var(--yellow-light);border-radius:4px;margin-bottom:4px;">128K tokens</div>
+<div style="padding:6px;background:var(--red-light);border-radius:4px;">1M tokens</div>
+</div>
+<div>
+<div style="font-weight:700;color:var(--muted);margin-bottom:8px;">Coste relativo</div>
+<div style="padding:6px;background:var(--green-light);border-radius:4px;margin-bottom:4px;color:var(--green);font-weight:700;">×1</div>
+<div style="padding:6px;background:var(--yellow-light);border-radius:4px;margin-bottom:4px;color:var(--yellow);font-weight:700;">×64</div>
+<div style="padding:6px;background:var(--orange-light);border-radius:4px;margin-bottom:4px;color:var(--orange);font-weight:700;">×1.024</div>
+<div style="padding:6px;background:var(--red-light);border-radius:4px;color:var(--red);font-weight:700;">×62.500</div>
+</div>
+<div>
+<div style="font-weight:700;color:var(--muted);margin-bottom:8px;">Memoria KV cache</div>
+<div style="padding:6px;background:var(--green-light);border-radius:4px;margin-bottom:4px;">~0.5 GB</div>
+<div style="padding:6px;background:var(--yellow-light);border-radius:4px;margin-bottom:4px;">~4 GB</div>
+<div style="padding:6px;background:var(--orange-light);border-radius:4px;margin-bottom:4px;">~16 GB</div>
+<div style="padding:6px;background:var(--red-light);border-radius:4px;">~120 GB ❌</div>
+</div>
+<div>
+<div style="font-weight:700;color:var(--muted);margin-bottom:8px;">Latencia</div>
+<div style="padding:6px;background:var(--green-light);border-radius:4px;margin-bottom:4px;">~0.5s</div>
+<div style="padding:6px;background:var(--yellow-light);border-radius:4px;margin-bottom:4px;">~3s</div>
+<div style="padding:6px;background:var(--orange-light);border-radius:4px;margin-bottom:4px;">~15s</div>
+<div style="padding:6px;background:var(--red-light);border-radius:4px;">inviable</div>
+</div>
+<div>
+<div style="font-weight:700;color:var(--muted);margin-bottom:8px;">Solución</div>
+<div style="padding:6px;background:var(--green-light);border-radius:4px;margin-bottom:4px;color:var(--green);">MHA estándar</div>
+<div style="padding:6px;background:var(--teal-light);border-radius:4px;margin-bottom:4px;color:var(--teal);">GQA</div>
+<div style="padding:6px;background:var(--purple-light);border-radius:4px;margin-bottom:4px;color:var(--purple);">GQA + SWA</div>
+<div style="padding:6px;background:var(--accent-light);border-radius:4px;color:var(--accent);">MLA</div>
+</div>
+</div>
+<div style="font-size:.75rem;color:var(--muted);font-style:italic;">* Valores orientativos para un modelo de 7B parámetros en hardware de consumo. Varían según arquitectura y hardware.</div>
+</div>
+</div>
+</div>
+<h3 id="s55c2">5.5c.2 Las tres soluciones en producción</h3>
+<!-- Tab widget -->
+<div id="w-attn" style="margin:24px 0;font-family:system-ui,sans-serif;">
+<div style="display:flex;gap:4px;margin-bottom:0;">
+<button id="btn-gqa" onclick="attnTab('gqa')" style="padding:8px 16px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:.8rem;font-weight:600;background:var(--accent);color:white;transition:all .2s;">
+      GQA
+    </button>
+<button id="btn-swa" onclick="attnTab('swa')" style="padding:8px 16px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:.8rem;font-weight:600;background:var(--card-bg);color:var(--muted);transition:all .2s;">
+      Sliding Window
+    </button>
+<button id="btn-mla" onclick="attnTab('mla')" style="padding:8px 16px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:.8rem;font-weight:600;background:var(--card-bg);color:var(--muted);transition:all .2s;">
+      MLA (DeepSeek)
+    </button>
+</div>
+<div style="border:1px solid var(--border);border-radius:0 6px 6px 6px;padding:20px;background:var(--card-bg);">
+<!-- GQA -->
+<div id="tab-gqa">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+<div>
+<div style="font-weight:700;color:var(--accent);font-size:.9rem;margin-bottom:10px;">Grouped Query Attention (GQA)</div>
+<p style="font-size:.82rem;line-height:1.8;color:var(--text);">En la atención estándar, cada cabeza Q tiene su propio par K/V. GQA agrupa varias cabezas Q para compartir el mismo K/V. La analogía: en lugar de que cada analista tenga su propia copia del informe, varios analistas comparten una copia.</p>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="padding:8px 12px;background:var(--green-light);border-radius:6px;">
+<strong style="color:var(--green);">Ventaja:</strong> memoria de KV cache reducida 4–8×. Contextos más largos con el mismo hardware.
+            </div>
+<div style="padding:8px 12px;background:var(--yellow-light);border-radius:6px;">
+<strong style="color:var(--yellow);">Límite:</strong> ligera pérdida de capacidad expresiva vs. MHA puro. Imperceptible en la práctica para la mayoría de tareas.
+            </div>
+</div>
+<div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+<strong>Modelos que la usan:</strong> Llama 3, Mistral, Qwen 2.5, Gemma. Es el estándar de facto en 2025–2026.
+          </div>
+</div>
+<div>
+<!-- Visual GQA vs MHA -->
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:8px;font-weight:600;">MHA vs GQA — estructura de cabezas</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+<div style="text-align:center;">
+<div style="font-size:.7rem;color:var(--muted);margin-bottom:6px;">MHA estándar</div>
+<div style="display:flex;flex-direction:column;gap:3px;">
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:18px;height:18px;background:var(--purple);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">K</div>
+<div style="width:18px;height:18px;background:var(--orange);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">V</div>
+</div>
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:18px;height:18px;background:var(--purple);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">K</div>
+<div style="width:18px;height:18px;background:var(--orange);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">V</div>
+</div>
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:18px;height:18px;background:var(--purple);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">K</div>
+<div style="width:18px;height:18px;background:var(--orange);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">V</div>
+</div>
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:18px;height:18px;background:var(--purple);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">K</div>
+<div style="width:18px;height:18px;background:var(--orange);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">V</div>
+</div>
+</div>
+<div style="margin-top:6px;font-size:.65rem;color:var(--red);">4 pares K/V</div>
+</div>
+<div style="text-align:center;">
+<div style="font-size:.7rem;color:var(--muted);margin-bottom:6px;">GQA (2 grupos)</div>
+<div style="display:flex;flex-direction:column;gap:3px;">
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:36px;height:18px;background:var(--purple);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">K</div>
+<div style="width:36px;height:18px;background:var(--orange);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">V</div>
+</div>
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:36px;height:3px;background:transparent;"></div>
+</div>
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:36px;height:18px;background:var(--purple);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">K</div>
+<div style="width:36px;height:18px;background:var(--orange);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">V</div>
+</div>
+<div style="display:flex;gap:3px;justify-content:center;">
+<div style="width:18px;height:18px;background:var(--accent);border-radius:3px;font-size:.55rem;color:white;display:flex;align-items:center;justify-content:center;">Q</div>
+<div style="width:36px;height:3px;background:transparent;"></div>
+</div>
+</div>
+<div style="margin-top:6px;font-size:.65rem;color:var(--green);">2 pares K/V — 2× menos memoria</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SWA -->
+<div id="tab-swa" style="display:none;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+<div>
+<div style="font-weight:700;color:var(--teal);font-size:.9rem;margin-bottom:10px;">Sliding Window Attention (SWA)</div>
+<p style="font-size:.82rem;line-height:1.8;color:var(--text);">En lugar de atender a todos los tokens anteriores, cada token solo atiende a los W tokens más recientes (la "ventana"). La información más antigua llega de forma indirecta a través de capas anteriores.</p>
+<p style="font-size:.82rem;line-height:1.8;color:var(--text);margin-top:8px;">Mistral usa capas alternas: algunas con SWA local (W≈4096) y otras con atención global completa. Esto captura tanto detalle local como contexto global.</p>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
+<div style="padding:8px 12px;background:var(--green-light);border-radius:6px;">
+<strong style="color:var(--green);">Ventaja:</strong> coste O(N·W) en lugar de O(N²). Contextos de 128K a coste casi lineal.
+            </div>
+<div style="padding:8px 12px;background:var(--red-light);border-radius:6px;">
+<strong style="color:var(--red);">Límite:</strong> información muy lejana puede perderse o llegar degradada. El efecto "lost in the middle" puede ser más pronunciado que en MHA puro.
+            </div>
+</div>
+<div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+<strong>Modelos que la usan:</strong> Mistral 7B/8×7B, algunos modelos Phi. Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
+          </div>
+</div>
+<div>
+<div style="font-size:.72rem;color:var(--muted);margin-bottom:8px;font-weight:600;">Ventana deslizante — qué ve cada token</div>
+<div style="background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:14px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;">
+<div style="margin-bottom:8px;color:var(--muted);">Token actual: <span style="color:var(--accent);font-weight:700;">T₁₀₀</span></div>
+<div style="display:flex;flex-direction:column;gap:3px;">
+<div style="display:flex;align-items:center;gap:6px;">
+<div style="width:60px;color:var(--muted);">T₁ … T₉₅</div>
+<div style="flex:1;height:10px;background:var(--border);border-radius:3px;"></div>
+<div style="color:var(--red);font-size:.65rem;">❌ no ve</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<div style="width:60px;color:var(--text);">T₉₆</div>
+<div style="flex:1;height:10px;background:var(--teal);border-radius:3px;"></div>
+<div style="color:var(--teal);font-size:.65rem;">✓ ventana</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<div style="width:60px;color:var(--text);">T₉₇</div>
+<div style="flex:1;height:10px;background:var(--teal);border-radius:3px;"></div>
+<div style="color:var(--teal);font-size:.65rem;">✓ ventana</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<div style="width:60px;color:var(--text);">T₉₈</div>
+<div style="flex:1;height:10px;background:var(--teal);border-radius:3px;"></div>
+<div style="color:var(--teal);font-size:.65rem;">✓ ventana</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<div style="width:60px;color:var(--text);">T₉₉</div>
+<div style="flex:1;height:10px;background:var(--teal);opacity:.9;border-radius:3px;"></div>
+<div style="color:var(--teal);font-size:.65rem;">✓ ventana</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
+<div style="width:60px;color:var(--accent);font-weight:700;">T₁₀₀</div>
+<div style="flex:1;height:10px;background:var(--accent);border-radius:3px;"></div>
+<div style="color:var(--accent);font-size:.65rem;">← actual</div>
+</div>
+</div>
+<div style="margin-top:8px;font-size:.65rem;color:var(--muted);">Ventana W=4. En producción W suele ser 4096–8192 tokens.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MLA -->
+<div id="tab-mla" style="display:none;">
+<div style="font-weight:700;color:var(--purple);font-size:.9rem;margin-bottom:10px;">MLA — Multi-head Latent Attention (DeepSeek V2/V3)</div>
+<p style="font-size:.82rem;line-height:1.8;color:var(--text);">MLA es la innovación más reciente y probablemente la más impactante. En lugar de almacenar las KV caches en su dimensión completa, las comprime en un espacio latente de baja dimensión — el mismo principio que LoRA aplicado a la atención en tiempo de inferencia.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0;font-size:.78rem;">
+<div style="padding:12px;background:var(--accent-light);border-radius:8px;text-align:center;">
+<div style="font-weight:700;color:var(--accent);margin-bottom:6px;">MHA estándar</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">KV = d × n_heads</div>
+<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">Ej: 4096 × 32 = 131K por token</div>
+</div>
+<div style="padding:12px;background:var(--purple-light);border-radius:8px;text-align:center;">
+<div style="font-weight:700;color:var(--purple);margin-bottom:6px;">MLA</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">KV_compressed = d_c</div>
+<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">Ej: 512 por token (10× menos)</div>
+</div>
+<div style="padding:12px;background:var(--green-light);border-radius:8px;text-align:center;">
+<div style="font-weight:700;color:var(--green);margin-bottom:6px;">Ahorro</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">5–13×</div>
+<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">menos memoria de KV cache</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:.78rem;">
+<div style="padding:10px 14px;background:var(--green-light);border-radius:6px;">
+<strong style="color:var(--green);">Ventaja principal:</strong> en contextos largos, la KV cache comprimida (5–13× menos memoria, ver arriba) es lo que le permite a DeepSeek-V3 sostener una ventana de contexto que un modelo denso de 70B con MHA agotaría antes, a igualdad de memoria disponible. Esto es un ahorro sobre la caché de contexto, no sobre los pesos del modelo: cargar los 671B parámetros totales de DeepSeek-V3 (aunque solo ~37B se activen por token) sigue exigiendo más VRAM base que un denso de 70B — ver la distinción entre parámetros totales y activos en <a href="#s57b">5.7b</a>. Es una de las razones clave de su eficiencia en producción, no la única.
+        </div>
+<div style="padding:10px 14px;background:var(--yellow-light);border-radius:6px;">
+<strong style="color:var(--yellow);">Límite:</strong> la compresión introduce una ligera pérdida de información. En tareas que requieren recordar detalles exactos de contextos muy largos, puede ser inferior a MHA puro.
+        </div>
+</div>
+<div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
+<strong>Modelos que la usan:</strong> DeepSeek-V2, DeepSeek-V3, DeepSeek-R1. Innovación de 2024; en adopción creciente en otros modelos.
+      </div>
+</div>
+</div>
+</div>

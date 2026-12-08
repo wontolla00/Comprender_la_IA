@@ -1,0 +1,6 @@
+
+<p class="sub">Selecciona un tipo para ver qué contiene, cómo se recupera correctamente y qué riesgo tiene. Después activa el antipatrón y observa qué le ocurre a cada una.</p>
+<div class="tipos" id="mem5Tipos"></div>
+<label class="anti"><input type="checkbox" id="mem5Anti"> Antipatrón: un único vector store para todo (§6.13.2)</label>
+<div class="det" id="mem5Det" aria-live="polite"></div>
+<p class="vered">🚨 Con un solo índice, el ranking por similitud decide qué regla aplica, qué formato se recuerda y qué precedente vale: las políticas se aplican de forma inconsistente, las preferencias solo reaparecen cuando la query se les parece, y el sistema desarrolla una «personalidad» no declarada derivada de sus propios logs de ejecución.</p>

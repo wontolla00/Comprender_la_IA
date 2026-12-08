@@ -1,0 +1,35 @@
+<h2 class="h1">Búsqueda híbrida — ponderada vs RRF</h2>
+<p class="sub">Manual distingue: RRF = 1/(k+rango), no normaliza scores; RRF es más robusto que la combinación lineal ponderada. Pruébalo con las dos.</p>
+
+<div class="card">
+<label style="font-size:.8rem;font-weight:700">Query</label>
+<select id="hw72q" class="input"><option>crisis financiera</option><option>F-17 reemplazado</option><option>SBI MF</option><option>teletrabajo marzo</option></select>
+
+<div style="margin-top:12px">
+<label style="font-size:.8rem;font-weight:700">α peso ponderada: <span id="hw72av" style="color:#2563eb;font-family:monospace">0.50</span></label>
+<input type="range" id="hw72alpha" min="0" max="1" step="0.05" value="0.5" class="slider">
+<div style="display:flex;gap:12px;margin-top:6px;font-size:.75rem"><span>0=BM25 puro</span><span style="margin-left:auto">1=Vector puro</span></div>
+</div>
+
+<div class="tabs" style="margin-top:12px">
+<button class="tab active" id="hw72tab-p">Ponderada h=α·v+(1-α)·b</button>
+<button class="tab" id="hw72tab-r">RRF real 1/(60+rank)</button>
+</div>
+
+<div style="font-size:.78rem;color:var(--muted);margin-top:6px">
+<code>ponderada: score = α·vec + (1-α)·bm25</code><br>
+<code>RRF: score = Σ 1/(k + rank) donde k=60, rank posición en cada lista</code> — no necesita normalizar scores, robusto a escalas distintas.
+</div>
+</div>
+
+<div class="row">
+<div class="card"><b style="font-size:.8rem">🔵 Solo BM25</b><div id="hw72l1"></div></div>
+<div class="card"><b style="font-size:.8rem">🟢 Solo Vectorial</b><div id="hw72l2"></div></div>
+<div class="card" style="border-color:#2563eb"><b style="font-size:.8rem" id="hw72hybrid-title">⭐ Híbrido ponderada</b><div id="hw72l3"></div></div>
+</div>
+
+<div class="warn yellow">
+<strong>Manual:</strong> RRF declarado más robusto que ponderada porque no depende de normalización de scores. Código ejemplo del manual usa ponderada como baseline y etiqueta RRF como alternativa robusta.
+</div>
+</div>
+

@@ -1,0 +1,55 @@
+<h2 id="s108">10.8 Frameworks vs. custom: el marco de decisión completo</h2>
+<p>La pregunta "¿usamos LangChain o construimos custom?" no tiene respuesta universal. Tiene una respuesta que depende de tres variables: el horizonte temporal del proyecto, el nivel de criticidad del sistema (Cap. 11), y las capacidades de trazabilidad que exigirá el cliente o la regulación. Lo que sigue es el marco para tomar esa decisión de forma deliberada, no por costumbre ni por velocidad de prototipado.</p>
+<div class="warning">
+<strong>⚠️ La trampa más frecuente</strong>
+    El framework que permite entregar en 3 semanas puede ser exactamente el framework que convierte el mantenimiento del mes 4 en una pesadilla. La velocidad de entrega inicial y el coste total de propiedad son métricas diferentes. Optimizar solo la primera es una decisión de negocio legítima — pero debe tomarse conscientemente, no por omisión.
+  </div>
+<h3>Cuándo un framework es la decisión correcta</h3>
+<p>Un framework de agentes (LangChain, LangGraph, CrewAI, OpenAI Agents SDK u otros) es la elección técnicamente justificada cuando se cumplen <strong>todas</strong> estas condiciones:</p>
+<ol style="line-height:1.9;">
+<li><strong>El sistema es de criticidad Nivel 1 o Nivel 2</strong> (ver Cap. 11): el error tiene coste de tiempo o coste económico, pero no afecta derechos ni causa daño físico irreversible.</li>
+<li><strong>El horizonte es exploración o prototipo</strong>: el objetivo es validar si la IA resuelve el problema, no desplegar en producción regulada.</li>
+<li><strong>El equipo ya conoce el framework</strong>: usar un framework nuevo bajo presión de tiempo suma deuda de aprendizaje a la deuda técnica.</li>
+<li><strong>Los requisitos de trazabilidad son básicos</strong>: los logs del framework son suficientes para el nivel de auditoría requerido — no hay obligación regulatoria de reproducibilidad bit-exacta ni de atribución causal por transacción.</li>
+<li><strong>Existe un plan de migración explícito</strong>: no "si el proyecto crece lo migramos", sino una condición concreta que activa la revisión arquitectónica (por ejemplo: "cuando el volumen supere X consultas/día o cuando el sistema tome decisiones que afecten a más de Y usuarios").</li>
+</ol>
+<p>Si alguna de estas condiciones no se cumple, el framework no es la elección más barata a largo plazo — es la más cara diferida en el tiempo.</p>
+<h3>La decisión en función del horizonte temporal</h3>
+<table>
+<thead>
+<tr>
+<th scope="col">Horizonte</th>
+<th scope="col">Recomendación</th>
+<th scope="col">Condición de salida hacia custom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PoC / Demo</strong> (1–4 semanas)<br/><span style="font-size:.82rem;color:var(--muted);">Validar si la IA resuelve el problema</span></td>
+<td>✅ Framework. Velocidad de iteración es lo único que importa. La deuda técnica es aceptable porque el código puede desecharse.</td>
+<td>Cuando el PoC se convierte en proyecto real y aparece el primer requisito de trazabilidad de producción.</td>
+</tr>
+<tr>
+<td><strong>MVP / Piloto</strong> (1–3 meses)<br/><span style="font-size:.82rem;color:var(--muted);">Despliegue controlado con usuarios reales</span></td>
+<td>⚠️ Framework con condiciones. Implementar LangSmith u observabilidad equivalente desde el día 1. Auditar los logs del framework contra los requisitos de trazabilidad del cliente antes de desplegar.</td>
+<td>Cuando el cliente exige trazabilidad que el framework no provee nativamente, o cuando el sistema alcanza Nivel 3 de criticidad.</td>
+</tr>
+<tr>
+<td><strong>Producción regulada</strong> (ongoing)<br/><span style="font-size:.82rem;color:var(--muted);">Sistema en uso real con obligaciones normativas</span></td>
+<td>🔴 Evalúa custom o custom sobre framework mínimo. Las abstracciones de alto nivel ocultan exactamente lo que los auditores necesitan ver. Si el framework no permite exponer los prompts completos, los parámetros exactos y los outputs con timestamps verificables por transacción, no es apto.</td>
+<td>N/A — es el destino final, no hay salida hacia otro estado.</td>
+</tr>
+</tbody>
+</table>
+<h3>La respuesta directa a "3 semanas de entrega"</h3>
+<p>El argumento de las 3 semanas es legítimo. Pero tiene un supuesto oculto: que el sistema entregado en 3 semanas funcionará igual de bien en la semana 12. En IA aplicada, eso es frecuentemente falso. Tres patrones de fallo documentados en proyectos de consultora con frameworks:</p>
+<ol style="line-height:1.9;">
+<li><strong>Degradación por corpus:</strong> el cliente añade documentos al corpus sin proceso de validación. El framework no alerta. La calidad baja silenciosamente durante semanas. El equipo de consultora ya no está cuando el cliente lo detecta.</li>
+<li><strong>Actualización de dependencia:</strong> LangChain actualiza una versión menor. La API de un componente cambia. El sistema en producción empieza a fallar intermitentemente. Sin logs estructurados, el debugging tarda días.</li>
+<li><strong>Incidente de trazabilidad:</strong> el cliente tiene una queja de un usuario sobre una respuesta incorrecta. No puede reproducir el input exacto porque el framework no loggeó el prompt completo. El incidente escala a reclamación legal.</li>
+</ol>
+<p>Ninguno de estos fallos es del framework en sí: son consecuencias de usar el framework sin las condiciones de salida y los controles adicionales que el horizonte de producción requiere. La velocidad de las 3 semanas tiene un precio real — y ese precio lo paga el cliente, no el equipo de entrega.</p>
+<div class="callout">
+<strong>💡 La posición de este manual — explícita</strong>
+    Este manual no dice "no uses frameworks". Dice que los frameworks son instrumentos con perfiles de uso específicos, y que usarlos fuera de ese perfil genera deuda técnica que se paga con intereses. Entender la lógica desde Python y SQL no es purismo: es la base que te permite evaluar qué abstrae el framework, qué oculta, y cuándo esa ocultación deja de ser una ventaja para convertirse en un riesgo. El conductor que entiende que el coche puede quedarse sin frenos en bajada toma decisiones diferentes al que solo sabe girar el volante — incluso si ambos llegan al destino la mayoría de las veces.
+  </div>

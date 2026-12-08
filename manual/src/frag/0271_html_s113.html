@@ -1,0 +1,52 @@
+<h2 id="s113">11.3 Requisitos mínimos por nivel</h2>
+<table>
+<thead><tr><th scope="col">Nivel</th><th scope="col">Precisión mínima</th><th scope="col">Trazabilidad</th><th scope="col">Supervisión humana</th><th scope="col">Auditoría</th></tr></thead>
+<tbody>
+<tr><td>Nivel 1</td><td>&gt; 90%</td><td>Básica (logs de error)</td><td>Opcional</td><td>No requerida</td></tr>
+<tr><td>Nivel 2</td><td>&gt; 95% validada</td><td>Obligatoria (todos los inputs/outputs)</td><td>En casos límite</td><td>Interna periódica</td></tr>
+<tr><td>Nivel 3</td><td>&gt; 98%</td><td>Obligatoria + explicabilidad</td><td>Derecho a revisión humana</td><td>Externa independiente</td></tr>
+<tr><td>Nivel 4</td><td>&gt;&gt; 99.9%</td><td>Completa + inmutable</td><td>Siempre (HITL)</td><td>Certificación previa al despliegue</td></tr>
+</tbody>
+</table>
+<div class="nota">
+<strong>🔎 Matiz (2026-10) · Esta tabla es el marco operativo del autor, no un umbral legal</strong>
+    Las cifras de precisión (&gt; 90 %, &gt; 95 %, &gt; 98 %, &gt;&gt; 99,9 %) y los controles asociados son un punto de partida pedagógico para calibrar el esfuerzo, no un estándar y tampoco una traducción del AI Act: el Reglamento no fija umbrales de precisión de este tipo para cada nivel de este manual, y los niveles 1–4 de aquí no coinciden con las categorías de riesgo legales (<a href="#cap16">Cap. 16</a>). En un sistema real, el umbral se define por caso de uso: qué métrica se mide (exactitud, recall, tasa de error por subgrupo…), sobre qué conjunto de evaluación, con qué intervalo de confianza y con qué coste de cada tipo de error; y lo valida alguien distinto de quien construyó el sistema. «Obligatorio» en las tablas de este manual significa «lo exige este marco para ese nivel», no «lo exige la ley».
+</div>
+<div class="callout concept">
+<h4 id="ca-primera-segunda-seguridad">📐 Concepto del autor: Primera y Segunda Seguridad <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
+<div style="margin-bottom:10px;">
+<span style="background:var(--yellow-light);border:1px solid var(--yellow);padding:2px 8px;border-radius:4px;font-size:.8em;">📐 Concepto del autor</span>
+<span style="font-size:.82rem;color:var(--muted);margin-left:8px;">Equivalentes en literatura: <em>functional safety / harm prevention</em> (Primera) y <em>cognitive autonomy preservation</em> o <em>human agency protection</em> (Segunda). El marco dual es del autor; los principios subyacentes aparecen en AI Ethics bajo distintos nombres.</span>
+</div>
+<p>La gobernanza de IA tradicional se centra en la <strong>Primera Seguridad</strong>: prevenir daño inmediato, bloquear instrucciones peligrosas, cumplir con el AI Act y proteger derechos fundamentales. Es necesaria, pero insuficiente para sistemas de uso continuo.</p>
+<p>Existe una <strong>Segunda Seguridad</strong>: la preservación de la agencia cognitiva del usuario. Evita la dependencia silenciosa, la atrofia del juicio crítico y la normalización de respuestas sin fricción. Un sistema cumple la Primera Seguridad si no hace daño; cumple la Segunda si no sustituye la capacidad humana de pensar.</p>
+<h4>⚠️ Riesgo de gobernanza: Cumplir la norma, erosionar la capacidad</h4>
+<p>Un sistema Nivel 3 (RRHH, crédito) puede tener trazabilidad completa, HITL obligatorio y cero sesgos discriminatorios (Primera Seguridad), pero si su interfaz entrega respuestas tan fluidas y concluyentes que el revisor humano firma por inercia (<em>rubber-stamping</em>), ha fracasado en la Segunda Seguridad. El cumplimiento normativo no protege contra la fatiga de delegación.</p>
+<h4>💡 Guía de gobernanza ampliada</h4>
+<table>
+<thead>
+<tr>
+<th scope="col">Nivel de riesgo</th>
+<th scope="col">Primera Seguridad (obligatoria / AI Act)</th>
+<th scope="col">Segunda Seguridad (recomendada / avanzada)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nivel 1 (Informativo)</td>
+<td>Logging básico, transparencia de uso de IA</td>
+<td>Fricción progresiva: mostrar fuentes y nivel de confianza antes que la síntesis</td>
+</tr>
+<tr>
+<td>Nivel 2 (Económico)</td>
+<td>Golden dataset, HITL en casos límite, auditoría interna</td>
+<td>Modo sonda activo en consultas estratégicas: exponer supuestos y alternativas antes de decidir</td>
+</tr>
+<tr>
+<td>Nivel 3-4 (Social/Vital)</td>
+<td>Trazabilidad completa, HITL obligatorio, certificación</td>
+<td>Protocolos de deliberación: el sistema prepara la decisión, no la cierra. Métrica: tasa de aceptación sin verificación &lt; 15%</td>
+</tr>
+</tbody>
+</table>
+</div>

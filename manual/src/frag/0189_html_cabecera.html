@@ -1,0 +1,27 @@
+
+<p>Cuando un sistema RAG produce una respuesta incorrecta, el error está en uno de cinco lugares. Diagnosticarlos en orden —de upstream a downstream— te ahorra horas de búsqueda equivocada.</p>
+<table>
+<thead><tr><th scope="col">#</th><th scope="col">Punto de fallo</th><th scope="col">Síntoma</th><th scope="col">Diagnóstico rápido</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Corpus de entrada</td><td>Respuestas correctas pero desactualizadas, o ausencia de respuesta para preguntas que deberían estar cubiertas</td><td>¿Existe el documento correcto en el corpus? ¿Cuándo fue indexado?</td></tr>
+<tr><td>2</td><td>Chunking</td><td>Los fragmentos recuperados tienen el tema correcto pero les falta contexto para responder completamente</td><td>Inspecciona manualmente los chunks recuperados. ¿Están completos? ¿Cortan ideas a mitad?</td></tr>
+<tr><td>3</td><td>Embedding / Retrieval</td><td>Los fragmentos recuperados no son los relevantes para la pregunta</td><td>Mide Hit Rate@5 con tu golden dataset. Si &lt; 0.80, el problema está aquí.</td></tr>
+<tr><td>4</td><td>Prompt de sistema</td><td>El LLM ignora el contexto recuperado o responde de memoria a pesar del grounding</td><td>Incluye en el prompt: "Responde ÚNICAMENTE basándote en los fragmentos siguientes. Si la información no está, dilo."</td></tr>
+<tr><td>5</td><td>LLM (generación)</td><td>El contexto es correcto pero la respuesta es incorrecta, incompleta o mal formulada</td><td>Prueba el mismo prompt con el contexto recuperado en el playground del modelo. ¿El modelo solo también falla?</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>🧪 El protocolo de diagnóstico en 15 minutos</strong>
+    Cuando un sistema RAG produce una respuesta incorrecta, haz esto antes de tocar nada:<br/><br/>
+<strong>Paso 1:</strong> Inspecciona los fragmentos que el sistema recuperó para esa pregunta. ¿Son relevantes?<br/>
+<strong>Paso 2:</strong> Si no son relevantes → el problema está en retrieval (embedding o chunking). Para aquí.<br/>
+<strong>Paso 3:</strong> Si son relevantes → mete esos fragmentos manualmente en un prompt al LLM. ¿Responde correctamente?<br/>
+<strong>Paso 4:</strong> Si responde bien manualmente → el problema es el prompt de sistema del pipeline. Si sigue fallando → el problema es el LLM.<br/><br/>
+    Este árbol de decisión orienta la mayoría de los casos habituales de RAG en pocos minutos (estimación del autor, no una medición).
+  </div>
+<div class="pausa" id="pausa-fallos">
+<div class="pausa-header">✍️ Pausa de elaboración — 4 minutos</div>
+<p class="pausa-prompt">Tu sistema RAG devuelve buenas respuestas para preguntas simples pero falla en preguntas que requieren cruzar información de dos documentos distintos. ¿En qué capa del pipeline está el problema? ¿Qué cambiarías primero y por qué?</p>
+<textarea class="pausa-box" placeholder="Escribe aquí tu respuesta..."></textarea>
+<div class="pausa-nota">No hay respuesta correcta. El acto de escribir consolida la comprensión significativamente mejor que la lectura pasiva.</div>
+</div>

@@ -1,0 +1,41 @@
+<h2 id="s124c" data-nivel="profundidad">12.4c Model routing y cascading: la misma pregunta, aplicada a qué LLM, no solo a qué herramienta</h2>
+<p>§12.4b resuelve "¿clasificador o LLM?". Queda una decisión distinta, un nivel más abajo, para cuando la respuesta ya es "LLM": no todo lo que llega a un LLM necesita el <em>mismo</em> LLM. Dos patrones, con una diferencia de diseño que importa:</p>
+<div class="comparativa">
+<div class="comp-lado b">
+<h4>Model cascading</h4>
+<ul>
+<li>La consulta va primero al modelo barato</li>
+<li>Un criterio de confianza decide si la respuesta basta o hay que escalar</li>
+<li>Si escala, va al modelo caro — la respuesta del barato normalmente se descarta</li>
+<li>Coste: siempre pagas al menos la llamada barata, a veces las dos</li>
+</ul>
+</div>
+<div class="comp-lado a">
+<h4>Model routing</h4>
+<ul>
+<li>Un clasificador (barato) predice la complejidad <em>antes</em> de llamar a ningún LLM</li>
+<li>La consulta va directamente al modelo que le corresponde — una sola llamada</li>
+<li>Coste: una llamada al router (barata) + una llamada al modelo elegido, nunca dos LLMs</li>
+<li>Riesgo distinto: si el router se equivoca, la consulta va al modelo equivocado sin segunda oportunidad</li>
+</ul>
+</div>
+</div>
+<p>Routing es más barato cuando el clasificador es fiable, porque nunca paga dos llamadas de LLM. Cascading es más simple de implementar y más seguro cuando no confías todavía en tu criterio de complejidad, porque el modelo caro sigue disponible como red de seguridad. La elección no es arquitectónica, es una elección sobre cuánto confías en tu propia señal de "esta consulta es fácil" — el mismo tipo de decisión que ya trata §12.4b para clasificador-vs-LLM, aplicada un nivel más abajo, a qué LLM.</p>
+<div class="callout">
+<strong>💡 Dónde ya usas esto sin llamarlo así</strong>
+    §8.8b (orquestación de agentes en grafo) ya dice "no todos los nodos necesitan el mismo modelo — un modelo barato para nodos de clasificación, uno caro solo donde el razonamiento es el producto". Eso es cascading/routing aplicado dentro de un grafo, no entre proveedores. El patrón es el mismo; solo cambia si la unidad que se enruta es una petición de usuario o un nodo del grafo. Ver Apéndice A para la aritmética de coste que justifica la decisión.
+  </div>
+<div class="warning">
+<strong>⚠️ Elegir entre modelos no es lo mismo que sustituir el proveedor de una herramienta ya construida</strong>
+<p>Routing y cascading deciden, en cada llamada, <em>cuál</em> de varios modelos disponibles atiende la consulta — una decisión que vive dentro del propio pipeline, en código que tú controlas. Hay un patrón distinto, cada vez más frecuente en 2026: una herramienta construida contra la API de un proveedor concreto (por ejemplo, un cliente de línea de comandos escrito para la API de Anthropic) puede redirigirse a un proveedor de modelo completamente distinto sin tocar la herramienta, si ese otro proveedor expone un endpoint compatible con la misma superficie de API — variables como la URL base y la clave de autenticación bastan para que la herramienta crea que sigue hablando con su proveedor original.</p>
+<p>La diferencia importa porque el riesgo es distinto. Routing falla de forma acotada: si el clasificador se equivoca, una consulta va al modelo equivocado, pero dentro del conjunto de modelos que ya evaluaste. Sustituir el proveedor completo por una capa de compatibilidad cambia el modelo que responde a <em>toda</em> la herramienta a la vez — comportamiento de function calling, formato de salida, límites de contexto y garantías de seguridad pueden diferir del proveedor original sin que la herramienta lo sepa ni lo declare, porque desde su perspectiva nada cambió. Verifica el comportamiento real tras el cambio de proveedor con el mismo rigor que aplicarías a una migración de modelo (§15.3) — no asumas que "misma API" significa "mismo comportamiento".</p>
+</div>
+<div class="nota">
+<strong>🔎 Matiz (2026-10) · El precio de lista no es el coste de enrutar</strong>
+    Comparar modelos por el precio por token de la lista engaña cuando la carga es agéntica o repetitiva. Tres términos cambian el resultado.
+    <b>Caché.</b> Un agente reenvía el mismo contexto largo en cada paso, así que el descuento por caché puede pesar más que la diferencia de precio de lista. Según la documentación de Anthropic (consultada el 30/10/2026), escribir en la caché cuesta 1,25× el precio base de entrada (duración de 5 minutos) o 2× (1 hora), y leer de ella cuesta normalmente 0,1× (menos en algunos modelos). Solo hay acierto con segmentos idénticos y la caché está aislada por organización y espacio de trabajo. Esa página no dice si una caché puede reutilizarse entre modelos distintos: no lo des por hecho y mide los tokens leídos de caché que devuelve cada proveedor antes y después de cambiar de modelo.
+    <b>Reintentos.</b> El coste de una respuesta válida es el coste de la llamada dividido por la tasa de éxito: una llamada de 1,00 que sale bien el 80 % de las veces cuesta 1,25 por respuesta válida. Un proveedor más barato en lista pero con más fallos o límites de tasa puede salir más caro.
+    <b>Espera.</b> La latencia también cuesta cuando hay una persona o un paso del flujo esperando.
+    La suma (precio efectivo tras la caché, más el coste de la espera, más el de los reintentos) se llama a veces «coste aterrizado» (<i>landed cost</i>), y la métrica que se desprende es el <b>coste por tarea completada</b>, no por token. Si un mismo modelo lo sirven varios proveedores y hay conmutación automática ante fallos, registra el modelo y el proveedor que atendieron cada petición, no los solicitados.
+    El concepto de coste aterrizado procede de Walker (OpenRouter), «The Current State of AI Tokenomics», 22/10/2026: la publicación de un proveedor de enrutado, con datos de su propia plataforma. Sirve para fijar la idea, no como evidencia de precios de mercado; sus cifras no se han contrastado con un primario y no se reproducen aquí.
+  </div>

@@ -1,0 +1,654 @@
+<h2 id="s52b" data-nivel="profundidad">5.2b Taxonomía completa de mecanismos de atención <span class="level-tag level-avanzado">Avanzado · Referencia</span></h2>
+<div class="callout">
+<strong>🧵 Por qué te importa esto</strong>
+Hay más de 40 variantes documentadas de atención. No las usarás todas, ni siquiera la mayoría. Pero entender qué hace cada familia de mecanismos te permite leer papers, elegir modelos y diseñar arquitecturas con criterio — en lugar de copiar configuraciones sin saber por qué.
+</div>
+<h3 id="s52b1">5.2b.1 Los cuatro mecanismos fundamentales</h3>
+<p>Estos cuatro están presentes en prácticamente todo modelo que uses en producción:</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table style="width:100%;border-collapse:collapse;font-size:.9rem">
+<thead><tr style="background:rgba(99,102,241,.08)">
+<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Mecanismo</th>
+<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Qué hace</th>
+<th style="padding:10px 14px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Fórmula</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;font-weight:700">Scaled Dot-Product</td><td style="padding:10px 14px">Producto punto Q·K dividido por √d<sub>k</sub> para estabilizar gradientes. Base de todo lo demás.</td><td style="padding:10px 14px;font-family:monospace;font-size:.82rem">softmax(QKᵀ/√dₖ)V</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;font-weight:700">Multi-Head Attention</td><td style="padding:10px 14px">Múltiples cabezas en paralelo, cada una especializada en un subespacio distinto (sintaxis, semántica, referencia…)</td><td style="padding:10px 14px;font-family:monospace;font-size:.82rem">Concat(head₁,…,headₕ)Wᴼ</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 14px;font-weight:700">Self-Attention</td><td style="padding:10px 14px">Q, K y V provienen de la misma secuencia. Cada posición atiende a otras de su propia secuencia: a todas, si es bidireccional; solo a las anteriores y a sí misma, si es causal.</td><td style="padding:10px 14px;font-family:monospace;font-size:.82rem">Q=K=V=X·W</td></tr>
+<tr><td style="padding:10px 14px;font-weight:700">Causal / Masked</td><td style="padding:10px 14px">Enmascara posiciones futuras (M<sub>ij</sub>=−∞ si j&gt;i). Indispensable para generación autoregresiva.</td><td style="padding:10px 14px;font-family:monospace;font-size:.82rem">softmax((QKᵀ+M)/√dₖ)V</td></tr>
+</tbody></table>
+</div>
+<h3 id="s52b2">5.2b.2 Cross-Attention — cómo se conectan dos secuencias</h3>
+<p>La atención cruzada conecta dos secuencias distintas. Las <strong>Queries</strong> provienen de una secuencia destino (el decoder); las <strong>Keys</strong> y <strong>Values</strong> provienen de una secuencia fuente codificada (el encoder).</p>
+<div style="background:rgba(99,102,241,.05);border-left:3px solid var(--accent);padding:14px 18px;border-radius:6px;margin:16px 0;font-family:monospace;font-size:.85rem">
+CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<sub>dec</sub>K<sub>enc</sub>ᵀ / √d<sub>k</sub>) V<sub>enc</sub>
+</div>
+<p>En modelos solo-decoder como GPT o LLaMA no existe cross-attention; solo self-attention causal. La cross-attention es la base de la traducción encoder-decoder (T5, BART), del reconocimiento de voz de Whisper y de la condición por texto de los modelos de difusión; entre los modelos de visión-lenguaje la usa Flamingo (Alayrac et al., 2022). No la usan todos: CLIP alinea imagen y texto con dos codificadores y una pérdida contrastiva, sin cross-attention; LLaVA proyecta la imagen a tokens que se concatenan al contexto; y la arquitectura de GPT-4V no es pública. RAFT (Retrieval Augmented Fine-Tuning) no es un mecanismo de atención sino una receta de fine-tuning: entrena al modelo con contextos que mezclan documentos relevantes y distractores, y el modelo los lee con su self-attention causal habitual.</p>
+<h3 id="s52b3">5.2b.3 Enciclopedia interactiva: 47 variantes y técnicas</h3>
+<div class="nota"><strong>🔎 Matiz (2026-10) · qué cuenta el «47»</strong> Son 47 entradas de un catálogo, no 47 mecanismos distintos: mezclan mecanismos de atención propiamente dichos, variantes de una misma idea, técnicas de posición, y optimizaciones de implementación o de servicio (como FlashAttention o PagedAttention, que calculan la misma atención de forma más eficiente). Algunos nombres se solapan, la clasificación por familias es del autor y los años son de la primera publicación conocida, no siempre la versión de conferencia. Para citar un mecanismo, acude al artículo original.</div>
+<p>Las variantes completas, organizadas por familia, con fórmula, uso típico y pros/contras:</p>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(45,212,191,.3);background:var(--card,#fff)">
+<div style="background:rgba(45,212,191,.06);padding:10px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(45,212,191,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#0d9488;font-weight:700">📚 ENCICLOPEDIA INTERACTIVA</span>
+<span style="font-size:.8rem;color:var(--muted)">47 entradas (variantes y técnicas) — busca por nombre o filtra por categoría</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Enciclopedia Completa de Mecanismos de Atención (Transformers &amp; LLMs)&lt;/title&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+    &lt;style&gt;
+        body {
+            background-color: #0b1329;
+        }
+        .mechanism-card {
+            transition: all 0.25s ease;
+        }
+        .mechanism-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -10px rgba(45, 212, 191, 0.15);
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;text-slate-200 min-h-screen font-sans antialiased&quot;&gt;
+
+    &lt;!-- Header Principal --&gt;
+    &lt;header class=&quot;bg-slate-900 border-b border-slate-800 sticky top-0 z-50&quot;&gt;
+        &lt;div class=&quot;max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4&quot;&gt;
+            &lt;div&gt;
+                &lt;h1 class=&quot;text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500&quot;&gt;
+ Compendio Global de Mecanismos de Atención
+&lt;/h1&gt;
+                &lt;p class=&quot;text-xs text-slate-400 mt-0.5&quot;&gt;Catálogo de 47 entradas (variantes, técnicas y optimizaciones) con pros y contras; clasificación del autor&lt;/p&gt;
+            &lt;/div&gt;
+            
+            &lt;!-- Barra de Búsqueda y Filtros Rápidos --&gt;
+            &lt;div class=&quot;flex flex-wrap items-center gap-2 w-full md:w-auto&quot;&gt;
+                &lt;input type=&quot;text&quot; id=&quot;search-input&quot; placeholder=&quot;Buscar mecanismo...&quot; 
+                       class=&quot;bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 transition w-full md:w-64&quot;&gt;
+                &lt;select id=&quot;category-filter&quot; class=&quot;bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sm text-slate-300 focus:outline-none focus:border-teal-500&quot;&gt;
+                    &lt;option value=&quot;all&quot;&gt;Todas las Categorías&lt;/option&gt;
+                    &lt;option value=&quot;clasica&quot;&gt;Básica y Clásica&lt;/option&gt;
+                    &lt;option value=&quot;transformer&quot;&gt;Transformers Core&lt;/option&gt;
+                    &lt;option value=&quot;efficient&quot;&gt;Eficiente (Sparse/Lineal)&lt;/option&gt;
+                    &lt;option value=&quot;position&quot;&gt;Contenido/Posición&lt;/option&gt;
+                    &lt;option value=&quot;multi-query&quot;&gt;Multi-Query/Variants&lt;/option&gt;
+                    &lt;option value=&quot;hibrida&quot;&gt;Híbrida/Global-Local&lt;/option&gt;
+                    &lt;option value=&quot;especializada&quot;&gt;Especializada/Memoria&lt;/option&gt;
+                    &lt;option value=&quot;multimodal&quot;&gt;Multi-Modal/Grafos&lt;/option&gt;
+                    &lt;option value=&quot;reciente&quot;&gt;Reciente (2023-2026)&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main class=&quot;max-w-7xl mx-auto px-4 py-8&quot;&gt;
+        
+        &lt;!-- INTRODUCCIÓN BREVE --&gt;
+        &lt;section class=&quot;mb-10 bg-slate-900/60 p-6 rounded-2xl border border-slate-800/80&quot;&gt;
+            &lt;h2 class=&quot;text-lg font-bold text-teal-400 mb-2&quot;&gt;Acerca de este Compendio&lt;/h2&gt;
+            &lt;p class=&quot;text-sm text-slate-400 leading-relaxed&quot;&gt;
+                Esta herramienta interactiva compila de manera exhaustiva las variantes del mecanismo de atención desde su concepción original en redes recurrentes hasta las optimizaciones de hardware modernas. Usa los filtros superiores para explorar familias específicas, analizar sus ventajas matemáticas y estudiar sus costes de computación e impacto en memoria.
+            &lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;!-- GRID DE TARJETAS DE MECANISMOS --&gt;
+        &lt;div id=&quot;mechanisms-grid&quot; class=&quot;grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6&quot;&gt;
+            &lt;!-- Los elementos se inyectarán dinámicamente mediante JS --&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;footer class=&quot;border-t border-slate-800 mt-20 py-6 text-center text-xs text-slate-500 bg-slate-950&quot;&gt;
+        Enciclopedia Técnica de Arquitecturas de Atención • Diseñado para Visualización y Estudio de Redes Neuronales
+    &lt;/footer&gt;
+
+    &lt;script&gt;
+        const mechanismsData = [
+            // 1. CLÁSICA
+            {
+                id: 1, category: &quot;clasica&quot;, name: &quot;Additive Attention (Bahdanau Attention)&quot;, year: &quot;2014&quot;,
+                desc: &quot;Primera atención exitosa en traducción automática (NMT). Utiliza un perceptrón multicapa (MLP) pequeño con una función de activación tanh para calcular la compatibilidad entre el estado del Decoder (Query) y los estados del Encoder (Keys).&quot;,
+                formula: &quot;Score = v^T * tanh(W_1*q + W_2*k)&quot;,
+                use: &quot;Modelos seq2seq basados en RNNs / LSTMs tradicionales.&quot;,
+                pros: &quot;Alta flexibilidad y capacidad de alineación no lineal compleja entre secuencias de longitudes dispares.&quot;,
+                cons: &quot;Lenta y costosa computacionalmente debido al paso por la capa neuronal oculta con activación no lineal por cada par de tokens.&quot;
+            },
+            {
+                id: 2, category: &quot;clasica&quot;, name: &quot;Dot-Product Attention (Luong Attention)&quot;, year: &quot;2015&quot;,
+                desc: &quot;Simplifica la atención eliminando el MLP oculto. Calcula la puntuación directamente a través del producto escalar directo entre el vector de consulta y el vector de clave.&quot;,
+                formula: &quot;Score = q^T * k&quot;,
+                use: &quot;Optimización de arquitecturas recurrentes; es una de las tres funciones de puntuación (dot, general, concat) que propone Luong et al. (2015).&quot;,
+                pros: &quot;Mucho más rápida de calcular que la aditiva y consume menos memoria intermedia al aprovechar operaciones de matriz nativas.&quot;,
+                cons: &quot;Si la dimensión de los vectores es muy alta, el producto escalar crece demasiado y la Softmax satura, provocando gradientes desvanecidos.&quot;
+            },
+            // 2. TRANSFORMERS
+            {
+                id: 3, category: &quot;transformer&quot;, name: &quot;Self-Attention (Autoatención)&quot;, year: &quot;2016-2017&quot;,
+                desc: &quot;Mecanismo nuclear donde Queries, Keys y Values nacen de proyecciones lineales de la misma secuencia de entrada. Cada posición se contextualiza con las que puede ver (todas en un encoder; solo las anteriores en un decoder causal). Existía antes de 2017 (p. ej. trabajos de 2016-2017 sobre autoatención en redes recurrentes), pero el Transformer lo convirtió en el bloque central.&quot;,
+                formula: &quot;Attention(Q, K, V) = softmax(Q K^T / √d_k) V&quot;,
+                use: &quot;Base fundamental de BERT, GPT y cualquier modelo Transformer moderno.&quot;,
+                pros: &quot;Permite un modelado perfecto de dependencias de largo alcance sin importar la distancia física en el texto.&quot;,
+                cons: &quot;Complejidad computacional cuadrática O(n²) tanto en tiempo como en memoria, limitando la longitud máxima del texto.&quot;
+            },
+            {
+                id: 4, category: &quot;transformer&quot;, name: &quot;Multi-Head Attention (MHA)&quot;, year: &quot;2017&quot;,
+                desc: &quot;Divide las proyecciones de Q, K y V en múltiples subespacios vectoriales independientes ('cabezas'). Cada cabeza calcula su atención en paralelo y luego se concatenan los resultados.&quot;,
+                formula: &quot;MultiHead(Q,K,V) = Concat(head_1, ..., head_h) W^O&quot;,
+                use: &quot;Procesamiento de características multitarea y relaciones complejas dentro de LLMs.&quot;,
+                pros: &quot;Permite al modelo atender simultáneamente a información de diferentes subespacios de representación (ej: una cabeza mira sintaxis, otra mira género).&quot;,
+                cons: &quot;Alta demanda de memoria de vídeo (VRAM) en inferencia debido al tamaño masivo de la caché de claves y valores (KV Cache).&quot;
+            },
+            {
+                id: 5, category: &quot;transformer&quot;, name: &quot;Cross-Attention (Atención Cruzada)&quot;, year: &quot;2017&quot;,
+                desc: &quot;Las consultas (Queries) se originan en una red o secuencia independiente (como un Decoder), mientras que las Claves (Keys) y Valores (Values) proceden de otra (como un Encoder).&quot;,
+                formula: &quot;CrossAttention = softmax(Q_decoder * K_encoder^T / √d_k) * V_encoder&quot;,
+                use: &quot;Modelos de traducción (T5), conversión de texto a imagen (Stable Diffusion) y reconocimiento de voz (Whisper).&quot;,
+                pros: &quot;Conecta de forma perfecta dos fuentes de información con distintas longitudes y modalidades.&quot;,
+                cons: &quot;Mantiene una complejidad cuadrática O(n·m).&quot;
+            },
+            {
+                id: 6, category: &quot;transformer&quot;, name: &quot;Causal / Masked Attention&quot;, year: &quot;2017&quot;,
+                desc: &quot;Aplica una máscara de matriz triangular superior rellena de -infinito antes del paso de la Softmax. Esto fuerza a que los pesos de atención a posiciones futuras se evalúen como cero.&quot;,
+                formula: &quot;Attention = softmax(Q K^T / √d_k + M)&quot;,
+                use: &quot;Modelos autorregresivos de generación de texto (GPT, LLaMA, Claude).&quot;,
+                pros: &quot;Garantiza la causalidad temporal durante el entrenamiento masivo en paralelo del modelo.&quot;,
+                cons: &quot;En inferencia, fuerza al modelo a generar token por token de manera estrictamente secuencial.&quot;
+            },
+            // 3. EFFICIENT
+            {
+                id: 7, category: &quot;efficient&quot;, name: &quot;Local / Sliding Window Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Reduce la visión de cada token limitando su cálculo de atención a un subconjunto local o ventana fija de tamaño 'W' a sus lados inmediatos.&quot;,
+                formula: &quot;Score_ij = normal si |i - j| &lt;= w, else -inf&quot;,
+                use: &quot;Modelos para textos largos como Longformer y Mistral 7B.&quot;,
+                pros: &quot;Reduce drásticamente el coste computacional a O(n * w), escalando de manera lineal.&quot;,
+                cons: &quot;Dificulta la propagación instantánea de información global; requiere múltiples capas para que los extremos de una frase se conozcan.&quot;
+            },
+            {
+                id: 8, category: &quot;efficient&quot;, name: &quot;Strided Attention&quot;, year: &quot;2019&quot;,
+                desc: &quot;Atención a intervalos predefinidos. El token 'i' solo puede mirar a tokens saltando de 'k' en 'k' posiciones (ej: i-k, i-2k...).&quot;,
+                formula: &quot;Alineación condicional por residuo de índice&quot;,
+                use: &quot;Procesamiento periódico de series temporales y arquitecturas de contexto extendido (Sparse Transformers).&quot;,
+                pros: &quot;Captura patrones y tendencias periódicas a lo largo del texto con un coste mínimo.&quot;,
+                cons: &quot;Pierde el contexto semántico inmediato continuo si no se combina con atención local.&quot;
+            },
+            {
+                id: 9, category: &quot;efficient&quot;, name: &quot;Random Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Aproxima el mapa completo haciendo que cada elemento atienda de manera pseudoaleatoria a un número reducido y fijo de otros elementos dispersos.&quot;,
+                formula: &quot;Muestreo aleatorio de Keys por Query&quot;,
+                use: &quot;Modelos experimentales de ventana ultra-larga como BigBird de Google.&quot;,
+                pros: &quot;Demostrado matemáticamente que preserva la completitud de Turing del Transformer con coste O(n).&quot;,
+                cons: &quot;Difícil de optimizar de forma eficiente a nivel de núcleos CUDA de GPU por accesos de memoria no contiguos.&quot;
+            },
+            {
+                id: 10, category: &quot;efficient&quot;, name: &quot;Block-Sparse Attention&quot;, year: &quot;2019&quot;,
+                desc: &quot;Divide la secuencia en macro-bloques discretos y predetermina qué bloques tienen permiso de comunicarse entre sí.&quot;,
+                formula: &quot;Operación restringida por bloques de matriz de conectividad&quot;,
+                use: &quot;Modelos eficientes de procesamiento masivo.&quot;,
+                pros: &quot;Muy amigable para hardware GPU moderno ya que los bloques se alinean nativamente con los hilos de ejecución de los núcleos.&quot;,
+                cons: &quot;Si dos piezas clave de información caen en bloques inconexos, el modelo jamás podrá correlacionarlas.&quot;
+            },
+            {
+                id: 11, category: &quot;efficient&quot;, name: &quot;Fixed Pattern Attention&quot;, year: &quot;2019&quot;,
+                desc: &quot;Diseña un mapa estático de conexiones inmutables combinando ejes globales y locales fijos en tiempo de diseño.&quot;,
+                formula: &quot;Patrón determinista estático&quot;,
+                use: &quot;Variaciones optimizadas de Transformers ligeros.&quot;,
+                pros: &quot;No gasta recursos calculando dinámicamente dónde mirar, ahorrando ciclos de cómputo.&quot;,
+                cons: &quot;Carece de adaptabilidad dinámica ante textos muy inusuales.&quot;
+            },
+            // 4. POSITION
+            {
+                id: 12, category: &quot;position&quot;, name: &quot;Relative Positional Attention&quot;, year: &quot;2018-2019&quot;,
+                desc: &quot;Modifica el cálculo inyectando la distancia geométrica indexada relativa entre la consulta y la clave dentro del producto escalar.&quot;,
+                formula: &quot;Score = q_i * k_j^T + q_i * R_{i-j}&quot;,
+                use: &quot;Modelos como T5 y Transformer-XL.&quot;,
+                pros: &quot;Permite generalizar el entendimiento sintáctico a textos mucho más largos que los vistos en el entrenamiento.&quot;,
+                cons: &quot;Añade complejidad y sobrecoste en el bucle de cálculo del kernel de atención.&quot;
+            },
+            {
+                id: 13, category: &quot;position&quot;, name: &quot;Rotary Position Embedding (RoPE)&quot;, year: &quot;2021&quot;,
+                desc: &quot;Multiplica las representaciones vectoriales de Queries y Keys por una matriz de rotación en el espacio complejo antes de ejecutar el producto escalar, codificando la posición relativa de forma natural.&quot;,
+                formula: &quot;Score = (R_i * q) * (R_j * k)^T&quot;,
+                use: &quot;Muy extendido en modelos abiertos recientes: GPT-J, PaLM, la familia LLaMA, Mistral, Gemma, Qwen y Falcon.&quot;,
+                pros: &quot;Excelente capacidad de extrapolación del contexto sin modificar la dimensionalidad de los vectores.&quot;,
+                cons: &quot;Requiere operaciones trigonométricas de alta precisión en coma flotante en las primeras etapas.&quot;
+            },
+            {
+                id: 14, category: &quot;position&quot;, name: &quot;ALiBi (Attention with Linear Biases)&quot;, year: &quot;2021-2022&quot;,
+                desc: &quot;Elimina los embeddings posicionales tradicionales en la entrada de datos. En su lugar, penaliza linealmente el score de atención restando un valor proporcional a la distancia exacta entre tokens.&quot;,
+                formula: &quot;Score = q_i * k_j^T - m * |i - j|&quot;,
+                use: &quot;Usado por BLOOM (Scao et al., 2022) y MPT (MosaicML, 2023); el informe de Falcon lo menciona así y señala que Falcon, en cambio, adoptó RoPE. El artículo original es de agosto de 2021.&quot;,
+                pros: &quot;Permite una extrapolación de contexto teóricamente infinita sin caídas drásticas de perplejidad.&quot;,
+                cons: &quot;La penalización lineal fija puede llegar a ser demasiado restrictiva para capturar relaciones semánticas lejanas pero críticas.&quot;
+            },
+            // 5. MULTI-QUERY
+            {
+                id: 15, category: &quot;multi-query&quot;, name: &quot;Multi-Query Attention (MQA)&quot;, year: &quot;2019&quot;,
+                desc: &quot;Estrategia donde todas las cabezas de Consulta (Queries) comparten una única cabeza central común de Claves (Keys) y Valores (Values).&quot;,
+                formula: &quot;h cabezas de Q, 1 cabeza de K, 1 cabeza de V&quot;,
+                use: &quot;Modelos orientados a alta velocidad de servicio en servidores como PaLM.&quot;,
+                pros: &quot;Reduce drásticamente el tamaño de la KV Cache hasta en un 90%, permitiendo procesar lotes (batch size) inmensos en inferencia.&quot;,
+                cons: &quot;Pequeña degradación de la capacidad de razonamiento o exactitud del modelo frente a MHA puro.&quot;
+            },
+            {
+                id: 16, category: &quot;multi-query&quot;, name: &quot;Grouped-Query Attention (GQA)&quot;, year: &quot;2023&quot;,
+                desc: &quot;Un punto intermedio equilibrado entre MHA y MQA. Agrupa las cabezas de Queries en 'G' subconjuntos, y cada grupo comparte una única cabeza de K y V.&quot;,
+                formula: &quot;G grupos, h/G cabezas de Q por grupo, 1 par K/V por grupo&quot;,
+                use: &quot;Arquitecturas modernas de gran tamaño: LLaMA-2/3 (70B/8B), Mistral 8x7B.&quot;,
+                pros: &quot;Recupera la práctica totalidad de la precisión de MHA manteniendo casi la misma velocidad y ahorro de VRAM de MQA.&quot;,
+                cons: &quot;Añade un nivel extra de complejidad estructural en la distribución espacial de tensores.&quot;
+            },
+            // 6. HIBRIDA
+            {
+                id: 17, category: &quot;hibrida&quot;, name: &quot;Global-Local Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Define ciertos tokens de control fijos (como el token inicial o de clase) como 'globales' para que vean toda la matriz, mientras el resto opera bajo ventanas locales.&quot;,
+                formula: &quot;Híbrido condicional por índice&quot;,
+                use: &quot;Procesamiento de documentos masivos y resúmenes de libros (Longformer).&quot;,
+                pros: &quot;Mantiene la coordinación global del tema sin incurrir en costes O(n²) para todos los tokens ordinarios.&quot;,
+                cons: &quot;Exige preseleccionar manualmente o por heurística qué tokens merecen privilegios globales.&quot;
+            },
+            {
+                id: 18, category: &quot;hibrida&quot;, name: &quot;Hierarchical Attention&quot;, year: &quot;2016&quot;,
+                desc: &quot;Estructura el cómputo en múltiples fases incrementales separadas: primero calcula atención palabra a palabra, luego oración a oración, y finalmente párrafo a párrafo.&quot;,
+                formula: &quot;Atención multinivel recursiva&quot;,
+                use: &quot;Minería de textos legales, clasificación de documentos corporativos extensos.&quot;,
+                pros: &quot;Altamente intuitiva y alineada con la jerarquía natural de la escritura humana.&quot;,
+                cons: &quot;No es fácil de vectorizar masivamente en arquitecturas puras de GPU sin cuellos de botella por dependencias jerárquicas.&quot;
+            },
+            // 7. ESPECIALIZADA
+            {
+                id: 19, category: &quot;especializada&quot;, name: &quot;Multiplicative Attention&quot;, year: &quot;2015&quot;,
+                desc: &quot;Variante matemática donde las Queries y Keys interactúan a través de un espacio bilineal intermedio proyectado por una matriz de pesos aprendible.&quot;,
+                formula: &quot;Score = q^T * W * k&quot;,
+                use: &quot;Variaciones específicas de alineamiento vectorial intercapa.&quot;,
+                pros: &quot;Permite capturar correlaciones dimensionales cruzadas mucho más ricas que el producto punto básico.&quot;,
+                cons: &quot;Requiere almacenar y entrenar los parámetros adicionales de la matriz W, elevando costes.&quot;
+            },
+            {
+                id: 20, category: &quot;especializada&quot;, name: &quot;Dot-Product con Temperatura (variante, no un mecanismo propio)&quot;, year: &quot;2017&quot;,
+                desc: &quot;Introduce un factor escalar ajustable (Temperatura T) dentro de la exponencial para suavizar o acentuar radicalmente la distribución resultante.&quot;,
+                formula: &quot;Score = softmax(Q K^T / (T * √d_k))&quot;,
+                use: &quot;Variante de escalado de los scores de atención. No es la temperatura de muestreo del Cap. 5.4, que actúa sobre los logits de salida; no las confundas.&quot;,
+                pros: &quot;Permite acentuar o suavizar la distribución de atención sin cambiar los pesos (efecto distinto al de la temperatura de muestreo).&quot;,
+                cons: &quot;Temperaturas extremas desestabilizan la distribución de salida o rompen por completo la coherencia sintáctica.&quot;
+            },
+            {
+                id: 21, category: &quot;especializada&quot;, name: &quot;Hard / Discrete Attention&quot;, year: &quot;2015&quot;,
+                desc: &quot;Toma una decisión crítica discreta seleccionando un único token físico al que mirar, en lugar de diluir el peso entre varios.&quot;,
+                formula: &quot;Decisión basada en muestreo multinomial estocástico&quot;,
+                use: &quot;Modelos tempranos de Image Captioning (descripción visual).&quot;,
+                pros: &quot;Excelente interpretabilidad y reduce drásticamente el espacio de cómputo posterior.&quot;,
+                cons: &quot;Al no ser continua, la operación no es directamente diferenciable, obligando a usar técnicas de aprendizaje por refuerzo complejas (como REINFORCE).&quot;
+            },
+            {
+                id: 22, category: &quot;especializada&quot;, name: &quot;Soft Attention&quot;, year: &quot;2015&quot;,
+                desc: &quot;La atención estándar tradicional donde todos los elementos reciben un peso continuo entre 0.0 y 1.0 a través de Softmax.&quot;,
+                formula: &quot;Asignación probabilística continua diferenciable&quot;,
+                use: &quot;Uso universal en deep learning.&quot;,
+                pros: &quot;Perfectamente diferenciable de extremo a extremo, permitiendo el entrenamiento nativo con descenso de gradiente estándar.&quot;,
+                cons: &quot;Consume innecesariamente memoria procesando tokens con valores semánticos irrelevantes cercanos a cero.&quot;
+            },
+            {
+                id: 23, category: &quot;especializada&quot;, name: &quot;Self-Attention con Bias Aprendible (entrada genérica)&quot;, year: &quot;2018-2021&quot;,
+                desc: &quot;Añade un sesgo aditivo estático que la red puede ajustar libremente mediante backpropagation durante el entrenamiento.&quot;,
+                formula: &quot;Score = Q K^T / √d_k + B&quot;,
+                use: &quot;Modelos específicos de visión por computador y traducción.&quot;,
+                pros: &quot;Permite almacenar prioridades de atención geográficas o estructurales innatas.&quot;,
+                cons: &quot;Incrementa el peligro de sobreajuste (overfitting) a patrones específicos del dataset de entrenamiento.&quot;
+            },
+            // 8. SECUENCIAS LARGAS (LINEALES)
+            {
+                id: 24, category: &quot;efficient&quot;, name: &quot;Linformer Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Aplica una descomposición matemática de bajo rango proyectando las matrices de Keys y Values a dimensiones lineales mucho más pequeñas antes del cálculo.&quot;,
+                formula: &quot;Proyección dimensional lineal sobre K y V&quot;,
+                use: &quot;Intento temprano de Transformers lineales puros.&quot;,
+                pros: &quot;Reduce la complejidad computacional a un coste estrictamente lineal O(n).&quot;,
+                cons: &quot;Degrada significativamente la capacidad de recuperación de detalles específicos y localizados del texto largo.&quot;
+            },
+            {
+                id: 25, category: &quot;efficient&quot;, name: &quot;Performer Attention (Favor+)&quot;, year: &quot;2020&quot;,
+                desc: &quot;Aproxima la función Softmax de forma matemática pura descomponiéndola a través de mapas de características kernelizados aleatorios ortogonales.&quot;,
+                formula: &quot;Aproximación por núcleos positivos FAVOR+&quot;,
+                use: &quot;Secuencias muy largas: el artículo original evalúa desde píxeles y texto hasta secuencias de proteínas.&quot;,
+                pros: &quot;Garantiza coste O(n) sin necesidad de reestructurar el entrenamiento original del Transformer.&quot;,
+                cons: &quot;Sufre de alta inestabilidad numérica en las primeras etapas y requiere dimensiones de proyección elevadas para ser exacta.&quot;
+            },
+            {
+                id: 26, category: &quot;efficient&quot;, name: &quot;Reformer Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Utiliza un algoritmo de Hashing Sensible a la Localidad (LSH) para agrupar automáticamente los vectores Q y K más cercanos en cubetas compartidas antes de calcular.&quot;,
+                formula: &quot;Agrupación probabilística mediante LSH Buckets&quot;,
+                use: &quot;Procesamiento eficiente de secuencias de alta longitud.&quot;,
+                pros: &quot;Mitiga drásticamente el desperdicio computacional al ignorar pares inconexos.&quot;,
+                cons: &quot;El coste del hashing añade sobrecarga y penaliza el rendimiento en textos cortos estándar.&quot;
+            },
+            {
+                id: 27, category: &quot;efficient&quot;, name: &quot;Sinkhorn Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Reorganiza los tokens en matrices de bloques ideales usando algoritmos de ordenamiento diferenciable con operadores de Sinkhorn Knopp.&quot;,
+                formula: &quot;Normalización doble iterativa de matrices de afinidad&quot;,
+                use: &quot;Modelos experimentales de optimización estructural.&quot;,
+                pros: &quot;Aprende de forma autónoma patrones dispersos ideales sin depender de reglas empíricas.&quot;,
+                cons: &quot;Elevada complejidad de implementación matemática interna y coste por iteraciones de normalización.&quot;
+            },
+            {
+                id: 28, category: &quot;efficient&quot;, name: &quot;Linear Attention&quot;, year: &quot;2020&quot;,
+                desc: &quot;Altera el orden asociativo del producto matricial eliminando el operador softmax directo del centro de la ecuación mediante funciones de kernel independientes.&quot;,
+                formula: &quot;Attention = (phi(Q) * phi(K)^T) * V -&gt; phi(Q) * (phi(K)^T * V)&quot;,
+                use: &quot;Transformers lineales orientados a velocidad y memoria en secuencias largas; es la base de varias arquitecturas recurrentes recientes.&quot;,
+                pros: &quot;Permite formular el Transformer como una celda recurrente (RNN) rápida con coste de memoria constante durante la inferencia.&quot;,
+                cons: &quot;Carece de la capacidad de mantener el enfoque nítido y preciso en tokens específicos de alta relevancia.&quot;
+            },
+            {
+                id: 29, category: &quot;efficient&quot;, name: &quot;Nyströmformer Attention&quot;, year: &quot;2021&quot;,
+                desc: &quot;Aproxima la matriz completa aplicando el clásico método matemático de muestreo de Nyström sobre un conjunto representativo de tokens de control denominados 'landmarks'.&quot;,
+                formula: &quot;Reconstrucción matricial por aproximación de Nyström&quot;,
+                use: &quot;Modelos optimizados de visión y procesamiento de secuencias largas.&quot;,
+                pros: &quot;Consigue un equilibrio teórico excelente entre fidelidad matemática y velocidad lineal O(n).&quot;,
+                cons: &quot;Pierde precisión si el muestreo aleatorio inicial de landmarks pasa por alto un token semánticamente crítico.&quot;
+            },
+            // 9. MEMORIA Y COMPRESIÓN
+            {
+                id: 30, category: &quot;especializada&quot;, name: &quot;Memory-Augmented Attention&quot;, year: &quot;2019&quot;,
+                desc: &quot;Inyecta una serie de vectores de memoria externa persistentes y aprendibles de forma directa dentro de las matrices de Claves y Valores ordinarias.&quot;,
+                formula: &quot;K_final = Concat(K, Memory_K), V_final = Concat(V, Memory_V)&quot;,
+                use: &quot;Modelos enfocados en retener hechos a largo plazo o personalidades de agentes.&quot;,
+                pros: &quot;Aumenta la base de conocimientos viva del modelo sin requerir el escalado de parámetros internos.&quot;,
+                cons: &quot;Añade sobrecarga de direccionamiento de memoria de lectura-escritura continua.&quot;
+            },
+            {
+                id: 31, category: &quot;especializada&quot;, name: &quot;Compressive Attention&quot;, year: &quot;2019-2020&quot;,
+                desc: &quot;Aplica operadores de convolución o pooling para compactar fragmentos pasados antiguos de la caché KV en representaciones densas abreviadas.&quot;,
+                formula: &quot;K_compressed = F_comp(K_old)&quot;,
+                use: &quot;Extensiones masivas de memoria a largo plazo.&quot;,
+                pros: &quot;Permite expandir el horizonte temporal operativo manteniendo a raya la memoria RAM del sistema.&quot;,
+                cons: &quot;La compresión introduce pérdidas irreparables en matices específicos del texto histórico.&quot;
+            },
+            // 10. MULTIMODAL
+            {
+                id: 32, category: &quot;multimodal&quot;, name: &quot;Cross-Modal Attention&quot;, year: &quot;2019-2021&quot;,
+                desc: &quot;Fuerza la interacción directa entre embeddings de naturalezas completamente distintas, correlacionando regiones de una imagen con palabras textuales.&quot;,
+                formula: &quot;Q_texto x K_imagen o viceversa&quot;,
+                use: &quot;Modelos de visión-lenguaje con atención entre modalidades, como ViLBERT (2019) o Flamingo (2022). CLIP no usa este mecanismo: son dos encoders entrenados con pérdida contrastiva.&quot;,
+                pros: &quot;Capacidad de traducción semántica nativa perfecta entre el espectro visual y el lingüístico.&quot;,
+                cons: &quot;Demanda un alineamiento espacial sumamente estricto y un volumen masivo de datos para converger.&quot;
+            },
+            {
+                id: 33, category: &quot;multimodal&quot;, name: &quot;Co-Attention&quot;, year: &quot;2016&quot;,
+                desc: &quot;Calcula de forma simétrica y simultánea la atención cruzada en ambas direcciones a la vez.&quot;,
+                formula: &quot;Matrices gemelas entrelazadas de atención mutua&quot;,
+                use: &quot;Sistemas avanzados de Visual Question Answering (VQA).&quot;,
+                pros: &quot;Evita sesgos de dirección de procesamiento primario al tratar ambas modalidades con idéntica jerarquía.&quot;,
+                cons: &quot;Duplica de forma directa el espacio de cálculo y la complejidad de los tensores intermedios.&quot;
+            },
+            // 11. DINÁMICA
+            {
+                id: 34, category: &quot;especializada&quot;, name: &quot;Adaptive Attention Spans&quot;, year: &quot;2019&quot;,
+                desc: &quot;Permite a cada cabeza de atención determinar dinámicamente y de forma independiente la longitud ideal de su propio contexto en tiempo de ejecución.&quot;,
+                formula: &quot;Enmascaramiento suavizado mediante funciones de gating aprendibles&quot;,
+                use: &quot;Transformers hiper-eficientes de bajo consumo energético.&quot;,
+                pros: &quot;Ahorra millones de operaciones en punto flotante desactivando cabezas innecesarias ante textos simples.&quot;,
+                cons: &quot;Crea matrices con dimensiones dinámicas asimétricas muy complejas de paralelizar en hardware comercial.&quot;
+            },
+            {
+                id: 35, category: &quot;especializada&quot;, name: &quot;Gated Attention&quot;, year: &quot;varios&quot;,
+                desc: &quot;Familia de variantes que usan compuertas multiplicativas, inspiradas en LSTM/GRU, para amplificar o vetar la salida de atención. No hay un artículo único que la defina; trátala como un patrón de diseño, no como un mecanismo con fecha propia.&quot;,
+                formula: &quot;Output = Attention(Q,K,V) * Gate(x)&quot;,
+                use: &quot;Modelos híbridos estables frente a sobreajuste.&quot;,
+                pros: &quot;Proporciona una capa superior de estabilidad numérica, mitigando explosiones de gradientes.&quot;,
+                cons: &quot;Ralentiza el paso de backpropagation al encadenar operaciones secuenciales extra.&quot;
+            },
+            {
+                id: 36, category: &quot;especializada&quot;, name: &quot;Dynamic Convolutional Attention&quot;, year: &quot;2019&quot;,
+                desc: &quot;Reemplaza o enriquece la matriz combinándola con filtros de convolución cuyos pesos cambian dinámicamente según las características del token actual.&quot;,
+                formula: &quot;Fusión lineal Attention + DynamicConv&quot;,
+                use: &quot;Propuesta original para traducción y modelado de lenguaje (Pay Less Attention, 2019); también explorada en audio.&quot;,
+                pros: &quot;Altamente robusto para extraer características de orden local inmediato con gran fidelidad.&quot;,
+                cons: &quot;Requiere un sobrecoste arquitectónico y de ingeniería de código elevado.&quot;
+            },
+            // 12. GRAFOS
+            {
+                id: 37, category: &quot;multimodal&quot;, name: &quot;Graph Attention (GAT)&quot;, year: &quot;2017-2018&quot;,
+                desc: &quot;Extiende el concepto de atención al plano de las estructuras de datos no euclidianas. Los nodos solo calculan sus coeficientes de peso frente a sus vecinos directos especificados por la matriz de adyacencia del grafo.&quot;,
+                formula: &quot;Alpha_ij = softmax_j( LeakyReLU( a^T * [W h_i || W h_j] ) )&quot;,
+                use: &quot;Redes Neuronales de Grafos (GNNs), bioinformática, detección de fraude e interacción social.&quot;,
+                pros: &quot;Permite modelar relaciones complejas arbitrarias e irregulares de forma flexible sin requerir matrices rígidas.&quot;,
+                cons: &quot;Incompatible con el pipeline de aceleración estándar secuencial optimizado para LLMs puros.&quot;
+            },
+            {
+                id: 38, category: &quot;multimodal&quot;, name: &quot;Structured Attention&quot;, year: &quot;2017&quot;,
+                desc: &quot;Inyecta restricciones formales e innatas del plano sintáctico (como árboles lógicos o gramaticales parciales) dentro del flujo de la Softmax.&quot;,
+                formula: &quot;Modelado condicionado por campos semánticos condicionales (CRF)&quot;,
+                use: &quot;Análisis sintáctico profundo y extracción automatizada de entidades complejas.&quot;,
+                pros: &quot;Asegura de forma matemática que el modelo respete las reglas gramaticales básicas.&quot;,
+                cons: &quot;Limita la capacidad de descubrimiento libre de patrones emergentes por parte del modelo profundo.&quot;
+            },
+            // 13. TAREA
+            {
+                id: 39, category: &quot;especializada&quot;, name: &quot;Pointer Network Attention&quot;, year: &quot;2015&quot;,
+                desc: &quot;Modifica el comportamiento final: en lugar de usar los pesos de atención para mezclar valores vectoriales, utiliza los propios coeficientes para elegir un índice directo de los datos de entrada.&quot;,
+                formula: &quot;Output_Index = Argmax( softmax(Score) )&quot;,
+                use: &quot;Resolución de problemas de optimización matemática combinatoria (como el Problema del Viajante o algoritmos de ordenamiento rápido).&quot;,
+                pros: &quot;Permite generar salidas con dimensiones variables que apuntan de forma nativa a elementos de la entrada original.&quot;,
+                cons: &quot;No es apta para la generación de conceptos abstractos o palabras nuevas fuera del vocabulario de entrada.&quot;
+            },
+            {
+                id: 40, category: &quot;especializada&quot;, name: &quot;Key-Value Memory Networks&quot;, year: &quot;2016&quot;,
+                desc: &quot;Estrategia que almacena hechos estructurando la información explícitamente en diccionarios separados de claves y valores semánticos antes del cálculo.&quot;,
+                formula: &quot;Alineación dirigida por direccionamiento de memoria estructurada&quot;,
+                use: &quot;Sistemas avanzados de Question Answering basados en bases de conocimiento explícitas.&quot;,
+                pros: &quot;Excelente capacidad para aislar los conceptos de búsqueda de los conceptos de extracción de información.&quot;,
+                cons: &quot;Requiere un preprocesamiento manual intensivo del corpus de datos para construir el diccionario de manera ideal.&quot;
+            },
+            {
+                id: 41, category: &quot;especializada&quot;, name: &quot;End-to-End Memory Networks&quot;, year: &quot;2015&quot;,
+                desc: &quot;Apila múltiples capas continuas e iterativas de atención sobre un bloque de almacenamiento externo masivo.&quot;,
+                formula: &quot;Lectura multi-salto sobre arrays de memoria vectorizada&quot;,
+                use: &quot;Razonamiento secuencial complejo y resolución de tareas algorítmicas básicas.&quot;,
+                pros: &quot;Permite simular procesos lógicos de razonamiento profundo mediante múltiples 'miradas' consecutivas.&quot;,
+                cons: &quot;Dificultad severa para entrenar de forma estable debido a la inestabilidad de gradientes a través de tantos pasos de lectura.&quot;
+            },
+            // 14. RECIENTES (2023-2026)
+            {
+                id: 42, category: &quot;reciente&quot;, name: &quot;FlashAttention (1, 2 &amp; 3)&quot;, year: &quot;2022-2024&quot;,
+                desc: &quot;Una de las mayores revoluciones prácticas. No cambia la matemática de la atención, sino su ejecución en el hardware. Aplica técnicas de división en bloques (tiling) para calcular la atención exacta por fragmentos directamente en la memoria SRAM de la GPU sin escribir constantemente en la lenta memoria global VRAM (HBM).&quot;,
+                formula: &quot;Atención exacta calculada por bloques (tiling) para reducir lecturas y escrituras en memoria de la GPU&quot;,
+                use: &quot;Muy extendido en entrenamiento e inferencia, integrado en librerías como PyTorch, Hugging Face y vLLM (según versión y hardware).&quot;,
+                pros: &quot;Según sus autores, acelera varias veces la atención y reduce el uso de memoria respecto a una implementación estándar; la ganancia depende del hardware y de la longitud de secuencia.&quot;,
+                cons: &quot;Muy dependiente de la arquitectura específica del hardware (requiere kernels CUDA altamente optimizados para NVIDIA Ampere/Hopper/Blackwell).&quot;
+            },
+            {
+                id: 43, category: &quot;reciente&quot;, name: &quot;PagedAttention&quot;, year: &quot;2023&quot;,
+                desc: &quot;Inspirado en la paginación de memoria virtual de los sistemas operativos clásicos. Fragmenta la memoria destinada a la caché KV de los usuarios en páginas dinámicas no contiguas, eliminando la fragmentación de la memoria de video.&quot;,
+                formula: &quot;Direccionamiento virtualizado de tensores dinámicos&quot;,
+                use: &quot;Motor de inferencia masiva y concurrente vLLM en producción comercial.&quot;,
+                pros: &quot;Permite incrementar la capacidad de usuarios concurrentes hasta en un 400% compartiendo las mismas GPUs físicas.&quot;,
+                cons: &quot;Introduce una capa lógica de gestión y traducción de punteros que requiere monitorización constante.&quot;
+            },
+            {
+                id: 44, category: &quot;reciente&quot;, name: &quot;Optimized MQA/GQA Inferences&quot;, year: &quot;2024&quot;,
+                desc: &quot;Optimización de la decodificación que combina kernels tipo FlashAttention con layouts de memoria de GQA. Es una técnica de implementación, no un mecanismo nuevo.&quot;,
+                formula: &quot;Fusión a bajo nivel de GQA + Flash Decoding&quot;,
+                use: &quot;Servicio ultrarrápido a tiempo real de agentes e inteligencia artificial interactiva.&quot;,
+                pros: &quot;Puede reducir la latencia y aumentar los tokens por segundo según el hardware y el motor de inferencia.&quot;,
+                cons: &quot;Requiere software de orquestación sumamente especializado y rígido.&quot;
+            },
+            {
+                id: 45, category: &quot;reciente&quot;, name: &quot;Sliding Window con Sink Tokens&quot;, year: &quot;2023&quot;,
+                desc: &quot;Descubrimiento de que los Transformers acumulan una cantidad inmensa de atención inicial obligatoria en los primeros tokens del texto (sinks). Combina una ventana local pero retiene fijos los 4 primeros tokens pase lo que pase.&quot;,
+                formula: &quot;Atención = Ventana Local + Tokens [0, 1, 2, 3] Permanentes&quot;,
+                use: &quot;Permite conversaciones muy largas con memoria de caché acotada (StreamingLLM). No amplía la ventana de contexto efectiva: lo que sale de la ventana se pierde.&quot;,
+                pros: &quot;Evita que el modelo empiece a producir alucinaciones graves o rompa su sintaxis al evacuar los primeros tokens de la ventana.&quot;,
+                cons: &quot;El modelo olvida por completo los datos intermedios que caen fuera de la ventana deslizante.&quot;
+            },
+            {
+                id: 46, category: &quot;reciente&quot;, name: &quot;Ring Attention&quot;, year: &quot;2023-2024&quot;,
+                desc: &quot;Divide la secuencia masiva a lo largo de un anillo físico de múltiples GPUs conectadas en red. Cada máquina calcula una parte del mapa de atención y transfiere los bloques de Keys/Values a la siguiente de forma circular.&quot;,
+                formula: &quot;Cómputo distribuido asíncrono en topología de anillo&quot;,
+                use: &quot;Entrenamiento y servicio de contextos muy largos repartiendo la secuencia entre varias GPUs; los autores reportan contextos de millones de tokens.&quot;,
+                pros: &quot;Permite romper la barrera física de la memoria de una única tarjeta gráfica de forma teóricamente ilimitada.&quot;,
+                cons: &quot;Crea una dependencia crítica del ancho de banda y latencia de la red inter-GPU (requiere interconexiones de alto coste InfiniBand / NVLink).&quot;
+            },
+            {
+                id: 47, category: &quot;reciente&quot;, name: &quot;Hybrid Attention Patterns (2025-2026)&quot;, year: &quot;2025&quot;,
+                desc: &quot;Línea de diseño que algunos modelos recientes siguen. Intercala de forma cíclica y secuencial capas de atención densa con capas dispersas, lineales o bloques SSM (como Mamba) a lo largo de la profundidad de la red profunda.&quot;,
+                formula: &quot;Arquitectura heterogénea profunda intercapas&quot;,
+                use: &quot;Modelos fundacionales multitarea de última generación.&quot;,
+                pros: &quot;Busca combinar buena calidad con menor coste de cómputo y memoria en contextos largos que una atención densa en todas las capas; el equilibrio depende del diseño concreto.&quot;,
+                cons: &quot;Ingeniería de software extremadamente compleja para equilibrar y estabilizar los gradientes durante la fase de pre-entrenamiento.&quot;
+            }
+        ];
+
+        const grid = document.getElementById('mechanisms-grid');
+        const searchInput = document.getElementById('search-input');
+        const categoryFilter = document.getElementById('category-filter');
+
+        function renderCards() {
+            const query = searchInput.value.toLowerCase().trim();
+            const category = categoryFilter.value;
+
+            grid.innerHTML = '';
+
+            const filtered = mechanismsData.filter(m =&gt; {
+                const matchesSearch = m.name.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query);
+                const matchesCategory = category === 'all' || m.category === category;
+                return matchesSearch &amp;&amp; matchesCategory;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    &lt;div class=&quot;col-span-full text-center py-12 bg-slate-900/40 rounded-2xl border border-dashed border-slate-800 text-slate-500&quot;&gt;
+                        No se encontraron mecanismos que coincidan con los criterios de búsqueda.
+                    &lt;/div&gt;
+                `;
+                return;
+            }
+
+            filtered.forEach(m =&gt; {
+                const card = document.createElement('div');
+                card.className = &quot;mechanism-card bg-slate-900 border border-slate-800/80 rounded-2xl p-5 flex flex-col justify-between&quot;;
+                
+                // Badge de categoría estético
+                let catName = m.category.toUpperCase();
+                let badgeColor = &quot;bg-teal-500/10 text-teal-400 border-teal-500/20&quot;;
+                if (m.category === 'reciente') badgeColor = &quot;bg-purple-500/10 text-purple-400 border-purple-500/20&quot;;
+                if (m.category === 'clasica') badgeColor = &quot;bg-amber-500/10 text-amber-400 border-amber-500/20&quot;;
+                if (m.category === 'efficient') badgeColor = &quot;bg-cyan-500/10 text-cyan-400 border-cyan-500/20&quot;;
+
+                card.innerHTML = `
+                    &lt;div&gt;
+                        &lt;div class=&quot;flex justify-between items-start gap-2 mb-3&quot;&gt;
+                            &lt;span class=&quot;text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}&quot;&gt;${catName}&lt;/span&gt;
+                            ${m.year ? `&lt;span class=&quot;text-[11px] font-mono font-semibold text-slate-500&quot;&gt;Año: ${m.year}&lt;/span&gt;` : ''}
+                        &lt;/div&gt;
+                        &lt;h3 class=&quot;text-base font-bold text-slate-100 mb-2 leading-snug&quot;&gt;${m.id}. ${m.name}&lt;/h3&gt;
+                        &lt;p class=&quot;text-xs text-slate-400 leading-relaxed mb-4&quot;&gt;${m.desc}&lt;/p&gt;
+                        
+                        &lt;div class=&quot;bg-slate-950/60 rounded-xl p-3 border border-slate-850 space-y-2 mb-4 font-sans&quot;&gt;
+                            &lt;div&gt;
+                                &lt;span class=&quot;text-[10px] font-bold text-teal-500 uppercase tracking-wider block&quot;&gt;Concepto / Fórmula:&lt;/span&gt;
+                                &lt;code class=&quot;text-[11px] text-slate-300 font-mono block break-words&quot;&gt;${m.formula}&lt;/code&gt;
+                            &lt;/div&gt;
+                            &lt;div&gt;
+                                &lt;span class=&quot;text-[10px] font-bold text-slate-400 uppercase tracking-wider block&quot;&gt;Uso Típico:&lt;/span&gt;
+                                &lt;span class=&quot;text-xs text-slate-400 block&quot;&gt;${m.use}&lt;/span&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class=&quot;border-t border-slate-850 pt-3 mt-2 grid grid-cols-1 gap-2 text-xs&quot;&gt;
+                        &lt;div class=&quot;bg-emerald-500/5 border border-emerald-500/10 rounded-lg p-2&quot;&gt;
+                            &lt;strong class=&quot;text-emerald-400 block font-semibold mb-0.5&quot;&gt;✓ Pros:&lt;/strong&gt;
+                            &lt;p class=&quot;text-slate-400 text-[11px] leading-normal&quot;&gt;${m.pros}&lt;/p&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;bg-rose-500/5 border border-rose-500/10 rounded-lg p-2&quot;&gt;
+                            &lt;strong class=&quot;text-rose-400 block font-semibold mb-0.5&quot;&gt;✗ Contras:&lt;/strong&gt;
+                            &lt;p class=&quot;text-slate-400 text-[11px] leading-normal&quot;&gt;${m.cons}&lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', renderCards);
+        categoryFilter.addEventListener('change', renderCards);
+
+        // Inicializar renderizado
+        renderCards();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" style="width:100%;height:860px;border:none;display:block;" title="Enciclopedia Completa de Mecanismos de Atención"></iframe>
+</div>
+<h3 id="s52b4">5.2b.4 Qué usa cada modelo — la tabla que falta en los papers</h3>
+<div style="overflow-x:auto;margin:20px 0">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem">
+<thead><tr style="background:rgba(99,102,241,.1)">
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Modelo</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Atención</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Posición</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Eficiencia</th>
+<th style="padding:10px 12px;text-align:center;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Contexto</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Notas</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">GPT-2 / GPT-3</td><td style="padding:9px 12px;text-align:center">MHA Causal</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">2K / 4K</td><td style="padding:9px 12px">Sin cross-attention. Sin RoPE.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">BERT</td><td style="padding:9px 12px;text-align:center">MHA Bidireccional</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">512</td><td style="padding:9px 12px">Sin causal masking. Solo encoder.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">T5 / BART</td><td style="padding:9px 12px;text-align:center">MHA + Cross</td><td style="padding:9px 12px;text-align:center">Relativa</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">512–8K</td><td style="padding:9px 12px">Cross-attention decoder→encoder.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 2 7B/13B</td><td style="padding:9px 12px;text-align:center">MHA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">4K</td><td style="padding:9px 12px">MHA en modelos pequeños.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 2 70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">4K</td><td style="padding:9px 12px">Primera familia LLaMA con GQA.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 3 8B/70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">GQA en todos los tamaños.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mistral 7B</td><td style="padding:9px 12px;text-align:center">GQA + SWA</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K / 32K</td><td style="padding:9px 12px">Sliding Window + sink tokens.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mixtral 8×7B</td><td style="padding:9px 12px;text-align:center">GQA + SWA + MoE</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">32K</td><td style="padding:9px 12px">MoE combinado con GQA.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Gemma 2</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K</td><td style="padding:9px 12px">Atención local + global alternada.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Qwen2 / Qwen2.5</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">GQA, RoPE, contexto muy largo.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">DeepSeek-V2/V3</td><td style="padding:9px 12px;text-align:center">MLA + MoE</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">MLA reduce KV cache 5–13×.</td></tr>
+<tr><td style="padding:9px 12px;font-weight:700">Longformer / BigBird</td><td style="padding:9px 12px;text-align:center">Local + Global</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Sparse</td><td style="padding:9px 12px;text-align:center">4K–16K</td><td style="padding:9px 12px">Optimizados para documentos largos.</td></tr>
+</tbody></table>
+</div>
+<h3 id="s52b5">5.2b.5 Línea de tiempo: evolución 2014→2026</h3>
+<div style="overflow-x:auto;margin:20px 0">
+<table style="width:100%;border-collapse:collapse;font-size:.88rem">
+<thead><tr style="background:rgba(99,102,241,.06)">
+<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)" scope="col">Año</th>
+<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)" scope="col">Modelo / Paper</th>
+<th style="padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)" scope="col">Novedad</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2014</td><td style="padding:9px 12px;font-weight:600">Bahdanau NMT</td><td style="padding:9px 12px">Primera atención (additive). Resolver el cuello de botella del encoder en traducción.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2015</td><td style="padding:9px 12px;font-weight:600">Luong NMT</td><td style="padding:9px 12px">Dot-product attention. Más simple y rápida.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2017</td><td style="padding:9px 12px;font-weight:600">Attention Is All You Need</td><td style="padding:9px 12px">Transformer completo: Scaled Dot-Product + Multi-Head + Self-Attention + Cross-Attention.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2018</td><td style="padding:9px 12px;font-weight:600">BERT / GPT</td><td style="padding:9px 12px">BERT: bidireccional sin causal. GPT: causal masking para generación.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2019</td><td style="padding:9px 12px;font-weight:600">Transformer-XL</td><td style="padding:9px 12px">Relative positional encoding. Segmentos recurrentes para contexto largo.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2020</td><td style="padding:9px 12px;font-weight:600">Longformer / BigBird</td><td style="padding:9px 12px">Sparse attention (local + global + random). O(n) para documentos largos.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2020</td><td style="padding:9px 12px;font-weight:600">Performer, Linformer, Reformer</td><td style="padding:9px 12px">Aproximaciones lineales del softmax. O(n) teórico.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2021</td><td style="padding:9px 12px;font-weight:600">ALiBi (Press et al.)</td><td style="padding:9px 12px">Sesgo lineal por distancia. Extrapolación a contextos no vistos en entrenamiento.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2021–22</td><td style="padding:9px 12px;font-weight:600">PaLM / RoFormer</td><td style="padding:9px 12px">RoPE: rotary embeddings. Estándar en la mayoría de modelos open weight actuales.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2022</td><td style="padding:9px 12px;font-weight:600">FlashAttention (Dao et al.)</td><td style="padding:9px 12px">Ingeniería de memoria GPU: misma matemática, 2–4× más rápido. Cambio de paradigma.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">LLaMA-2 70B / GQA</td><td style="padding:9px 12px">GQA como estándar de producción. Equilibrio calidad/KV cache.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">Mistral 7B</td><td style="padding:9px 12px">SWA + GQA + sink tokens. Ventana deslizante en producción.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">vLLM / PagedAttention</td><td style="padding:9px 12px">Gestión paginada del KV cache. Hasta 24× throughput en inferencia.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">FlashAttention-2/3</td><td style="padding:9px 12px">Paralelismo mejorado, soporte GQA nativo, forward+backward optimizados.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">DeepSeek-V2 / MLA</td><td style="padding:9px 12px">Multi-head Latent Attention: comprime K,V a espacio latente. Reduce KV cache 5–13×.</td></tr>
+<tr><td style="padding:9px 12px;color:var(--muted)">2024–25</td><td style="padding:9px 12px;font-weight:600">Ring Attention / Ulysses</td><td style="padding:9px 12px">Atención distribuida en anillo entre GPUs para contextos de millones de tokens.</td></tr>
+</tbody></table>
+</div>
+<h3 id="s52b6">5.2b.6 Mapa de decisión: ¿qué te importa según lo que construyes?</h3>
+<div style="overflow-x:auto;margin:20px 0">
+<table style="width:100%;border-collapse:collapse;font-size:.88rem">
+<thead><tr style="background:rgba(99,102,241,.08)">
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Si construyes…</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Mecanismos que importan</th>
+<th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.2)" scope="col">Dónde profundizar</th>
+</tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px">Pipelines RAG / chatbots</td><td style="padding:9px 12px">Self-Attention causal, GQA, FlashAttention, PagedAttention</td><td style="padding:9px 12px"><a href="#cap5">5.1–5.6</a>, <a href="#s57d">5.7d</a></td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px">Documentos largos / 100K+ tokens</td><td style="padding:9px 12px">SWA, Sink Tokens, RoPE+YaRN, Ring Attention</td><td style="padding:9px 12px"><a href="#s55c">5.5c</a>, <a href="#s55d">5.5d</a></td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px">Fine-tuning / RAFT</td><td style="padding:9px 12px">Self-Attention causal (el modelo atiende al documento colocado en su contexto; RAFT es una receta de entrenamiento, no un mecanismo de atención)</td><td style="padding:9px 12px"><a href="#s18raft">1.8</a>, <a href="#s57b">5.7b</a></td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px">Sistemas multimodales</td><td style="padding:9px 12px">Cross-Modal Attention, Co-Attention, Cross-Attention decoder→encoder</td><td style="padding:9px 12px"><a href="#cap22">Cap. 22</a></td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px">Despliegue / optimización de coste</td><td style="padding:9px 12px">GQA, MQA, MLA, FlashAttention, PagedAttention (vLLM), continuous batching, expert parallelism (MoE)</td><td style="padding:9px 12px"><a href="#s55c">5.5c</a>, <a href="#s57d">5.7d</a>, <a href="#s57g">5.7g</a></td></tr>
+<tr><td style="padding:9px 12px">Elección de modelo base</td><td style="padding:9px 12px">Tabla 5.2b.4 (qué usa cada modelo)</td><td style="padding:9px 12px">Esta sección</td></tr>
+</tbody></table>
+</div>
+</details>

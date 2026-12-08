@@ -1,0 +1,109 @@
+<h2 id="s85">8.5 Optimización algorítmica de prompts: DSPy</h2>
+<p>El ajuste manual de prompts —probar, observar, modificar, repetir— es el método más común, pero también el menos eficiente. Existen frameworks que tratan el prompt como un programa optimizable, no como una instrucción de lenguaje natural.</p>
+<h3>¿Qué es DSPy?<span class="version-badge">2025-11</span></h3>
+<p>DSPy (Stanford, 2023–2025) abstrae el prompt engineering como un problema de optimización. En lugar de escribir el prompt manualmente, defines la firma de entrada/salida, los módulos que combinan las llamadas al LLM, unos pocos ejemplos de entrenamiento y una métrica de calidad. DSPy busca automáticamente la mejor instrucción, el mejor formato de few-shot y la mejor estructura de razonamiento.</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install dspy-ai ragas sentence-transformers
+import dspy
+from dspy.teleprompt import BootstrapFewShot
+from dspy.evaluate import Evaluate
+
+# 1. Configurar el LM
+lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=300)
+dspy.settings.configure(lm=lm)
+
+# 2. Definir la firma: declara qué entra y qué sale
+class ResponderConContexto(dspy.Signature):
+    """Responde a la pregunta basándote ÚNICAMENTE en el contexto proporcionado."""
+    contexto = dspy.InputField(desc="Fragmentos de documentos relevantes")
+    pregunta = dspy.InputField()
+    respuesta = dspy.OutputField(desc="Respuesta concisa, citando la fuente cuando sea posible")
+
+# 3. Definir el módulo (cómo se llama al LLM)
+class RAGModule(dspy.Module):
+    def __init__(self):
+        self.responder = dspy.ChainOfThought(ResponderConContexto)
+    def forward(self, contexto, pregunta):
+        return self.responder(contexto=contexto, pregunta=pregunta)
+
+# 4. Golden dataset (20-200 ejemplos son suficientes)
+ejemplos = [
+    dspy.Example(
+        contexto="El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
+        pregunta="¿Cuál es el plazo del RGPD?",
+        respuesta="Un mes."
+    ),
+    dspy.Example(
+        contexto="La garantía legal mínima en la UE es de dos años desde la entrega.",
+        pregunta="¿Cuánto dura la garantía legal?",
+        respuesta="Dos años desde la entrega."
+    ),
+    # Añade 15-20 ejemplos más de tu dominio específico
+]
+train_set = [ex.with_inputs("contexto", "pregunta") for ex in ejemplos]
+
+# 5. Definir la métrica de calidad
+def metric_exactitud(example, prediction, trace=None):
+    return example.respuesta.strip().lower() == prediction.respuesta.strip().lower()
+
+# Para respuestas abiertas, usa similitud semántica:
+from sentence_transformers import SentenceTransformer, util
+_st = SentenceTransformer('all-MiniLM-L6-v2')
+def metric_semantica(example, prediction, trace=None):
+    e1 = _st.encode(example.respuesta)
+    e2 = _st.encode(prediction.respuesta)
+    return 1.0 if util.cos_sim(e1, e2).item() &gt; 0.85 else 0.0
+
+# 6. Optimizar (puede requerir decenas de llamadas a la API)
+optimizador = BootstrapFewShot(metric=metric_exactitud, max_bootstrapped_demos=4)
+modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)
+
+# 7. Evaluar sobre un conjunto de test independiente
+evaluador = Evaluate(devset=train_set, metric=metric_exactitud, num_threads=4)
+score = evaluador(modelo_optimizado)
+print(f"Exactitud tras optimización: {score:.1%}")
+
+# 8. Guardar el prompt optimizado como artefacto de producción
+modelo_optimizado.save("prompts/rag_v2.json")  # JSON con instrucciones + ejemplos óptimos</pre>
+<div class="callout">
+<strong>💡 Optimizadores disponibles en DSPy</strong>
+<strong>BootstrapFewShot:</strong> genera ejemplos few-shot a partir del dataset. El más rápido y económico.<br/>
+<strong>BootstrapFewShotWithRandomSearch:</strong> añade búsqueda aleatoria sobre el número de ejemplos.<br/>
+<strong>COPRO:</strong> optimiza instrucciones y ejemplos conjuntamente. Más costoso, mejores resultados.<br/>
+<strong>MIPRO:</strong> el más avanzado; usa un LLM como meta-optimizador. Para producción de alto valor.
+  </div>
+<h3>Métricas de evaluación con DSPy y RAGAS</h3>
+<pre>from ragas.metrics import faithfulness, answer_relevancy
+from ragas import evaluate
+from datasets import Dataset
+
+# Métrica de faithfulness para usar dentro de DSPy
+def metric_faithfulness_dspy(example, prediction, trace=None):
+    """Mide si la respuesta está soportada por el contexto recuperado."""
+    dataset = Dataset.from_dict({
+        "question": [example.pregunta],
+        "answer":   [prediction.respuesta],
+        "contexts": [[example.contexto]],
+    })
+    result = evaluate(dataset, metrics=[faithfulness])
+    score = result["faithfulness"]
+    return 1.0 if score &gt; 0.8 else 0.0
+
+# Usar esta métrica en lugar de metric_exactitud para sistemas RAG
+optimizador = BootstrapFewShot(metric=metric_faithfulness_dspy, max_bootstrapped_demos=4)
+modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
+<table>
+<thead><tr><th scope="col">Situación</th><th scope="col">¿Usar DSPy?</th></tr></thead>
+<tbody>
+<tr><td>Tienes un golden dataset de calidad (≥20 ejemplos) y la métrica está definida</td><td>✅ Sí</td></tr>
+<tr><td>El prompt manual es largo y frágil (cambia con pequeñas modificaciones)</td><td>✅ Sí</td></tr>
+<tr><td>El prompt se usará en producción con miles de consultas</td><td>✅ La inversión se amortiza</td></tr>
+<tr><td>Estás en fase de prototipo, sin golden dataset</td><td>❌ No merece la pena aún</td></tr>
+<tr><td>Usas un modelo de razonamiento nativo (o1, o3, Gemini Thinking)</td><td>❌ Contraproducente</td></tr>
+<tr><td>El LLM base no puede realizar la tarea (necesita fine-tuning)</td><td>❌ DSPy no lo solucionará</td></tr>
+</tbody>
+</table>
+<h3>Otras arquitecturas de razonamiento automático</h3>
+<p><strong>Self-ask:</strong> el modelo se pregunta subpreguntas a sí mismo antes de responder. Útil para tareas multi-paso donde el orden no es obvio.</p>
+<p><strong>Reflexión:</strong> el modelo genera una respuesta, luego la evalúa con un evaluador separado (o consigo mismo) y corrige si es necesario. Implementa un bucle interno de calidad.</p>
+<p><strong>Generated Knowledge Prompting:</strong> el modelo genera primero hechos relevantes sobre la pregunta, luego responde basándose en ellos. Mejora la precisión factual en dominios especializados.</p>
+<p>Estas técnicas pueden combinarse con DSPy: DSPy proporciona módulos (<code>dspy.ReAct</code>, <code>dspy.ProgramOfThought</code>) para implementarlas sin escribir el prompt a mano.</p>

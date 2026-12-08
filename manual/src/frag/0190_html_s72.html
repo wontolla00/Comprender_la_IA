@@ -1,0 +1,95 @@
+<h2 id="s72">7.2 Técnicas de optimización por capa</h2>
+<h3>Optimización del corpus</h3>
+<ul>
+<li><strong>Deduplicación semántica:</strong> detecta y elimina documentos casi idénticos con similitud coseno &gt; 0.95. Evita que el sistema recupere la misma información dos veces y deje fuera algo más relevante.</li>
+<li><strong>Metadatos de vigencia:</strong> añade <code>valid_from</code> y <code>valid_until</code> a cada documento indexado. Filtra por metadatos en el retrieval antes de buscar por similitud.</li>
+<li><strong>Enriquecimiento con resúmenes:</strong> genera un resumen de cada documento y embeddéalo junto al contenido. Los resúmenes capturan mejor la búsqueda de tema general; el contenido, las preguntas específicas.</li>
+</ul>
+<h3>Optimización del chunking</h3>
+<ul>
+<li><strong>Chunking jerárquico (parent-child):</strong> los chunks pequeños se usan para retrieval preciso; si uno se recupera, se envía al LLM el chunk padre (más grande, más contexto). Combina precisión de búsqueda con riqueza de contexto.</li>
+<li><strong>Solapamiento (overlap):</strong> los chunks se solapan un 10-20% con el siguiente para evitar que el corte parta un argumento a mitad.</li>
+<li><strong>Respeta la estructura:</strong> para documentos con secciones, capítulos o artículos, el corte siempre en límites estructurales, nunca en medio de una sección.</li>
+</ul>
+<h3>Chunking contextual: más allá del tamaño fijo</h3>
+<p>Las estrategias anteriores deciden <em>dónde</em> cortar. El chunking contextual añade otra dimensión: <em>qué información acompañar al chunk</em> para que el retrieval sea más preciso. Un chunk cortado correctamente puede seguir siendo semánticamente ambiguo si el retriever no sabe en qué contexto apareció.</p>
+<table>
+<thead><tr><th scope="col">Técnica</th><th scope="col">Cómo funciona</th><th scope="col">Cuándo usarla</th><th scope="col">Coste adicional</th></tr></thead>
+<tbody>
+<tr><td><strong>Chunking semántico</strong></td><td>En vez de cortar por tamaño fijo, detecta cambios de tema midiendo la similitud coseno entre frases consecutivas. Corta cuando la similitud cae bruscamente.</td><td>Documentos narrativos largos con temas variables (informes, transcripts, artículos)</td><td>Medio (embedding de cada frase durante indexación)</td></tr>
+<tr><td><strong>Prefixing con contexto sintético</strong></td><td>Un LLM genera un resumen de 1-2 frases del documento original y lo antepone a cada chunk. El chunk queda como: "[Contexto: documento sobre normativa GDPR sección 4.3 sobre transferencias internacionales] [chunk original…]"</td><td>Corpus con muchos documentos similares donde el chunk pierde significado fuera de su documento origen</td><td>Medio-alto (llamada LLM por chunk durante indexación; amortizable con modelos baratos)</td></tr>
+<tr><td><strong>Late chunking</strong></td><td>Invierte el orden de las operaciones: embebe el documento completo con un encoder de contexto largo y agrupa los vectores por fragmento <em>después</em>. Cada vector arrastra el contexto de todo el documento sin ninguna llamada a un LLM.</td><td>Documentos largos con referencias cruzadas entre secciones (contratos, normativa, papers) donde el prefixing sintético sería demasiado caro</td><td>Bajo (un solo pase de embedding por documento; exige encoder de contexto largo — ver §1.4)</td></tr>
+<tr><td><strong>Compresión contextual</strong></td><td>Tras recuperar el top-K, un LLM secundario extrae solo las frases relevantes de cada chunk antes de pasarlo al LLM principal. Reduce ruido y tokens.</td><td>Chunks grandes donde solo una parte es relevante para la query</td><td>Medio (llamada LLM adicional en el path de query)</td></tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 El patrón de prefixing en práctica</strong>
+    La técnica de mayor impacto por coste es el prefixing con contexto sintético. El proceso: (1) indexar con modelo barato (GPT-4o-mini, Claude Haiku) para generar el prefijo de contexto; (2) almacenar el chunk como prefijo + contenido original; (3) el retriever busca sobre el texto enriquecido. Coste típico de indexación: 0,002 USD/chunk con modelos baratos. Para un corpus de 100.000 chunks, ~200 USD de inversión única que reduce la tasa de fallo de recuperación entre un 10-25% en corpus con documentos temáticamente similares (reducción de fallos sobre la tasa base, no puntos de recall — ver el matiz en §1.4). <strong>Herramienta:</strong> LangChain <code>ContextualCompressionRetriever</code> o LlamaIndex <code>SemanticChunker</code>.
+  </div>
+<div class="warning">
+<strong>⚠️ Cuándo el chunking contextual no aporta</strong>
+    Si tu corpus ya tiene buena estructura (encabezados claros, secciones bien definidas) y el chunking respeta esa estructura, el beneficio del prefixing será marginal. El chunking contextual aporta principalmente cuando: el corpus es heterogéneo (muchos tipos de documentos mezclados), los documentos son largos con temas variables, o el retrieval falla específicamente porque el chunk pierde contexto al separarse del documento. Mide el Hit Rate@5 antes y después; si la mejora es menor del 5%, no justifica el coste de re-indexación.
+  </div>
+<h3>Optimización del retrieval</h3>
+<p>Cuando el retrieval falla — el Hit Rate@5 está por debajo de 0,80 y los chunks recuperados no son los relevantes — hay tres familias de técnicas para mejorar el recall antes de tocar el modelo de embedding o el chunking:</p>
+<h4>El solape léxico como termómetro: cuándo estas técnicas ganan su sitio</h4>
+<p>Antes de elegir entre las técnicas de esta sección hay una medida barata que decide si merece la pena tocar algo: el <strong>solape léxico</strong> entre la consulta y el pasaje objetivo — qué fracción del vocabulario de la pregunta aparece literalmente en el texto que la responde (§6.2 define la distinción léxica/semántica sobre la que se calcula). En un laboratorio RAG instrumentado con 152 preguntas parafraseadas sobre un corpus multilingüe de referencia, <strong>el 100% de los fallos de recuperación vivía por debajo de 0,45 de solape léxico</strong>; por encima de ese umbral, BM25 sola —sin capa vectorial, sin reranker, sin ninguna técnica de esta sección— acertaba el 100% en los tres idiomas medidos: cero fallos sobre 96 casos.</p>
+<div class="callout">
+<strong>💡 Lo que esto cambia en la práctica</strong>
+    Si tu Hit Rate@5 está bajo, mide primero qué fracción de las preguntas fallidas cae por debajo de ese umbral de solape antes de invertir en query expansion, HyDE o un reranker. Por encima del umbral esas técnicas no tienen nada que rescatar — la búsqueda léxica ya está en su techo, y añadir una capa ahí solo añade coste (y, con un reranker mal elegido, puede restar — ver el aviso en §6.3). Por debajo del umbral es exactamente donde la capa vectorial se gana el sitio: en el mismo laboratorio, añadirla subió el tramo de solape bajo un +11,8% sin mover ni un punto el tramo alto. El umbral concreto (0,45) es de un corpus; el patrón —el fallo se concentra en un tramo, no se reparte uniformemente— es lo transferible, y es barato de replicar: la intersección de conjuntos de palabras entre pregunta y pasaje no necesita ningún modelo. Es la misma regla de no compensación de §13.6 aplicada a un diagnóstico previo, no solo a la lectura del resultado: la media agregada no dice dónde está el fallo real.
+  </div>
+<div class="warning">
+<strong>⚠️ Las técnicas de reformulación de consulta no son gratis solo porque parezcan baratas</strong>
+    Multi-query, step-back y HyDE se presentan arriba con su coste en latencia, pero el coste que de verdad hay que medir es el de <strong>recall</strong>. En el mismo laboratorio (190 preguntas, un conjunto ya visto y usado para decidir; una sola pasada, con un modelo de lenguaje dentro del transformador), reformular automáticamente la consulta antes de buscar costó 5,8 puntos de acierto de media a k=5 y 4,7 a k=20 frente a no transformar. Buscar también la consulta original, además de las variantes, recuperó parte de ese coste (4,2 y 1,6 puntos), pero ninguna variante medida mejoró la peor población (el tramo de solape léxico bajo, 39 preguntas). Antes de activar cualquier técnica de esta tabla en producción, mide con y sin ella sobre tu propio conjunto: la intuición de que "reformular la pregunta solo puede ayudar" no se sostuvo en esta medida.
+  </div>
+<h4>Query expansion: recuperar lo que el usuario no formuló bien</h4>
+<p>La query del usuario rara vez es la mejor formulación para el sistema de retrieval. <strong>Query expansion</strong> genera variantes de la pregunta original y recupera la unión de resultados, ampliando el espacio de búsqueda.</p>
+<table>
+<thead><tr><th scope="col">Técnica</th><th scope="col">Cómo funciona</th><th scope="col">Mejor para</th><th scope="col">Coste adicional</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Multi-query retrieval</strong></td>
+<td>Un LLM genera 3-5 reformulaciones de la pregunta original (sinónimos, ángulos alternativos, subpreguntas). Se recuperan resultados para cada variante y se fusionan con RRF o deduplicación por ID.</td>
+<td>Preguntas ambiguas o formuladas con terminología distinta a la del corpus</td>
+<td>1 llamada LLM extra + retrieval paralelo. ~+200-400 ms</td>
+</tr>
+<tr>
+<td><strong>Step-back prompting</strong></td>
+<td>El LLM genera una pregunta más general ("step back") antes de la específica. Ej: "¿Cuál es el protocolo general de devoluciones?" antes de "¿Puedo devolver un producto B2B adquirido hace 35 días?". Se recupera para ambas preguntas.</td>
+<td>Preguntas muy específicas donde el corpus documenta el principio general pero no el caso exacto</td>
+<td>1 llamada LLM + 1 retrieval adicional</td>
+</tr>
+<tr>
+<td><strong>HyDE (Hypothetical Document Embeddings)</strong> — Gao et al., 2022 (<a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener">arXiv:2212.10496</a>)</td>
+<td>El LLM genera un fragmento hipotético de cómo sería la respuesta ideal, y ese fragmento — no la query original — se usa como vector de búsqueda. Funciona porque el espacio de embeddings es más denso entre fragmentos que entre preguntas y fragmentos.</td>
+<td>Preguntas muy específicas con vocabulario técnico; dominios donde las preguntas y los documentos tienen distribuciones léxicas muy distintas</td>
+<td>1 llamada LLM. Riesgo: el fragmento hipotético puede alucinar y sesgar el retrieval. Los autores sostienen que el codificador filtra los detalles falsos del fragmento; su resumen no cuantifica cuánto</td>
+</tr>
+<tr>
+<td><strong>Query expansion clásica</strong></td>
+<td>Añade sinónimos, acrónimos o variantes ortográficas conocidas del dominio (sin LLM). Ej: "RGPD" → "RGPD OR GDPR OR Reglamento General de Protección de Datos".</td>
+<td>Dominios con vocabulario controlado y variantes conocidas</td>
+<td>Ninguno si es basada en reglas; bajo si usa un thesaurus</td>
+</tr>
+</tbody>
+</table>
+<div class="callout">
+<strong>💡 Cuándo query expansion no ayuda — y puede perjudicar</strong>
+    Si el problema es que el corpus no contiene la información (no es un problema de retrieval sino de cobertura), generar más variantes de la query no cambia nada. Antes de activar query expansion, verifica que el documento correcto existe en el corpus y está indexado — si no está, ninguna técnica de retrieval lo va a encontrar. Query expansion también puede degradar la precisión si las variantes generadas son semánticamente distantes: más ruido en el contexto significa más probabilidad de alucinación.
+  </div>
+<h4>Filtros de metadatos: reducir el espacio antes de buscar</h4>
+<p>Los filtros de metadatos reducen el espacio de búsqueda con condiciones duras antes de la búsqueda semántica — por fecha, departamento, tipo de documento, idioma, fuente. Son la optimización con mejor ratio impacto/coste cuando el corpus tiene estructura conocida.</p>
+<div class="warning">
+<strong>⚠️ El orden importa</strong>
+    Filtra primero por metadatos, busca después por similitud. Buscar en el corpus completo y luego filtrar desperdicia recursos y puede perder candidatos si el top-K inicial no contenía ningún documento del filtro requerido.
+  </div>
+<h3>Optimización del prompt</h3>
+<ul>
+<li><strong>Instrucción explícita de grounding:</strong> "Responde únicamente con información de los fragmentos proporcionados. Si no tienes suficiente información, dilo claramente."</li>
+<li><strong>Citas obligatorias:</strong> "Cita el número del fragmento al final de cada afirmación, entre corchetes [1], [2]…". Fuerza al modelo a trazar el origen de cada afirmación y facilita la verificación.</li>
+<li><strong>Separación clara del contexto:</strong> usa delimitadores explícitos entre los fragmentos recuperados y la pregunta. Evita que el modelo mezcle ambos.</li>
+</ul>
+<div class="nota" style="margin-bottom:16px;">
+<strong>📌 Sobre los umbrales de este capítulo</strong>
+    Los valores indicados (Hit Rate@5 &gt; 0.80, similitud &gt; 0.85…) son orientativos y varían según dominio, corpus y modelo de embedding. Valida empíricamente antes de fijarlos.
+  </div>

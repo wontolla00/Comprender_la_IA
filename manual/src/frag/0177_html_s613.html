@@ -1,0 +1,55 @@
+<!-- ═══ SECCIÓN 6.13 ═══ -->
+<h2 id="s613">6.13 De RAG a sistemas de memoria: cuándo el retrieval no es suficiente</h2>
+<div class="callout">
+<strong>🧵 A qué sirve esta sección</strong>
+    Las secciones 6.1–6.12 cubren cómo recuperar mejor. Esta sección cubre cuándo recuperar no es la respuesta correcta al problema. Es la frontera entre un sistema RAG sofisticado y un sistema de memoria persistente — y entender dónde está esa frontera cambia las decisiones de arquitectura que tomarás en producción.
+  </div>
+<h3 id="s6131">6.13.1 El límite que RAG no puede cruzar</h3>
+<p>RAG ayuda a un modelo a <strong>encontrar información</strong>. Lo que no puede hacer, por diseño, es <strong>recordar</strong>. La diferencia es operativa y tiene consecuencias directas en producción:</p>
+<div style="margin:20px 0;overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th scope="col">Capacidad</th>
+<th scope="col">RAG</th>
+<th scope="col">Sistema de memoria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recuperar documentos relevantes para una query</td>
+<td>✅ Sí</td>
+<td>✅ Sí (como componente)</td>
+</tr>
+<tr>
+<td>Recordar preferencias del usuario entre sesiones</td>
+<td>❌ No</td>
+<td>✅ Sí</td>
+</tr>
+<tr>
+<td>Retomar una conversación donde se dejó</td>
+<td>❌ No</td>
+<td>✅ Sí</td>
+</tr>
+<tr>
+<td>Aprender qué preguntas no hay que volver a hacer</td>
+<td>❌ No</td>
+<td>✅ Sí</td>
+</tr>
+<tr>
+<td>Aplicar políticas sin tener que recuperarlas cada vez</td>
+<td>⚠️ Parcialmente</td>
+<td>✅ Sí (lookup exacto)</td>
+</tr>
+<tr>
+<td>Comprimir conversaciones largas sin perder contexto</td>
+<td>❌ No</td>
+<td>✅ Sí</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Un sistema RAG puede simular algunos de estos comportamientos metiendo más contexto en el prompt. El problema es que esa estrategia tiene tres límites duros que convergen en producción: los tokens cuestan, más contexto degrada la calidad del modelo (lost in the middle, Cap. 5.5b), y los transcripts son el formato equivocado para recuperar información estructurada — no puedes preguntarle a un historial de conversación "¿cuál es la preferencia de formato de este usuario?" y obtener una respuesta limpia.</p>
+<h3 id="s6132">6.13.2 Los cinco tipos de memoria que los sistemas reales necesitan</h3>
+<p>Cuando se dice "añadir memoria" a un agente, en la práctica se habla de hasta cinco sistemas distintos con requisitos de almacenamiento y recuperación completamente diferentes. Tratarlos como uno solo produce fallos específicos y predecibles:</p>
+<section id="mem5" aria-label="Figura interactiva: los cinco tipos de memoria de un agente">

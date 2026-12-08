@@ -1,0 +1,16 @@
+<p class="vida-enlace"><em>Material volátil: <a href="#s57g">§5.7g (cómo se sirve un modelo MoE)</a>, en volatil/modelos.</em></p>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo<span class="version-badge">2026-07</span></h3>
+<p>Tienes un modelo mental correcto de cómo funciona un LLM: no es una base de datos, es una función estadística que genera token a token. Entiendes por qué la temperatura importa, por qué la ventana de contexto tiene límites reales, y por qué temperatura 0 no garantiza corrección. Cuando un colega diga "el modelo no sabe esto", podrás distinguir si es un problema de knowledge cutoff, de ventana de contexto o de distribución estadística del entrenamiento. Y sabes cuándo el fine-tuning tiene sentido frente a RAG, cómo funciona LoRA y por qué unos cientos de ejemplos pueden especializar un modelo de miles de millones de parámetros sin destruir su conocimiento general.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap6"><div class="nav-dir">→ Siguiente</div>
+<div data-lab-ref="5"></div>
+<div class="nav-title">Cap. 6 · Búsqueda vectorial avanzada</div></a>
+</div>
+<!-- ═══ CAP 6 ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Con la arquitectura interna clara, el Cap. 6 entra en cómo se recupera la información que ese modelo va a consumir: la búsqueda vectorial.</span></div>
+<div class="chapter-header c6" id="cap6">
+<div class="chapter-tag">Capítulo 6 · Módulo 2</div>
+
+<div class="callout"><strong>Un caso real con números: poda + destilación + MTP en un solo pipeline</strong> <span class="version-badge caducidad-alta">2026-06 · caduca rápido</span> — Las tres técnicas de <a href="#s57b">5.7b</a>–<a href="#s57d">5.7d</a> no son alternativas: se componen. Un ejemplo documentado de 2026 (derivado comunitario de Qwen3.6-35B MoE, dos meses de antigüedad a fecha de esta edición): (1) poda de expertos vía REAP — se eliminan 51 de 256 expertos según peso del router × norma de activación, dejando ~29B parámetros totales con ~3B activos; (2) destilación LoRA sobre 14.250 trazas de razonamiento de un modelo frontera — que no solo recupera la pérdida de la poda sino que <em>gana</em> capacidad neta (ARC-Challenge 0.616 vs. 0.532 del modelo base sin podar); (3) injerto de una cabeza de predicción multi-token (MTP) para decodificación auto-especulativa: +39–67% de velocidad de generación con scores idénticos a cuatro decimales. El resultado corre en hardware de consumo. La lección de arquitectura que sobrevive aunque este caso concreto caduque: el coste de inferencia no se optimiza eligiendo <em>una</em> técnica del menú — los despliegues eficientes de 2026 apilan poda, destilación, cuantización y decodificación especulativa como capas independientes, cada una con su verificación de no-regresión. Las cifras concretas de este pipeline (Qwen3.6-35B, REAP, 14.250 trazas) son del caso, no del principio — trátalas como ilustración con fecha, no como benchmark de referencia.</div>

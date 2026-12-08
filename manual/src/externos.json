@@ -1,0 +1,524 @@
+[
+ {
+  "fragmento": "0002a_js_almacen.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/00-almacen.js"
+ },
+ {
+  "fragmento": "0001_css00.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/base.css"
+ },
+ {
+  "fragmento": "0013_css01.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/01-rag-att.css"
+ },
+ {
+  "fragmento": "0015_js00.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/00-at-hint.js"
+ },
+ {
+  "fragmento": "0018_css02.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/02-labtok-widget.css"
+ },
+ {
+  "fragmento": "0021_js01.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/01-subword-disclaimer.js"
+ },
+ {
+  "fragmento": "0025_css03.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/03-aluc0widget.css"
+ },
+ {
+  "fragmento": "0030_js02.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/02-aluc0widget.js"
+ },
+ {
+  "fragmento": "0035_css04.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/04-e2r.css"
+ },
+ {
+  "fragmento": "0037_js03.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/03-e2r.js"
+ },
+ {
+  "fragmento": "0040_js04.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/04-rag-r.js"
+ },
+ {
+  "fragmento": "0042_css05.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/05-ragw72.css"
+ },
+ {
+  "fragmento": "0045_js05.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/05-ragw72.js"
+ },
+ {
+  "fragmento": "0048_js06.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/06-chk2-doc.js"
+ },
+ {
+  "fragmento": "0051_js07.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/07-lc-dim.js"
+ },
+ {
+  "fragmento": "0053_js08.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/08-cb.js"
+ },
+ {
+  "fragmento": "0056_js09.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/09-arc-result.js"
+ },
+ {
+  "fragmento": "0076_css06.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/06-rag-rgs.css"
+ },
+ {
+  "fragmento": "0078_js10.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/10-rgs-bars.js"
+ },
+ {
+  "fragmento": "0090_css07.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/07-vr46w72.css"
+ },
+ {
+  "fragmento": "0092_js11.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/11-vr46w72.js"
+ },
+ {
+  "fragmento": "0098_css08.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/08-e8ecf5.css"
+ },
+ {
+  "fragmento": "0100_js12.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/12-tsr68q-root.js"
+ },
+ {
+  "fragmento": "0107_js13.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/13-temp-val.js"
+ },
+ {
+  "fragmento": "0109_css09.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/09-rag-tmp.css"
+ },
+ {
+  "fragmento": "0111_js14.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/14-tmp-slider.js"
+ },
+ {
+  "fragmento": "0115_js15.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/15-litm-bars.js"
+ },
+ {
+  "fragmento": "0118_js16.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/16-tab.js"
+ },
+ {
+  "fragmento": "0133_js17.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/17-hib-panel.js"
+ },
+ {
+  "fragmento": "0135_css10.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/10-hibw72.css"
+ },
+ {
+  "fragmento": "0138_js18.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/18-hibw72.js"
+ },
+ {
+  "fragmento": "0142_css11.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/11-rag-mmr.css"
+ },
+ {
+  "fragmento": "0144_js19.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/19-mmr-slider.js"
+ },
+ {
+  "fragmento": "0147_css12.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/12-cal64.css"
+ },
+ {
+  "fragmento": "0149_js20.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/20-cal64.js"
+ },
+ {
+  "fragmento": "0154_js21.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/21-gr-g.js"
+ },
+ {
+  "fragmento": "0156_css13.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/13-rag-mec-es.css"
+ },
+ {
+  "fragmento": "0158_js22.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/22-widget.js"
+ },
+ {
+  "fragmento": "0162_js23.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/23-par-p.js"
+ },
+ {
+  "fragmento": "0166_js24.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/24-dec-q.js"
+ },
+ {
+  "fragmento": "0169_js25.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/25-calc-pages.js"
+ },
+ {
+  "fragmento": "0172_js26.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/26-memo-phase-build.js"
+ },
+ {
+  "fragmento": "0174_js27.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/27-mem-result.js"
+ },
+ {
+  "fragmento": "0178_css14.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/14-mem5.css"
+ },
+ {
+  "fragmento": "0180_js28.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/28-mem5.js"
+ },
+ {
+  "fragmento": "0182_css15.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/15-obs67.css"
+ },
+ {
+  "fragmento": "0184_js29.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/29-obs67.js"
+ },
+ {
+  "fragmento": "0188_js30.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/30-fallo-f.js"
+ },
+ {
+  "fragmento": "0217_js31.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/31-plw-content.js"
+ },
+ {
+  "fragmento": "0222_css16.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/16-ragag14.css"
+ },
+ {
+  "fragmento": "0224_js32.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/32-ragag14.js"
+ },
+ {
+  "fragmento": "0229_css17.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/17-f3f4f6.css"
+ },
+ {
+  "fragmento": "0231_js33.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/33-ag-slider.js"
+ },
+ {
+  "fragmento": "0236_css18.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/18-entw72.css"
+ },
+ {
+  "fragmento": "0239_js34.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/34-entw72.js"
+ },
+ {
+  "fragmento": "0242_css19.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/19-arb10.css"
+ },
+ {
+  "fragmento": "0244_js35.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/35-widget.js"
+ },
+ {
+  "fragmento": "0250_css20.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/20-sndw72.css"
+ },
+ {
+  "fragmento": "0252_js36.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/36-sndw72.js"
+ },
+ {
+  "fragmento": "0265_js37.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/37-crit-lv.js"
+ },
+ {
+  "fragmento": "0267_css21.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/21-critw72.css"
+ },
+ {
+  "fragmento": "0269_js38.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/38-critw72.js"
+ },
+ {
+  "fragmento": "0278_js39.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/39-sw-l.js"
+ },
+ {
+  "fragmento": "0283_css22.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/22-her12.css"
+ },
+ {
+  "fragmento": "0285_js40.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/40-her12tareas.js"
+ },
+ {
+  "fragmento": "0298_css23.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/23-err13.css"
+ },
+ {
+  "fragmento": "0300_js41.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/41-errchips.js"
+ },
+ {
+  "fragmento": "0316_js42.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/42-sup-s.js"
+ },
+ {
+  "fragmento": "0327_js43.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/43-cycle-c.js"
+ },
+ {
+  "fragmento": "0329_css24.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/24-mlow72.css"
+ },
+ {
+  "fragmento": "0331_js44.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/44-mlow72.js"
+ },
+ {
+  "fragmento": "0342_css25.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/25-act16.css"
+ },
+ {
+  "fragmento": "0344_js45.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/45-act16cuerpo.js"
+ },
+ {
+  "fragmento": "0368_js46.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/46-p6m-weeks.js"
+ },
+ {
+  "fragmento": "0399_js47.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/47-p5-p.js"
+ },
+ {
+  "fragmento": "0405_css26.css.html",
+  "abre": "<style>",
+  "cierra": "</style>",
+  "ruta": "css/widgets/26-mm22.css"
+ },
+ {
+  "fragmento": "0407_js48.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/48-mm22pasos.js"
+ },
+ {
+  "fragmento": "0420_js49.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/widgets/49-qd-slider.js"
+ },
+ {
+  "fragmento": "0440_js50.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/50-progreso-lectura.js"
+ },
+ {
+  "fragmento": "0442_js51.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/51-volver-al-indice.js"
+ },
+ {
+  "fragmento": "0450_js52.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/52-registro-labs.js"
+ },
+ {
+  "fragmento": "0453_js53.js.html",
+  "abre": "<script id=\"thematic-index-engine\">",
+  "cierra": "</script>",
+  "ruta": "js/core/53-indice-tematico.js"
+ },
+ {
+  "fragmento": "0455_js54.js.html",
+  "abre": "<script id=\"quiz-engine\">",
+  "cierra": "</script>",
+  "ruta": "js/core/54-quiz.js"
+ },
+ {
+  "fragmento": "0461_js55.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/55-abrir-destino.js"
+ },
+ {
+  "fragmento": "0463_js56.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/56-glosario-buscador.js"
+ },
+ {
+  "fragmento": "0465_js57.js.html",
+  "abre": "<script>",
+  "cierra": "</script>",
+  "ruta": "js/core/57-modo-lectura.js"
+ },
+ {
+  "fragmento": "0467_css27.css.html",
+  "abre": "<style id=\"fix-contraste-widgets-oscuros\">",
+  "cierra": "</style>",
+  "ruta": "css/parche-v146-contraste-widgets-oscuros.css"
+ }
+]
