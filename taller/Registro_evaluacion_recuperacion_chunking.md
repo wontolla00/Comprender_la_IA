@@ -29,6 +29,25 @@
 11. **B generó más de lo pedido:** 300 preguntas sin respuesta en lugar de 150.
 12. **C2 posiblemente respondibles:** heurística por solape de palabras con los hechos (≥ 0,5): 2 en B y 14 en A, marcadas `C2_posiblemente_respondible_revisar`. Pendiente de revisión humana; la autoverificación de los modelos no se da por buena.
 
+## Resultados del test de recuperación (autor, 08/12/2026 ~23:45; `test_recuperacion.py`; salida íntegra en `resultados_recuperacion.txt`)
+Trozos de 150 palabras (paso 120), distancia coseno, 3 modelos, 9 combinaciones de idioma, fuentes A (n=251) y B (n=202 en ES/FR, 290 en EN «todos»). Medias de las combinaciones, % de aciertos del trozo correcto (el trozo contiene el hecho):
+
+| Fuente/modo | Modelo | Mismo idioma top1 / top3 | Idiomas cruzados top1 / top3 | Peor combinación (top1) | AUC generales | AUC cercanas | Exact. equil. |
+|---|---|---|---|---|---|---|---|
+| A / común | all-MiniLM-L6-v2 | 73 / 91 | 33 / 59 | 25 (es→fr) | 0,93 | 0,60 | 0,73 |
+| A / común | paraphrase-multilingual-MiniLM-L12-v2 | 77 / 91 | 74 / 90 | 71 (en→fr) | 0,99 | 0,71 | 0,79 |
+| A / común | multilingual-e5-small | 85 / 96 | 78 / 92 | 73 (fr→es) | 1,00 | 0,76 | 0,81 |
+| B / común | all-MiniLM-L6-v2 | 57 / 82 | 30 / 48 | 21 (es→en) | 0,97 | 0,63 | 0,75 |
+| B / común | paraphrase-multilingual-MiniLM-L12-v2 | 55 / 79 | 54 / 76 | 49 (fr→es) | 1,00 | 0,76 | 0,82 |
+| B / común | multilingual-e5-small | 68 / 92 | 60 / 84 | 57 (fr→en) | 1,00 | 0,79 | 0,84 |
+| B / todos | all-MiniLM-L6-v2 | 58 / 82 | 28 / 45 | 15 (es→en) | 0,96 | 0,61 | 0,74 |
+| B / todos | paraphrase-multilingual-MiniLM-L12-v2 | 53 / 77 | 51 / 73 | 48 (fr→en) | 1,00 | 0,74 | 0,81 |
+| B / todos | multilingual-e5-small | 66 / 91 | 58 / 82 | 48 (fr→en) | 1,00 | 0,76 | 0,82 |
+
+Intervalos de confianza al 95 % de top1: unos ±5–7 puntos; diferencias menores de ~10 puntos no son concluyentes.
+**Lectura (coincide en las dos fuentes).** (1) El modelo del manual (all-MiniLM-L6-v2) funciona en inglés (top1 85 % en A, 63 % en B) y cae en español (59 % / 52 %) y francés (74 % / 57 %); con idiomas cruzados acierta 28–33 % de media. (2) Los dos modelos multilingües casi no se degradan entre idiomas; multilingual-e5-small es igual o mejor que los otros en todos los escenarios. Con el mismo idioma, paraphrase-multilingual solo supera claramente a MiniLM en español de A (76 % frente a 59 %, intervalos sin solape). (3) Preguntas sin respuesta: las **generales** se detectan casi siempre (AUC 0,93–1,00); las **cercanas al dominio** no (AUC 0,60–0,79; exactitud equilibrada 0,73–0,84 con un umbral elegido con los mismos datos). (4) El umbral no se traslada entre modelos ni idiomas: con MiniLM y coseno, 0,40–0,54 en el mismo idioma y ~0,8 con idiomas cruzados; con e5, 0,12–0,20. El umbral 1,5 del manual (L2² = coseno 0,75) solo separaría las preguntas generales en inglés con MiniLM: en español las generales dan 0,53 de media y las cercanas 0,39–0,44, por debajo del umbral.
+**Límites.** Datos sintéticos de dos generadores; un solo troceo fijo; el acierto «top1» incluye los casi duplicados diseñados a propósito; preguntas de dos hechos cuentan como acierto si el trozo contiene cualquiera; las C2 marcadas por posible solape no se han revisado a mano; solo tres modelos pequeños (el mejor aquí no es necesariamente el mejor en general); umbral y exactitud equilibrada optimistas.
+
 ## Límites que se mantienen
 - Corpus y preguntas son sintéticos: miden el comportamiento con este tipo de texto, no con documentos reales.
 - Un solo generador por fuente; la comparación A/B sirve para ver si las conclusiones dependen de quién escribió los datos.
