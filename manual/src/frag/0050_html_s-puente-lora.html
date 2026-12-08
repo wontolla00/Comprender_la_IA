@@ -1,12 +1,11 @@
 <h2 id="s-puente-lora" data-nivel="profundidad">1.6b Lo mínimo que necesitas antes de LoRA y RAFT</h2>
-<p style="color:var(--muted);font-size:.82rem;margin:-8px 0 16px;font-style:italic;">(Nota de numeración: esta sección puente se referencia como "1.6b" por su posición justo antes de 1.7 — el capítulo no contempla secciones 1.5 ni 1.6 independientes.)</p>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ Por qué existe esta sección</strong>
   El manual promete "sin matemáticas del entrenamiento". Esa promesa es honesta para la mayor parte del contenido. Pero los capítulos 1.8 (RAFT en profundidad) y 5 (fine-tuning y LoRA) presuponen tres ideas que nadie te explicó. Sin ellas vas a llegar al Cap. 5 y a copiar <code>r=8, alpha=16</code> de un blog sin saber qué estás haciendo. Esta sección son 15 minutos. No hay derivadas. Hay tres ideas y cuatro números.
 </div>
 <div class="callout" style="border-color:#0891b2;background:#f0f9ff;">
 <strong>🧭 Puedes saltarte esta sección ahora mismo — y volver antes del Cap. 5</strong>
-  1.6b y 1.8 están marcadas "Obligatorio" porque cierran el arco del Cap. 1, no porque haga falta dominarlas hoy. Si tu objetivo inmediato es entender el pipeline RAG (el resto del Cap. 1) y todavía no vas a tocar fine-tuning, salta directamente a <a href="#s18raft" style="color:#0891b2;">1.x — Ejercicio práctico</a> o al <a href="#cap2">Cap. 2</a>, y vuelve aquí justo antes de abrir el <a href="#cap5">Cap. 5</a> — es exactamente el prerrequisito que ese capítulo necesita, ni antes ni después. No pierdes nada por leerlo más tarde; sí pierdes contexto si lo lees ahora sin necesidad inmediata de aplicarlo.
+  1.6b y 1.8 son el prerrequisito del Cap. 5, no del resto del Cap. 1: no hace falta dominarlas hoy. Si tu objetivo inmediato es entender el pipeline RAG (el resto del Cap. 1) y todavía no vas a tocar fine-tuning, salta directamente a <a href="#s15" style="color:#0891b2;">1.5 — Ejercicio práctico</a> o al <a href="#cap2">Cap. 2</a>, y vuelve aquí justo antes de abrir el <a href="#cap5">Cap. 5</a> — es exactamente el prerrequisito que ese capítulo necesita, ni antes ni después. No pierdes nada por leerlo más tarde; sí pierdes contexto si lo lees ahora sin necesidad inmediata de aplicarlo.
 </div>
 <!-- ─────────────────────────────────────────────────────────────── -->
 <h3>Idea 1 — Un modelo es una hoja de cálculo de 4.000 millones de celdas</h3>
@@ -61,11 +60,11 @@
 <div style="font-size:.82rem;line-height:1.8;">
 <div style="margin-bottom:14px;padding:12px;background:var(--red-light);border-radius:8px;">
 <div style="font-weight:700;color:var(--red);margin-bottom:6px;">❌ Fine-tuning completo</div>
-<div style="color:var(--text);">Reescribir <strong>todas las celdas</strong> de <strong>todas las capas</strong>. Un modelo de 7B tiene ~280 matrices de este tamaño. Necesitas 80 GB de VRAM mínimo. Cuesta miles de euros.</div>
+<div style="color:var(--text);">Reescribir <strong>todas las celdas</strong> de <strong>todas las capas</strong>. Un modelo de 7B tiene ~280 matrices de este tamaño. Necesitas 80 GB de VRAM mínimo. Cuesta miles de euros (órdenes de magnitud: estimación del autor sin medición, dic. 2026).</div>
 </div>
 <div style="padding:12px;background:var(--green-light);border-radius:8px;">
 <div style="font-weight:700;color:var(--green);margin-bottom:6px;">✅ LoRA</div>
-<div style="color:var(--text);">No tocas esas celdas. <strong>Añades dos matrices pequeñas al lado</strong> y solo entrenas esas. La hoja original queda congelada. Cabe en 8 GB de VRAM.</div>
+<div style="color:var(--text);">No tocas esas celdas. <strong>Añades dos matrices pequeñas al lado</strong> y solo entrenas esas. La hoja original queda congelada. Cabe en 8 GB de VRAM (estimación del autor sin medición, dic. 2026).</div>
 </div>
 </div>
 </div>

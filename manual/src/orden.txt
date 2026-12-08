@@ -58,6 +58,7 @@
 0047_html_s14.html
 0048_js06.js.html
 0049_html_cabecera.html
+0479_html_s15-ejercicio-rag.html
 0050_html_s-puente-lora.html
 0051_js07.js.html
 0052_html_cabecera.html
@@ -67,6 +68,7 @@
 0056_js09.js.html
 0057_html_cabecera.html
 0058_html_s18raft.html
+0477_html_resultado-cap1.html
 0059_html_1-x-ejercicio-practico-pipeline-rag-mini.html
 0060_html_de-esquemas-a-espacios-vectoriales.html
 0061_html_s21.html

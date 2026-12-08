@@ -54,7 +54,7 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 <strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">mínima complejidad, coste cero, reproducible.</span><br/>
 <strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">corta frases a mitad, rompe contexto semántico.</span><br/><br/>
 <strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">corpus homogéneo, velocidad de indexación prioritaria, como baseline.</span><br/><br/>
-<strong style="color:rgba(255,255,255,.75);">Parámetro clave:</strong> <span style="color:rgba(255,255,255,.8);">tamaño (256-512 tokens) y overlap (10-15%).</span>
+<strong style="color:rgba(255,255,255,.75);">Parámetro clave:</strong> <span style="color:rgba(255,255,255,.8);">tamaño (256-512 tokens) y overlap (10-15%); regla práctica del autor, sin medición.</span>
 </div>
 <!-- INFO 1 -->
 <div id="chk2-info-1" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
@@ -88,7 +88,7 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 <strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">resuelve la ambigüedad del fragmento aislado (pronombres, términos definidos antes, referencias cruzadas) a coste de <em>embedding</em>, no de LLM: uno o dos órdenes de magnitud más barato que el contextual.</span><br/>
 <strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">exige un embedder de contexto largo (Jina v3, Voyage 3, Cohere Embed v4, nomic-embed-v1.5). Con un encoder de 512 tokens no se puede hacer. El beneficio decae en documentos cortos o de secciones independientes.</span><br/><br/>
 <strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">documentos largos con dependencias entre secciones — contratos, papers, manuales técnicos, normativa donde los primeros artículos definen términos que se usan cien páginas después.</span><br/><br/>
-<strong style="color:rgba(255,255,255,.75);">Referencia:</strong> <span style="color:rgba(255,255,255,.8);">arXiv 2409.04701. Implementación de referencia: <code style="background:rgba(255,255,255,.12);padding:1px 4px;border-radius:3px;">jina-ai/late-chunking</code>. Interacciona con la elección de modelo de embedding — ver §2.5.</span>
+<strong style="color:rgba(255,255,255,.75);">Referencia:</strong> <span style="color:rgba(255,255,255,.8);">arXiv 2409.04701. Implementación de referencia: <code style="background:rgba(255,255,255,.12);padding:1px 4px;border-radius:3px;">jina-ai/late-chunking</code>. Interacciona con la elección de modelo de embedding — ver <a href="#s24b">§2.4b</a>.</span>
 </div>
 </div>
 </div>

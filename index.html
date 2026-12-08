@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v195</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v196</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v195 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v196 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1283,7 +1283,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <input autocomplete="off" id="toc-filtro" placeholder="🔍 Filtrar el índice… (por título, o escribe 'obligatorio', 'recomendado', 'opcional')" style="width:100%;box-sizing:border-box;padding:9px 14px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;font-size:.9rem;background:var(--bg,#fff);color:inherit;" type="search"/>
 <div id="toc-filtro-n" style="font-size:.75rem;color:var(--muted,#64748b);margin-top:4px;"></div>
 </div>
-<div class="toc-part-title">Módulo 1 · El puente <span style="font-weight:400;font-size:.8rem;color:var(--muted);">~6 h completo · ~5,5 h núcleo · Obligatorio todos los perfiles</span></div>
+<div class="toc-part-title">Módulo 1 · El puente <span style="font-weight:400;font-size:.8rem;color:var(--muted);">~6 h completo · ~6 h núcleo · Obligatorio todos los perfiles</span></div>
 <div class="toc-item"><a href="#cap0">Cap. 0 — Cómo funciona un LLM (fundamentos)</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 1 h 30 min</span></div><div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s011">· 0.1.1 La ilusión del conocimiento</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s012">· 0.1.2 El conocimiento como distribución estadística</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s013">· 0.1.3 Fluidez sin comprensión</a></div>
@@ -1318,11 +1318,12 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0464">· 0.4.6.4 Lo que sí es posible: contención y gestión</a></div>
 <div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0465">· 0.4.6.5 Implicación sistémica: diseñar para el error</a></div>
 <div class="toc-item" style="padding-left:2.4rem;font-size:.9em;color:var(--muted);"><a href="#s0466">· 0.4.6.6 El tercer término: por qué faltaba nombrar la abducción</a> <span style="font-size:.8em;">— avanzado · opcional</span></div>
-<div class="toc-item"><a href="#cap1">Cap. 1 — Tu pipeline ETL, pero semántico <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· incl. 1.6b LoRA/RAFT + 1.8 RAFT en profundidad</span></a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 70 min</span></div>
+<div class="toc-item"><a href="#cap1">Cap. 1 — Tu pipeline ETL, pero semántico <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· 1.6b y 1.8 opcionales (prerrequisito del Cap. 5)</span></a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 70 min</span></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s11">· 1.1 El problema que RAG resuelve</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s12">· 1.2 El pipeline RAG frente a tu pipeline ETL</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s13">· 1.3 Las fases del pipeline RAG en detalle</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s14">· 1.4 El chunking: el particionado que más importa</a></div>
+<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s15">· 1.5 Ejercicio práctico: pipeline RAG mínimo</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s-puente-lora">· 1.6b Lo mínimo antes de LoRA y RAFT — calculadora interactiva</a><span style="background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;" title="Puedes saltarla ahora y volver justo antes del Cap. 5">📘 Prerrequisito de Cap. 5 · saltable</span></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s17">· 1.7 Comparativa de arquitecturas: RAG, fine-tuning, contexto largo y RAFT</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s18raft">· 1.8 RAFT en profundidad</a><span style="background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;" title="Puedes saltarla ahora y volver justo antes del Cap. 5">📘 Prerrequisito de Cap. 5 · saltable</span></div>
@@ -7467,6 +7468,8 @@ renderCrit(); showCrit(crits[0]);
 <div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
 <p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Mapear</strong> — Mapearás cada fase de tu ETL actual a su equivalente en un pipeline RAG, identificando qué se conserva y qué cambia.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Elegir</strong> — Elegirás una estrategia de chunking según el tipo de documento y justificarás su coste.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Decidir</strong> — Decidirás cuándo basta RAG y cuándo conviene plantear fine-tuning o contexto largo.</p>
 </div>
 <h2 id="s11">1.1 El problema que RAG resuelve</h2>
 <p>Imagina que tu empresa acaba de desplegar un modelo de lenguaje para responder preguntas internas. Los empleados preguntan sobre políticas de RRHH, procedimientos de compras, normativas de seguridad. El modelo responde con confianza. El problema: sus respuestas son de hace dos años, porque así fue como se entrenó.</p>
@@ -7712,10 +7715,10 @@ renderCrit(); showCrit(crits[0]);
 </div>
 <div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Estrategias</div>
 <div style="display:flex;flex-direction:column;gap:4px;">
-<div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;">Fijo: rápido, baseline, 256-512 tokens + 10% overlap</div>
+<div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;">Fijo: rápido, baseline, 256-512 tokens + 10-15% overlap</div>
 <div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;">Semántico: detecta cambios de tema por embedding</div>
 <div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;">Jerárquico: padre→hijo para documentos estructurados</div>
-<div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;">Contextual: LLM añade contexto al chunk (+35% recall)</div>
+<div style="background:rgba(16,185,129,.1);border-radius:4px;padding:5px 8px;">Contextual: LLM añade contexto al chunk (−35% de fallos de recuperación en las pruebas de Anthropic, 2024; ver §1.4)</div>
 </div>
 </div>
 </div>
@@ -7868,7 +7871,7 @@ renderCrit(); showCrit(crits[0]);
 #ragw72 h2.h1{font-size:1.1rem;color:var(--text);margin:0}
 </style>
 <h2 class="h1">Pipeline RAG — interactivo</h2>
-<p class="sub">Reemplaza el diagrama estático. Clic en nodo, Play anima flujo offline → online.</p>
+<p class="sub">Clic en nodo, Play anima flujo offline → online.</p>
 <div class="controls"><button class="btn primary" id="rw72play">▶ Play</button><button class="btn" id="rw72reset">Reset</button><span id="rw72status" style="font-size:.8rem;color:#64748b">Listo</span></div>
 <div class="layout"><div class="phases"><div class="phase offline"><h2>FASE 1 — INDEXACIÓN (offline, batch)</h2><div class="flow" id="rw72flow1"></div></div><div class="phase online"><h2>FASE 2 — CONSULTA (online)</h2><div class="flow" id="rw72flow2"></div></div></div><div class="card" id="rw72detail"><h3 style="margin:0 0 6px;font-size:.95rem">Selecciona un nodo</h3><p style="font-size:.85rem;color:#475569;margin:0">Cada nodo explica decisión, coste y fallo típico.</p></div></div>
 </div>
@@ -8002,7 +8005,7 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 <strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">mínima complejidad, coste cero, reproducible.</span><br/>
 <strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">corta frases a mitad, rompe contexto semántico.</span><br/><br/>
 <strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">corpus homogéneo, velocidad de indexación prioritaria, como baseline.</span><br/><br/>
-<strong style="color:rgba(255,255,255,.75);">Parámetro clave:</strong> <span style="color:rgba(255,255,255,.8);">tamaño (256-512 tokens) y overlap (10-15%).</span>
+<strong style="color:rgba(255,255,255,.75);">Parámetro clave:</strong> <span style="color:rgba(255,255,255,.8);">tamaño (256-512 tokens) y overlap (10-15%); regla práctica del autor, sin medición.</span>
 </div>
 <!-- INFO 1 -->
 <div id="chk2-info-1" style="display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px;font-size:.76rem;line-height:1.7;color:rgba(255,255,255,.88);min-height:160px;">
@@ -8036,7 +8039,7 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 <strong style="color:#86efac;">✓ Ventajas:</strong> <span style="color:rgba(255,255,255,.8);">resuelve la ambigüedad del fragmento aislado (pronombres, términos definidos antes, referencias cruzadas) a coste de <em>embedding</em>, no de LLM: uno o dos órdenes de magnitud más barato que el contextual.</span><br/>
 <strong style="color:#f87171;">✗ Problemas:</strong> <span style="color:rgba(255,255,255,.8);">exige un embedder de contexto largo (Jina v3, Voyage 3, Cohere Embed v4, nomic-embed-v1.5). Con un encoder de 512 tokens no se puede hacer. El beneficio decae en documentos cortos o de secciones independientes.</span><br/><br/>
 <strong style="color:rgba(255,255,255,.75);">Usa cuando:</strong> <span style="color:rgba(255,255,255,.8);">documentos largos con dependencias entre secciones — contratos, papers, manuales técnicos, normativa donde los primeros artículos definen términos que se usan cien páginas después.</span><br/><br/>
-<strong style="color:rgba(255,255,255,.75);">Referencia:</strong> <span style="color:rgba(255,255,255,.8);">arXiv 2409.04701. Implementación de referencia: <code style="background:rgba(255,255,255,.12);padding:1px 4px;border-radius:3px;">jina-ai/late-chunking</code>. Interacciona con la elección de modelo de embedding — ver §2.5.</span>
+<strong style="color:rgba(255,255,255,.75);">Referencia:</strong> <span style="color:rgba(255,255,255,.8);">arXiv 2409.04701. Implementación de referencia: <code style="background:rgba(255,255,255,.12);padding:1px 4px;border-radius:3px;">jina-ai/late-chunking</code>. Interacciona con la elección de modelo de embedding — ver <a href="#s24b">§2.4b</a>.</span>
 </div>
 </div>
 </div>
@@ -8060,6 +8063,10 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
     };
   })();
   </script>
+<div class="callout">
+<strong>🧭 Caso ancla</strong>
+  Piensa ahora en las 1.200 pólizas del caso ancla: cada una tiene condiciones generales, exclusiones y anexos. ¿Dónde pondrías los cortes para que la pregunta sobre daños por inundación en locales comerciales recupere la cláusula completa y no media cláusula? Se responde con lo que acabas de ver.
+</div>
 <div class="pausa" id="pausa-chunking">
 <div class="pausa-header">✍️ Pausa de elaboración — 3 minutos</div>
 <p class="pausa-prompt">Imagina que un compañero te pregunta: "¿Por qué no usamos siempre chunking semántico si es mejor?" Escribe tu respuesta en 3-4 líneas, incluyendo el coste específico que lo hace inviable en algunos casos.</p>
@@ -8075,15 +8082,122 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 <h4>🧭 Más allá del chunking: cuando la estructura del documento es el índice</h4>
 <p>La estrategia jerárquica (padre→hijo) del selector anterior tiene una extensión radical: no trocear en absoluto, y navegar el documento por su estructura — el índice jerárquico estilo PageIndex que verás en §6.7 y en la arquitectura híbrida de §6.9. Resuelve el problema del fragmento artificial, pero con dos advertencias que el marketing («vectorless RAG») omite: no elimina el coste de retrieval, lo <strong>desplaza</strong> a llamadas LLM de enrutado, generalmente más caras que una búsqueda vectorial; y no elimina la selección, la <strong>cambia de fenotipo</strong> — deja de premiar el fragmento corto autosuficiente y pasa a premiar el documento con jerarquía explícita de encabezados. El ensayo continuo sigue perdiendo, ahora por otra razón. Criterio práctico en §6.7.1.</p>
 </div>
+<h2 id="s15">1.5 Ejercicio práctico: pipeline RAG mínimo ejecutable<span class="version-badge">2025-11</span></h2>
+<p>El siguiente código implementa un pipeline RAG completo y ejecutable con las bibliotecas más comunes. Es el "hola mundo" del RAG: indexa documentos, recupera fragmentos relevantes y genera una respuesta fundamentada. Requiere <code>pip install openai chromadb sentence-transformers</code>.</p>
+<pre><span class="exec-badge">No verificado en esta edición · requiere clave de API</span><br/># pip install openai chromadb sentence-transformers
+import chromadb
+from sentence_transformers import SentenceTransformer
+from openai import OpenAI
+import os
+
+# ── 1. Inicializar componentes ───────────────────────────────────
+cliente_openai = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+modelo_embedding = SentenceTransformer('all-MiniLM-L6-v2')
+cliente_chroma = chromadb.Client()
+coleccion = cliente_chroma.create_collection("documentos_empresa")
+
+# ── 2. INDEXACIÓN: chunking + embedding + almacenamiento ─────────
+documentos = [
+    "La política de vacaciones permite 22 días laborables al año para todos los empleados.",
+    "El teletrabajo está permitido hasta dos días por semana previo acuerdo con el responsable.",
+    "Las solicitudes de vacaciones deben enviarse con un mínimo de 15 días de antelación.",
+    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso a datos personales.",
+    "Los sistemas de IA de alto riesgo deben registrarse en la base de datos de la UE antes de su despliegue.",
+]
+
+# Chunking: en este ejemplo cada documento es un chunk
+# En producción: divide documentos largos en chunks de 256-512 tokens con un overlap del 10-15%
+
+# Generar embeddings
+embeddings = modelo_embedding.encode(documentos).tolist()
+
+# Almacenar en ChromaDB (base de datos vectorial local)
+coleccion.add(
+    documents=documentos,
+    embeddings=embeddings,
+    ids=[f"doc_{i}" for i in range(len(documentos))]
+)
+print(f"✅ Indexados {len(documentos)} documentos")
+
+# ── 3. FUNCIÓN RAG: retrieval + generation ────────────────────────
+def rag_query(pregunta, top_k=3, temperatura=0.2):
+    """Pipeline RAG completo: recupera contexto y genera respuesta fundamentada."""
+    # 3a. Embedding de la pregunta
+    query_embedding = modelo_embedding.encode([pregunta]).tolist()
+
+    # 3b. Retrieval: buscar top_k fragmentos más similares
+    resultados = coleccion.query(
+        query_embeddings=query_embedding,
+        n_results=top_k
+    )
+    fragmentos_recuperados = resultados['documents'][0]
+    distancias = resultados['distances'][0]
+
+    # 3c. Construcción del prompt con contexto (patrón sándwich)
+    contexto = "
+".join([f"[{i+1}] {frag}" for i, frag in enumerate(fragmentos_recuperados)])
+    prompt_sistema = """Eres un asistente que responde preguntas basándose ÚNICAMENTE en el contexto proporcionado.
+Si la información no está en el contexto, indica claramente que no tienes esa información.
+No inventes datos ni uses conocimiento externo al contexto."""
+
+    prompt_usuario = f"""Contexto recuperado:
+{contexto}
+
+Pregunta: {pregunta}
+
+Responde basándote exclusivamente en el contexto anterior."""
+
+    # 3d. Generación
+    respuesta = cliente_openai.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": prompt_sistema},
+            {"role": "user", "content": prompt_usuario}
+        ],
+        temperature=temperatura,
+    )
+
+    return {
+        "respuesta": respuesta.choices[0].message.content,
+        "fragmentos": fragmentos_recuperados,
+        "distancias": distancias,
+    }
+
+# ── 4. PRUEBA ────────────────────────────────────────────────────
+preguntas_test = [
+    "¿Cuántos días de vacaciones tengo?",
+    "¿Puedo trabajar desde casa todos los días?",
+    "¿Cuál es el plazo del RGPD para responder?",
+]
+
+for pregunta in preguntas_test:
+    print(f"
+Pregunta: {pregunta}")
+    resultado = rag_query(pregunta)
+    print(f"Respuesta: {resultado['respuesta']}")
+    print(f"Fuentes usadas: {len(resultado['fragmentos'])} fragmentos")
+    print(f"Distancias (menor = más relevante): {[round(d,3) for d in resultado['distancias']]}")
+
+# ── 5. DIAGNÓSTICO: detectar preguntas fuera de cobertura ────────
+def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
+    """Si el fragmento más cercano supera el umbral, probablemente el corpus no cubre la pregunta."""
+    resultado = rag_query(pregunta)
+    min_distancia = min(resultado['distancias'])
+    if min_distancia &gt; umbral_distancia:
+        print(f"⚠️  Pregunta fuera de cobertura del corpus (distancia mín: {min_distancia:.2f})")
+    return min_distancia
+
+detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
+</pre>
+<p style="font-size:.85em;color:var(--muted);">No verificado por el autor en esta edición: el modelo (<code>gpt-4o-mini</code>) y el umbral de distancia 1,5 son orientativos; ajústalos a tu entorno.</p>
 <h2 id="s-puente-lora" data-nivel="profundidad">1.6b Lo mínimo que necesitas antes de LoRA y RAFT</h2>
-<p style="color:var(--muted);font-size:.82rem;margin:-8px 0 16px;font-style:italic;">(Nota de numeración: esta sección puente se referencia como "1.6b" por su posición justo antes de 1.7 — el capítulo no contempla secciones 1.5 ni 1.6 independientes.)</p>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ Por qué existe esta sección</strong>
   El manual promete "sin matemáticas del entrenamiento". Esa promesa es honesta para la mayor parte del contenido. Pero los capítulos 1.8 (RAFT en profundidad) y 5 (fine-tuning y LoRA) presuponen tres ideas que nadie te explicó. Sin ellas vas a llegar al Cap. 5 y a copiar <code>r=8, alpha=16</code> de un blog sin saber qué estás haciendo. Esta sección son 15 minutos. No hay derivadas. Hay tres ideas y cuatro números.
 </div>
 <div class="callout" style="border-color:#0891b2;background:#f0f9ff;">
 <strong>🧭 Puedes saltarte esta sección ahora mismo — y volver antes del Cap. 5</strong>
-  1.6b y 1.8 están marcadas "Obligatorio" porque cierran el arco del Cap. 1, no porque haga falta dominarlas hoy. Si tu objetivo inmediato es entender el pipeline RAG (el resto del Cap. 1) y todavía no vas a tocar fine-tuning, salta directamente a <a href="#s18raft" style="color:#0891b2;">1.x — Ejercicio práctico</a> o al <a href="#cap2">Cap. 2</a>, y vuelve aquí justo antes de abrir el <a href="#cap5">Cap. 5</a> — es exactamente el prerrequisito que ese capítulo necesita, ni antes ni después. No pierdes nada por leerlo más tarde; sí pierdes contexto si lo lees ahora sin necesidad inmediata de aplicarlo.
+  1.6b y 1.8 son el prerrequisito del Cap. 5, no del resto del Cap. 1: no hace falta dominarlas hoy. Si tu objetivo inmediato es entender el pipeline RAG (el resto del Cap. 1) y todavía no vas a tocar fine-tuning, salta directamente a <a href="#s15" style="color:#0891b2;">1.5 — Ejercicio práctico</a> o al <a href="#cap2">Cap. 2</a>, y vuelve aquí justo antes de abrir el <a href="#cap5">Cap. 5</a> — es exactamente el prerrequisito que ese capítulo necesita, ni antes ni después. No pierdes nada por leerlo más tarde; sí pierdes contexto si lo lees ahora sin necesidad inmediata de aplicarlo.
 </div>
 <!-- ─────────────────────────────────────────────────────────────── -->
 <h3>Idea 1 — Un modelo es una hoja de cálculo de 4.000 millones de celdas</h3>
@@ -8138,11 +8252,11 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 <div style="font-size:.82rem;line-height:1.8;">
 <div style="margin-bottom:14px;padding:12px;background:var(--red-light);border-radius:8px;">
 <div style="font-weight:700;color:var(--red);margin-bottom:6px;">❌ Fine-tuning completo</div>
-<div style="color:var(--text);">Reescribir <strong>todas las celdas</strong> de <strong>todas las capas</strong>. Un modelo de 7B tiene ~280 matrices de este tamaño. Necesitas 80 GB de VRAM mínimo. Cuesta miles de euros.</div>
+<div style="color:var(--text);">Reescribir <strong>todas las celdas</strong> de <strong>todas las capas</strong>. Un modelo de 7B tiene ~280 matrices de este tamaño. Necesitas 80 GB de VRAM mínimo. Cuesta miles de euros (órdenes de magnitud: estimación del autor sin medición, dic. 2026).</div>
 </div>
 <div style="padding:12px;background:var(--green-light);border-radius:8px;">
 <div style="font-weight:700;color:var(--green);margin-bottom:6px;">✅ LoRA</div>
-<div style="color:var(--text);">No tocas esas celdas. <strong>Añades dos matrices pequeñas al lado</strong> y solo entrenas esas. La hoja original queda congelada. Cabe en 8 GB de VRAM.</div>
+<div style="color:var(--text);">No tocas esas celdas. <strong>Añades dos matrices pequeñas al lado</strong> y solo entrenas esas. La hoja original queda congelada. Cabe en 8 GB de VRAM (estimación del autor sin medición, dic. 2026).</div>
 </div>
 </div>
 </div>
@@ -9878,7 +9992,7 @@ updateCalculation();
     Los modelos con ventanas de 1M tokens pueden parecer la solución más simple: mete todos los documentos y olvídate del retrieval. Pero tiene dos limitaciones críticas que lo hacen inadecuado para la mayoría de los sistemas en producción: (1) la precisión en tareas multi-paso se degrada notablemente a partir de ~64K–80K tokens (ver Cap. 5.5), y (2) no hay trazabilidad — no puedes saber qué fragmento influyó en la respuesta ni auditar el proceso. Úsalo solo para corpus pequeños, estáticos y cuando el análisis global es más importante que la precisión factual exacta.
   </div>
 <hr class="sep"/>
-<h2 id="s18raft">1.8 RAFT en profundidad: cómo se construye y cuándo merece el coste</h2>
+<h2 id="s18raft" data-nivel="profundidad">1.8 RAFT en profundidad: cómo se construye y cuándo merece el coste</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
     La sección 1.7 presentó RAFT como una cuarta vía. Esta sección explica cómo funciona por dentro para que puedas tomar la decisión de usarlo con criterio técnico, no por intuición.
@@ -9896,8 +10010,8 @@ updateCalculation();
 </tbody>
 </table>
 <div class="callout">
-<strong>💡 El ratio distractor-oráculo importa</strong>
-    El paper original de Zhang et al. encontró que el mejor rendimiento se obtiene con una mezcla <strong>~80% de ejemplos con distractores / ~20% con solo el documento oráculo</strong>. Si entrenas solo con oráculos, el modelo aprende a confiar en todos los fragmentos recuperados y pierde la capacidad de discriminar. Si entrenas solo con distractores, el modelo puede volverse excesivamente escéptico.
+<strong>💡 La proporción de ejemplos con oráculo no es universal</strong>
+    En el paper original (Zhang et al., 2024; arXiv 2403.10131, §4.4), una fracción P de las preguntas conserva el documento oráculo junto a los distractores y el resto lleva solo distractores. La P que mejor funcionó varió según el conjunto de datos (40 %, 60 % y 100 % en sus pruebas), así que no hay una proporción óptima universal: el 80/20 de este manual es un ejemplo para ilustrar la mezcla, no un resultado del paper. Incluir ejemplos sin el documento correcto sirve para que el modelo no dependa de tenerlo siempre en el contexto.
   </div>
 <h3>El pipeline de generación del dataset</h3>
 <div class="pipeline">
@@ -9939,8 +10053,8 @@ updateCalculation();
 <h3>Coste real de implementar RAFT</h3>
 <p>Antes de decidir RAFT, el equipo debe asumir que necesita:</p>
 <ul>
-<li><strong>Generación del dataset:</strong> para un corpus de 10.000 chunks, entre 5.000 y 20.000 ejemplos de entrenamiento. Con GPT-4o o un modelo equivalente como anotador: 50-200 € en API. Con un modelo de razonamiento (o3): 300-1.500 €.</li>
-<li><strong>Fine-tuning:</strong> un fine-tuning de un modelo de 7B-70B parámetros sobre 10.000 ejemplos requiere entre 2 y 10 horas de GPU A100. En cloud: 30-150 €. Un modelo más grande (70B) puede requerir múltiples GPUs.</li>
+<li><strong>Generación del dataset:</strong> para un corpus de 10.000 chunks, entre 5.000 y 20.000 ejemplos de entrenamiento. Con GPT-4o o un modelo equivalente como anotador: 50-200 € en API. Con un modelo de razonamiento (o3): 300-1.500 € (órdenes de magnitud: estimación del autor sin medición, dic. 2026).</li>
+<li><strong>Fine-tuning:</strong> un fine-tuning de un modelo de 7B-70B parámetros sobre 10.000 ejemplos requiere entre 2 y 10 horas de GPU A100. En cloud: 30-150 € (estimación del autor sin medición, dic. 2026). Un modelo más grande (70B) puede requerir múltiples GPUs.</li>
 <li><strong>Reevaluación completa:</strong> el modelo entrenado debe evaluarse sobre un golden dataset de dominio, igual que cualquier modelo fine-tuneado.</li>
 <li><strong>Re-entrenamiento cuando el corpus cambia:</strong> si la base de conocimiento se actualiza con frecuencia, RAFT se vuelve caro de mantener.</li>
 </ul>
@@ -9959,116 +10073,9 @@ updateCalculation();
 <hr class="sep"/>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
-<p>Puedes describir la arquitectura de un sistema RAG a un equipo de negocio o a un equipo técnico. Sabes en qué se diferencia de tu pipeline ETL, qué hace cada componente y cuándo elegirías RAG frente a fine-tuning. Entiendes cómo se construye un dataset RAFT y bajo qué condiciones merece el coste frente a RAG estándar. En tu próxima reunión sobre un proyecto de IA, reconocerás de qué están hablando y podrás hacer las preguntas correctas sobre chunking, modelo de embedding y base de datos vectorial.</p>
+<p>Puedes describir la arquitectura de un sistema RAG a un equipo de negocio o a un equipo técnico. Sabes en qué se diferencia de tu pipeline ETL, qué hace cada componente y cuándo elegirías RAG frente a fine-tuning. En tu próxima reunión sobre un proyecto de IA, reconocerás de qué están hablando y podrás hacer las preguntas correctas sobre chunking, modelo de embedding y base de datos vectorial. Con eso puedes plantear, fase por fase, el pipeline del caso ancla de este capítulo: las 1.200 pólizas en PDF que se actualizan cada trimestre. Si leíste además las secciones opcionales 1.6b y 1.8, entiendes también cómo se construye un dataset RAFT y bajo qué condiciones merece el coste frente a RAG estándar.</p>
 </div>
 <hr class="sep"/>
-<h2>1.x Ejercicio práctico: pipeline RAG mínimo ejecutable<span class="version-badge">2025-11</span></h2>
-<p>El siguiente código implementa un pipeline RAG completo y ejecutable con las bibliotecas más comunes. Es el "hola mundo" del RAG: indexa documentos, recupera fragmentos relevantes y genera una respuesta fundamentada. Requiere <code>pip install openai chromadb sentence-transformers</code>.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install openai chromadb sentence-transformers
-import chromadb
-from sentence_transformers import SentenceTransformer
-from openai import OpenAI
-import os
-
-# ── 1. Inicializar componentes ───────────────────────────────────
-cliente_openai = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
-modelo_embedding = SentenceTransformer('all-MiniLM-L6-v2')
-cliente_chroma = chromadb.Client()
-coleccion = cliente_chroma.create_collection("documentos_empresa")
-
-# ── 2. INDEXACIÓN: chunking + embedding + almacenamiento ─────────
-documentos = [
-    "La política de vacaciones permite 22 días laborables al año para todos los empleados.",
-    "El teletrabajo está permitido hasta dos días por semana previo acuerdo con el responsable.",
-    "Las solicitudes de vacaciones deben enviarse con un mínimo de 15 días de antelación.",
-    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso a datos personales.",
-    "Los sistemas de IA de alto riesgo deben registrarse en la base de datos de la UE antes de su despliegue.",
-]
-
-# Chunking: en este ejemplo cada documento es un chunk
-# En producción: divide documentos largos en chunks de 300-500 tokens con overlap de 50-100
-
-# Generar embeddings
-embeddings = modelo_embedding.encode(documentos).tolist()
-
-# Almacenar en ChromaDB (base de datos vectorial local)
-coleccion.add(
-    documents=documentos,
-    embeddings=embeddings,
-    ids=[f"doc_{i}" for i in range(len(documentos))]
-)
-print(f"✅ Indexados {len(documentos)} documentos")
-
-# ── 3. FUNCIÓN RAG: retrieval + generation ────────────────────────
-def rag_query(pregunta, top_k=3, temperatura=0.2):
-    """Pipeline RAG completo: recupera contexto y genera respuesta fundamentada."""
-    # 3a. Embedding de la pregunta
-    query_embedding = modelo_embedding.encode([pregunta]).tolist()
-
-    # 3b. Retrieval: buscar top_k fragmentos más similares
-    resultados = coleccion.query(
-        query_embeddings=query_embedding,
-        n_results=top_k
-    )
-    fragmentos_recuperados = resultados['documents'][0]
-    distancias = resultados['distances'][0]
-
-    # 3c. Construcción del prompt con contexto (patrón sándwich)
-    contexto = "
-".join([f"[{i+1}] {frag}" for i, frag in enumerate(fragmentos_recuperados)])
-    prompt_sistema = """Eres un asistente que responde preguntas basándose ÚNICAMENTE en el contexto proporcionado.
-Si la información no está en el contexto, indica claramente que no tienes esa información.
-No inventes datos ni uses conocimiento externo al contexto."""
-
-    prompt_usuario = f"""Contexto recuperado:
-{contexto}
-
-Pregunta: {pregunta}
-
-Responde basándote exclusivamente en el contexto anterior."""
-
-    # 3d. Generación
-    respuesta = cliente_openai.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": prompt_sistema},
-            {"role": "user", "content": prompt_usuario}
-        ],
-        temperature=temperatura,
-    )
-
-    return {
-        "respuesta": respuesta.choices[0].message.content,
-        "fragmentos": fragmentos_recuperados,
-        "distancias": distancias,
-    }
-
-# ── 4. PRUEBA ────────────────────────────────────────────────────
-preguntas_test = [
-    "¿Cuántos días de vacaciones tengo?",
-    "¿Puedo trabajar desde casa todos los días?",
-    "¿Cuál es el plazo del RGPD para responder?",
-]
-
-for pregunta in preguntas_test:
-    print(f"
-Pregunta: {pregunta}")
-    resultado = rag_query(pregunta)
-    print(f"Respuesta: {resultado['respuesta']}")
-    print(f"Fuentes usadas: {len(resultado['fragmentos'])} fragmentos")
-    print(f"Distancias (menor = más relevante): {[round(d,3) for d in resultado['distancias']]}")
-
-# ── 5. DIAGNÓSTICO: detectar preguntas fuera de cobertura ────────
-def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
-    """Si el fragmento más cercano supera el umbral, probablemente el corpus no cubre la pregunta."""
-    resultado = rag_query(pregunta)
-    min_distancia = min(resultado['distancias'])
-    if min_distancia &gt; umbral_distancia:
-        print(f"⚠️  Pregunta fuera de cobertura del corpus (distancia mín: {min_distancia:.2f})")
-    return min_distancia
-
-detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
-</pre>
 <div class="nav-caps">
 <a class="nav-cap" href="#cap2">
 <div class="nav-dir">→ Siguiente</div>

@@ -1,4 +1,4 @@
-<h2 id="s18raft">1.8 RAFT en profundidad: cómo se construye y cuándo merece el coste</h2>
+<h2 id="s18raft" data-nivel="profundidad">1.8 RAFT en profundidad: cómo se construye y cuándo merece el coste</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
     La sección 1.7 presentó RAFT como una cuarta vía. Esta sección explica cómo funciona por dentro para que puedas tomar la decisión de usarlo con criterio técnico, no por intuición.
@@ -16,8 +16,8 @@
 </tbody>
 </table>
 <div class="callout">
-<strong>💡 El ratio distractor-oráculo importa</strong>
-    El paper original de Zhang et al. encontró que el mejor rendimiento se obtiene con una mezcla <strong>~80% de ejemplos con distractores / ~20% con solo el documento oráculo</strong>. Si entrenas solo con oráculos, el modelo aprende a confiar en todos los fragmentos recuperados y pierde la capacidad de discriminar. Si entrenas solo con distractores, el modelo puede volverse excesivamente escéptico.
+<strong>💡 La proporción de ejemplos con oráculo no es universal</strong>
+    En el paper original (Zhang et al., 2024; arXiv 2403.10131, §4.4), una fracción P de las preguntas conserva el documento oráculo junto a los distractores y el resto lleva solo distractores. La P que mejor funcionó varió según el conjunto de datos (40 %, 60 % y 100 % en sus pruebas), así que no hay una proporción óptima universal: el 80/20 de este manual es un ejemplo para ilustrar la mezcla, no un resultado del paper. Incluir ejemplos sin el documento correcto sirve para que el modelo no dependa de tenerlo siempre en el contexto.
   </div>
 <h3>El pipeline de generación del dataset</h3>
 <div class="pipeline">
@@ -59,8 +59,8 @@
 <h3>Coste real de implementar RAFT</h3>
 <p>Antes de decidir RAFT, el equipo debe asumir que necesita:</p>
 <ul>
-<li><strong>Generación del dataset:</strong> para un corpus de 10.000 chunks, entre 5.000 y 20.000 ejemplos de entrenamiento. Con GPT-4o o un modelo equivalente como anotador: 50-200 € en API. Con un modelo de razonamiento (o3): 300-1.500 €.</li>
-<li><strong>Fine-tuning:</strong> un fine-tuning de un modelo de 7B-70B parámetros sobre 10.000 ejemplos requiere entre 2 y 10 horas de GPU A100. En cloud: 30-150 €. Un modelo más grande (70B) puede requerir múltiples GPUs.</li>
+<li><strong>Generación del dataset:</strong> para un corpus de 10.000 chunks, entre 5.000 y 20.000 ejemplos de entrenamiento. Con GPT-4o o un modelo equivalente como anotador: 50-200 € en API. Con un modelo de razonamiento (o3): 300-1.500 € (órdenes de magnitud: estimación del autor sin medición, dic. 2026).</li>
+<li><strong>Fine-tuning:</strong> un fine-tuning de un modelo de 7B-70B parámetros sobre 10.000 ejemplos requiere entre 2 y 10 horas de GPU A100. En cloud: 30-150 € (estimación del autor sin medición, dic. 2026). Un modelo más grande (70B) puede requerir múltiples GPUs.</li>
 <li><strong>Reevaluación completa:</strong> el modelo entrenado debe evaluarse sobre un golden dataset de dominio, igual que cualquier modelo fine-tuneado.</li>
 <li><strong>Re-entrenamiento cuando el corpus cambia:</strong> si la base de conocimiento se actualiza con frecuencia, RAFT se vuelve caro de mantener.</li>
 </ul>
@@ -76,9 +76,3 @@
     El resultado del 5%/p&lt;10⁻⁵ es específicamente el caso <strong>open-weight</strong>: si publicas los pesos del modelo RAFT, un tercero con el detector correcto puede argumentar con esa confianza que entrenaste con salida de otro proveedor. Si solo sirves el modelo por API, la propiedad no desaparece pero es mucho más difícil de medir desde fuera — no hay cifra publicada para ese caso. Y el paper mide familias de watermark tipo <em>green-list</em>; Claude usa <em>tournament sampling</em> (SynthID-Text) — la transferencia del mecanismo es plausible por diseño (ambos alteran la distribución de probabilidad del siguiente token) pero no está confirmada específicamente para la implementación de Anthropic. Trata el mecanismo como demostrado y la cifra exacta para Claude como no establecida todavía.
   </div>
 <p>La consecuencia práctica conecta con dos sitios donde el manual ya construye el mismo argumento desde otro ángulo. §10.10.3 distingue <strong>tinta</strong> (una cláusula que el modelo o el usuario deben interpretar y cumplir por buena fe) de <strong>cemento</strong> (una restricción que el sistema hace cumplir sin depender de nadie). Las condiciones comerciales de la mayoría de proveedores de frontera prohíben usar sus outputs para entrenar modelos competidores — hasta ahora, tinta pura, casi inaplicable desde fuera. La radioactividad no cambia la cláusula; cambia si alguien puede <em>medir</em> su incumplimiento. Y §4.7 ya exige que el campo de procedencia (origen, autoría, clasificación humano/sintético) sea parte del esquema de ingesta desde el primer momento, no un enriquecimiento posterior — la misma disciplina aplica aquí: cada ejemplo del dataset RAFT generado por un LLM externo debería registrar qué modelo lo generó y cuándo, porque es la única forma de decidir después, cuando el mix se haya barajado con otras fuentes, qué fracción del corpus es candidata a portar una marca.</p>
-<hr class="sep"/>
-<div class="resultado-final">
-<h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
-<p>Puedes describir la arquitectura de un sistema RAG a un equipo de negocio o a un equipo técnico. Sabes en qué se diferencia de tu pipeline ETL, qué hace cada componente y cuándo elegirías RAG frente a fine-tuning. Entiendes cómo se construye un dataset RAFT y bajo qué condiciones merece el coste frente a RAG estándar. En tu próxima reunión sobre un proyecto de IA, reconocerás de qué están hablando y podrás hacer las preguntas correctas sobre chunking, modelo de embedding y base de datos vectorial.</p>
-</div>
-<hr class="sep"/>

@@ -12,6 +12,16 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v196 — Cap. 1: ejercicio como §1.5, RAFT opcional, cifras y remisión corregidas (08/12/2026)
+
+- **Qué es.** Propuestas 1–9 y 11 de `manual/informes/capitulos/cap01.md`, con la 10 en su opción A (retomar el caso ancla) y la 12 en su opción A (aviso de «no verificado»). Aprobadas por el autor.
+- **Estructura.** El ejercicio práctico («1.x») pasa de después del Resultado a §1.5, entre §1.4 y §1.6b, con id `s15` y entrada en el índice. §1.8 queda marcada como profundización (oculta en modo núcleo). En modo núcleo el capítulo pasa de ≈ 6.400 a ≈ 3.400 palabras visibles. El Resultado va ahora al final y se separa de §1.8 (fragmento 0477); el pie de navegación y la cabecera del Cap. 2 quedan en el fragmento 0059.
+- **Correcciones.** «+35 % recall» → «−35 % de fallos de recuperación (Anthropic, 2024)»; RAFT: el recuadro del 80/20 se reescribe según el paper (la P óptima varía entre 40 % y 100 %; arXiv 2403.10131, §4.4); «ver §2.5» → «ver §2.4b» (ahora enlazado); el enlace «1.x — Ejercicio práctico» de §1.6b apuntaba a §1.8 y ahora apunta a §1.5.
+- **Cifras sin fuente.** Costes de §1.8 y §1.6b etiquetados «estimación del autor sin medición, dic. 2026». Regla de chunking unificada: 256–512 tokens, solapamiento 10–15 %.
+- **Texto nuevo (a aprobar).** Dos objetivos, recuadro «Caso ancla» en §1.4, frase del Resultado, etiquetas de estimación, aviso de ejercicio no verificado, entrada «1.5» del índice.
+- **Notas de proceso retiradas** (literal en `taller/Registro_manual_v195_a_v196.md`): nota de numeración de §1.6b y «Reemplaza el diagrama estático».
+- **Comprobado.** Nueve pruebas y `test_completo` (1.083 ids) en verde; navegador: orden de ids, §1.6b y §1.8 ocultas en núcleo, `#s18raft-radio` reabre §1.8, sin errores de página.
+
 ## v195 — Cap. 0: remisiones, cifras de tokenización y alivio del final de §0.4 (08/12/2026)
 
 - **Qué es.** Las siete propuestas de `manual/informes/capitulos/cap00.md`, aprobadas por el autor («haz todo»; para las cifras, opción A).
