@@ -12,6 +12,15 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v194 — Capítulo 0: tokens y probabilidad antes de las redes neuronales (08/12/2026)
+
+- **Qué es.** Propuesta 1 de `manual/informes/coherencia-dificultad.md`, por una queja de lectores («salto brusco de lo básico a las redes neuronales»). El orden del Cap. 0 pasa de 0.1 (incl. neurona, retropropagación, RNN/LSTM/GRU, Transformer y atención) → 0.2 → 0.3 a: 0.1.1–0.1.3 (primer párrafo) → **0.2 completo (tokens, probabilidad, generación)** → bloque «neurona, retropropagación, redes recurrentes» → 0.1.4 Transformer y 0.1.5 atención → 0.3.
+- **Qué no cambia.** Ningún párrafo, ejemplo interactivo ni identificador (`#s013`, `#s013b`, `#s014`, `#s015`…): se movió sin reescribir. Los fragmentos 0012, 0016 y 0022 se trocearon; nuevos: 0469, 0470, 0471, 0472.
+- **Texto nuevo (pendiente de aprobación del autor).** Dos rótulos `h2` («Sección 0.1 (continuación) · Cómo aprende una red neuronal — Avanzado · Opcional» y «Sección 0.1 (continuación) · Transformer y atención»), una nota «Avanzado · Opcional» y una frase de enlace antes de 0.1.4.
+- **Modo núcleo.** El bloque neurona/retropropagación/RNN-LSTM-GRU queda como sección de profundización (`data-nivel="profundidad"`): se oculta en modo núcleo con el botón «Desplegar», y los enlaces a `#s013b` la reabren. Transformer y atención siguen visibles.
+- **Índice general.** Las entradas del Cap. 0 en el índice (fragmento 0004) se reordenaron igual; 0.1.3b lleva «avanzado · opcional». Las páginas volátiles y el índice temático no listaban estas secciones.
+- **Comprobado.** Nueve pruebas y `test_completo` (1.081 ids únicos) en verde; en el navegador: orden correcto, bloque oculto en núcleo, `#s013b` lo abre, sin errores de página, escritorio y móvil. v193 queda en `archivo/Comprender_la_IA_2026_v193.html`.
+
 ## v193 — Ritmo de lectura a 100 palabras por minuto (08/12/2026)
 
 - **Decisión del autor (08/12/2026):** bajar `ritmo_ppm` de 150 a 100 en `manual/src/duraciones.json`, por la densidad del texto. Todo se recalcula: capítulos (Cap. 5 ≈ 3 h 30 min, Cap. 6 ≈ 3 h 40 min, Cap. 10 ≈ 4 h 05 min, Cap. 13 ≈ 3 h 45 min en el archivo completo), módulos (M1 5,5 h; M2 16,5 h; M3 9,5 h; M4 2,5 h; Módulos 1–4 ≈ 34 h) y rutas del Módulo 0: Ingeniero 18 h (6–12 semanas), Gobernanza 5 h (2–3), Arquitecto 24 h (8–16), Manager 8 h (3–5).

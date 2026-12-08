@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v193</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v194</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v193 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v194 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1287,9 +1287,6 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item"><a href="#cap0">Cap. 0 — Cómo funciona un LLM (fundamentos)</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 1 h 30 min</span></div><div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s011">· 0.1.1 La ilusión del conocimiento</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s012">· 0.1.2 El conocimiento como distribución estadística</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s013">· 0.1.3 Fluidez sin comprensión</a></div>
-<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s013b">· 0.1.3b Antes del Transformer: redes recurrentes (RNN, LSTM y GRU)</a></div>
-<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s014">· 0.1.4 La arquitectura Transformer</a></div>
-<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s015">· 0.1.5 El mecanismo de atención</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s021">· 0.2.1 El lenguaje como secuencia de unidades</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s022">· 0.2.2 Tokenización: de las palabras a los números</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s023">· 0.2.3 Vocabularios y subpalabras</a></div>
@@ -1298,6 +1295,9 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s025">· 0.2.5 Distribuciones de probabilidad</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s026">· 0.2.6 Generación de texto paso a paso</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s027">· 0.2.7 De la predicción a la ilusión de inteligencia</a></div>
+<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s013b">· 0.1.3b Antes del Transformer: redes recurrentes (RNN, LSTM y GRU)</a> <span style="font-size:.8em;">— avanzado · opcional</span></div>
+<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s014">· 0.1.4 La arquitectura Transformer</a></div>
+<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s015">· 0.1.5 El mecanismo de atención</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s031">· 0.3.1 El determinismo en la informática clásica</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s032">· 0.3.2 Sistemas probabilísticos</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s033">· 0.3.3 El parámetro de temperatura</a></div>
@@ -2221,6 +2221,551 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="callout"><strong>Consecuencia práctica</strong> Un <span class="gt">modelo de lenguaje<span class="tt">Modelo de lenguaje de gran escala entrenado sobre enormes corpus textuales. Fundamento de los sistemas generativos actuales.</span></span> no conoce la verdad. Conoce la frecuencia estadística de las afirmaciones en su corpus de entrenamiento. Cuando esas frecuencias coinciden con la realidad el resultado es correcto. Cuando no coinciden, el modelo produce afirmaciones incorrectas con plena confianza lingüística.</div>
 <h3 id="s013">0.1.3 Fluidez sin comprensión</h3>
 <p>La capacidad de generar un lenguaje fluido puede crear la ilusión de comprensión. Los modelos no poseen intenciones, creencias ni comprensión semántica en el sentido humano. Operan exclusivamente mediante transformaciones matemáticas aplicadas a <span class="gt">vectores<span class="tt">Lista ordenada de números (embeddings) que representa las características, el significado semántico o la información compleja de datos como texto, imágenes o audio. Permiten a los modelos de IA convertir datos no estructurados en coordenadas numéricas para medir similitudes, entender relaciones y procesar información eficientemente.</span></span> numéricos en espacios de muy alta dimensión.</p>
+<div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;">
+<span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.2 · Cap. 0 — Módulo 1</span>
+<h2 style="margin:0 0 6px;font-size:1.45rem;">El lenguaje como distribución estadística</h2>
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 4px;">Tokenización, distribuciones de probabilidad y la ilusión de inteligencia.</p>
+<p style="font-family:system-ui,sans-serif;font-size:.75rem;color:var(--muted);margin:0;">⏱ 50 min · 🎯 Todos los perfiles · 📋 Sin prerrequisitos técnicos</p>
+</div>
+<h3 id="s021">0.2.1 El lenguaje como secuencia de unidades</h3>
+<p>Para que una máquina procese el lenguaje humano, debe transformarlo en unidades numéricas manejables llamadas <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> puede ser una palabra entera, una subpalabra, un signo de puntuación o un fragmento corto de texto.</p>
+<h3 id="s022">0.2.2 Tokenización: de las palabras a los números</h3>
+<p>Los sistemas de tokenización más comunes son Byte-Pair Encoding (BPE), que fusiona pares de caracteres más frecuentes; WordPiece, optimizado para maximizar la probabilidad de los datos de entrenamiento; y SentencePiece, que trata el texto como secuencia de caracteres sin asumir que los espacios separan palabras (útil para idiomas sin segmentación clara). El vocabulario típico oscila entre 30.000 y 200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Una variante distinta de estos tres —el <strong>BPE a nivel de byte</strong>— es la que usan los tokenizadores de los modelos más recientes (ver 2.3b).</p>
+<h3 id="s023">0.2.3 Vocabularios y subpalabras</h3>
+<p>La tokenización por subpalabras tiene tres ventajas clave. Primera: manejo de palabras desconocidas, una palabra no vista se descompone en subpalabras conocidas. Segunda: eficiencia, vocabulario reducido sin perder capacidad expresiva. Tercera: morfología, se capturan regularidades como plurales, conjugaciones y prefijos.</p>
+<p>Ejemplo: "inconstitucionalmente" nunca vista puede descomponerse en "in + constitucional + mente", que sí existen en el vocabulario y permiten al modelo procesarla correctamente.</p>
+<h3 id="s023b">0.2.3b Tokenización a nivel de byte: la garantía de cero desconocidos</h3>
+<p>Los tres sistemas de 2.2 (BPE, WordPiece, SentencePiece) operan sobre <em>caracteres</em>: aprenden qué secuencias de caracteres fusionar en un token. Los tokenizadores de los modelos más recientes —<code>tiktoken</code> en GPT-4, el tokenizador de Llama 3— dan un paso más: aplican BPE directamente sobre los <strong>bytes UTF-8</strong> del texto, no sobre caracteres Unicode. La diferencia parece técnica pero tiene una consecuencia práctica directa: como cualquier carácter de cualquier idioma, emoji o símbolo se puede descomponer en su representación de bytes [0-255], el vocabulario nunca necesita un token de "desconocido" (&lt;unk&gt;) — cualquier entrada, por rara que sea, es representable. Ojo con lo que esto <em>no</em> garantiza: que el texto se represente sin &lt;unk&gt; no significa que se represente bien. Una escritura poco frecuente en el corpus del tokenizador se descompone en muchos tokens casi byte a byte, con más coste y peor rendimiento. Y no todos los tokenizadores lo hacen: SentencePiece puede incluir un «byte fallback» opcional, pero no es el comportamiento por defecto de todas las configuraciones.</p>
+<p>Este es también el mecanismo exacto detrás del "coste multilingüe" que verás con casos concretos en los recuadros de producción de 2.7: caracteres como "ñ", "á" o los signos "¡"/"¿" ocupan 2 bytes en UTF-8 frente al byte único de las letras ASCII. Eso explica una parte del sobrecoste solo cuando el tokenizador no tiene un token para esa secuencia; en la práctica, los tokenizadores modernos suelen fusionar los acentos más comunes en un único token. La causa principal es otra: el vocabulario se aprende sobre un corpus dominado por el inglés, de modo que las palabras españolas se parten en más subpalabras. Cuánto más cuesta depende del tokenizador y del texto; mídelo con el tuyo en lugar de asumir una cifra.</p>
+<div class="callout" style="margin:16px 0;">
+<strong>🔬 Pruébalo tú mismo</strong>
+  El laboratorio interactivo siguiente compara los cuatro enfoques (carácter, palabra, subpalabra simulada y byte real) sobre el mismo texto. Escribe una frase con acentos o signos de apertura ("¡", "¿") y compara cuántos elementos produce cada modo — el modo "Byte-Level" calcula bytes UTF-8 reales con la misma API que usa un navegador, no una aproximación.
+</div>
+<style>#labtok-widget {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --warning: #ea580c;
+            --warning-light: #fff7ed;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-dark: #0f172a;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }#labtok-widget * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }#labtok-widget {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 40px 20px;
+        }#labtok-widget .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }#labtok-widget header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }#labtok-widget header h1 {
+            color: var(--text-dark);
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+        }#labtok-widget header p {
+            color: #64748b;
+            font-size: 15px;
+        }#labtok-widget .grid-layout {
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 968px) {#labtok-widget .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }#labtok-widget .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }#labtok-widget .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }#labtok-widget /* Simulator Styles */
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            background: #fafafa;
+        }#labtok-widget textarea:focus {
+            border-color: var(--accent);
+            background: #fff;
+        }#labtok-widget .tokenizer-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }#labtok-widget .token-btn {
+            padding: 10px 8px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }#labtok-widget .token-btn:hover {
+            background: #e2e8f0;
+        }#labtok-widget .token-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }#labtok-widget .output-box {
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 120px;
+            background: #fafafa;
+            margin-bottom: 16px;
+        }#labtok-widget .tokens-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }#labtok-widget .token-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }#labtok-widget .token-badge .sub-id {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 2px;
+        }#labtok-widget .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: var(--accent-light);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: var(--accent);
+            font-weight: 600;
+        }#labtok-widget /* Technical Note Box (The Specific Fix) */
+        .tech-note {
+            background: var(--warning-light);
+            border-left: 5px solid var(--warning);
+            border-radius: 0 8px 8px 0;
+            padding: 20px;
+            margin-bottom: 30px;
+        }#labtok-widget .tech-note h3 {
+            color: var(--warning);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }#labtok-widget .tech-note p {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #7c2d12;
+            margin-bottom: 10px;
+        }#labtok-widget .tech-note ul {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #7c2d12;
+            line-height: 1.5;
+        }#labtok-widget /* Pipeline Pipeline Styles */
+        .pipeline-card {
+            grid-column: 1 / -1;
+        }#labtok-widget .pipeline-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: auto;
+            padding: 20px 0;
+            gap: 10px;
+        }#labtok-widget .pipeline-step {
+            flex: 1;
+            min-width: 130px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 14px 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }#labtok-widget .pipeline-step:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }#labtok-widget .pipeline-step.active {
+            background: #f0fdf4;
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.1);
+        }#labtok-widget .pipeline-step .step-num {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }#labtok-widget .pipeline-step .step-name {
+            font-size: 13px;
+        }#labtok-widget .pipeline-arrow {
+            color: #94a3b8;
+            font-weight: bold;
+        }#labtok-widget .pipeline-desc-box {
+            background: #faf8f5;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 60px;
+        }#labtok-widget /* Evolution Timeline */
+        .evolution-list {
+            list-style: none;
+        }#labtok-widget .evolution-item {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.4;
+        }#labtok-widget .evolution-item::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }#labtok-widget .evolution-title {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }#labtok-widget /* Color schemes for token badges to look beautiful */
+        .c-0 { background-color: #ffe4e6; color: #9f1239; }#labtok-widget .c-1 { background-color: #ffedd5; color: #9a3412; }#labtok-widget .c-2 { background-color: #fef9c3; color: #854d0e; }#labtok-widget .c-3 { background-color: #dcfce7; color: #166534; }#labtok-widget .c-4 { background-color: #ccfbf1; color: #115e59; }#labtok-widget .c-5 { background-color: #e0f2fe; color: #0369a1; }#labtok-widget .c-6 { background-color: #e0e7ff; color: #3730a3; }#labtok-widget .c-7 { background-color: #f3e8ff; color: #6b21a8; }#labtok-widget .c-8 { background-color: #fae8ff; color: #86198f; }
+
+    
+#labtok-widget header h2:where(.h1) { color: var(--text-dark); font-size: 28px; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 8px; }
+</style>
+<div class="container" id="labtok-widget">
+<header>
+<h2 class="h1">LABORATORIO INTERACTIVO: TOKENIZACIÓN EN LLMs</h2>
+<p>Herramienta Dinámica de Soporte • Manual de Formación (Capítulo 0 — Adición Técnica 0.2.2/0.2.3)</p>
+</header>
+<div class="tech-note">
+<h3>💡 Nota de Corrección Técnica (Sección 0.2.2 / 0.2.3)</h3>
+<p><strong>Fe de erratas integrada:</strong> Históricamente, ciertas versiones del manual atribuían la robustez ante caracteres desconocidos de forma nativa a <em>SentencePiece</em>. <strong>Aclaración:</strong> Esta propiedad no es un rasgo de la envoltura de SentencePiece, sino una consecuencia mecánica directa del diseño de <strong>BPE a nivel de byte (Byte-Level BPE)</strong> utilizado por tokenizadores modernos como <code>tiktoken</code> (GPT-4) o Llama 3.</p>
+<p>Al mapear el texto directamente a secuencias de bytes <strong>UTF-8</strong> [0-255] en lugar de caracteres completos:</p>
+<ul>
+<li>Se garantiza un vocabulario compacto inicial y <strong>cero tokens desconocidos (&lt;unk&gt;)</strong> (todo es representable, aunque no necesariamente de forma eficiente).</li>
+<li>Contribuye al <strong>sobrecoste multilingüe</strong> (el español suele consumir más tokens que el inglés; la cifra depende del tokenizador, y el manual no fija un porcentaje): los caracteres como "ñ", "á", "¡" o "¿" ocupan 2 bytes en UTF-8, pero el factor principal es que el vocabulario está sesgado hacia el inglés.</li>
+</ul>
+</div>
+<div class="grid-layout">
+<div class="card">
+<div class="card-title">🔬 Simulador en Tiempo Real</div>
+<p style="font-size: 13px; margin-bottom: 12px; color: #64748b;">Prueba a escribir palabras complejas (ej: <code>unbelievable</code>) o frases en español con caracteres especiales (ej: <code>¡Hola el software costará más!</code>) para observar el impacto mecánico real.</p>
+<textarea id="input-text" oninput="processTokenization()">¡Hola Mundo! El coste del español es un 30% mayor.</textarea>
+<div class="tokenizer-selector">
+<div class="token-btn" id="btn-char" onclick="setMode('char')">Carácter</div>
+<div class="token-btn" id="btn-word" onclick="setMode('word')">Palabra</div>
+<div class="token-btn" id="btn-subword" onclick="setMode('subword')">Subpalabra (BPE)</div>
+<div class="token-btn active" id="btn-byte" onclick="setMode('byte')">Nivel de byte (UTF-8)</div>
+</div>
+<div class="output-box">
+<div class="tokens-container" id="tokens-output"></div>
+</div>
+<div class="stats-bar">
+<span id="stat-count">Total Tokens / Bytes: 0</span>
+<span id="stat-impact">Impacto: -</span>
+</div>
+<p id="subword-disclaimer" style="display:none;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin-top:10px;">⚠️ Simulación ilustrativa con vocabulario fijo de ejemplo. Un tokenizador BPE real aprende sus fusiones a partir de estadísticas del corpus de entrenamiento (ver 2.2) — esta demo no reproduce ese algoritmo.</p>
+</div>
+<div class="card">
+<div class="card-title">📈 Evolución de Técnicas</div>
+<ul class="evolution-list">
+<li class="evolution-item">
+<div class="evolution-title">1. Tokenización por carácter</div>
+<div>Divide carácter por carácter. Secuencias extremadamente largas y costosas computacionalmente para la ventana de atención del Transformer.</div>
+</li>
+<li class="evolution-item">
+<div class="evolution-title">2. Tokenización por palabra</div>
+<div>Divide por palabras completas usando espacios. Falla catastróficamente ante palabras nuevas (Out-of-Vocabulary, OOV) y satura el vocabulario.</div>
+</li>
+<li class="evolution-item">
+<div class="evolution-title">3. Tokenización por subpalabra (BPE / WordPiece)</div>
+<div>Aprende unidades intermedias con significado analizando estadísticas del corpus. Equilibra la eficiencia y el tamaño del vocabulario.</div>
+</li>
+<li class="evolution-item">
+<div class="evolution-title">4. BPE a nivel de byte (el estándar actual)</div>
+<div><strong>Garantía Tiktoken / Llama 3:</strong> Transforma todo a bytes crudos. Cualquier emoji, carácter especial o combinación idiomática es representable sin generar un token de fallo (otra cosa es cuántos tokens cueste).</div>
+</li>
+</ul>
+</div>
+<div class="card pipeline-card">
+<div class="card-title">🗺️ El Viaje del Texto al Token: Pipeline de Inferencia de un LLM</div>
+<p style="font-size: 13px; color: #64748b;">Los LLMs jamás leen texto de forma directa. Haz clic en cada etapa del pipeline para entender la transición de la representación de datos dentro de la arquitectura del Transformer.</p>
+<div class="pipeline-flow">
+<div class="pipeline-step active" onclick="showPipelineDesc(1, 'raw')">
+<div class="step-num">Paso 1</div>
+<div class="step-name">Texto en bruto</div>
+</div>
+<div class="pipeline-arrow">→</div>
+<div class="pipeline-step" onclick="showPipelineDesc(2, 'tok')">
+<div class="step-num">Paso 2</div>
+<div class="step-name">Tokenization</div>
+</div>
+<div class="pipeline-arrow">→</div>
+<div class="pipeline-step" onclick="showPipelineDesc(3, 'ids')">
+<div class="step-num">Paso 3</div>
+<div class="step-name">Token IDs</div>
+</div>
+<div class="pipeline-arrow">→</div>
+<div class="pipeline-step" onclick="showPipelineDesc(4, 'emb')">
+<div class="step-num">Paso 4</div>
+<div class="step-name">Embeddings</div>
+</div>
+<div class="pipeline-arrow">→</div>
+<div class="pipeline-step" onclick="showPipelineDesc(5, 'pos')">
+<div class="step-num">Paso 5</div>
+<div class="step-name">Positional Enc.</div>
+</div>
+<div class="pipeline-arrow">→</div>
+<div class="pipeline-step" onclick="showPipelineDesc(6, 'trans')">
+<div class="step-num">Paso 6</div>
+<div class="step-name">Transformers</div>
+</div>
+<div class="pipeline-arrow">→</div>
+<div class="pipeline-step" onclick="showPipelineDesc(7, 'pred')">
+<div class="step-num">Paso 7</div>
+<div class="step-name">Next Token Pred.</div>
+</div>
+</div>
+<div class="pipeline-desc-box" id="pipeline-desc">
+<strong>Raw Text:</strong> El punto de entrada original proporcionado por el usuario en lenguaje humano plano (string). Sin estructura vectorial ni mapeo numérico inteligible para las matrices de pesos.
+            </div>
+</div>
+</div>
+</div>
+<script>
+    let currentMode = 'byte';
+
+    const pipelineData = {
+        raw: "<strong>Raw Text:</strong> El punto de entrada original proporcionado por el usuario en lenguaje humano plano (string). Sin estructura vectorial ni mapeo numérico inteligible para las matrices de pesos.",
+        tok: "<strong>Tokenization:</strong> El procesador divide la cadena en fragmentos óptimos. Si es un tokenizador moderno de nivel de byte, descompone los caracteres Unicode especiales en sus respectivos componentes binarios independientes.",
+        ids: "<strong>Token IDs:</strong> Cada fragmento obtenido se empareja unívocamente con un índice numérico entero dentro del vocabulario estático del modelo (ej. tiktoken mapea miles de combinaciones estables).",
+        emb: "<strong>Embeddings:</strong> Los Token IDs pasan por una capa de lookup que los transforma en vectores continuos de alta dimensión dense (ej: 4096 dimensiones en Llama 3), capturando la semántica inicial latente.",
+        pos: "<strong>Positional Encoding:</strong> Se inyecta información matemática posicional sobre los vectores de embedding para asegurar que el mecanismo de atención conozca el orden exacto de aparición de cada token.",
+        trans: "<strong>Transformer Layers:</strong> Los vectores enriquecidos cruzan múltiples capas de Self-Attention de múltiples cabezas y capas Feed-Forward, calculando dinámicamente el peso contextual de cada elemento con el resto.",
+        pred: "<strong>Next Token Prediction:</strong> Tras el procesamiento matricial final, la capa lineal mapea los pesos latentes de vuelta al tamaño del vocabulario pasándolos por una función Softmax para predecir la probabilidad matemática exacta del siguiente token de salida."
+    };
+
+    // Simulated lookup tables for clean visual demos
+    const bpeMocks = {
+        "unbelievable": ["un", "believ", "able"],
+        "hola": ["h", "ola"],
+        "mundo": ["mun", "do"],
+        "coste": ["cos", "te"],
+        "español": ["espa", "ñol"],
+        "token": ["tok", "en"]
+    };
+
+    function setMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.token-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`btn-${mode}`).classList.add('active');
+        document.getElementById('subword-disclaimer').style.display = (mode === 'subword') ? 'block' : 'none';
+        processTokenization();
+    }
+
+    function showPipelineDesc(stepNum, key) {
+        document.querySelectorAll('.pipeline-step').forEach((s, idx) => {
+            if(idx === (stepNum - 1)) s.classList.add('active');
+            else s.classList.remove('active');
+        });
+        document.getElementById('pipeline-desc').innerHTML = pipelineData[key];
+    }
+
+    function stringToUtf8Bytes(str) {
+        const encoder = new TextEncoder();
+        return Array.from(encoder.encode(str));
+    }
+
+    function processTokenization() {
+        const text = document.getElementById('input-text').value;
+        const outputContainer = document.getElementById('tokens-output');
+        outputContainer.innerHTML = '';
+        
+        let tokens = [];
+        let totalCount = 0;
+        let impactText = "Eficiencia Óptima";
+
+        if (!text) {
+            document.getElementById('stat-count').innerText = `Total Tokens / Bytes: 0`;
+            document.getElementById('stat-impact').innerText = `Impacto: N/A`;
+            return;
+        }
+
+        if (currentMode === 'char') {
+            tokens = Array.from(text).map((char, index) => ({
+                display: char === " " ? "␣" : char,
+                id: char.charCodeAt(0)
+            }));
+            totalCount = tokens.length;
+            impactText = "⚠️ Secuencia Larga (Costoso)";
+            
+            tokens.forEach((t, i) => {
+                const badge = document.createElement('span');
+                badge.className = `token-badge c-${i % 9}`;
+                badge.innerHTML = `${t.display}<span class="sub-id">#${t.id}</span>`;
+                outputContainer.appendChild(badge);
+            });
+
+        } else if (currentMode === 'word') {
+            const wordArr = text.match(/\b\w+\b|[^\w\s]|\s+/g) || [];
+            tokens = wordArr.map((word, index) => ({
+                display: word.trim() === "" ? "␣" : word,
+                id: 1000 + index
+            }));
+            totalCount = tokens.length;
+            impactText = "❌ Riesgo Crítico de &lt;unk&gt;";
+
+            tokens.forEach((t, i) => {
+                const badge = document.createElement('span');
+                badge.className = `token-badge c-${i % 9}`;
+                badge.innerHTML = `${t.display}<span class="sub-id">id:${t.id}</span>`;
+                outputContainer.appendChild(badge);
+            });
+
+        } else if (currentMode === 'subword') {
+            // Smart layout fallback simulation for BPE
+            const cleanWords = text.toLowerCase().split(/([^a-zA-ZáéíóúñÁÉÍÓÚÑ])+/);
+            let colorIdx = 0;
+            
+            cleanWords.forEach(word => {
+                if(!word) return;
+                if(bpeMocks[word]) {
+                    bpeMocks[word].forEach(sub => {
+                        tokens.push({ display: sub, id: Math.floor(Math.random() * 50000) });
+                    });
+                } else if(word.trim() === "") {
+                    tokens.push({ display: "␣", id: 220 });
+                } else {
+                    // split arbitrary strings roughly
+                    let index = 0;
+                    while (index < word.length) {
+                        let chunk = word.substr(index, Math.min(3, word.length - index));
+                        tokens.push({ display: chunk, id: Math.floor(Math.random() * 50000) });
+                        index += 3;
+                    }
+                }
+            });
+            
+            totalCount = tokens.length;
+            impactText = "✓ Estándar Equilibrado";
+
+            tokens.forEach((t, i) => {
+                const badge = document.createElement('span');
+                badge.className = `token-badge c-${i % 9}`;
+                badge.innerHTML = `${t.display}<span class="sub-id">${t.id}</span>`;
+                outputContainer.appendChild(badge);
+            });
+
+        } else if (currentMode === 'byte') {
+            // Real physical dynamic mapping of characters to UTF-8 raw bytes
+            let colorIdx = 0;
+            let byteCount = 0;
+            let hasMultiByte = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const bytes = stringToUtf8Bytes(char);
+                byteCount += bytes.length;
+                
+                if(bytes.length > 1) hasMultiByte = true;
+
+                bytes.forEach((b) => {
+                    const badge = document.createElement('span');
+                    badge.className = `token-badge c-${colorIdx % 9}`;
+                    let visualRep = char;
+                    if(char === " ") visualRep = "␣";
+                    if(bytes.length > 1) visualRep = `${char} (b)`;
+                    
+                    badge.innerHTML = `${b}<span class="sub-id">${visualRep}</span>`;
+                    outputContainer.appendChild(badge);
+                });
+                colorIdx++;
+            }
+            totalCount = byteCount;
+            impactText = hasMultiByte ? "💥 Coste Multilingüe Activado (Bytes &gt; Chars)" : "Cero Ineficiencia Idiomática";
+        }
+
+        document.getElementById('stat-count').innerText = `Total Elementos / Bytes: ${totalCount}`;
+        document.getElementById('stat-impact').innerHTML = `Efecto de Red: ${impactText}`;
+    }
+
+    // Initialize layout execution
+    window.onload = function() {
+        processTokenization();
+    };
+</script>
+<h3 id="s024">0.2.4 Aprender las regularidades del lenguaje</h3>
+<p>El entrenamiento consiste en un ejercicio masivo de predicción: el modelo recibe millones de fragmentos de texto y debe predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> de cada secuencia. Inicialmente sus predicciones son erróneas; tras millones de iteraciones y ajustes de parámetros mediante optimización, desarrolla una representación estadística rica de las regularidades del lenguaje.</p>
+<h3 id="s025">0.2.5 Distribuciones de probabilidad</h3>
+<p>En cada paso de generación, el modelo calcula una distribución de probabilidad completa sobre los 30.000–200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> posibles del vocabulario. Contexto: "La capital de Francia es".</p>
+<table>
+<tr><th scope="col">Token</th><th scope="col">Probabilidad</th><th scope="col">Interpretación</th></tr>
+<tr><td>París</td><td>0.92</td><td>Hecho muy frecuente en el corpus</td></tr>
+<tr><td>Lyon</td><td>0.03</td><td>Segunda ciudad francesa</td></tr>
+<tr><td>Marsella</td><td>0.02</td><td>Tercera ciudad, menos frecuente</td></tr>
+<tr><td>Londres</td><td>0.01</td><td>Extrapolación errónea posible</td></tr>
+<tr><td>[otros ~199.996]</td><td>0.02</td><td>Larga cola de alternativas improbables</td></tr>
+</table>
+<h3 id="s026">0.2.6 Generación de texto paso a paso</h3>
+<p>El proceso de generación es iterativo. El sistema comienza con el <span class="gt">prompt<span class="tt">El texto de entrada proporcionado al modelo. Prompt engineering es la disciplina de diseñar prompts que maximizan la calidad y fiabilidad de las respuestas.</span></span> inicial y repite el ciclo: analiza todos los <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> del contexto disponible mediante el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span>; calcula la distribución de probabilidad sobre el vocabulario completo; aplica los parámetros de muestreo (<span class="gt">temperatura<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span>, <span class="gt">top-p, top-k<span class="tt">Métodos de muestreo que limitan la selección de tokens al subconjunto de mayor probabilidad. Top-k limita a los k tokens más probables; top-p selecciona el conjunto cuya probabilidad acumulada alcanza el umbral p.</span></span>) para seleccionar un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>; añade ese token al texto generado; usa el nuevo contexto completo y repite hasta EOS o límite de tokens.</p>
+<h3 id="s027">0.2.7 De la predicción a la ilusión de inteligencia</h3>
+<p>Esta aparente inteligencia emerge de la escala del entrenamiento (billones de <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>) y de la complejidad de las representaciones internas (miles de millones de parámetros). En su núcleo, el sistema sigue realizando la misma operación fundamental: predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>.</p>
+<div class="warning">
+<strong>🔧 Esto rompe en producción cuando…</strong>
+  La tokenización afecta directamente al coste y al comportamiento. Tres casos concretos: (1) los idiomas con morfología rica (español, árabe, turco) consumen más tokens por palabra que el inglés — un sistema calibrado en inglés puede triplicar su coste al migrar a español; (2) los números, fechas y códigos se tokenizan de forma imprevisible — "2024-03-15" puede dividirse en 4–6 tokens según el tokenizador, lo que afecta a tareas de extracción de datos estructurados; (3) los modelos con vocabulario pequeño tienen peor rendimiento en terminología técnica de dominio específico. Antes de elegir modelo, prueba siempre tu corpus representativo en el tokenizador del modelo objetivo.
+</div>
+<div class="warning" style="border-color:#7c3aed;background:var(--purple-light);">
+<strong style="color:#7c3aed;">🔧 Esto afecta directamente a tus decisiones de ingeniería (tokens)</strong>
+  La tokenización tiene tres consecuencias prácticas que debes conocer antes de diseñar un sistema: (1) <strong>Idiomas no occidentales consumen más tokens por palabra</strong> — un contrato en español o árabe puede costar 30–50% más tokens que el mismo documento en inglés; calibra tus presupuestos de contexto en consecuencia. (2) <strong>Los números y fechas se tokenizan de forma impredecible</strong> — "2024-01-15" puede ser 3 o 6 tokens según el modelo, lo que afecta a cómo el modelo "ve" los datos estructurados. (3) <strong>El límite de contexto es en tokens, no en palabras</strong> — cuando calcules si un documento "cabe" en el contexto, multiplica el número de palabras por 1.3 (inglés) o 1.6 (español) para estimar tokens.
+</div>
+<h2 id="s013-continuacion" data-nivel="profundidad">Sección 0.1 (continuación) · Cómo aprende una red neuronal <small>— Avanzado · Opcional</small></h2>
+<div class="nota"><strong>📌 Avanzado · Opcional.</strong> Las tres piezas siguientes (una neurona, la retropropagación y las redes recurrentes) explican <em>por dentro</em> cómo se entrena una red. Puedes saltarlas ahora, ya con tokens, probabilidad y generación (§0.2) en la cabeza, y volver cuando quieras: el resto del manual no las exige.</div>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
 <div style="background:rgba(99,102,241,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(99,102,241,.15)">
 <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">🎮 INTERACTIVO</span>
@@ -4787,6 +5332,8 @@ render();
 &lt;/html&gt;" style="width:100%;height:1500px;border:none;display:block;" title="La celda LSTM, paso a paso"></iframe>
 </div>
 <div class="nota" id="s013b-recurrentes-2026-12"><strong>🔎 Matiz (2026-12) · Qué enseñan estos ejemplos y qué no</strong> Los dos son ejemplos numéricos propios, con una sola unidad y pesos escritos a mano: muestran la mecánica, no el comportamiento de redes entrenadas, que trabajan con vectores de cientos de dimensiones y pesos aprendidos con datos. La línea azul del primer ejemplo es una aproximación didáctica: sigue solo la ruta directa de la memoria de la LSTM (∂cₜ/∂cₜ₋₁ = fₜ) e ignora las demás, y una puerta real no es constante. Que la puerta de olvido esté cerca de 1 ayuda a conservar la señal, pero no garantiza que la red aprenda dependencias largas. En la GRU hay dos convenciones y las bibliotecas no coinciden (qué puerta pondera el estado anterior, y si el reinicio se aplica antes o después del producto por el peso); el ejemplo usa la del artículo de 2014. Por qué el Transformer terminó desplazándolas en lenguaje: su artículo de 2017 lo presenta como un modelo basado solo en atención, sin recurrencia ni convoluciones, más paralelizable y con un entrenamiento mucho más corto que los anteriores (Vaswani et al., 2017); eso es lo que dicen sus autores, no una comparación hecha aquí.</div>
+<h2 id="s014-continuacion">Sección 0.1 (continuación) · Transformer y atención</h2>
+<p>Con la idea de token y de probabilidad de §0.2, esta es la arquitectura que las combina.</p>
 <h3 id="s014">0.1.4 La arquitectura Transformer</h3>
 <p>En 2017, Google publicó "Attention Is All You Need" e introdujo la arquitectura <span class="gt">Transformer<span class="tt">Arquitectura de red neuronal basada en el mecanismo de atención (Vaswani et al., 2017). Fundamento de todos los LLM modernos.</span></span>. Esta arquitectura se basa en el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span>, que permite al modelo procesar todas las palabras de un texto simultáneamente y ponderar la influencia de cada una sobre las demás. La arquitectura Transformer, combinada con el entrenamiento a gran escala, es la base de todos los modelos de lenguaje modernos: GPT, Claude, Gemini, Llama y muchos otros.</p>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
@@ -5331,549 +5878,6 @@ de referencia y de distancia.</p>
 <div class="warning">
 <strong>🔧 Esto afecta directamente a tus decisiones de ingeniería</strong>
   Que el modelo no "conozca la verdad" sino frecuencias estadísticas tiene tres consecuencias prácticas inmediatas: (1) no puedes confiar en el modelo para hechos que cambian con el tiempo — necesitas RAG o retrieval externo; (2) si tu corpus de entrenamiento o de retrieval contiene información contradictoria, el modelo puede producir respuestas que mezclan ambas versiones (como el ejemplo del plazo de reclamación del Módulo 0); (3) la temperatura baja no garantiza corrección — solo garantiza mayor consistencia en repeticiones. Estos tres puntos determinan cuándo necesitas RAG, cuándo necesitas validación determinista y cuándo temperatura 0 es insuficiente como salvaguarda.
-</div>
-<div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;">
-<span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.2 · Cap. 0 — Módulo 1</span>
-<h2 style="margin:0 0 6px;font-size:1.45rem;">El lenguaje como distribución estadística</h2>
-<p style="color:var(--muted);font-size:.88rem;margin:0 0 4px;">Tokenización, distribuciones de probabilidad y la ilusión de inteligencia.</p>
-<p style="font-family:system-ui,sans-serif;font-size:.75rem;color:var(--muted);margin:0;">⏱ 50 min · 🎯 Todos los perfiles · 📋 Sin prerrequisitos técnicos</p>
-</div>
-<h3 id="s021">0.2.1 El lenguaje como secuencia de unidades</h3>
-<p>Para que una máquina procese el lenguaje humano, debe transformarlo en unidades numéricas manejables llamadas <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> puede ser una palabra entera, una subpalabra, un signo de puntuación o un fragmento corto de texto.</p>
-<h3 id="s022">0.2.2 Tokenización: de las palabras a los números</h3>
-<p>Los sistemas de tokenización más comunes son Byte-Pair Encoding (BPE), que fusiona pares de caracteres más frecuentes; WordPiece, optimizado para maximizar la probabilidad de los datos de entrenamiento; y SentencePiece, que trata el texto como secuencia de caracteres sin asumir que los espacios separan palabras (útil para idiomas sin segmentación clara). El vocabulario típico oscila entre 30.000 y 200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>. Una variante distinta de estos tres —el <strong>BPE a nivel de byte</strong>— es la que usan los tokenizadores de los modelos más recientes (ver 2.3b).</p>
-<h3 id="s023">0.2.3 Vocabularios y subpalabras</h3>
-<p>La tokenización por subpalabras tiene tres ventajas clave. Primera: manejo de palabras desconocidas, una palabra no vista se descompone en subpalabras conocidas. Segunda: eficiencia, vocabulario reducido sin perder capacidad expresiva. Tercera: morfología, se capturan regularidades como plurales, conjugaciones y prefijos.</p>
-<p>Ejemplo: "inconstitucionalmente" nunca vista puede descomponerse en "in + constitucional + mente", que sí existen en el vocabulario y permiten al modelo procesarla correctamente.</p>
-<h3 id="s023b">0.2.3b Tokenización a nivel de byte: la garantía de cero desconocidos</h3>
-<p>Los tres sistemas de 2.2 (BPE, WordPiece, SentencePiece) operan sobre <em>caracteres</em>: aprenden qué secuencias de caracteres fusionar en un token. Los tokenizadores de los modelos más recientes —<code>tiktoken</code> en GPT-4, el tokenizador de Llama 3— dan un paso más: aplican BPE directamente sobre los <strong>bytes UTF-8</strong> del texto, no sobre caracteres Unicode. La diferencia parece técnica pero tiene una consecuencia práctica directa: como cualquier carácter de cualquier idioma, emoji o símbolo se puede descomponer en su representación de bytes [0-255], el vocabulario nunca necesita un token de "desconocido" (&lt;unk&gt;) — cualquier entrada, por rara que sea, es representable. Ojo con lo que esto <em>no</em> garantiza: que el texto se represente sin &lt;unk&gt; no significa que se represente bien. Una escritura poco frecuente en el corpus del tokenizador se descompone en muchos tokens casi byte a byte, con más coste y peor rendimiento. Y no todos los tokenizadores lo hacen: SentencePiece puede incluir un «byte fallback» opcional, pero no es el comportamiento por defecto de todas las configuraciones.</p>
-<p>Este es también el mecanismo exacto detrás del "coste multilingüe" que verás con casos concretos en los recuadros de producción de 2.7: caracteres como "ñ", "á" o los signos "¡"/"¿" ocupan 2 bytes en UTF-8 frente al byte único de las letras ASCII. Eso explica una parte del sobrecoste solo cuando el tokenizador no tiene un token para esa secuencia; en la práctica, los tokenizadores modernos suelen fusionar los acentos más comunes en un único token. La causa principal es otra: el vocabulario se aprende sobre un corpus dominado por el inglés, de modo que las palabras españolas se parten en más subpalabras. Cuánto más cuesta depende del tokenizador y del texto; mídelo con el tuyo en lugar de asumir una cifra.</p>
-<div class="callout" style="margin:16px 0;">
-<strong>🔬 Pruébalo tú mismo</strong>
-  El laboratorio interactivo siguiente compara los cuatro enfoques (carácter, palabra, subpalabra simulada y byte real) sobre el mismo texto. Escribe una frase con acentos o signos de apertura ("¡", "¿") y compara cuántos elementos produce cada modo — el modo "Byte-Level" calcula bytes UTF-8 reales con la misma API que usa un navegador, no una aproximación.
-</div>
-<style>#labtok-widget {
-            --primary: #0f172a;
-            --accent: #2563eb;
-            --accent-light: #eff6ff;
-            --success: #16a34a;
-            --success-light: #f0fdf4;
-            --warning: #ea580c;
-            --warning-light: #fff7ed;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #334155;
-            --text-dark: #0f172a;
-            --border: #e2e8f0;
-            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-        }#labtok-widget * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }#labtok-widget {
-            background-color: var(--bg);
-            color: var(--text);
-            padding: 40px 20px;
-        }#labtok-widget .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }#labtok-widget header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-        }#labtok-widget header h1 {
-            color: var(--text-dark);
-            font-size: 28px;
-            font-weight: 800;
-            letter-spacing: -0.05em;
-            margin-bottom: 8px;
-        }#labtok-widget header p {
-            color: #64748b;
-            font-size: 15px;
-        }#labtok-widget .grid-layout {
-            display: grid;
-            grid-template-columns: 7fr 5fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        @media (max-width: 968px) {#labtok-widget .grid-layout {
-                grid-template-columns: 1fr;
-            }
-        }#labtok-widget .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: var(--shadow);
-        }#labtok-widget .card-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }#labtok-widget /* Simulator Styles */
-        textarea {
-            width: 100%;
-            height: 100px;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 15px;
-            resize: none;
-            outline: none;
-            transition: border-color 0.2s;
-            margin-bottom: 16px;
-            color: var(--text-dark);
-            background: #fafafa;
-        }#labtok-widget textarea:focus {
-            border-color: var(--accent);
-            background: #fff;
-        }#labtok-widget .tokenizer-selector {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 20px;
-        }#labtok-widget .token-btn {
-            padding: 10px 8px;
-            border: 1px solid var(--border);
-            background: #f1f5f9;
-            color: #475569;
-            font-size: 12.5px;
-            font-weight: 600;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-        }#labtok-widget .token-btn:hover {
-            background: #e2e8f0;
-        }#labtok-widget .token-btn.active {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }#labtok-widget .output-box {
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-            padding: 16px;
-            min-height: 120px;
-            background: #fafafa;
-            margin-bottom: 16px;
-        }#labtok-widget .tokens-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }#labtok-widget .token-badge {
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-            font-size: 13px;
-            font-weight: 500;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            border: 1px solid rgba(0,0,0,0.05);
-        }#labtok-widget .token-badge .sub-id {
-            font-size: 10px;
-            opacity: 0.6;
-            margin-top: 2px;
-        }#labtok-widget .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            background: var(--accent-light);
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 13.5px;
-            color: var(--accent);
-            font-weight: 600;
-        }#labtok-widget /* Technical Note Box (The Specific Fix) */
-        .tech-note {
-            background: var(--warning-light);
-            border-left: 5px solid var(--warning);
-            border-radius: 0 8px 8px 0;
-            padding: 20px;
-            margin-bottom: 30px;
-        }#labtok-widget .tech-note h3 {
-            color: var(--warning);
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }#labtok-widget .tech-note p {
-            font-size: 13.5px;
-            line-height: 1.5;
-            color: #7c2d12;
-            margin-bottom: 10px;
-        }#labtok-widget .tech-note ul {
-            margin-left: 20px;
-            font-size: 13px;
-            color: #7c2d12;
-            line-height: 1.5;
-        }#labtok-widget /* Pipeline Pipeline Styles */
-        .pipeline-card {
-            grid-column: 1 / -1;
-        }#labtok-widget .pipeline-flow {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            overflow-x: auto;
-            padding: 20px 0;
-            gap: 10px;
-        }#labtok-widget .pipeline-step {
-            flex: 1;
-            min-width: 130px;
-            background: #f1f5f9;
-            border: 1px solid var(--border);
-            padding: 14px 10px;
-            border-radius: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            position: relative;
-        }#labtok-widget .pipeline-step:hover {
-            background: #e2e8f0;
-            transform: translateY(-2px);
-        }#labtok-widget .pipeline-step.active {
-            background: #f0fdf4;
-            border-color: var(--success);
-            color: var(--success);
-            font-weight: 600;
-            box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.1);
-        }#labtok-widget .pipeline-step .step-num {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            opacity: 0.7;
-            margin-bottom: 4px;
-        }#labtok-widget .pipeline-step .step-name {
-            font-size: 13px;
-        }#labtok-widget .pipeline-arrow {
-            color: #94a3b8;
-            font-weight: bold;
-        }#labtok-widget .pipeline-desc-box {
-            background: #faf8f5;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px;
-            margin-top: 15px;
-            font-size: 14px;
-            line-height: 1.5;
-            min-height: 60px;
-        }#labtok-widget /* Evolution Timeline */
-        .evolution-list {
-            list-style: none;
-        }#labtok-widget .evolution-item {
-            position: relative;
-            padding-left: 24px;
-            margin-bottom: 16px;
-            font-size: 13.5px;
-            line-height: 1.4;
-        }#labtok-widget .evolution-item::before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }#labtok-widget .evolution-title {
-            font-weight: bold;
-            color: var(--text-dark);
-            margin-bottom: 2px;
-        }#labtok-widget /* Color schemes for token badges to look beautiful */
-        .c-0 { background-color: #ffe4e6; color: #9f1239; }#labtok-widget .c-1 { background-color: #ffedd5; color: #9a3412; }#labtok-widget .c-2 { background-color: #fef9c3; color: #854d0e; }#labtok-widget .c-3 { background-color: #dcfce7; color: #166534; }#labtok-widget .c-4 { background-color: #ccfbf1; color: #115e59; }#labtok-widget .c-5 { background-color: #e0f2fe; color: #0369a1; }#labtok-widget .c-6 { background-color: #e0e7ff; color: #3730a3; }#labtok-widget .c-7 { background-color: #f3e8ff; color: #6b21a8; }#labtok-widget .c-8 { background-color: #fae8ff; color: #86198f; }
-
-    
-#labtok-widget header h2:where(.h1) { color: var(--text-dark); font-size: 28px; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 8px; }
-</style>
-<div class="container" id="labtok-widget">
-<header>
-<h2 class="h1">LABORATORIO INTERACTIVO: TOKENIZACIÓN EN LLMs</h2>
-<p>Herramienta Dinámica de Soporte • Manual de Formación (Capítulo 0 — Adición Técnica 0.2.2/0.2.3)</p>
-</header>
-<div class="tech-note">
-<h3>💡 Nota de Corrección Técnica (Sección 0.2.2 / 0.2.3)</h3>
-<p><strong>Fe de erratas integrada:</strong> Históricamente, ciertas versiones del manual atribuían la robustez ante caracteres desconocidos de forma nativa a <em>SentencePiece</em>. <strong>Aclaración:</strong> Esta propiedad no es un rasgo de la envoltura de SentencePiece, sino una consecuencia mecánica directa del diseño de <strong>BPE a nivel de byte (Byte-Level BPE)</strong> utilizado por tokenizadores modernos como <code>tiktoken</code> (GPT-4) o Llama 3.</p>
-<p>Al mapear el texto directamente a secuencias de bytes <strong>UTF-8</strong> [0-255] en lugar de caracteres completos:</p>
-<ul>
-<li>Se garantiza un vocabulario compacto inicial y <strong>cero tokens desconocidos (&lt;unk&gt;)</strong> (todo es representable, aunque no necesariamente de forma eficiente).</li>
-<li>Contribuye al <strong>sobrecoste multilingüe</strong> (el español suele consumir más tokens que el inglés; la cifra depende del tokenizador, y el manual no fija un porcentaje): los caracteres como "ñ", "á", "¡" o "¿" ocupan 2 bytes en UTF-8, pero el factor principal es que el vocabulario está sesgado hacia el inglés.</li>
-</ul>
-</div>
-<div class="grid-layout">
-<div class="card">
-<div class="card-title">🔬 Simulador en Tiempo Real</div>
-<p style="font-size: 13px; margin-bottom: 12px; color: #64748b;">Prueba a escribir palabras complejas (ej: <code>unbelievable</code>) o frases en español con caracteres especiales (ej: <code>¡Hola el software costará más!</code>) para observar el impacto mecánico real.</p>
-<textarea id="input-text" oninput="processTokenization()">¡Hola Mundo! El coste del español es un 30% mayor.</textarea>
-<div class="tokenizer-selector">
-<div class="token-btn" id="btn-char" onclick="setMode('char')">Carácter</div>
-<div class="token-btn" id="btn-word" onclick="setMode('word')">Palabra</div>
-<div class="token-btn" id="btn-subword" onclick="setMode('subword')">Subpalabra (BPE)</div>
-<div class="token-btn active" id="btn-byte" onclick="setMode('byte')">Nivel de byte (UTF-8)</div>
-</div>
-<div class="output-box">
-<div class="tokens-container" id="tokens-output"></div>
-</div>
-<div class="stats-bar">
-<span id="stat-count">Total Tokens / Bytes: 0</span>
-<span id="stat-impact">Impacto: -</span>
-</div>
-<p id="subword-disclaimer" style="display:none;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 10px;margin-top:10px;">⚠️ Simulación ilustrativa con vocabulario fijo de ejemplo. Un tokenizador BPE real aprende sus fusiones a partir de estadísticas del corpus de entrenamiento (ver 2.2) — esta demo no reproduce ese algoritmo.</p>
-</div>
-<div class="card">
-<div class="card-title">📈 Evolución de Técnicas</div>
-<ul class="evolution-list">
-<li class="evolution-item">
-<div class="evolution-title">1. Tokenización por carácter</div>
-<div>Divide carácter por carácter. Secuencias extremadamente largas y costosas computacionalmente para la ventana de atención del Transformer.</div>
-</li>
-<li class="evolution-item">
-<div class="evolution-title">2. Tokenización por palabra</div>
-<div>Divide por palabras completas usando espacios. Falla catastróficamente ante palabras nuevas (Out-of-Vocabulary, OOV) y satura el vocabulario.</div>
-</li>
-<li class="evolution-item">
-<div class="evolution-title">3. Tokenización por subpalabra (BPE / WordPiece)</div>
-<div>Aprende unidades intermedias con significado analizando estadísticas del corpus. Equilibra la eficiencia y el tamaño del vocabulario.</div>
-</li>
-<li class="evolution-item">
-<div class="evolution-title">4. BPE a nivel de byte (el estándar actual)</div>
-<div><strong>Garantía Tiktoken / Llama 3:</strong> Transforma todo a bytes crudos. Cualquier emoji, carácter especial o combinación idiomática es representable sin generar un token de fallo (otra cosa es cuántos tokens cueste).</div>
-</li>
-</ul>
-</div>
-<div class="card pipeline-card">
-<div class="card-title">🗺️ El Viaje del Texto al Token: Pipeline de Inferencia de un LLM</div>
-<p style="font-size: 13px; color: #64748b;">Los LLMs jamás leen texto de forma directa. Haz clic en cada etapa del pipeline para entender la transición de la representación de datos dentro de la arquitectura del Transformer.</p>
-<div class="pipeline-flow">
-<div class="pipeline-step active" onclick="showPipelineDesc(1, 'raw')">
-<div class="step-num">Paso 1</div>
-<div class="step-name">Texto en bruto</div>
-</div>
-<div class="pipeline-arrow">→</div>
-<div class="pipeline-step" onclick="showPipelineDesc(2, 'tok')">
-<div class="step-num">Paso 2</div>
-<div class="step-name">Tokenization</div>
-</div>
-<div class="pipeline-arrow">→</div>
-<div class="pipeline-step" onclick="showPipelineDesc(3, 'ids')">
-<div class="step-num">Paso 3</div>
-<div class="step-name">Token IDs</div>
-</div>
-<div class="pipeline-arrow">→</div>
-<div class="pipeline-step" onclick="showPipelineDesc(4, 'emb')">
-<div class="step-num">Paso 4</div>
-<div class="step-name">Embeddings</div>
-</div>
-<div class="pipeline-arrow">→</div>
-<div class="pipeline-step" onclick="showPipelineDesc(5, 'pos')">
-<div class="step-num">Paso 5</div>
-<div class="step-name">Positional Enc.</div>
-</div>
-<div class="pipeline-arrow">→</div>
-<div class="pipeline-step" onclick="showPipelineDesc(6, 'trans')">
-<div class="step-num">Paso 6</div>
-<div class="step-name">Transformers</div>
-</div>
-<div class="pipeline-arrow">→</div>
-<div class="pipeline-step" onclick="showPipelineDesc(7, 'pred')">
-<div class="step-num">Paso 7</div>
-<div class="step-name">Next Token Pred.</div>
-</div>
-</div>
-<div class="pipeline-desc-box" id="pipeline-desc">
-<strong>Raw Text:</strong> El punto de entrada original proporcionado por el usuario en lenguaje humano plano (string). Sin estructura vectorial ni mapeo numérico inteligible para las matrices de pesos.
-            </div>
-</div>
-</div>
-</div>
-<script>
-    let currentMode = 'byte';
-
-    const pipelineData = {
-        raw: "<strong>Raw Text:</strong> El punto de entrada original proporcionado por el usuario en lenguaje humano plano (string). Sin estructura vectorial ni mapeo numérico inteligible para las matrices de pesos.",
-        tok: "<strong>Tokenization:</strong> El procesador divide la cadena en fragmentos óptimos. Si es un tokenizador moderno de nivel de byte, descompone los caracteres Unicode especiales en sus respectivos componentes binarios independientes.",
-        ids: "<strong>Token IDs:</strong> Cada fragmento obtenido se empareja unívocamente con un índice numérico entero dentro del vocabulario estático del modelo (ej. tiktoken mapea miles de combinaciones estables).",
-        emb: "<strong>Embeddings:</strong> Los Token IDs pasan por una capa de lookup que los transforma en vectores continuos de alta dimensión dense (ej: 4096 dimensiones en Llama 3), capturando la semántica inicial latente.",
-        pos: "<strong>Positional Encoding:</strong> Se inyecta información matemática posicional sobre los vectores de embedding para asegurar que el mecanismo de atención conozca el orden exacto de aparición de cada token.",
-        trans: "<strong>Transformer Layers:</strong> Los vectores enriquecidos cruzan múltiples capas de Self-Attention de múltiples cabezas y capas Feed-Forward, calculando dinámicamente el peso contextual de cada elemento con el resto.",
-        pred: "<strong>Next Token Prediction:</strong> Tras el procesamiento matricial final, la capa lineal mapea los pesos latentes de vuelta al tamaño del vocabulario pasándolos por una función Softmax para predecir la probabilidad matemática exacta del siguiente token de salida."
-    };
-
-    // Simulated lookup tables for clean visual demos
-    const bpeMocks = {
-        "unbelievable": ["un", "believ", "able"],
-        "hola": ["h", "ola"],
-        "mundo": ["mun", "do"],
-        "coste": ["cos", "te"],
-        "español": ["espa", "ñol"],
-        "token": ["tok", "en"]
-    };
-
-    function setMode(mode) {
-        currentMode = mode;
-        document.querySelectorAll('.token-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(`btn-${mode}`).classList.add('active');
-        document.getElementById('subword-disclaimer').style.display = (mode === 'subword') ? 'block' : 'none';
-        processTokenization();
-    }
-
-    function showPipelineDesc(stepNum, key) {
-        document.querySelectorAll('.pipeline-step').forEach((s, idx) => {
-            if(idx === (stepNum - 1)) s.classList.add('active');
-            else s.classList.remove('active');
-        });
-        document.getElementById('pipeline-desc').innerHTML = pipelineData[key];
-    }
-
-    function stringToUtf8Bytes(str) {
-        const encoder = new TextEncoder();
-        return Array.from(encoder.encode(str));
-    }
-
-    function processTokenization() {
-        const text = document.getElementById('input-text').value;
-        const outputContainer = document.getElementById('tokens-output');
-        outputContainer.innerHTML = '';
-        
-        let tokens = [];
-        let totalCount = 0;
-        let impactText = "Eficiencia Óptima";
-
-        if (!text) {
-            document.getElementById('stat-count').innerText = `Total Tokens / Bytes: 0`;
-            document.getElementById('stat-impact').innerText = `Impacto: N/A`;
-            return;
-        }
-
-        if (currentMode === 'char') {
-            tokens = Array.from(text).map((char, index) => ({
-                display: char === " " ? "␣" : char,
-                id: char.charCodeAt(0)
-            }));
-            totalCount = tokens.length;
-            impactText = "⚠️ Secuencia Larga (Costoso)";
-            
-            tokens.forEach((t, i) => {
-                const badge = document.createElement('span');
-                badge.className = `token-badge c-${i % 9}`;
-                badge.innerHTML = `${t.display}<span class="sub-id">#${t.id}</span>`;
-                outputContainer.appendChild(badge);
-            });
-
-        } else if (currentMode === 'word') {
-            const wordArr = text.match(/\b\w+\b|[^\w\s]|\s+/g) || [];
-            tokens = wordArr.map((word, index) => ({
-                display: word.trim() === "" ? "␣" : word,
-                id: 1000 + index
-            }));
-            totalCount = tokens.length;
-            impactText = "❌ Riesgo Crítico de &lt;unk&gt;";
-
-            tokens.forEach((t, i) => {
-                const badge = document.createElement('span');
-                badge.className = `token-badge c-${i % 9}`;
-                badge.innerHTML = `${t.display}<span class="sub-id">id:${t.id}</span>`;
-                outputContainer.appendChild(badge);
-            });
-
-        } else if (currentMode === 'subword') {
-            // Smart layout fallback simulation for BPE
-            const cleanWords = text.toLowerCase().split(/([^a-zA-ZáéíóúñÁÉÍÓÚÑ])+/);
-            let colorIdx = 0;
-            
-            cleanWords.forEach(word => {
-                if(!word) return;
-                if(bpeMocks[word]) {
-                    bpeMocks[word].forEach(sub => {
-                        tokens.push({ display: sub, id: Math.floor(Math.random() * 50000) });
-                    });
-                } else if(word.trim() === "") {
-                    tokens.push({ display: "␣", id: 220 });
-                } else {
-                    // split arbitrary strings roughly
-                    let index = 0;
-                    while (index < word.length) {
-                        let chunk = word.substr(index, Math.min(3, word.length - index));
-                        tokens.push({ display: chunk, id: Math.floor(Math.random() * 50000) });
-                        index += 3;
-                    }
-                }
-            });
-            
-            totalCount = tokens.length;
-            impactText = "✓ Estándar Equilibrado";
-
-            tokens.forEach((t, i) => {
-                const badge = document.createElement('span');
-                badge.className = `token-badge c-${i % 9}`;
-                badge.innerHTML = `${t.display}<span class="sub-id">${t.id}</span>`;
-                outputContainer.appendChild(badge);
-            });
-
-        } else if (currentMode === 'byte') {
-            // Real physical dynamic mapping of characters to UTF-8 raw bytes
-            let colorIdx = 0;
-            let byteCount = 0;
-            let hasMultiByte = false;
-
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const bytes = stringToUtf8Bytes(char);
-                byteCount += bytes.length;
-                
-                if(bytes.length > 1) hasMultiByte = true;
-
-                bytes.forEach((b) => {
-                    const badge = document.createElement('span');
-                    badge.className = `token-badge c-${colorIdx % 9}`;
-                    let visualRep = char;
-                    if(char === " ") visualRep = "␣";
-                    if(bytes.length > 1) visualRep = `${char} (b)`;
-                    
-                    badge.innerHTML = `${b}<span class="sub-id">${visualRep}</span>`;
-                    outputContainer.appendChild(badge);
-                });
-                colorIdx++;
-            }
-            totalCount = byteCount;
-            impactText = hasMultiByte ? "💥 Coste Multilingüe Activado (Bytes &gt; Chars)" : "Cero Ineficiencia Idiomática";
-        }
-
-        document.getElementById('stat-count').innerText = `Total Elementos / Bytes: ${totalCount}`;
-        document.getElementById('stat-impact').innerHTML = `Efecto de Red: ${impactText}`;
-    }
-
-    // Initialize layout execution
-    window.onload = function() {
-        processTokenization();
-    };
-</script>
-<h3 id="s024">0.2.4 Aprender las regularidades del lenguaje</h3>
-<p>El entrenamiento consiste en un ejercicio masivo de predicción: el modelo recibe millones de fragmentos de texto y debe predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> de cada secuencia. Inicialmente sus predicciones son erróneas; tras millones de iteraciones y ajustes de parámetros mediante optimización, desarrolla una representación estadística rica de las regularidades del lenguaje.</p>
-<h3 id="s025">0.2.5 Distribuciones de probabilidad</h3>
-<p>En cada paso de generación, el modelo calcula una distribución de probabilidad completa sobre los 30.000–200.000 <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> posibles del vocabulario. Contexto: "La capital de Francia es".</p>
-<table>
-<tr><th scope="col">Token</th><th scope="col">Probabilidad</th><th scope="col">Interpretación</th></tr>
-<tr><td>París</td><td>0.92</td><td>Hecho muy frecuente en el corpus</td></tr>
-<tr><td>Lyon</td><td>0.03</td><td>Segunda ciudad francesa</td></tr>
-<tr><td>Marsella</td><td>0.02</td><td>Tercera ciudad, menos frecuente</td></tr>
-<tr><td>Londres</td><td>0.01</td><td>Extrapolación errónea posible</td></tr>
-<tr><td>[otros ~199.996]</td><td>0.02</td><td>Larga cola de alternativas improbables</td></tr>
-</table>
-<h3 id="s026">0.2.6 Generación de texto paso a paso</h3>
-<p>El proceso de generación es iterativo. El sistema comienza con el <span class="gt">prompt<span class="tt">El texto de entrada proporcionado al modelo. Prompt engineering es la disciplina de diseñar prompts que maximizan la calidad y fiabilidad de las respuestas.</span></span> inicial y repite el ciclo: analiza todos los <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> del contexto disponible mediante el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span>; calcula la distribución de probabilidad sobre el vocabulario completo; aplica los parámetros de muestreo (<span class="gt">temperatura<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span>, <span class="gt">top-p, top-k<span class="tt">Métodos de muestreo que limitan la selección de tokens al subconjunto de mayor probabilidad. Top-k limita a los k tokens más probables; top-p selecciona el conjunto cuya probabilidad acumulada alcanza el umbral p.</span></span>) para seleccionar un <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>; añade ese token al texto generado; usa el nuevo contexto completo y repite hasta EOS o límite de tokens.</p>
-<h3 id="s027">0.2.7 De la predicción a la ilusión de inteligencia</h3>
-<p>Esta aparente inteligencia emerge de la escala del entrenamiento (billones de <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>) y de la complejidad de las representaciones internas (miles de millones de parámetros). En su núcleo, el sistema sigue realizando la misma operación fundamental: predecir el siguiente <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>.</p>
-<div class="warning">
-<strong>🔧 Esto rompe en producción cuando…</strong>
-  La tokenización afecta directamente al coste y al comportamiento. Tres casos concretos: (1) los idiomas con morfología rica (español, árabe, turco) consumen más tokens por palabra que el inglés — un sistema calibrado en inglés puede triplicar su coste al migrar a español; (2) los números, fechas y códigos se tokenizan de forma imprevisible — "2024-03-15" puede dividirse en 4–6 tokens según el tokenizador, lo que afecta a tareas de extracción de datos estructurados; (3) los modelos con vocabulario pequeño tienen peor rendimiento en terminología técnica de dominio específico. Antes de elegir modelo, prueba siempre tu corpus representativo en el tokenizador del modelo objetivo.
-</div>
-<div class="warning" style="border-color:#7c3aed;background:var(--purple-light);">
-<strong style="color:#7c3aed;">🔧 Esto afecta directamente a tus decisiones de ingeniería (tokens)</strong>
-  La tokenización tiene tres consecuencias prácticas que debes conocer antes de diseñar un sistema: (1) <strong>Idiomas no occidentales consumen más tokens por palabra</strong> — un contrato en español o árabe puede costar 30–50% más tokens que el mismo documento en inglés; calibra tus presupuestos de contexto en consecuencia. (2) <strong>Los números y fechas se tokenizan de forma impredecible</strong> — "2024-01-15" puede ser 3 o 6 tokens según el modelo, lo que afecta a cómo el modelo "ve" los datos estructurados. (3) <strong>El límite de contexto es en tokens, no en palabras</strong> — cuando calcules si un documento "cabe" en el contexto, multiplica el número de palabras por 1.3 (inglés) o 1.6 (español) para estimar tokens.
 </div>
 <div style="border-top:2px solid rgba(99,102,241,.2);margin:48px 0 28px;padding-top:24px;">
 <span style="font-family:system-ui,sans-serif;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:10px;">Sección 0.3 · Cap. 0 — Módulo 1</span>

@@ -1,0 +1,178 @@
+<h2 id="s014-continuacion">Sección 0.1 (continuación) · Transformer y atención</h2>
+<p>Con la idea de token y de probabilidad de §0.2, esta es la arquitectura que las combina.</p>
+<h3 id="s014">0.1.4 La arquitectura Transformer</h3>
+<p>En 2017, Google publicó "Attention Is All You Need" e introdujo la arquitectura <span class="gt">Transformer<span class="tt">Arquitectura de red neuronal basada en el mecanismo de atención (Vaswani et al., 2017). Fundamento de todos los LLM modernos.</span></span>. Esta arquitectura se basa en el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span>, que permite al modelo procesar todas las palabras de un texto simultáneamente y ponderar la influencia de cada una sobre las demás. La arquitectura Transformer, combinada con el entrenamiento a gran escala, es la base de todos los modelos de lenguaje modernos: GPT, Claude, Gemini, Llama y muchos otros.</p>
+<div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(99,102,241,.25);background:var(--card,#fff)">
+<div style="background:rgba(99,102,241,.07);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(99,102,241,.15)">
+<span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700">🎮 INTERACTIVO</span>
+<span style="font-size:.8rem;color:var(--muted)">Haz clic en una palabra para ver sus pesos de atención</span>
+</div>
+<iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Visualización Interactiva de Atención (Transformer)&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; display: flex; flex-direction: column; align-items: center; padding: 20px; color: #333; }
+  h2 { color: #2c3e50; margin-bottom: 5px; }
+  .subtitle { color: #7f8c8d; margin-bottom: 20px; text-align: center; max-width: 600px; }
+  .container { display: flex; gap: 60px; margin-top: 20px; position: relative; padding: 20px; }
+  .words-column { display: flex; flex-direction: column; gap: 25px; z-index: 2; }
+  .word-box { padding: 15px 30px; background: #fff; border: 2px solid #3498db; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; text-align: center; font-weight: bold; font-size: 1.1em; color: #2c3e50; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+  .word-box:hover { background: #ebf5fb; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(52, 152, 219, 0.2); }
+  .word-box.active { background: #3498db; color: white; border-color: #2980b9; }
+  svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+  .info-panel { margin-top: 30px; padding: 25px; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); max-width: 650px; text-align: center; border-left: 5px solid #e74c3c; }
+  .info-panel h3 { margin-top: 0; color: #2c3e50; }
+  .legend { margin-top: 15px; font-size: 0.9em; color: #7f8c8d; font-style: italic; }
+  .weight-bar { display: inline-block; height: 8px; background: #e74c3c; border-radius: 4px; margin-left: 10px; vertical-align: middle; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Mecanismo de Auto-Atención (Self-Attention)&lt;/h2&gt;
+&lt;p class=&quot;subtitle&quot;&gt;Haz clic en una palabra de la columna izquierda (que actuará como &lt;strong&gt;Query&lt;/strong&gt;) para ver a qué otras palabras de la derecha (&lt;strong&gt;Keys/Values&lt;/strong&gt;) presta atención y con qué intensidad.&lt;/p&gt;
+
+&lt;div class=&quot;container&quot; id=&quot;container&quot;&gt;
+  &lt;svg id=&quot;svg-lines&quot;&gt;&lt;/svg&gt;
+  &lt;div class=&quot;words-column&quot; id=&quot;left-column&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;words-column&quot; id=&quot;right-column&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;info-panel&quot; id=&quot;info-panel&quot;&gt;
+  &lt;h3&gt;Selecciona una palabra&lt;/h3&gt;
+  &lt;p&gt;Al hacer clic, calcularás su afinidad con las demás palabras para ponderar su información contextual.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  // Secuencia de ejemplo
+  const words = [&quot;El&quot;, &quot;gato&quot;, &quot;bebió&quot;, &quot;leche&quot;];
+  
+  // Pesos de atención simulados (de Query a Key/Value) basados en lógica lingüística
+  const attentionWeights = {
+    &quot;El&quot;:     {&quot;El&quot;: 0.1, &quot;gato&quot;: 0.8, &quot;bebió&quot;: 0.05, &quot;leche&quot;: 0.05},
+    &quot;gato&quot;:   {&quot;El&quot;: 0.3, &quot;gato&quot;: 0.5, &quot;bebió&quot;: 0.15, &quot;leche&quot;: 0.05},
+    &quot;bebió&quot;:  {&quot;El&quot;: 0.05, &quot;gato&quot;: 0.45, &quot;bebió&quot;: 0.1, &quot;leche&quot;: 0.4},
+    &quot;leche&quot;:  {&quot;El&quot;: 0.05, &quot;gato&quot;: 0.15, &quot;bebió&quot;: 0.3, &quot;leche&quot;: 0.5}
+  };
+
+  // Explicaciones contextuales para cada palabra
+  const explanations = {
+    &quot;El&quot;: &quot;El artículo 'El' presta mucha atención al sustantivo 'gato' para concordar en género y número, estableciendo el sujeto.&quot;,
+    &quot;gato&quot;: &quot;El sustantivo 'gato' se atiende a sí mismo y a su artículo 'El', consolidando su rol como sujeto de la oración.&quot;,
+    &quot;bebió&quot;: &quot;El verbo 'bebió' es el núcleo: presta mucha atención a 'gato' (quién realiza la acción) y a 'leche' (el objeto sobre el que recae).&quot;,
+    &quot;leche&quot;: &quot;El objeto 'leche' presta atención al verbo 'bebió' para contextualizar qué le sucede, y mantiene cierta atención en sí mismo.&quot;
+  };
+
+  const leftCol = document.getElementById('left-column');
+  const rightCol = document.getElementById('right-column');
+  const svg = document.getElementById('svg-lines');
+  const infoPanel = document.getElementById('info-panel');
+
+  // Crear las cajas de palabras en el DOM
+  words.forEach((word, i) =&gt; {
+    const leftBox = document.createElement('div');
+    leftBox.className = 'word-box';
+    leftBox.textContent = word;
+    leftBox.id = `left-${i}`;
+    leftBox.onclick = () =&gt; highlightAttention(word, i);
+    leftCol.appendChild(leftBox);
+
+    const rightBox = document.createElement('div');
+    rightBox.className = 'word-box';
+    rightBox.textContent = word;
+    rightBox.id = `right-${i}`;
+    rightCol.appendChild(rightBox);
+  });
+
+  function highlightAttention(queryWord, queryIndex) {
+    // Resetear estados activos
+    document.querySelectorAll('.word-box').forEach(b =&gt; b.classList.remove('active'));
+    document.getElementById(`left-${queryIndex}`).classList.add('active');
+    
+    // Limpiar líneas SVG anteriores
+    svg.innerHTML = '';
+    
+    const weights = attentionWeights[queryWord];
+    let explanationHTML = `&lt;p&gt;&lt;strong&gt;Query (Consulta):&lt;/strong&gt; &quot;${queryWord}&quot;&lt;/p&gt;&lt;ul style=&quot;list-style: none; padding: 0; text-align: left; display: inline-block;&quot;&gt;`;
+    
+    words.forEach((targetWord, targetIndex) =&gt; {
+      const weight = weights[targetWord];
+      
+      // Calcular coordenadas para las líneas SVG
+      const leftRect = document.getElementById(`left-${queryIndex}`).getBoundingClientRect();
+      const rightRect = document.getElementById(`right-${targetIndex}`).getBoundingClientRect();
+      const containerRect = document.getElementById('container').getBoundingClientRect();
+
+      const x1 = leftRect.right - containerRect.left;
+      const y1 = leftRect.top + leftRect.height / 2 - containerRect.top;
+      const x2 = rightRect.left - containerRect.left;
+      const y2 = rightRect.top + rightRect.height / 2 - containerRect.top;
+
+      // Crear curva de Bezier suave
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const controlX1 = x1 + (x2 - x1) / 2;
+      const controlX2 = x1 + (x2 - x1) / 2;
+      const d = `M ${x1} ${y1} C ${controlX1} ${y1}, ${controlX2} ${y2}, ${x2} ${y2}`;
+      
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#e74c3c');
+      // El grosor y la opacidad dependen del peso de atención
+      path.setAttribute('stroke-width', 2 + (weight * 20)); 
+      path.setAttribute('stroke-opacity', 0.2 + (weight * 0.8));
+      path.style.transition = 'all 0.4s ease';
+      
+      svg.appendChild(path);
+
+      // Construir la leyenda de porcentajes
+      if (weight &gt; 0.05) {
+        const percent = (weight * 100).toFixed(0);
+        explanationHTML += `&lt;li style=&quot;margin: 8px 0;&quot;&gt;→ Atención a &quot;&lt;strong&gt;${targetWord}&lt;/strong&gt;&quot;: ${percent}% &lt;span class=&quot;weight-bar&quot; style=&quot;width: ${percent}px;&quot;&gt;&lt;/span&gt;&lt;/li&gt;`;
+      }
+    });
+    
+    explanationHTML += `&lt;/ul&gt;&lt;p style=&quot;margin-top:15px; color: #2c3e50;&quot;&gt;&lt;em&gt;💡 ${explanations[queryWord]}&lt;/em&gt;&lt;/p&gt;`;
+    
+    infoPanel.innerHTML = `&lt;h3&gt;Atención desde: &quot;${queryWord}&quot;&lt;/h3&gt;${explanationHTML}&lt;div class=&quot;legend&quot;&gt;El grosor y la opacidad de la línea roja representan el peso de atención (salida del Softmax) multiplicado por el Valor (V).&lt;/div&gt;`;
+  }
+
+  // Inicializar con la primera palabra seleccionada
+  window.addEventListener('load', () =&gt; highlightAttention(words[1], 1)); // &quot;gato&quot; es un buen ejemplo inicial
+  
+  // Redibujar las líneas si se cambia el tamaño de la ventana
+  window.addEventListener('resize', () =&gt; {
+    const activeLeft = document.querySelector('.word-box.active');
+    if(activeLeft) {
+        const idx = parseInt(activeLeft.id.split('-')[1]);
+        highlightAttention(words[idx], idx);
+    }
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" style="width:100%;height:420px;border:none;display:block;" title="Mecanismo de Auto-Atención — Self-Attention"></iframe>
+</div>
+<p>Antes de esta sección conviene situar el Transformer entre las familias de redes que ya existían. No son una cadena en la que cada una sustituye a la anterior: <strong>conviven</strong>, y casi todas se usan hoy, solas o combinadas. La tabla resume en qué se diferencian.</p>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<thead><tr style="border-bottom:2px solid var(--border);"><th style="padding:8px 12px;text-align:left;" scope="col">Arquitectura</th><th style="padding:8px 12px;text-align:left;" scope="col">Idea central</th><th style="padding:8px 12px;text-align:left;" scope="col">Qué aprovecha</th><th style="padding:8px 12px;text-align:left;" scope="col">Usos típicos</th><th style="padding:8px 12px;text-align:left;" scope="col">Límite principal</th></tr></thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;white-space:nowrap;">MLP (perceptrón multicapa)</td><td style="padding:8px 12px;">Capas totalmente conectadas: cada neurona recibe todas las salidas de la capa anterior.</td><td style="padding:8px 12px;">Entrada de tamaño fijo, sin estructura espacial ni temporal.</td><td style="padding:8px 12px;">Datos tabulares; bloques internos de casi todas las demás redes (en el Transformer, las capas de avance).</td><td style="padding:8px 12px;">No explota orden ni vecindad: en imágenes o texto largo necesita muchísimos parámetros.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;white-space:nowrap;">CNN (red convolucional)</td><td style="padding:8px 12px;">Un mismo filtro pequeño recorre la entrada; sus pesos se comparten entre posiciones.</td><td style="padding:8px 12px;">Vecindad local y repetición de patrones (imágenes, señales).</td><td style="padding:8px 12px;">Visión, audio, series con patrones locales.</td><td style="padding:8px 12px;">Cada capa solo ve un entorno local: captar relaciones lejanas exige apilar capas.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;white-space:nowrap;">RNN, LSTM y GRU</td><td style="padding:8px 12px;">Un estado oculto se actualiza paso a paso y arrastra el pasado; las puertas regulan qué se conserva. Ver <a href="#s013b">§0.1.3b</a>.</td><td style="padding:8px 12px;">Orden secuencial.</td><td style="padding:8px 12px;">Texto, voz y series temporales antes del Transformer.</td><td style="padding:8px 12px;">Cálculo secuencial (no se paraleliza a lo largo de la secuencia) y memoria limitada de lo lejano.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;white-space:nowrap;">Autoencoder</td><td style="padding:8px 12px;">Un codificador comprime la entrada en una representación pequeña y un decodificador intenta reconstruirla.</td><td style="padding:8px 12px;">Que los datos tengan estructura que se pueda comprimir.</td><td style="padding:8px 12px;">Compresión, reducción de dimensión, detección de anomalías (error de reconstrucción alto).</td><td style="padding:8px 12px;">Reconstruir no es generar: el autoencoder simple no está pensado para muestrear datos nuevos (para eso existen variantes, como el VAE).</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;white-space:nowrap;">GAN (red generativa adversaria)</td><td style="padding:8px 12px;">Un generador crea muestras y un discriminador intenta distinguirlas de las reales; se entrenan en competencia (Goodfellow et al., 2014).</td><td style="padding:8px 12px;">Disponer de muchos ejemplos reales del tipo que se quiere generar.</td><td style="padding:8px 12px;">Generación de imágenes, sobre todo en su época de auge.</td><td style="padding:8px 12px;">Entrenamiento inestable y riesgo de que el generador cubra solo parte de la variedad de los datos.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;white-space:nowrap;">Transformer</td><td style="padding:8px 12px;">Atención entre todas las posiciones del contexto, sin recurrencia ni convolución (Vaswani et al., 2017). Ver §0.1.4 y <a href="#s015">§0.1.5</a>.</td><td style="padding:8px 12px;">Relaciones entre elementos de una secuencia, con cálculo paralelizable.</td><td style="padding:8px 12px;">Modelos de lenguaje; también visión, audio y multimodal.</td><td style="padding:8px 12px;">El coste de la atención crece con la longitud del contexto.</td></tr>
+</tbody></table></div>
+<div class="nota" id="s014-familias-2026-12"><strong>🔎 Matiz (2026-12) · La tabla es una simplificación.</strong> Cada fila describe la versión clásica de la arquitectura; existen muchas variantes que difuminan los límites (convoluciones dentro de modelos de secuencias, Transformers aplicados a imágenes, autoencoders variacionales, otros esquemas generativos). Los «límites» son tendencias de la versión clásica, no leyes. Que el Transformer haya desplazado a las redes recurrentes en el lenguaje no significa que las demás familias estén obsoletas.</div>
+<h3 id="s015">0.1.5 El mecanismo de atención</h3>
+<p>Para cada <span class="gt">token<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span>, el <span class="gt">mecanismo de atención<span class="tt">Mecanismo del Transformer por el que cada posición pondera la información de otras posiciones del contexto: de todas, en un modelo bidireccional (encoder); solo de las anteriores y de sí misma, en un decoder causal (GPT, Llama, Claude).</span></span> genera tres vectores: query (qué busca), key (qué ofrece al ser buscado) y value (qué información aporta si es seleccionado). El query de cada token se compara con los keys de las posiciones que puede ver (todas, en un modelo bidireccional; solo las anteriores y la propia, en un decoder causal como GPT, Llama o Claude) para producir puntuaciones de atención. Este proceso se repite en múltiples "cabezas de atención" en paralelo, cada una especializada en detectar diferentes tipos de relaciones: sintácticas, semánticas, 
+  <!-- ═══ DIAGRAMA: Mecanismo de atención ═══ -->
+<p style="margin:10px 0 12px;font-size:0.92rem;line-height:1.7;color:#374151;">
+    El diagrama siguiente te permite explorar cómo funciona la atención.
+    <strong>Haz clic en cualquier token</strong> para ver qué peso de atención asigna a cada
+    uno de los demás — las líneas más gruesas y brillantes indican mayor atención.
+    Observa cómo "gato" pondera "hambriento" y "come" en el modo bidireccional (el de un encoder, como BERT). Con el botón puedes pasar al modo causal, el de los modelos generativos (GPT, Llama, Claude): ahí "gato" solo ve "El" y a sí mismo, porque los tokens futuros están enmascarados (§5.2b).
+    <span style="font-size:0.82rem;color:#6b7280">💡 Al generar cada token, la cabeza de atención lee todo el contexto anterior (el prompt y lo ya generado).</span>
+</p>
+<div id="rag-att" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:20px;background:#f8f9fc">
