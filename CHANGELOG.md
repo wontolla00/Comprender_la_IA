@@ -2,6 +2,14 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## Refactor sistema · dos artefactos desde la misma fuente (08/12/2026)
+
+- **`python -I manual/dist.py`** genera `dist/web/` (núcleo `index.html` + `css/` + `js/` + `volatil/*.html`, modo externo) y `dist/manual-completo.html` (un solo archivo, 3,4 MB, núcleo y material volátil **en su sitio original**, como en v189). Ambos salen de `manual/src`; `dist/` es salida generada y no se versiona (como `build/`).
+- **Modo `--completo` de `build.py`:** coloca cada pieza volátil según `manual/src/completo/posiciones.json` (sustituye la remisión del núcleo con el mismo número; el Cap. 16 vuelve con su cabecera de v189, `cabecera-cap16-v189.html`; los avisos breves del núcleo se retiran porque el contenido vuelve a estar delante; los «← volver a §N» se eliminan; los enlaces `volatil/x.html#id` pasan a `#id`). La entrada del Cap. 16 en el índice recupera su título y subtítulo de v189 (`_textos` en `posiciones.json`).
+- **Comprobaciones (`tests/test_completo.py`):** 1.079 ids únicos, los 1.067 de v189 presentes (12 nuevos de F4/F5), 0 anclas rotas, 0 enlaces a `volatil/`, ningún resto de `vida-enlace`/`aviso-ejemplos`. Orden de v189 conservado (0 saltos). Las 165 entradas del índice temático resuelven. `abrirDestino`: `#s161`, `#s215-caso4`, `#s215-matiz-2026-10`, `#s45`, `#s610`, `#s91` se abren y quedan visibles; sin errores JS; localStorage funciona en `file://` (Chromium). **No probado:** Firefox y Safari (no instalados en el entorno de pruebas). Las 9 pruebas de F5 siguen en verde sobre el artefacto web, idéntico byte a byte al build de referencia.
+- **Diferencias de texto del archivo único frente a v189 (revisadas bloque a bloque, 50 frente a 60):** sellos «⚡ caduca rápido · revisión pendiente» en los `<h2>` de las piezas volátiles; etiquetas «⚡ Alta caducidad» del índice restauradas (las deduce el build); cifras de horas calculadas (`~5,5 h completo · ~4,5 h núcleo`, Cap. 16 ≈ 50 min en lugar de 60); «Cap. 16» y remisiones citadas ahora son enlaces; panel «Borrar mi progreso» (F4); fecha de edición «rev. diciembre 2026 · v189».
+- **Impresión del archivo único:** núcleo y volátil se imprimen juntos (ningún `h2` volátil queda oculto en `@media print`: 0 de 39), que es lo que se pidió. Sin cambios de CSS.
+
 ## Refactor sistema · F6 (contraste de enlaces en modo oscuro) — 7 diciembre 2026
 
 - **Un solo defecto, una sola regla** al final de `manual/src/css/base.css`: los enlaces sin clase salían en el azul por defecto del navegador sobre fondo oscuro. Afectaba al enlace «← Comprender la IA» de las páginas volátiles, a «Rabanser, Kapoor et al.» (13.16) y a «§13.11» (callout de 13.16). Contraste medido en oscuro: 8,07:1 en los tres. En claro no cambia nada (9,4 / 9,4 / 7,7).

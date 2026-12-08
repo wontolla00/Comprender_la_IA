@@ -1,12 +1,14 @@
 """Construye el manual desde manual/src/orden.txt (núcleo) y manual/src/volatil/<tema>/ (páginas volátiles).
   python -I manual/build.py [salida.html]            → modo externo (F2): index.html + css/ + js/ + volatil/ junto a la salida
+  python -I manual/build.py salida.html --completo   → UN solo archivo con núcleo y volátil en su sitio (manual/src/completo/posiciones.json)
   python -I manual/build.py salida.html --inline     → reintegra CSS/JS inline del núcleo; con --verify compara con v189 (SHA-256)
 F5: los enlaces '#id' se escriben siempre igual en los fragmentos; el build los reescribe entre archivos según dónde viva el id.
 El build también deduce y comprueba las dependencias de cada página volátil (CSS de widgets, funciones de onclick)."""
 import sys, hashlib, pathlib, json, shutil, re
 raiz = pathlib.Path(__file__).resolve().parent; src = raiz / "src"
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-inline = "--inline" in sys.argv
+completo = "--completo" in sys.argv          # archivo único: núcleo + volátil en su sitio, enlaces como anclas internas
+inline = "--inline" in sys.argv or completo
 out = pathlib.Path(args[0]) if args else raiz.parent / "build" / "index.html"
 ext = {e["fragmento"]: e for e in json.loads((src / "externos.json").read_text("utf-8"))} if (src / "externos.json").exists() else {}
 ed = json.loads((src / "edicion.json").read_text("utf-8")) if (src / "edicion.json").exists() else None
@@ -41,12 +43,75 @@ def calcular_cifras(orden_nucleo, temas_vol):
         res["modulos"][mod] = {k: sum(res["capitulos"][c][k] for c in caps if c in res["capitulos"]) for k in ("completo", "nucleo", "modo_nucleo")}
     return res, pal
 # ---------- núcleo ----------
-trozos = []
-for n in [l for l in (src / "orden.txt").read_text("utf-8").splitlines() if l.strip()]:
-    b = (src / "frag" / n).read_bytes()
+def _bytes(n, ruta):
+    b = ruta.read_bytes()
     if inline and n in ext:
         e = ext[n]; b = e["abre"].encode() + (src / e["ruta"]).read_bytes() + e["cierra"].encode()
-    trozos.append(b)
+    return b
+def montar_completo():
+    """Archivo único: cada pieza volátil vuelve a su sitio. Las remisiones y los avisos breves del núcleo desaparecen (el contenido está ahí);
+    los «← volver a §…» sobran. La cabecera del Cap. 16 es la original de v189."""
+    pos = json.loads((src / "completo" / "posiciones.json").read_text("utf-8"))
+    pref = lambda n: (lambda m: int(m.group(1)) if m else None)(re.match(r"(\d{4})_", n))
+    texto = {n: (src / "frag" / n).read_text("utf-8") for n in orden_n}
+    for n, c in pos["_cabeceras"].items(): texto[n] = (src / "completo" / c).read_text("utf-8")
+    core_pref = {pref(n): n for n in orden_n if pref(n) is not None}
+    STUB = re.compile(r'<p class="vida-enlace">.*?</p>\n?', re.S)
+    AVISO = re.compile(r'<div class="aviso-ejemplos".*?</div>\n?', re.S)
+    piezas = []   # (prefijo, tema, nombre, texto)
+    for t in sorted(p for p in (src / "volatil").iterdir() if p.is_dir()):
+        for n in (t / "orden.txt").read_text("utf-8").split():
+            clave = "%s/%s" % (t.name, n)
+            if "omitir" in pos.get(clave, {}): continue
+            piezas.append((pref(n), t.name, n, (t / n).read_text("utf-8"), pos.get(clave, {})))
+    sust = {}; despues = {}; avisos = {}
+    for p_, tema, n, c, esp in piezas:
+        c = re.sub(r'<p><a href="#[^"]+">← volver[^<]*</a></p>\n?', "", c)
+        if "aviso" in esp: avisos.setdefault(esp["aviso"], []).append((tema, n, c)); continue
+        if "sustituye" in esp: sust.setdefault(esp["sustituye"], []).append((tema, n, c)); continue
+        if p_ in core_pref and STUB.search(texto[core_pref[p_]]): sust.setdefault(core_pref[p_], []).append((tema, n, c)); continue
+        menores = [q for q in core_pref if q < (p_ or 0)]
+        assert menores, "sin sitio para " + n
+        despues.setdefault(core_pref[max(menores)], []).append((p_, tema, n, c))
+    trozos = []; usados = set()
+    for n in orden_n:
+        t = texto[n]
+        if n in sust:   # las remisiones se sustituyen por la pieza (la que contiene el id al que apunta, y las demás en orden)
+            lista = list(sust[n]); stubs = list(STUB.finditer(t))
+            assert stubs, "sin remisión en " + n
+            bloques = []
+            for m in stubs:
+                ids = re.findall(r'href="(?:[^"#]*)#([^"]+)"', m.group(0)); mio = [x for x in lista if any(('id="%s"' % i) in x[2] for i in ids)]
+                bloques.append(mio); lista = [x for x in lista if x not in mio]
+            bloques[0] += lista   # piezas sin id enlazado: tras la primera remisión, en orden
+            out_, ult = "", 0
+            for m, bl in zip(stubs, bloques):
+                out_ += t[ult:m.start()] + "".join(c if c.endswith("\n") else c + "\n" for _, _, c in bl); ult = m.end()
+            t = out_ + t[ult:]
+        t = STUB.sub("", t)
+        for clave, lista in avisos.items():
+            for m in AVISO.finditer(t):
+                if clave in re.sub(r"<[^>]+>", "", m.group(0)):
+                    t = t[:m.start()] + "".join(c if c.endswith("\n") else c + "\n" for _, _, c in lista) + t[m.end():]; usados.add(clave); break
+        t = AVISO.sub("", t)
+        t = re.sub(r'href="volatil/[\w-]+\.html#', 'href="#', t)   # enlaces a páginas volátiles escritos a mano → anclas internas
+        for a_, b_ in pos.get("_textos", {}).get(n, []):
+            assert t.count(a_) == 1, "texto no encontrado una vez en %s: %s" % (n, a_[:60])
+            t = t.replace(a_, b_)
+        b = t.encode("utf-8")
+        if inline and n in ext and n not in pos["_cabeceras"]:
+            e = ext[n]; b = e["abre"].encode() + (src / e["ruta"]).read_bytes() + e["cierra"].encode()
+        trozos.append(b)
+        for p_, tema, nn, c in sorted(despues.get(n, []), key=lambda x: (x[0], x[2])):
+            bb = c.encode("utf-8")
+            if nn in ext: e = ext[nn]; bb = e["abre"].encode() + (src / e["ruta"]).read_bytes() + e["cierra"].encode()
+            trozos.append(bb if bb.endswith(b"\n") else bb + b"\n")
+    assert usados == set(avisos), "avisos sin sitio: %s" % (set(avisos) - usados)
+    return trozos
+if completo: trozos = montar_completo()
+else:
+    trozos = []
+    for n in orden_n: trozos.append(_bytes(n, src / "frag" / n))
 datos = b"".join(trozos)
 if ed:
     txt = datos.decode("utf-8")
@@ -74,7 +139,7 @@ if dur:
     cifras, _pal = calcular_cifras(orden_n, temas)
     rep = {}
     for c, d in cifras["capitulos"].items():
-        rep["MIN_NUCLEO_" + c.upper()] = str(max(1, round(d["nucleo"])))
+        rep["MIN_NUCLEO_" + c.upper()] = str(max(1, round(d["completo" if completo else "nucleo"])))
     for mod, d in cifras["modulos"].items():
         rep["H_M%s_COMPLETO" % mod] = _fmt_h(d["completo"]); rep["H_M%s_NUCLEO" % mod] = _fmt_h(d["nucleo"]); rep["H_M%s_MODO" % mod] = _fmt_h(d["modo_nucleo"])
     for k, v in rep.items(): nuc_txt = nuc_txt.replace("{{" + k + "}}", v)
@@ -107,7 +172,11 @@ def toc_etiquetas(txt):
     return re.sub(r'(<div class="toc-item"[^>]*><a href="#((?:cap\d+|apendice-[\w-]+))">.*?</a>)(.*?)(?=</div>)', f, txt, flags=re.S)
 nuc_txt = toc_etiquetas(nuc_txt); datos = nuc_txt.encode("utf-8")
 ids_nucleo = set(ID_RE.findall(nuc_txt))
-assert not (set(id_tema) & ids_nucleo), "id presente a la vez en núcleo y volátil: %s" % sorted(set(id_tema) & ids_nucleo)
+if completo:
+    todos = ID_RE.findall(nuc_txt); dup = sorted({i for i in todos if todos.count(i) > 1})
+    assert not dup, "ids duplicados en el archivo único: %s" % dup[:10]
+else:
+    assert not (set(id_tema) & ids_nucleo), "id presente a la vez en núcleo y volátil: %s" % sorted(set(id_tema) & ids_nucleo)
 
 def reescribir_nucleo(t):          # '#id' que vive en un tema volátil → volatil/tema.html#id
     return re.sub(r'(href\s*[=:]\s*["\'])#([^"\']+)(["\'])', lambda m: m.group(1) + ("volatil/%s.html" % id_tema[m.group(2)] if m.group(2) in id_tema else "") + "#" + m.group(2) + m.group(3), t)
@@ -120,7 +189,7 @@ def reescribir_volatil(t, tema):   # en una página volátil: local → '#id'; n
         return m.group(0)
     return re.sub(r'(href\s*=\s*["\'])#([^"\']+)(["\'])', f, t)
 
-datos = reescribir_nucleo(nuc_txt).encode("utf-8")
+datos = (nuc_txt if completo else reescribir_nucleo(nuc_txt)).encode("utf-8")
 out.parent.mkdir(parents=True, exist_ok=True); out.write_bytes(datos)
 # ---------- copia de css/js y reescritura en los JS (índice temático) ----------
 if not inline:
@@ -136,7 +205,7 @@ CSS_WID = {p.name: set(re.findall(r"#([A-Za-z][\w-]*)", re.sub(r"/\*.*?\*/", "",
 def globales_js(texto): return set(re.findall(r"function\s+([A-Za-z_$][\w$]*)", texto)) | set(re.findall(r"window\.([A-Za-z_$][\w$]*)\s*=", texto))
 INFRA_JS = ["js/core/00-almacen.js", "js/core/50-progreso-lectura.js", "js/core/55-abrir-destino.js", "js/core/57-modo-lectura.js"]
 errores = []
-for tema, v in temas.items():
+for tema, v in ({} if completo else temas).items():
     meta = v["meta"]; cuerpo = ""; css_inc = []; js_inc = list(INFRA_JS)
     for n, c in v["frs"]:
         c = re.sub(r'((?:href|src)=")((?:css|js)/)', r"\1../\2", c)
