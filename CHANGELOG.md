@@ -12,6 +12,12 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v198 — §1.5: etiqueta de verificación, aviso del umbral y del modelo de embeddings (08/12/2026)
+
+- **Qué es.** En el ejercicio de RAG mínimo (§1.5): la etiqueta pasa de «No verificado…» a «Probado 08/12/2026 con Ollama local»; el párrafo final se sustituye por lo realmente probado (con Ollama, no con la API de OpenAI) y dos avisos: el umbral de distancia 1,5 no se traslada entre modelos e idiomas, y `all-MiniLM-L6-v2` rinde peor en español (alternativa: `multilingual-e5-small` con prefijos `query:`/`passage:`). Una línea de comentario en el código remite al aviso.
+- **Base.** Pruebas del autor del 08/12/2026 con dos bancos de preguntas sintéticos; resultados y límites en `taller/Registro_evaluacion_recuperacion_chunking.md` y `taller/Registro_manual_v197_a_v198.md`.
+- **Pendiente.** Diseño del test de chunking (aplazado por el autor). No se tocan §6.x, §8.5 ni §8.9, que también usan `all-MiniLM-L6-v2`.
+
 ## v197 — Código de ejemplo: saltos de línea corregidos en tres bloques (08/12/2026)
 
 - **Qué es.** En tres bloques de código Python el texto tenía un salto de línea real dentro de una cadena (`"\n".join(...)`, `print(f"\nPregunta…")`), de modo que al copiar el código daba `SyntaxError`. Corregido en §1.5 (ejercicio RAG: 3 cadenas), en §6.x (búsqueda híbrida: 2 `print`) y en §7.x (diagnóstico RAG: 1 `print`). Ahora los tres bloques compilan. No cambia ningún otro texto.

@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v197</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v198</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v197 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v198 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -8084,7 +8084,7 @@ Art. 3. Los organismos notificados evaluarán la conformidad de los sistemas ant
 </div>
 <h2 id="s15">1.5 Ejercicio práctico: pipeline RAG mínimo ejecutable<span class="version-badge">2025-11</span></h2>
 <p>El siguiente código implementa un pipeline RAG completo y ejecutable con las bibliotecas más comunes. Es el "hola mundo" del RAG: indexa documentos, recupera fragmentos relevantes y genera una respuesta fundamentada. Requiere <code>pip install openai chromadb sentence-transformers</code>.</p>
-<pre><span class="exec-badge">No verificado en esta edición · requiere clave de API</span><br/># pip install openai chromadb sentence-transformers
+<pre><span class="exec-badge">Probado 08/12/2026 con Ollama local</span><br/># pip install openai chromadb sentence-transformers
 import chromadb
 from sentence_transformers import SentenceTransformer
 from openai import OpenAI
@@ -8178,7 +8178,8 @@ for pregunta in preguntas_test:
 
 # ── 5. DIAGNÓSTICO: detectar preguntas fuera de cobertura ────────
 def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
-    """Si el fragmento más cercano supera el umbral, probablemente el corpus no cubre la pregunta."""
+    """Si el fragmento más cercano supera el umbral, probablemente el corpus no cubre la pregunta.
+    OJO: 1.5 es solo un valor de partida; calíbralo con tus datos (ver aviso bajo el código)."""
     resultado = rag_query(pregunta)
     min_distancia = min(resultado['distancias'])
     if min_distancia &gt; umbral_distancia:
@@ -8187,7 +8188,13 @@ def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
 
 detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
 </pre>
-<p style="font-size:.85em;color:var(--muted);">No verificado por el autor en esta edición: el modelo (<code>gpt-4o-mini</code>) y el umbral de distancia 1,5 son orientativos; ajústalos a tu entorno.</p>
+<p style="font-size:.85em;color:var(--muted);">Probado por el autor el 08/12/2026 en Windows con Python 3.13 y un modelo local servido por Ollama: se cambió el cliente por <code>OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</code> y el nombre del modelo por el del modelo local, y las tres preguntas se respondieron correctamente a partir del contexto. Con la API de OpenAI (<code>gpt-4o-mini</code>) no se ha probado. Para ejecutarlo sin clave de API, usa esa misma sustitución.</p>
+<div class="warning">
+<p><strong>⚠️ El umbral de distancia no se traslada de un caso a otro.</strong> En pruebas del autor (08/12/2026) con dos bancos sintéticos de preguntas (generados por dos LLM distintos; entre 200 y 290 preguntas con respuesta y unos 300 sin respuesta, en inglés, español y francés), las preguntas ajenas al tema del corpus (por ejemplo, «¿cuál es la capital de Australia?») quedaban claramente más lejos que las del corpus; pero las preguntas <em>cercanas al tema</em> que el corpus no responde no se separaban de forma fiable (AUC entre 0,60 y 0,79). Además, el valor óptimo cambiaba con el modelo y con el idioma. Con <code>all-MiniLM-L6-v2</code> y la distancia L2 de Chroma, el umbral 1,5 del ejemplo solo separa las preguntas ajenas en inglés (distancia media ≈ 1,7); en español, la distancia media de las preguntas ajenas (≈ 1,06) queda por debajo. Calibra el umbral con preguntas cubiertas y no cubiertas de tu propio corpus y no lo uses como única defensa contra las respuestas inventadas. Son datos sintéticos y un solo troceo: orientan, no demuestran.</p>
+</div>
+<div class="warning">
+<p><strong>⚠️ <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés.</strong> En las mismas pruebas, el trozo correcto salió primero en un 63–85 % de las preguntas en inglés, pero solo en un 52–59 % en español; con la pregunta en un idioma y el documento en otro, en torno a un 30 %. El modelo multilingüe <code>multilingual-e5-small</code> (pensado para búsqueda) acertó un 67–84 % en español y se mantuvo parecido entre idiomas (diferencias de menos de unos 10 puntos no son concluyentes con estas muestras). Si tu corpus está en español o francés, prueba un modelo multilingüe: con <code>multilingual-e5-small</code>, antepón <code>"query: "</code> a las preguntas y <code>"passage: "</code> a los fragmentos al calcular los embeddings, y pasa <code>normalize_embeddings=True</code>. Ese cambio no se ha ejecutado dentro de este ejercicio, solo en las pruebas de recuperación del autor; las distancias saldrán en otra escala y habrá que recalibrar el umbral.</p>
+</div>
 <h2 id="s-puente-lora" data-nivel="profundidad">1.6b Lo mínimo que necesitas antes de LoRA y RAFT</h2>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ Por qué existe esta sección</strong>
