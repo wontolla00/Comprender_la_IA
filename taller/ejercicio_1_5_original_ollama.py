@@ -62,7 +62,7 @@ Responde basándote exclusivamente en el contexto anterior."""
 
     # 3d. Generación
     respuesta = cliente_openai.chat.completions.create(
-        model="llama3.2",  # cambia por tu modelo (ollama list)
+        model="qwen2.5:14b",  # cambia por tu modelo (ollama list)
         messages=[
             {"role": "system", "content": prompt_sistema},
             {"role": "user", "content": prompt_usuario}
@@ -99,4 +99,6 @@ def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
         print(f"⚠️  Pregunta fuera de cobertura del corpus (distancia mín: {min_distancia:.2f})")
     return min_distancia
 
-detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
+for q in ["¿Cuál es el salario mínimo interprofesional?", "¿Cuántos días de vacaciones tengo?"]:
+    d = detectar_fuera_de_cobertura(q)
+    print(f"{q} -> distancia mínima {d:.3f} (umbral 1,5)")
