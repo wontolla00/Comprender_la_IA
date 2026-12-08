@@ -14,4 +14,4 @@ Causa única: enlaces sin clase con el azul por defecto del navegador (#0000ee, 
 Medido con Chromium (color calculado y fondo del ancestro): oscuro 8,07:1 en los tres enlaces (topbar, Rabanser, §13.11). Claro, sin cambios: 9,4 / 9,4 / 7,7. En claro el «§13.11» cumple contraste; si se ve flojo es por tamaño o subrayado, no por color.
 
 ## Comprobación visual (07/12/2026)
-Hecha: ver CHANGELOG (F6). Móvil (375/768 px) e impresión de las páginas volátiles: hechos el 08/12/2026 (ver CHANGELOG). Sin comprobar: impresión del núcleo completo, dispositivos reales y las 5 pruebas con `onclick` roto, que no son de F5.
+Hecha: ver CHANGELOG (F6). Móvil (375/768 px) e impresión de las páginas volátiles: hechos el 08/12/2026 (ver CHANGELOG). Impresión del núcleo y perfiles de dispositivo emulados: hechos el 08/12/2026. Sin comprobar: dispositivos físicos y motores Safari/Samsung. Abiertos y no de F5: 9 px de desborde a 320 px por un `<code>` (ya en v189), la barra fija alta en móvil y las 5 pruebas con `onclick` roto.
