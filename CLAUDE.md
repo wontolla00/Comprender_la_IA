@@ -8,6 +8,7 @@ Manual técnico autocontenido en **un único HTML** (`index.html`, ~2,9 MB), edi
 3. `README.md` (estructura de capítulos; las notas de proceso no van en el texto del alumno, van al CHANGELOG).
 
 ## Convenciones
+- **Desde v190 `index.html` (raíz) es un archivo GENERADO**: no se edita a mano. La fuente es `manual/src` (fragmentos); se regenera con `python -I manual/dist.py --publicar` (también crea `dist/web/`, versión modular, no versionada). Las pruebas comparan contra `archivo/Comprender_la_IA_2026_v189.html`. Antes de editar texto, lee `manual/informes/` y el CHANGELOG (entrada v190).
 - `index.html` es el vigente. Las versiones superadas van a `archivo/Comprender_la_IA_2026_vNNN.html`. Cada cambio de versión: copia la anterior a `archivo/`, sube la versión, añade entrada al `CHANGELOG.md` y un `taller/Registro_manual_vX_a_vY.md`.
 - Las secciones **★ Propuesta del autor** son conceptos originales: no las presentes como estándar ni las mezcles con documentación de terceros.
 - **No-sobreclaim**: toda cifra, cita o caso externo lleva fuente y fecha; si no se puede verificar, se retira o se marca como hipótesis (el manual documenta la taxonomía de «cita fabricada, cita invertida, conteo sin método»: no incurras en ella).

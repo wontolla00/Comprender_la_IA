@@ -8,6 +8,10 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 - **Contenido.** Sin cambios editoriales salvo los textos nuevos listados en «F5 (parte 2, cierre)». v189 queda en `archivo/Comprender_la_IA_2026_v189.html`.
 - **Fuente vigente.** `manual/src`. El `index.html` de la raíz sigue siendo el de v189 hasta que el autor decida qué se publica (pregunta abierta).
 
+## v190 · publicación (08/12/2026)
+
+- El `index.html` de la raíz pasa a ser `dist/manual-completo.html` (archivo único, 1.079 ids únicos, sin enlaces rotos). Se genera con `python -I manual/dist.py --publicar`; ya no se edita a mano. Las pruebas `test_volatil` y `test_completo` comparan ahora contra `archivo/Comprender_la_IA_2026_v189.html`. Decisión del autor (08/12/2026); Firefox verificado por él.
+
 ## Refactor sistema · código en línea en móvil (08/12/2026)
 
 - **Una regla CSS** en `manual/src/css/base.css`: `:not(pre) > code { overflow-wrap: anywhere; }`. A 320 px la página desbordaba 9 px en horizontal por un `<code>` largo; tras la regla, 0 px (a 375 px ya era 0). Medido sobre el archivo único en Chromium. No toca texto. Referencia de `test_reensamblado` regenerada (cambia el CSS).

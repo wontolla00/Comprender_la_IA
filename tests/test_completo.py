@@ -3,7 +3,7 @@ python3 -I tests/test_completo.py [archivo] [v189.html]"""
 import re, sys, pathlib, collections
 r = pathlib.Path(__file__).resolve().parents[1]
 f = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else r / "build" / "completo.html"
-v = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else r / "index.html"
+v = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else r / "archivo" / "Comprender_la_IA_2026_v189.html"
 t = f.read_text("utf-8"); ids = re.findall(r'\sid="([^"]+)"', t); c = collections.Counter(ids); err = []
 err += ["id duplicado: " + i for i, n in c.items() if n > 1]
 if v.exists():

@@ -4,7 +4,7 @@ import re, subprocess, sys, pathlib, html
 raiz = pathlib.Path(__file__).resolve().parents[1]; b = raiz / "build"
 r = subprocess.run([sys.executable, "-I", str(raiz / "manual/build.py"), str(b / "index.html")], capture_output=True, text=True)
 if r.returncode: print(r.stdout, r.stderr); sys.exit(1)
-idx = (b / "index.html").read_text("utf-8"); orig = (raiz / "index.html").read_text("utf-8")
+idx = (b / "index.html").read_text("utf-8"); orig = (raiz / "archivo" / "Comprender_la_IA_2026_v189.html").read_text("utf-8")
 paginas = {p.stem: p.read_text("utf-8") for p in (b / "volatil").glob("*.html")}
 ids = lambda t: re.findall(r'\sid="([^"]+)"', t)
 err = []
