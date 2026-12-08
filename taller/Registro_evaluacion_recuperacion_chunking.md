@@ -1,0 +1,33 @@
+# Registro · bancos de evaluación de recuperación y chunking (08/12/2026)
+
+**Propósito.** Disponer de un corpus y de preguntas que no haya redactado yo (Claude) para probar (1) la recuperación con varios modelos de embeddings en inglés, español y francés y (2) más adelante el chunking. Este registro documenta de dónde sale cada dato, qué falló y qué se descartó. Archivos en `taller/datos_evaluacion/`.
+
+## Procedencia
+- **Prompt común** (redactado por Claude, dado por el autor a dos LLM externos, cuyos nombres figuran por confirmar con el autor): 40 documentos × 3 idiomas, 300 preguntas con respuesta, 150 sin respuesta (75 generales C1 + 75 cercanas al dominio C2), hechos literales, autocomprobación.
+- **Fuente A** (`raw/A_cha_bruto.json`): modelo con abono; entrega única, en 5 tandas.
+- **Fuente B** (`raw/B_met_bruto.json`): modelo gratuito; entrega por tandas pequeñas en varios chats, con continuaciones guiadas por prompts de Claude (resumen de hechos con nº de preguntas por hecho, tandas 1, 2A, 2B y 3).
+- **`raw/A_reparacion_fallida.json`**: intento de reparar A (ver fallos). No se usa.
+
+## Resultado de la validación (`prep_corpus.py`, `informe_validacion.md`)
+- **B:** 29 documentos (8 largos de 1.739–2.305 palabras, 6 solo en inglés), 159 hechos, 300 preguntas con respuesta (290 utilizables), 300 sin respuesta (287 utilizables).
+- **A:** 32 documentos presentes de 40 referenciados, 300 preguntas con respuesta (251 utilizables), 150 sin respuesta (115 utilizables).
+- Nada se ha corregido ni borrado: los elementos dudosos llevan `excluir` con el motivo.
+
+## Fallos y malos resultados (todos)
+1. **Entregas parciales.** Ambos modelos entregaron primero un piloto (A: 8 documentos, 60+30 preguntas; B: 4 documentos) y no el volumen pedido; hubo que pedir continuaciones por tandas.
+2. **Esquema inconsistente dentro de un mismo archivo.** B alternó `text`/`content` para el documento, hechos con o sin `text`, preguntas bajo `questions` o `answerable`; A entregó varios objetos JSON pegados, no un JSON único. `prep_corpus.py` lo absorbe; los archivos brutos no se tocan.
+3. **A: documentos D009–D016 ausentes** (45 preguntas sin documento) e **identificadores D017–D020 duplicados** con documentos distintos (versión 1: compras, reclamaciones, ciclo de vida de IA, manual MX-72; versión 2: vacaciones de Vantia y Helios, horas de conducción de Nordlys, copia de seguridad de Vantia). La versión 2 es la que encaja con las preguntas (solape léxico medio 0,60–0,78 frente a 0,10–0,25).
+4. **Intento de reparación de A fallido.** Se pidió al modelo reenviar D009–D020. Entregó documentos nuevos inventados que no corresponden a las preguntas (las preguntas hablan de Solmar y de un almacén de Nordlys; los documentos nuevos, de vacaciones de Vantia, plazos de entrega…; 5 preguntas apuntan a hechos F5/F6 inexistentes). Además afirmó que la versión válida de D017–D020 era la primera entrega: es falso según el solape con las preguntas. Lección: un LLM no reconstruye fielmente lo que escribió antes, y su autoinforme no es evidencia.
+5. **"Documentos largos" de A que no lo eran:** el más largo mide 385 palabras (se pedían 1.200–2.500). A no sirve para el test de chunking.
+6. **Hechos no literales:** 11 de 159 en B y 1 de 141 en A no aparecen literalmente en su documento; las preguntas que dependen de ellos (7 en B, 3 en A) quedan marcadas.
+7. **Tipo «errata» en B sin erratas reales.** El propio modelo reconoció que sus preguntas "errata" no contienen errores tipográficos deliberados; B declara 10, y en A hay 30 sin comprobar. No se usan como prueba de robustez a erratas.
+8. **Sesgo de tipos en B:** 105 de cifra, 76 de dos hechos y solo 42 directas; 84 «difíciles».
+9. **Preguntas repetidas:** 2 con respuesta y 11 sin respuesta en B; 13 sin respuesta en A.
+10. **B se negó a generar U121–U150 sin el resumen del corpus** (correcto: sin verlo no se puede garantizar que una C2 no tenga respuesta). Fallo mío: el chat solo recibió la lista de preguntas, no el resumen. Se resolvió con un prompt autocontenido.
+11. **B generó más de lo pedido:** 300 preguntas sin respuesta en lugar de 150.
+12. **C2 posiblemente respondibles:** heurística por solape de palabras con los hechos (≥ 0,5): 2 en B y 14 en A, marcadas `C2_posiblemente_respondible_revisar`. Pendiente de revisión humana; la autoverificación de los modelos no se da por buena.
+
+## Límites que se mantienen
+- Corpus y preguntas son sintéticos: miden el comportamiento con este tipo de texto, no con documentos reales.
+- Un solo generador por fuente; la comparación A/B sirve para ver si las conclusiones dependen de quién escribió los datos.
+- Los controles de calidad automáticos (solape léxico) son heurísticos; no sustituyen la revisión humana de una muestra.

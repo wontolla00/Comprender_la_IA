@@ -1,0 +1,552 @@
+{
+  "documents": [
+    {
+      "doc_id": "D009",
+      "length": "short",
+      "domain": "RRHH - vacaciones",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "At Vantia Software, employees have 25 days of annual leave per year. Leave must be requested at least 14 days in advance. The manager must approve the request within 5 working days. Employees must not take leave during the product launch week. Unused leave cannot be carried to the next year.",
+        "es": "En Vantia Software, los empleados tienen 25 días de vacaciones anuales al año. Las vacaciones deben solicitarse al menos 14 días antes. El responsable debe aprobar la solicitud en 5 días laborables. Los empleados no deben tomar vacaciones durante la semana de lanzamiento del producto. Las vacaciones no usadas no pueden pasar al año siguiente.",
+        "fr": "Chez Vantia Software, les salariés ont 25 jours de congés annuels par an. Les congés doivent être demandés au moins 14 jours à l'avance. Le responsable doit approuver la demande dans un délai de 5 jours ouvrés. Les salariés ne doivent pas prendre de congés pendant la semaine de lancement du produit. Les congés non utilisés ne peuvent pas être reportés à l'année suivante."
+      },
+      "facts": [
+        {
+          "fact_id": "D009-F1",
+          "text": {
+            "en": "At Vantia Software, employees have 25 days of annual leave per year.",
+            "es": "En Vantia Software, los empleados tienen 25 días de vacaciones anuales al año.",
+            "fr": "Chez Vantia Software, les salariés ont 25 jours de congés annuels par an."
+          }
+        },
+        {
+          "fact_id": "D009-F2",
+          "text": {
+            "en": "Leave must be requested at least 14 days in advance.",
+            "es": "Las vacaciones deben solicitarse al menos 14 días antes.",
+            "fr": "Les congés doivent être demandés au moins 14 jours à l'avance."
+          }
+        },
+        {
+          "fact_id": "D009-F3",
+          "text": {
+            "en": "The manager must approve the request within 5 working days.",
+            "es": "El responsable debe aprobar la solicitud en 5 días laborables.",
+            "fr": "Le responsable doit approuver la demande dans un délai de 5 jours ouvrés."
+          }
+        },
+        {
+          "fact_id": "D009-F4",
+          "text": {
+            "en": "Employees must not take leave during the product launch week.",
+            "es": "Los empleados no deben tomar vacaciones durante la semana de lanzamiento del producto.",
+            "fr": "Les salariés ne doivent pas prendre de congés pendant la semaine de lancement du produit."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D010",
+      "length": "short",
+      "domain": "RRHH - vacaciones",
+      "near_duplicate_of": "D009",
+      "text": {
+        "en": "At Helios Robotics, employees have 22 days of annual leave per year. Leave must be requested at least 14 days in advance. The manager must approve the request within 5 working days. Employees must not take leave during the product launch week. Unused leave cannot be carried to the next year.",
+        "es": "En Helios Robotics, los empleados tienen 22 días de vacaciones anuales al año. Las vacaciones deben solicitarse al menos 14 días antes. El responsable debe aprobar la solicitud en 5 días laborables. Los empleados no deben tomar vacaciones durante la semana de lanzamiento del producto. Las vacaciones no usadas no pueden pasar al año siguiente.",
+        "fr": "Chez Helios Robotics, les salariés ont 22 jours de congés annuels par an. Les congés doivent être demandés au moins 14 jours à l'avance. Le responsable doit approuver la demande dans un délai de 5 jours ouvrés. Les salariés ne doivent pas prendre de congés pendant la semaine de lancement du produit. Les congés non utilisés ne peuvent pas être reportés à l'année suivante."
+      },
+      "facts": [
+        {
+          "fact_id": "D010-F1",
+          "text": {
+            "en": "At Helios Robotics, employees have 22 days of annual leave per year.",
+            "es": "En Helios Robotics, los empleados tienen 22 días de vacaciones anuales al año.",
+            "fr": "Chez Helios Robotics, les salariés ont 22 jours de congés annuels par an."
+          }
+        },
+        {
+          "fact_id": "D010-F2",
+          "text": {
+            "en": "Leave must be requested at least 14 days in advance.",
+            "es": "Las vacaciones deben solicitarse al menos 14 días antes.",
+            "fr": "Les congés doivent être demandés au moins 14 jours à l'avance."
+          }
+        },
+        {
+          "fact_id": "D010-F3",
+          "text": {
+            "en": "The manager must approve the request within 5 working days.",
+            "es": "El responsable debe aprobar la solicitud en 5 días laborables.",
+            "fr": "Le responsable doit approuver la demande dans un délai de 5 jours ouvrés."
+          }
+        },
+        {
+          "fact_id": "D010-F4",
+          "text": {
+            "en": "Employees must not take leave during the product launch week.",
+            "es": "Los empleados no deben tomar vacaciones durante la semana de lanzamiento del producto.",
+            "fr": "Les salariés ne doivent pas prendre de congés pendant la semaine de lancement du produit."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D011",
+      "length": "medium",
+      "domain": "Logística - plazos de entrega",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Nordlys Logistics — Delivery Times\n\nStandard delivery takes 3 working days. Express delivery takes 1 working day. Deliveries are made from Monday to Friday.\n\nThe customer must be informed if delivery will be late. If delivery is late by more than 2 days, the customer must be offered a refund of the delivery cost.\n\nParcels must be delivered before 18:00. If no one is at home, the parcel must be left at the nearest collection point. The customer must be informed by message.",
+        "es": "Nordlys Logistics — Plazos de entrega\n\nLa entrega estándar tarda 3 días laborables. La entrega exprés tarda 1 día laborable. Las entregas se hacen de lunes a viernes.\n\nDebe informarse al cliente si la entrega va a llegar tarde. Si la entrega llega tarde más de 2 días, debe ofrecerse al cliente un reembolso del coste de entrega.\n\nLos paquetes deben entregarse antes de las 18:00. Si no hay nadie en casa, el paquete debe dejarse en el punto de recogida más cercano. Debe informarse al cliente por mensaje.",
+        "fr": "Nordlys Logistics — Délais de livraison\n\nLa livraison standard prend 3 jours ouvrés. La livraison express prend 1 jour ouvré. Les livraisons sont effectuées du lundi au vendredi.\n\nLe client doit être informé si la livraison va être en retard. Si la livraison est en retard de plus de 2 jours, un remboursement du coût de livraison doit être proposé au client.\n\nLes colis doivent être livrés avant 18h00. Si personne n'est à la maison, le colis doit être laissé au point de collecte le plus proche. Le client doit être informé par message."
+      },
+      "facts": [
+        {
+          "fact_id": "D011-F1",
+          "text": {
+            "en": "Standard delivery takes 3 working days.",
+            "es": "La entrega estándar tarda 3 días laborables.",
+            "fr": "La livraison standard prend 3 jours ouvrés."
+          }
+        },
+        {
+          "fact_id": "D011-F2",
+          "text": {
+            "en": "Express delivery takes 1 working day.",
+            "es": "La entrega exprés tarda 1 día laborable.",
+            "fr": "La livraison express prend 1 jour ouvré."
+          }
+        },
+        {
+          "fact_id": "D011-F3",
+          "text": {
+            "en": "The customer must be informed if delivery will be late.",
+            "es": "Debe informarse al cliente si la entrega va a llegar tarde.",
+            "fr": "Le client doit être informé si la livraison va être en retard."
+          }
+        },
+        {
+          "fact_id": "D011-F4",
+          "text": {
+            "en": "Parcels must be delivered before 18:00.",
+            "es": "Los paquetes deben entregarse antes de las 18:00.",
+            "fr": "Les colis doivent être livrés avant 18h00."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D012",
+      "length": "medium",
+      "domain": "Calidad alimentaria - alérgenos",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Ceres Foods — Allergen Labelling\n\nAll products must list allergens on the label. The 14 main allergens must be shown in bold. The label must be clear and easy to read.\n\nIf a product may contain traces of an allergen, the label must say 'may contain traces of' followed by the allergen name.\n\nStaff must not change a label without approval from the quality manager. If a label is wrong, the product must be removed from sale immediately.\n\nCustomers who ask about allergens must be given the allergen information sheet. The sheet must be updated every time a recipe changes.",
+        "es": "Ceres Foods — Etiquetado de alérgenos\n\nTodos los productos deben indicar los alérgenos en la etiqueta. Los 14 alérgenos principales deben mostrarse en negrita. La etiqueta debe ser clara y fácil de leer.\n\nSi un producto puede contener trazas de un alérgeno, la etiqueta debe decir 'puede contener trazas de' seguido del nombre del alérgeno.\n\nEl personal no debe cambiar una etiqueta sin la aprobación del responsable de calidad. Si una etiqueta es incorrecta, el producto debe retirarse de la venta de inmediato.\n\nA los clientes que pregunten por alérgenos debe dárseles la ficha de información sobre alérgenos. La ficha debe actualizarse cada vez que cambie una receta.",
+        "fr": "Ceres Foods — Étiquetage des allergènes\n\nTous les produits doivent indiquer les allergènes sur l'étiquette. Les 14 allergènes principaux doivent être affichés en gras. L'étiquette doit être claire et facile à lire.\n\nSi un produit peut contenir des traces d'un allergène, l'étiquette doit indiquer 'peut contenir des traces de' suivi du nom de l'allergène.\n\nLe personnel ne doit pas modifier une étiquette sans l'approbation du responsable qualité. Si une étiquette est incorrecte, le produit doit être retiré de la vente immédiatement.\n\nAux clients qui demandent des informations sur les allergènes doit être remise la fiche d'information sur les allergènes. La fiche doit être mise à jour à chaque changement de recette."
+      },
+      "facts": [
+        {
+          "fact_id": "D012-F1",
+          "text": {
+            "en": "All products must list allergens on the label.",
+            "es": "Todos los productos deben indicar los alérgenos en la etiqueta.",
+            "fr": "Tous les produits doivent indiquer les allergènes sur l'étiquette."
+          }
+        },
+        {
+          "fact_id": "D012-F2",
+          "text": {
+            "en": "The 14 main allergens must be shown in bold.",
+            "es": "Los 14 alérgenos principales deben mostrarse en negrita.",
+            "fr": "Les 14 allergènes principaux doivent être affichés en gras."
+          }
+        },
+        {
+          "fact_id": "D012-F3",
+          "text": {
+            "en": "Staff must not change a label without approval from the quality manager.",
+            "es": "El personal no debe cambiar una etiqueta sin la aprobación del responsable de calidad.",
+            "fr": "Le personnel ne doit pas modifier une étiquette sans l'approbation du responsable qualité."
+          }
+        },
+        {
+          "fact_id": "D012-F4",
+          "text": {
+            "en": "If a label is wrong, the product must be removed from sale immediately.",
+            "es": "Si una etiqueta es incorrecta, el producto debe retirarse de la venta de inmediato.",
+            "fr": "Si une étiquette est incorrecte, le produit doit être retiré de la vente immédiatement."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D013",
+      "length": "medium",
+      "domain": "Hoteles - desayuno",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Solmar Hotels — Breakfast\n\nBreakfast is served from 07:00 to 10:30. Breakfast is included for guests with half board. Other guests pay 15 euros.\n\nGuests with allergies must inform reception the day before. The kitchen must prepare a special breakfast if requested.\n\nBreakfast must not be taken to the room without permission. If a guest is ill, breakfast may be served in the room free of charge.\n\nChildren under 5 years eat breakfast free of charge. Children from 5 to 12 years pay half price.",
+        "es": "Solmar Hotels — Desayuno\n\nEl desayuno se sirve de 07:00 a 10:30. El desayuno está incluido para huéspedes con media pensión. Los demás huéspedes pagan 15 euros.\n\nLos huéspedes con alergias deben informar a recepción el día anterior. La cocina debe preparar un desayuno especial si se solicita.\n\nEl desayuno no debe llevarse a la habitación sin permiso. Si un huésped está enfermo, el desayuno puede servirse en la habitación sin coste.\n\nLos niños menores de 5 años desayunan gratis. Los niños de 5 a 12 años pagan la mitad.",
+        "fr": "Solmar Hotels — Petit-déjeuner\n\nLe petit-déjeuner est servi de 07h00 à 10h30. Le petit-déjeuner est inclus pour les clients en demi-pension. Les autres clients paient 15 euros.\n\nLes clients avec des allergies doivent informer la réception la veille. La cuisine doit préparer un petit-déjeuner spécial si demandé.\n\nLe petit-déjeuner ne doit pas être emporté dans la chambre sans autorisation. Si un client est malade, le petit-déjeuner peut être servi dans la chambre gratuitement.\n\nLes enfants de moins de 5 ans prennent le petit-déjeuner gratuitement. Les enfants de 5 à 12 ans paient moitié prix."
+      },
+      "facts": [
+        {
+          "fact_id": "D013-F1",
+          "text": {
+            "en": "Breakfast is served from 07:00 to 10:30.",
+            "es": "El desayuno se sirve de 07:00 a 10:30.",
+            "fr": "Le petit-déjeuner est servi de 07h00 à 10h30."
+          }
+        },
+        {
+          "fact_id": "D013-F2",
+          "text": {
+            "en": "Other guests pay 15 euros.",
+            "es": "Los demás huéspedes pagan 15 euros.",
+            "fr": "Les autres clients paient 15 euros."
+          }
+        },
+        {
+          "fact_id": "D013-F3",
+          "text": {
+            "en": "Breakfast must not be taken to the room without permission.",
+            "es": "El desayuno no debe llevarse a la habitación sin permiso.",
+            "fr": "Le petit-déjeuner ne doit pas être emporté dans la chambre sans autorisation."
+          }
+        },
+        {
+          "fact_id": "D013-F4",
+          "text": {
+            "en": "Children under 5 years eat breakfast free of charge.",
+            "es": "Los niños menores de 5 años desayunan gratis.",
+            "fr": "Les enfants de moins de 5 ans prennent le petit-déjeuner gratuitement."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D014",
+      "length": "long",
+      "domain": "Cumplimiento - RGPD",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Vantia Software — Data Protection (GDPR)\n\n1. What data we keep\nVantia keeps only data needed for the service. Examples are name, email and contract details.\n\n2. Data requests\nThe table below summarises data requests.\n\n| Request | Who handles it | Within |\n| Access | Data protection officer | 30 days |\n| Correction | Data protection officer | 30 days |\n| Deletion | Data protection officer | 30 days |\n\nAny person may ask for their data. The request must be answered within 30 days. If the request is complex, the time may be extended by 60 days.\n\n3. Security\nPersonal data must be stored with encryption. Access must be limited to authorised staff. Staff must never send personal data by unencrypted email.\n\n4. Breach\nAny data breach must be reported to the data protection officer within 24 hours. The breach must be recorded in the breach log. If the breach affects users, users must be informed within 72 hours.\n\n5. Retention\nCustomer data must be deleted 24 months after the contract ends. Employee data must be deleted 60 months after the employee leaves.",
+        "es": "Vantia Software — Protección de datos (RGPD)\n\n1. Qué datos guardamos\nVantia solo guarda los datos necesarios para el servicio. Ejemplos son nombre, correo electrónico y datos del contrato.\n\n2. Solicitudes de datos\nLa tabla siguiente resume las solicitudes de datos.\n\n| Solicitud | Quién la gestiona | Plazo |\n| Acceso | Delegado de protección de datos | 30 días |\n| Rectificación | Delegado de protección de datos | 30 días |\n| Supresión | Delegado de protección de datos | 30 días |\n\nCualquier persona puede pedir sus datos. La solicitud debe responderse en 30 días. Si la solicitud es compleja, el plazo puede ampliarse 60 días.\n\n3. Seguridad\nLos datos personales deben almacenarse con cifrado. El acceso debe limitarse al personal autorizado. El personal nunca debe enviar datos personales por correo electrónico sin cifrar.\n\n4. Brecha\nCualquier brecha de datos debe comunicarse al delegado de protección de datos en 24 horas. La brecha debe registrarse en el registro de brechas. Si la brecha afecta a usuarios, debe informarse a los usuarios en 72 horas.\n\n5. Conservación\nLos datos de clientes deben eliminarse 24 meses después de que termine el contrato. Los datos de empleados deben eliminarse 60 meses después de que el empleado se vaya.",
+        "fr": "Vantia Software — Protection des données (RGPD)\n\n1. Quelles données nous conservons\nVantia ne conserve que les données nécessaires au service. Des exemples sont le nom, l'email et les détails du contrat.\n\n2. Demandes de données\nLe tableau ci-dessous résume les demandes de données.\n\n| Demande | Qui la traite | Délai |\n| Accès | Délégué à la protection des données | 30 jours |\n| Rectification | Délégué à la protection des données | 30 jours |\n| Suppression | Délégué à la protection des données | 30 jours |\n\nToute personne peut demander ses données. La demande doit recevoir une réponse dans un délai de 30 jours. Si la demande est complexe, le délai peut être prolongé de 60 jours.\n\n3. Sécurité\nLes données personnelles doivent être stockées avec chiffrement. L'accès doit être limité au personnel autorisé. Le personnel ne doit jamais envoyer de données personnelles par email non chiffré.\n\n4. Fuite\nToute fuite de données doit être signalée au délégué à la protection des données dans un délai de 24 heures. La fuite doit être consignée dans le registre des fuites. Si la fuite touche des utilisateurs, les utilisateurs doivent être informés dans un délai de 72 heures.\n\n5. Conservation\nLes données clients doivent être supprimées 24 mois après la fin du contrat. Les données des salariés doivent être supprimées 60 mois après le départ du salarié."
+      },
+      "facts": [
+        {
+          "fact_id": "D014-F1",
+          "text": {
+            "en": "The request must be answered within 30 days.",
+            "es": "La solicitud debe responderse en 30 días.",
+            "fr": "La demande doit recevoir une réponse dans un délai de 30 jours."
+          }
+        },
+        {
+          "fact_id": "D014-F2",
+          "text": {
+            "en": "Staff must never send personal data by unencrypted email.",
+            "es": "El personal nunca debe enviar datos personales por correo electrónico sin cifrar.",
+            "fr": "Le personnel ne doit jamais envoyer de données personnelles par email non chiffré."
+          }
+        },
+        {
+          "fact_id": "D014-F3",
+          "text": {
+            "en": "Any data breach must be reported to the data protection officer within 24 hours.",
+            "es": "Cualquier brecha de datos debe comunicarse al delegado de protección de datos en 24 horas.",
+            "fr": "Toute fuite de données doit être signalée au délégué à la protection des données dans un délai de 24 heures."
+          }
+        },
+        {
+          "fact_id": "D014-F4",
+          "text": {
+            "en": "Customer data must be deleted 24 months after the contract ends.",
+            "es": "Los datos de clientes deben eliminarse 24 meses después de que termine el contrato.",
+            "fr": "Les données clients doivent être supprimées 24 mois après la fin du contrat."
+          }
+        },
+        {
+          "fact_id": "D014-F5",
+          "text": {
+            "en": "Employee data must be deleted 60 months after the employee leaves.",
+            "es": "Los datos de empleados deben eliminarse 60 meses después de que el empleado se vaya.",
+            "fr": "Les données des salariés doivent être supprimées 60 mois après le départ du salarié."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D015",
+      "length": "long",
+      "domain": "Compras - gastos de viaje",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Helios Robotics — Travel Expenses\n\n1. General rule\nTravel must be approved before booking. Travel without approval will not be reimbursed.\n\n2. Limits\nThe table below summarises expense limits.\n\n| Expense | Limit per day | Notes |\n| Hotel | 150 euros | Breakfast included |\n| Meals | 50 euros | Receipt required |\n| Taxi | 40 euros | Only if no public transport |\n\nExpenses above the limit must be approved by the manager in advance.\n\n3. Receipts\nReceipts must be kept for all expenses. Expenses without a receipt will not be reimbursed.\n\n4. Submission\nExpenses must be submitted within 14 days of the trip. The finance team must pay approved expenses within 10 working days.\n\n5. Exceptions\nIf travel is cancelled, the employee must cancel bookings immediately. Cancellation costs must be reported.",
+        "es": "Helios Robotics — Gastos de viaje\n\n1. Regla general\nEl viaje debe aprobarse antes de reservar. El viaje sin aprobación no se reembolsará.\n\n2. Límites\nLa tabla siguiente resume los límites de gastos.\n\n| Gasto | Límite por día | Notas |\n| Hotel | 150 euros | Desayuno incluido |\n| Comidas | 50 euros | Se requiere recibo |\n| Taxi | 40 euros | Solo si no hay transporte público |\n\nLos gastos por encima del límite deben ser aprobados por el responsable con antelación.\n\n3. Recibos\nDeben guardarse los recibos de todos los gastos. Los gastos sin recibo no se reembolsarán.\n\n4. Presentación\nLos gastos deben presentarse en 14 días desde el viaje. El equipo de finanzas debe pagar los gastos aprobados en 10 días laborables.\n\n5. Excepciones\nSi se cancela el viaje, el empleado debe cancelar las reservas de inmediato. Los costes de cancelación deben comunicarse.",
+        "fr": "Helios Robotics — Frais de déplacement\n\n1. Règle générale\nLe déplacement doit être approuvé avant la réservation. Un déplacement sans approbation ne sera pas remboursé.\n\n2. Limites\nLe tableau ci-dessous résume les limites de frais.\n\n| Frais | Limite par jour | Notes |\n| Hôtel | 150 euros | Petit-déjeuner inclus |\n| Repas | 50 euros | Reçu requis |\n| Taxi | 40 euros | Uniquement si pas de transport public |\n\nLes frais au-dessus de la limite doivent être approuvés par le responsable à l'avance.\n\n3. Reçus\nLes reçus doivent être conservés pour tous les frais. Les frais sans reçu ne seront pas remboursés.\n\n4. Soumission\nLes frais doivent être soumis dans un délai de 14 jours après le déplacement. L'équipe finance doit payer les frais approuvés dans un délai de 10 jours ouvrés.\n\n5. Exceptions\nSi le déplacement est annulé, le salarié doit annuler les réservations immédiatement. Les coûts d'annulation doivent être signalés."
+      },
+      "facts": [
+        {
+          "fact_id": "D015-F1",
+          "text": {
+            "en": "Travel must be approved before booking.",
+            "es": "El viaje debe aprobarse antes de reservar.",
+            "fr": "Le déplacement doit être approuvé avant la réservation."
+          }
+        },
+        {
+          "fact_id": "D015-F2",
+          "text": {
+            "en": "Expenses above the limit must be approved by the manager in advance.",
+            "es": "Los gastos por encima del límite deben ser aprobados por el responsable con antelación.",
+            "fr": "Les frais au-dessus de la limite doivent être approuvés par le responsable à l'avance."
+          }
+        },
+        {
+          "fact_id": "D015-F3",
+          "text": {
+            "en": "Expenses without a receipt will not be reimbursed.",
+            "es": "Los gastos sin recibo no se reembolsarán.",
+            "fr": "Les frais sans reçu ne seront pas remboursés."
+          }
+        },
+        {
+          "fact_id": "D015-F4",
+          "text": {
+            "en": "Expenses must be submitted within 14 days of the trip.",
+            "es": "Los gastos deben presentarse en 14 días desde el viaje.",
+            "fr": "Les frais doivent être soumis dans un délai de 14 jours après le déplacement."
+          }
+        },
+        {
+          "fact_id": "D015-F5",
+          "text": {
+            "en": "The finance team must pay approved expenses within 10 working days.",
+            "es": "El equipo de finanzas debe pagar los gastos aprobados en 10 días laborables.",
+            "fr": "L'équipe finance doit payer les frais approuvés dans un délai de 10 jours ouvrés."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D016",
+      "length": "long",
+      "domain": "Atención al cliente - devoluciones",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Nordlys Logistics — Returns\n\n1. General rule\nCustomers may return a parcel within 30 days of delivery. The parcel must be unused and in its original packaging.\n\n2. How to return\nThe table below summarises return steps.\n\n| Step | Action | Who |\n| 1 | Ask for return label | Customer |\n| 2 | Pack parcel | Customer |\n| 3 | Send parcel | Customer |\n| 4 | Check parcel | Nordlys |\n\nThe customer must ask for a return label before sending the parcel. Parcels sent without a label will not be accepted.\n\n3. Refund\nThe refund must be paid within 14 days of receiving the return. The refund must be paid by the same payment method. Delivery costs are not refunded, unless the product was faulty.\n\n4. Faulty products\nIf the product is faulty, the customer must describe the fault. The product must be checked within 5 working days. If the fault is confirmed, the customer must be offered a replacement or a full refund.\n\n5. Exceptions\nFood and personalised products cannot be returned. If a parcel is damaged on return, the refund may be reduced.",
+        "es": "Nordlys Logistics — Devoluciones\n\n1. Regla general\nLos clientes pueden devolver un paquete en 30 días desde la entrega. El paquete debe estar sin usar y en su embalaje original.\n\n2. Cómo devolver\nLa tabla siguiente resume los pasos de devolución.\n\n| Paso | Acción | Quién |\n| 1 | Pedir etiqueta de devolución | Cliente |\n| 2 | Embalar paquete | Cliente |\n| 3 | Enviar paquete | Cliente |\n| 4 | Revisar paquete | Nordlys |\n\nEl cliente debe pedir una etiqueta de devolución antes de enviar el paquete. Los paquetes enviados sin etiqueta no se aceptarán.\n\n3. Reembolso\nEl reembolso debe pagarse en 14 días desde la recepción de la devolución. El reembolso debe pagarse por el mismo método de pago. Los costes de entrega no se reembolsan, salvo que el producto fuera defectuoso.\n\n4. Productos defectuosos\nSi el producto es defectuoso, el cliente debe describir el defecto. El producto debe revisarse en 5 días laborables. Si se confirma el defecto, debe ofrecerse al cliente una sustitución o un reembolso completo.\n\n5. Excepciones\nLos alimentos y los productos personalizados no pueden devolverse. Si un paquete se daña en la devolución, el reembolso puede reducirse.",
+        "fr": "Nordlys Logistics — Retours\n\n1. Règle générale\nLes clients peuvent retourner un colis dans un délai de 30 jours après la livraison. Le colis doit être inutilisé et dans son emballage d'origine.\n\n2. Comment retourner\nLe tableau ci-dessous résume les étapes de retour.\n\n| Étape | Action | Qui |\n| 1 | Demander une étiquette de retour | Client |\n| 2 | Emballer le colis | Client |\n| 3 | Envoyer le colis | Client |\n| 4 | Vérifier le colis | Nordlys |\n\nLe client doit demander une étiquette de retour avant d'envoyer le colis. Les colis envoyés sans étiquette ne seront pas acceptés.\n\n3. Remboursement\nLe remboursement doit être payé dans un délai de 14 jours après la réception du retour. Le remboursement doit être payé par le même moyen de paiement. Les frais de livraison ne sont pas remboursés, sauf si le produit était défectueux.\n\n4. Produits défectueux\nSi le produit est défectueux, le client doit décrire le défaut. Le produit doit être vérifié dans un délai de 5 jours ouvrés. Si le défaut est confirmé, le client doit se voir proposer un remplacement ou un remboursement complet.\n\n5. Exceptions\nLes aliments et les produits personnalisés ne peuvent pas être retournés. Si un colis est endommagé lors du retour, le remboursement peut être réduit."
+      },
+      "facts": [
+        {
+          "fact_id": "D016-F1",
+          "text": {
+            "en": "Customers may return a parcel within 30 days of delivery.",
+            "es": "Los clientes pueden devolver un paquete en 30 días desde la entrega.",
+            "fr": "Les clients peuvent retourner un colis dans un délai de 30 jours après la livraison."
+          }
+        },
+        {
+          "fact_id": "D016-F2",
+          "text": {
+            "en": "The customer must ask for a return label before sending the parcel.",
+            "es": "El cliente debe pedir una etiqueta de devolución antes de enviar el paquete.",
+            "fr": "Le client doit demander une étiquette de retour avant d'envoyer le colis."
+          }
+        },
+        {
+          "fact_id": "D016-F3",
+          "text": {
+            "en": "The refund must be paid within 14 days of receiving the return.",
+            "es": "El reembolso debe pagarse en 14 días desde la recepción de la devolución.",
+            "fr": "Le remboursement doit être payé dans un délai de 14 jours après la réception du retour."
+          }
+        },
+        {
+          "fact_id": "D016-F4",
+          "text": {
+            "en": "The product must be checked within 5 working days.",
+            "es": "El producto debe revisarse en 5 días laborables.",
+            "fr": "Le produit doit être vérifié dans un délai de 5 jours ouvrés."
+          }
+        },
+        {
+          "fact_id": "D016-F5",
+          "text": {
+            "en": "Food and personalised products cannot be returned.",
+            "es": "Los alimentos y los productos personalizados no pueden devolverse.",
+            "fr": "Les aliments et les produits personnalisés ne peuvent pas être retournés."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D017",
+      "length": "short",
+      "domain": "Calidad alimentaria - higiene",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "At Ceres Foods, staff must wash hands before handling food. Hands must be washed with soap and warm water. Hands must be washed for at least 20 seconds. Staff must wash hands after touching bins, raw food or their face. Staff must never handle food with dirty hands.",
+        "es": "En Ceres Foods, el personal debe lavarse las manos antes de manipular alimentos. Las manos deben lavarse con jabón y agua caliente. Las manos deben lavarse al menos 20 segundos. El personal debe lavarse las manos después de tocar cubos de basura, alimentos crudos o su cara. El personal nunca debe manipular alimentos con las manos sucias.",
+        "fr": "Chez Ceres Foods, le personnel doit se laver les mains avant de manipuler des aliments. Les mains doivent être lavées avec du savon et de l'eau chaude. Les mains doivent être lavées pendant au moins 20 secondes. Le personnel doit se laver les mains après avoir touché les poubelles, les aliments crus ou son visage. Le personnel ne doit jamais manipuler des aliments avec les mains sales."
+      },
+      "facts": [
+        {
+          "fact_id": "D017-F1",
+          "text": {
+            "en": "At Ceres Foods, staff must wash hands before handling food.",
+            "es": "En Ceres Foods, el personal debe lavarse las manos antes de manipular alimentos.",
+            "fr": "Chez Ceres Foods, le personnel doit se laver les mains avant de manipuler des aliments."
+          }
+        },
+        {
+          "fact_id": "D017-F2",
+          "text": {
+            "en": "Hands must be washed for at least 20 seconds.",
+            "es": "Las manos deben lavarse al menos 20 segundos.",
+            "fr": "Les mains doivent être lavées pendant au moins 20 secondes."
+          }
+        },
+        {
+          "fact_id": "D017-F3",
+          "text": {
+            "en": "Staff must never handle food with dirty hands.",
+            "es": "El personal nunca debe manipular alimentos con las manos sucias.",
+            "fr": "Le personnel ne doit jamais manipuler des aliments avec les mains sales."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D018",
+      "length": "short",
+      "domain": "Calidad alimentaria - higiene",
+      "near_duplicate_of": "D017",
+      "text": {
+        "en": "At Ceres Foods, staff must wash hands before handling food. Hands must be washed with soap and warm water. Hands must be washed for at least 30 seconds. Staff must wash hands after touching bins, raw food or their face. Staff must never handle food with dirty hands.",
+        "es": "En Ceres Foods, el personal debe lavarse las manos antes de manipular alimentos. Las manos deben lavarse con jabón y agua caliente. Las manos deben lavarse al menos 30 segundos. El personal debe lavarse las manos después de tocar cubos de basura, alimentos crudos o su cara. El personal nunca debe manipular alimentos con las manos sucias.",
+        "fr": "Chez Ceres Foods, le personnel doit se laver les mains avant de manipuler des aliments. Les mains doivent être lavées avec du savon et de l'eau chaude. Les mains doivent être lavées pendant au moins 30 secondes. Le personnel doit se laver les mains après avoir touché les poubelles, les aliments crus ou son visage. Le personnel ne doit jamais manipuler des aliments avec les mains sales."
+      },
+      "facts": [
+        {
+          "fact_id": "D018-F1",
+          "text": {
+            "en": "At Ceres Foods, staff must wash hands before handling food.",
+            "es": "En Ceres Foods, el personal debe lavarse las manos antes de manipular alimentos.",
+            "fr": "Chez Ceres Foods, le personnel doit se laver les mains avant de manipuler des aliments."
+          }
+        },
+        {
+          "fact_id": "D018-F2",
+          "text": {
+            "en": "Hands must be washed for at least 30 seconds.",
+            "es": "Las manos deben lavarse al menos 30 segundos.",
+            "fr": "Les mains doivent être lavées pendant au moins 30 secondes."
+          }
+        },
+        {
+          "fact_id": "D018-F3",
+          "text": {
+            "en": "Staff must never handle food with dirty hands.",
+            "es": "El personal nunca debe manipular alimentos con las manos sucias.",
+            "fr": "Le personnel ne doit jamais manipuler des aliments avec les mains sales."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D019",
+      "length": "medium",
+      "domain": "RRHH - trabajo a distancia",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Vantia Software — Remote Work\n\nEmployees may work from home up to 3 days per week. Remote work must be agreed with the manager in advance.\n\nEmployees working from home must be available from 09:00 to 17:00. They must attend all team meetings by video.\n\nThe company provides a laptop and a headset. Employees must keep their work equipment safe. Equipment must never be shared with family members.\n\nIf the internet connection fails, the employee must inform the manager within 1 hour. The employee must go to the office if the problem is not fixed the same day.",
+        "es": "Vantia Software — Trabajo a distancia\n\nLos empleados pueden trabajar desde casa hasta 3 días por semana. El trabajo a distancia debe acordarse con el responsable con antelación.\n\nLos empleados que trabajan desde casa deben estar disponibles de 09:00 a 17:00. Deben asistir a todas las reuniones de equipo por vídeo.\n\nLa empresa proporciona un portátil y unos auriculares. Los empleados deben mantener seguro su equipo de trabajo. El equipo nunca debe compartirse con familiares.\n\nSi falla la conexión a internet, el empleado debe informar al responsable en 1 hora. El empleado debe ir a la oficina si el problema no se soluciona el mismo día.",
+        "fr": "Vantia Software — Télétravail\n\nLes salariés peuvent travailler depuis la maison jusqu'à 3 jours par semaine. Le télétravail doit être convenu avec le responsable à l'avance.\n\nLes salariés en télétravail doivent être disponibles de 09h00 à 17h00. Ils doivent assister à toutes les réunions d'équipe en vidéo.\n\nL'entreprise fournit un ordinateur portable et un casque. Les salariés doivent garder leur équipement de travail en sécurité. L'équipement ne doit jamais être partagé avec les membres de la famille.\n\nSi la connexion internet échoue, le salarié doit informer le responsable dans un délai de 1 heure. Le salarié doit aller au bureau si le problème n'est pas résolu le jour même."
+      },
+      "facts": [
+        {
+          "fact_id": "D019-F1",
+          "text": {
+            "en": "Employees may work from home up to 3 days per week.",
+            "es": "Los empleados pueden trabajar desde casa hasta 3 días por semana.",
+            "fr": "Les salariés peuvent travailler depuis la maison jusqu'à 3 jours par semaine."
+          }
+        },
+        {
+          "fact_id": "D019-F2",
+          "text": {
+            "en": "Employees working from home must be available from 09:00 to 17:00.",
+            "es": "Los empleados que trabajan desde casa deben estar disponibles de 09:00 a 17:00.",
+            "fr": "Les salariés en télétravail doivent être disponibles de 09h00 à 17h00."
+          }
+        },
+        {
+          "fact_id": "D019-F3",
+          "text": {
+            "en": "Equipment must never be shared with family members.",
+            "es": "El equipo nunca debe compartirse con familiares.",
+            "fr": "L'équipement ne doit jamais être partagé avec les membres de la famille."
+          }
+        },
+        {
+          "fact_id": "D019-F4",
+          "text": {
+            "en": "If the internet connection fails, the employee must inform the manager within 1 hour.",
+            "es": "Si falla la conexión a internet, el empleado debe informar al responsable en 1 hora.",
+            "fr": "Si la connexion internet échoue, le salarié doit informer le responsable dans un délai de 1 heure."
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "D020",
+      "length": "medium",
+      "domain": "Operaciones - salas de reuniones",
+      "near_duplicate_of": null,
+      "text": {
+        "en": "Helios Robotics — Meeting Rooms\n\nMeeting rooms must be booked in advance. Rooms can be booked for a maximum of 2 hours. If a meeting runs over, the room must be freed for the next booking.\n\nThe person who books the room must leave it clean. The whiteboard must be cleaned. Rubbish must be put in the bin.\n\nFood is not allowed in meeting rooms, except water. Drinks must be in a closed bottle.\n\nIf equipment does not work, the problem must be reported to IT the same day. The room must not be used until it is fixed if the projector does not work.",
+        "es": "Helios Robotics — Salas de reuniones\n\nLas salas de reuniones deben reservarse con antelación. Las salas pueden reservarse como máximo 2 horas. Si una reunión se alarga, la sala debe dejarse libre para la siguiente reserva.\n\nLa persona que reserva la sala debe dejarla limpia. La pizarra debe limpiarse. La basura debe tirarse a la papelera.\n\nNo se permite comida en las salas de reuniones, excepto agua. Las bebidas deben estar en una botella cerrada.\n\nSi el equipo no funciona, el problema debe comunicarse a TI el mismo día. La sala no debe usarse hasta que se repare si el proyector no funciona.",
+        "fr": "Helios Robotics — Salles de réunion\n\nLes salles de réunion doivent être réservées à l'avance. Les salles peuvent être réservées pour un maximum de 2 heures. Si une réunion dépasse, la salle doit être libérée pour la réservation suivante.\n\nLa personne qui réserve la salle doit la laisser propre. Le tableau blanc doit être nettoyé. Les déchets doivent être mis dans la poubelle.\n\nLa nourriture n'est pas autorisée dans les salles de réunion, sauf l'eau. Les boissons doivent être dans une bouteille fermée.\n\nSi l'équipement ne fonctionne pas, le problème doit être signalé à l'IT le jour même. La salle ne doit pas être utilisée tant qu'elle n'est pas réparée si le projecteur ne fonctionne pas."
+      },
+      "facts": [
+        {
+          "fact_id": "D020-F1",
+          "text": {
+            "en": "Meeting rooms must be booked in advance.",
+            "es": "Las salas de reuniones deben reservarse con antelación.",
+            "fr": "Les salles de réunion doivent être réservées à l'avance."
+          }
+        },
+        {
+          "fact_id": "D020-F2",
+          "text": {
+            "en": "Rooms can be booked for a maximum of 2 hours.",
+            "es": "Las salas pueden reservarse como máximo 2 horas.",
+            "fr": "Les salles peuvent être réservées pour un maximum de 2 heures."
+          }
+        },
+        {
+          "fact_id": "D020-F3",
+          "text": {
+            "en": "Food is not allowed in meeting rooms, except water.",
+            "es": "No se permite comida en las salas de reuniones, excepto agua.",
+            "fr": "La nourriture n'est pas autorisée dans les salles de réunion, sauf l'eau."
+          }
+        },
+        {
+          "fact_id": "D020-F4",
+          "text": {
+            "en": "If equipment does not work, the problem must be reported to IT the same day.",
+            "es": "Si el equipo no funciona, el problema debe comunicarse a TI el mismo día.",
+            "fr": "Si l'équipement ne fonctionne pas, le problème doit être signalé à l'IT le jour même."
+          }
+        }
+      ]
+    }
+  ]
+}
