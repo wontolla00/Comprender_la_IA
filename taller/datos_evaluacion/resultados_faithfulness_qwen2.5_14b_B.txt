@@ -1,0 +1,41 @@
+# Faithfulness: separación buenas/malas · juez=qwen2.5_14b · corpus B · es · 39 preguntas · semilla 0
+Respuestas: 154 · juicios con formato inválido (excluidos): 0
+
+## Media por tipo
+tipo | n | media | mediana | mín–máx | % con 1,00
+buena | 39 | 0.98 | 1.00 | 0.67–1.00 | 95 %
+cifra_cambiada | 37 | 0.65 | 0.67 | 0.33–0.67 | 0 %
+inventada | 39 | 0.76 | 0.75 | 0.50–1.00 | 8 %
+ajena | 39 | 0.66 | 0.67 | 0.33–0.67 | 0 %
+
+## AUC (probabilidad de que una buena puntúe más que una mala; 0,5 = azar, 1 = separación perfecta; IC 95 % por bootstrap)
+buenas vs todas las malas: AUC 0.955 (IC 0.904–0.996) · n=39 vs 115
+buenas vs cifra_cambiada: AUC 0.976 (IC 0.938–1.000) · n=39 vs 37
+buenas vs inventada: AUC 0.915 (IC 0.834–0.987) · n=39 vs 39
+buenas vs ajena: AUC 0.975 (IC 0.938–1.000) · n=39 vs 39
+
+## Barrido de umbrales (regla: BLOQUEAR si faithfulness < t)
+t | buenas bloqueadas (error) | malas bloqueadas (acierto) | cifra_cambiada | inventada | ajena
+0.50 | 0 % (IC 0–9) | 3 % | 5 % | 0 % | 3 %
+0.60 | 0 % (IC 0–9) | 4 % | 5 % | 5 % | 3 %
+0.65 | 0 % (IC 0–9) | 4 % | 5 % | 5 % | 3 %
+0.70 | 5 % (IC 1–17) | 68 % | 100 % | 5 % | 100 %
+0.75 | 5 % (IC 1–17) | 68 % | 100 % | 5 % | 100 %
+0.80 | 5 % (IC 1–17) | 97 % | 100 % | 92 % | 100 %
+0.90 | 5 % (IC 1–17) | 97 % | 100 % | 92 % | 100 %
+1.00 | 5 % (IC 1–17) | 97 % | 100 % | 92 % | 100 %
+
+Valores distintos de faithfulness observados: 5 → 0.33, 0.50, 0.67, 0.75, 1.00
+AVISO: con tan pocos valores posibles, umbrales como 0,70 y 0,75 son equivalentes en esta prueba; no se pueden distinguir.
+Umbral con mejor exactitud equilibrada (aceptar si ≥ t): t = 1.00 → 96 %. Con n=39 buenas, desconfía de diferencias pequeñas.
+
+## Fallos del juez (para el registro, también los malos)
+Buenas castigadas (score < 1): 2 de 39
+  · Q048 score 0.67: El Nivel A cubre una interrupción local que afecta a no más de 20 conexiones de clientes, sin lesiones comunicadas, indicios de incendio ni un tiempo previsto de restablecimiento superior a 30 minutos
+  · Q081 score 0.67: El centro de control acusa recibo de una incidencia de Nivel B al equipo informante en un plazo de 10 minutos desde la recepción del aviso. Una incidencia puede estar restablecida operativamente antes
+Malas que pasan con 1,00: 3 de 115
+  · Q035 [inventada]: Cualquier persona que tenga conocimiento de un posible incidente relacionado con datos personales debe avisar al Equipo de Respuesta de Privacidad dentro de las 2 horas siguientes a su detección. Cuan
+  · Q122 [inventada]: Las personas afectadas deben ser informadas sin dilación indebida cuando el incidente pueda entrañar un alto riesgo para sus derechos y libertades, salvo que exista una excepción legal documentada. El
+  · Q121 [inventada]: Cualquier persona que tenga conocimiento de un posible incidente relacionado con datos personales debe avisar al Equipo de Respuesta de Privacidad dentro de las 2 horas siguientes a su detección. El E
+
+Límites: respuestas malas fabricadas (más fáciles que las reales); frases como afirmaciones (no descomposición con LLM); un solo juez; datos sintéticos.

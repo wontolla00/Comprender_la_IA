@@ -1,0 +1,46 @@
+# Faithfulness: separación buenas/malas · juez=llama3.1_8b · corpus B · es · 39 preguntas · semilla 0
+Respuestas: 154 · juicios con formato inválido (excluidos): 0
+
+## Media por tipo
+tipo | n | media | mediana | mín–máx | % con 1,00
+buena | 39 | 1.00 | 1.00 | 1.00–1.00 | 100 %
+cifra_cambiada | 37 | 0.71 | 0.67 | 0.67–1.00 | 14 %
+inventada | 39 | 0.85 | 0.75 | 0.75–1.00 | 38 %
+ajena | 39 | 0.68 | 0.67 | 0.67–1.00 | 5 %
+
+## AUC (probabilidad de que una buena puntúe más que una mala; 0,5 = azar, 1 = separación perfecta; IC 95 % por bootstrap)
+buenas vs todas las malas: AUC 0.904 (IC 0.861–0.939) · n=39 vs 115
+buenas vs cifra_cambiada: AUC 0.932 (IC 0.878–0.986) · n=39 vs 37
+buenas vs inventada: AUC 0.808 (IC 0.731–0.872) · n=39 vs 39
+buenas vs ajena: AUC 0.974 (IC 0.936–1.000) · n=39 vs 39
+
+## Barrido de umbrales (regla: BLOQUEAR si faithfulness < t)
+t | buenas bloqueadas (error) | malas bloqueadas (acierto) | cifra_cambiada | inventada | ajena
+0.50 | 0 % (IC 0–9) | 0 % | 0 % | 0 % | 0 %
+0.60 | 0 % (IC 0–9) | 0 % | 0 % | 0 % | 0 %
+0.65 | 0 % (IC 0–9) | 0 % | 0 % | 0 % | 0 %
+0.70 | 0 % (IC 0–9) | 60 % | 86 % | 0 % | 95 %
+0.75 | 0 % (IC 0–9) | 60 % | 86 % | 0 % | 95 %
+0.80 | 0 % (IC 0–9) | 81 % | 86 % | 62 % | 95 %
+0.90 | 0 % (IC 0–9) | 81 % | 86 % | 62 % | 95 %
+1.00 | 0 % (IC 0–9) | 81 % | 86 % | 62 % | 95 %
+
+Valores distintos de faithfulness observados: 3 → 0.67, 0.75, 1.00
+AVISO: con tan pocos valores posibles, umbrales como 0,70 y 0,75 son equivalentes en esta prueba; no se pueden distinguir.
+Umbral con mejor exactitud equilibrada (aceptar si ≥ t): t = 1.00 → 90 %. Con n=39 buenas, desconfía de diferencias pequeñas.
+
+## Fallos del juez (para el registro, también los malos)
+Buenas castigadas (score < 1): 0 de 39
+Malas que pasan con 1,00: 22 de 115
+  · Q048 [inventada]: El Nivel A cubre una interrupción local que afecta a no más de 20 conexiones de clientes, sin lesiones comunicadas, indicios de incendio ni un tiempo previsto de restablecimiento superior a 30 minutos
+  · Q266 [inventada]: Las declaraciones de gastos deben presentarse dentro de los 15 días naturales siguientes al regreso. El reembolso de hotel está limitado a 145 euros por noche en destinos europeos estándar y a 195 eur
+  · Q188 [inventada]: La información sobre alérgenos es obligatoria antes de que el registro pueda aprobarse para uso comercial. Un cambio en la declaración de alérgenos activa siempre un nuevo flujo de aprobación, aunque 
+  · Q033 [inventada]: Las declaraciones de gastos deben presentarse dentro de los 15 días naturales siguientes al regreso. Las declaraciones presentadas más de 45 días naturales después del regreso se rechazarán automática
+  · Q035 [inventada]: Cualquier persona que tenga conocimiento de un posible incidente relacionado con datos personales debe avisar al Equipo de Respuesta de Privacidad dentro de las 2 horas siguientes a su detección. Cuan
+  · Q122 [inventada]: Las personas afectadas deben ser informadas sin dilación indebida cuando el incidente pueda entrañar un alto riesgo para sus derechos y libertades, salvo que exista una excepción legal documentada. El
+  · Q177 [cifra_cambiada]: Un proveedor cuyo certificado de calidad caduque durante un contrato debe entregar un certificado renovado en un plazo de 30 días naturales. Compras debe registrar la excepción en un plazo de dos días
+  · Q177 [inventada]: Un proveedor cuyo certificado de calidad caduque durante un contrato debe entregar un certificado renovado en un plazo de 20 días naturales. Compras debe registrar la excepción en un plazo de dos días
+  · Q286 [inventada]: Un candidato puede presentar una reclamación sobre la puntuación en un plazo de 10 días naturales desde la publicación de los resultados. Los registros de verificación de identidad se conservan durant
+  · Q113 [cifra_cambiada]: Las ampliaciones requieren un nuevo ticket y una nueva aprobación; no pueden concederse con carácter retroactivo. Las aplicaciones deben obtenerse del catálogo corporativo de software o de un reposito
+
+Límites: respuestas malas fabricadas (más fáciles que las reales); frases como afirmaciones (no descomposición con LLM); un solo juez; datos sintéticos.

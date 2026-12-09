@@ -212,3 +212,32 @@ Pares con idiomas cruzados (media): MiniLM A 22 / 30 / 33 % y B 19 / 23 / 30 % d
 **Límites.** Malas fabricadas (más fáciles que las reales); frases como afirmaciones (no la descomposición con LLM de RAGAS); dos jueces de 7–8 B en español; 40 preguntas (IC anchos); datos sintéticos; respuestas de 3–4 frases; un solo corpus.
 
 **Qué cambia para el manual (pendiente de decisión del autor).** El 0,7 que se recomendó antes de medir no se sostiene para respuestas cortas. Propuesta: sustituir la cifra única de faithfulness por «una afirmación sin respaldo ya bloquea (faithfulness = 1,0) en respuestas cortas; en respuestas largas, calibra el porcentaje con tus datos», con estos resultados como ejemplo medido y sus límites.
+
+## Prueba de faithfulness, parte 2: corpus B con juez más pesado (autor, 09/12/2026 ~22:45; `datos_evaluacion/test_faithfulness.py --corpus B`)
+
+Ficheros: `resultados_faithfulness_qwen2.5_14b_B.txt/.csv` y `resultados_faithfulness_llama3.1_8b_B.txt/.csv`. Condiciones: corpus B, español, 39 preguntas, semilla 0, 154 respuestas por juez, 0 juicios con formato inválido; el script ya incluía la corrección de frases sin punto final. Tiempos: qwen2.5:14b ~13 min, llama3.1:8b ~11 min (llamadas nuevas, sin caché).
+
+| | qwen2.5:14b | llama3.1:8b |
+|---|---|---|
+| Media buenas (% con 1,00) | 0,98 (95 %) | 1,00 (100 %) |
+| Media cifra_cambiada / inventada / ajena | 0,65 / 0,76 / 0,66 | 0,71 / 0,85 / 0,68 |
+| AUC buenas vs todas las malas (IC 95 %) | 0,955 (0,904–0,996) | 0,904 (0,861–0,939) |
+| AUC vs cifra / inventada / ajena | 0,976 / 0,915 / 0,975 | 0,932 / 0,808 / 0,974 |
+| Umbral 0,70 y 0,75: buenas bloqueadas / malas bloqueadas | 5 % (IC 1–17) / 68 % | 0 % / 60 % |
+| …por tipo (cifra / inventada / ajena) | 100 / 5 / 100 % | 86 / 0 / 95 % |
+| Umbral 1,00 (≡ 0,80): buenas bloqueadas / malas bloqueadas | 5 % / 97 % | 0 % / 81 % |
+| …por tipo (cifra / inventada / ajena) | 100 / 92 / 100 % | 86 / 62 / 95 % |
+| Mejor exactitud equilibrada | t = 1,00 → 96 % | t = 1,00 → 90 % |
+| Buenas castigadas | 2/39 (Q048 0,67; Q081 0,67) | 0/39 |
+| Malas que pasan con 1,00 | 3/115 (Q035, Q122, Q121, todas «inventada») | 22/115 (el .txt muestra 10: 8 «inventada» y 2 «cifra_cambiada») |
+| Valores distintos observados | 5 (0,33–1,00) | 3 (0,67; 0,75; 1,00) |
+
+**Lectura.**
+1. Con un juez más pesado el patrón de la parte 1 se mantiene: 0,70 y 0,75 son equivalentes y dejan pasar una frase sin respaldo de cada cuatro (la «inventada» solo se bloquea al 5 % con qwen:14b y al 0 % con llama). Exigir 1,00 sube la detección de «inventada» a 92 % (qwen:14b) y 62 % (llama).
+2. El juez más grande (qwen2.5:14b) detecta mejor que llama3.1:8b (AUC 0,955 frente a 0,904; 97 % frente a 81 % de malas bloqueadas con 1,00), a costa de 5 % de buenas castigadas; llama sigue siendo permisivo (0 % de buenas castigadas, 19 % de malas que pasan). El orden entre jueces coincide con el del corpus A.
+3. Resultado malo a registrar: llama deja pasar con 1,00 el 38 % de las «inventada» (bloquea el 62 %) y el 14 % de las «cifra_cambiada». No se ha auditado frase a frase si esas cifras alteradas figuraban literalmente en el contexto (en la parte 1 se auditaron y eran errores del juez).
+4. Las dos buenas castigadas de qwen:14b (Q048, Q081) son frases largas con varias condiciones («no más de 20 conexiones… ni un tiempo previsto…»); no se ha comprobado cuál de las afirmaciones rechazó el juez.
+
+**Límites.** Malas fabricadas (más fáciles que las reales); frases como afirmaciones (no la descomposición con LLM de RAGAS); dos jueces (14 B y 8 B), uno solo de la familia de la parte 1 (llama3.1:8b); 39 preguntas (IC anchos); datos sintéticos; respuestas de 3–4 frases. Con corpus A y B se ha usado el mismo guion; no se ha probado qwen2.5:14b en el corpus A ni ningún juez comercial.
+
+**Consecuencia para el manual.** Las cifras citadas en la nota de §3.7 (v207: «100 % (qwen) y 85 % (llama)», corpus A, 7–8 B) siguen siendo ciertas pero acotadas a esa prueba; esta segunda prueba no las contradice (97 % y 81 % en B). Decisión pendiente del autor: si ampliar la nota con esta segunda medición.
