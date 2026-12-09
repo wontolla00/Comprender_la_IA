@@ -24,6 +24,31 @@ Las tarjetas estáticas dicen: gato↔perro 0,85; gato↔avión 0,12; feliz↔tr
 
 **B1.** `taller/datos_evaluacion/test_similitudes_cap2.py` calcula con tres modelos (all-MiniLM-L6-v2, paraphrase-multilingual-MiniLM-L12-v2, multilingual-e5-small) la similitud real de los pares de §2.3 y §2.6 (tabla de 4 pares, ganó/perdió, funciona/no funciona, A implica B/B implica A, versión inglesa, palabras sueltas, controles). Salida: `resultados_similitudes_cap2.txt`. Con eso se sustituyen A1 y A2 por datos. Lanzar: `python test_similitudes_cap2.py`.
 
+## B1 — Resultado de `test_similitudes_cap2.py` (autor, 09/12/2026 ~18:38; salida íntegra en `datos_evaluacion/resultados_similitudes_cap2.txt`)
+
+Similitud coseno medida (frases escritas por Claude, una ejecución, tres modelos; e5 con prefijo `query: ` en ambos textos):
+
+| Par | MiniLM-L6 | paraphrase-multi-L12 | e5-small | Manual |
+|---|---|---|---|---|
+| «el sistema falla bajo carga» / «la plataforma cae con mucho tráfico» | 0,44 | 0,34 | 0,87 | 0,88–0,94 |
+| «factura de proveedor» / «invoice from supplier» | 0,07 | 0,65 | 0,85 | 0,85–0,92 |
+| «análisis de rentabilidad» / «margen de contribución» | 0,42 | 0,51 | 0,83 | 0,70–0,82 |
+| «política de devoluciones» / «protocolo de seguridad» | 0,33 | 0,36 | 0,82 | 0,20–0,40 |
+| «La empresa ganó 10 millones» / «…perdió…» | 0,85 | 0,69 | 0,95 | ~0,85 (texto), 0,91 (simulador) |
+| «el sistema funciona» / «no funciona» | 0,94 | 0,60 | 0,94 | «más parecidos de lo que querrías» |
+| «A implica B» / «B implica A» | 0,96 | 0,98 | 0,99 | «embeddings parecidos» |
+| profit / loss de 10 millones (inglés) | 0,82 | 0,73 | 0,95 | — |
+| gato / perro · gato / avión · feliz / triste | 0,23 · 0,31 · 0,31 | 0,36 · 0,14 · 0,58 | 0,87 · 0,85 · 0,88 | simulador: 0,85 · 0,12 · 0,68 |
+| Controles: idénticos / política de devoluciones vs receta de paella | 1,00 / 0,34 | 1,00 / 0,09 | 1,00 / 0,82 | — |
+
+**Lectura.**
+1. **La tabla de §2.3 no se sostiene.** Con dos de los tres modelos, «mismo concepto, distinto vocabulario» puntúa 0,34–0,44 (no 0,88–0,94), y «mismo concepto, distinto idioma» puntúa 0,07 con MiniLM-L6 (0,65 con el multilingüe, 0,85 con e5). Solo «no relacionados 0,20–0,40» cae en el rango, y únicamente con los dos primeros modelos.
+2. **La escala depende del modelo.** e5-small comprime todo en 0,82–1,00: dos textos sin relación («devoluciones» / «paella») dan 0,82. Con e5 solo vale el orden, no el valor absoluto. Esto afecta a cualquier umbral absoluto (p. ej. el 0,85 de §8.5 y §8.9; con e5 casi todo lo superaría).
+3. **El fallo de negación e inversión sí se confirma, y con más fuerza de lo escrito:** los pares opuestos puntúan 0,85–0,95 en MiniLM-L6 y e5 (el multilingüe 0,60–0,73) y a la vez más que «mismo concepto, distinto vocabulario» en MiniLM-L6 (0,94 frente a 0,44). El «~0,85» del texto de §2.3 coincide con MiniLM-L6 solo.
+4. **Palabras sueltas:** los valores del simulador (0,85 / 0,12 / 0,68) no corresponden a ningún modelo medido (gato/perro 0,23–0,87 según el modelo). Refuerza A1.
+
+**Límites.** 13 pares escritos por Claude; una ejecución; tres modelos de los muchos posibles; un modelo grande (BGE-M3, text-embedding-3) podría dar otra escala; sin intervalos de confianza (un solo valor por par).
+
 ## C. Verificado contra fuente primaria (09/12/2026; fichas de modelo y páginas oficiales)
 
 - **multilingual-e5-large:** prefijos `query: ` y `passage: ` obligatorios («otherwise you will see a performance degradation»); pooling de media (`average_pool`); dimensión 1024; máximo 512 tokens. ✓

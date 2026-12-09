@@ -1,0 +1,16 @@
+grupo | texto A | texto B | all-MiniLM-L6-v2 | paraphrase-multilingual-MiniLM-L12-v2 | multilingual-e5-small | lo que dice el manual
+tabla §2.3 | el sistema falla bajo carga | la plataforma cae con mucho tráfico | 0.44 | 0.34 | 0.87 | 0,88–0,94 (mismo concepto, distinto vocabulario)
+tabla §2.3 | factura de proveedor | invoice from supplier | 0.07 | 0.65 | 0.85 | 0,85–0,92 (mismo concepto, distinto idioma)
+tabla §2.3 | análisis de rentabilidad | margen de contribución | 0.42 | 0.51 | 0.83 | 0,70–0,82 (relacionados)
+tabla §2.3 | política de devoluciones | protocolo de seguridad | 0.33 | 0.36 | 0.82 | 0,20–0,40 (no relacionados)
+negación/inversión | La empresa ganó 10 millones | La empresa perdió 10 millones | 0.85 | 0.69 | 0.95 | ~0,85 (texto) / 0,91 (simulador)
+negación/inversión | el sistema funciona | el sistema no funciona | 0.94 | 0.60 | 0.94 | «más parecidos de lo que querrías» (§2.6)
+negación/inversión | A implica B | B implica A | 0.96 | 0.98 | 0.99 | «embeddings parecidos» (§2.6)
+negación/inversión | The company made a profit of 10 million | The company made a loss of 10 million | 0.82 | 0.73 | 0.95 | (versión en inglés, comparación)
+palabras sueltas | gato | perro | 0.23 | 0.36 | 0.87 | simulador: 0,85
+palabras sueltas | gato | avión | 0.31 | 0.14 | 0.85 | simulador: 0,12
+palabras sueltas | feliz | triste | 0.31 | 0.58 | 0.88 | simulador: 0,68
+controles | el sistema falla bajo carga | el sistema falla bajo carga | 1.00 | 1.00 | 1.00 | 1,00 (idénticos)
+controles | política de devoluciones | receta de paella valenciana | 0.34 | 0.09 | 0.82 | (no relacionados, tema muy distinto)
+
+Lectura: similitud coseno entre embeddings normalizados. Frases escritas por Claude, una ejecución, tres modelos: ejemplos, no valores típicos universales.
