@@ -178,3 +178,6 @@ Pares con idiomas cruzados (media): MiniLM A 22 / 30 / 33 % y B 19 / 23 / 30 % d
 - Corpus y preguntas son sintéticos: miden el comportamiento con este tipo de texto, no con documentos reales.
 - Un solo generador por fuente; la comparación A/B sirve para ver si las conclusiones dependen de quién escribió los datos.
 - Los controles de calidad automáticos (solape léxico) son heurísticos; no sustituyen la revisión humana de una muestra.
+
+## Prueba de faithfulness (09/12/2026) — preparada, pendiente de ejecutar
+Objetivo: poner el umbral de faithfulness del Cap. 3 (0,7 frente a 0,75) con datos propios. Script: `datos_evaluacion/test_faithfulness.py` (juez local vía Ollama; respuestas buenas = 3 frases del documento; malas fabricadas con una sola alteración: cifra cambiada, frase inventada, frase de otro documento; faithfulness = frases respaldadas / frases totales). Estado: probado solo con un juez falso (prueba de humo, resultados descartados; sirvió para ver que con 3–4 frases por respuesta solo salen 4–5 valores posibles de faithfulness, de modo que 0,70 y 0,75 serían indistinguibles salvo con respuestas más largas o con más afirmaciones). A la espera de la primera ejecución real.
