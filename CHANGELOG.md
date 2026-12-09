@@ -12,6 +12,10 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v201 — Cap. 0: subtítulo sin duración escrita a mano (09/12/2026)
+
+- **Qué es.** El subtítulo del Cap. 0 deja de decir «— en 60 minutos» (incoherente con las ≈ 1 h 30 min que calcula el build y que ya muestra la cabecera del capítulo). No se pone otra cifra: la duración vive en `⏱ ≈ {{T_CAP0}}`, calculada por el build, para que no vuelva a desfasarse. Detalle en `taller/Registro_manual_v200_a_v201.md`.
+
 ## v200 — §8.5 y §8.9: umbral 0,85 sin calibrar y modelo pensado para inglés (09/12/2026)
 
 - **Qué es.** Nota tras el código de §8.5 (`metric_semantica`) y de §8.9 (ejercicio 2, robustez): el umbral 0,85 es orientativo y no está calibrado; `all-MiniLM-L6-v2` está pensado sobre todo para inglés y no se ha medido su similitud entre respuestas en español. En §8.9 se avisa además de que con las respuestas simuladas del ejercicio la robustez sale 1,000 por construcción.
