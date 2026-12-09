@@ -12,6 +12,12 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v200 — §8.5 y §8.9: umbral 0,85 sin calibrar y modelo pensado para inglés (09/12/2026)
+
+- **Qué es.** Nota tras el código de §8.5 (`metric_semantica`) y de §8.9 (ejercicio 2, robustez): el umbral 0,85 es orientativo y no está calibrado; `all-MiniLM-L6-v2` está pensado sobre todo para inglés y no se ha medido su similitud entre respuestas en español. En §8.9 se avisa además de que con las respuestas simuladas del ejercicio la robustez sale 1,000 por construcción.
+- **Base.** Pruebas del autor del 08/12/2026 (de recuperación, no de comparación de respuestas; solo se cita la diferencia de escalas entre idiomas). Texto nuevo en `taller/Registro_manual_v199_a_v200.md`.
+- **También.** Revisión de las 16 preguntas C2 marcadas (13/14 en A y 2/2 en B parecen no respondibles; U044 no comprobable): `taller/Registro_evaluacion_recuperacion_chunking.md`.
+
 ## v199 — §1.5 y §6.x: troceo (chunking) y aviso de modelo en español (09/12/2026)
 
 - **Qué es.** En el código de §1.5 el comentario sobre chunking («256-512 tokens con overlap del 10-15 %») se sustituye por tres líneas: no hay tamaño óptimo universal, comprobar `max_seq_length` del modelo, solape de al menos un 10 %. Nuevo párrafo bajo los avisos de §1.5 con las pruebas de troceo del autor (09/12/2026) y los límites de cada modelo. En §6.x, nota con remisión a §1.5 (el ejemplo usa `all-MiniLM-L6-v2` con consultas en español).

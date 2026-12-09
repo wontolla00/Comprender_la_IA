@@ -166,6 +166,14 @@ Pares con idiomas cruzados (media): MiniLM A 22 / 30 / 33 % y B 19 / 23 / 30 % d
 
 **Efecto sobre la propuesta para §1.5.** La frase propuesta («el trozo debe caber en el límite del modelo, MiniLM ≈ 100 palabras en español») ya no se sostiene como regla de rendimiento: no hay ganancia medida por acortar. Queda solo como advertencia de mecanismo (lo que está después del límite no entra en el vector: hechos intactos «vistos» 87 % frente a 97 % con la base en español) y como recomendación de comprobar `max_seq_length`. El solape ≥ 10 % sí tiene respaldo (parte 2 del test de chunking).
 
+## Revisión de las preguntas C2 marcadas «posiblemente respondibles» (09/12/2026, revisión automática por búsqueda de palabras clave, no lectura humana completa)
+
+**Qué se revisó.** 14 preguntas de la fuente A y 2 de la B marcadas `C2_posiblemente_respondible_revisar` (excluidas de todos los tests). Para cada una se buscó en el documento relacionado (texto en español) y en todo el corpus A el dato que pediría (teléfono, coste, retención, contratistas, tiempo parcial, viernes, nombre del responsable, etc.).
+
+**Resultado.** Ninguna coincidencia que responda a la pregunta: 13 de 14 en A y 2 de 2 en B parecen realmente no respondibles con su documento. Excepción: **U044 (A)** apunta a D013, que no existe en el banco A (faltan D009–D016, ver Procedencia); no se pudo comprobar, aunque ningún otro documento de A contiene un teléfono de soporte. Las palabras «teléfono» y «cuesta» aparecen en D022, D029 y D035, pero en otro contexto.
+
+**Límites.** Búsqueda por palabras clave: un dato expresado con otras palabras no se detectaría; no se leyó cada documento entero ni se revisó la versión francesa e inglesa. Las 16 preguntas siguen excluidas; reincluirlas cambiaría los AUC de C2 solo marginalmente (no recalculado).
+
 ## Límites que se mantienen
 - Corpus y preguntas son sintéticos: miden el comportamiento con este tipo de texto, no con documentos reales.
 - Un solo generador por fuente; la comparación A/B sirve para ver si las conclusiones dependen de quién escribió los datos.

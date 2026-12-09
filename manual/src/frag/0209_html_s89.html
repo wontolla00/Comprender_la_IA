@@ -100,6 +100,7 @@ def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):
 score_actual = 0.87
 score_nuevo   = 0.81  # cambio degradante
 evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
+<p style="font-size:.85em;color:var(--muted);">Con las respuestas simuladas del ejercicio 2 (todas idénticas) la robustez sale 1,000 por construcción: el ejemplo solo muestra el mecanismo. El umbral 0,85 es orientativo y no está calibrado. <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés y no se ha medido cómo puntúa la similitud entre respuestas en español (en las pruebas del autor del 08/12/2026, de recuperación de fragmentos con bancos sintéticos, las escalas de similitud diferían entre inglés y español). Calibra el umbral con paráfrasis y respuestas distintas de tu dominio.</p>
 <hr class="sep"/>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>

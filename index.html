@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v199</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v200</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v199 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v200 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20522,6 +20522,7 @@ print(f"Exactitud tras optimización: {score:.1%}")
 
 # 8. Guardar el prompt optimizado como artefacto de producción
 modelo_optimizado.save("prompts/rag_v2.json")  # JSON con instrucciones + ejemplos óptimos</pre>
+<p style="font-size:.85em;color:var(--muted);">El umbral 0,85 de <code>metric_semantica</code> es orientativo y no está calibrado. <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés y no se ha medido cómo puntúa la similitud entre respuestas en español. En pruebas del autor (08/12/2026, bancos sintéticos, recuperación de fragmentos, no comparación de respuestas), la mejor coincidencia de una pregunta ajena al corpus tenía una similitud media de ≈ 0,47 en español frente a ≈ 0,15 en inglés: las escalas no son comparables entre idiomas. Calibra el umbral con pares de respuestas correctas e incorrectas de tu dominio.</p>
 <div class="callout">
 <strong>💡 Optimizadores disponibles en DSPy</strong>
 <strong>BootstrapFewShot:</strong> genera ejemplos few-shot a partir del dataset. El más rápido y económico.<br/>
@@ -20932,6 +20933,7 @@ def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):
 score_actual = 0.87
 score_nuevo   = 0.81  # cambio degradante
 evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
+<p style="font-size:.85em;color:var(--muted);">Con las respuestas simuladas del ejercicio 2 (todas idénticas) la robustez sale 1,000 por construcción: el ejemplo solo muestra el mecanismo. El umbral 0,85 es orientativo y no está calibrado. <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés y no se ha medido cómo puntúa la similitud entre respuestas en español (en las pruebas del autor del 08/12/2026, de recuperación de fragmentos con bancos sintéticos, las escalas de similitud diferían entre inglés y español). Calibra el umbral con paráfrasis y respuestas distintas de tu dominio.</p>
 <hr class="sep"/>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>

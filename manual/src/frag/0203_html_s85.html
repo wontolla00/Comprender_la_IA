@@ -64,6 +64,7 @@ print(f"Exactitud tras optimización: {score:.1%}")
 
 # 8. Guardar el prompt optimizado como artefacto de producción
 modelo_optimizado.save("prompts/rag_v2.json")  # JSON con instrucciones + ejemplos óptimos</pre>
+<p style="font-size:.85em;color:var(--muted);">El umbral 0,85 de <code>metric_semantica</code> es orientativo y no está calibrado. <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés y no se ha medido cómo puntúa la similitud entre respuestas en español. En pruebas del autor (08/12/2026, bancos sintéticos, recuperación de fragmentos, no comparación de respuestas), la mejor coincidencia de una pregunta ajena al corpus tenía una similitud media de ≈ 0,47 en español frente a ≈ 0,15 en inglés: las escalas no son comparables entre idiomas. Calibra el umbral con pares de respuestas correctas e incorrectas de tu dominio.</p>
 <div class="callout">
 <strong>💡 Optimizadores disponibles en DSPy</strong>
 <strong>BootstrapFewShot:</strong> genera ejemplos few-shot a partir del dataset. El más rápido y económico.<br/>
