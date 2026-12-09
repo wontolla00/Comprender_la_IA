@@ -12,6 +12,10 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v204 — Cap. 2: §2.4b con fuentes en text-embedding-3-small y nomic-embed-text (09/12/2026)
+
+- **Qué es.** Cierra las dos verificaciones pendientes del Cap. 2. §2.4b: «buena calidad» (text-embedding-3-small) sustituido por lo que dice OpenAI y su precio publicado; aviso de que la ficha de nomic-embed-text-v1.5 solo indica inglés. Neo4j: la cardinalidad sigue sin poder reconfirmarse con una lectura más reciente; se cita con las dos copias que existen. Detalle en `taller/Registro_manual_v203_a_v204.md`.
+
 ## v203 — Cap. 2: corrección de la fila Neo4j y de Palantir, y §2.4b sin «Top MTEB» (09/12/2026)
 
 - **Qué es.** Revisión de lo que la v202 dejó sin verificar. Se retira «versiones 1.0.0 a 1.2.0» (no reconfirmable: el blog de Neo4j cita los esquemas 1.0.0 y 1.1.0), se sustituye «operaciones controladas» de Palantir por la definición de su documentación y se quita «Top MTEB multilingüe» de §2.4b (sin fuente). Detalle en `taller/Registro_manual_v202_a_v203.md`.
