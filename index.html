@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v198</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v199</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v198 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v199 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -8106,7 +8106,9 @@ documentos = [
 ]
 
 # Chunking: en este ejemplo cada documento es un chunk
-# En producción: divide documentos largos en chunks de 256-512 tokens con un overlap del 10-15%
+# En producción: no hay un tamaño de chunk óptimo universal; mídelo con tus propios datos.
+# Comprueba el límite de tokens de tu modelo (max_seq_length): lo que queda más allá no entra en el vector.
+# Usa un solape (overlap) de al menos el 10 %: sin solape se pierden hechos cortados por la mitad.
 
 # Generar embeddings
 embeddings = modelo_embedding.encode(documentos).tolist()
@@ -8195,6 +8197,7 @@ detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
 <div class="warning">
 <p><strong>⚠️ <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés.</strong> En las mismas pruebas, el trozo correcto salió primero en un 63–85 % de las preguntas en inglés, pero solo en un 52–59 % en español; con la pregunta en un idioma y el documento en otro, en torno a un 30 %. El modelo multilingüe <code>multilingual-e5-small</code> (pensado para búsqueda) acertó un 67–84 % en español y se mantuvo parecido entre idiomas (diferencias de menos de unos 10 puntos no son concluyentes con estas muestras). Si tu corpus está en español o francés, prueba un modelo multilingüe: con <code>multilingual-e5-small</code>, antepón <code>"query: "</code> a las preguntas y <code>"passage: "</code> a los fragmentos al calcular los embeddings, y pasa <code>normalize_embeddings=True</code>. Ese cambio no se ha ejecutado dentro de este ejercicio, solo en las pruebas de recuperación del autor; las distancias saldrán en otra escala y habrá que recalibrar el umbral.</p>
 </div>
+<p style="font-size:.85em;color:var(--muted);">Pruebas de troceo del autor (09/12/2026, mismos bancos sintéticos, una ejecución): sin solape, solo el 85–91 % de las preguntas tenía su hecho entero en algún trozo, frente al 96–98 % con un solape del 10–20 %, sin diferencia apreciable entre 10, 15 y 20 %. Entre 60 y 150 palabras por trozo no hubo un tamaño que ganase de forma consistente: el mejor cambió con el modelo y con el banco de datos. Los modelos truncan lo que excede su límite (256 tokens <code>all-MiniLM-L6-v2</code>, 128 <code>paraphrase-multilingual-MiniLM-L12-v2</code>, 512 <code>multilingual-e5-small</code>); con 150 palabras en español, <code>all-MiniLM-L6-v2</code> trunca aproximadamente la mitad de los trozos o más. Son datos sintéticos de tipo norma interna: no se han probado PDF, tablas ni corpus reales.</p>
 <h2 id="s-puente-lora" data-nivel="profundidad">1.6b Lo mínimo que necesitas antes de LoRA y RAFT</h2>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ Por qué existe esta sección</strong>
@@ -18761,6 +18764,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
     top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
     print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
 </pre>
+<p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
 <div class="nav-caps">
 <a class="nav-cap" href="#cap5"><div class="nav-dir">← Anterior</div>
 <div data-lab-ref="6"></div>

@@ -68,6 +68,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
     top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
     print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
 </pre>
+<p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
 <div class="nav-caps">
 <a class="nav-cap" href="#cap5"><div class="nav-dir">← Anterior</div>
 <div data-lab-ref="6"></div>

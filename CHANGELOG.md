@@ -12,6 +12,12 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v199 — §1.5 y §6.x: troceo (chunking) y aviso de modelo en español (09/12/2026)
+
+- **Qué es.** En el código de §1.5 el comentario sobre chunking («256-512 tokens con overlap del 10-15 %») se sustituye por tres líneas: no hay tamaño óptimo universal, comprobar `max_seq_length` del modelo, solape de al menos un 10 %. Nuevo párrafo bajo los avisos de §1.5 con las pruebas de troceo del autor (09/12/2026) y los límites de cada modelo. En §6.x, nota con remisión a §1.5 (el ejemplo usa `all-MiniLM-L6-v2` con consultas en español).
+- **Base.** Cuatro ejecuciones del autor del 09/12/2026; resultados, correcciones y malos resultados en `taller/Registro_evaluacion_recuperacion_chunking.md`. Texto nuevo listado en `taller/Registro_manual_v198_a_v199.md`.
+- **No se toca.** §8.5 y §8.9 (siguen usando `all-MiniLM-L6-v2` sin aviso; no se han leído para decidir).
+
 ## v198 — §1.5: etiqueta de verificación, aviso del umbral y del modelo de embeddings (08/12/2026)
 
 - **Qué es.** En el ejercicio de RAG mínimo (§1.5): la etiqueta pasa de «No verificado…» a «Probado 08/12/2026 con Ollama local»; el párrafo final se sustituye por lo realmente probado (con Ollama, no con la API de OpenAI) y dos avisos: el umbral de distancia 1,5 no se traslada entre modelos e idiomas, y `all-MiniLM-L6-v2` rinde peor en español (alternativa: `multilingual-e5-small` con prefijos `query:`/`passage:`). Una línea de comentario en el código remite al aviso.
