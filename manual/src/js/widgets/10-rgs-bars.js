@@ -31,10 +31,10 @@
       var diag=document.getElementById("rgs-diag");
       var msg,color,border;
       if(f<0.60){
-        msg="<strong>🔴 Alucinación detectada</strong>Faithfulness bajo ("+f.toFixed(2)+"): el LLM está generando desde su memoria de entrenamiento, no desde el contexto. El problema NO está en el retrieval — está en el modelo o en el prompt. Revisa si el contexto recuperado es suficiente y si el prompt instruye al modelo a citar fuentes.";
+        msg="<strong>🔴 Posible alucinación</strong>Faithfulness bajo ("+f.toFixed(2)+"): hay afirmaciones de la respuesta sin soporte en el contexto recuperado. Las causas posibles son varias (el modelo completa con su memoria, el prompt, contexto insuficiente o con ruido, o el propio evaluador): revisa casos concretos antes de decidir dónde está el problema, y comprueba si el prompt instruye al modelo a citar fuentes.";
         color="#2e100a";border="#ef4444";
       } else if(c<0.65){
-        msg="<strong>🔴 Retrieval incompleto</strong>Context Recall bajo ("+c.toFixed(2)+"): el sistema no está recuperando los fragmentos relevantes. El problema está en el embedding o en el chunking, no en el LLM. Revisa: tamaño de chunk, modelo de embedding, umbral de similitud, y cobertura del corpus.";
+        msg="<strong>🔴 Retrieval incompleto</strong>Context Recall bajo ("+c.toFixed(2)+"): el sistema no está recuperando los fragmentos relevantes. Es probable que el problema esté en la recuperación (embedding, chunking, cobertura), no en el LLM. Revisa: tamaño de chunk, modelo de embedding, umbral de similitud, y cobertura del corpus.";
         color="#2e100a";border="#ef4444";
       } else if(p<0.55){
         msg="<strong>🟡 Ruido en el contexto</strong>Context Precision bajo ("+p.toFixed(2)+"): se recuperan fragmentos irrelevantes que contaminan el contexto. Añade re-ranking (CrossEncoder) o ajusta el umbral de similitud para filtrar ruido antes de pasar al LLM.";

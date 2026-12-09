@@ -10,16 +10,22 @@
 <td>Siempre. Es tu primera línea de defensa contra alucinaciones.</td>
 </tr>
 <tr>
-<td>Answer Relevance (RAGAS)</td>
+<td>Answer Relevance (RAGAS; en su documentación actual, <em>Response Relevancy</em>)</td>
 <td>¿La respuesta realmente contesta la pregunta?</td>
 <td>0–1</td>
 <td>Cuando el sistema tiende a responder "de lado" sin responder directamente.</td>
 </tr>
 <tr>
 <td>Context Recall</td>
-<td>¿El retrieval recuperó los documentos relevantes?</td>
+<td>¿El contexto recuperado respalda lo que dice la respuesta de referencia?</td>
 <td>0–1</td>
-<td>Para diagnosticar si el problema está en el retrieval o en la generación.</td>
+<td>Para diagnosticar si el problema está en el retrieval o en la generación. Necesita una referencia (tu golden dataset de §3.3).</td>
+</tr>
+<tr>
+<td>Context Precision</td>
+<td>¿Lo recuperado es pertinente, o trae ruido?</td>
+<td>0–1</td>
+<td>Cuando el contexto incluye fragmentos irrelevantes que pueden contaminar la respuesta (aparece en el simulador de abajo).</td>
 </tr>
 <tr>
 <td>BLEU / ROUGE</td>
@@ -68,6 +74,6 @@
 <p style="margin:10px 0 12px;font-size:0.92rem;line-height:1.7;color:#374151;">
     Ajusta los sliders para simular distintos escenarios y leer el diagnóstico automático.
     Cada métrica apunta a un problema diferente del pipeline — el diagnóstico te dice
-    dónde buscar el fallo antes de culpar al LLM.
+    dónde buscar el fallo antes de culpar al LLM. <strong>Valores ilustrativos inventados, no medidos:</strong> los colores y los avisos del simulador usan umbrales del autor, no de RAGAS (que no recomienda ninguno).
   </p>
 <div id="rag-rgs" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:20px;background:#f8f9fc;padding:16px 20px">

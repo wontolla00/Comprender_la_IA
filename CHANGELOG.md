@@ -12,6 +12,10 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v205 — Cap. 3: correcciones que no requerían decisión (09/12/2026)
+
+- **Qué es.** Primera parte de la revisión del Cap. 3 (`taller/Informe_revision_cap3.md`): simulador de métricas rotulado como ilustrativo y con diagnósticos que ya no afirman la causa; «Answer Relevance» con el nombre actual de RAGAS (*Response Relevancy*); Context Recall definido con su referencia y fila nueva de Context Precision; calibración (§3.1b) con la cita de Guo et al. (2017) y ejemplo rotulado como inventado; §3.3 con la opinión atribuida al autor y el margen de error de 50 preguntas. **Pendientes de decisión del autor:** objetivo del capítulo (A1), lección del mundo real (A2) y cifra única de faithfulness (A3). Detalle en `taller/Registro_manual_v204_a_v205.md`.
+
 ## v204 — Cap. 2: §2.4b con fuentes en text-embedding-3-small y nomic-embed-text (09/12/2026)
 
 - **Qué es.** Cierra las dos verificaciones pendientes del Cap. 2. §2.4b: «buena calidad» (text-embedding-3-small) sustituido por lo que dice OpenAI y su precio publicado; aviso de que la ficha de nomic-embed-text-v1.5 solo indica inglés. Neo4j: la cardinalidad sigue sin poder reconfirmarse con una lectura más reciente; se cita con las dos copias que existen. Detalle en `taller/Registro_manual_v203_a_v204.md`.

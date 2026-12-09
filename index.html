@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v204</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v205</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v204 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v205 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -11279,7 +11279,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
     Toma la última regla de calidad de datos que escribiste en tu trabajo. Por ejemplo: <em>"El campo <code>fecha_nacimiento</code> no puede ser posterior a hoy"</em>. Ahora intenta formular la regla equivalente para un sistema RAG que responde preguntas de RRHH sobre políticas de empresa. ¿Qué regla escribirías? Probablemente no puedas. Esa dificultad es la señal de que estás en un dominio diferente que requiere un marco diferente.
   </div>
 <h3 id="s31b">3.1b Calibración: cuando la confianza del sistema no significa lo que dice</h3>
-<p>Si la calidad es una distribución, la pregunta operativa inmediata es: cuando el sistema dice "80% de confianza", ¿acierta de verdad 8 de cada 10 veces? Un sistema donde eso se cumple está <em>calibrado</em>. La mayoría no lo está de fábrica: los clasificadores modernos (y los scores de confianza que devuelven muchos pipelines de IA) tienden a la sobreconfianza — dicen 90 y aciertan 75. Y ninguna métrica de accuracy lo detecta, porque la accuracy no cambia al recalibrar: cambia el <em>significado</em> del número, no la predicción.</p>
+<p>Si la calidad es una distribución, la pregunta operativa inmediata es: cuando el sistema dice "80% de confianza", ¿acierta de verdad 8 de cada 10 veces? Un sistema donde eso se cumple está <em>calibrado</em>. La mayoría no lo está de fábrica: las redes neuronales modernas suelen estar mal calibradas (Guo, Pleiss, Sun y Weinberger, ICML 2017, <a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener">arXiv:1706.04599</a>), y los scores de confianza de muchos pipelines de IA conviene tratarlos igual hasta medirlos. El caso que más daño hace es el de un score que dice 90 y acierta 75 (ejemplo inventado). Qué pasa con los LLM no se trata aquí. Y ninguna métrica de accuracy lo detecta, porque la accuracy no cambia al recalibrar: cambia el <em>significado</em> del número, no la predicción.</p>
 <p>El mecanismo de corrección es un post-procesado que aprende a mapear los scores crudos a probabilidades reales. Dos técnicas cubren la práctica totalidad de los casos:</p>
 <ul>
 <li><strong>Platt scaling</strong> — ajusta una sigmoide sobre los scores. Pocos parámetros, difícil de sobreajustar: la opción correcta cuando tienes <em>pocos</em> datos de calibración.</li>
@@ -11326,7 +11326,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <p>Es tu tabla de verdad. Sin él, no puedes medir nada con rigor. Todo lo demás —métricas automáticas, herramientas de evaluación— necesita este punto de referencia para ser significativo.</p>
 <div class="callout">
 <strong>💡 Cómo construir un golden dataset útil</strong>
-    No uses preguntas inventadas. Usa preguntas reales de usuarios reales, si las tienes. Si no, pide a los expertos del dominio que formulen las 50 preguntas más importantes que alguien haría a este sistema. Para cada pregunta, documenta: la respuesta ideal, los documentos fuente que la soportan, y los errores típicos que NO debe cometer. 50 pares bien construidos son más valiosos que 500 generados automáticamente.
+    No uses preguntas inventadas. Usa preguntas reales de usuarios reales, si las tienes. Si no, pide a los expertos del dominio que formulen las 50 preguntas más importantes que alguien haría a este sistema. Para cada pregunta, documenta: la respuesta ideal, los documentos fuente que la soportan, y los errores típicos que NO debe cometer. En la experiencia del autor, 50 pares bien construidos valen más que 500 generados automáticamente. Con 50 preguntas, un porcentaje medido tiene un margen de error de unos ±13 puntos (cálculo propio: intervalo de Wilson al 95 % con p = 0,5), así que sirve para detectar fallos gruesos, no diferencias pequeñas.
   </div>
 <h2 id="s34">3.4 Métricas de evaluación: el nuevo vocabulario</h2>
 <p>Estas son las métricas más usadas en evaluación de sistemas RAG. Las incluyes porque las verás en cualquier conversación técnica sobre calidad en IA.</p>
@@ -11340,16 +11340,22 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <td>Siempre. Es tu primera línea de defensa contra alucinaciones.</td>
 </tr>
 <tr>
-<td>Answer Relevance (RAGAS)</td>
+<td>Answer Relevance (RAGAS; en su documentación actual, <em>Response Relevancy</em>)</td>
 <td>¿La respuesta realmente contesta la pregunta?</td>
 <td>0–1</td>
 <td>Cuando el sistema tiende a responder "de lado" sin responder directamente.</td>
 </tr>
 <tr>
 <td>Context Recall</td>
-<td>¿El retrieval recuperó los documentos relevantes?</td>
+<td>¿El contexto recuperado respalda lo que dice la respuesta de referencia?</td>
 <td>0–1</td>
-<td>Para diagnosticar si el problema está en el retrieval o en la generación.</td>
+<td>Para diagnosticar si el problema está en el retrieval o en la generación. Necesita una referencia (tu golden dataset de §3.3).</td>
+</tr>
+<tr>
+<td>Context Precision</td>
+<td>¿Lo recuperado es pertinente, o trae ruido?</td>
+<td>0–1</td>
+<td>Cuando el contexto incluye fragmentos irrelevantes que pueden contaminar la respuesta (aparece en el simulador de abajo).</td>
 </tr>
 <tr>
 <td>BLEU / ROUGE</td>
@@ -11398,7 +11404,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <p style="margin:10px 0 12px;font-size:0.92rem;line-height:1.7;color:#374151;">
     Ajusta los sliders para simular distintos escenarios y leer el diagnóstico automático.
     Cada métrica apunta a un problema diferente del pipeline — el diagnóstico te dice
-    dónde buscar el fallo antes de culpar al LLM.
+    dónde buscar el fallo antes de culpar al LLM. <strong>Valores ilustrativos inventados, no medidos:</strong> los colores y los avisos del simulador usan umbrales del autor, no de RAGAS (que no recomienda ninguno).
   </p>
 <div id="rag-rgs" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:20px;background:#f8f9fc;padding:16px 20px">
 <style>
@@ -11453,10 +11459,10 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
       var diag=document.getElementById("rgs-diag");
       var msg,color,border;
       if(f<0.60){
-        msg="<strong>🔴 Alucinación detectada</strong>Faithfulness bajo ("+f.toFixed(2)+"): el LLM está generando desde su memoria de entrenamiento, no desde el contexto. El problema NO está en el retrieval — está en el modelo o en el prompt. Revisa si el contexto recuperado es suficiente y si el prompt instruye al modelo a citar fuentes.";
+        msg="<strong>🔴 Posible alucinación</strong>Faithfulness bajo ("+f.toFixed(2)+"): hay afirmaciones de la respuesta sin soporte en el contexto recuperado. Las causas posibles son varias (el modelo completa con su memoria, el prompt, contexto insuficiente o con ruido, o el propio evaluador): revisa casos concretos antes de decidir dónde está el problema, y comprueba si el prompt instruye al modelo a citar fuentes.";
         color="#2e100a";border="#ef4444";
       } else if(c<0.65){
-        msg="<strong>🔴 Retrieval incompleto</strong>Context Recall bajo ("+c.toFixed(2)+"): el sistema no está recuperando los fragmentos relevantes. El problema está en el embedding o en el chunking, no en el LLM. Revisa: tamaño de chunk, modelo de embedding, umbral de similitud, y cobertura del corpus.";
+        msg="<strong>🔴 Retrieval incompleto</strong>Context Recall bajo ("+c.toFixed(2)+"): el sistema no está recuperando los fragmentos relevantes. Es probable que el problema esté en la recuperación (embedding, chunking, cobertura), no en el LLM. Revisa: tamaño de chunk, modelo de embedding, umbral de similitud, y cobertura del corpus.";
         color="#2e100a";border="#ef4444";
       } else if(p<0.55){
         msg="<strong>🟡 Ruido en el contexto</strong>Context Precision bajo ("+p.toFixed(2)+"): se recuperan fragmentos irrelevantes que contaminan el contexto. Añade re-ranking (CrossEncoder) o ajusta el umbral de similitud para filtrar ruido antes de pasar al LLM.";
