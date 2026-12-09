@@ -118,13 +118,53 @@ Intervalos de confianza al 95 % de top1: unos ±5–7 puntos; diferencias menore
 **Correcciones a la parte 1 (errores míos, no medidos antes).**
 1. La lectura 3 de la parte 1 («las preguntas de dos hechos se benefician de trozos grandes») es **inválida para MiniLM**: el 71 % de top3 con 400 palabras era acierto «estricto» sobre trozos que el modelo solo veía en parte. Para e5 se mantiene con reserva (la mitad de los trozos de 400 palabras se truncan).
 2. Las celdas «documento entero» y 250/400 palabras de MiniLM en la parte 1 no son comparables: el modelo no vio el final del trozo.
-3. La base 150/120 **no es neutra para MiniLM en español y francés**: pierde ~8–10 puntos por truncado. Los resultados del test de recuperación del 08/12 con MiniLM en esos idiomas (top1 52 % y 57 % en B) estaban, por tanto, parcialmente penalizados por truncado, además de por el modelo. No se rehízo ese test con trozos que quepan.
+3. La base 150/120 trunca el 74–78 % de los trozos de MiniLM en español y francés y pierde ~8–10 puntos en la métrica «visto» (hechos enteros dentro de lo embebido). **Hipótesis (refutada después en la parte 2 del test de recuperación, ver más abajo): que esto explicara parte del bajo acierto de MiniLM en español.**
 
 **Fallos y malos resultados (todos).** Mi primera lectura de la parte 1 no tuvo en cuenta el truncado, que habría detectado con una comprobación de `max_seq_length` antes de diseñar las estrategias. El resultado sobre dos hechos con MiniLM fue un artefacto.
 
 **Límites.** Una ejecución, banco sintético de una fuente, 23–29 documentos; el solape 10 / 15 / 20 % se compara con IC de ±6–7 puntos (no concluyente); la relación palabras/tokens se deduce de los porcentajes de truncado, no se midió directamente; sin cortes por tipo de pregunta ni por longitud de documento en esta parte.
 
 **Pendiente.** Propuesta de texto para §1.5 (aprobación del autor): sustituir «En producción: divide documentos largos en chunks de 256-512 tokens con un overlap del 10-15 %» por una frase que diga que el trozo debe caber en el límite del modelo (MiniLM: 256 tokens ≈ unas 100 palabras en español o francés y ~150 en inglés; e5: 512), con solape de al menos 10 %, y remita a este test con sus límites. Valorar si repetir el test de recuperación de MiniLM con trozos de 100 palabras.
+
+## Test de recuperación, parte 2: tamaños de trozo y truncado (autor, 09/12/2026 ~12:25; `datos_evaluacion/test_recuperacion_2.py`; salida íntegra en `datos_evaluacion/resultados_recuperacion_2.txt`)
+
+**Diseño.** El test de recuperación del 08/12 (métrica laxa: el trozo recuperado toca el hecho) repetido con trozos de 60, 100 y 150 palabras (solape ~15 %), tres modelos, fuentes A y B, modo común (n=202 por celda; IC95 ≈ ±6–7 puntos).
+
+**Truncado (% de trozos más largos que `max_seq_length`).**
+
+| Modelo (max_seq_length) | 60 pal. | 100 pal. | 150 pal. |
+|---|---|---|---|
+| all-MiniLM-L6-v2 (256) | 0 | 0 | 0 en EN; 44–76 en ES; 50–74 en FR |
+| paraphrase-multilingual-MiniLM-L12-v2 (128) | 0 | 49–89 | 60–89 |
+| multilingual-e5-small (512) | 0 | 0 | 0 |
+
+**Resultados: top1 / top3 de trozo, media de las tres lenguas con pregunta y corpus en la misma lengua (modo común).**
+
+| Fuente | Modelo | 60 pal. | 100 pal. | 150 pal. |
+|---|---|---|---|---|
+| A | all-MiniLM-L6-v2 | 65 / 86 | 69 / 88 | 73 / 91 |
+| A | paraphrase-multilingual | 72 / 89 | 74 / 91 | 77 / 91 |
+| A | multilingual-e5-small | 69 / 90 | 76 / 91 | 85 / 96 |
+| B | all-MiniLM-L6-v2 | 50 / 72 | 53 / 79 | 57 / 82 |
+| B | paraphrase-multilingual | 63 / 84 | 55 / 82 | 55 / 79 |
+| B | multilingual-e5-small | 75 / 94 | 70 / 93 | 68 / 92 |
+
+Pares con idiomas cruzados (media): MiniLM A 22 / 30 / 33 % y B 19 / 23 / 30 % de top1 con 60 / 100 / 150 palabras; e5 A 59 / 70 / 78 % y B 62 / 59 / 60 %.
+
+**MiniLM en español (misma lengua), top1 con 60 / 100 / 150 palabras:** A 59 / 61 / 59 %; B 39 / 44 / 52 %.
+
+**Lectura.**
+1. **La hipótesis del truncado queda refutada para el test de recuperación.** Con 60 y 100 palabras MiniLM no trunca nada y en español acierta igual o peor que con 150 (B: 39 y 44 % frente a 52 %; A: 59 y 61 % frente a 59 %). El bajo acierto de MiniLM en español y el cruce de idiomas no se explican por el truncado de la base; es una limitación del modelo.
+2. **No hay un tamaño óptimo que valga en las dos fuentes.** e5 mejora con trozos grandes en A (69 → 85 % de top1) y empeora ligeramente en B (75 → 68 %); paraphrase-multilingual hace lo mismo al revés. MiniLM mejora con el tamaño en las dos fuentes (A 65 → 73 %, B 50 → 57 %). Las diferencias de más de ~10 puntos que aparecen son del orden del IC y cambian de signo según la fuente.
+3. **Con paraphrase-multilingual (128 tokens) el 150 trunca 60–89 % de los trozos** y aun así acierta 55–77 % de top1; tampoco aquí se ve una penalización clara. Sus distancias están en otra escala (L2 en lugar de coseno en la tabla del 08/12; no se compara con las otras).
+4. **La detección de preguntas cercanas (AUC C2) apenas depende del tamaño en este test** (por ejemplo e5 B: 0,86 / 0,84 / 0,84 en inglés), a diferencia de la tendencia monótona de la parte 1 del test de chunking (AUC 0,89 → 0,80 de 50 a 400 palabras). Las dos medidas no coinciden del todo; no se explica.
+5. **La métrica es la laxa** (basta con tocar el hecho): puede favorecer a los trozos pequeños. Aun así los pequeños no ganan en MiniLM.
+
+**Fallos y malos resultados (todos).** Mi hipótesis de que el truncado explicaba el bajo rendimiento de MiniLM en español era errónea (en la parte 2 del test de chunking la medida «visto» sí mostró pérdida de hechos, pero no se traduce en peor acierto de recuperación). MiniLM sigue en 39–61 % de top1 en español (fuente B y A) con cualquier tamaño probado.
+
+**Límites.** Una ejecución, banco sintético, 23–29 documentos, métrica laxa, solape fijo ~15 %; no se probaron más de tres tamaños; las diferencias entre tamaños mayores que el IC cambian de dirección según la fuente.
+
+**Efecto sobre la propuesta para §1.5.** La frase propuesta («el trozo debe caber en el límite del modelo, MiniLM ≈ 100 palabras en español») ya no se sostiene como regla de rendimiento: no hay ganancia medida por acortar. Queda solo como advertencia de mecanismo (lo que está después del límite no entra en el vector: hechos intactos «vistos» 87 % frente a 97 % con la base en español) y como recomendación de comprobar `max_seq_length`. El solape ≥ 10 % sí tiene respaldo (parte 2 del test de chunking).
 
 ## Límites que se mantienen
 - Corpus y preguntas son sintéticos: miden el comportamiento con este tipo de texto, no con documentos reales.
