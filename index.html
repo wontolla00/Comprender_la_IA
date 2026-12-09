@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v205</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v206</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v205 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v206 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -11262,7 +11262,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
   </div>
 <div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
-<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Configurar</strong> — Configurarás temperatura, top-p y top-k para 3 niveles de criticidad usando la tabla 3.1, y explicarás el compromiso entre determinismo y creatividad en cada caso.</p>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Evaluar</strong> — Diseñarás un golden dataset y un conjunto de métricas con umbrales para un sistema RAG, y dirás qué métrica detecta cada tipo de fallo.</p>
 </div>
 <h2 id="s31">3.1 El gran cambio: de certeza binaria a confianza probabilística</h2>
 <p>Tu trabajo en calidad de datos opera sobre certezas. Una fecha es válida o no lo es. Un importe tiene el tipo correcto o no. Una clave foránea existe o no existe. Las reglas de calidad son deterministas: <code>precio &gt; 0</code> o bien se cumple o bien no.</p>
@@ -11529,8 +11529,8 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 </tbody>
 </table>
 <div class="callout">
-<strong>⬠ El pentágono del modelo efectivo: manda el lado más bajo</strong>
-    Del modelado de datos clásico llega un marco que aplica igual de bien a un golden dataset o a un pipeline RAG completo: un modelo <em>correcto</em> todavía puede ser un <em>mal</em> modelo. Cinco dimensiones a evaluar por separado: <strong>validez semántica</strong> (¿representa fielmente el dominio?), <strong>operatividad técnica</strong> (¿funciona con el rendimiento requerido?), <strong>instrumentalidad organizacional</strong> (¿el equipo puede usarlo y mantenerlo?), <strong>sostenibilidad evolutiva</strong> (¿sobrevive al cambio de requisitos?) y <strong>confianza y control</strong> (¿es auditable, gobernable?). La regla de decisión es la que importa: <em>manda el lado más bajo, no el promedio</em> — promediar es la forma más eficiente de aprobar un mal modelo. Un RAG con faithfulness excelente pero que nadie del equipo sabe re-indexar tiene un pentágono con un lado hundido, y ese lado define su valor real. Aplica esta regla a la tabla de umbrales de arriba: los umbrales se evalúan en AND, no en promedio ponderado.</div>
+<strong>⬠ Concepto del autor: el pentágono del modelo efectivo, manda el lado más bajo</strong> <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span>
+    Propuesta del autor, nacida del modelado de datos clásico y no tomada de una fuente externa: un marco que aplica igual de bien a un golden dataset o a un pipeline RAG completo: un modelo <em>correcto</em> todavía puede ser un <em>mal</em> modelo. Cinco dimensiones a evaluar por separado: <strong>validez semántica</strong> (¿representa fielmente el dominio?), <strong>operatividad técnica</strong> (¿funciona con el rendimiento requerido?), <strong>instrumentalidad organizacional</strong> (¿el equipo puede usarlo y mantenerlo?), <strong>sostenibilidad evolutiva</strong> (¿sobrevive al cambio de requisitos?) y <strong>confianza y control</strong> (¿es auditable, gobernable?). La regla de decisión es la que importa: <em>manda el lado más bajo, no el promedio</em> — promediar es la forma más eficiente de aprobar un mal modelo. Un RAG con faithfulness excelente pero que nadie del equipo sabe re-indexar tiene un pentágono con un lado hundido, y ese lado define su valor real. Aplica esta regla a la tabla de umbrales de arriba: los umbrales se evalúan en AND, no en promedio ponderado.</div>
 <hr class="sep"/>
 <div class="leccion-real">
 <div class="lr-header">🔴 Lección del mundo real — Cap. 3</div>
