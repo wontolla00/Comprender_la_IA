@@ -61,6 +61,7 @@ EDITADOS = EDITADOS + ('"Gato" y "perro" tienen valores similares', "Mismo conce
 EDITADOS = EDITADOS + ("Top MTEB multilingüe, open source", "API lista, buena calidad, bajo coste", "Sin envío de datos a APIs externas")  # v203-v204
 EDITADOS = EDITADOS + ("Si la calidad es una distribución, la pregunta operativa inmediata", "¿El retrieval recuperó los documentos relevantes?")  # v205
 EDITADOS = EDITADOS + ("⬠ El pentágono del modelo efectivo: manda el lado más bajo",)  # v206
+EDITADOS = EDITADOS + ("0–1 Umbral orientativo: >0.75 para producción", "Alto riesgo de alucinación")
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

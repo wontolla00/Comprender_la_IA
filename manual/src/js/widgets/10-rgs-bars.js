@@ -1,7 +1,7 @@
 
   (function(){
     var metrics=[
-      {id:"rg-f",vid:"rv-f",lbl:"Faithfulness",thr:0.75},
+      {id:"rg-f",vid:"rv-f",lbl:"Faithfulness",thr:1.0},
       {id:"rg-a",vid:"rv-a",lbl:"Answer Relevance",thr:0.75},
       {id:"rg-c",vid:"rv-c",lbl:"Context Recall",thr:0.80},
       {id:"rg-p",vid:"rv-p",lbl:"Context Precision",thr:0.70}
@@ -30,7 +30,7 @@
       var f=vals[0],a=vals[1],c=vals[2],p=vals[3];
       var diag=document.getElementById("rgs-diag");
       var msg,color,border;
-      if(f<0.60){
+      if(f<0.75){
         msg="<strong>🔴 Posible alucinación</strong>Faithfulness bajo ("+f.toFixed(2)+"): hay afirmaciones de la respuesta sin soporte en el contexto recuperado. Las causas posibles son varias (el modelo completa con su memoria, el prompt, contexto insuficiente o con ruido, o el propio evaluador): revisa casos concretos antes de decidir dónde está el problema, y comprueba si el prompt instruye al modelo a citar fuentes.";
         color="#2e100a";border="#ef4444";
       } else if(c<0.65){
@@ -41,6 +41,9 @@
         color="#3d2c06";border="#f59e0b";
       } else if(a<0.65){
         msg="<strong>🟡 Respuesta no contesta la pregunta</strong>Answer Relevance bajo ("+a.toFixed(2)+"): el modelo entiende el contexto pero no responde lo que se pregunta. Revisa el prompt del sistema y considera descomponer preguntas complejas (step-back prompting).";
+        color="#3d2c06";border="#f59e0b";
+      } else if(f<1){
+        msg="<strong>🟡 Afirmaciones sin respaldo</strong>Faithfulness "+f.toFixed(2)+": alguna afirmación de la respuesta no está respaldada por el contexto. En respuestas cortas ya cuenta como fallo; en largas, calibra el umbral con tu golden dataset.";
         color="#3d2c06";border="#f59e0b";
       } else {
         msg="<strong>✅ Sistema saludable</strong>Todas las métricas dentro de umbrales. Faithfulness "+f.toFixed(2)+" · Context Recall "+c.toFixed(2)+" · Precision "+p.toFixed(2)+" · Relevance "+a.toFixed(2)+". Monitoriza en producción con muestras semanales.";

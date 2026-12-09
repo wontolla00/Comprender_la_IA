@@ -6,7 +6,7 @@
 <tr>
 <td>Faithfulness (RAGAS)</td>
 <td>¿Las afirmaciones de la respuesta están soportadas por el contexto recuperado?</td>
-<td>0–1 <br/><small style="color:var(--muted);font-style:italic;">Umbral orientativo: &gt;0.75 para producción, pero varía por dominio, tipo de pregunta y modelo evaluador. No lo trates como universal.</small></td>
+<td>0–1 <br/><small style="color:var(--muted);font-style:italic;">Valor de partida del autor: en respuestas cortas, una sola afirmación sin respaldo ya es un fallo (acepta solo 1,0); en respuestas largas, calibra el porcentaje con tu golden dataset. RAGAS no recomienda un umbral universal.</small></td>
 <td>Siempre. Es tu primera línea de defensa contra alucinaciones.</td>
 </tr>
 <tr>

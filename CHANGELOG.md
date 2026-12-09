@@ -2,6 +2,11 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v207 — Cap. 3: umbral de faithfulness medido y lección con fuentes (09/12/2026)
+
+- **Umbral de faithfulness (§3.4, §3.7, simulador).** La prueba del autor (09/12/2026; 40 preguntas, respuestas de 3-4 frases, jueces qwen2.5:7b y llama3.1:8b) mostró que 0,70 y 0,75 dejan pasar una frase sin respaldo de cada cuatro. El valor de partida pasa a «1,0 en respuestas cortas; calibrar en largas», con nota que declara que todos los umbrales de la tabla son del autor y resume el ejemplo medido y sus límites. El simulador añade el aviso ámbar «Afirmaciones sin respaldo» (0,75 ≤ f < 1) y solo da «saludable» con f = 1.
+- **Lección del mundo real (§3.7).** Sustituido el caso sin fuente (40 %, tres de veinte, 15 %) por lo leído en Lin (2004), SummEval (Fabbri et al., 2021) y Palavalli, Bertsch y Gormley (2024), con sus límites y enlaces. Detalle en `taller/Registro_manual_v206_a_v207.md`.
+
 ## v190 — Refactor del sistema (08/12/2026)
 
 - **Qué es.** El manual pasa de un único `index.html` (v189) a un sistema de fragmentos (`manual/src`) con un núcleo y 6 páginas de material volátil (ai-act, ciberseguridad-casos, herramientas, modelos, modelos-multimodales, precios-costes), y dos artefactos publicables: `dist/web/` y `dist/manual-completo.html`. El detalle por fase está en las entradas «Refactor sistema» siguientes; las decisiones, pruebas y fallos, en `taller/Registro_manual_v189_a_v190.md`.

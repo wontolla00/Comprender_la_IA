@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v206</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v207</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v206 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v207 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -11336,7 +11336,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <tr>
 <td>Faithfulness (RAGAS)</td>
 <td>¿Las afirmaciones de la respuesta están soportadas por el contexto recuperado?</td>
-<td>0–1 <br/><small style="color:var(--muted);font-style:italic;">Umbral orientativo: &gt;0.75 para producción, pero varía por dominio, tipo de pregunta y modelo evaluador. No lo trates como universal.</small></td>
+<td>0–1 <br/><small style="color:var(--muted);font-style:italic;">Valor de partida del autor: en respuestas cortas, una sola afirmación sin respaldo ya es un fallo (acepta solo 1,0); en respuestas largas, calibra el porcentaje con tu golden dataset. RAGAS no recomienda un umbral universal.</small></td>
 <td>Siempre. Es tu primera línea de defensa contra alucinaciones.</td>
 </tr>
 <tr>
@@ -11429,7 +11429,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <script>
   (function(){
     var metrics=[
-      {id:"rg-f",vid:"rv-f",lbl:"Faithfulness",thr:0.75},
+      {id:"rg-f",vid:"rv-f",lbl:"Faithfulness",thr:1.0},
       {id:"rg-a",vid:"rv-a",lbl:"Answer Relevance",thr:0.75},
       {id:"rg-c",vid:"rv-c",lbl:"Context Recall",thr:0.80},
       {id:"rg-p",vid:"rv-p",lbl:"Context Precision",thr:0.70}
@@ -11458,7 +11458,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
       var f=vals[0],a=vals[1],c=vals[2],p=vals[3];
       var diag=document.getElementById("rgs-diag");
       var msg,color,border;
-      if(f<0.60){
+      if(f<0.75){
         msg="<strong>🔴 Posible alucinación</strong>Faithfulness bajo ("+f.toFixed(2)+"): hay afirmaciones de la respuesta sin soporte en el contexto recuperado. Las causas posibles son varias (el modelo completa con su memoria, el prompt, contexto insuficiente o con ruido, o el propio evaluador): revisa casos concretos antes de decidir dónde está el problema, y comprueba si el prompt instruye al modelo a citar fuentes.";
         color="#2e100a";border="#ef4444";
       } else if(c<0.65){
@@ -11469,6 +11469,9 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
         color="#3d2c06";border="#f59e0b";
       } else if(a<0.65){
         msg="<strong>🟡 Respuesta no contesta la pregunta</strong>Answer Relevance bajo ("+a.toFixed(2)+"): el modelo entiende el contexto pero no responde lo que se pregunta. Revisa el prompt del sistema y considera descomponer preguntas complejas (step-back prompting).";
+        color="#3d2c06";border="#f59e0b";
+      } else if(f<1){
+        msg="<strong>🟡 Afirmaciones sin respaldo</strong>Faithfulness "+f.toFixed(2)+": alguna afirmación de la respuesta no está respaldada por el contexto. En respuestas cortas ya cuenta como fallo; en largas, calibra el umbral con tu golden dataset.";
         color="#3d2c06";border="#f59e0b";
       } else {
         msg="<strong>✅ Sistema saludable</strong>Todas las métricas dentro de umbrales. Faithfulness "+f.toFixed(2)+" · Context Recall "+c.toFixed(2)+" · Precision "+p.toFixed(2)+" · Relevance "+a.toFixed(2)+". Monitoriza en producción con muestras semanales.";
@@ -11522,21 +11525,22 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <table>
 <thead><tr><th scope="col">Situación</th><th scope="col">Umbral orientativo</th><th scope="col">Acción recomendada</th></tr></thead>
 <tbody>
-<tr><td>Faithfulness score &lt; 0.7</td><td>Alto riesgo de alucinación</td><td>No mostrar la respuesta. Escalar a humano o pedir reformulación.</td></tr>
+<tr><td>Faithfulness &lt; 1,0 en respuestas cortas (una afirmación sin respaldo)</td><td>Riesgo de alucinación; en respuestas largas, calibra el umbral con tu golden dataset</td><td>No mostrar la respuesta. Escalar a humano o pedir reformulación.</td></tr>
 <tr><td>Context recall &lt; 0.5</td><td>El retrieval no encuentra los documentos relevantes</td><td>Revisar chunking y modelo de embedding. El problema está arriba del pipeline.</td></tr>
 <tr><td>Calidad muy inferior en un segmento de usuarios</td><td>Brecha &gt; 15% vs. media</td><td>Investigar si el corpus cubre bien ese segmento. Posible sesgo.</td></tr>
 <tr><td>Preguntas sin respuesta por falta de cobertura</td><td>&gt; 20% del total</td><td>Ampliar el corpus. No es un problema del LLM, es un problema de datos.</td></tr>
 </tbody>
 </table>
+<p style="color:var(--muted);font-size:.9em;">Todos los umbrales de la tabla son valores de partida del autor, no de RAGAS ni de ningún estándar. Ejemplo medido (09/12/2026; corpus sintético de 40 preguntas, respuestas de 3-4 frases, jueces locales qwen2.5:7b y llama3.1:8b): con un umbral de 0,70 o 0,75 pasa una frase sin respaldo de cada cuatro; exigir 1,00 bloquea el 100 % (qwen) y el 85 % (llama) de las respuestas alteradas y penaliza al 8 % y al 0 % de las buenas. Las respuestas malas se fabricaron a propósito (más fáciles de detectar que las reales) y el resultado depende del juez: repite la prueba con tu evaluador y tus datos.</p>
 <div class="callout">
 <strong>⬠ Concepto del autor: el pentágono del modelo efectivo, manda el lado más bajo</strong> <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span>
     Propuesta del autor, nacida del modelado de datos clásico y no tomada de una fuente externa: un marco que aplica igual de bien a un golden dataset o a un pipeline RAG completo: un modelo <em>correcto</em> todavía puede ser un <em>mal</em> modelo. Cinco dimensiones a evaluar por separado: <strong>validez semántica</strong> (¿representa fielmente el dominio?), <strong>operatividad técnica</strong> (¿funciona con el rendimiento requerido?), <strong>instrumentalidad organizacional</strong> (¿el equipo puede usarlo y mantenerlo?), <strong>sostenibilidad evolutiva</strong> (¿sobrevive al cambio de requisitos?) y <strong>confianza y control</strong> (¿es auditable, gobernable?). La regla de decisión es la que importa: <em>manda el lado más bajo, no el promedio</em> — promediar es la forma más eficiente de aprobar un mal modelo. Un RAG con faithfulness excelente pero que nadie del equipo sabe re-indexar tiene un pentágono con un lado hundido, y ese lado define su valor real. Aplica esta regla a la tabla de umbrales de arriba: los umbrales se evalúan en AND, no en promedio ponderado.</div>
 <hr class="sep"/>
 <div class="leccion-real">
-<div class="lr-header">🔴 Lección del mundo real — Cap. 3</div>
-<div class="lr-title">Evaluación de LLM: la trampa del benchmark contaminado y la métrica equivocada</div>
-<div class="lr-body">Un equipo de product ML usó ROUGE-L como métrica principal para evaluar un sistema de resumen. El modelo con mejor ROUGE-L en evaluación offline producía resúmenes que los usuarios rechazaban el 40% de las veces — copiaba frases textuales del documento de forma mecánica, maximizando la superposición n-gram con la referencia sin capturar la esencia. El equipo con el ROUGE-L más bajo era el favorito de los usuarios porque sintetizaba con lenguaje propio.<br/><br/>Segundo problema: descubrieron que tres de los veinte documentos de evaluación estaban en el corpus de entrenamiento del modelo base, inflando artificialmente las métricas en un 15%.</div>
-<div class="lr-lesson"><strong>Lección:</strong> (1) Las métricas automáticas de superposición de n-gramas (ROUGE, BLEU) miden similitud superficial, no calidad. Complétalas siempre con evaluación humana o con un LLM-as-judge bien calibrado. (2) La contaminación de datos de evaluación invalida los resultados — verifica siempre que tu test set no esté en el corpus de entrenamiento del modelo que evalúas.</div>
+<div class="lr-header">🔴 Lección documentada — Cap. 3</div>
+<div class="lr-title">Evaluar con la métrica equivocada, o con un test contaminado</div>
+<div class="lr-body">ROUGE-L mide solapamiento léxico con una referencia. Lin (2004) lo encontró muy correlacionado con el juicio humano en resumen de un solo documento (Pearson 0,83–0,99) y mucho menos en resumen multidocumento de 100 palabras (0,49–0,65). SummEval (Fabbri et al., 2021; 16 modelos, tres expertos) da para ROUGE-L una τ de Kendall entre 0,07 y 0,26 según la dimensión (coherencia, consistencia, fluidez, relevancia), y los ROUGE de orden superior correlacionan más; son correlaciones entre sistemas, con pocos sistemas.<br/><br/>Sobre contaminación, Palavalli, Bertsch y Gormley (2024) siguieron preentrenando GPT-2 Large con versiones del test en distintos grados: las versiones «con ruido» (reescritas) dieron métricas más de una desviación típica por encima del control en varios conjuntos. Es un solo modelo y los autores lo presentan como cota inferior.<br/><br/>Fuentes: <a href="https://aclanthology.org/W04-1013/" target="_blank" rel="noopener">Lin 2004 (ROUGE)</a> · <a href="https://arxiv.org/abs/2007.12626" target="_blank" rel="noopener">arXiv:2007.12626</a> · <a href="https://arxiv.org/abs/2407.08716" target="_blank" rel="noopener">arXiv:2407.08716</a>.</div>
+<div class="lr-lesson"><strong>Lección:</strong> (1) Una métrica de solapamiento no debe ser el único criterio: complétala con evaluación humana o con un juez calibrado sobre tu golden dataset. (2) Comprueba que tu test no esté en los datos de entrenamiento del modelo que evalúas, incluidas sus versiones reescritas.</div>
 </div>
 <div class="callout concept">
 <h4 id="ca-oraculo">📐 Concepto del autor: imitar al oráculo no es evaluar bien <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
