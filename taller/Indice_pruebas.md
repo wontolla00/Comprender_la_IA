@@ -18,5 +18,5 @@ Registro principal: `taller/Registro_evaluacion_recuperacion_chunking.md`. Datos
 
 ## Pendiente de ejecutar o decidir
 - Repetir la prueba de faithfulness con el script corregido en el corpus A y con descomposición de afirmaciones por LLM (como hace RAGAS).
-- Medir con Chroma real las distancias L2² de §1.5 (hoy son 2 × coseno, conversión no ejecutada).
+- Ejecutar `datos_evaluacion/test_chroma_distancias.py [A|B|AB]` (preparado y probado solo con codificador y Chroma falsos): mide con Chroma real las distancias de §1.5 (hoy 2 × coseno, conversión no ejecutada), el % de preguntas por encima del umbral 1,5 y el `max_seq_length` y los tokens por trozo de los tres modelos.
 - Revisar con lectura humana una muestra de los bancos A y B.
