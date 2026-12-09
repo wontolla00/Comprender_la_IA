@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v208 — Cap. 3: nota de umbrales ampliada con la segunda medición (09/12/2026)
+
+- La nota de §3.7 añade la medición en el corpus B (39 preguntas; qwen2.5:14b y llama3.1:8b). Datos y límites en `taller/Registro_evaluacion_recuperacion_chunking.md`; detalle en `taller/Registro_manual_v207_a_v208.md`.
+
 ## v207 — Cap. 3: umbral de faithfulness medido y lección con fuentes (09/12/2026)
 
 - **Umbral de faithfulness (§3.4, §3.7, simulador).** La prueba del autor (09/12/2026; 40 preguntas, respuestas de 3-4 frases, jueces qwen2.5:7b y llama3.1:8b) mostró que 0,70 y 0,75 dejan pasar una frase sin respaldo de cada cuatro. El valor de partida pasa a «1,0 en respuestas cortas; calibrar en largas», con nota que declara que todos los umbrales de la tabla son del autor y resume el ejemplo medido y sus límites. El simulador añade el aviso ámbar «Afirmaciones sin respaldo» (0,75 ≤ f < 1) y solo da «saludable» con f = 1.
