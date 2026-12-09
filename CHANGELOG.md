@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v209 — §1.5: cifras del recuadro de troceo ajustadas a su registro (09/12/2026)
+
+- **Qué es.** Verificación de §1.5 contra `taller/Registro_evaluacion_recuperacion_chunking.md`. Corregido: «preguntas con su hecho entero» → «hechos»; «mismos bancos» → banco B (el test de solape solo usó B); truncado de MiniLM en español «la mitad o más» → 74–78 %; AUC de preguntas cercanas con la precisión de que son medias; las distancias ≈ 1,7 y ≈ 1,06 se declaran como conversión (2 × coseno), no medidas con Chroma. Detalle en `taller/Registro_manual_v208_a_v209.md`.
+
 ## v208 — Cap. 3: nota de umbrales ampliada con la segunda medición (09/12/2026)
 
 - La nota de §3.7 añade la medición en el corpus B (39 preguntas; qwen2.5:14b y llama3.1:8b). Datos y límites en `taller/Registro_evaluacion_recuperacion_chunking.md`; detalle en `taller/Registro_manual_v207_a_v208.md`.
