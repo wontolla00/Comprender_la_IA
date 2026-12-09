@@ -92,6 +92,40 @@ Intervalos de confianza al 95 % de top1: unos ±5–7 puntos; diferencias menore
 
 **Pendiente.** (a) Comprobar `max_seq_length` y, si procede, repetir con MiniLM acotado a su límite y añadir solape 10–15 %. (b) Revisar el partidor de frases. (c) Decidir con el autor qué, si algo, cambia en el texto de §1.5 («En producción: …256-512 tokens con un overlap del 10-15 %»; ver Registro v199).
 
+## Test de chunking, parte 2: truncado del modelo y solape (autor, 09/12/2026 ~12:15; `datos_evaluacion/test_chunking_2.py`; salida íntegra en `datos_evaluacion/resultados_chunking_2.txt`)
+
+**Diseño.** Igual que la parte 1 (fuente B, n=202 en modo común y n=290 en «todos-en», misma métrica estricta), con dos añadidos: porcentaje de trozos que superan `max_seq_length` y métrica «visto» (el hecho debe estar dentro de la parte que el modelo realmente embebe). Estrategias: 75, 100 y 120 palabras con ~15 % de solape; 150 palabras con 0, 10, 15 y 20 % de solape; 250 y 400 palabras con 15 %.
+
+**Confirmado.** `all-MiniLM-L6-v2` tiene `max_seq_length` = 256 tokens y `multilingual-e5-small` = 512.
+
+**Trozos truncados (%).**
+
+| Troceo | MiniLM EN | MiniLM ES | MiniLM FR | e5 (EN/ES/FR) |
+|---|---|---|---|---|
+| 100 palabras | 0 | 0 | 0 | 0 |
+| 120 palabras | 0 | 23 | 5 | 0 |
+| 150 palabras (base) | 0 | 74–78 | 74–76 | 0 |
+| 250 palabras | 56 | 76 | 75 | 0 |
+| 400 palabras | 70 | 62 | 58 | 49–58 |
+
+**Resultados (porcentajes).**
+- **MiniLM en español, base 150/120:** estricto 47 / 67 (top1 / top3), visto 41 / 59; hechos intactos 97 → 87 al contar solo lo visto. En francés: 54 / 79 → 49 / 72. En inglés no hay efecto (0 % truncados): 59 / 90.
+- **MiniLM con trozos grandes:** con 400 palabras los hechos intactos «vistos» caen a 63 % (EN), 44 % (ES) y 45 % (FR), y el top3 visto a 59 / 29 / 40 %. Con 250: 86 / 40 / 50 %.
+- **Acortar el trozo no arregla MiniLM en español:** con 100 palabras (sin truncado) el top3 es 58 %, igual que el visto de la base (59 %). El techo de MiniLM en español parece lo fija el modelo, no el troceo (coherente con el test de recuperación).
+- **Solape (150 palabras), top3 estricto, 0 / 10 / 15 / 20 %:** e5 ES 79 / 88 / 85 / 87; e5 FR 78 / 88 / 84 / 86; e5 EN 83 / 88 / 87 / 90; MiniLM EN 83 / 89 / 89 / 90. Hechos intactos: 85–91 % sin solape frente a 96–98 % con 10–20 %. Entre 10, 15 y 20 % no hay diferencia distinguible.
+- **e5:** entre 100 y 250 palabras todas las estrategias quedan en 86–90 % de top3 estricto (dentro del IC); con 400 palabras se trunca la mitad de los trozos y el top3 visto pierde 3–5 puntos (EN todos 85 → 81, FR 86 → 81, ES sin cambio).
+
+**Correcciones a la parte 1 (errores míos, no medidos antes).**
+1. La lectura 3 de la parte 1 («las preguntas de dos hechos se benefician de trozos grandes») es **inválida para MiniLM**: el 71 % de top3 con 400 palabras era acierto «estricto» sobre trozos que el modelo solo veía en parte. Para e5 se mantiene con reserva (la mitad de los trozos de 400 palabras se truncan).
+2. Las celdas «documento entero» y 250/400 palabras de MiniLM en la parte 1 no son comparables: el modelo no vio el final del trozo.
+3. La base 150/120 **no es neutra para MiniLM en español y francés**: pierde ~8–10 puntos por truncado. Los resultados del test de recuperación del 08/12 con MiniLM en esos idiomas (top1 52 % y 57 % en B) estaban, por tanto, parcialmente penalizados por truncado, además de por el modelo. No se rehízo ese test con trozos que quepan.
+
+**Fallos y malos resultados (todos).** Mi primera lectura de la parte 1 no tuvo en cuenta el truncado, que habría detectado con una comprobación de `max_seq_length` antes de diseñar las estrategias. El resultado sobre dos hechos con MiniLM fue un artefacto.
+
+**Límites.** Una ejecución, banco sintético de una fuente, 23–29 documentos; el solape 10 / 15 / 20 % se compara con IC de ±6–7 puntos (no concluyente); la relación palabras/tokens se deduce de los porcentajes de truncado, no se midió directamente; sin cortes por tipo de pregunta ni por longitud de documento en esta parte.
+
+**Pendiente.** Propuesta de texto para §1.5 (aprobación del autor): sustituir «En producción: divide documentos largos en chunks de 256-512 tokens con un overlap del 10-15 %» por una frase que diga que el trozo debe caber en el límite del modelo (MiniLM: 256 tokens ≈ unas 100 palabras en español o francés y ~150 en inglés; e5: 512), con solape de al menos 10 %, y remita a este test con sus límites. Valorar si repetir el test de recuperación de MiniLM con trozos de 100 palabras.
+
 ## Límites que se mantienen
 - Corpus y preguntas son sintéticos: miden el comportamiento con este tipo de texto, no con documentos reales.
 - Un solo generador por fuente; la comparación A/B sirve para ver si las conclusiones dependen de quién escribió los datos.
