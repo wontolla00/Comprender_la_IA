@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v210 — §1.5: distancias medidas con Chroma (09/12/2026)
+
+- **Qué es.** El recuadro del umbral sustituye la conversión (2 × coseno) por la medición con Chroma real (`test_chroma_distancias.py`, banco B): 90 % de las ajenas en inglés por encima de 1,5 (media 1,69), ninguna en español ni francés (1,06 y 1,13). Añade el sesgo de tamaño de corpus. Detalle en `taller/Registro_manual_v209_a_v210.md`.
+
 ## v209 — §1.5: cifras del recuadro de troceo ajustadas a su registro (09/12/2026)
 
 - **Qué es.** Verificación de §1.5 contra `taller/Registro_evaluacion_recuperacion_chunking.md`. Corregido: «preguntas con su hecho entero» → «hechos»; «mismos bancos» → banco B (el test de solape solo usó B); truncado de MiniLM en español «la mitad o más» → 74–78 %; AUC de preguntas cercanas con la precisión de que son medias; las distancias ≈ 1,7 y ≈ 1,06 se declaran como conversión (2 × coseno), no medidas con Chroma. Detalle en `taller/Registro_manual_v208_a_v209.md`.

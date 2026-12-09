@@ -241,3 +241,27 @@ Ficheros: `resultados_faithfulness_qwen2.5_14b_B.txt/.csv` y `resultados_faithfu
 **Límites.** Malas fabricadas (más fáciles que las reales); frases como afirmaciones (no la descomposición con LLM de RAGAS); dos jueces (14 B y 8 B), uno solo de la familia de la parte 1 (llama3.1:8b); 39 preguntas (IC anchos); datos sintéticos; respuestas de 3–4 frases. Con corpus A y B se ha usado el mismo guion; no se ha probado qwen2.5:14b en el corpus A ni ningún juez comercial.
 
 **Consecuencia para el manual.** Las cifras citadas en la nota de §3.7 (v207: «100 % (qwen) y 85 % (llama)», corpus A, 7–8 B) siguen siendo ciertas pero acotadas a esa prueba; esta segunda prueba no las contradice (97 % y 81 % en B). Decisión pendiente del autor: si ampliar la nota con esta segunda medición.
+
+## Límite de tokens y distancias de Chroma (autor, 09/12/2026 ~23:03; `datos_evaluacion/test_chroma_distancias.py B`; salida íntegra en `resultados_chroma_distancias_B.txt`)
+
+Entorno: sentence-transformers 3.4.1, chromadb 1.5.9. Banco B, trozos de 150 palabras (paso 120): en 186, es 93, fr 93.
+
+**Límite de tokens (max_seq_length del modelo cargado; tokens medios por trozo; % de trozos por encima del límite).**
+
+| Modelo | Límite | EN | ES | FR |
+|---|---|---|---|---|
+| all-MiniLM-L6-v2 | 256 | 165 · 0 % | 271 · 76 % | 256 · 74 % |
+| paraphrase-multilingual-MiniLM-L12-v2 | 128 | 198 · 89 % | 178 · 80 % | 204 · 85 % |
+| multilingual-e5-small | 512 | 200 · 0 % | 180 · 0 % | 206 · 0 % |
+
+**Distancia de Chroma al trozo más cercano (all-MiniLM-L6-v2, como en §1.5; umbral 1,5).**
+
+| Idioma | Con respuesta | Ajenas C1 | Cercanas C2 |
+|---|---|---|---|
+| EN | media 0,75; > 1,5: 0 % | media 1,69; > 1,5: **90 %** | media 0,90; 0 % |
+| ES | media 0,74; 0 % | media 1,06; **0 %** | media 0,79; 0 % |
+| FR | media 0,79; 0 % | media 1,13; **0 %** | media 0,87; 0 % |
+
+**Lectura.** (1) Confirmados los límites declarados (256/128/512) con el modelo cargado; el truncado de MiniLM en ES/FR (76 % y 74 %) coincide con el 74–78 % de la parte 2 del chunking; paraphrase-multilingual trunca el 80–89 % con 150 palabras. (2) Chroma devuelve L2² = 2 × coseno (diferencia máxima 0,0000). (3) **Mal resultado para el ejemplo del manual:** con el umbral 1,5, la defensa contra preguntas ajenas funciona solo en inglés (90 %); en español y francés no detecta ninguna ajena (0 %), con MiniLM. Las preguntas cercanas (C2) no se detectan en ningún idioma (0 %).
+
+**Límites.** Un banco, un modelo; el corpus inglés es el doble de grande e incluye documentos largos solo en inglés (no se ha aislado ese efecto); distancia al trozo más cercano, no media sobre todos los trozos.
