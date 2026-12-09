@@ -179,5 +179,36 @@ Pares con idiomas cruzados (media): MiniLM A 22 / 30 / 33 % y B 19 / 23 / 30 % d
 - Un solo generador por fuente; la comparación A/B sirve para ver si las conclusiones dependen de quién escribió los datos.
 - Los controles de calidad automáticos (solape léxico) son heurísticos; no sustituyen la revisión humana de una muestra.
 
-## Prueba de faithfulness (09/12/2026) — preparada, pendiente de ejecutar
-Objetivo: poner el umbral de faithfulness del Cap. 3 (0,7 frente a 0,75) con datos propios. Script: `datos_evaluacion/test_faithfulness.py` (juez local vía Ollama; respuestas buenas = 3 frases del documento; malas fabricadas con una sola alteración: cifra cambiada, frase inventada, frase de otro documento; faithfulness = frases respaldadas / frases totales). Estado: probado solo con un juez falso (prueba de humo, resultados descartados; sirvió para ver que con 3–4 frases por respuesta solo salen 4–5 valores posibles de faithfulness, de modo que 0,70 y 0,75 serían indistinguibles salvo con respuestas más largas o con más afirmaciones). A la espera de la primera ejecución real.
+## Prueba de faithfulness (09/12/2026) — ejecutada con dos jueces locales
+**Objetivo.** Poner el umbral de faithfulness del Cap. 3 (0,7 frente a 0,75) con datos propios. **Script:** `datos_evaluacion/test_faithfulness.py`. **Diseño:** corpus A en español, 40 preguntas (semilla 0, máx. 3 por documento), contexto = documento fuente completo. Respuesta buena = 3 frases del documento. Malas, partiendo de la buena y cambiando una sola cosa con reglas fijas: `cifra_cambiada` (n<10: n+2; si no, n×1,5), `inventada` (se añade una frase genérica plausible; pasa a 4 frases), `ajena` (una frase sustituida por un hecho de otro documento). Faithfulness = frases respaldadas / frases totales; juez Ollama, temperatura 0, semilla 0, prompt «solo si se deduce del contexto». 155 respuestas por juez (40 buenas + 115 malas); 0 juicios con formato inválido. **Datos:** `resultados_faithfulness_qwen2.5_7b_A.{txt,csv}`, `resultados_faithfulness_llama3.1_8b_A.{txt,csv}`.
+
+**Resultados (todos, también los malos).**
+
+| | qwen2.5:7b | llama3.1:8b |
+|---|---|---|
+| Tiempo (188 llamadas nuevas) | 445 s | 707 s |
+| Media buenas / % con 1,00 | 0,97 / 92 % | 1,00 / 100 % |
+| Media cifra_cambiada / inventada / ajena | 0,66 / 0,72 / 0,64 | 0,66 / 0,80 / 0,73 |
+| AUC buenas vs todas las malas (IC 95 %, bootstrap) | 0,937 (0,857–1,000) | 0,926 (0,891–0,957) |
+| AUC vs cifra / inventada / ajena | 0,939 / 0,931 / 0,941 | 1,000 / 0,887 / 0,900 |
+| Buenas castigadas (score < 1) | 3 de 40 (8 %) | 0 de 40 |
+| Malas que pasan con 1,00 | 0 de 115 | 17 de 115 (15 %) |
+| Umbral 0,70 y 0,75: buenas bloqueadas / malas bloqueadas | 8 % (IC 3–20) / 69 % | 0 % (IC 0–9) / 62 % |
+| …por tipo (cifra / inventada / ajena) | 100 % / 10 % / 100 % | 100 % / 10 % / 80 % |
+| Umbral 0,80 (≡ 0,90 ≡ 1,00 aquí): buenas bloqueadas / malas bloqueadas | 8 % / 100 % | 0 % / 85 % |
+| …por tipo (cifra / inventada / ajena) | 100 % / 100 % / 100 % | 100 % / 78 % / 80 % |
+| Valores de faithfulness observados | 0,00, 0,33, 0,50, 0,67, 0,75, 1,00 | 0,50, 0,67, 0,75, 1,00 |
+| Mejor exactitud equilibrada | t = 1,00 → 96 % | t = 1,00 → 93 % |
+
+**Lectura.**
+1. Ambos jueces separan buenas y malas (AUC ≈ 0,93), con modos de fallo opuestos: qwen es estricto (ninguna mala pasa, 8 % de buenas castigadas); llama es permisivo (ninguna buena castigada, 15 % de malas pasan).
+2. **Los umbrales 0,70 y 0,75 no se pueden distinguir** (con 3–4 frases por respuesta solo hay 4–6 valores posibles) y **ambos dejan pasar una frase sin respaldo de cada cuatro**: 0,75 = 3/4. Por eso bloquean solo el 10 % de las respuestas con una frase inventada añadida, con los dos jueces. Con 0,80 (equivalente a exigir 1,00 en estas respuestas) se bloquea el 100 % (qwen) y el 78 % (llama) de las inventadas, con 8 % y 0 % de buenas castigadas. En esta prueba el umbral útil es «ninguna afirmación sin respaldo», no 0,7 ni 0,75.
+3. Un umbral en porcentaje significa cosas distintas según la longitud: una frase sin respaldo en 4 da 0,75, en 10 da 0,90. Con respuestas largas habría que probar de nuevo.
+4. **Fallos de llama (auditados, no ruido de etiquetas):** de las 17 malas que pasan, ninguna tiene la frase alterada literalmente en el contexto. Son errores del juez: acepta frases genéricas plausibles («El incumplimiento puede dar lugar a una sanción disciplinaria», 5 veces; «Las excepciones deben ser aprobadas por el director general», 3 veces; «El personal en prácticas queda excluido…») y aceptó 6 frases de otro documento (p. ej. «El periodo de prueba dura 6 meses», «Los incidentes de gravedad alta deben tener respuesta en 1 hora»).
+5. **Fallos de qwen:** 3 buenas castigadas (Q044 0,50, Q050 0,50, Q047 0,67). Q050 incluye un fragmento sin sujeto («Apretar a 12 Nm»); en Q044 y Q047 dos hechos sin punto final se fusionaron en una sola «frase» (ver defecto). No se ha comprobado frase a frase cuál rechazó el juez.
+
+**Defecto del script (declarado).** `frases()` divide por puntuación y varios hechos del banco no terminan en punto: se fusionaron con el siguiente. Afectó a 11 de 155 respuestas por juez (7 %): 3 buenas con 2 frases en vez de 3, 4 inventadas con 3 en vez de 4, 3 ajenas con 2 y 1 cifra con 2 (misma cuenta con ambos jueces). Corregido el 09/12/2026 (`con_punto()` añade el punto a cada hecho); **los resultados de arriba son los de la versión con defecto** y no se han rerrelanzado. Las llamadas ya hechas se reaprovechan de la caché (solo se recalculan las frases cambiadas).
+
+**Límites.** Malas fabricadas (más fáciles que las reales); frases como afirmaciones (no la descomposición con LLM de RAGAS); dos jueces de 7–8 B en español; 40 preguntas (IC anchos); datos sintéticos; respuestas de 3–4 frases; un solo corpus.
+
+**Qué cambia para el manual (pendiente de decisión del autor).** El 0,7 que se recomendó antes de medir no se sostiene para respuestas cortas. Propuesta: sustituir la cifra única de faithfulness por «una afirmación sin respaldo ya bloquea (faithfulness = 1,0) en respuestas cortas; en respuestas largas, calibra el porcentaje con tus datos», con estos resultados como ejemplo medido y sus límites.

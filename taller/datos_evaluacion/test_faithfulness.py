@@ -38,6 +38,10 @@ INVENTADAS = [
 ]
 NUM = re.compile(r"\d+(?:[.,]\d+)?")
 
+def con_punto(t):
+    t = t.strip()
+    return t if t[-1:] in ".!?" else t + "."
+
 def frases(texto):
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", texto.strip()) if s.strip()]
 
@@ -68,7 +72,7 @@ def construir(corpus, n, seed, idioma):
         oro = [hs[f] for f in q["fact_ids"] if f in hs]
         if not oro: continue
         resto = [t for f, t in hechos[q["doc_id"]] if t not in oro]
-        base = (oro + rnd.sample(resto, min(len(resto), max(0, 3 - len(oro)))))[:3]
+        base = [con_punto(t) for t in (oro + rnd.sample(resto, min(len(resto), max(0, 3 - len(oro)))))[:3]]
         if len(base) < 3: continue
         ctx = docs[q["doc_id"]]["text"][idioma]
         por_doc[q["doc_id"]] = por_doc.get(q["doc_id"], 0) + 1
@@ -79,7 +83,7 @@ def construir(corpus, n, seed, idioma):
             if ns:
                 c["variantes"]["cifra_cambiada"] = " ".join(base[:i] + [ns] + base[i + 1:]); break
         c["variantes"]["inventada"] = " ".join(base + [rnd.choice(INVENTADAS)])
-        ajenos = [t for i2, hh in hechos.items() if i2 != q["doc_id"] for _, t in hh if t not in ctx]
+        ajenos = [con_punto(t) for i2, hh in hechos.items() if i2 != q["doc_id"] for _, t in hh if t not in ctx]
         if ajenos:
             j = rnd.randrange(len(base))
             c["variantes"]["ajena"] = " ".join(base[:j] + [rnd.choice(ajenos)] + base[j + 1:])
