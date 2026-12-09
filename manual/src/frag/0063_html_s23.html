@@ -1,17 +1,19 @@
 <h2 id="s23">2.3 La similitud coseno: tu nuevo "EQUALS"</h2>
 <p>En SQL, comparas registros con <code>=</code>, <code>&lt;</code>, <code>&gt;</code>. En el espacio vectorial, la comparación principal es la <strong>similitud coseno</strong>: mide el ángulo entre dos vectores. Un ángulo de 0° significa que apuntan en la misma dirección (máxima similitud, valor 1.0). Un ángulo de 90° significa que no tienen relación (valor 0.0).</p>
 <table>
-<thead><tr><th scope="col">Par de textos</th><th scope="col">Similitud coseno típica</th><th scope="col">Interpretación</th></tr></thead>
+<thead><tr><th scope="col">Par de textos</th><th scope="col">all-MiniLM-L6-v2</th><th scope="col">paraphrase-multilingual-MiniLM-L12-v2</th><th scope="col">multilingual-e5-small</th></tr></thead>
 <tbody>
-<tr><td>"el sistema falla bajo carga" / "la plataforma cae con mucho tráfico"</td><td>0.88 – 0.94</td><td>Mismo concepto, distinto vocabulario</td></tr>
-<tr><td>"factura de proveedor" / "invoice from supplier"</td><td>0.85 – 0.92</td><td>Mismo concepto, distinto idioma</td></tr>
-<tr><td>"análisis de rentabilidad" / "margen de contribución"</td><td>0.70 – 0.82</td><td>Conceptos relacionados</td></tr>
-<tr><td>"política de devoluciones" / "protocolo de seguridad"</td><td>0.20 – 0.40</td><td>Conceptos no relacionados</td></tr>
+<tr><td>"el sistema falla bajo carga" / "la plataforma cae con mucho tráfico" (mismo concepto, distinto vocabulario)</td><td>0.44</td><td>0.34</td><td>0.87</td></tr>
+<tr><td>"factura de proveedor" / "invoice from supplier" (mismo concepto, distinto idioma)</td><td>0.07</td><td>0.65</td><td>0.85</td></tr>
+<tr><td>"análisis de rentabilidad" / "margen de contribución" (conceptos relacionados)</td><td>0.42</td><td>0.51</td><td>0.83</td></tr>
+<tr><td>"política de devoluciones" / "protocolo de seguridad" (no relacionados)</td><td>0.33</td><td>0.36</td><td>0.82</td></tr>
+<tr><td>"política de devoluciones" / "receta de paella valenciana" (no relacionados, tema muy distinto)</td><td>0.34</td><td>0.09</td><td>0.82</td></tr>
 </tbody>
 </table>
+<p class="muted" style="font-size:.85rem">Medido por el autor el 09/12/2026 con <code>sentence-transformers</code>: similitud coseno entre embeddings normalizados, una sola ejecución, frases escritas para el ejemplo (no son un benchmark ni valores «típicos» universales). multilingual-e5-small con el prefijo <code>query: </code> en ambos textos. Hay tres lecciones: (1) la escala depende del modelo: con e5 hasta los pares no relacionados dan 0.82 (comprime las puntuaciones en torno a 0.82–1.00), de modo que un umbral fijo no se traslada de un modelo a otro; (2) el mismo concepto con otro vocabulario o en otro idioma puede puntuar bajo (0.07 con all-MiniLM, centrado en inglés); (3) mide con tus datos, como en §2.6.</p>
 <div class="warning">
 <strong>⚠️ Error crítico: similitud semántica ≠ corrección factual</strong>
-    "La empresa ganó 10 millones" y "la empresa perdió 10 millones" tienen embeddings muy cercanos. Comparten casi todo el vocabulario y la estructura. La similitud coseno sería alta (~0.85). Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad. Nunca uses similitud semántica para verificar hechos.
+    "La empresa ganó 10 millones" y "la empresa perdió 10 millones" tienen embeddings muy cercanos. Comparten casi todo el vocabulario y la estructura. La similitud coseno sale alta: entre 0.69 y 0.95 según el modelo en la prueba de arriba (por ejemplo, 0.95 con multilingual-e5-small). Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad. Nunca uses similitud semántica para verificar hechos.
   </div>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(34,197,94,.25);background:var(--card,#fff)">
 <div style="background:rgba(34,197,94,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(34,197,94,.15)">
@@ -418,6 +420,7 @@
     &lt;div class=&quot;widget-badge&quot;&gt;Capítulo 2 · Fundamentos&lt;/div&gt;
     &lt;h1&gt;🔢 Simulador de Embeddings y Similitud Coseno&lt;/h1&gt;
     &lt;p&gt;Visualiza cómo los embeddings representan el significado en espacios vectoriales y descubre por qué la similitud semántica no siempre implica corrección factual.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Valores ilustrativos inventados, no medidos:&lt;/strong&gt; los vectores de 8 dimensiones de este simulador no proceden de ningún modelo real. Los valores medidos con modelos reales están en la tabla anterior.&lt;/p&gt;
   &lt;/div&gt;
   
   &lt;div class=&quot;widget-body&quot;&gt;
@@ -537,22 +540,22 @@
       &lt;div class=&quot;preset-grid&quot;&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('gato', 'perro')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;gato ↔ perro&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.85&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
           &lt;div class=&quot;category&quot;&gt;Animales relacionados&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('gato', 'avión')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;gato ↔ avión&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.12&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
           &lt;div class=&quot;category&quot;&gt;Conceptos no relacionados&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('feliz', 'triste')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;feliz ↔ triste&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.68&lt;/div&gt;
-          &lt;div class=&quot;category&quot;&gt;Emociones opuestas (¡alta similitud!)&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
+          &lt;div class=&quot;category&quot;&gt;Emociones opuestas&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('la empresa ganó 10M', 'la empresa perdió 10M')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;ganó 10M ↔ perdió 10M&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.91&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
           &lt;div class=&quot;category&quot;&gt;️ Frases opuestas con alta similitud&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -564,19 +567,19 @@
       &lt;div class=&quot;section-subtitle&quot;&gt;La similitud semántica no es corrección factual. Descubre por qué los embeddings fallan en detectar negaciones y estructura lógica.&lt;/div&gt;
       
       &lt;div class=&quot;info-box warning&quot;&gt;
-        &lt;strong&gt;⚠️ El problema fundamental:&lt;/strong&gt; &quot;La empresa ganó 10 millones&quot; y &quot;La empresa perdió 10 millones&quot; tienen una similitud coseno de ~0.91. Comparten casi todo el vocabulario y la estructura. Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad.
+        &lt;strong&gt;⚠️ El problema fundamental:&lt;/strong&gt; &quot;La empresa ganó 10 millones&quot; y &quot;La empresa perdió 10 millones&quot; tienen, en este simulador, vectores casi idénticos (valores inventados). En modelos reales medidos (tabla de arriba) la similitud va de 0.69 a 0.95 según el modelo. Comparten casi todo el vocabulario y la estructura. Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad.
       &lt;/div&gt;
       
       &lt;div class=&quot;preset-grid&quot;&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;showLimitation('negation')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;Negación&lt;/div&gt;
           &lt;div class=&quot;similarity&quot;&gt;&quot;funciona&quot; vs &quot;no funciona&quot;&lt;/div&gt;
-          &lt;div class=&quot;category&quot;&gt;Similitud: 0.87 — ¡Debería ser baja!&lt;/div&gt;
+          &lt;div class=&quot;category&quot;&gt;¡Debería ser baja!&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;showLimitation('structure')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;Estructura Lógica&lt;/div&gt;
           &lt;div class=&quot;similarity&quot;&gt;&quot;A implica B&quot; vs &quot;B implica A&quot;&lt;/div&gt;
-          &lt;div class=&quot;category&quot;&gt;Similitud: 0.89 — Causalidad opuesta&lt;/div&gt;
+          &lt;div class=&quot;category&quot;&gt;Causalidad opuesta&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;showLimitation('rare')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;Vocabulario Raro&lt;/div&gt;
@@ -865,7 +868,7 @@ function showLimitation(type) {
   
   if (type === 'negation') {
     detail.innerHTML = `
-      &lt;strong&gt;🔍 Negación:&lt;/strong&gt; &quot;funciona&quot; y &quot;no funciona&quot; tienen similitud 0.87. 
+      &lt;strong&gt;🔍 Negación:&lt;/strong&gt; &quot;funciona&quot; y &quot;no funciona&quot; tienen vectores casi idénticos en este simulador (valores inventados; con modelos reales: 0.60–0.94 en la prueba del autor, 09/12/2026). 
       La palabra &quot;no&quot; es un modificador de poca fuerza vectorial. Los embeddings no entienden que &quot;no&quot; invierte el significado.
       &lt;br&gt;&lt;br&gt;
       &lt;strong&gt;Consecuencia:&lt;/strong&gt; Un sistema RAG que busca &quot;el sistema funciona&quot; puede recuperar documentos sobre &quot;el sistema no funciona&quot; porque tienen embeddings muy cercanos.
@@ -874,7 +877,7 @@ function showLimitation(type) {
     `;
   } else if (type === 'structure') {
     detail.innerHTML = `
-      &lt;strong&gt;🔍 Estructura Lógica:&lt;/strong&gt; &quot;A implica B&quot; y &quot;B implica A&quot; tienen similitud 0.89.
+      &lt;strong&gt;🔍 Estructura Lógica:&lt;/strong&gt; &quot;A implica B&quot; y &quot;B implica A&quot; tienen vectores casi idénticos en este simulador (valores inventados; con modelos reales: 0.96–0.99 en la prueba del autor, 09/12/2026).
       El espacio vectorial no captura la dirección de la relación causal. Ambas frases hablan de A y B, pero la causalidad es opuesta.
       &lt;br&gt;&lt;br&gt;
       &lt;strong&gt;Consecuencia:&lt;/strong&gt; En dominios legales o técnicos donde la dirección de la implicación es crítica, los embeddings pueden recuperar el documento equivocado.

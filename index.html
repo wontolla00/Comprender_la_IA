@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v201</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v202</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v201 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v202 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -10110,7 +10110,7 @@ updateCalculation();
   </div>
 <div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
-<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Transformar</strong> — Transformarás un esquema relacional en una estrategia de chunking y embedding, justificando las decisiones de granularidad y solapamiento.</p>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Transformar</strong> — Elegirás un modelo de embedding y comprobarás con tus propios datos que recupera lo que necesitas (idioma, prefijos y umbral incluidos). El troceado de los documentos se explica en <a href="#s14">§1.4</a>.</p>
 </div>
 <h2 id="s21">2.1 El problema del esquema en IA</h2>
 <p>Tu trabajo con datos siempre comienza por el esquema. Defines tipos, relaciones, restricciones. El esquema es la razón por la que dos registros son comparables: ambos tienen una columna <code>precio</code> de tipo <code>float</code>, y puedes comparar 3.50 con 12.99 directamente.</p>
@@ -10126,25 +10126,27 @@ updateCalculation();
 <tr><td>"avión"</td><td>0.03</td><td>0.11</td><td>0.95</td><td>0.88</td></tr>
 </tbody>
 </table>
-<p>"Gato" y "perro" tienen valores similares en todas las dimensiones: están cerca. "Avión" tiene valores muy diferentes: está lejos. En la práctica, los modelos usan 768, 1024 o 1536 dimensiones, no 4. Pero la lógica es la misma.</p>
+<p>"Gato" y "perro" tienen valores similares en todas las dimensiones: están cerca. "Avión" tiene valores muy diferentes: está lejos. En la práctica, los modelos usan desde unos cientos hasta varios miles de dimensiones (384, 768, 1024, 1536, 3072…), no 4. Pero la lógica es la misma.</p>
 <div class="callout">
 <strong>🧪 Experimento para hacer ahora (5 minutos)</strong>
-    Ve a <strong>projector.tensorflow.org</strong> y abre el embedding projector con el dataset Word2Vec. Busca "king". Observa los vecinos más cercanos: "queen", "prince", "emperor". Busca "Paris". Verás "London", "Berlin", "Rome". Eso es un espacio vectorial en acción: la geografía del significado. Haz clic en cualquier punto para ver la palabra y sus vecinas. Este experimento vale más que cualquier explicación.
+    Ve a <strong>projector.tensorflow.org</strong> y abre el embedding projector con el dataset Word2Vec. Busca "king". Observa qué palabras aparecen como vecinas de "king" y de "Paris" y si tienen sentido para ti (los vecinos exactos dependen del conjunto de datos y de la configuración). Eso es un espacio vectorial en acción: la geografía del significado. Haz clic en cualquier punto para ver la palabra y sus vecinas. Este experimento vale más que cualquier explicación.
   </div>
 <h2 id="s23">2.3 La similitud coseno: tu nuevo "EQUALS"</h2>
 <p>En SQL, comparas registros con <code>=</code>, <code>&lt;</code>, <code>&gt;</code>. En el espacio vectorial, la comparación principal es la <strong>similitud coseno</strong>: mide el ángulo entre dos vectores. Un ángulo de 0° significa que apuntan en la misma dirección (máxima similitud, valor 1.0). Un ángulo de 90° significa que no tienen relación (valor 0.0).</p>
 <table>
-<thead><tr><th scope="col">Par de textos</th><th scope="col">Similitud coseno típica</th><th scope="col">Interpretación</th></tr></thead>
+<thead><tr><th scope="col">Par de textos</th><th scope="col">all-MiniLM-L6-v2</th><th scope="col">paraphrase-multilingual-MiniLM-L12-v2</th><th scope="col">multilingual-e5-small</th></tr></thead>
 <tbody>
-<tr><td>"el sistema falla bajo carga" / "la plataforma cae con mucho tráfico"</td><td>0.88 – 0.94</td><td>Mismo concepto, distinto vocabulario</td></tr>
-<tr><td>"factura de proveedor" / "invoice from supplier"</td><td>0.85 – 0.92</td><td>Mismo concepto, distinto idioma</td></tr>
-<tr><td>"análisis de rentabilidad" / "margen de contribución"</td><td>0.70 – 0.82</td><td>Conceptos relacionados</td></tr>
-<tr><td>"política de devoluciones" / "protocolo de seguridad"</td><td>0.20 – 0.40</td><td>Conceptos no relacionados</td></tr>
+<tr><td>"el sistema falla bajo carga" / "la plataforma cae con mucho tráfico" (mismo concepto, distinto vocabulario)</td><td>0.44</td><td>0.34</td><td>0.87</td></tr>
+<tr><td>"factura de proveedor" / "invoice from supplier" (mismo concepto, distinto idioma)</td><td>0.07</td><td>0.65</td><td>0.85</td></tr>
+<tr><td>"análisis de rentabilidad" / "margen de contribución" (conceptos relacionados)</td><td>0.42</td><td>0.51</td><td>0.83</td></tr>
+<tr><td>"política de devoluciones" / "protocolo de seguridad" (no relacionados)</td><td>0.33</td><td>0.36</td><td>0.82</td></tr>
+<tr><td>"política de devoluciones" / "receta de paella valenciana" (no relacionados, tema muy distinto)</td><td>0.34</td><td>0.09</td><td>0.82</td></tr>
 </tbody>
 </table>
+<p class="muted" style="font-size:.85rem">Medido por el autor el 09/12/2026 con <code>sentence-transformers</code>: similitud coseno entre embeddings normalizados, una sola ejecución, frases escritas para el ejemplo (no son un benchmark ni valores «típicos» universales). multilingual-e5-small con el prefijo <code>query: </code> en ambos textos. Hay tres lecciones: (1) la escala depende del modelo: con e5 hasta los pares no relacionados dan 0.82 (comprime las puntuaciones en torno a 0.82–1.00), de modo que un umbral fijo no se traslada de un modelo a otro; (2) el mismo concepto con otro vocabulario o en otro idioma puede puntuar bajo (0.07 con all-MiniLM, centrado en inglés); (3) mide con tus datos, como en §2.6.</p>
 <div class="warning">
 <strong>⚠️ Error crítico: similitud semántica ≠ corrección factual</strong>
-    "La empresa ganó 10 millones" y "la empresa perdió 10 millones" tienen embeddings muy cercanos. Comparten casi todo el vocabulario y la estructura. La similitud coseno sería alta (~0.85). Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad. Nunca uses similitud semántica para verificar hechos.
+    "La empresa ganó 10 millones" y "la empresa perdió 10 millones" tienen embeddings muy cercanos. Comparten casi todo el vocabulario y la estructura. La similitud coseno sale alta: entre 0.69 y 0.95 según el modelo en la prueba de arriba (por ejemplo, 0.95 con multilingual-e5-small). Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad. Nunca uses similitud semántica para verificar hechos.
   </div>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(34,197,94,.25);background:var(--card,#fff)">
 <div style="background:rgba(34,197,94,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(34,197,94,.15)">
@@ -10551,6 +10553,7 @@ updateCalculation();
     &lt;div class=&quot;widget-badge&quot;&gt;Capítulo 2 · Fundamentos&lt;/div&gt;
     &lt;h1&gt;🔢 Simulador de Embeddings y Similitud Coseno&lt;/h1&gt;
     &lt;p&gt;Visualiza cómo los embeddings representan el significado en espacios vectoriales y descubre por qué la similitud semántica no siempre implica corrección factual.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Valores ilustrativos inventados, no medidos:&lt;/strong&gt; los vectores de 8 dimensiones de este simulador no proceden de ningún modelo real. Los valores medidos con modelos reales están en la tabla anterior.&lt;/p&gt;
   &lt;/div&gt;
   
   &lt;div class=&quot;widget-body&quot;&gt;
@@ -10670,22 +10673,22 @@ updateCalculation();
       &lt;div class=&quot;preset-grid&quot;&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('gato', 'perro')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;gato ↔ perro&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.85&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
           &lt;div class=&quot;category&quot;&gt;Animales relacionados&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('gato', 'avión')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;gato ↔ avión&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.12&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
           &lt;div class=&quot;category&quot;&gt;Conceptos no relacionados&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('feliz', 'triste')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;feliz ↔ triste&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.68&lt;/div&gt;
-          &lt;div class=&quot;category&quot;&gt;Emociones opuestas (¡alta similitud!)&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
+          &lt;div class=&quot;category&quot;&gt;Emociones opuestas&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;setPair('la empresa ganó 10M', 'la empresa perdió 10M')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;ganó 10M ↔ perdió 10M&lt;/div&gt;
-          &lt;div class=&quot;similarity&quot;&gt;Similitud: 0.91&lt;/div&gt;
+          &lt;div class=&quot;similarity&quot;&gt;Similitud: se calcula al pulsar&lt;/div&gt;
           &lt;div class=&quot;category&quot;&gt;️ Frases opuestas con alta similitud&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -10697,19 +10700,19 @@ updateCalculation();
       &lt;div class=&quot;section-subtitle&quot;&gt;La similitud semántica no es corrección factual. Descubre por qué los embeddings fallan en detectar negaciones y estructura lógica.&lt;/div&gt;
       
       &lt;div class=&quot;info-box warning&quot;&gt;
-        &lt;strong&gt;⚠️ El problema fundamental:&lt;/strong&gt; &quot;La empresa ganó 10 millones&quot; y &quot;La empresa perdió 10 millones&quot; tienen una similitud coseno de ~0.91. Comparten casi todo el vocabulario y la estructura. Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad.
+        &lt;strong&gt;⚠️ El problema fundamental:&lt;/strong&gt; &quot;La empresa ganó 10 millones&quot; y &quot;La empresa perdió 10 millones&quot; tienen, en este simulador, vectores casi idénticos (valores inventados). En modelos reales medidos (tabla de arriba) la similitud va de 0.69 a 0.95 según el modelo. Comparten casi todo el vocabulario y la estructura. Pero son afirmaciones opuestas. Los embeddings capturan similitud de forma, no de verdad.
       &lt;/div&gt;
       
       &lt;div class=&quot;preset-grid&quot;&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;showLimitation('negation')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;Negación&lt;/div&gt;
           &lt;div class=&quot;similarity&quot;&gt;&quot;funciona&quot; vs &quot;no funciona&quot;&lt;/div&gt;
-          &lt;div class=&quot;category&quot;&gt;Similitud: 0.87 — ¡Debería ser baja!&lt;/div&gt;
+          &lt;div class=&quot;category&quot;&gt;¡Debería ser baja!&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;showLimitation('structure')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;Estructura Lógica&lt;/div&gt;
           &lt;div class=&quot;similarity&quot;&gt;&quot;A implica B&quot; vs &quot;B implica A&quot;&lt;/div&gt;
-          &lt;div class=&quot;category&quot;&gt;Similitud: 0.89 — Causalidad opuesta&lt;/div&gt;
+          &lt;div class=&quot;category&quot;&gt;Causalidad opuesta&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;preset-card&quot; onclick=&quot;showLimitation('rare')&quot;&gt;
           &lt;div class=&quot;pair&quot;&gt;Vocabulario Raro&lt;/div&gt;
@@ -10998,7 +11001,7 @@ function showLimitation(type) {
   
   if (type === 'negation') {
     detail.innerHTML = `
-      &lt;strong&gt;🔍 Negación:&lt;/strong&gt; &quot;funciona&quot; y &quot;no funciona&quot; tienen similitud 0.87. 
+      &lt;strong&gt;🔍 Negación:&lt;/strong&gt; &quot;funciona&quot; y &quot;no funciona&quot; tienen vectores casi idénticos en este simulador (valores inventados; con modelos reales: 0.60–0.94 en la prueba del autor, 09/12/2026). 
       La palabra &quot;no&quot; es un modificador de poca fuerza vectorial. Los embeddings no entienden que &quot;no&quot; invierte el significado.
       &lt;br&gt;&lt;br&gt;
       &lt;strong&gt;Consecuencia:&lt;/strong&gt; Un sistema RAG que busca &quot;el sistema funciona&quot; puede recuperar documentos sobre &quot;el sistema no funciona&quot; porque tienen embeddings muy cercanos.
@@ -11007,7 +11010,7 @@ function showLimitation(type) {
     `;
   } else if (type === 'structure') {
     detail.innerHTML = `
-      &lt;strong&gt;🔍 Estructura Lógica:&lt;/strong&gt; &quot;A implica B&quot; y &quot;B implica A&quot; tienen similitud 0.89.
+      &lt;strong&gt;🔍 Estructura Lógica:&lt;/strong&gt; &quot;A implica B&quot; y &quot;B implica A&quot; tienen vectores casi idénticos en este simulador (valores inventados; con modelos reales: 0.96–0.99 en la prueba del autor, 09/12/2026).
       El espacio vectorial no captura la dirección de la relación causal. Ambas frases hablan de A y B, pero la causalidad es opuesta.
       &lt;br&gt;&lt;br&gt;
       &lt;strong&gt;Consecuencia:&lt;/strong&gt; En dominios legales o técnicos donde la dirección de la implicación es crítica, los embeddings pueden recuperar el documento equivocado.
@@ -11067,7 +11070,7 @@ window.addEventListener('resize', () =&gt; {
 </tbody>
 </table>
 <h2 id="s24c" data-nivel="profundidad">2.4c Dimensiones truncables: embeddings Matryoshka</h2>
-<p>La tabla anterior asume una dimensión fija por modelo. Desde 2022 existe una técnica de entrenamiento — <span class="gt">Matryoshka Representation Learning<span class="tt">Kusupati et al., NeurIPS 2022. Entrena el embedding para que sus primeros N valores sean, por sí solos, un vector válido y utilizable — no un fragmento roto — a varias escalas anidadas a la vez.</span></span> (MRL, <a href="https://arxiv.org/abs/2205.13147" target="_blank" rel="noopener">arXiv:2205.13147</a>) — que cambia esa asunción: el vector se entrena para que sus primeros N valores (64, 128, 256…) sean, por sí solos, un embedding válido, no un fragmento roto. Los prefijos anidan como muñecas rusas — de ahí el nombre —, y truncar el vector después del entrenamiento no requiere reentrenar nada.</p>
+<p>La tabla de modelos de <a href="#s24b">§2.4b</a> asume una dimensión fija por modelo. Desde 2022 existe una técnica de entrenamiento — <span class="gt">Matryoshka Representation Learning<span class="tt">Kusupati et al., NeurIPS 2022. Entrena el embedding para que sus primeros N valores sean, por sí solos, un vector válido y utilizable — no un fragmento roto — a varias escalas anidadas a la vez.</span></span> (MRL, <a href="https://arxiv.org/abs/2205.13147" target="_blank" rel="noopener">arXiv:2205.13147</a>) — que cambia esa asunción: el vector se entrena para que sus primeros N valores (64, 128, 256…) sean, por sí solos, un embedding válido, no un fragmento roto. Los prefijos anidan como muñecas rusas — de ahí el nombre —, y truncar el vector después del entrenamiento no requiere reentrenar nada.</p>
 <p>La ganancia es operativa, no cosmética: un índice vectorial con millones de chunks paga su coste de almacenamiento y su velocidad de búsqueda por vecinos cercanos (ANN) en función directa de la dimensión del vector. Pasar de 1024 a 256 dimensiones reduce el almacenamiento a una cuarta parte y acelera la búsqueda, a cambio de una pérdida de recall que el propio objetivo de entrenamiento mantiene pequeña — MRL penaliza a la vez el vector completo y cada uno de sus prefijos truncados, así que ningún prefijo queda sin optimizar.</p>
 <div class="callout">
 <strong>Dónde ya está en producción</strong>
@@ -11090,7 +11093,7 @@ window.addEventListener('resize', () =&gt; {
 </table>
 <div class="callout concept">
 <h4>🧠 El giro que casi todo el mundo cuenta al revés</h4>
-<p>Circula desde 2024 una narrativa con forma de justicia poética: <em>la Web Semántica tenía razón, solo llegó pronto; ahora la IA nos obliga a ser semánticos.</em> Es una historia atractiva y es, en su punto central, <strong>lo contrario de lo que pasó</strong>.</p>
+<p>Según el autor, circula desde 2024 una narrativa con forma de justicia poética: <em>la Web Semántica tenía razón, solo llegó pronto; ahora la IA nos obliga a ser semánticos.</em> Es una historia atractiva y es, en su punto central, <strong>lo contrario de lo que pasó</strong>.</p>
 <p>La Web Semántica pedía que los humanos subieran al formalismo: que expresaran el significado en RDF, en OWL, en tripletas sujeto-predicado-objeto, porque la máquina no podía leer otra cosa. Lo que ocurrió con los LLM es que <strong>la máquina bajó al lenguaje natural</strong>. Hoy un modelo extrae más significado utilizable de un párrafo de documentación en prosa que de una ontología mediocre — y lo hace sin que nadie aprenda lógica descriptiva.</p>
 <p>Esto importa porque la conclusión práctica cambia de signo. Si la lección fuera «formaliza más», el trabajo sería construir ontologías. Si la lección es «la máquina ya lee prosa», el trabajo es <strong>escribir mejor prosa, en el sitio donde el sistema la va a encontrar</strong>. Es mucho más barato, mucho menos frágil, y no exige que nadie aprenda un formalismo nuevo. La ambición de 2001 no se cumplió: se volvió innecesaria en su forma original.</p>
 </div>
@@ -11107,7 +11110,7 @@ window.addEventListener('resize', () =&gt; {
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ Tres costes que el argumento omite</strong>
 <ol>
-<li><strong>El manifiesto también son tokens.</strong> «El problema nunca es la cantidad de texto» es falso a escala. Un campo autodescriptivo repetido en 10.000 filas paga su descripción 10.000 veces. La forma económica de la semántica no es incrustarla en cada registro: es declararla <em>una vez</em>, en el esquema o en la cabecera, y que los registros la referencien. Confundir «los datos deben ser autodescriptivos» con «cada registro debe describirse a sí mismo» es la vía rápida a un payload que multiplica por cinco el coste de inferencia.</li>
+<li><strong>El manifiesto también son tokens.</strong> «El problema nunca es la cantidad de texto» es falso a escala. Un campo autodescriptivo repetido en 10.000 filas paga su descripción 10.000 veces. La forma económica de la semántica no es incrustarla en cada registro: es declararla <em>una vez</em>, en el esquema o en la cabecera, y que los registros la referencien. Confundir «los datos deben ser autodescriptivos» con «cada registro debe describirse a sí mismo» es la vía rápida a un payload que paga la descripción tantas veces como registros haya.</li>
 <li><strong>Duplica la fuente de verdad.</strong> La semántica de <code>status</code> no vive en el campo: vive en la máquina de estados que lo modifica. Un manifiesto que la reproduce crea una segunda copia que puede desincronizarse — y cuando lo haga, el sistema seguirá funcionando y respondiendo mal, que es el modo de fallo más caro de diagnosticar que existe.</li>
 <li><strong>Un manifiesto es una lectura congelada.</strong> Describe el mundo tal como alguien lo entendió el día que lo escribió. Nada en el fichero se actualiza solo. Un manifiesto desactualizado no degrada con elegancia: hace que el sistema alucine con documentación de respaldo, que es peor que alucinar sin ella, porque ahora el error tiene coartada.</li>
 </ol>
@@ -11172,15 +11175,15 @@ window.addEventListener('resize', () =&gt; {
 <tr><td><strong>Publicar o consumir datos enlazados <em>es</em> el requisito</strong></td><td>Entonces no es una opción de implementación entre varias: es la capacidad pedida</td></tr>
 </tbody>
 </table>
-<p>La tercera fila merece énfasis porque es el argumento cuantitativo que suele faltar en las críticas al formalismo. Con dos sistemas, un mapeo directo es más barato que un vocabulario compartido. Con ocho sistemas y tres socios externos, veintiocho mapeos bilaterales cuestan más que una ontología mediana — y hay que decirlo cuando se costea la alternativa simple, porque si no la comparación está trucada.</p>
+<p>La tercera fila merece énfasis porque es el argumento cuantitativo que suele faltar en las críticas al formalismo. Con dos sistemas, un mapeo directo es más barato que un vocabulario compartido. Con ocho sistemas, los mapeos bilaterales posibles son n(n−1)/2 = 28 y cuestan más que una ontología mediana — y hay que decirlo cuando se costea la alternativa simple, porque si no la comparación está trucada.</p>
 <div class="nota" id="s2554-plataformas-2026-11"><strong>🔎 Caso con fecha (2026-11, caduca rápido) · Cuatro «ontologías» de plataforma, y qué formalismo comparten</strong> En noviembre de 2026 coinciden cuatro ofertas que usan la palabra «ontología» para dar contexto a agentes. Ninguna es el formalismo compartido de esta sección: son capas de producto dentro de una plataforma. Estado a 16/11/2026, según la documentación de cada una.
 <ul>
 <li><strong>Databricks Genie Ontology</strong> (<a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener">disponible de forma general desde el 11/11/2026</a>): los agentes aprenden «fragmentos de ontología» a partir de paneles, consultas y cuadernos, y estos heredan los permisos del activo de origen. Las definiciones que deben ser exactas las modelan personas. El gestor que permitirá a los responsables promover lo aprendido a conocimiento autoritativo aún figura como «próximamente en beta».</li>
 <li><strong>Microsoft Fabric IQ</strong> (<a href="https://learn.microsoft.com/en-us/fabric/iq/ontology/overview" target="_blank" rel="noopener">ontología en vista previa</a>): guarda definiciones y su vínculo con los datos; se puede generar con un agente o importar desde RDF/OWL.</li>
 <li><strong>Palantir Foundry</strong> (<a href="https://palantir.com/docs/foundry/ontology/core-concepts/" target="_blank" rel="noopener">conceptos básicos</a>): tipos de objeto, de vínculo y de acción; las acciones son las operaciones controladas que modifican los objetos.</li>
-<li><strong>Neo4j Ontology Graph Specification</strong> (<a href="https://github.com/neo4j/ontology-graph-spec" target="_blank" rel="noopener">repositorio</a>): formato abierto en YAML/JSON con JSON Schema y licencia Apache 2.0. Sin versiones publicadas, y la cardinalidad aún no se aplica en la base de datos.</li>
+<li><strong>Neo4j Ontology Graph Specification</strong> (<a href="https://github.com/neo4j/ontology-graph-spec" target="_blank" rel="noopener">repositorio</a>): formato abierto en YAML/JSON con JSON Schema y licencia Apache 2.0. Su documentación lista versiones del esquema (de la 1.0.0 a la 1.2.0, a 09/12/2026) y SDK; según el README (copia del 23/10/2026, no reconfirmada), la cardinalidad aún no se aplica en la base de datos.</li>
 </ul>
-Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y el formato abierto de Neo4j. En los términos de la tabla de <a href="#s2555">§2.5.5.5</a>, el resto son modelos locales con vocabulario de ontología. Dos cautelas: todo sale de documentación y blogs de los propios proveedores (la cifra de precisión que publica Databricks, 91 %, procede de una prueba construida por el proveedor en un espacio de trabajo simulado), y ninguna fuente habla del coste de mantener la ontología al día. Y un enlace con <a href="#ca-puerta-promocion">§6.13.4</a>: Databricks usa el conocimiento aprendido antes de que nadie lo promueva (el blog no describe una aprobación humana previa), es decir, una puerta de promoción que llega después del uso.</div>
+Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y el formato abierto de Neo4j. En los términos de la tabla de <a href="#s2555">§2.5.5.5</a>, el resto son modelos locales con vocabulario de ontología. Dos cautelas: todo sale de documentación y blogs de los propios proveedores (la cifra de precisión que publica Databricks, 91 %, procede de una prueba construida por el proveedor, con Turing, en un espacio de trabajo simulado), y ninguna fuente habla del coste de mantener la ontología al día. Y un enlace con <a href="#ca-puerta-promocion">§6.13.4</a>: Databricks usa el conocimiento aprendido antes de que nadie lo promueva (el blog no describe una aprobación humana previa), es decir, una puerta de promoción que llega después del uso.</div>
 <h3 id="s2555">2.5.5.5 El criterio, en una tabla</h3>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Formalismo compartido</th><th scope="col">Modelo local (esquema, API, contrato, grafo de propiedades)</th></tr></thead>
@@ -11217,10 +11220,10 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <strong>🧪 Experimento de diagnóstico para tu corpus</strong>
     Antes de elegir un modelo de embedding para un proyecto real, haz este test en 30 minutos:
     <br/><br/>
-    1. Coge 20 pares de preguntas reales de tus usuarios y sus respuestas correctas (documentos fuente).
+    1. Coge al menos 20 pares (mejor 50–100) de preguntas reales de tus usuarios y sus respuestas correctas (documentos fuente).
     <br/>2. Genera embeddings para todas las preguntas y todos los fragmentos de documentos con el modelo candidato.
     <br/>3. Para cada pregunta, comprueba si el fragmento correcto aparece en el Top-5 por similitud coseno.
-    <br/>4. Si el recall@5 es inferior al 70%, el modelo no es adecuado para tu corpus. Prueba otro antes de construir nada más.
+    <br/>4. Si el recall@5 es inferior al 70 % (valor de partida, no un estándar), el modelo probablemente no es adecuado para tu corpus: prueba otro antes de construir nada más. Con solo 20 preguntas el margen de error es de unos ±20 puntos; ver también el aviso del umbral en <a href="#s15">§1.5</a>.
     <br/><br/>
     Este test es más valioso que cualquier benchmarking genérico. Tu corpus es lo que importa.
   </div>
@@ -11228,7 +11231,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 <p>Los embeddings no son solo para texto. Esto es relevante si tu corpus incluye documentos no textuales.</p>
 <ul>
 <li><strong>Imágenes:</strong> Modelos como CLIP (OpenAI) generan embeddings en el mismo espacio para texto e imágenes. Puedes buscar imágenes con una query de texto.</li>
-<li><strong>Código:</strong> Modelos especializados como CodeBERT o los modelos de embedding de GitHub Copilot representan bien la semántica del código. Útil para búsqueda en repositorios.</li>
+<li><strong>Código:</strong> Existen modelos especializados en código (por ejemplo CodeBERT, de 2020) entrenados con código y texto; compruébalos con tu propio repositorio antes de asumir que mejoran a un modelo general. Útil para búsqueda en repositorios.</li>
 <li><strong>Datos tabulares:</strong> Es el caso más difícil. Los modelos de texto no representan bien datos numéricos estructurados. Para tablas, considera enfoques híbridos: convierte las filas a texto descriptivo antes de embeddear, o usa modelos especializados para datos tabulares.</li>
 </ul>
 <hr class="sep"/>

@@ -2,7 +2,7 @@
 <p>Los embeddings no son solo para texto. Esto es relevante si tu corpus incluye documentos no textuales.</p>
 <ul>
 <li><strong>Imágenes:</strong> Modelos como CLIP (OpenAI) generan embeddings en el mismo espacio para texto e imágenes. Puedes buscar imágenes con una query de texto.</li>
-<li><strong>Código:</strong> Modelos especializados como CodeBERT o los modelos de embedding de GitHub Copilot representan bien la semántica del código. Útil para búsqueda en repositorios.</li>
+<li><strong>Código:</strong> Existen modelos especializados en código (por ejemplo CodeBERT, de 2020) entrenados con código y texto; compruébalos con tu propio repositorio antes de asumir que mejoran a un modelo general. Útil para búsqueda en repositorios.</li>
 <li><strong>Datos tabulares:</strong> Es el caso más difícil. Los modelos de texto no representan bien datos numéricos estructurados. Para tablas, considera enfoques híbridos: convierte las filas a texto descriptivo antes de embeddear, o usa modelos especializados para datos tabulares.</li>
 </ul>
 <hr class="sep"/>

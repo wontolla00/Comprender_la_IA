@@ -7,10 +7,10 @@
 <strong>🧪 Experimento de diagnóstico para tu corpus</strong>
     Antes de elegir un modelo de embedding para un proyecto real, haz este test en 30 minutos:
     <br/><br/>
-    1. Coge 20 pares de preguntas reales de tus usuarios y sus respuestas correctas (documentos fuente).
+    1. Coge al menos 20 pares (mejor 50–100) de preguntas reales de tus usuarios y sus respuestas correctas (documentos fuente).
     <br/>2. Genera embeddings para todas las preguntas y todos los fragmentos de documentos con el modelo candidato.
     <br/>3. Para cada pregunta, comprueba si el fragmento correcto aparece en el Top-5 por similitud coseno.
-    <br/>4. Si el recall@5 es inferior al 70%, el modelo no es adecuado para tu corpus. Prueba otro antes de construir nada más.
+    <br/>4. Si el recall@5 es inferior al 70 % (valor de partida, no un estándar), el modelo probablemente no es adecuado para tu corpus: prueba otro antes de construir nada más. Con solo 20 preguntas el margen de error es de unos ±20 puntos; ver también el aviso del umbral en <a href="#s15">§1.5</a>.
     <br/><br/>
     Este test es más valioso que cualquier benchmarking genérico. Tu corpus es lo que importa.
   </div>

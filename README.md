@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v201** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v202** (diciembre 2026)
 
 ---
 
@@ -136,6 +136,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v198** | §1.5: «Probado con Ollama local»; avisos sobre el umbral de distancia y sobre el modelo de embeddings en español |
 | **v199** | §1.5: comentario de chunking corregido y párrafo con pruebas de troceo; §6.x: remisión al aviso de modelo en español |
 | **v200** | §8.5 y §8.9: nota sobre el umbral 0,85 sin calibrar y el modelo de similitud en español |
+| **v202** | Cap. 2: tabla de similitudes medida (3 modelos), simulador rotulado, cifras sin fuente retiradas |
 | **v201** | Cap. 0: subtítulo sin «en 60 minutos» (la duración la calcula el build) |
 | **v181** | Tablas con desplazamiento horizontal propio en pantallas de hasta 768 px (regla de estilo); sin cambios de contenido |
 | **v180** | Corrección visual de la figura de 11 pasos del Cap. 0 (etiquetas que se solapaban); sin cambios de contenido |
