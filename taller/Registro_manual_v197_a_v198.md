@@ -18,3 +18,5 @@
 **Fallos.** Ninguno nuevo en esta versión; el bloque de código recompila tras la edición.
 
 **Pendiente.** Diseño del test de chunking (aplazado). Revisión de las 14 preguntas C2 marcadas en A y 2 en B.
+
+**Aplazado (09/12/2026, decisión del autor).** Extender el aviso del modelo de embeddings a §6.x, §8.5 y §8.9: se decide después del test de chunking. Propuesta: una línea de remisión a §1.5 en §6.x (ejemplo de recuperación con `all-MiniLM-L6-v2`); en §8.5 y §8.9 solo si el ejemplo se ejecuta con textos en español (no leídas todavía). El aviso del umbral no aplica: ninguna de las tres usa el umbral 1,5 (§8.9 solo tiene `umbral_degradacion=0.05`). Las cifras medidas son de recuperación de fragmentos; no generalizar a similitud o clasificación.
