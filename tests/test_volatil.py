@@ -58,6 +58,7 @@ EDITADOS = EDITADOS + ("por qué un LLM predice en lugar de \"saber\"", "las tre
 # v196 (08/12/2026): correcciones del Cap. 1 aprobadas por el autor (texto sustituido o retirado en taller/Registro_manual_v195_a_v196.md)
 EDITADOS = EDITADOS + ("· incl. 1.6b LoRA/RAFT + 1.8 RAFT en profundidad", "Reemplaza el diagrama estático.", "tamaño (256-512 tokens) y overlap (10-15%).", "arXiv 2409.04701. Implementación de referencia", "(Nota de numeración: esta sección puente", "💡 El ratio distractor-oráculo importa", "~80% de ejemplos con distractores", "Puedes describir la arquitectura de un sistema RAG", "1.x Ejercicio práctico")
 EDITADOS = EDITADOS + ('"Gato" y "perro" tienen valores similares', "Mismo concepto, distinto vocabulario", "Mismo concepto, distinto idioma", "La tabla anterior asume una dimensión fija", "Circula desde 2024 una narrativa", "La tercera fila merece énfasis")  # v202
+EDITADOS = EDITADOS + ("Top MTEB multilingüe, open source",)  # v203
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

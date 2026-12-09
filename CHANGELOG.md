@@ -12,6 +12,10 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 - Nuevo `tests/densidad.py` (herramienta de análisis, no una prueba) e informe `manual/informes/densidad-capitulos.md`: frase y párrafo medios, párrafos largos, legibilidad INFLESZ, términos nuevos por 1000 palabras, tramos entre títulos, tablas/código/figuras/interactivos y un índice compuesto, por capítulo. Resultado principal: el salto entre el Módulo 1 y el Cap. 5 es de volumen (de ~3.300–10.300 a 20.900 palabras) más que de dificultad de frase. Indicadores de proxy; sin lectores ni medición de comprensión. El texto del manual no cambia.
 
+## v203 — Cap. 2: corrección de la fila Neo4j y de Palantir, y §2.4b sin «Top MTEB» (09/12/2026)
+
+- **Qué es.** Revisión de lo que la v202 dejó sin verificar. Se retira «versiones 1.0.0 a 1.2.0» (no reconfirmable: el blog de Neo4j cita los esquemas 1.0.0 y 1.1.0), se sustituye «operaciones controladas» de Palantir por la definición de su documentación y se quita «Top MTEB multilingüe» de §2.4b (sin fuente). Detalle en `taller/Registro_manual_v202_a_v203.md`.
+
 ## v202 — Cap. 2: tabla de similitudes medida, simulador rotulado y cifras sin fuente retiradas (09/12/2026)
 
 - **Qué es.** Revisión del Cap. 2 aplicada en bloque (aprobada por el autor, 09/12/2026; propuestas A1–A7 y menores D de `taller/Informe_revision_cap2.md`). La tabla de «similitud coseno típica» de §2.3 (sin fuente) se sustituye por una tabla medida con tres modelos (09/12/2026, una ejecución, frases de ejemplo), el simulador avisa de que sus vectores son inventados y se quitan sus etiquetas fijas, el objetivo «Transformar» ya no promete un troceado que se enseña en §1.4, y se retiran o rotulan «multiplica por cinco», «tres socios externos», «sin versiones publicadas» (Neo4j), los vecinos del Projector y la afirmación sobre Copilot. Detalle en `taller/Registro_manual_v201_a_v202.md`.
