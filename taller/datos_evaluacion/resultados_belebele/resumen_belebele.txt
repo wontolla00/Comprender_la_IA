@@ -1,0 +1,142 @@
+# Belebele · 900 preguntas · 488 pasajes · idiomas en/es/fr · real
+Entorno: {"python": "3.13.14", "numpy": "2.4.6", "so": "Windows-11-10.0.26300-SP0", "torch": "2.13.0+cu130", "sentence_transformers": "3.4.1", "cuda": true, "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"}
+modelo all-MiniLM-L6-v2: cargado (8 s; max_seq_length 256; truncados % {'en': 0.20491803278688525, 'es': 10.040983606557377, 'fr': 6.557377049180328})
+modelo paraphrase-multilingual-MiniLM-L12-v2: cargado (9 s; max_seq_length 128; truncados % {'en': 31.557377049180328, 'es': 50.409836065573764, 'fr': 59.83606557377049})
+modelo multilingual-e5-small: cargado (10 s; max_seq_length 512; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo multilingual-e5-base: cargado (29 s; max_seq_length 512; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo multilingual-e5-large: cargado (66 s; max_seq_length 512; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo bge-m3: cargado (73 s; max_seq_length 8192; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo gte-multilingual-base: FALLO ValueError: The checkpoint you are trying to load has model type `gte` but Transformers does not recognize this architecture. This could be because of an issue with the che
+modelo jina-embeddings-v3: FALLO FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\wonto\\.cache\\huggingface\\modules\\transformers_modules\\jinaai\\xlm_hyphen_roberta_hyphen_flash_hyphen_imple
+modelo nomic-embed-text-v1.5: FALLO ImportError: This modeling file requires the following packages that were not found in your environment: einops. Run `pip install einops`
+modelo snowflake-arctic-embed-l-v2.0: cargado (76 s; max_seq_length 8192; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo Qwen3-Embedding-0.6B: cargado (593 s; max_seq_length 32768; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo embeddinggemma-300m: FALLO OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/embeddinggemma-300m.
+401 Client Error. (Request ID: Root=
+reordenador BAAI/bge-reranker-v2-m3 sobre multilingual-e5-base|denso (top-20, solo misma lengua)
+
+## Parte A · Recuperación (IC95 % por bootstrap por bloques; primaria MRR@10)
+config | MRR@10 en→en [IC] | es→es [IC] | fr→fr [IC] | media misma lengua R@1 | R@10 | MRR@10 media idiomas cruzados (6 pares)
+multilingual-e5-base|denso+reordenador | 0.975 [0.965–0.984] | 0.963 [0.951–0.974] | 0.968 [0.957–0.978] | R@1 0.954 | R@10 0.990 | cruzados —
+multilingual-e5-large|denso | 0.956 [0.944–0.968] | 0.945 [0.931–0.958] | 0.944 [0.931–0.957] | R@1 0.922 | R@10 0.988 | cruzados 0.928
+multilingual-e5-base|denso | 0.947 [0.933–0.960] | 0.929 [0.913–0.944] | 0.928 [0.911–0.943] | R@1 0.904 | R@10 0.986 | cruzados 0.890
+bge-m3|denso | 0.944 [0.930–0.957] | 0.926 [0.909–0.942] | 0.930 [0.914–0.945] | R@1 0.901 | R@10 0.985 | cruzados 0.905
+Qwen3-Embedding-0.6B|denso | 0.949 [0.935–0.963] | 0.920 [0.904–0.936] | 0.923 [0.906–0.939] | R@1 0.903 | R@10 0.980 | cruzados 0.913
+snowflake-arctic-embed-l-v2.0|denso | 0.933 [0.917–0.948] | 0.921 [0.902–0.937] | 0.935 [0.918–0.951] | R@1 0.900 | R@10 0.979 | cruzados 0.908
+multilingual-e5-large|híbrido | 0.937 [0.921–0.952] | 0.900 [0.880–0.919] | 0.919 [0.902–0.937] | R@1 0.887 | R@10 0.965 | cruzados 0.480
+multilingual-e5-small|denso | 0.937 [0.921–0.951] | 0.913 [0.894–0.931] | 0.902 [0.882–0.921] | R@1 0.887 | R@10 0.976 | cruzados 0.859
+bge-m3|híbrido | 0.935 [0.918–0.951] | 0.896 [0.875–0.915] | 0.918 [0.899–0.935] | R@1 0.885 | R@10 0.963 | cruzados 0.476
+snowflake-arctic-embed-l-v2.0|híbrido | 0.931 [0.914–0.947] | 0.893 [0.873–0.913] | 0.917 [0.898–0.935] | R@1 0.882 | R@10 0.963 | cruzados 0.479
+multilingual-e5-base|híbrido | 0.934 [0.918–0.950] | 0.892 [0.871–0.912] | 0.915 [0.897–0.933] | R@1 0.879 | R@10 0.964 | cruzados 0.477
+Qwen3-Embedding-0.6B|híbrido | 0.938 [0.922–0.953] | 0.890 [0.869–0.910] | 0.912 [0.894–0.930] | R@1 0.880 | R@10 0.963 | cruzados 0.476
+multilingual-e5-small|híbrido | 0.932 [0.914–0.948] | 0.891 [0.871–0.912] | 0.908 [0.890–0.927] | R@1 0.876 | R@10 0.963 | cruzados 0.470
+paraphrase-multilingual-MiniLM-L12-v2|híbrido | 0.901 [0.881–0.920] | 0.840 [0.816–0.862] | 0.867 [0.845–0.888] | R@1 0.818 | R@10 0.954 | cruzados 0.459
+BM25 | 0.866 [0.843–0.889] | 0.800 [0.774–0.826] | 0.839 [0.815–0.864] | R@1 0.788 | R@10 0.923 | cruzados 0.291
+all-MiniLM-L6-v2|híbrido | 0.928 [0.910–0.944] | 0.693 [0.662–0.725] | 0.774 [0.745–0.802] | R@1 0.746 | R@10 0.900 | cruzados 0.373
+paraphrase-multilingual-MiniLM-L12-v2|denso | 0.832 [0.807–0.857] | 0.771 [0.742–0.798] | 0.789 [0.762–0.814] | R@1 0.737 | R@10 0.913 | cruzados 0.769
+all-MiniLM-L6-v2|denso | 0.896 [0.876–0.915] | 0.526 [0.493–0.559] | 0.630 [0.595–0.664] | R@1 0.627 | R@10 0.803 | cruzados 0.428
+
+## Contrastes pareados en MRR@10 contra la línea base (all-MiniLM-L6-v2|denso); p por bootstrap pareado por bloques, ajustado con Holm por combinación de idiomas
+en→en | BM25 − base = -0.031 [IC -0.053, -0.009] · p 0.008 · p(Holm) 0.017  ← significativo
+en→en | Qwen3-Embedding-0.6B|denso − base = +0.053 [IC +0.040, +0.068] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | Qwen3-Embedding-0.6B|híbrido − base = +0.042 [IC +0.025, +0.059] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | all-MiniLM-L6-v2|híbrido − base = +0.031 [IC +0.015, +0.048] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | bge-m3|denso − base = +0.048 [IC +0.032, +0.063] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | bge-m3|híbrido − base = +0.039 [IC +0.021, +0.057] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-base|denso − base = +0.051 [IC +0.037, +0.065] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-base|denso+reordenador − base = +0.079 [IC +0.061, +0.097] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-base|híbrido − base = +0.038 [IC +0.020, +0.055] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-large|denso − base = +0.060 [IC +0.044, +0.077] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-large|híbrido − base = +0.040 [IC +0.022, +0.059] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-small|denso − base = +0.040 [IC +0.027, +0.054] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | multilingual-e5-small|híbrido − base = +0.035 [IC +0.018, +0.053] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | paraphrase-multilingual-MiniLM-L12-v2|denso − base = -0.064 [IC -0.082, -0.046] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.005 [IC -0.012, +0.022] · p 0.592 · p(Holm) 0.592
+en→en | snowflake-arctic-embed-l-v2.0|denso − base = +0.037 [IC +0.023, +0.051] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.034 [IC +0.016, +0.052] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | BM25 − base = +0.273 [IC +0.238, +0.308] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | Qwen3-Embedding-0.6B|denso − base = +0.394 [IC +0.362, +0.427] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | Qwen3-Embedding-0.6B|híbrido − base = +0.363 [IC +0.330, +0.398] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | all-MiniLM-L6-v2|híbrido − base = +0.167 [IC +0.146, +0.188] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | bge-m3|denso − base = +0.400 [IC +0.368, +0.433] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | bge-m3|híbrido − base = +0.369 [IC +0.335, +0.404] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-base|denso − base = +0.403 [IC +0.368, +0.436] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-base|denso+reordenador − base = +0.437 [IC +0.403, +0.469] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-base|híbrido − base = +0.366 [IC +0.330, +0.400] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-large|denso − base = +0.419 [IC +0.386, +0.453] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-large|híbrido − base = +0.373 [IC +0.339, +0.408] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-small|denso − base = +0.386 [IC +0.354, +0.419] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | multilingual-e5-small|híbrido − base = +0.365 [IC +0.331, +0.400] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | paraphrase-multilingual-MiniLM-L12-v2|denso − base = +0.244 [IC +0.211, +0.276] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.314 [IC +0.280, +0.347] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | snowflake-arctic-embed-l-v2.0|denso − base = +0.394 [IC +0.362, +0.426] · p 0.001 · p(Holm) 0.017  ← significativo
+es→es | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.367 [IC +0.333, +0.401] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | BM25 − base = +0.210 [IC +0.176, +0.245] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | Qwen3-Embedding-0.6B|denso − base = +0.293 [IC +0.262, +0.325] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | Qwen3-Embedding-0.6B|híbrido − base = +0.283 [IC +0.251, +0.315] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | all-MiniLM-L6-v2|híbrido − base = +0.145 [IC +0.123, +0.166] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | bge-m3|denso − base = +0.300 [IC +0.268, +0.333] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | bge-m3|híbrido − base = +0.288 [IC +0.256, +0.322] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-base|denso − base = +0.298 [IC +0.267, +0.330] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-base|denso+reordenador − base = +0.338 [IC +0.306, +0.371] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-base|híbrido − base = +0.285 [IC +0.253, +0.318] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-large|denso − base = +0.315 [IC +0.283, +0.346] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-large|híbrido − base = +0.290 [IC +0.258, +0.322] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-small|denso − base = +0.273 [IC +0.242, +0.304] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | multilingual-e5-small|híbrido − base = +0.279 [IC +0.247, +0.311] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | paraphrase-multilingual-MiniLM-L12-v2|denso − base = +0.159 [IC +0.124, +0.192] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.237 [IC +0.204, +0.270] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | snowflake-arctic-embed-l-v2.0|denso − base = +0.305 [IC +0.274, +0.338] · p 0.001 · p(Holm) 0.017  ← significativo
+fr→fr | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.288 [IC +0.256, +0.321] · p 0.001 · p(Holm) 0.017  ← significativo
+
+## La mejor configuración (por MRR@10 en la combinación) contra todas las demás, Holm
+en→en | mejor: multilingual-e5-base|denso+reordenador (MRR@10 0.975) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+en→es | mejor: multilingual-e5-large|denso (MRR@10 0.942) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+en→fr | mejor: multilingual-e5-large|denso (MRR@10 0.942) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+es→en | mejor: multilingual-e5-large|denso (MRR@10 0.913) · no distinguibles de ella (Holm ≥ 0,05): Qwen3-Embedding-0.6B|denso, bge-m3|denso, snowflake-arctic-embed-l-v2.0|denso
+es→es | mejor: multilingual-e5-base|denso+reordenador (MRR@10 0.963) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+es→fr | mejor: multilingual-e5-large|denso (MRR@10 0.921) · no distinguibles de ella (Holm ≥ 0,05): Qwen3-Embedding-0.6B|denso, snowflake-arctic-embed-l-v2.0|denso
+fr→en | mejor: multilingual-e5-large|denso (MRR@10 0.921) · no distinguibles de ella (Holm ≥ 0,05): Qwen3-Embedding-0.6B|denso, bge-m3|denso, snowflake-arctic-embed-l-v2.0|denso
+fr→es | mejor: multilingual-e5-large|denso (MRR@10 0.928) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+fr→fr | mejor: multilingual-e5-base|denso+reordenador (MRR@10 0.968) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+
+## Parte B · Preguntas sin respuesta (20 % de pasajes retirados; umbral en desarrollo, evaluación en prueba; 5 semillas)
+config | par | exactitud equilibrada (media ± sd entre semillas) | AUC (media ± sd) | TNR: % de sin-respuesta rechazadas
+BM25 | en→en | 0.792 ± 0.010 | 0.866 ± 0.019 | 87 %
+BM25 | es→es | 0.778 ± 0.010 | 0.844 ± 0.011 | 90 %
+BM25 | fr→fr | 0.783 ± 0.022 | 0.852 ± 0.017 | 92 %
+Qwen3-Embedding-0.6B|denso | en→en | 0.876 ± 0.033 | 0.944 ± 0.017 | 91 %
+Qwen3-Embedding-0.6B|denso | es→es | 0.846 ± 0.027 | 0.914 ± 0.024 | 86 %
+Qwen3-Embedding-0.6B|denso | fr→fr | 0.853 ± 0.024 | 0.924 ± 0.021 | 87 %
+all-MiniLM-L6-v2|denso | en→en | 0.834 ± 0.030 | 0.894 ± 0.033 | 88 %
+all-MiniLM-L6-v2|denso | es→es | 0.629 ± 0.024 | 0.711 ± 0.021 | 60 %
+all-MiniLM-L6-v2|denso | fr→fr | 0.671 ± 0.021 | 0.746 ± 0.025 | 78 %
+bge-m3|denso | en→en | 0.843 ± 0.020 | 0.917 ± 0.012 | 87 %
+bge-m3|denso | es→es | 0.825 ± 0.030 | 0.899 ± 0.018 | 85 %
+bge-m3|denso | fr→fr | 0.839 ± 0.019 | 0.913 ± 0.009 | 85 %
+multilingual-e5-base|denso | en→en | 0.864 ± 0.027 | 0.945 ± 0.015 | 86 %
+multilingual-e5-base|denso | es→es | 0.842 ± 0.017 | 0.921 ± 0.019 | 85 %
+multilingual-e5-base|denso | fr→fr | 0.838 ± 0.026 | 0.926 ± 0.016 | 84 %
+multilingual-e5-large|denso | en→en | 0.881 ± 0.023 | 0.955 ± 0.015 | 87 %
+multilingual-e5-large|denso | es→es | 0.878 ± 0.026 | 0.942 ± 0.020 | 90 %
+multilingual-e5-large|denso | fr→fr | 0.857 ± 0.033 | 0.943 ± 0.014 | 84 %
+multilingual-e5-small|denso | en→en | 0.858 ± 0.024 | 0.935 ± 0.014 | 87 %
+multilingual-e5-small|denso | es→es | 0.843 ± 0.022 | 0.915 ± 0.020 | 84 %
+multilingual-e5-small|denso | fr→fr | 0.832 ± 0.020 | 0.910 ± 0.021 | 86 %
+paraphrase-multilingual-MiniLM-L12-v2|denso | en→en | 0.767 ± 0.019 | 0.844 ± 0.019 | 83 %
+paraphrase-multilingual-MiniLM-L12-v2|denso | es→es | 0.725 ± 0.020 | 0.787 ± 0.034 | 80 %
+paraphrase-multilingual-MiniLM-L12-v2|denso | fr→fr | 0.724 ± 0.021 | 0.799 ± 0.027 | 85 %
+snowflake-arctic-embed-l-v2.0|denso | en→en | 0.865 ± 0.036 | 0.934 ± 0.019 | 91 %
+snowflake-arctic-embed-l-v2.0|denso | es→es | 0.854 ± 0.029 | 0.917 ± 0.023 | 92 %
+snowflake-arctic-embed-l-v2.0|denso | fr→fr | 0.866 ± 0.034 | 0.932 ± 0.020 | 88 %
+
+## Fallos de carga (también son resultado)
+- gte-multilingual-base: ValueError: The checkpoint you are trying to load has model type `gte` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Tran
+- jina-embeddings-v3: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\wonto\\.cache\\huggingface\\modules\\transformers_modules\\jinaai\\xlm_hyphen_roberta_hyphen_flash_hyphen_implementation\\bd55a5ec8e6c0fb1d6c26efb4b6a4
+- nomic-embed-text-v1.5: ImportError: This modeling file requires the following packages that were not found in your environment: einops. Run `pip install einops`
+- embeddinggemma-300m: OSError: You are trying to access a gated repo.
+Make sure to have access to it at https://huggingface.co/google/embeddinggemma-300m.
+401 Client Error. (Request ID: Root=1-6b1a7b2c-02ed37963019b4b078a4ba89;78ba
+
+Límites: ver la cabecera del script. Todas las métricas y contrastes completos están en los CSV de esta carpeta.

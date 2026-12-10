@@ -277,3 +277,61 @@ Mismo corpus en los tres idiomas: 23 documentos (en 78 trozos, es 93, fr 93); 20
 | FR | media 0,74; 0 % | media 1,13; **0 %** | media 0,87; 0 % |
 
 **Lectura.** El contraste entre idiomas persiste con el mismo corpus: la diferencia no se debe al tamaño del corpus. Sigue sin explicarse por qué MiniLM aleja las ajenas en inglés y no en español ni francés. **Límites:** un banco, un modelo; distancia al trozo más cercano.
+
+## Recuperación multilingüe sobre Belebele (autor, 10/12/2026 ~12:00; `datos_evaluacion/test_belebele.py --modelos todos --reranker`; salida íntegra y CSV en `datos_evaluacion/resultados_belebele/`)
+
+**Datos y diseño.** Belebele (CC-BY-SA 4.0): 900 preguntas escritas por humanos y 488 pasajes (~80–95 palabras), alineados en inglés, español y francés. Unidad de recuperación = pasaje completo (sin chunking). 9 combinaciones idioma de pregunta → idioma del corpus. Métrica primaria fijada antes de ver resultados: MRR@10. Intervalos de confianza al 95 % por bootstrap por bloques (bloque = pasaje, 2000 remuestreos); contrastes pareados contra all-MiniLM-L6-v2 con Holm por combinación de idiomas. Parte B: se retira el 20 % de los pasajes (sus preguntas = «sin respuesta»), umbral fijado en la mitad de los pasajes y evaluado en la otra, 5 semillas. Entorno: Python 3.13.14, sentence-transformers 3.4.1, torch 2.13.0+cu130, RTX 5050 Laptop; ejecución en Windows 11.
+
+**Parte A · MRR@10 en la misma lengua [IC 95 %]** (R@1 medio de las tres lenguas entre corchetes cuando se cita).
+
+| Configuración | en→en | es→es | fr→fr | R@1 medio | MRR@10 medio, idiomas cruzados |
+|---|---|---|---|---|---|
+| e5-base + reordenador bge-reranker-v2-m3 (top-20, solo misma lengua) | 0,975 [0,965–0,984] | 0,963 [0,951–0,974] | 0,968 [0,957–0,978] | 0,954 | no probado |
+| multilingual-e5-large, denso | 0,956 [0,944–0,968] | 0,945 [0,931–0,958] | 0,944 [0,931–0,957] | 0,922 | 0,928 |
+| multilingual-e5-base, denso | 0,947 | 0,929 | 0,928 | 0,904 | 0,890 |
+| bge-m3, denso | 0,944 | 0,926 | 0,930 | 0,901 | 0,905 |
+| Qwen3-Embedding-0.6B, denso | 0,949 | 0,920 | 0,923 | 0,903 | 0,913 |
+| snowflake-arctic-embed-l-v2.0, denso | 0,933 | 0,921 | 0,935 | 0,900 | 0,908 |
+| multilingual-e5-small, denso | 0,937 | 0,913 | 0,902 | 0,887 | 0,859 |
+| BM25 (control léxico) | 0,866 | 0,800 | 0,839 | 0,788 | 0,291 |
+| paraphrase-multilingual-MiniLM-L12-v2, denso | 0,832 | 0,771 | 0,789 | 0,737 | 0,769 |
+| **all-MiniLM-L6-v2, denso (el modelo del manual)** | **0,896 [0,876–0,915]** | **0,526 [0,493–0,559]** | **0,630 [0,595–0,664]** | 0,627 | 0,428 |
+
+Híbrido (denso + BM25 por fusión de rangos): los de los modelos fuertes quedan por debajo de su denso (p. ej. e5-large en→en 0,937 frente a 0,956; es→es 0,900 frente a 0,945; cruzados ≈ 0,48, porque BM25 no tiene señal entre idiomas distintos). Solo ayuda a los modelos débiles: all-MiniLM-L6-v2 es→es 0,526 → 0,693 y fr→fr 0,630 → 0,774; paraphrase-multilingual 0,771 → 0,840 en español.
+
+**Contrastes contra la línea base (MRR@10, Holm).** Todos los modelos multilingües superan a all-MiniLM-L6-v2 en español y francés, con diferencias de +0,16 a +0,44 y p(Holm) = 0,017 (con 2000 remuestreos el p mínimo alcanzable es ≈ 0,001, así que esa cifra es el suelo de la prueba, no un valor exacto). En inglés, all-MiniLM-L6-v2 queda por debajo de casi todos (diferencias +0,03 a +0,08), y no se distingue de paraphrase-multilingual + BM25 (+0,005, p 0,59); paraphrase-multilingual denso y BM25 solo quedan por debajo (−0,064 y −0,031). La mejor configuración por combinación es el reordenador sobre e5-base en las tres misma-lengua (significativamente por encima de todas las demás) y multilingual-e5-large denso en seis de las seis combinaciones entre idiomas; en es→en, es→fr y fr→en no se distingue de Qwen3, bge-m3 y arctic (Holm ≥ 0,05).
+
+**Parte B · preguntas sin respuesta (misma lengua; exactitud equilibrada media ± sd entre 5 semillas; AUC).**
+
+| Modelo | en→en | es→es | fr→fr |
+|---|---|---|---|
+| multilingual-e5-large | 0,881 ± 0,023; AUC 0,955 | 0,878 ± 0,026; 0,942 | 0,857 ± 0,033; 0,943 |
+| Qwen3-Embedding-0.6B | 0,876; 0,944 | 0,846; 0,914 | 0,853; 0,924 |
+| snowflake-arctic-embed-l-v2.0 | 0,865; 0,934 | 0,854; 0,917 | 0,866; 0,932 |
+| bge-m3 | 0,843; 0,917 | 0,825; 0,899 | 0,839; 0,913 |
+| BM25 | 0,792; 0,866 | 0,778; 0,844 | 0,783; 0,852 |
+| paraphrase-multilingual-MiniLM-L12-v2 | 0,767; 0,844 | 0,725; 0,787 | 0,724; 0,799 |
+| **all-MiniLM-L6-v2** | **0,834 ± 0,030; 0,894** | **0,629 ± 0,024; 0,711** | **0,671 ± 0,021; 0,746** |
+
+(e5-base y e5-small: 0,83–0,86 en las tres lenguas; tabla completa en `resultados_belebele/sin_respuesta_por_semilla.csv`.)
+
+**Truncado (max_seq_length; % de pasajes por encima del límite, en/es/fr).** all-MiniLM-L6-v2 256 tokens: 0,2 / 10,0 / 6,6 %. paraphrase-multilingual-MiniLM-L12-v2 128 tokens: 31,6 / 50,4 / 59,8 %. e5 (512), bge-m3 (8192), arctic (8192) y Qwen3 (32768): 0 %.
+
+**Lectura.**
+1. **La conclusión de las pruebas sintéticas se reproduce con datos reales y humanos:** all-MiniLM-L6-v2 funciona en inglés (MRR@10 0,896) y se desploma en español (0,526) y francés (0,630); los modelos multilingües no. Con preguntas de lector y no de generador LLM, la caída es de unos 0,3–0,4 puntos de MRR y el intervalo de confianza no se solapa con el de ningún modelo multilingüe.
+2. **Entre los modelos multilingües buenos las diferencias son pequeñas** (MRR@10 misma lengua 0,92–0,96). multilingual-e5-large es el mejor denso; bge-m3, Qwen3-Embedding-0.6B y arctic no se distinguen entre sí en varias combinaciones entre idiomas. Resultado malo anotado: elegir entre ellos con este banco no es concluyente.
+3. **El reordenador es lo único que sube claramente el techo:** e5-base pasa de 0,929 a 0,963 en español (+0,034) y supera a e5-large denso en las tres lenguas. Solo se probó en misma lengua y sobre un solo modelo base.
+4. **La recuperación híbrida con BM25 no ayudó** a los modelos multilingües fuertes en este banco (empeora respecto al denso) y solo compensa a los débiles. Es un resultado malo para la receta habitual «híbrido por defecto»; depende de la fusión (RRF con k = 60, pesos iguales) y de que BM25 no lematiza.
+5. **Preguntas sin respuesta:** con modelos multilingües el umbral aprendido en desarrollo separa bien (AUC 0,91–0,96), pero con all-MiniLM-L6-v2 en español y francés la separación es débil (AUC 0,71 y 0,75), peor que BM25 (0,84–0,85). Aquí las preguntas sin respuesta tratan de otros temas (otros pasajes), no de temas cercanos, así que es el caso fácil; las cercanas (C2) de los bancos sintéticos eran bastante más difíciles.
+6. **Truncado:** paraphrase-multilingual trunca entre el 32 y el 60 % de los pasajes y aun así supera a all-MiniLM-L6-v2 en español y francés. No es una prueba controlada del efecto del truncado.
+
+**Fallos de carga (resultado).** gte-multilingual-base: `ValueError: ... model type gte but Transformers does not recognize this architecture` (versión de transformers o del código remoto; no investigado). jina-embeddings-v3: `FileNotFoundError` en la caché de módulos de Hugging Face en Windows (ruta muy larga; causa no comprobada). nomic-embed-text-v1.5: `ImportError` por falta de `einops`. embeddinggemma-300m: repositorio de acceso restringido (401). Cuatro de doce modelos no se evaluaron.
+
+**Límites.**
+- Pasajes cortos de Wikipedia, Wikinews y Wikibooks; no se prueba chunking ni documentos corporativos.
+- Algunas preguntas dicen «según el pasaje…» y no son autosuficientes.
+- **Posible contaminación: no verificada.** Belebele (2023) y los pasajes de FLORES son públicos; no se ha comprobado si algún modelo los vio durante el entrenamiento, y los resultados cercanos a 1,0 en MRR podrían estar inflados.
+- Con 488 pasajes, el techo de MRR es bajo; con un corpus de miles de documentos, los números serían peores.
+- Un solo reordenador y un solo modelo base para el reordenador; BM25 sin lematizar; híbrido con una sola configuración.
+- p mínimo alcanzable ≈ 0,001 (2000 remuestreos); no se aumentó B.
+- Parte B: las preguntas sin respuesta son de otros temas (no cercanas); umbral por modelo, idioma y semilla.
