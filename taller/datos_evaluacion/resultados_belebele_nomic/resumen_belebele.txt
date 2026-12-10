@@ -1,0 +1,45 @@
+# Belebele · 900 preguntas · 488 pasajes · idiomas en/es/fr · real
+Entorno: {"python": "3.13.14", "numpy": "2.4.6", "so": "Windows-11-10.0.26300-SP0", "torch": "2.13.0+cu130", "sentence_transformers": "3.4.1", "cuda": true, "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"}
+modelo nomic-embed-text-v1.5: cargado (36 s; max_seq_length 8192; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
+modelo gte-multilingual-base: FALLO ValueError: The checkpoint you are trying to load has model type `gte` but Transformers does not recognize this architecture. This could be because of an issue with the che
+modelo jina-embeddings-v3: FALLO FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\wonto\\.cache\\huggingface\\modules\\transformers_modules\\jinaai\\xlm_hyphen_roberta_hyphen_flash_hyphen_imple
+
+## Parte A · Recuperación (IC95 % por bootstrap por bloques; primaria MRR@10)
+config | MRR@10 en→en [IC] | es→es [IC] | fr→fr [IC] | media misma lengua R@1 | R@10 | MRR@10 media idiomas cruzados (6 pares)
+nomic-embed-text-v1.5|híbrido | 0.922 [0.904–0.939] | 0.816 [0.791–0.841] | 0.847 [0.823–0.871] | R@1 0.811 | R@10 0.943 | cruzados 0.412
+BM25 | 0.866 [0.843–0.889] | 0.800 [0.774–0.826] | 0.839 [0.815–0.864] | R@1 0.788 | R@10 0.923 | cruzados 0.291
+nomic-embed-text-v1.5|denso | 0.908 [0.888–0.927] | 0.744 [0.714–0.773] | 0.766 [0.738–0.794] | R@1 0.756 | R@10 0.897 | cruzados 0.552
+
+## Contrastes pareados en MRR@10 contra la línea base (nomic-embed-text-v1.5|denso); p por bootstrap pareado por bloques, ajustado con Holm por combinación de idiomas
+en→en | BM25 − base = -0.043 [IC -0.066, -0.019] · p 0.001 · p(Holm) 0.002  ← significativo
+en→en | nomic-embed-text-v1.5|híbrido − base = +0.014 [IC -0.002, +0.030] · p 0.098 · p(Holm) 0.098
+es→es | BM25 − base = +0.056 [IC +0.027, +0.085] · p 0.001 · p(Holm) 0.002  ← significativo
+es→es | nomic-embed-text-v1.5|híbrido − base = +0.073 [IC +0.054, +0.092] · p 0.001 · p(Holm) 0.002  ← significativo
+fr→fr | BM25 − base = +0.073 [IC +0.045, +0.103] · p 0.001 · p(Holm) 0.002  ← significativo
+fr→fr | nomic-embed-text-v1.5|híbrido − base = +0.081 [IC +0.063, +0.101] · p 0.001 · p(Holm) 0.002  ← significativo
+
+## La mejor configuración (por MRR@10 en la combinación) contra todas las demás, Holm
+en→en | mejor: nomic-embed-text-v1.5|híbrido (MRR@10 0.922) · no distinguibles de ella (Holm ≥ 0,05): nomic-embed-text-v1.5|denso
+en→es | mejor: nomic-embed-text-v1.5|denso (MRR@10 0.639) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+en→fr | mejor: nomic-embed-text-v1.5|denso (MRR@10 0.706) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+es→en | mejor: nomic-embed-text-v1.5|denso (MRR@10 0.428) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+es→es | mejor: nomic-embed-text-v1.5|híbrido (MRR@10 0.816) · no distinguibles de ella (Holm ≥ 0,05): BM25
+es→fr | mejor: nomic-embed-text-v1.5|denso (MRR@10 0.507) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+fr→en | mejor: nomic-embed-text-v1.5|denso (MRR@10 0.504) · no distinguibles de ella (Holm ≥ 0,05): nomic-embed-text-v1.5|híbrido
+fr→es | mejor: nomic-embed-text-v1.5|denso (MRR@10 0.531) · no distinguibles de ella (Holm ≥ 0,05): ninguna
+fr→fr | mejor: nomic-embed-text-v1.5|híbrido (MRR@10 0.847) · no distinguibles de ella (Holm ≥ 0,05): BM25
+
+## Parte B · Preguntas sin respuesta (20 % de pasajes retirados; umbral en desarrollo, evaluación en prueba; 5 semillas)
+config | par | exactitud equilibrada (media ± sd entre semillas) | AUC (media ± sd) | TNR: % de sin-respuesta rechazadas
+BM25 | en→en | 0.792 ± 0.010 | 0.866 ± 0.019 | 87 %
+BM25 | es→es | 0.778 ± 0.010 | 0.844 ± 0.011 | 90 %
+BM25 | fr→fr | 0.783 ± 0.022 | 0.852 ± 0.017 | 92 %
+nomic-embed-text-v1.5|denso | en→en | 0.830 ± 0.028 | 0.905 ± 0.022 | 86 %
+nomic-embed-text-v1.5|denso | es→es | 0.723 ± 0.022 | 0.793 ± 0.024 | 76 %
+nomic-embed-text-v1.5|denso | fr→fr | 0.750 ± 0.042 | 0.810 ± 0.032 | 87 %
+
+## Fallos de carga (también son resultado)
+- gte-multilingual-base: ValueError: The checkpoint you are trying to load has model type `gte` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Tran
+- jina-embeddings-v3: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\wonto\\.cache\\huggingface\\modules\\transformers_modules\\jinaai\\xlm_hyphen_roberta_hyphen_flash_hyphen_implementation\\bd55a5ec8e6c0fb1d6c26efb4b6a4
+
+Límites: ver la cabecera del script. Todas las métricas y contrastes completos están en los CSV de esta carpeta.

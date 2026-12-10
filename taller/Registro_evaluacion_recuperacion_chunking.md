@@ -335,3 +335,18 @@ Híbrido (denso + BM25 por fusión de rangos): los de los modelos fuertes quedan
 - Un solo reordenador y un solo modelo base para el reordenador; BM25 sin lematizar; híbrido con una sola configuración.
 - p mínimo alcanzable ≈ 0,001 (2000 remuestreos); no se aumentó B.
 - Parte B: las preguntas sin respuesta son de otros temas (no cercanas); umbral por modelo, idioma y semilla.
+
+### Belebele: relanzamiento parcial con nomic-embed-text-v1.5 (autor, 10/12/2026 ~13:00; `--modelos nomic-embed-text-v1.5,gte-multilingual-base,jina-embeddings-v3`; salida en `resultados_belebele_nomic/`)
+
+Tras instalar `einops` (con `python -m pip`, porque la política de control de aplicaciones de Windows bloqueaba `pip.exe`), nomic-embed-text-v1.5 cargó (max_seq_length 8192, 0 % de pasajes truncados). gte-multilingual-base y jina-embeddings-v3 siguieron fallando con el mismo error que antes (arquitectura `gte` no reconocida por la versión de transformers; `FileNotFoundError` en la caché de módulos de Hugging Face en Windows). Dos de doce modelos siguen sin evaluarse por fallo de carga y uno más (embeddinggemma-300m) por acceso restringido.
+
+**Aviso de proceso (error mío en el script, corregido).** Esta ejecución parcial sobrescribió los ficheros de `resultados_belebele/` con una tabla que solo contenía nomic y BM25. La ejecución completa estaba ya en el commit `f4aea1c` y se restauró desde ahí; la salida parcial se guardó aparte. El script ahora acepta `--salida` y avisa de ello.
+
+| nomic-embed-text-v1.5 | en→en | es→es | fr→fr | MRR@10 medio, idiomas cruzados |
+|---|---|---|---|---|
+| denso | 0,908 [0,888–0,927] | 0,744 [0,714–0,773] | 0,766 [0,738–0,794] | 0,552 |
+| híbrido con BM25 (RRF) | 0,922 [0,904–0,939] | 0,816 [0,791–0,841] | 0,847 [0,823–0,871] | 0,412 |
+
+Parte B (exactitud equilibrada, AUC): en→en 0,830 ± 0,028, 0,905; es→es 0,723 ± 0,022, 0,793; fr→fr 0,750 ± 0,042, 0,810.
+
+**Lectura.** nomic-embed-text-v1.5 (cuya ficha solo indica inglés) se comporta como all-MiniLM-L6-v2: bien en inglés (0,908; entre los dos, sin diferencia que se haya contrastado en esta ejecución, porque la línea base de esta tabla era el propio nomic) y mucho peor en español (0,744) y francés (0,766) que los modelos multilingües (0,92–0,96, ejecución completa). Con BM25 se queda en 0,816 en español y 0,847 en francés, no distinguible de BM25 solo (0,800 y 0,839; Holm ≥ 0,05). Entre idiomas distintos supera a all-MiniLM-L6-v2 (0,552 frente a 0,428) pero queda lejos de e5-large (0,928). **Límite:** los contrastes de esta tabla parcial usan nomic como referencia, no all-MiniLM-L6-v2; para compararlos con la tabla completa hay que relanzar `--modelos todos --reranker`, que reutiliza la caché.

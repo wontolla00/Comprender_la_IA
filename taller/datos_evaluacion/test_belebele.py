@@ -15,12 +15,13 @@ Diseño (decidido antes de ver resultados):
     Solo configuraciones densas y BM25 (la puntuación RRF no mide confianza).
 Límites declarados: pasajes cortos (no se prueba chunking); las preguntas son de comprensión lectora y algunas no son autosuficientes («según el pasaje…»);
   textos de Wikipedia/Wikinews/Wikibooks (FLORES), no documentos corporativos; BM25 sin lematizar; los modelos se cargan con su configuración por defecto.
-Cada modelo que no se pueda cargar se anota como fallo (también es un resultado). Todo se guarda en resultados_belebele/."""
+Cada modelo que no se pueda cargar se anota como fallo (también es un resultado). Todo se guarda en resultados_belebele/ (o --salida). Una ejecución parcial
+(--modelos a,b) solo contiene esos modelos: usa --salida para no sobrescribir la completa."""
 import json, re, sys, os, time, argparse, pathlib, unicodedata, platform, csv
 import numpy as np
 AQUI = pathlib.Path(__file__).resolve().parent
 BEL = AQUI.parent / "Belebele"
-SAL = AQUI / "resultados_belebele"; CACHE = AQUI / "cache_belebele"
+CACHE = AQUI / "cache_belebele"
 LANGS = {"en": "eng_Latn", "es": "spa_Latn", "fr": "fra_Latn"}
 PARES = [(q, d) for q in LANGS for d in LANGS]
 
@@ -47,7 +48,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--modelos", default="rapidos"); ap.add_argument("--reranker", action="store_true")
 ap.add_argument("--semillas", type=int, default=5); ap.add_argument("--B", type=int, default=2000)
 ap.add_argument("--stub", action="store_true")
+ap.add_argument("--salida", default="resultados_belebele", help="carpeta de salida (evita sobrescribir una ejecución completa con una parcial)")
 A = ap.parse_args()
+SAL = AQUI / A.salida
 LOG = []
 def P(s=""): print(s); LOG.append(s)
 
