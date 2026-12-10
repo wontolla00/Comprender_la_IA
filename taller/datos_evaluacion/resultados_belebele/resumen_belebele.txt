@@ -8,7 +8,7 @@ modelo multilingual-e5-large: cargado (66 s; max_seq_length 512; truncados % {'e
 modelo bge-m3: cargado (73 s; max_seq_length 8192; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
 modelo gte-multilingual-base: FALLO ValueError: The checkpoint you are trying to load has model type `gte` but Transformers does not recognize this architecture. This could be because of an issue with the che
 modelo jina-embeddings-v3: FALLO FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\wonto\\.cache\\huggingface\\modules\\transformers_modules\\jinaai\\xlm_hyphen_roberta_hyphen_flash_hyphen_imple
-modelo nomic-embed-text-v1.5: FALLO ImportError: This modeling file requires the following packages that were not found in your environment: einops. Run `pip install einops`
+modelo nomic-embed-text-v1.5: cargado (36 s; max_seq_length 8192; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
 modelo snowflake-arctic-embed-l-v2.0: cargado (76 s; max_seq_length 8192; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
 modelo Qwen3-Embedding-0.6B: cargado (593 s; max_seq_length 32768; truncados % {'en': 0.0, 'es': 0.0, 'fr': 0.0})
 modelo embeddinggemma-300m: FALLO OSError: You are trying to access a gated repo.
@@ -32,63 +32,71 @@ multilingual-e5-base|híbrido | 0.934 [0.918–0.950] | 0.892 [0.871–0.912] | 
 Qwen3-Embedding-0.6B|híbrido | 0.938 [0.922–0.953] | 0.890 [0.869–0.910] | 0.912 [0.894–0.930] | R@1 0.880 | R@10 0.963 | cruzados 0.476
 multilingual-e5-small|híbrido | 0.932 [0.914–0.948] | 0.891 [0.871–0.912] | 0.908 [0.890–0.927] | R@1 0.876 | R@10 0.963 | cruzados 0.470
 paraphrase-multilingual-MiniLM-L12-v2|híbrido | 0.901 [0.881–0.920] | 0.840 [0.816–0.862] | 0.867 [0.845–0.888] | R@1 0.818 | R@10 0.954 | cruzados 0.459
+nomic-embed-text-v1.5|híbrido | 0.922 [0.904–0.939] | 0.816 [0.791–0.841] | 0.847 [0.823–0.871] | R@1 0.811 | R@10 0.943 | cruzados 0.412
 BM25 | 0.866 [0.843–0.889] | 0.800 [0.774–0.826] | 0.839 [0.815–0.864] | R@1 0.788 | R@10 0.923 | cruzados 0.291
+nomic-embed-text-v1.5|denso | 0.908 [0.888–0.927] | 0.744 [0.714–0.773] | 0.766 [0.738–0.794] | R@1 0.756 | R@10 0.897 | cruzados 0.552
 all-MiniLM-L6-v2|híbrido | 0.928 [0.910–0.944] | 0.693 [0.662–0.725] | 0.774 [0.745–0.802] | R@1 0.746 | R@10 0.900 | cruzados 0.373
 paraphrase-multilingual-MiniLM-L12-v2|denso | 0.832 [0.807–0.857] | 0.771 [0.742–0.798] | 0.789 [0.762–0.814] | R@1 0.737 | R@10 0.913 | cruzados 0.769
 all-MiniLM-L6-v2|denso | 0.896 [0.876–0.915] | 0.526 [0.493–0.559] | 0.630 [0.595–0.664] | R@1 0.627 | R@10 0.803 | cruzados 0.428
 
 ## Contrastes pareados en MRR@10 contra la línea base (all-MiniLM-L6-v2|denso); p por bootstrap pareado por bloques, ajustado con Holm por combinación de idiomas
-en→en | BM25 − base = -0.031 [IC -0.053, -0.009] · p 0.008 · p(Holm) 0.017  ← significativo
-en→en | Qwen3-Embedding-0.6B|denso − base = +0.053 [IC +0.040, +0.068] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | Qwen3-Embedding-0.6B|híbrido − base = +0.042 [IC +0.025, +0.059] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | all-MiniLM-L6-v2|híbrido − base = +0.031 [IC +0.015, +0.048] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | bge-m3|denso − base = +0.048 [IC +0.032, +0.063] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | bge-m3|híbrido − base = +0.039 [IC +0.021, +0.057] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-base|denso − base = +0.051 [IC +0.037, +0.065] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-base|denso+reordenador − base = +0.079 [IC +0.061, +0.097] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-base|híbrido − base = +0.038 [IC +0.020, +0.055] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-large|denso − base = +0.060 [IC +0.044, +0.077] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-large|híbrido − base = +0.040 [IC +0.022, +0.059] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-small|denso − base = +0.040 [IC +0.027, +0.054] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | multilingual-e5-small|híbrido − base = +0.035 [IC +0.018, +0.053] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | paraphrase-multilingual-MiniLM-L12-v2|denso − base = -0.064 [IC -0.082, -0.046] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | BM25 − base = -0.031 [IC -0.053, -0.009] · p 0.008 · p(Holm) 0.024  ← significativo
+en→en | Qwen3-Embedding-0.6B|denso − base = +0.053 [IC +0.040, +0.068] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | Qwen3-Embedding-0.6B|híbrido − base = +0.042 [IC +0.025, +0.059] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | all-MiniLM-L6-v2|híbrido − base = +0.031 [IC +0.015, +0.048] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | bge-m3|denso − base = +0.048 [IC +0.032, +0.063] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | bge-m3|híbrido − base = +0.039 [IC +0.021, +0.057] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-base|denso − base = +0.051 [IC +0.037, +0.065] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-base|denso+reordenador − base = +0.079 [IC +0.061, +0.097] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-base|híbrido − base = +0.038 [IC +0.020, +0.055] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-large|denso − base = +0.060 [IC +0.044, +0.077] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-large|híbrido − base = +0.040 [IC +0.022, +0.059] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-small|denso − base = +0.040 [IC +0.027, +0.054] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | multilingual-e5-small|híbrido − base = +0.035 [IC +0.018, +0.053] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | nomic-embed-text-v1.5|denso − base = +0.012 [IC -0.002, +0.025] · p 0.085 · p(Holm) 0.17
+en→en | nomic-embed-text-v1.5|híbrido − base = +0.026 [IC +0.008, +0.042] · p 0.005 · p(Holm) 0.02  ← significativo
+en→en | paraphrase-multilingual-MiniLM-L12-v2|denso − base = -0.064 [IC -0.082, -0.046] · p 0.001 · p(Holm) 0.019  ← significativo
 en→en | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.005 [IC -0.012, +0.022] · p 0.592 · p(Holm) 0.592
-en→en | snowflake-arctic-embed-l-v2.0|denso − base = +0.037 [IC +0.023, +0.051] · p 0.001 · p(Holm) 0.017  ← significativo
-en→en | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.034 [IC +0.016, +0.052] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | BM25 − base = +0.273 [IC +0.238, +0.308] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | Qwen3-Embedding-0.6B|denso − base = +0.394 [IC +0.362, +0.427] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | Qwen3-Embedding-0.6B|híbrido − base = +0.363 [IC +0.330, +0.398] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | all-MiniLM-L6-v2|híbrido − base = +0.167 [IC +0.146, +0.188] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | bge-m3|denso − base = +0.400 [IC +0.368, +0.433] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | bge-m3|híbrido − base = +0.369 [IC +0.335, +0.404] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-base|denso − base = +0.403 [IC +0.368, +0.436] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-base|denso+reordenador − base = +0.437 [IC +0.403, +0.469] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-base|híbrido − base = +0.366 [IC +0.330, +0.400] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-large|denso − base = +0.419 [IC +0.386, +0.453] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-large|híbrido − base = +0.373 [IC +0.339, +0.408] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-small|denso − base = +0.386 [IC +0.354, +0.419] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | multilingual-e5-small|híbrido − base = +0.365 [IC +0.331, +0.400] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | paraphrase-multilingual-MiniLM-L12-v2|denso − base = +0.244 [IC +0.211, +0.276] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.314 [IC +0.280, +0.347] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | snowflake-arctic-embed-l-v2.0|denso − base = +0.394 [IC +0.362, +0.426] · p 0.001 · p(Holm) 0.017  ← significativo
-es→es | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.367 [IC +0.333, +0.401] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | BM25 − base = +0.210 [IC +0.176, +0.245] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | Qwen3-Embedding-0.6B|denso − base = +0.293 [IC +0.262, +0.325] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | Qwen3-Embedding-0.6B|híbrido − base = +0.283 [IC +0.251, +0.315] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | all-MiniLM-L6-v2|híbrido − base = +0.145 [IC +0.123, +0.166] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | bge-m3|denso − base = +0.300 [IC +0.268, +0.333] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | bge-m3|híbrido − base = +0.288 [IC +0.256, +0.322] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-base|denso − base = +0.298 [IC +0.267, +0.330] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-base|denso+reordenador − base = +0.338 [IC +0.306, +0.371] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-base|híbrido − base = +0.285 [IC +0.253, +0.318] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-large|denso − base = +0.315 [IC +0.283, +0.346] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-large|híbrido − base = +0.290 [IC +0.258, +0.322] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-small|denso − base = +0.273 [IC +0.242, +0.304] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | multilingual-e5-small|híbrido − base = +0.279 [IC +0.247, +0.311] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | paraphrase-multilingual-MiniLM-L12-v2|denso − base = +0.159 [IC +0.124, +0.192] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.237 [IC +0.204, +0.270] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | snowflake-arctic-embed-l-v2.0|denso − base = +0.305 [IC +0.274, +0.338] · p 0.001 · p(Holm) 0.017  ← significativo
-fr→fr | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.288 [IC +0.256, +0.321] · p 0.001 · p(Holm) 0.017  ← significativo
+en→en | snowflake-arctic-embed-l-v2.0|denso − base = +0.037 [IC +0.023, +0.051] · p 0.001 · p(Holm) 0.019  ← significativo
+en→en | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.034 [IC +0.016, +0.052] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | BM25 − base = +0.273 [IC +0.238, +0.308] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | Qwen3-Embedding-0.6B|denso − base = +0.394 [IC +0.362, +0.427] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | Qwen3-Embedding-0.6B|híbrido − base = +0.363 [IC +0.330, +0.398] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | all-MiniLM-L6-v2|híbrido − base = +0.167 [IC +0.146, +0.188] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | bge-m3|denso − base = +0.400 [IC +0.368, +0.433] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | bge-m3|híbrido − base = +0.369 [IC +0.335, +0.404] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-base|denso − base = +0.403 [IC +0.368, +0.436] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-base|denso+reordenador − base = +0.437 [IC +0.403, +0.469] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-base|híbrido − base = +0.366 [IC +0.330, +0.400] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-large|denso − base = +0.419 [IC +0.386, +0.453] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-large|híbrido − base = +0.373 [IC +0.339, +0.408] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-small|denso − base = +0.386 [IC +0.354, +0.419] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | multilingual-e5-small|híbrido − base = +0.365 [IC +0.331, +0.400] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | nomic-embed-text-v1.5|denso − base = +0.217 [IC +0.186, +0.247] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | nomic-embed-text-v1.5|híbrido − base = +0.290 [IC +0.259, +0.322] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | paraphrase-multilingual-MiniLM-L12-v2|denso − base = +0.244 [IC +0.211, +0.276] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.314 [IC +0.280, +0.347] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | snowflake-arctic-embed-l-v2.0|denso − base = +0.394 [IC +0.362, +0.426] · p 0.001 · p(Holm) 0.019  ← significativo
+es→es | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.367 [IC +0.333, +0.401] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | BM25 − base = +0.210 [IC +0.176, +0.245] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | Qwen3-Embedding-0.6B|denso − base = +0.293 [IC +0.262, +0.325] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | Qwen3-Embedding-0.6B|híbrido − base = +0.283 [IC +0.251, +0.315] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | all-MiniLM-L6-v2|híbrido − base = +0.145 [IC +0.123, +0.166] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | bge-m3|denso − base = +0.300 [IC +0.268, +0.333] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | bge-m3|híbrido − base = +0.288 [IC +0.256, +0.322] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-base|denso − base = +0.298 [IC +0.267, +0.330] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-base|denso+reordenador − base = +0.338 [IC +0.306, +0.371] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-base|híbrido − base = +0.285 [IC +0.253, +0.318] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-large|denso − base = +0.315 [IC +0.283, +0.346] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-large|híbrido − base = +0.290 [IC +0.258, +0.322] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-small|denso − base = +0.273 [IC +0.242, +0.304] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | multilingual-e5-small|híbrido − base = +0.279 [IC +0.247, +0.311] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | nomic-embed-text-v1.5|denso − base = +0.136 [IC +0.109, +0.165] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | nomic-embed-text-v1.5|híbrido − base = +0.217 [IC +0.188, +0.248] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | paraphrase-multilingual-MiniLM-L12-v2|denso − base = +0.159 [IC +0.124, +0.192] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | paraphrase-multilingual-MiniLM-L12-v2|híbrido − base = +0.237 [IC +0.204, +0.270] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | snowflake-arctic-embed-l-v2.0|denso − base = +0.305 [IC +0.274, +0.338] · p 0.001 · p(Holm) 0.019  ← significativo
+fr→fr | snowflake-arctic-embed-l-v2.0|híbrido − base = +0.288 [IC +0.256, +0.321] · p 0.001 · p(Holm) 0.019  ← significativo
 
 ## La mejor configuración (por MRR@10 en la combinación) contra todas las demás, Holm
 en→en | mejor: multilingual-e5-base|denso+reordenador (MRR@10 0.975) · no distinguibles de ella (Holm ≥ 0,05): ninguna
@@ -124,6 +132,9 @@ multilingual-e5-large|denso | fr→fr | 0.857 ± 0.033 | 0.943 ± 0.014 | 84 %
 multilingual-e5-small|denso | en→en | 0.858 ± 0.024 | 0.935 ± 0.014 | 87 %
 multilingual-e5-small|denso | es→es | 0.843 ± 0.022 | 0.915 ± 0.020 | 84 %
 multilingual-e5-small|denso | fr→fr | 0.832 ± 0.020 | 0.910 ± 0.021 | 86 %
+nomic-embed-text-v1.5|denso | en→en | 0.830 ± 0.028 | 0.905 ± 0.022 | 86 %
+nomic-embed-text-v1.5|denso | es→es | 0.723 ± 0.022 | 0.793 ± 0.024 | 76 %
+nomic-embed-text-v1.5|denso | fr→fr | 0.750 ± 0.042 | 0.810 ± 0.032 | 87 %
 paraphrase-multilingual-MiniLM-L12-v2|denso | en→en | 0.767 ± 0.019 | 0.844 ± 0.019 | 83 %
 paraphrase-multilingual-MiniLM-L12-v2|denso | es→es | 0.725 ± 0.020 | 0.787 ± 0.034 | 80 %
 paraphrase-multilingual-MiniLM-L12-v2|denso | fr→fr | 0.724 ± 0.021 | 0.799 ± 0.027 | 85 %
@@ -134,9 +145,8 @@ snowflake-arctic-embed-l-v2.0|denso | fr→fr | 0.866 ± 0.034 | 0.932 ± 0.020 
 ## Fallos de carga (también son resultado)
 - gte-multilingual-base: ValueError: The checkpoint you are trying to load has model type `gte` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Tran
 - jina-embeddings-v3: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\wonto\\.cache\\huggingface\\modules\\transformers_modules\\jinaai\\xlm_hyphen_roberta_hyphen_flash_hyphen_implementation\\bd55a5ec8e6c0fb1d6c26efb4b6a4
-- nomic-embed-text-v1.5: ImportError: This modeling file requires the following packages that were not found in your environment: einops. Run `pip install einops`
 - embeddinggemma-300m: OSError: You are trying to access a gated repo.
 Make sure to have access to it at https://huggingface.co/google/embeddinggemma-300m.
-401 Client Error. (Request ID: Root=1-6b1a7b2c-02ed37963019b4b078a4ba89;78ba
+401 Client Error. (Request ID: Root=1-6b1a96d1-6d243ab6555a1eee7dda729b;f56b
 
 Límites: ver la cabecera del script. Todas las métricas y contrastes completos están en los CSV de esta carpeta.

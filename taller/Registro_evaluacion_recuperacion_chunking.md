@@ -350,3 +350,20 @@ Tras instalar `einops` (con `python -m pip`, porque la política de control de a
 Parte B (exactitud equilibrada, AUC): en→en 0,830 ± 0,028, 0,905; es→es 0,723 ± 0,022, 0,793; fr→fr 0,750 ± 0,042, 0,810.
 
 **Lectura.** nomic-embed-text-v1.5 (cuya ficha solo indica inglés) se comporta como all-MiniLM-L6-v2: bien en inglés (0,908; entre los dos, sin diferencia que se haya contrastado en esta ejecución, porque la línea base de esta tabla era el propio nomic) y mucho peor en español (0,744) y francés (0,766) que los modelos multilingües (0,92–0,96, ejecución completa). Con BM25 se queda en 0,816 en español y 0,847 en francés, no distinguible de BM25 solo (0,800 y 0,839; Holm ≥ 0,05). Entre idiomas distintos supera a all-MiniLM-L6-v2 (0,552 frente a 0,428) pero queda lejos de e5-large (0,928). **Límite:** los contrastes de esta tabla parcial usan nomic como referencia, no all-MiniLM-L6-v2; para compararlos con la tabla completa hay que relanzar `--modelos todos --reranker`, que reutiliza la caché.
+
+
+### Belebele: ejecución completa con nomic-embed-text-v1.5 (autor, 10/12/2026, 13:10–13:42; `--modelos todos --reranker`; `resultados_belebele/`)
+
+Una sola tabla con 9 modelos cargados (los 8 anteriores más nomic), BM25, híbrido y reordenador (bge-reranker-v2-m3 sobre multilingual-e5-base). Gte, jina y embeddinggemma fallaron igual que antes (arquitectura `gte` no reconocida; `FileNotFoundError` en la caché de módulos de Windows; repositorio restringido, 401). **Comprobación:** las 90 filas de `retrieval_por_config.csv` de la ejecución anterior no cambian; el fichero solo gana las filas de nomic (diff: 90 añadidas, 0 modificadas). Los contrastes con Holm sí se recalculan, porque la familia de comparaciones es mayor (los p de Holm de las configuraciones antiguas pueden variar).
+
+Contrastes pareados de nomic contra all-MiniLM-L6-v2|denso (MRR@10, IC95 % por bloques; p de Holm):
+| configuración | en→en | es→es | fr→fr |
+|---|---|---|---|
+| nomic denso | +0,012 [−0,002, +0,025], p 0,17 (no significativo) | +0,217 [+0,186, +0,247], p 0,019 | +0,136 [+0,109, +0,165], p 0,019 |
+| nomic híbrido | +0,026 [+0,008, +0,042], p 0,02 | +0,290 [+0,259, +0,322], p 0,019 | +0,217 [+0,188, +0,248], p 0,019 |
+
+**Lectura.** En inglés nomic denso no se distingue de all-MiniLM-L6-v2 (0,908 frente a 0,896). En español y francés supera a la base de forma significativa, pero queda muy por debajo de los multilingües: 0,744 y 0,766 frente a 0,92–0,96 (e5-large 0,945 y 0,944). En la parte B, nomic (exactitud equilibrada 0,830 / 0,723 / 0,750) rinde como all-MiniLM-L6-v2 en inglés y algo mejor en es/fr (0,629 / 0,671), muy por debajo de e5-large (0,881 / 0,878 / 0,857). Entre idiomas distintos, nomic denso (0,552) supera a la base (0,428). Es decir, un modelo cuya ficha se centra en el inglés se comporta en la práctica como un modelo monolingüe: no se debe elegir para texto en español o francés sin medirlo. La configuración mejor sigue siendo e5-base con reordenador en misma lengua (0,975/0,963/0,968) y e5-large denso entre idiomas; el híbrido sigue sin ayudar a los modelos fuertes.
+
+**Límites añadidos.** Los de la sección anterior siguen vigentes (contaminación no comprobada, pasajes cortos, un reordenador, tres modelos sin cargar). Tras esta ejecución, nomic se evalúa con prefijos de tarea («search_query:» y «search_document:»); no se probó sin ellos.
+
+**Proceso.** El reordenador (unos 54 000 pares) no imprimía avance y el autor creyó que la ejecución se había colgado (lo que ocurría era la fase lenta). Tardó unos 32 minutos en total con la caché de embeddings. El script ya imprime el avance y guarda el resultado del reordenador en caché (commit `3c696db`; no se usó en esta ejecución).
