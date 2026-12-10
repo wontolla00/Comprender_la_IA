@@ -2,3 +2,7 @@ build/
 *.tgz
 Claude outputs/
 dist/
+
+# Datos publicos descargados (Belebele, CC-BY-SA 4.0; 220 MB) y cache de embeddings: se descargan de la fuente, no se versionan
+taller/Belebele/
+taller/datos_evaluacion/cache_belebele/
