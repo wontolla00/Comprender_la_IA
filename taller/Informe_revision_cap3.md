@@ -63,3 +63,13 @@ Título: «Evaluar con la métrica equivocada, o con un test contaminado». Cuer
 
 ## H. Script de la prueba de faithfulness (A3)
 `taller/datos_evaluacion/test_faithfulness.py` (preparado y ejecutado el 09/12/2026 con qwen2.5:7b y llama3.1:8b; resultados completos, fallos y un defecto del script en `Registro_evaluacion_recuperacion_chunking.md`). Resultado resumido: AUC ≈ 0,93 con ambos; 0,70 y 0,75 indistinguibles y ambos toleran una frase sin respaldo de cada cuatro; con «ninguna frase sin respaldo» se bloquea el 100 % (qwen) y el 85 % (llama) de las malas con 8 % y 0 % de buenas castigadas. Esto sustituye la recomendación inicial de 0,7 para A3.
+
+## I. Herramientas de §3.5 (verificado el 10/12/2026)
+Texto de §3.5: Great Expectations y dbt como «tests» de calidad de datos; RAGAS, DeepEval y LangSmith como evaluación de salidas de IA. Comprobado contra documentación y fuentes públicas (búsqueda web, sin cambios en el manual):
+- **dbt:** trae cuatro tests genéricos de serie (`unique`, `not_null`, `accepted_values`, `relationships`); más en paquetes como dbt-utils y dbt-expectations (docs.getdbt.com, consultada el 10/12/2026). Coherente con «tests de dbt». Matiz no recogido en el texto: dbt de serie no detecta *deriva de distribución*; eso queda para paquetes o para otras herramientas.
+- **Great Expectations:** expectativas de nulos, rangos, tipos, conjuntos de valores, unicidad y también estadísticas (media, mediana, cuantiles). Coherente con «validación de esquema» y «tests». La «detección de deriva» del texto se apoya solo en las expectativas estadísticas; no es un detector de deriva dedicado (no verificado con la documentación oficial; las páginas leídas son tutoriales y espejos).
+- **DeepEval:** su métrica de faithfulness existe y se define como proporción de afirmaciones respaldadas por el contexto recuperado (docs.confident-ai.com y un apéndice de arXiv:2412.12148). Coherente con el texto.
+- **LangSmith:** evaluación *offline* sobre conjuntos de datos y *online* sobre trazas de producción, con evaluadores LLM-as-judge y de código (docs.langchain.com). Coherente con «dashboards de calidad» y «monitorización de salidas».
+- **RAGAS:** ya verificado el 09/12 (apartado C).
+Veredicto: no hace falta cambiar §3.5. Dos hallazgos aparte, sin aplicar: (a) arXiv:2412.12148, «How to Choose a Threshold for an Evaluation Metric for Large Language Models», trata justamente de elegir umbrales y usa faithfulness de RAGAS y de DeepEval; solo leído su extracto, no el artículo; (b) un artículo de 2026 (arXiv:2605.02520, no leído entero) afirma que la faithfulness de DeepEval da 0,978 sin contexto, porque no hay nada que contradecir: sería un límite de la métrica útil para §3.4, pendiente de leer y confirmar antes de citarlo.
+
