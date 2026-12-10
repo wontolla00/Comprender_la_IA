@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v211</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v212</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v211 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v212 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -8197,6 +8197,7 @@ detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
 <div class="warning">
 <p><strong>⚠️ <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés.</strong> En las mismas pruebas, el trozo correcto salió primero en un 63–85 % de las preguntas en inglés, pero solo en un 52–59 % en español; con la pregunta en un idioma y el documento en otro, en torno a un 30 %. El modelo multilingüe <code>multilingual-e5-small</code> (pensado para búsqueda) acertó un 67–84 % en español y se mantuvo parecido entre idiomas (diferencias de menos de unos 10 puntos no son concluyentes con estas muestras). Si tu corpus está en español o francés, prueba un modelo multilingüe: con <code>multilingual-e5-small</code>, antepón <code>"query: "</code> a las preguntas y <code>"passage: "</code> a los fragmentos al calcular los embeddings, y pasa <code>normalize_embeddings=True</code>. Ese cambio no se ha ejecutado dentro de este ejercicio, solo en las pruebas de recuperación del autor; las distancias saldrán en otra escala y habrá que recalibrar el umbral.</p>
 </div>
+<p style="font-size:.85em;color:var(--muted);">Comprobación con datos humanos (autor, 10/12/2026): en Belebele (Bandarkar et al., 2024; 900 preguntas sobre 488 pasajes cortos, los mismos en inglés, español y francés) <code>all-MiniLM-L6-v2</code> pasa de 0,896 de MRR@10 en inglés a 0,526 en español y 0,630 en francés, mientras que <code>multilingual-e5-base</code> da 0,947, 0,929 y 0,928. Los intervalos de confianza del 95 % de MiniLM en inglés (0,88–0,92) y en español (0,49–0,56) no se solapan. Tabla completa y límites (pasajes cortos, contaminación del benchmark no comprobada) en <a href="#s24b">§2.4b</a>.</p>
 <p style="font-size:.85em;color:var(--muted);">Pruebas de troceo del autor (09/12/2026, banco sintético B, una ejecución): sin solape, el 85–91 % de los hechos quedaba entero en algún trozo, frente al 96–98 % con un solape del 10–20 %, sin diferencia apreciable entre 10, 15 y 20 %; el acierto de recuperación mejoró del orden de 10 puntos con solape, una diferencia comparable a su intervalo de confianza. Entre 60 y 150 palabras por trozo no hubo un tamaño que ganase de forma consistente: el mejor cambió con el modelo y con el banco de datos. Los modelos truncan lo que excede su límite (256 tokens <code>all-MiniLM-L6-v2</code>, 128 <code>paraphrase-multilingual-MiniLM-L12-v2</code>, 512 <code>multilingual-e5-small</code>); con 150 palabras en español, <code>all-MiniLM-L6-v2</code> trunca el 74–78 % de los trozos (en inglés, ninguno); acortar el trozo no mejoró su acierto en español. Son datos sintéticos de tipo norma interna: no se han probado PDF, tablas ni corpus reales.</p>
 <h2 id="s-puente-lora" data-nivel="profundidad">1.6b Lo mínimo que necesitas antes de LoRA y RAFT</h2>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
@@ -11069,6 +11070,21 @@ window.addEventListener('resize', () =&gt; {
 <tr style="background:var(--yellow-light);"><td colspan="3"><small>⚠️ <strong>Esta tabla tiene fecha de caducidad.</strong> El ecosistema de modelos de embedding evoluciona rápido. Antes de elegir, consulta siempre el <a href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank">leaderboard MTEB</a> actualizado y filtra por tu tarea (retrieval) e idioma. Los modelos aquí listados son referencia válida a fecha de esta edición (2026), no necesariamente los mejores en el momento en que leas esto.</small></td></tr>
 </tbody>
 </table>
+
+<p style="font-size:.85em;color:var(--muted);"><strong>Medido con datos humanos (autor, 10/12/2026).</strong> Prueba sobre Belebele (Bandarkar et al., 2024, <a href="https://aclanthology.org/2024.acl-long.44/" target="_blank" rel="noopener">ACL 2024</a>; <a href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">huggingface.co/datasets/facebook/belebele</a>, CC-BY-SA 4.0): 900 preguntas de opción múltiple sobre 488 pasajes cortos, alineadas en inglés, español y francés. Se busca el pasaje correcto entre los 488 (MRR@10, misma lengua; entre corchetes, intervalo de confianza del 95 %). Una sola ejecución con un modelo de cada tipo:</p>
+<table>
+<thead><tr><th scope="col">Configuración</th><th scope="col">inglés</th><th scope="col">español</th><th scope="col">francés</th></tr></thead>
+<tbody>
+<tr><td><code>all-MiniLM-L6-v2</code></td><td>0,896</td><td>0,526 [0,49–0,56]</td><td>0,630 [0,60–0,66]</td></tr>
+<tr><td><code>nomic-embed-text-v1.5</code></td><td>0,908</td><td>0,744 [0,71–0,77]</td><td>0,766 [0,74–0,79]</td></tr>
+<tr><td>BM25 (palabras clave)</td><td>0,866</td><td>0,800 [0,77–0,83]</td><td>0,839 [0,82–0,86]</td></tr>
+<tr><td><code>multilingual-e5-small</code></td><td>0,937</td><td>0,913 [0,89–0,93]</td><td>0,902 [0,88–0,92]</td></tr>
+<tr><td><code>bge-m3</code></td><td>0,944</td><td>0,926 [0,91–0,94]</td><td>0,930 [0,91–0,95]</td></tr>
+<tr><td><code>multilingual-e5-large</code></td><td>0,956</td><td>0,945 [0,93–0,96]</td><td>0,944 [0,93–0,96]</td></tr>
+<tr><td><code>multilingual-e5-base</code> + reordenador <code>bge-reranker-v2-m3</code></td><td>0,975</td><td>0,963 [0,95–0,97]</td><td>0,968 [0,96–0,98]</td></tr>
+</tbody>
+</table>
+<p style="font-size:.85em;color:var(--muted);">Lectura: los modelos pensados para inglés (<code>all-MiniLM-L6-v2</code>, <code>nomic-embed-text-v1.5</code>) rinden bien en inglés y pierden mucho en español y francés, y en español <code>all-MiniLM-L6-v2</code> queda por debajo incluso de BM25; los multilingües se mantienen entre 0,90 y 0,96. Añadir un reordenador a <code>multilingual-e5-base</code> subió el acierto de 0,929 a 0,963 en español, y combinar BM25 con los embeddings (fusión RRF) no mejoró a los modelos multilingües fuertes, aunque sí a los débiles. Con la pregunta en un idioma y el pasaje en otro, <code>multilingual-e5-large</code> obtuvo 0,928 de media y <code>all-MiniLM-L6-v2</code> 0,428. <strong>Límites:</strong> pasajes cortos de Wikipedia y Wikinews (no hay PDF, tablas ni documentos largos); no se ha comprobado si algún modelo vio estos datos al entrenarse, por lo que las cifras cercanas a 1 pueden estar infladas; solo un reordenador; tres modelos (<code>gte-multilingual-base</code>, <code>jina-embeddings-v3</code>, <code>embeddinggemma-300m</code>) no se pudieron cargar y no se evaluaron. Con un corpus de miles de documentos los números serían peores. Datos y script en <code>taller/datos_evaluacion/</code>.</p>
 <h2 id="s24c" data-nivel="profundidad">2.4c Dimensiones truncables: embeddings Matryoshka</h2>
 <p>La tabla de modelos de <a href="#s24b">§2.4b</a> asume una dimensión fija por modelo. Desde 2022 existe una técnica de entrenamiento — <span class="gt">Matryoshka Representation Learning<span class="tt">Kusupati et al., NeurIPS 2022. Entrena el embedding para que sus primeros N valores sean, por sí solos, un vector válido y utilizable — no un fragmento roto — a varias escalas anidadas a la vez.</span></span> (MRL, <a href="https://arxiv.org/abs/2205.13147" target="_blank" rel="noopener">arXiv:2205.13147</a>) — que cambia esa asunción: el vector se entrena para que sus primeros N valores (64, 128, 256…) sean, por sí solos, un embedding válido, no un fragmento roto. Los prefijos anidan como muñecas rusas — de ahí el nombre —, y truncar el vector después del entrenamiento no requiere reentrenar nada.</p>
 <p>La ganancia es operativa, no cosmética: un índice vectorial con millones de chunks paga su coste de almacenamiento y su velocidad de búsqueda por vecinos cercanos (ANN) en función directa de la dimensión del vector. Pasar de 1024 a 256 dimensiones reduce el almacenamiento a una cuarta parte y acelera la búsqueda, a cambio de una pérdida de recall que el propio objetivo de entrenamiento mantiene pequeña — MRL penaliza a la vez el vector completo y cada uno de sus prefijos truncados, así que ningún prefijo queda sin optimizar.</p>

@@ -14,3 +14,18 @@
 <tr style="background:var(--yellow-light);"><td colspan="3"><small>⚠️ <strong>Esta tabla tiene fecha de caducidad.</strong> El ecosistema de modelos de embedding evoluciona rápido. Antes de elegir, consulta siempre el <a href="https://huggingface.co/spaces/mteb/leaderboard" target="_blank">leaderboard MTEB</a> actualizado y filtra por tu tarea (retrieval) e idioma. Los modelos aquí listados son referencia válida a fecha de esta edición (2026), no necesariamente los mejores en el momento en que leas esto.</small></td></tr>
 </tbody>
 </table>
+
+<p style="font-size:.85em;color:var(--muted);"><strong>Medido con datos humanos (autor, 10/12/2026).</strong> Prueba sobre Belebele (Bandarkar et al., 2024, <a href="https://aclanthology.org/2024.acl-long.44/" target="_blank" rel="noopener">ACL 2024</a>; <a href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">huggingface.co/datasets/facebook/belebele</a>, CC-BY-SA 4.0): 900 preguntas de opción múltiple sobre 488 pasajes cortos, alineadas en inglés, español y francés. Se busca el pasaje correcto entre los 488 (MRR@10, misma lengua; entre corchetes, intervalo de confianza del 95 %). Una sola ejecución con un modelo de cada tipo:</p>
+<table>
+<thead><tr><th scope="col">Configuración</th><th scope="col">inglés</th><th scope="col">español</th><th scope="col">francés</th></tr></thead>
+<tbody>
+<tr><td><code>all-MiniLM-L6-v2</code></td><td>0,896</td><td>0,526 [0,49–0,56]</td><td>0,630 [0,60–0,66]</td></tr>
+<tr><td><code>nomic-embed-text-v1.5</code></td><td>0,908</td><td>0,744 [0,71–0,77]</td><td>0,766 [0,74–0,79]</td></tr>
+<tr><td>BM25 (palabras clave)</td><td>0,866</td><td>0,800 [0,77–0,83]</td><td>0,839 [0,82–0,86]</td></tr>
+<tr><td><code>multilingual-e5-small</code></td><td>0,937</td><td>0,913 [0,89–0,93]</td><td>0,902 [0,88–0,92]</td></tr>
+<tr><td><code>bge-m3</code></td><td>0,944</td><td>0,926 [0,91–0,94]</td><td>0,930 [0,91–0,95]</td></tr>
+<tr><td><code>multilingual-e5-large</code></td><td>0,956</td><td>0,945 [0,93–0,96]</td><td>0,944 [0,93–0,96]</td></tr>
+<tr><td><code>multilingual-e5-base</code> + reordenador <code>bge-reranker-v2-m3</code></td><td>0,975</td><td>0,963 [0,95–0,97]</td><td>0,968 [0,96–0,98]</td></tr>
+</tbody>
+</table>
+<p style="font-size:.85em;color:var(--muted);">Lectura: los modelos pensados para inglés (<code>all-MiniLM-L6-v2</code>, <code>nomic-embed-text-v1.5</code>) rinden bien en inglés y pierden mucho en español y francés, y en español <code>all-MiniLM-L6-v2</code> queda por debajo incluso de BM25; los multilingües se mantienen entre 0,90 y 0,96. Añadir un reordenador a <code>multilingual-e5-base</code> subió el acierto de 0,929 a 0,963 en español, y combinar BM25 con los embeddings (fusión RRF) no mejoró a los modelos multilingües fuertes, aunque sí a los débiles. Con la pregunta en un idioma y el pasaje en otro, <code>multilingual-e5-large</code> obtuvo 0,928 de media y <code>all-MiniLM-L6-v2</code> 0,428. <strong>Límites:</strong> pasajes cortos de Wikipedia y Wikinews (no hay PDF, tablas ni documentos largos); no se ha comprobado si algún modelo vio estos datos al entrenarse, por lo que las cifras cercanas a 1 pueden estar infladas; solo un reordenador; tres modelos (<code>gte-multilingual-base</code>, <code>jina-embeddings-v3</code>, <code>embeddinggemma-300m</code>) no se pudieron cargar y no se evaluaron. Con un corpus de miles de documentos los números serían peores. Datos y script en <code>taller/datos_evaluacion/</code>.</p>

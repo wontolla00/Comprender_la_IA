@@ -2,6 +2,11 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v212 — §1.5 y §2.4b: recuperación multilingüe medida con Belebele (10/12/2026)
+
+- **Qué es.** §2.4b añade una tabla con MRR@10 de siete configuraciones en inglés, español y francés (Belebele, 900 preguntas, 488 pasajes; IC95 % por bloques) y sus límites; §1.5 añade una nota breve con la caída de `all-MiniLM-L6-v2` (0,896 en inglés, 0,526 en español, 0,630 en francés) y remite a §2.4b. Sin cambios en las filas existentes de la tabla de modelos.
+- **Fuente.** `taller/datos_evaluacion/test_belebele.py` y `resultados_belebele/`; registro en `taller/Registro_evaluacion_recuperacion_chunking.md` y `taller/Indice_pruebas.md`. Detalle en `taller/Registro_manual_v211_a_v212.md`.
+
 ## v211 — §1.5: distancias con el mismo corpus en los tres idiomas (10/12/2026)
 
 - **Qué es.** El recuadro del umbral sustituye la reserva sobre el tamaño del corpus por la medición en modo común (`test_chroma_distancias.py B --comun`): 97 % de las ajenas en inglés por encima de 1,5 (media 1,74), ninguna en español ni francés. Detalle en `taller/Registro_manual_v210_a_v211.md`.
