@@ -1,12 +1,12 @@
 """Comprobación de dos cifras de §1.5 que hoy son derivadas o no verificadas.
-Uso:  python test_chroma_distancias.py [A|B|AB]  (por defecto B)   · con --stub usa un codificador y un Chroma falsos (solo prueba de humo)
+Uso:  python test_chroma_distancias.py [A|B|AB] [--comun]  (por defecto B)   · --comun usa solo los documentos que existen en los tres idiomas (mismo corpus en en/es/fr: aísla el efecto del idioma del tamaño del corpus; las preguntas se filtran a esos documentos)   · con --stub usa un codificador y un Chroma falsos (solo prueba de humo)
 Parte 1 · límite de tokens: para cada modelo del banco de pruebas imprime max_seq_length (tal como lo declara el modelo cargado) y, para trozos de
   150 palabras (paso 120, la regla de test_recuperacion.py), los tokens medios y el % de trozos que superan el límite, por idioma.
 Parte 2 · distancias reales de Chroma: replica el ejemplo de §1.5 (SentenceTransformer('all-MiniLM-L6-v2'), encode sin normalize_embeddings, chromadb.Client(),
   coleccion.add(embeddings=...), coleccion.query(n_results=1)) sobre los trozos del banco, por idioma (pregunta e idioma del corpus iguales), y mide la distancia que
   devuelve Chroma al trozo más cercano para tres grupos: preguntas con respuesta, ajenas (C1) y cercanas (C2). Imprime media, mediana, mín–máx y el % de preguntas
   con distancia > 1,5 (el umbral del ejemplo). Comprueba también que la distancia de Chroma coincide con 2 × distancia coseno (conversión usada en el manual).
-Nada se corrige: es una medición. Datos sintéticos. Guarda resultados_chroma_distancias_<fuente>.txt."""
+Nada se corrige: es una medición. Datos sintéticos. Guarda resultados_chroma_distancias_<fuente>[_comun].txt."""
 import json, re, sys, pathlib, statistics as st, numpy as np
 AQUI = pathlib.Path(__file__).resolve().parent
 LANGS = ("en", "es", "fr")
@@ -14,6 +14,8 @@ TAM, PASO = 150, 120
 UMBRAL = 1.5
 MODELOS = [("all-MiniLM-L6-v2", ""), ("paraphrase-multilingual-MiniLM-L12-v2", ""), ("intfloat/multilingual-e5-small", "passage: ")]
 STUB = "--stub" in sys.argv
+COMUN = "--comun" in sys.argv
+SUF = "_comun" if COMUN else ""
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 FUENTE = args[0].upper() if args else "B"
 out = []
@@ -56,6 +58,7 @@ def corpus_por_idioma(datos):
     for l in LANGS:
         t = []
         for d in datos["documents"]:
+            if COMUN and not all(x in d["text"] for x in LANGS): continue
             if l in d["text"]: t += trozos(d["text"][l])
         if t: res[l] = t
     return res
@@ -66,7 +69,7 @@ def resumen(v):
 
 def main():
     fuentes = list(FUENTE) if FUENTE in ("A", "B") else ["A", "B"]
-    P(f"# Comprobación de límite de tokens y distancias de Chroma · fuente(s) {'+'.join(fuentes)} · {'STUB' if STUB else 'real'}")
+    P(f"# Comprobación de límite de tokens y distancias de Chroma · fuente(s) {'+'.join(fuentes)} · {'modo común · ' if COMUN else ''}{'STUB' if STUB else 'real'}")
     if not STUB:
         import sentence_transformers, chromadb
         P(f"sentence-transformers {sentence_transformers.__version__} · chromadb {chromadb.__version__}")
@@ -85,6 +88,10 @@ def main():
         m = Falso() if STUB else __import__("sentence_transformers").SentenceTransformer("all-MiniLM-L6-v2")
         preg = [q for q in datos["answerable"] if not q["excluir"]]
         un = [u for u in datos["unanswerable"] if not u["excluir"]]
+        if COMUN:
+            ok = {d["doc_id"] for d in datos["documents"] if all(x in d["text"] for x in LANGS)}
+            preg = [q for q in preg if q["doc_id"] in ok]
+            P(f"Modo común: {len(ok)} documentos en los tres idiomas; {len(preg)} preguntas con respuesta sobre ellos (las ajenas no dependen del documento).")
         P("idioma | grupo | distancia de Chroma al trozo más cercano")
         for l, t in corp.items():
             E = m.encode(t).tolist()
@@ -109,7 +116,7 @@ def main():
             P(f"{l} | comprobación L2² = 2 × coseno (vectores normalizados): diferencia máxima {maxdif:.4f}")
     P("\nLímites: banco sintético; trozos de 150 palabras; un solo modelo en la parte 2; la distancia al trozo más cercano no es la media sobre todos los trozos.")
     if not STUB:
-        (AQUI / f"resultados_chroma_distancias_{FUENTE}.txt").write_text("\n".join(out), encoding="utf-8")
-        print(f"\nGuardado: {AQUI / f'resultados_chroma_distancias_{FUENTE}.txt'}")
+        (AQUI / f"resultados_chroma_distancias_{FUENTE}{SUF}.txt").write_text("\n".join(out), encoding="utf-8")
+        print(f"\nGuardado: {AQUI / f'resultados_chroma_distancias_{FUENTE}{SUF}.txt'}")
 
 main()
