@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v213 — §2.6: por qué probar el modelo en tu idioma (10/12/2026)
+
+- **Qué es.** Una frase en el test de 20 pares de §2.6 con las cifras de `all-MiniLM-L6-v2` (0,896 en inglés, 0,526 en español) y de un multilingüe (0,947 y 0,929), con remisión a §2.4b. No se añadió ninguna cifra de recall ni se tocó §2.2. Además, verificado el 10/12/2026 en la documentación oficial: 3072 dimensiones de Gemini Embedding y 0,02 USD por millón de tokens de `text-embedding-3-small` (§2.4b, sin cambios). Detalle en `taller/Registro_manual_v212_a_v213.md`.
+
 ## v212 — §1.5 y §2.4b: recuperación multilingüe medida con Belebele (10/12/2026)
 
 - **Qué es.** §2.4b añade una tabla con MRR@10 de siete configuraciones en inglés, español y francés (Belebele, 900 preguntas, 488 pasajes; IC95 % por bloques) y sus límites; §1.5 añade una nota breve con la caída de `all-MiniLM-L6-v2` (0,896 en inglés, 0,526 en español, 0,630 en francés) y remite a §2.4b. Sin cambios en las filas existentes de la tabla de modelos.
