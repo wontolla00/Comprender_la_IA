@@ -167,15 +167,22 @@ def codificar_todo(nombre, pas, qs):
     except Exception: pass
     return ED, EQ, info
 
-def reordenar(S_base, qs_q, pas_d, K=20):
+def reordenar(S_base, qs_q, pas_d, K=20, clave=""):
+    f = CACHE / f"rerank_{re.sub(r'[^A-Za-z0-9._-]', '_', clave)}.npy"
+    if f.exists(): return np.load(f)
     from sentence_transformers import CrossEncoder
     import torch
     ce = CrossEncoder(RERANKER_ID, device="cuda" if torch.cuda.is_available() else "cpu")
     out = np.full_like(S_base, -1e9)
     top = (-S_base).argsort(1)[:, :K]
     pares = [(qs_q[i], pas_d[j]) for i in range(len(top)) for j in top[i]]
-    sc = ce.predict(pares, batch_size=16, show_progress_bar=False).reshape(len(top), K)
+    sc = []
+    for i in range(0, len(pares), 2000):
+        sc.append(np.asarray(ce.predict(pares[i:i + 2000], batch_size=16, show_progress_bar=False)))
+        print(f"  reordenador {clave}: {min(i + 2000, len(pares))}/{len(pares)} pares", flush=True)
+    sc = np.concatenate(sc).reshape(len(top), K)
     for i in range(len(top)): out[i, top[i]] = sc[i]
+    CACHE.mkdir(exist_ok=True); np.save(f, out)
     return out
 
 # ---------- parte B ----------
@@ -231,7 +238,7 @@ def main():
         try:
             mejor = next(c for c in mats if c.endswith("|denso") and c.startswith(("bge-m3", "multilingual-e5-base")))
             S0 = mats[mejor]; mats[mejor.replace("|denso", "|denso+reordenador")] = {
-                (q, d): reordenar(S0[(q, d)], qs[q], pas[d]) for q, d in PARES if q == d}
+                (q, d): reordenar(S0[(q, d)], qs[q], pas[d], clave=f"{mejor}_{q}") for q, d in PARES if q == d}
             P(f"reordenador {RERANKER_ID} sobre {mejor} (top-20, solo misma lengua)")
         except Exception as e:
             fallos.append(("reordenador", f"{type(e).__name__}: {str(e)[:200]}")); P(f"reordenador: FALLO {type(e).__name__}: {str(e)[:160]}")
