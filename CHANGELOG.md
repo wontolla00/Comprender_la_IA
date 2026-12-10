@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v211 — §1.5: distancias con el mismo corpus en los tres idiomas (10/12/2026)
+
+- **Qué es.** El recuadro del umbral sustituye la reserva sobre el tamaño del corpus por la medición en modo común (`test_chroma_distancias.py B --comun`): 97 % de las ajenas en inglés por encima de 1,5 (media 1,74), ninguna en español ni francés. Detalle en `taller/Registro_manual_v210_a_v211.md`.
+
 ## v210 — §1.5: distancias medidas con Chroma (09/12/2026)
 
 - **Qué es.** El recuadro del umbral sustituye la conversión (2 × coseno) por la medición con Chroma real (`test_chroma_distancias.py`, banco B): 90 % de las ajenas en inglés por encima de 1,5 (media 1,69), ninguna en español ni francés (1,06 y 1,13). Añade el sesgo de tamaño de corpus. Detalle en `taller/Registro_manual_v209_a_v210.md`.

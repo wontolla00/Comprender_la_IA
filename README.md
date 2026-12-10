@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v210** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v211** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v211** | §1.5: distancias con el mismo corpus en los tres idiomas |
 | **v205** | Cap. 3: simulador rotulado, definiciones de RAGAS, calibración con fuente (parte sin decisión) |
 | **v204** | Cap. 2: §2.4b con fuentes (OpenAI, nomic) y cita de Neo4j precisada |
 | **v203** | Cap. 2: Neo4j (versiones), Palantir (acciones) y §2.4b («Top MTEB») corregidos tras la verificación |

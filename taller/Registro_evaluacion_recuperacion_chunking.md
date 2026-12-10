@@ -265,3 +265,15 @@ Entorno: sentence-transformers 3.4.1, chromadb 1.5.9. Banco B, trozos de 150 pal
 **Lectura.** (1) Confirmados los límites declarados (256/128/512) con el modelo cargado; el truncado de MiniLM en ES/FR (76 % y 74 %) coincide con el 74–78 % de la parte 2 del chunking; paraphrase-multilingual trunca el 80–89 % con 150 palabras. (2) Chroma devuelve L2² = 2 × coseno (diferencia máxima 0,0000). (3) **Mal resultado para el ejemplo del manual:** con el umbral 1,5, la defensa contra preguntas ajenas funciona solo en inglés (90 %); en español y francés no detecta ninguna ajena (0 %), con MiniLM. Las preguntas cercanas (C2) no se detectan en ningún idioma (0 %).
 
 **Límites.** Un banco, un modelo; el corpus inglés es el doble de grande e incluye documentos largos solo en inglés (no se ha aislado ese efecto); distancia al trozo más cercano, no media sobre todos los trozos.
+
+## Distancias de Chroma, modo común (autor, 10/12/2026 ~10:27; `test_chroma_distancias.py B --comun`; salida íntegra en `resultados_chroma_distancias_B_comun.txt`)
+
+Mismo corpus en los tres idiomas: 23 documentos (en 78 trozos, es 93, fr 93); 202 preguntas con respuesta. Límites de tokens sin cambios sustanciales (MiniLM: ES 76 %, FR 74 % truncados; paraphrase 80–85 %; e5 0 %).
+
+| Idioma | Con respuesta | Ajenas C1 | Cercanas C2 |
+|---|---|---|---|
+| EN | media 0,75; > 1,5: 0 % | media 1,74; > 1,5: **97 %** | media 1,03; 3 % |
+| ES | media 0,69; 0 % | media 1,06; **0 %** | media 0,79; 0 % |
+| FR | media 0,74; 0 % | media 1,13; **0 %** | media 0,87; 0 % |
+
+**Lectura.** El contraste entre idiomas persiste con el mismo corpus: la diferencia no se debe al tamaño del corpus. Sigue sin explicarse por qué MiniLM aleja las ajenas en inglés y no en español ni francés. **Límites:** un banco, un modelo; distancia al trozo más cercano.
