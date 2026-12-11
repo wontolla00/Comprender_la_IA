@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v215 — Cap. 4: correcciones tras la revisión del capítulo (11/12/2026)
+
+- **Qué es.** §4.7b: el recuadro «caso con fecha» sobre el marcado de Claude se reescribe con el estado verificado el 11/12/2026 en la página de soporte de Anthropic (modelos anteriores ya adaptados, detección en vista previa privada, aplicación mundial); la versión de agosto afirmaba lo contrario. §4.7: se retira la cifra «300 $/año» de los certificados C2PA (sin fuente; las tarifas las fijan las CA y hay una oferta gratuita de SSL.com desde 2026). §4.3: el ejemplo inventado «GPT-4 de enero y de septiembre» se sustituye por Chen, Zaharia y Zou (arXiv:2307.09009, marzo frente a junio de 2023), y la causa del no-determinismo a temperatura 0 se corrige según He y Thinking Machines Lab (10/09/2025): falta de invarianza al tamaño del lote, no «el hardware paralelo». Detalle en `taller/Registro_manual_v214_a_v215.md` e informe en `taller/Informe_revision_cap4.md`.
+
 ## v214 — §3.1b y §3.7: calibración y faithfulness medidas (11/12/2026)
 
 - **Qué es.** §3.1b sustituye «Qué pasa con los LLM no se trata aquí» por la medición propia con qwen2.5:7b sobre Belebele (confianza 0,99 frente a acierto 0,88–0,92; confianza verbalizada casi inútil) y añade una nota con Platt frente a isotónica según el tamaño de calibración. La nota de umbrales de §3.7 añade la medición con descomposición en afirmaciones por LLM (1,00 bloquea el 92 % pero castiga al 15 % de las buenas). Detalle en `taller/Registro_manual_v213_a_v214.md`; datos en `taller/datos_evaluacion/`.

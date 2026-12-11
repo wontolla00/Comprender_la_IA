@@ -1,0 +1,12 @@
+# Registro v214 → v215 (11/12/2026)
+
+**Cambios (fragmentos 0086, 0094 y 0095).**
+- §4.7b «Un caso con fecha»: reescrito con el estado a 11/12/2026 según la página de soporte de Anthropic «How Claude marks AI-generated content» (sin fecha de publicación, «actualizada esta semana»): modelos anteriores al 2/08/2026 ya adaptados (sin fechas), algunos con la marca de texto no fiable si `temperature`, `top_p` o `top_k` no son los predeterminados, aplicación mundial, detección en vista previa privada para organizaciones elegibles, herramienta gratuita para credenciales de contenido en archivos. Insignia 2026-08 → 2026-12. La versión de agosto (ningún modelo cumple; detección inexistente) ya no era cierta.
+- §4.7: retirada la cifra «300 $/año» y «lista muy corta» (sin fuente). Fuentes de lo que se afirma ahora: FAQ de C2PA (las tarifas las fijan las CA; el generador debe superar la conformidad) y SSL.com (nivel gratuito desde mayo/junio de 2026: un certificado de nivel 1 al año con 10.000 sellos de tiempo, para productos con registro de conformidad). La tesis del «portero» se mantiene, desplazada del precio a la conformidad.
+- §4.3: el ejemplo «GPT-4 de enero y de septiembre» (inventado) se sustituye por Chen, Zaharia y Zou, arXiv:2307.09009 v3 (31/10/2023): GPT-4 de marzo frente a junio de 2023, primos frente a compuestos 84 % → 51 %, con el límite de una tarea y un periodo.
+- §4.3: «el hardware paralelo introduce no-determinismo residual» → causa según He y Thinking Machines Lab (10/09/2025, leído completo): falta de invarianza al tamaño del lote, variable con la carga del servidor; 80 salidas distintas en 1.000 repeticiones (Qwen3-235B-A22B-Instruct-2507, temperatura 0).
+
+**Verificación.** Páginas y artículos consultados el 11/12/2026 (página de soporte de Anthropic, arXiv 2307.09009, el PDF de Thinking Machines leído entero, C2PA FAQ, SSL.com). Detalle y resto de hallazgos pendientes en `taller/Informe_revision_cap4.md` (B y C no aplicados).
+
+**No aplicado / límites.** Retoques menores C1–C8 del informe y mejoras opcionales B (Norly, cifras de Liang, enlace RAND) quedan pendientes de decisión. La fecha de la adaptación de los modelos anteriores y el contenido exacto de la lista de modelos no se pudieron fechar. El recuadro sigue en el fragmento 0095 (no en `volatil/`).
+Prueba propia relacionada: `taller/datos_evaluacion/test_determinismo.py` (Ollama), resultados pendientes.
