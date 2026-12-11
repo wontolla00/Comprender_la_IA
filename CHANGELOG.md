@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v214 — §3.1b y §3.7: calibración y faithfulness medidas (11/12/2026)
+
+- **Qué es.** §3.1b sustituye «Qué pasa con los LLM no se trata aquí» por la medición propia con qwen2.5:7b sobre Belebele (confianza 0,99 frente a acierto 0,88–0,92; confianza verbalizada casi inútil) y añade una nota con Platt frente a isotónica según el tamaño de calibración. La nota de umbrales de §3.7 añade la medición con descomposición en afirmaciones por LLM (1,00 bloquea el 92 % pero castiga al 15 % de las buenas). Detalle en `taller/Registro_manual_v213_a_v214.md`; datos en `taller/datos_evaluacion/`.
+
 ## v213 — §2.6: por qué probar el modelo en tu idioma (10/12/2026)
 
 - **Qué es.** Una frase en el test de 20 pares de §2.6 con las cifras de `all-MiniLM-L6-v2` (0,896 en inglés, 0,526 en español) y de un multilingüe (0,947 y 0,929), con remisión a §2.4b. No se añadió ninguna cifra de recall ni se tocó §2.2. Además, verificado el 10/12/2026 en la documentación oficial: 3072 dimensiones de Gemini Embedding y 0,02 USD por millón de tokens de `text-embedding-3-small` (§2.4b, sin cambios). Detalle en `taller/Registro_manual_v212_a_v213.md`.
