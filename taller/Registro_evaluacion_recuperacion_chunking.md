@@ -408,3 +408,35 @@ Con logprobs, el 92–95 % de las respuestas tienen confianza ≥ 0,99 y acierta
 
 **Límites.** Un solo modelo (qwen2.5:7b); tarea de elección de respuesta con cuatro opciones (azar = 25 %); posible contaminación de Belebele; la confianza por logprobs de Ollama se normalizó entre las letras A–D (no verificado contra otra implementación); la mayoría de las confianzas casi idénticas limita lo que cualquier calibrador puede aprender; ECE con 10 intervalos; el ECE de pruebas pequeñas es ruidoso (por eso todos los métodos se miden sobre el mismo conjunto); los prompts van en español; no se probó con respuestas de generación libre ni con la faithfulness.
 
+
+
+## Determinismo de la inferencia con Ollama a temperatura 0 (11/12/2026)
+
+**Motivo.** El artículo de He y Thinking Machines Lab (10/09/2025) atribuye el no-determinismo a temperatura 0 a la falta de invarianza al tamaño del lote (con 1.000 repeticiones de un prompt en Qwen3-235B obtuvieron 80 completions distintas). Se quiso medir si un servidor local con un solo usuario muestra algo parecido. Script: `test_determinismo.py` (solo biblioteca estándar). Ejecución del autor en Windows (RTX 5050), Ollama con `qwen2.5:7b`, prompt «Tell me about Richard Feynman», `temperature=0`, `seed=0`, 300 tokens, `OLLAMA_NUM_PARALLEL=1`, `--n 50`. Salida: `resultados_determinismo_qwen2.5_7b_p1.txt/.csv/_textos.json`. La versión de Ollama no se registró.
+
+**Resultados (completions distintas por condición).**
+| Condición | n | distintas | variante mayoritaria |
+|---|---|---|---|
+| A secuencial | 50 | 2 | 49 (V1) y 1 (V0) |
+| B con 3 peticiones de fondo | 50 | 1 | 50 (V0) |
+| C `num_batch`=512 | 16 | 2 | 15 (V1) y 1 (V0) |
+| C `num_batch`=128 | 16 | 1 | 16 (V2) |
+| C `num_batch`=32 | 16 | 2 | 15 (V4) y 1 (V3) |
+| D fría (descargando el modelo antes) | 10 | 1 | 10 (V1) |
+| D caliente (segunda petición justo después) | 10 | 1 | 10 (V5) |
+En total aparecen **6 completions distintas** (V0–V5, de 1.298 a 1.421 caracteres). Las diferencias empiezan en los caracteres 345 a 891 de unos 1.400: los primeros 345 caracteres coinciden en todas.
+
+**Lectura (solo lo que los datos sostienen).**
+1. Con temperatura 0, semilla fija, un solo usuario y el mismo prompt, la salida **no es única** ni siquiera en la condición secuencial (A: 2 distintas en 50; C 512: 2 en 16; C 32: 2 en 16). La divergencia aparece tarde en el texto, hacia la mitad o más.
+2. Dentro de una condición suele salir una sola variante; **entre condiciones cambia**: el modo de A es V1, el de B es V0, el de `num_batch`=128 es V2, el de D caliente es V5. El `num_batch` (tamaño del lote de prefill) cambió el resultado: 512 → V1, 128 → V2, 32 → V4 (además de ocasionales V0 y V3).
+3. D fría (V1, 10 de 10) y D caliente (V5, 10 de 10) difieren de forma sistemática en los 10 pares. Es compatible con que el camino con prefijo en caché y el de prefill completo den resultados numéricos distintos, que es el punto del artículo sobre la caché KV y la atención.
+4. **B no prueba un efecto de la carga**: con `OLLAMA_NUM_PARALLEL=1` las peticiones se encolan y no comparten lote; que B salga con otra variante (V0, 50 de 50) no está explicado. Una hipótesis que no se ha puesto a prueba: las peticiones de fondo con otros prompts sustituyen la caché del prefijo y cada petición medida pasa por un prefill completo.
+
+**Límites y lo que no se puede afirmar.**
+- Un modelo, un prompt, una máquina, una sola ejecución por condición y tamaños pequeños (10–50 repeticiones). No se identificó la causa: no se sabe si es el tamaño de lote, la caché de prefijo, el estado del servidor u otra cosa. La versión antigua del script no guardó el orden de las ejecuciones, así que no se puede decir si las variantes minoritarias eran la primera petición de su condición (V0 aparece una vez en A y una vez en C 512, y 50 de 50 en B).
+- La medida de divergencia es en caracteres, no en tokens, y la comparación entre condiciones es contra la variante mayoritaria de A.
+- No se midió el no-determinismo entre arranques distintos del servidor ni con `NUM_PARALLEL` > 1.
+
+**Siguiente.** Repetir con `--parallel 4` (reiniciando Ollama con `OLLAMA_NUM_PARALLEL=4`) y volver a lanzar A y B para ver si la carga cambia algo cuando sí hay lote compartido; el script ya guarda el orden de aparición de las variantes (`_orden` en el JSON) y conviene anotar la versión de Ollama (`ollama --version`).
+
+**Uso en el manual.** §4.3 (reproducibilidad): permite afirmar con medición propia que, incluso en local y con un usuario, la salida a temperatura 0 puede variar (hasta 6 variantes en 7 condiciones), sin atribuir una causa. Aún no aplicado; decisión del autor.

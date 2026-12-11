@@ -152,7 +152,12 @@ def main():
             f.write(f"moda[{k}] igual a la primera: {m == ref}\n")
     # guardar textos distintos para inspección
     with open(base + "_textos.json", "w", encoding="utf-8") as f:
-        json.dump({k: dict(collections.Counter(v)) for k, v in textos_por.items()}, f, ensure_ascii=False, indent=1)
+        out = {k: dict(collections.Counter(v)) for k, v in textos_por.items()}
+        # orden de aparición: índice de variante por ejecución (v2, 11/12/2026), para ver si la
+        # divergente es la primera de la condición o aparece al azar
+        vistos = {}
+        out["_orden"] = {k: [vistos.setdefault(t, len(vistos)) for t in v] for k, v in textos_por.items()}
+        json.dump(out, f, ensure_ascii=False, indent=1)
     print("Guardado:", base + ".txt/.csv/_textos.json")
 
 

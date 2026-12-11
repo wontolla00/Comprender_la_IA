@@ -1,0 +1,8 @@
+cond,n,unicas,moda,div_min,div_med
+A secuencial,50,2,49,871,871
+B carga K=3,50,1,50,,
+C num_batch=512,16,2,15,871,871
+C num_batch=128,16,1,16,,
+C num_batch=32,16,2,15,579,579
+D fría (recién cargado),10,1,10,,
+D caliente (prefijo en caché),10,1,10,,
