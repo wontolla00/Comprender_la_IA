@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v217 — Laboratorios de errores: correcciones técnicas de cuatro casos (11/12/2026)
+
+- **Qué es.** Caso 3-4: «bajado de 24 h a 72 h» → «subido». Caso 3-3: el escenario pasa a ada-002 → text-embedding-3-small (misma dimensión), porque con dimensiones distintas las bases vectoriales rechazan la consulta; la prueba de sanidad pasa de un umbral fijo de coseno a comparar el recall con la línea base. Caso 2-4: se rehace el cálculo de la caché KV (128 KB por token en Llama 3.1 8B, ~16 GB por secuencia a 128K) y se retira el superlativo sin fuente; la corrección propone cuantizar la caché KV en lugar de solo los pesos. Caso 3-2: «viola el AI Act» → «dificulta cumplir los requisitos de alto riesgo (Anexo III, 5(b))». Quedan pendientes el etiquetado de procedencia de los 22 casos y la guía de lectura. Detalle en `taller/Registro_manual_v216_a_v217.md` e informe en `taller/Informe_revision_laboratorios.md`.
+
 ## v216 — Cap. 4: retoques del informe de revisión (11/12/2026)
 
 - **Qué es.** §4.1 numera los cinco puntos de pérdida de linaje con su rol responsable orientativo (cumple el objetivo de la cabecera). §4.5: se retira «el GDPR del dato» y la logística del registro se ata al Art. 12. §4.6: nota en el widget que distingue nivel de control de categoría legal (Anexo III). §4.7: cifras y límites de Liang et al. (91 ensayos, siete detectores, 61 %), enlace a RAND y a la documentación de SynthID. §4.7b: Arts. 12 y 15(3) ajustados a su texto. §4.3: transparencia sobre la financiación de Pitenin (Norly). Caso 1-3: ada-002 descrito con MIRACL 31,4 % y la medición propia de §2.4b. Detalle en `taller/Registro_manual_v215_a_v216.md`.

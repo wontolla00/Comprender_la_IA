@@ -66,7 +66,7 @@
           "Basándome en los parámetros, el ratio de endeudamiento es del 48%, ligeramente por encima del umbral estándar. Sin embargo, <span class="lab-error-mark">considerando el historial positivo del cliente y la estabilidad del sector en que trabaja, recomiendo APROBAR el préstamo</span> con condiciones especiales..."
         </div>
 </div>
-<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El LLM tomó una decisión que debería ser 100% determinista y auditable. La decisión de aprobación invoca razonamientos cualitativos ("historial positivo", "estabilidad del sector") que (1) no son verificables, (2) no son reproducibles, (3) pueden introducir sesgo no declarado, y (4) violan el AI Act para sistemas de scoring crediticio (alto riesgo). Un auditor no puede explicar por qué se aprobó este préstamo con ratio 48%.</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El LLM tomó una decisión que debería ser 100% determinista y auditable. La decisión de aprobación invoca razonamientos cualitativos ("historial positivo", "estabilidad del sector") que (1) no son verificables, (2) no son reproducibles, (3) pueden introducir sesgo no declarado, y (4) dificultan cumplir los requisitos del AI Act para sistemas de alto riesgo: la evaluación de solvencia de personas físicas figura en el Anexo III, punto 5(b). Un auditor no puede explicar por qué se aprobó este préstamo con ratio 48%.</div>
 <div class="lab-fix"><strong>🔧 Corrección:</strong> El LLM solo extrae datos estructurados (Capa 1). La decisión la toma código determinista con reglas explícitas (Capa 3). El LLM solo comunica la decisión ya tomada (Capa 4). Si el ratio supera el umbral → RECHAZADO, sin excepciones en el modelo. Las excepciones son un proceso humano separado, auditado.</div>
 <div style="margin-top:16px;background:#0f172a;border-radius:8px;overflow:hidden;">
 <div style="background:#1e293b;padding:8px 16px;font-family:monospace;font-size:.72rem;color:#94a3b8;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;">
@@ -1473,26 +1473,26 @@ validateArchitecture();
 &lt;/html&gt;" style="width:100%;height:950px;border:none;display:block;" title="Constructor del Patrón Sándwich"></iframe>
 </div>
 <div class="lab-caso-titulo">Caso 3-3 — Versionado de embedding que invalida el índice en silencio</div>
-<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Sistema RAG sobre base de conocimiento corporativa. El equipo migró de text-embedding-ada-002 a text-embedding-3-large para mejorar la calidad. Migraron el modelo de query pero olvidaron re-indexar el corpus.</p>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Sistema RAG sobre base de conocimiento corporativa. El equipo migró de text-embedding-ada-002 a text-embedding-3-small (también de 1536 dimensiones) para reducir costes. Migraron el modelo de query pero olvidaron re-indexar el corpus.</p>
 <div class="lab-io">
 <div class="lab-input">
 <div class="lab-label">Estado del sistema tras la migración</div>
           Corpus indexado: embeddings de ada-002 (1536 dim)<br/>
-          Modelo de query: text-embedding-3-large (3072 dim)
+          Modelo de query: text-embedding-3-small (1536 dim: mismo tamaño, otro espacio vectorial)
         </div>
 <div class="lab-output">
 <div class="lab-label">⚠ Comportamiento observado</div>
-          Similitud coseno de todas las consultas: <span class="lab-error-mark">entre 0.12 y 0.28</span><br/>
+          Similitud coseno de todas las consultas: <span class="lab-error-mark">baja y casi igual entre fragmentos</span><br/>
           Retrieval devuelve fragmentos aparentemente aleatorios<br/>
-          El sistema no da error: responde con confianza pero con contexto incorrecto
+          La base de datos no da error (las dimensiones coinciden): el sistema responde con confianza pero con contexto incorrecto
         </div>
 </div>
-<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Vectores de dimensionalidad diferente son matemáticamente incomparables. La similitud coseno entre un vector de 1536 dimensiones y uno de 3072 dimensiones no mide nada significativo. El sistema calculaba distancias sin sentido y recuperaba fragmentos aleatorios. Lo crítico: no había ningún error técnico visible — el sistema "funcionaba" generando respuestas coherentes pero basadas en contexto inútil. Sin evaluación continua, esto habría pasado desapercibido.</div>
-<div class="lab-fix"><strong>🔧 Corrección:</strong> Cualquier cambio de modelo de embedding = re-indexación completa obligatoria antes de activar el nuevo modelo en queries. Implementar una prueba de sanidad post-migración: ejecutar 10 consultas canónicas y verificar que la similitud coseno del top-1 supera 0.75. Si no supera, la migración no está completa. Documentar en el runbook: "embedding model version" es un campo de la definición del índice, no un parámetro de runtime.</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Dos modelos de embedding producen espacios vectoriales distintos aunque sus vectores tengan la misma longitud: comparar el vector de consulta de un modelo con los vectores del corpus de otro da un coseno sin significado. Si las dimensiones fueran distintas, la base de datos rechazaría la consulta con un error (por ejemplo, «Vector dimension 1536 does not match the dimension of the index…» en Pinecone); el fallo silencioso solo aparece cuando el tamaño coincide, y por eso es más peligroso. Lo crítico: no había ningún error técnico visible — el sistema "funcionaba" generando respuestas coherentes pero basadas en contexto inútil. Sin evaluación continua, esto habría pasado desapercibido.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Cualquier cambio de modelo de embedding = re-indexación completa obligatoria antes de activar el nuevo modelo en queries. Implementar una prueba de sanidad post-migración: ejecutar 10 consultas canónicas con respuesta conocida y comparar el recall@k con la línea base medida antes de migrar (un umbral fijo de coseno no sirve: su escala depende del modelo). Si cae, la migración no está completa. Documentar en el runbook: "embedding model version" es un campo de la definición del índice, no un parámetro de runtime.</div>
 </div>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso 3-4 — La presión política para eliminar el HITL: cuando el negocio gana y el sistema pierde</div>
-<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Sistema de recomendación de productos financieros para clientes de banca privada. Clasificado como Nivel 2 en el diseño inicial. Arquitectura correcta: el LLM genera la recomendación, un analista la revisa antes de enviarla al cliente (HOTL). En producción desde hace 3 meses. El equipo comercial presenta datos: el tiempo de respuesta ha bajado de 24h a 72h por el cuello de botella en revisión humana. El responsable de negocio propone eliminar la revisión para el 80% de los casos "rutinarios".</p>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Sistema de recomendación de productos financieros para clientes de banca privada. Clasificado como Nivel 2 en el diseño inicial. Arquitectura correcta: el LLM genera la recomendación, un analista la revisa antes de enviarla al cliente (HOTL). En producción desde hace 3 meses. El equipo comercial presenta datos: el tiempo de respuesta ha subido de 24 h a 72 h por el cuello de botella en revisión humana. El responsable de negocio propone eliminar la revisión para el 80% de los casos "rutinarios".</p>
 <div class="lab-io">
 <div class="lab-input">
 <div class="lab-label">Propuesta del negocio</div>
