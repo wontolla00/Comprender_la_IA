@@ -57,6 +57,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 </div>
 <div class="lab-errores" id="lab-cap8-prompt">
 <div class="lab-header">🔴 Laboratorio de errores — Prompt engineering en producción</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso P-1 — Instrucción negativa sin alternativa</div>
@@ -80,7 +81,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVA, NEGATIVA o NEUTRAL."</div>
 <div class="lab-output"><strong>Problema:</strong> El prompt funciona bien en pruebas manuales, pero en producción las reseñas con emojis o sarcasmo se clasifican mal sistemáticamente.</div>
 </div>
-<div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (umbral coseno &gt; 0.85).</div>
+<div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (por ejemplo, un umbral de coseno de 0.85 como punto de partida, a calibrar con tus datos).</div>
 </div>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso P-4 — Prompt frágil: cambia comportamiento con variaciones mínimas</div>

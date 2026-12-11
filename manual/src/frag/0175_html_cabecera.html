@@ -67,7 +67,7 @@
     🔬 Caso de laboratorio 6.11 — Cuando la memoria compilada falla
   </div>
 <div class="lab-caso">
-<div class="lab-caso-title">Caso 6.11-A — La wiki que aprende mal</div>
+<div class="lab-caso-title">Caso 6.11-A — La wiki que aprende mal (caso compuesto; cifras ilustrativas)</div>
 <div class="lab-io">
 <div class="lab-input">
 <div class="lab-label">Configuración del sistema</div>
@@ -79,7 +79,7 @@
       </div>
 </div>
 <div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El LLM compilador (7B cuantizado) no procesó correctamente los contratos con formato de tabla. La wiki internalizó la síntesis incorrecta. Al no haber trazabilidad de página wiki → chunk original, el error fue indetectable hasta que un humano lo notó por anomalía semántica.</div>
-<div class="lab-fix"><strong>🔧 Corrección:</strong> (1) Usar un modelo compilador más potente (≥14B) o verificar cada página wiki contra los chunks fuente antes de publicar. (2) Implementar un pipeline de validación: para cada página wiki, generar 3 preguntas y verificar las respuestas contra el RAG vectorial original. Si divergen más de un umbral, marcar la página para revisión humana. (3) Mantener siempre el RAG vectorial como fallback de referencia.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> (1) Usar un modelo compilador más potente (y medir si de verdad mejora) o verificar cada página wiki contra los chunks fuente antes de publicar. (2) Implementar un pipeline de validación: para cada página wiki, generar 3 preguntas y verificar las respuestas contra el RAG vectorial original. Si divergen más de un umbral, marcar la página para revisión humana. (3) Mantener siempre el RAG vectorial como fallback de referencia.</div>
 </div>
 </div>
 <!-- Checkpoint quiz -->

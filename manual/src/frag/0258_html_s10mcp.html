@@ -743,6 +743,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 <!-- ═══ CHECKPOINT ═══ -->
 <div class="lab-errores" id="lab-mod2">
 <div class="lab-header">🔴 Laboratorio de errores — Módulo 2: Fundamentos propios de la IA</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Fallos en el núcleo de los sistemas IA: retrieval avanzado, agentes y prompting. Aquí la intuición de datos ya no basta — necesitas el modelo mental específico de IA.</p>
 <div class="lab-caso">
@@ -761,7 +762,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 </div>
 </div>
 <div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Al elevar el peso BM25 a 0.8, la búsqueda léxica domina sobre la semántica. Para consultas conceptuales ("garantías para fallos"), el vector semántico era el canal correcto. BM25 recuperó fragmentos con las palabras exactas pero sin la relación conceptual. La solución a "números de contrato fallan" no era subir BM25 globalmente: era añadir un router de consulta que detecte el tipo de búsqueda (exacta vs. conceptual) y ajuste los pesos dinámicamente.</div>
-<div class="lab-fix"><strong>🔧 Corrección:</strong> Implementar query routing: si la consulta contiene patrones de ID o código exacto (regex), aumentar peso BM25 a 0.75. Si es consulta conceptual en lenguaje natural, usar pesos balanceados (0.4/0.6 o 0.5/0.5). Validar el routing sobre las 20 consultas más frecuentes antes de desplegar.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Implementar query routing: si la consulta contiene patrones de ID o código exacto (regex), aumentar peso BM25 a 0.75. Si es consulta conceptual en lenguaje natural, usar pesos balanceados (0.4/0.6 o 0.5/0.5; son valores de partida ilustrativos, calíbralos con tu golden dataset). Validar el routing sobre las 20 consultas más frecuentes antes de desplegar.</div>
 </div>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso 2-2 — Agente que entra en bucle por falta de condición de parada</div>

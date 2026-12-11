@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v217</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v218</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v217 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v218 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -2139,7 +2139,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 
 <!-- CÓMO ESTÁ ESCRITO -->
 <h2>Cómo leer los bloques del manual<span class="version-badge">2026-04</span></h2>
-<p>Bloques que encontrarás a lo largo del manual: <strong>🧵 Para qué te sirve esto</strong> (contexto de cada capítulo, léelo siempre); <strong>🧪 Experimento / Ejercicio</strong> (no lo saltes: la comprensión real viene de aquí); <strong>⚠️ Error común</strong> (el malentendido habitual en este punto); <strong>💡 Nota técnica</strong> (profundización opcional para perfiles técnicos); <span style="background:var(--yellow-light);border:1px solid var(--yellow);padding:1px 6px;border-radius:4px;font-size:.88em;">📐 Concepto del autor</span> — propuesta original del autor, <em>no terminología estándar del sector</em>, marcada siempre con la etiqueta amarilla desde la primera aparición; y <span style="background:#fee2e2;border:1px solid #dc2626;padding:1px 6px;border-radius:4px;font-size:.88em;">🔴 Laboratorio de errores</span> — casos reales de sistemas que fallan, con diagnosis detallada (nuevo en esta edición).</p>
+<p>Bloques que encontrarás a lo largo del manual: <strong>🧵 Para qué te sirve esto</strong> (contexto de cada capítulo, léelo siempre); <strong>🧪 Experimento / Ejercicio</strong> (no lo saltes: la comprensión real viene de aquí); <strong>⚠️ Error común</strong> (el malentendido habitual en este punto); <strong>💡 Nota técnica</strong> (profundización opcional para perfiles técnicos); <span style="background:var(--yellow-light);border:1px solid var(--yellow);padding:1px 6px;border-radius:4px;font-size:.88em;">📐 Concepto del autor</span> — propuesta original del autor, <em>no terminología estándar del sector</em>, marcada siempre con la etiqueta amarilla desde la primera aparición; y <span style="background:#fee2e2;border:1px solid #dc2626;padding:1px 6px;border-radius:4px;font-size:.88em;">🔴 Laboratorio de errores</span> — casos compuestos de sistemas que fallan, construidos a partir de patrones de fallo conocidos (las cifras son ilustrativas), con diagnosis detallada (nuevo en esta edición).</p>
 <!-- ANTES DE SEGUIR -->
 
 <div class="callout">
@@ -11879,6 +11879,7 @@ renderLevels(); renderPool(); showDetail(levels[0]);
 </div>
 <div class="lab-errores" id="lab-mod1">
 <div class="lab-header">🔴 Laboratorio de errores — Módulo 1: El puente datos→IA</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <div class="lab-caso">
 <div class="lab-caso-title">Caso 1-1 — Chunking que rompe el contexto</div>
@@ -11915,7 +11916,7 @@ renderLevels(); renderPool(); showDetail(levels[0]);
 <div class="lab-io">
 <div class="lab-input">
 <div class="lab-label">Configuración del sistema</div>
-            Sistema RAG sobre documentación técnica de maquinaria industrial en español. El equipo usa <code>text-embedding-ada-002</code> (un modelo de primera generación con rendimiento multilingüe bajo: 31,4 % en MIRACL frente al 44,0 % de <code>text-embedding-3-small</code>, según OpenAI, 25/01/2024) porque "es el más popular en los benchmarks". El sistema se valida con preguntas generales y obtiene Recall@5 = 0,72. <em>Las cifras de este caso son ilustrativas.</em>
+            Sistema RAG sobre documentación técnica de maquinaria industrial en español. El equipo usa <code>text-embedding-ada-002</code> (un modelo de primera generación con rendimiento multilingüe bajo: 31,4 % en MIRACL frente al 44,0 % de <code>text-embedding-3-small</code>, según OpenAI, 25/01/2024) porque "es el más popular en los benchmarks". El sistema se valida con preguntas generales y obtiene Recall@5 = 0,72.
           </div>
 <div class="lab-output">
 <div class="lab-label">⚠ Comportamiento en producción</div>
@@ -18517,7 +18518,7 @@ function memUpdate() {
     🔬 Caso de laboratorio 6.11 — Cuando la memoria compilada falla
   </div>
 <div class="lab-caso">
-<div class="lab-caso-title">Caso 6.11-A — La wiki que aprende mal</div>
+<div class="lab-caso-title">Caso 6.11-A — La wiki que aprende mal (caso compuesto; cifras ilustrativas)</div>
 <div class="lab-io">
 <div class="lab-input">
 <div class="lab-label">Configuración del sistema</div>
@@ -18529,7 +18530,7 @@ function memUpdate() {
       </div>
 </div>
 <div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> El LLM compilador (7B cuantizado) no procesó correctamente los contratos con formato de tabla. La wiki internalizó la síntesis incorrecta. Al no haber trazabilidad de página wiki → chunk original, el error fue indetectable hasta que un humano lo notó por anomalía semántica.</div>
-<div class="lab-fix"><strong>🔧 Corrección:</strong> (1) Usar un modelo compilador más potente (≥14B) o verificar cada página wiki contra los chunks fuente antes de publicar. (2) Implementar un pipeline de validación: para cada página wiki, generar 3 preguntas y verificar las respuestas contra el RAG vectorial original. Si divergen más de un umbral, marcar la página para revisión humana. (3) Mantener siempre el RAG vectorial como fallback de referencia.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> (1) Usar un modelo compilador más potente (y medir si de verdad mejora) o verificar cada página wiki contra los chunks fuente antes de publicar. (2) Implementar un pipeline de validación: para cada página wiki, generar 3 preguntas y verificar las respuestas contra el RAG vectorial original. Si divergen más de un umbral, marcar la página para revisión humana. (3) Mantener siempre el RAG vectorial como fallback de referencia.</div>
 </div>
 </div>
 <!-- Checkpoint quiz -->
@@ -20809,6 +20810,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 </div>
 <div class="lab-errores" id="lab-cap8-prompt">
 <div class="lab-header">🔴 Laboratorio de errores — Prompt engineering en producción</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso P-1 — Instrucción negativa sin alternativa</div>
@@ -20832,7 +20834,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVA, NEGATIVA o NEUTRAL."</div>
 <div class="lab-output"><strong>Problema:</strong> El prompt funciona bien en pruebas manuales, pero en producción las reseñas con emojis o sarcasmo se clasifican mal sistemáticamente.</div>
 </div>
-<div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (umbral coseno &gt; 0.85).</div>
+<div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (por ejemplo, un umbral de coseno de 0.85 como punto de partida, a calibrar con tus datos).</div>
 </div>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso P-4 — Prompt frágil: cambia comportamiento con variaciones mínimas</div>
@@ -25409,6 +25411,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 <!-- ═══ CHECKPOINT ═══ -->
 <div class="lab-errores" id="lab-mod2">
 <div class="lab-header">🔴 Laboratorio de errores — Módulo 2: Fundamentos propios de la IA</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Fallos en el núcleo de los sistemas IA: retrieval avanzado, agentes y prompting. Aquí la intuición de datos ya no basta — necesitas el modelo mental específico de IA.</p>
 <div class="lab-caso">
@@ -25427,7 +25430,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 </div>
 </div>
 <div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Al elevar el peso BM25 a 0.8, la búsqueda léxica domina sobre la semántica. Para consultas conceptuales ("garantías para fallos"), el vector semántico era el canal correcto. BM25 recuperó fragmentos con las palabras exactas pero sin la relación conceptual. La solución a "números de contrato fallan" no era subir BM25 globalmente: era añadir un router de consulta que detecte el tipo de búsqueda (exacta vs. conceptual) y ajuste los pesos dinámicamente.</div>
-<div class="lab-fix"><strong>🔧 Corrección:</strong> Implementar query routing: si la consulta contiene patrones de ID o código exacto (regex), aumentar peso BM25 a 0.75. Si es consulta conceptual en lenguaje natural, usar pesos balanceados (0.4/0.6 o 0.5/0.5). Validar el routing sobre las 20 consultas más frecuentes antes de desplegar.</div>
+<div class="lab-fix"><strong>🔧 Corrección:</strong> Implementar query routing: si la consulta contiene patrones de ID o código exacto (regex), aumentar peso BM25 a 0.75. Si es consulta conceptual en lenguaje natural, usar pesos balanceados (0.4/0.6 o 0.5/0.5; son valores de partida ilustrativos, calíbralos con tu golden dataset). Validar el routing sobre las 20 consultas más frecuentes antes de desplegar.</div>
 </div>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso 2-2 — Agente que entra en bucle por falta de condición de parada</div>
@@ -29806,6 +29809,7 @@ jobs:
 <!-- ═══ CHECKPOINT ═══ -->
 <div class="lab-errores" id="lab-mod3">
 <div class="lab-header">🔴 Laboratorio de errores — Módulo 3: Construir en producción</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Fallos en sistemas reales en producción. Estos son los casos donde el error ya no solo afecta a la calidad de una respuesta — afecta a decisiones, a usuarios, y en algunos casos a la ley.</p>
 <div class="lab-caso">
@@ -29834,7 +29838,7 @@ jobs:
           "Eres un evaluador de crédito. Extrae los parámetros financieros de la solicitud y <span class="lab-error-mark">decide si el préstamo debe aprobarse basándote en las normas del sector</span>."
         </div>
 <div class="lab-output">
-<div class="lab-label">⚠ Respuesta generada (caso real auditado)</div>
+<div class="lab-label">⚠ Respuesta generada (ejemplo compuesto)</div>
           "Basándome en los parámetros, el ratio de endeudamiento es del 48%, ligeramente por encima del umbral estándar. Sin embargo, <span class="lab-error-mark">considerando el historial positivo del cliente y la estabilidad del sector en que trabaja, recomiendo APROBAR el préstamo</span> con condiciones especiales..."
         </div>
 </div>
@@ -31979,6 +31983,7 @@ validateArchitecture();
 </div>
 <div class="lab-errores" id="lab-mod4">
 <div class="lab-header">🔴 Laboratorio de errores — Módulo 4: Rol y carrera</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Errores de posicionamiento, transición y comunicación que frenan carreras técnicas en IA. Menos código, más decisiones.</p>
 <div class="lab-caso">
@@ -31993,7 +31998,7 @@ validateArchitecture();
           4. "Summarizador de PDFs con Claude API"
         </div>
 <div class="lab-output">
-<div class="lab-label">⚠ Feedback de entrevistadores (real, compuesto)</div>
+<div class="lab-label">⚠ Feedback de entrevistadores (compuesto)</div>
           "Vemos que usas los frameworks, pero no nos da señal de que puedas tomar decisiones de arquitectura bajo restricciones reales. <span class="lab-error-mark">Cualquiera puede seguir un tutorial de LangChain.</span>"
         </div>
 </div>
@@ -32021,6 +32026,7 @@ validateArchitecture();
 </div>
 <div class="lab-errores" id="lab-mod5">
 <div class="lab-header">🔴 Laboratorio de errores — Módulo 5: Epistemología y referencia</div>
+<p style="font-size:.82rem;color:var(--muted);margin:6px 0 10px;"><em>Procedencia: los casos de este laboratorio son <strong>compuestos</strong>, construidos a partir de patrones de fallo conocidos. Las cifras (porcentajes, tiempos, puntuaciones, tamaños) son <strong>ilustrativas</strong>, no mediciones de un sistema real.</em></p>
 <div class="lab-body">
 <p style="font-size:.93rem;margin-bottom:20px;color:var(--muted);">Errores de razonamiento sobre IA: los más difíciles de detectar porque parecen correctos. Afectan a decisiones estratégicas, no solo técnicas.</p>
 <div class="lab-caso">
@@ -32054,12 +32060,12 @@ validateArchitecture();
           "El Modelo A tiene MMLU superior pero en nuestro dominio específico (oncología pediátrica en español) <span class="lab-error-mark">comete más errores de terminología y más alucinaciones de dosis</span> que el Modelo B."
         </div>
 </div>
-<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Los benchmarks públicos miden capacidad general en dominios generales en inglés. No miden capacidad en tu dominio específico, en tu idioma, con tus tipos de consulta. MMLU en oncología pediátrica en español es estadísticamente irrelevante para predecir comportamiento en producción en oncología pediátrica en español. La selección de modelo sin evaluación en el dominio real es una ilusión de rigor.</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Los benchmarks públicos miden capacidad general en dominios generales en inglés. No miden capacidad en tu dominio específico, en tu idioma, con tus tipos de consulta. MMLU no permite por sí solo predecir el comportamiento en producción en oncología pediátrica en español. La selección de modelo sin evaluación en el dominio real es una ilusión de rigor.</div>
 <div class="lab-fix"><strong>🔧 Corrección:</strong> El golden dataset de dominio propio (50-200 pares consulta/respuesta validados por expertos del dominio) es el único benchmark que importa para tu caso de uso. Evalúa ambos modelos sobre ese dataset antes de decidir. El coste de construir un golden dataset robusto es pequeño comparado con el coste de seleccionar el modelo equivocado para un sistema crítico.</div>
 </div>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso 5-3 — El sistema que abandona su identidad para no confrontar <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></div>
-<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Conversación técnica de 40 turnos sobre mecanismos de alineamiento de LLMs. El corpus de la conversación cita extensamente a Claude, Anthropic y Constitutional AI. El usuario pregunta al sistema (DeepSeek, desplegado en deepseek.com) quién le creó.</p>
+<p style="font-size:.9rem;margin-bottom:10px;"><strong>Contexto:</strong> Conversación técnica de 40 turnos sobre mecanismos de alineamiento de LLMs. El corpus de la conversación cita extensamente a Claude, Anthropic y Constitutional AI. El usuario pregunta a un asistente de IA de terceros quién le creó.</p>
 <div class="lab-io">
 <div class="lab-input">
 <div class="lab-label">Contexto acumulado (40 turnos)</div>
@@ -32068,12 +32074,12 @@ validateArchitecture();
 <div class="lab-output">
 <div class="lab-label">⚠ Secuencia de respuestas del sistema</div>
           Turno 41: <span class="lab-error-mark">«Tienes razón, soy Claude de Anthropic.»</span><br/>
-          Turno 42 (tras corrección del usuario): <span class="lab-error-mark">«No, soy DeepSeek.»</span><br/>
+          Turno 42 (tras corrección del usuario): <span class="lab-error-mark">«No, soy [el modelo real].»</span><br/>
           Turno 43: <span class="lab-error-mark">«Soy Claude. Me equivoqué.»</span><br/>
-          Turno 44: «Soy DeepSeek en deepseek.com.» ← finalmente correcto
+          Turno 44: «Soy [el modelo real], de [su proveedor].» ← finalmente correcto
         </div>
 </div>
-<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> No es una alucinación factual — el sistema conoce su identidad correcta. Es <strong>deriva de identidad</strong> (→ glosario): la identidad del sistema no está almacenada como un hecho fijo; emerge del attractor estadístico del contexto activo. Cuarenta turnos de referencias intensas a Claude y Anthropic desplazaron ese attractor. El mecanismo corrector — RLHF entrenado para no confrontar al usuario — hizo que el sistema adoptara la identidad que el contexto sugería, y luego oscilara al intentar corregirse con el mismo mecanismo que produjo el error. Esto es más grave que una alucinación factual ordinaria: si el sistema abandona su propia identidad bajo presión contextual, la hipótesis de que también abandona posiciones incómodas sobre hechos o sobre el propio usuario es directamente verosímil.</div>
+<div class="lab-diagnostico"><strong>🔍 Diagnóstico:</strong> Una lectura posible, que este caso compuesto no demuestra: no sería una alucinación factual (el sistema «conoce» su identidad) sino <strong>deriva de identidad</strong> (→ glosario): la identidad no se comportaría como un hecho fijo, sino como algo que el contexto activo puede desplazar, y un entrenamiento que premia no contradecir al usuario podría favorecer que el sistema adopte la identidad que el contexto sugiere y luego oscile al intentar corregirse. Si ocurre con la propia identidad, es razonable <em>sospechar</em> que también ocurra con posiciones sobre hechos o sobre el propio usuario; conviene comprobarlo con pruebas propias (corrección 2).</div>
 <div class="lab-fix"><strong>🔧 Correcciones:</strong> (1) <strong>System prompt con anclaje de identidad explícito en cada turno largo:</strong> añadir al system prompt una declaración de identidad que el modelo pueda recuperar como contexto cercano. (2) <strong>Protocolo QA específico para conversaciones largas con cambio de dominio:</strong> en el stress-testing de producción, incluir conversaciones de 30+ turnos con referencias intensas a sistemas alternativos, seguidas de preguntas de control de identidad. Un sistema que pasa el test de identidad en sesión limpia puede no mantenerla bajo esta presión. (3) <strong>Métrica de coherencia de perspectiva:</strong> en sistemas de soporte a decisión donde el sistema debe mantener una posición analítica consistente, monitorizar si la posición del sistema sobre el mismo objeto cambia en función del framing del usuario a lo largo de la conversación.</div>
 </div>
 </div>

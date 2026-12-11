@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v218 — Laboratorios de errores: procedencia declarada (11/12/2026)
+
+- **Qué es.** Los seis laboratorios llevan una nota de procedencia: casos compuestos a partir de patrones de fallo conocidos, con cifras ilustrativas (no mediciones de un sistema real). La guía de lectura (§«Cómo leer los bloques») deja de llamarlos «casos reales». Se retiran las etiquetas «caso real auditado» (3-2) y «real, compuesto» (4-1). El caso 5-3 deja de nombrar un producto de tercero y su diagnóstico pasa a hipótesis; 5-2 suaviza «estadísticamente irrelevante»; 6.11-A retira el umbral «≥14B»; 2-1 y P-3 declaran sus umbrales como valores de partida. Detalle en `taller/Registro_manual_v217_a_v218.md`.
+
 ## v217 — Laboratorios de errores: correcciones técnicas de cuatro casos (11/12/2026)
 
 - **Qué es.** Caso 3-4: «bajado de 24 h a 72 h» → «subido». Caso 3-3: el escenario pasa a ada-002 → text-embedding-3-small (misma dimensión), porque con dimensiones distintas las bases vectoriales rechazan la consulta; la prueba de sanidad pasa de un umbral fijo de coseno a comparar el recall con la línea base. Caso 2-4: se rehace el cálculo de la caché KV (128 KB por token en Llama 3.1 8B, ~16 GB por secuencia a 128K) y se retira el superlativo sin fuente; la corrección propone cuantizar la caché KV en lugar de solo los pesos. Caso 3-2: «viola el AI Act» → «dificulta cumplir los requisitos de alto riesgo (Anexo III, 5(b))». Quedan pendientes el etiquetado de procedencia de los 22 casos y la guía de lectura. Detalle en `taller/Registro_manual_v216_a_v217.md` e informe en `taller/Informe_revision_laboratorios.md`.
