@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v215** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v216** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v216** | Cap. 4: puntos de pérdida de linaje numerados, Arts. 12 y 15, nota legal del widget, fuentes de Liang, RAND y Norly |
 | **v215** | Cap. 4: caso con fecha del marcado de Claude, C2PA, ejemplo de deriva y causa del no-determinismo corregidos |
 | **v214** | §3.1b y §3.7: calibración de un LLM local y faithfulness con descomposición, medidas |
 | **v213** | §2.6: por qué probar el modelo en tu idioma (cifras de Belebele) |

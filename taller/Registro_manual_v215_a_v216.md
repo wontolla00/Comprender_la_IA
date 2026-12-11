@@ -1,0 +1,13 @@
+# Registro v215 → v216 (11/12/2026)
+
+**Cambios (retoques B y C del `taller/Informe_revision_cap4.md`, aprobados por el autor el 11/12/2026).**
+- §4.1 (frag. 0084, C5): tabla con los cinco puntos de pérdida de linaje (pregunta, embedding, retrieval, documentos fuente, generación), cómo se pierde en cada uno y el rol responsable orientativo; remite a §4.2 y a §14.2b. Cumple el objetivo «5 puntos de pérdida de linaje» de la cabecera. Los roles son una asignación típica, no una norma.
+- §4.5 (0088, C2 y C4): «Es el GDPR del dato…» sustituido por «marco de producto y de procesos, no de protección de datos personales; el RGPD sigue aplicándose». «El AI Act la requiere explícitamente» sustituido por el Art. 12 (registro automático de eventos durante la vida útil, trazabilidad adecuada a la finalidad), con remisión al Cap. 16 para el alcance según el papel. Artículo comprobado en artificialintelligenceact.eu el 11/12/2026.
+- §4.6 (0091, C1): nota del widget: el marco mide control, no categoría legal; Anexo III, empleo 4(a) y solvencia 5(b) (salvo detección de fraude). No se tocaron las clasificaciones del widget.
+- §4.7 (0094): Liang et al. con siete detectores, 91 ensayos TOEFL (un foro), 61 % medio de falsos positivos, 88 redacciones estadounidenses de 8.º curso; «exactamente la señal» suavizado a «lo que sugiere el mecanismo» (el artículo dice «suggests»). Enlace a RAND (junio 2025) con su tesis resumida. Enlace a la documentación de SynthID Text («less effective on factual responses»).
+- §4.7b (0095, C4 y C7): Art. 12 y Art. 15(3) ajustados al texto («niveles de exactitud y métricas relevantes declarados en las instrucciones de uso»); «no cumple» → «dificulta sostener esa declaración» (interpretación). Caso 1-3: ada-002 con MIRACL 31,4 % frente a 44,0 % de text-embedding-3-small (OpenAI, 25/01/2024); cifras del caso marcadas como ilustrativas; añadido el dato propio de §2.4b (MiniLM 0,896 → 0,526 de MRR@10 de inglés a español, multilingüe 0,929).
+- §4.3 (0086): se declara que Pitenin fue financiado y realizado por Norly (herramientas de reseñas y visibilidad en IA para hostelería) y que el diseño estaba preregistrado.
+
+**Verificación.** Arts. 12 y 15 leídos en artificialintelligenceact.eu; Anexo III (empleo 4(a), solvencia 5(b)) comprobado antes; Liang y RAND de las búsquedas del informe; MIRACL de OpenAI (anuncio de 25/01/2024) y cifras de §2.4b contra `retrieval_por_config.csv`.
+
+**No aplicado / límites.** El recuadro de §4.7b sigue en el fragmento 0095, no en `volatil/`. Las cifras de los casos 1-1, 1-2 y 1-4 del laboratorio (Faithfulness 0,91 / 0,88 y similares) siguen sin etiquetar como ilustrativas: pendiente de decisión del autor. Solo se marcó el caso 1-3.

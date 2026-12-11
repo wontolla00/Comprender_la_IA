@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v216 — Cap. 4: retoques del informe de revisión (11/12/2026)
+
+- **Qué es.** §4.1 numera los cinco puntos de pérdida de linaje con su rol responsable orientativo (cumple el objetivo de la cabecera). §4.5: se retira «el GDPR del dato» y la logística del registro se ata al Art. 12. §4.6: nota en el widget que distingue nivel de control de categoría legal (Anexo III). §4.7: cifras y límites de Liang et al. (91 ensayos, siete detectores, 61 %), enlace a RAND y a la documentación de SynthID. §4.7b: Arts. 12 y 15(3) ajustados a su texto. §4.3: transparencia sobre la financiación de Pitenin (Norly). Caso 1-3: ada-002 descrito con MIRACL 31,4 % y la medición propia de §2.4b. Detalle en `taller/Registro_manual_v215_a_v216.md`.
+
 ## v215 — Cap. 4: correcciones tras la revisión del capítulo (11/12/2026)
 
 - **Qué es.** §4.7b: el recuadro «caso con fecha» sobre el marcado de Claude se reescribe con el estado verificado el 11/12/2026 en la página de soporte de Anthropic (modelos anteriores ya adaptados, detección en vista previa privada, aplicación mundial); la versión de agosto afirmaba lo contrario. §4.7: se retira la cifra «300 $/año» de los certificados C2PA (sin fuente; las tarifas las fijan las CA y hay una oferta gratuita de SSL.com desde 2026). §4.3: el ejemplo inventado «GPT-4 de enero y de septiembre» se sustituye por Chen, Zaharia y Zou (arXiv:2307.09009, marzo frente a junio de 2023), y la causa del no-determinismo a temperatura 0 se corrige según He y Thinking Machines Lab (10/09/2025): falta de invarianza al tamaño del lote, no «el hardware paralelo». Detalle en `taller/Registro_manual_v214_a_v215.md` e informe en `taller/Informe_revision_cap4.md`.

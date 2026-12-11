@@ -9,3 +9,15 @@
 <li>El LLM L, con la configuración K (temperatura 0.3, prompt P) generó la respuesta R</li>
 </ol>
 <p>Esa es la cadena de linaje completa. Si cambias cualquier eslabón —el modelo de embedding, la versión del corpus, el prompt del sistema— la respuesta puede cambiar aunque la pregunta sea idéntica. <strong>La reproducibilidad en IA requiere fijar explícitamente cada eslabón de la cadena.</strong></p>
+<p>Cada eslabón es, a la vez, un punto donde el linaje se pierde si nadie lo registra. Son los cinco puntos que el §4.2 convierte en campos de log:</p>
+<table>
+<thead><tr><th scope="col">Eslabón</th><th scope="col">Cómo se pierde el linaje</th><th scope="col">Quién responde (rol típico)</th></tr></thead>
+<tbody>
+<tr><td>1. Pregunta</td><td>No se guarda el texto original ni un identificador estable de usuario o sesión.</td><td>Aplicación / producto</td></tr>
+<tr><td>2. Embedding</td><td>No se registran modelo ni versión; un cambio silencioso de versión desplaza todo el espacio vectorial.</td><td>Plataforma de ML</td></tr>
+<tr><td>3. Retrieval</td><td>No se guardan los identificadores de los fragmentos recuperados ni la versión del índice.</td><td>Ingeniería de búsqueda y datos</td></tr>
+<tr><td>4. Documentos fuente</td><td>El fragmento no apunta al documento, su fecha ni su versión.</td><td>Ingeniería de datos y dueño del dato</td></tr>
+<tr><td>5. Generación</td><td>Faltan modelo, configuración (temperatura) y huella del prompt de sistema.</td><td>Equipo de la aplicación</td></tr>
+</tbody>
+</table>
+<p>La asignación de roles es orientativa: ajústala a tu organización con la matriz de derechos de decisión del §14.2b.</p>

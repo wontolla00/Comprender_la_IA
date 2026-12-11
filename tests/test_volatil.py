@@ -63,6 +63,7 @@ EDITADOS = EDITADOS + ("Si la calidad es una distribución, la pregunta operativ
 EDITADOS = EDITADOS + ("⬠ El pentágono del modelo efectivo: manda el lado más bajo",)  # v206
 EDITADOS = EDITADOS + ("0–1 Umbral orientativo: >0.75 para producción", "Alto riesgo de alucinación")
 EDITADOS = EDITADOS + ("Un caso con fecha: cómo escala Anthropic el marcado en Claude 2026-08", "El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse", "Es el mismo patrón de las tres familias de mecanismos descritas arriba, con las fechas pue")  # v215 (reescrito el 11/12/2026, ver taller/Registro_manual_v214_a_v215.md)
+EDITADOS = EDITADOS + ("El trabajo de Liang et al. (Patterns, 2023",)  # v216 (11/12/2026, ver taller/Registro_manual_v215_a_v216.md)
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
