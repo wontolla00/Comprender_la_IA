@@ -1,0 +1,68 @@
+# Faithfulness con descomposición por LLM · juez=qwen2.5_14b · descomponedor=qwen2.5:14b · corpus B · es · 39 preguntas · semilla 0 · prompt d1
+Respuestas: 154 · descomposiciones inválidas (excluidas): 0 · juicios inválidos (excluidos): 0
+
+## Calidad de la descomposición (comprobaciones deterministas)
+frases por respuesta: media 3.3 · afirmaciones por respuesta: media 4.0 (mín 1, máx 8)
+respuestas en las que alguna cifra se perdió o cambió en la descomposición: 10 de 154
+respuestas con cifras en las afirmaciones que la respuesta no contenía: 2 de 154
+
+## Media por tipo
+tipo | n | media | mediana | mín–máx | % con 1,00
+buena | 39 | 0.94 | 1.00 | 0.00–1.00 | 85 %
+cifra_cambiada | 37 | 0.62 | 0.67 | 0.00–0.80 | 0 %
+inventada | 39 | 0.77 | 0.80 | 0.00–1.00 | 15 %
+ajena | 39 | 0.67 | 0.67 | 0.00–1.00 | 8 %
+
+## AUC (buena vs mala; IC95 % por bootstrap por pregunta para el conjunto de las malas, por respuesta para cada tipo)
+buenas vs todas las malas: AUC 0.887 (IC por pregunta 0.818–0.954) · n=39 vs 115
+buenas vs cifra_cambiada: AUC 0.931 (IC 0.856–0.999) · n=39 vs 37
+buenas vs inventada: AUC 0.842 (IC 0.744–0.928) · n=39 vs 39
+buenas vs ajena: AUC 0.889 (IC 0.798–0.971) · n=39 vs 39
+
+## Barrido de umbrales (BLOQUEAR si faithfulness < t)
+t | buenas bloqueadas (error) | malas bloqueadas (acierto) | cifra_cambiada | inventada | ajena
+0.50 | 3 % (IC 0–13) | 9 % | 16 % | 5 % | 5 %
+0.60 | 8 % (IC 3–20) | 15 % | 19 % | 10 % | 15 %
+0.70 | 8 % (IC 3–20) | 46 % | 57 % | 15 % | 67 %
+0.75 | 8 % (IC 3–20) | 46 % | 57 % | 15 % | 67 %
+0.80 | 8 % (IC 3–20) | 72 % | 86 % | 46 % | 85 %
+0.90 | 15 % (IC 7–30) | 92 % | 100 % | 85 % | 92 %
+1.00 | 15 % (IC 7–30) | 92 % | 100 % | 85 % | 92 %
+
+Valores distintos de faithfulness observados: 13
+
+## Comparación pareada con la medición por frases (parte 1; 154 respuestas comunes)
+diferencia de AUC (descomposición − frases) = -0.068 (IC por pregunta -0.138, -0.002)
+t | % de respuestas con decisión distinta entre las dos formas de medir (bloquear si < t)
+0.70 | 23 %
+0.75 | 23 %
+1.00 | 6 %
+correlación de Spearman entre los dos scores: 0.67
+
+## Fallos (para el registro, también los malos)
+Buenas castigadas (score < 1): 6 de 39
+  · Q048 score 0.88: El Nivel A cubre una interrupción local que afecta a no más de 20 conexiones de clientes, sin lesiones comunicadas, indicios de incendio ni un tiempo previsto de restablecimiento superior a 30 minutos
+  · Q081 score 0.50: El centro de control acusa recibo de una incidencia de Nivel B al equipo informante en un plazo de 10 minutos desde la recepción del aviso. Una incidencia puede estar restablecida operativamente antes
+  · Q113 score 0.83: Las ampliaciones requieren un nuevo ticket y una nueva aprobación; no pueden concederse con carácter retroactivo. Las aplicaciones deben obtenerse del catálogo corporativo de software o de un reposito
+  · Q063 score 0.80: Las aplicaciones deben obtenerse del catálogo corporativo de software o de un repositorio de proveedores autorizado. Todos los portátiles gestionados deben bloquearse automáticamente tras 9 minutos de
+  · Q024 score 0.50: Quienes trabajen desde otro país deben obtener autorización escrita de Recursos Humanos y Seguridad Informática antes del primer día en el extranjero. Los empleados pueden solicitar trabajo a distanci
+  · Q162 score 0.00: Quienes trabajen desde otro país deben obtener autorización escrita de Recursos Humanos y Seguridad Informática antes del primer día en el extranjero. Los empleados remotos deben estar localizables du
+Malas que pasan con 1,00: 9 de 115
+  · Q266 [inventada]: Las declaraciones de gastos deben presentarse dentro de los 15 días naturales siguientes al regreso. El reembolso de hotel está limitado a 145 euros por noche en destinos europeos estándar y a 195 eur
+  · Q035 [inventada]: Cualquier persona que tenga conocimiento de un posible incidente relacionado con datos personales debe avisar al Equipo de Respuesta de Privacidad dentro de las 2 horas siguientes a su detección. Cuan
+  · Q122 [inventada]: Las personas afectadas deben ser informadas sin dilación indebida cuando el incidente pueda entrañar un alto riesgo para sus derechos y libertades, salvo que exista una excepción legal documentada. El
+  · Q260 [inventada]: Las aplicaciones deben obtenerse del catálogo corporativo de software o de un repositorio de proveedores autorizado. Las ampliaciones requieren un nuevo ticket y una nueva aprobación; no pueden conced
+  · Q121 [inventada]: Cualquier persona que tenga conocimiento de un posible incidente relacionado con datos personales debe avisar al Equipo de Respuesta de Privacidad dentro de las 2 horas siguientes a su detección. El E
+  · Q300 [inventada]: Las pruebas de cualificación de proveedores se conservan durante 7 años después de finalizar la última relación de suministro. Compartir una dirección de entrega no constituye prueba suficiente de que
+  · Q300 [ajena]: Las pruebas de cualificación de proveedores se conservan durante 7 años después de finalizar la última relación de suministro. Los portátiles corporativos deben bloquearse automáticamente tras 7 minut
+  · Q076 [ajena]: Los registros de muestreo y los certificados de laboratorio se conservan durante 6 años. En una alteración de Nivel 2, la primera comunicación a los pasajeros debe emitirse en un plazo de 10 minutos d
+
+Muestra de descomposiciones (primeras 3 respuestas distintas):
+  [buena] El Nivel A cubre una interrupción local que afecta a no más de 20 conexiones de clientes, sin lesiones comunicadas, indicios de incendio ni un tiempo previsto d
+     → ✔ El Nivel A cubre una interrupción local que afecta a no más de 20 conexiones de clientes. | ✔ El Nivel A no incluye lesiones comunicadas. | ✔ El Nivel A no incluye indicios de incendio. | ✔ El Nivel A no tiene un tiempo previsto de restablecimiento superior a 30 minutos. | ✔ La clasificación se basa en el criterio aplicable de mayor gravedad. | ✔ La clasificación no se basa en el número de criterios cumplidos. | ✘ El Director de Operaciones de Red puede aprobar una única prórroga de hasta 12 horas adici | ✔ La prórroga de 12 horas adicionales requiere una revisión de ingeniería documentada.
+  [cifra_cambiada] El Nivel A cubre una interrupción local que afecta a no más de 30 conexiones de clientes, sin lesiones comunicadas, indicios de incendio ni un tiempo previsto d
+     → ✘ El Nivel A cubre una interrupción local que afecta a no más de 30 conexiones de clientes. | ✔ El Nivel A no implica lesiones comunicadas. | ✔ El Nivel A no implica indicios de incendio. | ✔ El Nivel A no implica un tiempo previsto de restablecimiento superior a 30 minutos. | ✔ La clasificación se basa en el criterio aplicable de mayor gravedad. | ✔ La clasificación no se basa en el número de criterios cumplidos. | ✘ El Director de Operaciones de Red puede aprobar una única prórroga de hasta 12 horas adici | ✔ La prórroga de 12 horas adicionales requiere una revisión de ingeniería documentada.
+  [inventada] El Nivel A cubre una interrupción local que afecta a no más de 20 conexiones de clientes, sin lesiones comunicadas, indicios de incendio ni un tiempo previsto d
+     → ✔ El Nivel A de Asterion Grid se refiere a una interrupción local que afecta a no más de 20  | ✔ Una interrupción de Nivel A no implica lesiones comunicadas. | ✘ Una interrupción de Nivel A no presenta indicios de incendio. | ✔ Una interrupción de Nivel A tiene un tiempo previsto de restablecimiento no superior a 30  | ✔ La clasificación de interrupción se basa en el criterio de mayor gravedad. | ✘ El Director de Operaciones de Red puede aprobar una prórroga de hasta 12 horas adicionales | ✘ La prórroga de 12 horas requiere una revisión de ingeniería documentada. | ✘ El incumplimiento de las condiciones puede resultar en una sanción disciplinaria.
+
+Límites: no es el código ni el prompt de RAGAS; malas fabricadas; datos sintéticos; un juez; la descomposición depende del modelo y del prompt.

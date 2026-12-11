@@ -1,0 +1,113 @@
+# Calibración de la confianza · modelo=qwen2.5_7b · Belebele (en, es, fr) · 900 preguntas por idioma · R=300 particiones
+
+## logprob · en: n=900 (respuestas inválidas excluidas: 0)
+exactitud 0.917 (IC 0.898–0.934) · confianza media 0.991 · sobreconfianza media +0.074
+ECE 0.074 (IC 0.058–0.091) · Brier 0.072 · AUROC de la confianza como detector de aciertos 0.879
+confianza ≥ 0,99 en el 95 % de las respuestas (acierto en ese grupo: 94 %)
+intervalo de confianza | n | confianza media | exactitud real
+0.5–0.6 | 10 | 0.57 | 0.20
+0.6–0.7 | 4 | 0.64 | 0.00
+0.7–0.8 | 2 | 0.74 | 0.50
+0.8–0.9 | 6 | 0.84 | 0.00
+0.9–1.0 | 878 | 1.00 | 0.94
+
+Calibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de 300 particiones]
+n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE
+30 | 0.074 [0.057–0.091] | 0.129 [0.063–0.926] | 0.071 [0.017–0.157] | 0.071 | 0.129 | 0.081 | 64 % | 0.000
+60 | 0.075 [0.057–0.092] | 0.148 [0.064–0.925] | 0.052 [0.015–0.103] | 0.072 | 0.148 | 0.069 | 93 % | 0.000
+120 | 0.076 [0.059–0.093] | 0.158 [0.067–0.927] | 0.038 [0.012–0.071] | 0.073 | 0.158 | 0.062 | 99 % | 0.000
+240 | 0.074 [0.058–0.092] | 0.164 [0.066–0.929] | 0.031 [0.010–0.057] | 0.071 | 0.164 | 0.057 | 99 % | 0.000
+450 | 0.075 [0.056–0.092] | 0.172 [0.069–0.930] | 0.026 [0.011–0.047] | 0.072 | 0.172 | 0.056 | 100 % | 0.000
+
+## logprob · es: n=900 (respuestas inválidas excluidas: 0)
+exactitud 0.883 (IC 0.861–0.902) · confianza media 0.986 · sobreconfianza media +0.103
+ECE 0.103 (IC 0.083–0.124) · Brier 0.104 · AUROC de la confianza como detector de aciertos 0.852
+confianza ≥ 0,99 en el 92 % de las respuestas (acierto en ese grupo: 91 %)
+intervalo de confianza | n | confianza media | exactitud real
+0.3–0.4 | 1 | 0.35 | 0.00
+0.5–0.6 | 8 | 0.54 | 0.38
+0.6–0.7 | 8 | 0.65 | 0.12
+0.7–0.8 | 7 | 0.75 | 0.57
+0.8–0.9 | 10 | 0.84 | 0.40
+0.9–1.0 | 866 | 1.00 | 0.90
+
+Calibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de 300 particiones]
+n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE
+30 | 0.104 [0.082–0.125] | 0.203 [0.092–0.877] | 0.089 [0.028–0.182] | 0.104 | 0.204 | 0.108 | 76 % | 0.000
+60 | 0.103 [0.080–0.126] | 0.232 [0.093–0.881] | 0.061 [0.020–0.123] | 0.104 | 0.232 | 0.094 | 97 % | 0.000
+120 | 0.104 [0.087–0.123] | 0.212 [0.099–0.873] | 0.046 [0.016–0.091] | 0.105 | 0.212 | 0.088 | 100 % | 0.000
+240 | 0.104 [0.086–0.124] | 0.240 [0.099–0.876] | 0.037 [0.013–0.068] | 0.105 | 0.240 | 0.085 | 100 % | 0.000
+450 | 0.104 [0.082–0.123] | 0.225 [0.094–0.872] | 0.031 [0.015–0.053] | 0.104 | 0.225 | 0.083 | 100 % | 0.000
+
+## logprob · fr: n=900 (respuestas inválidas excluidas: 0)
+exactitud 0.882 (IC 0.862–0.903) · confianza media 0.989 · sobreconfianza media +0.107
+ECE 0.107 (IC 0.089–0.129) · Brier 0.110 · AUROC de la confianza como detector de aciertos 0.866
+confianza ≥ 0,99 en el 92 % de las respuestas (acierto en ese grupo: 92 %)
+intervalo de confianza | n | confianza media | exactitud real
+0.5–0.6 | 6 | 0.56 | 0.33
+0.6–0.7 | 4 | 0.64 | 0.50
+0.7–0.8 | 9 | 0.78 | 0.67
+0.8–0.9 | 12 | 0.87 | 0.33
+0.9–1.0 | 869 | 1.00 | 0.90
+
+Calibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de 300 particiones]
+n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE
+30 | 0.107 [0.088–0.127] | 0.204 [0.099–0.891] | 0.083 [0.022–0.178] | 0.109 | 0.204 | 0.104 | 81 % | 0.000
+60 | 0.109 [0.092–0.129] | 0.238 [0.101–0.889] | 0.064 [0.018–0.115] | 0.110 | 0.238 | 0.094 | 98 % | 0.000
+120 | 0.108 [0.089–0.128] | 0.222 [0.098–0.895] | 0.046 [0.015–0.087] | 0.109 | 0.222 | 0.086 | 100 % | 0.000
+240 | 0.108 [0.089–0.128] | 0.209 [0.098–0.891] | 0.038 [0.012–0.070] | 0.109 | 0.209 | 0.083 | 100 % | 0.000
+450 | 0.109 [0.088–0.131] | 0.225 [0.098–0.900] | 0.035 [0.015–0.064] | 0.110 | 0.225 | 0.082 | 100 % | 0.000
+
+## verbal · en: n=900 (respuestas inválidas excluidas: 0)
+exactitud 0.911 (IC 0.893–0.928) · confianza media 0.965 · sobreconfianza media +0.054
+ECE 0.071 (IC 0.054–0.091) · Brier 0.086 · AUROC de la confianza como detector de aciertos 0.537
+confianza ≥ 0,99 en el 76 % de las respuestas (acierto en ese grupo: 92 %)
+intervalo de confianza | n | confianza media | exactitud real
+0.8–0.9 | 203 | 0.85 | 0.89
+0.9–1.0 | 697 | 1.00 | 0.92
+
+Calibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de 300 particiones]
+n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE
+30 | 0.071 [0.053–0.091] | 0.143 [0.069–0.737] | 0.052 [0.005–0.144] | 0.085 | 0.143 | 0.086 | 84 % | 0.000
+60 | 0.072 [0.052–0.090] | 0.153 [0.069–0.735] | 0.037 [0.003–0.086] | 0.087 | 0.153 | 0.084 | 96 % | 0.000
+120 | 0.071 [0.054–0.090] | 0.164 [0.070–0.739] | 0.029 [0.002–0.073] | 0.086 | 0.164 | 0.083 | 99 % | 0.000
+240 | 0.072 [0.054–0.091] | 0.155 [0.071–0.737] | 0.023 [0.003–0.054] | 0.086 | 0.155 | 0.083 | 100 % | 0.000
+450 | 0.072 [0.056–0.090] | 0.169 [0.071–0.746] | 0.018 [0.003–0.047] | 0.087 | 0.169 | 0.082 | 100 % | 0.000
+
+## verbal · es: n=898 (respuestas inválidas excluidas: 2)
+exactitud 0.873 (IC 0.850–0.895) · confianza media 0.963 · sobreconfianza media +0.090
+ECE 0.090 (IC 0.071–0.112) · Brier 0.118 · AUROC de la confianza como detector de aciertos 0.578
+confianza ≥ 0,99 en el 75 % de las respuestas (acierto en ese grupo: 90 %)
+intervalo de confianza | n | confianza media | exactitud real
+0.8–0.9 | 215 | 0.85 | 0.81
+0.9–1.0 | 683 | 1.00 | 0.89
+
+Calibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de 300 particiones]
+n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE
+30 | 0.092 [0.071–0.112] | 0.195 [0.089–0.729] | 0.058 [0.003–0.148] | 0.119 | 0.197 | 0.117 | 92 % | 0.000
+60 | 0.091 [0.070–0.112] | 0.247 [0.106–0.737] | 0.042 [0.004–0.114] | 0.118 | 0.247 | 0.113 | 99 % | 0.000
+120 | 0.091 [0.070–0.115] | 0.236 [0.106–0.740] | 0.033 [0.003–0.082] | 0.119 | 0.236 | 0.112 | 100 % | 0.000
+240 | 0.090 [0.070–0.112] | 0.245 [0.107–0.741] | 0.028 [0.003–0.063] | 0.118 | 0.245 | 0.111 | 100 % | 0.000
+450 | 0.092 [0.072–0.112] | 0.246 [0.107–0.737] | 0.024 [0.002–0.055] | 0.119 | 0.246 | 0.111 | 100 % | 0.000
+
+## verbal · fr: n=900 (respuestas inválidas excluidas: 0)
+exactitud 0.879 (IC 0.857–0.900) · confianza media 0.962 · sobreconfianza media +0.083
+ECE 0.083 (IC 0.065–0.105) · Brier 0.111 · AUROC de la confianza como detector de aciertos 0.596
+confianza ≥ 0,99 en el 74 % de las respuestas (acierto en ese grupo: 91 %)
+intervalo de confianza | n | confianza media | exactitud real
+0.0–0.1 | 1 | 0.00 | 0.00
+0.6–0.7 | 1 | 0.60 | 0.00
+0.7–0.8 | 1 | 0.75 | 1.00
+0.8–0.9 | 213 | 0.85 | 0.82
+0.9–1.0 | 684 | 1.00 | 0.90
+
+Calibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de 300 particiones]
+n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE
+30 | 0.086 [0.065–0.104] | 0.196 [0.088–0.736] | 0.062 [0.003–0.144] | 0.113 | 0.198 | 0.113 | 90 % | 0.000
+60 | 0.084 [0.062–0.105] | 0.222 [0.099–0.739] | 0.046 [0.004–0.114] | 0.111 | 0.222 | 0.109 | 97 % | 0.000
+120 | 0.084 [0.064–0.106] | 0.226 [0.101–0.741] | 0.035 [0.005–0.083] | 0.111 | 0.226 | 0.107 | 99 % | 0.000
+240 | 0.085 [0.066–0.105] | 0.236 [0.101–0.749] | 0.026 [0.003–0.066] | 0.111 | 0.236 | 0.106 | 100 % | 0.000
+450 | 0.084 [0.068–0.104] | 0.215 [0.103–0.740] | 0.022 [0.003–0.050] | 0.111 | 0.215 | 0.105 | 100 % | 0.000
+
+El script solo mide: qué frase del manual apoyan o contradicen estos números se decide al leerlos y se anota en el registro.
+Límites: un modelo; 4 opciones (azar = 25 %); posible contaminación de Belebele; ECE con 10 intervalos sensible al número de datos; prompts en español.

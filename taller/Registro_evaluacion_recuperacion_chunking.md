@@ -367,3 +367,44 @@ Contrastes pareados de nomic contra all-MiniLM-L6-v2|denso (MRR@10, IC95 % por b
 **Límites añadidos.** Los de la sección anterior siguen vigentes (contaminación no comprobada, pasajes cortos, un reordenador, tres modelos sin cargar). Tras esta ejecución, nomic se evalúa con prefijos de tarea («search_query:» y «search_document:»); no se probó sin ellos.
 
 **Proceso.** El reordenador (unos 54 000 pares) no imprimía avance y el autor creyó que la ejecución se había colgado (lo que ocurría era la fase lenta). Tardó unos 32 minutos en total con la caché de embeddings. El script ya imprime el avance y guarda el resultado del reordenador en caché (commit `3c696db`; no se usó en esta ejecución).
+
+### Faithfulness con descomposición en afirmaciones por LLM (autor, 11/12/2026; `test_faithfulness_2.py --juez qwen2.5:14b --corpus B`; `resultados_faithfulness2_qwen2.5_14b_B.*`)
+
+Mismas 39 preguntas y 154 respuestas (buenas, con cifra cambiada, con frase inventada, con frase ajena) que la parte 2; qwen2.5:14b descompone y juzga. La descomposición da de media 4,0 afirmaciones por respuesta (3,3 frases). Comprobaciones deterministas: en 10 de 154 respuestas se perdió o cambió alguna cifra al descomponer; en 2 de 154 apareció una cifra que la respuesta no tenía. Descomposiciones o juicios inválidos: 0.
+
+| Medida | por frases (parte 2) | por descomposición (esta) |
+|---|---|---|
+| AUC, buenas frente a todas las malas | 0,955 (IC 0,904–0,996) | 0,887 (IC por pregunta 0,818–0,954) |
+| buenas con 1,00 | 95 % | 85 % |
+| buenas bloqueadas con 1,00 | 5 % | 15 % (IC 7–30) |
+| malas bloqueadas con 1,00 | 97 % | 92 % (cifra 100 %, inventada 85 %, ajena 92 %) |
+| malas bloqueadas con 0,70 y 0,75 (idénticas) | — | 46 % (cifra 57 %, inventada 15 %, ajena 67 %), con 8 % de buenas bloqueadas |
+
+Diferencia de AUC (descomposición − frases) = −0,068 (IC por pregunta −0,138; −0,002): la descomposición separó algo **peor** que contar frases. Decisión distinta entre las dos formas de medir en el 23 % de las respuestas con 0,70/0,75 y en el 6 % con 1,00; Spearman 0,67.
+
+**Lectura.** Se mantiene la conclusión sobre los umbrales: 0,70 y 0,75 no se distinguen y bloquean menos de la mitad de las alteradas (en esta medición, solo el 15 % de las que añaden una frase inventada); exigir 1,00 bloquea el 92 %. Cambia el coste: con descomposición, 1,00 castiga al 15 % de las respuestas buenas (6 de 39), frente al 5 % por frases. Entre las buenas castigadas hay una con puntuación 0,00 (Q162) y dos con 0,50. Entre las malas que pasan con 1,00 (9 de 115), 6 son «inventada» y 2 «ajena». No se auditó caso a caso si los castigos a buenas son del descomponedor o del juez.
+
+**Límites.** Un juez y un descomponedor (el mismo modelo), un corpus, n = 39; prompt propio, no el de RAGAS; malas fabricadas; la descomposición pierde cifras en el 6 % de las respuestas, lo que puede esconder cambios de cifra; con 39 buenas, 15 % tiene un intervalo de 7–30 %. No se repitió con otros jueces.
+
+### Calibración de la confianza de qwen2.5:7b sobre Belebele (autor, 11/12/2026; `test_calibracion.py --modelo qwen2.5:7b`; 2.700 preguntas en en/es/fr, dos fuentes de confianza; `resultados_calibracion_qwen2.5_7b.*`)
+
+**Aviso de proceso (error mío, corregido).** La primera salida mostraba un ECE de Platt de 0,13–0,25 (con extremos de 0,9), peor que sin calibrar. Era un defecto de mi ajuste: casi todas las confianzas valían ≈1 (el 87–95 % con probabilidad ≥ 0,99), la regresión logística quedaba mal condicionada y el método de Newton sin búsqueda de línea divergía (pesos del orden de 10⁶ en una comprobación). Se sustituyó por un ajuste con x estandarizada, penalización L2 y búsqueda de línea, y se recalcularon las particiones con las respuestas guardadas (sin repetir el LLM). La salida defectuosa se conserva en `resultados_calibracion_qwen2.5_7b_platt_defectuoso.txt`; **sus columnas de Platt no son válidas**, las demás sí (no dependen de Platt).
+
+**Resultados sin calibrar** (qwen2.5:7b, 900 preguntas por idioma; intervalos por bloques de pasaje):
+| | exactitud | confianza media | ECE | AUROC de la confianza |
+|---|---|---|---|---|
+| logprob en / es / fr | 0,917 / 0,883 / 0,882 | 0,991 / 0,986 / 0,989 | 0,074 / 0,103 / 0,107 | 0,879 / 0,852 / 0,866 |
+| verbal en / es / fr | 0,911 / 0,873 / 0,879 | 0,965 / 0,963 / 0,962 | 0,071 / 0,090 / 0,083 | 0,537 / 0,578 / 0,596 |
+
+Con logprobs, el 92–95 % de las respuestas tienen confianza ≥ 0,99 y aciertan el 91–94 % de ellas. Los tramos de baja confianza tienen entre 1 y 12 respuestas y exactitudes muy por debajo de la confianza declarada (p. ej. confianza 0,6–0,7: acierto 0,00–0,50), pero con n tan pequeño no se interpretan. La confianza verbal solo tomó, en la práctica, dos valores (85 y 100): su AUROC (0,54–0,60) es casi el del azar; la calibración no puede arreglar eso.
+
+**Platt frente a isotónica** (ECE medio sobre pasajes no usados; 300 particiones; sin calibrar → Platt / isotónica):
+- logprob, es: n=30: 0,104 → 0,073 / 0,089; n=60: 0,103 → 0,050 / 0,061; n=120: 0,104 → 0,042 / 0,046; n=450: 0,104 → 0,038 / 0,031. La isotónica gana a Platt en el 27 % de las particiones con n=30, 27 % con n=60, 42 % con 120, 55 % con 240 y 63 % con 450. En francés es parecido (36 % → 77 %); en inglés no supera el 51 % (0,026 frente a 0,026 con n=450).
+- Brier (logprob, es): sin calibrar 0,104; con n=30 Platt 0,104 e isotónica 0,108 (peor que sin calibrar); con n=450, 0,090 y 0,083. En inglés con n=30 la isotónica empeora el Brier (0,081 frente a 0,071 sin calibrar).
+- confianza verbal: Platt e isotónica empatan en todo (la isotónica gana entre el 37 % y el 61 % de las particiones), porque solo hay dos valores de confianza.
+- Brier de la isotónica sobre sus propios datos de ajuste (logprob, es): 0,051 con n=30 frente a 0,108 en datos nuevos; 0,062 frente a 0,094 con n=60; 0,075 frente a 0,083 con n=450: la calibración sobre los mismos datos es ilusoriamente buena y el hueco se cierra al crecer n. (El ECE sobre los datos de ajuste sale 0,000 por construcción para la isotónica: no informa.)
+
+**Lectura.** (1) La confianza de este modelo está mal calibrada de partida (sobreconfianza media de +7 a +11 puntos con logprobs; +5 a +9 con la verbalizada) y mejor en inglés que en español o francés. (2) Dos técnicas simples bajan el ECE a 0,02–0,05 con 120 o más ejemplos de calibración. (3) Con 30 ejemplos, Platt mejora y la isotónica casi no (y puede empeorar el Brier); con 240–450 la isotónica empieza a ganar, de forma modesta y no en todos los idiomas: coherente con «Platt con pocos datos, isotónica con muchos». (4) Calibrar no cambia el poder discriminante: la confianza verbalizada seguiría siendo casi inútil para separar aciertos de fallos.
+
+**Límites.** Un solo modelo (qwen2.5:7b); tarea de elección de respuesta con cuatro opciones (azar = 25 %); posible contaminación de Belebele; la confianza por logprobs de Ollama se normalizó entre las letras A–D (no verificado contra otra implementación); la mayoría de las confianzas casi idénticas limita lo que cualquier calibrador puede aprender; ECE con 10 intervalos; el ECE de pruebas pequeñas es ruidoso (por eso todos los métodos se miden sobre el mismo conjunto); los prompts van en español; no se probó con respuestas de generación libre ni con la faithfulness.
+

@@ -100,18 +100,28 @@ def auroc(conf, ok):
         if m.sum() > 1: ranks[m] = ranks[m].mean()
     return float((ranks[:len(a)].sum() - len(a) * (len(a) + 1) / 2) / (len(a) * len(b)))
 def logit(p): p = np.clip(p, 1e-3, 1 - 1e-3); return np.log(p / (1 - p))
-def platt_fit(conf, ok, it=50, l2=1e-4):
-    x = logit(np.asarray(conf, float)); y = np.asarray(ok, float); w = np.array([1.0, 0.0])
+def platt_fit(conf, ok, it=100, l2=1e-3):
+    """Platt scaling: regresión logística sobre el logit de la confianza. v2 (11/12/2026): x estandarizada, penalización L2 en ambos parámetros y
+    búsqueda de línea; la v1 (Newton sin búsqueda de línea) divergía cuando casi todas las confianzas eran ≈1 (pesos del orden de 1e6)."""
+    x = logit(np.asarray(conf, float)); y = np.asarray(ok, float)
     if y.min() == y.max(): return ("const", float(y.mean()))
-    X = np.stack([x, np.ones_like(x)], 1)
+    mu, sd = x.mean(), max(float(x.std()), 1e-6)
+    X = np.stack([(x - mu) / sd, np.ones_like(x)], 1); n = len(y)
+    def f(w):
+        z = np.clip(X @ w, -30, 30); return float(np.mean(np.logaddexp(0, z) - y * z) + 0.5 * l2 * (w @ w))
+    w = np.array([0.0, float(np.log(y.mean() / (1 - y.mean())))])
     for _ in range(it):
-        z = X @ w; p = 1 / (1 + np.exp(-np.clip(z, -30, 30))); g = X.T @ (p - y) + l2 * w * np.array([1, 0]); Hm = (X.T * (p * (1 - p))) @ X + l2 * np.eye(2) + 1e-9 * np.eye(2)
-        step = np.linalg.solve(Hm, g); w = w - step
-        if np.abs(step).max() < 1e-8: break
-    return ("platt", w)
+        z = np.clip(X @ w, -30, 30); p = 1 / (1 + np.exp(-z)); g = X.T @ (p - y) / n + l2 * w
+        Hm = (X.T * (p * (1 - p))) @ X / n + l2 * np.eye(2); step = np.linalg.solve(Hm, g)
+        t = 1.0; f0 = f(w)
+        while f(w - t * step) > f0 - 1e-4 * t * (g @ step) and t > 1e-8: t *= 0.5
+        w = w - t * step
+        if np.abs(t * step).max() < 1e-9: break
+    return ("platt", w, mu, sd)
 def platt_pred(m, conf):
     if m[0] == "const": return np.full(len(conf), m[1])
-    return 1 / (1 + np.exp(-np.clip(logit(np.asarray(conf, float)) * m[1][0] + m[1][1], -30, 30)))
+    z = ((logit(np.asarray(conf, float)) - m[2]) / m[3]) * m[1][0] + m[1][1]
+    return 1 / (1 + np.exp(-np.clip(z, -30, 30)))
 def iso_fit(conf, ok):
     conf = np.asarray(conf, float); ok = np.asarray(ok, float); o = np.argsort(conf, kind="mergesort"); x = conf[o]; y = ok[o]
     ux, inv = np.unique(x, return_inverse=True); sy = np.bincount(inv, y); sw = np.bincount(inv).astype(float)
@@ -192,9 +202,9 @@ def main():
                 if mm.any(): Pf(f"{b/10:.1f}–{(b+1)/10:.1f} | {mm.sum()} | {conf[mm].mean():.2f} | {ok[mm].mean():.2f}")
             # experimento de calibración
             Pf(f"\nCalibración (Platt frente a isotónica), prueba en pasajes no usados. media [intervalo 95 % de {a.R} particiones]")
-            Pf("n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE")
+            Pf("n de calibración | ECE sin calibrar | ECE Platt | ECE isotónica | Brier sin calibrar | Brier Platt | Brier isotónica | % particiones donde gana isotónica (ECE) | ECE isotónica SOBRE LOS DATOS DE AJUSTE (0 por construcción: no informa) | Brier isotónica SOBRE LOS DATOS DE AJUSTE (frente al de prueba)")
             for n in (30, 60, 120, 240, 450):
-                rr = {k: [] for k in ("raw", "pl", "is", "braw", "bpl", "bis", "ajuste")}
+                rr = {k: [] for k in ("raw", "pl", "is", "braw", "bpl", "bis", "ajuste", "bajuste")}
                 for r in range(a.R):
                     perm = rnd.permutation(ups); cal_p = set(perm[: len(perm) // 2]); cal = np.array([i for i in range(len(pas)) if pas[i] in cal_p]); te = np.array([i for i in range(len(pas)) if pas[i] not in cal_p])
                     if n > len(cal) or len(te) < 100: continue
@@ -202,11 +212,11 @@ def main():
                     pp = platt_pred(pm, conf[te]); ip = iso_pred(im, conf[te])
                     rr["raw"].append(ece(conf[te], ok[te])); rr["pl"].append(ece(pp, ok[te])); rr["is"].append(ece(ip, ok[te]))
                     rr["braw"].append(brier(conf[te], ok[te])); rr["bpl"].append(brier(pp, ok[te])); rr["bis"].append(brier(ip, ok[te]))
-                    rr["ajuste"].append(ece(iso_pred(im, conf[s]), ok[s]))
+                    rr["ajuste"].append(ece(iso_pred(im, conf[s]), ok[s])); rr["bajuste"].append(brier(iso_pred(im, conf[s]), ok[s]))
                 if not rr["raw"]: continue
                 f = lambda k: f"{np.mean(rr[k]):.3f} [{np.percentile(rr[k],2.5):.3f}–{np.percentile(rr[k],97.5):.3f}]"
                 gana = 100 * np.mean(np.array(rr["is"]) < np.array(rr["pl"]))
-                Pf(f"{n} | {f('raw')} | {f('pl')} | {f('is')} | {np.mean(rr['braw']):.3f} | {np.mean(rr['bpl']):.3f} | {np.mean(rr['bis']):.3f} | {gana:.0f} % | {np.mean(rr['ajuste']):.3f}")
+                Pf(f"{n} | {f('raw')} | {f('pl')} | {f('is')} | {np.mean(rr['braw']):.3f} | {np.mean(rr['bpl']):.3f} | {np.mean(rr['bis']):.3f} | {gana:.0f} % | {np.mean(rr['ajuste']):.3f} | {np.mean(rr['bajuste']):.3f}")
     Pf("\nEl script solo mide: qué frase del manual apoyan o contradicen estos números se decide al leerlos y se anota en el registro.")
     Pf("Límites: un modelo; 4 opciones (azar = 25 %); posible contaminación de Belebele; ECE con 10 intervalos sensible al número de datos; prompts en español.")
     out = AQUI / f"resultados_calibracion_{nombre}"
