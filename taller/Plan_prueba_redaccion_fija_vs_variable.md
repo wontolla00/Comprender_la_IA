@@ -1,0 +1,173 @@
+# Plan de prueba preregistrado: ¿fijar la redacción de la pregunta aumenta la consistencia de una decisión por umbral?
+
+**Estado:** plan para congelar antes de recoger datos (se comitea antes de la primera tanda; los cambios posteriores se anotan como desviaciones).
+**Fecha del plan:** 12/12/2026 · **Autor:** David · **Scripts:** `taller/datos_evaluacion/redaccion/`
+**Origen:** la medición piloto de 12/12/2026 (`Registro_evaluacion_recuperacion_chunking.md`, «Estabilidad de una decisión agéntica…»; recuadro de §4.3 del manual, v219).
+
+## 1. Qué se quiere saber y qué NO
+
+**Afirmación a poner a prueba.** «En un sistema agéntico que decide comparando con un umbral un valor que da un LLM, usar siempre la misma redacción de la pregunta da decisiones más consistentes que dejar que la redacción varíe.»
+
+La medición piloto la apoya en un solo modelo, con 12 casos sin valor de referencia y 9 sesiones en una hora. Este plan la somete a una prueba más dura: tres modelos de dos familias, tres escenarios, valor de referencia conocido, ocho redacciones con control de equivalencia, tres días con reinicio del servidor, dos formas de medir el valor y análisis fijado de antemano.
+
+**Qué NO se pretende.**
+- Reproducir ni evaluar la tesis del artículo de He y Thinking Machines Lab (invarianza al lote). Esta prueba no la toca.
+- Medir el no determinismo de ejecución en sentido estricto: aquí lo que se mide es la **consistencia de una decisión** ante la sesión y la redacción.
+- Concluir nada sobre APIs en la nube (el lote y la versión del servidor no se controlan allí y no se miden aquí).
+
+## 2. Hipótesis y reglas de lectura (fijadas antes de ver los datos)
+
+| Id | Hipótesis | Tipo | Regla |
+|---|---|---|---|
+| **H1** | El **acuerdo** entre dos consultas independientes de un mismo caso es mayor con redacción **fija** que con redacción **variable** (umbral 50, modo `prob`). | **Primaria** | Apoyada si el IC95 de la diferencia (fija − variable) del agregado de modelos es > 0 **y** lo es en al menos 2 de los 3 modelos. Si no, «no apoyada con estos datos». |
+| H2 | El valor se mueve más entre redacciones que entre sesiones: cociente SD(redacciones)/SD(sesiones) con IC95 inferior > 1. | Secundaria | Se informa por modelo y escenario; no decide H1. |
+| H3 | El efecto crece con el tipo de cambio: triviales < estilo < polaridad e idioma. | Exploratoria | Descriptiva (diferencia absoluta media respecto a W1). |
+| H4 | Las redacciones difieren en exactitud (Brier, sesgo, AUROC frente al valor de referencia): una redacción fija puede ser consistente y estar sesgada. | Exploratoria | Descriptiva; se informa la fija elegida **por validación** (§5). |
+| H5 | La **banda de escalado** y el **acuerdo de 3 redacciones** reducen el desacuerdo a costa de escalar casos. | Exploratoria | Curva escalado–acuerdo–exactitud; sin umbral de éxito. |
+| H6 | Entre días (con reinicio del servidor) no hay deriva sistemática. | Exploratoria | Diferencia media y tasa de decisiones distintas por pares de días. |
+
+Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en cualquier texto que lo cite. No hay corrección por comparaciones múltiples porque hay una sola confirmatoria.
+
+**Qué se escribirá según el resultado** (decidido ahora):
+- H1 apoyada → se mantiene la recomendación de §4.3 (redacción fija) y se actualiza el recuadro con las cifras de este plan.
+- H1 no apoyada o heterogénea (apoyada en 1 de 3 modelos) → el recuadro se matiza («depende del modelo») y se retira la afirmación general.
+- En ambos casos se publican también las exploratorias, incluidas las que no salgan.
+
+## 3. Diseño
+
+**Unidad de análisis:** el **caso** (un conjunto de parámetros de un escenario). Los intervalos se obtienen por bootstrap sobre casos.
+
+| Factor | Niveles | Detalle |
+|---|---|---|
+| Modelo | 3 | `llama3.1:8b`, `qwen2.5:7b`, `qwen2.5:14b` (dos familias; el 14B usa parte de CPU con una GPU de 8 GB). Sustituto si uno falla el piloto: `nemotron-3.5-bolt:e4b`. |
+| Escenario | 3 | S1 retraso de un envío; S2 incidencia tras un despliegue; S3 avería de una máquina. Sin datos personales. |
+| Caso | 30 por escenario (90) | Muestreo estratificado por probabilidad verdadera: 5 casos por cada uno de 6 tramos (0–.15, .15–.30, .30–.45, .45–.60, .60–.80, .80–1). Esto garantiza casos cerca de cualquier umbral razonable. |
+| Redacción | 8 | W1 base (lista formal ES); **triviales** W5 (campos en orden inverso) y W6 (viñetas y verbos sinónimos); **estilo** W2 (prosa), W7 (telegráfica), W8 (rol e instrucción de rigor); **polaridad** W3 (pregunta complementaria, respuesta invertida); **idioma** W4 (inglés). |
+| Sesión | 6 por modelo en `prob` (2 por día), 3 en `sino` (1 por día) | Una sesión = modelo descargado de memoria + 720 peticiones en orden aleatorio distinto (3 escenarios × 30 casos × 8 redacciones). |
+| Día | 3 (D1, D2, D3) | Separados al menos 24 h; el servidor se reinicia al empezar cada día (lo hace `ejecutar_dia.bat`). |
+| Modo | 2 | `prob`: el modelo escribe `{"probabilidad": n}`; `sino`: el modelo responde SI/NO y se lee la probabilidad del primer token (logprobs). `prob` es lo que haría un agente normal y es el **primario**; `sino` es el análisis de sensibilidad con valor continuo. |
+
+**Fijo en todas las peticiones:** temperatura 0, semilla 0, `NUM_PARALLEL=1`, mismo servidor y misma máquina, formato JSON forzado en `prob`, una petición a la vez.
+
+**Valor de referencia.** Cada caso se genera con una función logística conocida p = σ(z(parámetros)) que el LLM nunca ve, y un desenlace y ~ Bernoulli(p) con semilla fija. Así se puede medir exactitud (Brier, AUROC, sesgo frente a p) además de consistencia. Es una referencia **sintética**: dice cuánto se acerca el LLM a una regla conocida, no a la realidad.
+
+**Control de equivalencia.** Antes de empezar, el autor revisa (`python escenarios.py --revision`) un caso por escenario con las 8 redacciones y firma la lista del §8. Los tipos permiten atribuir el efecto: si solo las redacciones **triviales** ya mueven el valor, hay sensibilidad pura; si solo lo hacen idioma y polaridad, hay cambio de significado percibido. Se declara de antemano que W3 (polaridad), W4 (idioma) y W8 (instrucción de rigor) **no** son equivalentes al milímetro.
+
+**Tamaño.** 720 celdas por sesión; 18 sesiones `prob` (12.960 peticiones) + 9 sesiones `sino` (6.480): **19.440 peticiones**. Precisión esperada (a confirmar con el piloto): si la desviación típica de la diferencia por caso fuera de 0,2, el error típico con 90 casos sería de 0,2/√90 ≈ 0,021 y el IC95 tendría una semianchura de unos 0,04. Es un supuesto, no un resultado.
+
+## 4. Variables y definiciones
+
+- **Decisión:** `d = 1` si valor ≥ umbral. Umbrales: 30, 50, 70; **primario 50**.
+- **Acuerdo entre dos consultas independientes** (métrica primaria): probabilidad de que dos llamadas sobre el mismo caso, en **sesiones distintas**, den la misma decisión.
+  - Política **fija** con la redacción w: ambas llamadas usan w. Se promedia sobre las 8 posibles redacciones fijas.
+  - Política **variable**: cada llamada usa una redacción sorteada de las 8 (puede repetirse). Se calcula **exactamente** con los datos factoriales, sin sorteos.
+  - Variantes de variable: solo base y triviales (W1, W5, W6); sin idioma ni polaridad.
+- **Componentes de varianza:** SD entre sesiones (misma redacción) y SD entre redacciones (mismo caso, descontado el ruido de sesión), con cociente e IC95 por bootstrap sobre casos. Ambos son desviaciones típicas (comparación homogénea).
+- **Exactitud:** Brier frente a y (y frente a la tasa base), sesgo y MAE frente a p, AUROC por escenario.
+- **Fija validada:** la redacción se elige por Brier en la mitad A de los casos (índices pares) y se evalúa en la mitad B; evita elegir la «mejor» sobre los mismos datos.
+- **Mitigaciones:** banda de escalado de ±b puntos alrededor del umbral (b = 0, 5, 10, 20), política fija con banda, y acuerdo de 3 redacciones (se decide solo si las tres coinciden); se informa tasa de escalado, acuerdo y exactitud sobre lo decidido.
+
+## 5. Análisis (lo ejecuta `analiza_redaccion.py`, sin decisiones manuales)
+
+1. Calidad de datos por modelo y modo: peticiones sin valor, sesiones válidas.
+2. Componentes de varianza por escenario y total.
+3. Acuerdo fija/variable a los tres umbrales con IC95 (bootstrap sobre casos, 2.000 réplicas, semilla 12345).
+4. H1: tabla por modelo y agregado, con la regla del §2 aplicada y enunciada en el informe.
+5. Exactitud por redacción; fija validada.
+6. Mitigaciones al umbral primario.
+7. Diferencias entre días.
+8. Todo el análisis se repite para el modo `sino`.
+
+**Reglas fijadas:** sesión **válida** = completa (720 celdas) y con ≤ 5 % de peticiones sin valor; las incompletas se excluyen y se listan. Un valor fuera de 0–100 cuenta como sin valor. No se descarta ningún caso ni redacción tras ver datos. Si un modelo tiene más del 5 % de peticiones sin valor en `prob`, se informa aparte y no entra en el agregado de H1 (se sustituye por el modelo de reserva y se declara como desviación).
+
+## 6. Amenazas a la validez y cómo se tratan
+
+| Amenaza | Qué se hace |
+|---|---|
+| Las redacciones no son equivalentes | Control por tipos (§3), revisión firmada (§8), y análisis «solo base y triviales». |
+| La referencia sintética no es la realidad | Se declara; solo se usa para exactitud relativa entre redacciones, nunca para afirmar acierto real. |
+| Valores en múltiplos de 5 (modo `prob`) | El modo `sino` da un valor continuo; se compara. |
+| Un solo servidor y máquina | Se declara; no se generaliza a APIs en la nube. |
+| Sesiones no independientes (mismo proceso, caché) | Descarga del modelo antes de cada sesión, orden aleatorio por sesión, reinicio del servidor cada día; la dependencia que queda se declara. |
+| Elegir después lo que mejor sale | Un solo análisis confirmatorio; reglas y modelo de reserva fijados; la fija se elige por validación. |
+| Pocos casos en el umbral | Muestreo estratificado por p; resultados por escenario y por umbral. |
+| Cambio de versión de Ollama/modelo entre días | Cada registro guarda versión y digest; el análisis los lista; si cambian, se informa. |
+| Error en los scripts | Probados con un servidor simulado y datos sintéticos con efectos conocidos; el piloto revisa el flujo real. |
+
+## 7. Ejecución y planificación
+
+**Cálculo de tiempos** (por sesión de 720 peticiones). Medido: `qwen2.5:14b` en `prob` ≈ 3,7 s por petición (mediana del piloto del 12/12) → ≈ 44 min por sesión. **Estimado, sin medir:** `llama3.1:8b` y `qwen2.5:7b` ≈ 1,5–2,5 s → 18–30 min; `sino` ≈ 1–2,5 s → 12–30 min. El piloto sustituye estas estimaciones por medidas.
+
+| Bloque | Qué | Duración estimada |
+|---|---|---|
+| **D0 · preparación** | Revisión de redacciones, congelar el plan (commit) y **piloto** de los 3 modelos | 1–1,5 h (con su atención al principio) |
+| **D1** | `ejecutar_dia.bat D1` (2 sesiones `prob` + 1 `sino` por modelo) | 3,5–6 h, sin supervisión |
+| **D2** | `ejecutar_dia.bat D2` | 3,5–6 h |
+| **D3** | `ejecutar_dia.bat D3` | 3,5–6 h |
+| **Análisis** | `analiza_redaccion.py` y registro | 30–45 min |
+
+Total de máquina: **≈ 11–18 h** repartidas en 3 días. Orden recomendado: lanzar cada día por la tarde o noche, con el equipo sin suspensión y conectado a la corriente (si hace falta, `powercfg /change standby-timeout-ac 0` mientras dure la prueba). Calendario de ejemplo si empiezas ya: D0 sábado 12/12 o domingo 13/12; D1 domingo o lunes por la tarde; D2 y D3 en los dos días siguientes; análisis el día siguiente a D3.
+
+**Piloto (D0), un modelo cada vez** (perfil `piloto` = escenario S1, 15 casos × 8 redacciones, 120 peticiones por sesión; escribe en ficheros aparte, que **no** entran en el análisis final):
+
+```
+cd C:\Perso\Projects\Trilogia\Obra completa\06_Comprender_la_IA_git\taller\datos_evaluacion\redaccion
+python test_redaccion.py --modelo llama3.1:8b  --modo prob --perfil piloto --sesiones 2 --dia P --salida piloto_llama.jsonl
+python test_redaccion.py --modelo qwen2.5:7b   --modo prob --perfil piloto --sesiones 2 --dia P --salida piloto_qwen7.jsonl
+python test_redaccion.py --modelo qwen2.5:14b  --modo prob --perfil piloto --sesiones 2 --dia P --salida piloto_qwen14.jsonl
+python test_redaccion.py --modelo llama3.1:8b  --modo sino --perfil piloto --sesiones 2 --dia P --salida piloto_llama_sino.jsonl
+python analiza_redaccion.py piloto_llama.jsonl piloto_qwen7.jsonl piloto_qwen14.jsonl --escenarios escenarios_v1.json --boot 300
+```
+
+**Criterios para pasar a D1** (si no se cumplen, se corrige antes de empezar y los datos del piloto se descartan):
+- ≤ 2 % de peticiones sin valor por modelo en `prob`.
+- Más de 5 valores distintos emitidos por modelo (no responde siempre lo mismo) y ningún valor entre 0 y 1 que parezca una fracción.
+- Tiempo por petición medido; con él se recalcula la duración de cada día.
+- En `sino`, el servidor devuelve logprobs (si no, se omite el modo y se declara).
+- El informe del piloto se ejecuta sin errores.
+
+**Lanzamiento de cada día** (en un `cmd` normal; abre su propia ventana de `ollama serve` minimizada y escribe `logs\Dx.log`):
+
+```
+cd C:\Perso\Projects\Trilogia\Obra completa\06_Comprender_la_IA_git\taller\datos_evaluacion\redaccion
+ejecutar_dia.bat D1
+```
+
+**Durante** (opcional, sin analizar resultados): abrir `logs\D1.log` y mirar, cada hora, que la línea de progreso avanza y que «sin valor» sigue por debajo del 5 %. Si Ollama se cae, volver a lanzar el mismo comando: las sesiones incompletas se excluirán solas y se repiten añadiendo sesiones.
+
+**Después de cada día:** no analizar; solo comprobar que los tres `resultados_redaccion_*_prob.jsonl` y los tres `_sino.jsonl` han crecido (≈ 1.440 líneas nuevas por modelo en `prob`, 720 en `sino`).
+
+**Tras D3:**
+```
+python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios_v1.json > analisis_final.txt
+```
+
+## 8. Lista de comprobación previa (firmar antes de D1)
+
+- [ ] He leído `python escenarios.py --revision` y, en cada escenario, las 8 redacciones piden **el mismo evento**, con los **mismos datos** y la **misma escala 0–100**.
+- [ ] Acepto que W3 (polaridad) es la pregunta complementaria y que su respuesta se invierte (valor = 100 − respuesta).
+- [ ] Acepto que W4 (inglés) y W8 (rol y rigor) pueden cambiar el significado percibido y se analizan como tipos aparte.
+- [ ] El sha de `escenarios_v1.json` empieza por `7c5f36e1812fd83b`.
+- [ ] El plan y los scripts están comiteados antes de D1.
+- [ ] El equipo no se suspenderá durante las tandas.
+
+## 9. Ficheros
+
+| Fichero | Para qué |
+|---|---|
+| `escenarios.py` | Genera `escenarios_v1.json` (semilla fija) y el listado de revisión. |
+| `escenarios_v1.json` | 90 casos, 8 redacciones, prompts de ambos modos, p verdadera y desenlace; con sha256. |
+| `test_redaccion.py` | Ejecutor: una sesión = modelo descargado + 720 peticiones en orden aleatorio; añade al `.jsonl`. |
+| `ejecutar_dia.bat` | Reinicia Ollama con `NUM_PARALLEL=1` y lanza el plan de un día. |
+| `analiza_redaccion.py` | Análisis preregistrado y regla de H1. |
+| `resultados_redaccion_<modelo>_<modo>.jsonl` | Datos crudos (una línea por petición, con versión de Ollama, digest y sha de escenarios). |
+
+## 10. Qué se publica y cómo se registra
+
+- Datos crudos, scripts, `analisis_final.txt` y este plan (con las desviaciones que haya) en el repositorio.
+- Entrada en `Registro_evaluacion_recuperacion_chunking.md` e `Indice_pruebas.md` (fila 17), con los malos resultados incluidos.
+- Si H1 se confirma o se matiza, se actualiza el recuadro de §4.3 en una versión nueva; el post puede citar el plan como preregistro.
+
+## 11. Desviaciones registradas
+
+*(vacío: se anota aquí, con fecha y motivo, cualquier cambio respecto a este plan)*
