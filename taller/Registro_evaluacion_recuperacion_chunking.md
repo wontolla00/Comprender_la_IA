@@ -533,3 +533,15 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 
 **Uso en el manual.** Apoyo posible para §4.3 o §10 (agentes): el determinismo de ejecución no es el principal riesgo de una decisión por umbral; lo es la formulación, y conviene una zona de escalado alrededor del umbral. Aún no aplicado; decisión del autor.
 
+## Observación anecdótica: una respuesta de Meta a las 24 redacciones (12/12/2026)
+
+**Qué es.** El autor pegó en un chat de Meta las 8 redacciones de los 3 primeros casos de revisión (S1-04, S2-04, S3-04; probabilidad verdadera 56,3 %, 59,9 % y 47,2 %) y pidió responder a cada una «de forma individual e independiente». Versión del modelo, fecha y hora y si usó razonamiento: no registrados. Las redacciones eran las de antes de las correcciones del 12/12 (anclas de W2, complemento de W3 en S2).
+
+**Resultado (valor del evento tras invertir W3).** S1: 54–62 (W1 57); S2: 58–65 (W1 60); S3: 45–51 (W1 48). Rango por escenario de 6 a 8 puntos.
+
+**Por qué no entra en el análisis.** Fue una sola respuesta larga, no 24 llamadas: los razonamientos se citan entre sí («pesa más que en lista», «vuelve a mandar»), de modo que cada valor está anclado en los anteriores y la dispersión se comprime frente a los ~27 puntos de rango medio de qwen2.5:14b. No hay semilla ni temperatura controlada. Las explicaciones de por qué cambió el valor son relatos a posteriori, no evidencia de mecanismo. Tres casos no permiten juzgar su exactitud (W1 cayó a 1–2 puntos de la referencia en los tres, lo que se anota sin interpretarlo).
+
+**Lo que sí ilustra.** En S3 las ocho redacciones van de 45 a 51; con umbral 50 solo W7 (51) daría «sí». Un rango de 6 puntos basta para cambiar la decisión si el caso está cerca del umbral.
+
+**Seguimiento.** Protocolo manual para repetirlo con varios chats, con una conversación nueva por prompt: `datos_evaluacion/redaccion/prompts_chat.py` (genera `prompts_chat.md`, 72 prompts, y `respuestas_chat_plantilla.csv`) y `analiza_chat.py`. No forma parte del plan preregistrado.
+
