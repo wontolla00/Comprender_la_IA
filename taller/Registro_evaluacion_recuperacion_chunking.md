@@ -429,7 +429,7 @@ En total aparecen **6 completions distintas** (V0–V5, de 1.298 a 1.421 caracte
 **Lectura (solo lo que los datos sostienen).**
 1. Con temperatura 0, semilla fija, un solo usuario y el mismo prompt, la salida **no es única** ni siquiera en la condición secuencial (A: 2 distintas en 50; C 512: 2 en 16; C 32: 2 en 16). La divergencia aparece tarde en el texto, hacia la mitad o más.
 2. Dentro de una condición suele salir una sola variante; **entre condiciones cambia**: el modo de A es V1, el de B es V0, el de `num_batch`=128 es V2, el de D caliente es V5. El `num_batch` (tamaño del lote de prefill) cambió el resultado: 512 → V1, 128 → V2, 32 → V4 (además de ocasionales V0 y V3).
-3. D fría (V1, 10 de 10) y D caliente (V5, 10 de 10) difieren de forma sistemática en los 10 pares. Es compatible con que el camino con prefijo en caché y el de prefill completo den resultados numéricos distintos, que es el punto del artículo sobre la caché KV y la atención.
+3. D fría (V1, 10 de 10) y D caliente (V5, 10 de 10) difieren de forma sistemática en los 10 pares. Era compatible con que el camino con prefijo en caché y el de prefill completo den resultados numéricos distintos, pero **no se replicó** en la tanda con `NUM_PARALLEL=4` (ver más abajo: fría y caliente dieron el mismo texto), así que no se puede sostener como efecto.
 4. **B no prueba un efecto de la carga**: con `OLLAMA_NUM_PARALLEL=1` las peticiones se encolan y no comparten lote; que B salga con otra variante (V0, 50 de 50) no está explicado. Una hipótesis que no se ha puesto a prueba: las peticiones de fondo con otros prompts sustituyen la caché del prefijo y cada petición medida pasa por un prefill completo.
 
 **Límites y lo que no se puede afirmar.**
@@ -437,6 +437,30 @@ En total aparecen **6 completions distintas** (V0–V5, de 1.298 a 1.421 caracte
 - La medida de divergencia es en caracteres, no en tokens, y la comparación entre condiciones es contra la variante mayoritaria de A.
 - No se midió el no-determinismo entre arranques distintos del servidor ni con `NUM_PARALLEL` > 1.
 
-**Siguiente.** Repetir con `--parallel 4` (reiniciando Ollama con `OLLAMA_NUM_PARALLEL=4`) y volver a lanzar A y B para ver si la carga cambia algo cuando sí hay lote compartido; el script ya guarda el orden de aparición de las variantes (`_orden` en el JSON) y conviene anotar la versión de Ollama (`ollama --version`).
+### Tanda con `OLLAMA_NUM_PARALLEL=4` (12/12/2026)
 
-**Uso en el manual.** §4.3 (reproducibilidad): permite afirmar con medición propia que, incluso en local y con un usuario, la salida a temperatura 0 puede variar (hasta 6 variantes en 7 condiciones), sin atribuir una causa. Aún no aplicado; decisión del autor.
+Mismo script (ya con el orden de aparición, `_orden` en el JSON), mismo modelo, prompt, semilla y 300 tokens, `--n 50 --parallel 4`, Ollama 0.40.13 (versión comunicada por el autor antes de la tanda; no consta que fuera la misma en la tanda p1). Servidor reiniciado con `set OLLAMA_NUM_PARALLEL=4`. Salida: `resultados_determinismo_qwen2.5_7b_p4.txt/.csv/_textos.json`.
+
+| Condición | n | distintas | variante (numeración de la tanda p1) |
+|---|---|---|---|
+| A secuencial | 50 | 1 | V2 (50) |
+| B con 3 peticiones de fondo | 50 | 1 | V2 (50) |
+| C `num_batch`=512 | 16 | 1 | V2 (16) |
+| C `num_batch`=128 | 16 | 1 | V2 (16) |
+| C `num_batch`=32 | 16 | 2 | V3 (1, la primera petición) y V4 (15) |
+| D fría | 10 | 1 | V2 (10) |
+| D caliente | 10 | 1 | V2 (10) |
+
+Las tres variantes que aparecen (V2, V3, V4) ya habían salido en la tanda p1, con el mismo texto carácter a carácter. Se identificaron comparando los textos, no los tamaños.
+
+**Lectura (solo lo que los datos sostienen).**
+1. Con 4 ranuras y 3 peticiones de fondo (B), la salida fue idéntica en 50 de 50 y coincide con la de A. En esta tanda **no se observa efecto de la carga**. No se comprobó que las peticiones compartieran lote en el servidor, así que tampoco se puede decir que B reproduzca las condiciones del artículo.
+2. De las 7 condiciones, 6 dieron una sola variante. La única con dos fue `num_batch`=32, y **la variante minoritaria fue la primera petición de la condición** (`_orden`: 1, 2, 2, …). En la tanda p1 ese mismo par (V3 una vez, V4 quince) apareció también con `num_batch`=32, pero allí no se guardó el orden. Es compatible con que la primera petición tras recargar el modelo con otras opciones siga un camino numérico distinto; no se ha comprobado.
+3. **No se replicó** lo de la tanda p1: dentro de A (49 + 1), de C 512 (15 + 1), la diferencia entre D fría y D caliente (10 de 10) ni el efecto de `num_batch` entre 512 y 128. En p4 todo eso da el mismo texto (V2).
+4. **Lo que sí se mantiene:** el texto de A **cambió entre las dos tandas** (V1 en p1, V2 en p4) con el mismo modelo, prompt, semilla y temperatura 0. Lo que difiere entre tandas es al menos `NUM_PARALLEL` (1 frente a 4, que reparte el contexto entre ranuras) y el arranque del servidor; la versión de Ollama de p1 no consta. No se puede atribuir el cambio a una de esas causas.
+
+**Límites.** Un modelo, un prompt, una máquina, una ejecución por tanda y condición. Las dos tandas difieren en más de un factor a la vez (`NUM_PARALLEL`, reinicio, posiblemente versión). No se midió la divergencia en tokens ni se usaron logprobs. No se verificó el reparto en lote del servidor.
+
+**Siguiente (opcional).** (a) Repetir A, C y D con `OLLAMA_NUM_PARALLEL=1` y el script actual, para ver si la variación interna de p1 reaparece y si la minoritaria es la primera petición; (b) ejecutar con `--ntok` 1000 y un segundo modelo (por ejemplo `llama3.1:8b`); (c) con `--logprobs`, localizar el primer token donde divergen V2, V3 y V4.
+
+**Uso en el manual.** §4.3: lo que ambas tandas permiten decir con medición propia es que, con un servidor local, temperatura 0, semilla fija y un solo usuario, **la salida fue estable dentro de una configuración del servidor en la mayoría de condiciones (con una excepción en la primera petición tras cambiar `num_batch`) pero distinta entre dos configuraciones del servidor**, sin atribuir causa. La afirmación más fuerte de la tanda p1 («hasta 6 variantes») no debe usarse sola. Aún no aplicado; decisión del autor.
