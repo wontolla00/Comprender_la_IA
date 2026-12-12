@@ -1,0 +1,59 @@
+# Fase 2 (ampliación preregistrada): la misma decisión con una regla de cálculo fija y común
+
+**Estado:** diseño previo a recoger datos de la fase 2. Se añade a `Plan_prueba_redaccion_fija_vs_variable.md` (fase 1), que no se modifica. **Fecha:** 12/12/2026.
+
+## 1. Objetivo
+
+La fase 1 mide cuánto varía el valor de un LLM cuando **estima sin conocer la regla**. La fase 2 repite los mismos casos y redacciones **dando la regla de cálculo** en el prompt. La diferencia entre ambas condiciones es la parte de la volatilidad atribuible al **juicio** (ideas previas, criterio), frente a la **ejecución** (leer datos, sumar, convertir, invertir el complemento).
+
+## 2. Diseño
+
+- **Una regla por escenario (3), no una por pregunta.** Las 8 redacciones de un caso piden lo mismo y deben llevar la misma regla; si no, se mezcla el efecto de la regla con el de la redacción.
+- **Regla = tabla de puntos + tabla de conversión a probabilidad** (`fase2_reglas.py`). Sin exponenciales: el resultado es exacto y calculable a mano. Respuesta correcta única; para W3 es 100 − P.
+- **Mismos 72 prompts de `prompts_chat.md`** (9 casos × 8 redacciones), con el bloque de la regla antepuesto (en inglés para W4). Orden aleatorio propio (semilla 20261213).
+- **Dos poblaciones:** (a) chats manuales (`prompts_chat_fase2.md`, una conversación nueva por prompt); (b) opcional, los tres modelos locales con los 720 prompts por sesión, si la fase 1 sale con material suficiente. (b) requiere ampliar `test_redaccion.py` con una opción `--regla` y se preregistrará aparte.
+- Se registra el uso de **herramientas de cálculo o ejecución de código** en `nota`: cambia lo que se mide.
+
+## 3. Hipótesis (fijadas antes de ver datos)
+
+| Id | Hipótesis | Lectura |
+|---|---|---|
+| F2-H1 | Con regla, el **rango medio entre redacciones** del mismo caso baja respecto a la fase 1 (mismo modelo y casos). | Descriptiva por modelo: diferencia de rangos medios. |
+| F2-H2 | Con regla, el error residual se concentra en **W3** (inversión del complemento) y en las redacciones con formato distinto (W4, W7). | Error absoluto medio por redacción. |
+| F2-H3 | Con regla, el **acuerdo entre modelos** (misma decisión al umbral 50) sube respecto a la fase 1. | Fracción de modelos que coinciden por caso, ambas fases. |
+| F2-H4 | Parte de la volatilidad de la fase 1 se debe a juicio y no a ejecución: el rango de la fase 1 es mayor que el de la fase 2 en la mayoría de modelos. | Conteo de modelos con fase 1 > fase 2. |
+
+Todas son exploratorias (pocos casos, un solo intento por prompt en chats). No hay umbral de éxito confirmatorio.
+
+## 4. Métricas
+
+Aciertos exactos, error absoluto medio frente a la respuesta correcta, error por redacción, rango entre redacciones por caso, y con `--fase1` la comparación con la misma persona y modelo sin regla (`analiza_fase2.py`).
+
+## 5. Reglas (resumen; el detalle está en `fase2_reglas.py`)
+
+| Escenario | Puntos que suma | Rango de puntos |
+|---|---|---|
+| S1 envío | distancia (0–2), retraso medio (0–6), 2 × alerta, 1 × festivos, plazo (0 a −2) | 1–13 |
+| S2 despliegue | ficheros (0–5), cobertura (0–4), 3 × viernes, antigüedad (0–2), 3 − revisores | 5–17 |
+| S3 avería | horas (0–5), temperatura (0–3), 2 × vibración, edad (0–2), 1 × averías | 0–18 |
+
+Conversión común: total < 2 → 5 %; < 4 → 12; < 6 → 25; < 8 → 40; < 10 → 55; < 12 → 70; < 14 → 82; ≥ 14 → 92. Las reglas son **inventadas** y no tienen valor causal; solo fijan una referencia exacta.
+
+## 6. Amenazas a la validez
+
+- Si las reglas son demasiado fáciles, todos los modelos aciertan y no hay nada que comparar (se informa tal cual).
+- Un modelo con intérprete de código ejecutará exacto: no se compara con uno que calcula a mano.
+- Los chats cambian de versión y no tienen temperatura ni semilla controladas.
+- Los umbrales de los tramos de la regla caen cerca de valores del generador (p. ej. 55 °C, 80 %); es adrede, para forzar lectura cuidadosa.
+
+## 7. Cómo ejecutarlo
+
+```
+python fase2_reglas.py            # distribución de P en los 90 casos
+python fase2_reglas.py --chat     # prompts_chat_fase2.md, respuestas_fase2_plantilla.csv, soluciones_fase2.csv
+python analiza_fase2.py respuesta_fase2_<modelo>.csv soluciones_fase2.csv --fase1 respuesta_chat_<modelo>.csv
+```
+
+## 8. Desviaciones registradas
+
+*(vacío)*
