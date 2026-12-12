@@ -1,0 +1,13 @@
+modelo=qwen2.5:7b prompt=en ntok=300 seed=0 NUM_PARALLEL=1 carga=3 n=30
+{"n": 30, "unicas": 1, "moda": 30, "div_min": null, "div_med": null, "cond": "A secuencial"}
+{"n": 10, "unicas": 1, "moda": 10, "div_min": null, "div_med": null, "cond": "C num_batch=512"}
+{"n": 10, "unicas": 1, "moda": 10, "div_min": null, "div_med": null, "cond": "C num_batch=128"}
+{"n": 10, "unicas": 2, "moda": 9, "div_min": 579, "div_med": 579, "cond": "C num_batch=32"}
+{"n": 10, "unicas": 1, "moda": 10, "div_min": null, "div_med": null, "cond": "D fría (recién cargado)"}
+{"n": 10, "unicas": 1, "moda": 10, "div_min": null, "div_med": null, "cond": "D caliente (prefijo en caché)"}
+moda[A secuencial] igual a la primera: True
+moda[C num_batch=512] igual a la primera: True
+moda[C num_batch=128] igual a la primera: True
+moda[C num_batch=32] igual a la primera: False
+moda[D fría (recién cargado)] igual a la primera: True
+moda[D caliente (prefijo en caché)] igual a la primera: True

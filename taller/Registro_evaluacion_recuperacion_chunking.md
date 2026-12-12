@@ -461,6 +461,28 @@ Las tres variantes que aparecen (V2, V3, V4) ya habían salido en la tanda p1, c
 
 **Límites.** Un modelo, un prompt, una máquina, una ejecución por tanda y condición. Las dos tandas difieren en más de un factor a la vez (`NUM_PARALLEL`, reinicio, posiblemente versión). No se midió la divergencia en tokens ni se usaron logprobs. No se verificó el reparto en lote del servidor.
 
-**Siguiente (opcional).** (a) Repetir A, C y D con `OLLAMA_NUM_PARALLEL=1` y el script actual, para ver si la variación interna de p1 reaparece y si la minoritaria es la primera petición; (b) ejecutar con `--ntok` 1000 y un segundo modelo (por ejemplo `llama3.1:8b`); (c) con `--logprobs`, localizar el primer token donde divergen V2, V3 y V4.
+### Repetición con `OLLAMA_NUM_PARALLEL=1` (tanda p1b, 12/12/2026)
 
-**Uso en el manual.** §4.3: lo que ambas tandas permiten decir con medición propia es que, con un servidor local, temperatura 0, semilla fija y un solo usuario, **la salida fue estable dentro de una configuración del servidor en la mayoría de condiciones (con una excepción en la primera petición tras cambiar `num_batch`) pero distinta entre dos configuraciones del servidor**, sin atribuir causa. La afirmación más fuerte de la tanda p1 («hasta 6 variantes») no debe usarse sola. Aún no aplicado; decisión del autor.
+Para separar el efecto de `NUM_PARALLEL` del resto de diferencias entre las tandas p1 y p4. Mismo script (opción `--etiqueta b`), mismo modelo, prompt, semilla y 300 tokens; solo condiciones A, C y D, con `--n 30` (C y D con 10). Servidor reiniciado con `NUM_PARALLEL=1`. Salida: `resultados_determinismo_qwen2.5_7b_p1b.txt/.csv/_textos.json`. La versión de Ollama no la registra el script; el autor comunicó 0.40.13 antes de la tanda p4 y se presume la misma instalación (no comprobado).
+
+| Condición | n | distintas | variante |
+|---|---|---|---|
+| A secuencial | 30 | 1 | V2 (30) |
+| C `num_batch`=512 | 10 | 1 | V2 (10) |
+| C `num_batch`=128 | 10 | 1 | V2 (10) |
+| C `num_batch`=32 | 10 | 2 | V3 (1, la primera petición) y V4 (9) |
+| D fría | 10 | 1 | V2 (10) |
+| D caliente | 10 | 1 | V2 (10) |
+
+**Lectura (solo lo que los datos sostienen).**
+1. **p1b reproduce p4 texto por texto**: mismas variantes (V2 en todas las condiciones, V3 y V4 en `num_batch`=32) y mismo patrón, con la variante minoritaria en la primera petición de `num_batch`=32. Con `NUM_PARALLEL` 1 o 4 el resultado en este modelo, prompt y máquina es el mismo. **`NUM_PARALLEL` no explica la diferencia con la tanda p1.**
+2. **Lo que queda sin explicar es la tanda p1** (11/12, noche): otro texto en A (V1), variación interna (A 49+1, `num_batch`=512 15+1), diferencia entre fría y caliente y efecto de `num_batch` entre 512 y 128. Observación sobre los tiempos: p1 tardó unos 10,1 s por petición en A (503 s / 50), frente a 7,6 s en p4 (379 s / 50) y 7,7 s en p1b (230 s / 30), es decir, un 30 % más. Eso indica que el sistema estaba en otro estado en p1 (versión de Ollama, carga de la GPU u otro factor), pero **no se ha podido determinar cuál**, y no consta la versión de Ollama de p1.
+3. **`num_batch`=32 se reproduce en las tres tandas** (una petición V3 y el resto V4; en p4 y p1b la V3 es la primera de la condición; en p1 no se guardó el orden). Es el único efecto estable de este experimento. Es compatible con que la primera petición tras recargar el modelo con `num_batch`=32 siga otro camino numérico; no se ha comprobado.
+
+**Conclusión del conjunto de tandas (p1, p4, p1b).** Con temperatura 0, semilla fija y un solo usuario, el texto fue idéntico entre repeticiones en la gran mayoría de condiciones de p4 y p1b; en la tanda p1 hubo variantes dentro de condiciones y entre ellas, sin causa identificada. No se observó ningún efecto de la carga concurrente. El experimento **no reproduce** el hallazgo del artículo (80 completions distintas en 1.000) y no lo contradice: aquel caso es un servidor con lotes variables bajo carga real, que aquí no se ha podido emular.
+
+**Límites.** Un modelo, un prompt, una máquina; n pequeño (10 a 50); versión de Ollama de p1 desconocida; divergencia medida en caracteres; sin logprobs; la carga de B no se verificó como lote compartido.
+
+**Siguiente (opcional, no prioritario).** `--ntok` 1000 y un segundo modelo; `--logprobs` para ver el primer token de divergencia entre V2, V3 y V4; registrar la versión de Ollama en la salida del script (`/api/version`) para que no vuelva a quedar sin anotar.
+
+**Uso en el manual.** §4.3 admite, como máximo, una nota prudente con medición propia: *«en una prueba local con un modelo de 7B, temperatura 0 y semilla fija, el texto fue idéntico entre repeticiones en dos tandas, pero una tanda anterior con la misma configuración nominal produjo variantes; no se identificó la causa»*. No apoya por sí sola la tesis de la falta de invarianza al lote (la carga no tuvo efecto). Aún no aplicado; decisión del autor.
