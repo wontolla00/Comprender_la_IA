@@ -1,0 +1,5 @@
+cond,n,unicas,moda,div_min,div_med
+A secuencial,30,1,30,,
+C num_batch=512,10,1,10,,
+C num_batch=128,10,1,10,,
+C num_batch=32,10,2,9,579,579

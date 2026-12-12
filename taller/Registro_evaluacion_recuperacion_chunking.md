@@ -486,3 +486,26 @@ Para separar el efecto de `NUM_PARALLEL` del resto de diferencias entre las tand
 **Siguiente (opcional, no prioritario).** `--ntok` 1000 y un segundo modelo; `--logprobs` para ver el primer token de divergencia entre V2, V3 y V4; registrar la versión de Ollama en la salida del script (`/api/version`) para que no vuelva a quedar sin anotar.
 
 **Uso en el manual.** §4.3 admite, como máximo, una nota prudente con medición propia: *«en una prueba local con un modelo de 7B, temperatura 0 y semilla fija, el texto fue idéntico entre repeticiones en dos tandas, pero una tanda anterior con la misma configuración nominal produjo variantes; no se identificó la causa»*. No apoya por sí sola la tesis de la falta de invarianza al lote (la carga no tuvo efecto). Aún no aplicado; decisión del autor.
+
+### Con logprobs (tanda p1lp, 12/12/2026)
+
+Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya registrada por el script), condiciones A (n=30) y C (n=10 por valor de `num_batch`), con `--logprobs --top 5`. Salida: `resultados_determinismo_qwen2.5_7b_p1lp.txt/.csv/_textos.json` y `_logprobs.json` (3,5 MB), analizado con `analiza_logprobs.py` y con comprobaciones adicionales sobre el JSON.
+
+**Hechos medidos.**
+1. **Pedir logprobs no cambió el texto**: A, C 512 y C 128 dan el mismo texto que en p4 y p1b (V2), y C 32 da otra vez V3 (una, la primera petición) y V4 (nueve).
+2. **Dentro de una condición, de la segunda petición en adelante los logprobs son idénticos al bit** (diferencia exactamente 0 entre las peticiones 1 a 29 de A, entre las 1 a 9 de C 128, de C 512 y de C 32).
+3. **La primera petición difiere del resto** en A (hasta 0,2226 nats, desde el primer token), en C 128 (mismo valor, y es bit a bit igual a la primera de A) y en C 32. En C 512 la primera petición coincide con las siguientes y con A[1..].
+4. **`num_batch`=32 cambia los logprobs frente a 512/128**: hasta 0,196 nats, y el texto diverge en el token nº 84: A elige « New» (lp −1,164) frente a « Queens» (−1,328), y C 32 elige « Queens» (−1,258) frente a « New» (−1,342). La diferencia New menos Queens pasa de +0,164 a −0,085.
+5. **La variante de la primera petición de C 32** (V3) diverge del resto de C 32 en el token nº 142, una casi igualdad entre « The» y « Complex» (diferencia de logprob de 0,024 en la variante mayoritaria y de 0,007 en sentido contrario en la variante), con diferencias previas en el prefijo de hasta 0,091 nats.
+6. Los tokens con margen (primer menos segundo candidato) inferior a 0,2 nats son 11 a 14 de 300 en cada secuencia; el mínimo está entre 0,006 y 0,062.
+
+**Lectura prudente.**
+- Los textos cambian donde hay un empate casi exacto entre dos candidatos y la diferencia numérica de la ruta de cálculo supera ese margen. Eso encaja con 4 y 5, pero es una lectura de unos pocos puntos, no una prueba.
+- El patrón «la primera petición difiere y las siguientes son idénticas al bit» encaja con una hipótesis: la primera petición hace el prefill completo y las siguientes reutilizan el prefijo en caché. **Es una hipótesis, no está comprobada**: no se ejecutó D con logprobs, y no se puede separar «sin caché de prefijo» de «primera tras recargar el modelo». Predice que en D la fría coincidirá con la primera petición de A y la caliente con las siguientes.
+- No explica por qué la tanda p1 (11/12) dio otro texto en A; la versión de Ollama de aquella tanda no consta.
+
+**Límites.** Un modelo, un prompt, una máquina; n pequeño; D no ejecutada con logprobs; la causa del patrón no está probada.
+
+**Uso en el manual (sustituye al de la tanda p1b).** Hay una afirmación medida y propia que sí se sostiene: *con un servidor local, temperatura 0 y semilla fija, los logprobs fueron idénticos al bit de la segunda petición en adelante, pero la primera difirió hasta 0,22 nats, y cambiar `num_batch` movió los logprobs hasta 0,2 nats y alteró el texto en empates casi exactos*. Sigue sin ser un resultado general (un modelo) y no explica la tanda p1. Aún no aplicado; decisión del autor, preferiblemente tras ejecutar D con logprobs.
+
+**Siguiente (opcional).** `python test_determinismo.py --modelo qwen2.5:7b --n 50 --parallel 1 --conds D --logprobs --etiqueta lpD` y `python analiza_logprobs.py resultados_determinismo_qwen2.5_7b_p1lpD_logprobs.json`: pone a prueba la hipótesis de la caché de prefijo (unos 3 minutos).
