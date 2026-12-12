@@ -14,7 +14,7 @@ temperature=0 y seed fija, en varias condiciones:
 Uso (Windows, cmd):
   python test_determinismo.py --modelo qwen2.5:7b --n 50 --parallel 1
   (reiniciar Ollama con OLLAMA_NUM_PARALLEL=4 y repetir con --parallel 4)
-Salida: resultados_determinismo_<modelo>_p<parallel>.txt / .csv
+Salida: resultados_determinismo_<modelo>_p<parallel>[etiqueta].txt / .csv / _textos.json (y _logprobs.json con --logprobs)
 """
 import argparse, json, threading, time, urllib.request, collections, csv, sys
 
@@ -45,17 +45,31 @@ def version_ollama():
         return f"desconocida ({type(e).__name__})"
 
 
-def generar(modelo, prompt, ntok, seed, extra=None, keep_alive=None, logprobs=False):
+LP_ON = False      # se activa con --logprobs; las peticiones de fondo y el calentamiento lo ignoran
+LP_TOP = 5
+LP_BUF = []        # un registro compacto por petición con logprobs, en orden de ejecución
+
+
+def generar(modelo, prompt, ntok, seed, extra=None, keep_alive=None, logprobs=None):
+    """Devuelve (texto, logprobs). logprobs=None sigue a LP_ON; False lo desactiva."""
+    usar = LP_ON if logprobs is None else logprobs
     opts = {"temperature": 0, "seed": seed, "num_predict": ntok}
     if extra:
         opts.update(extra)
     body = {"model": modelo, "prompt": prompt, "stream": False, "options": opts}
     if keep_alive is not None:
         body["keep_alive"] = keep_alive
-    if logprobs:
+    if usar:
         body["logprobs"] = True
+        body["top_logprobs"] = LP_TOP
     r = post("/api/generate", body)
-    return r["response"], r.get("logprobs")
+    lp = r.get("logprobs")
+    if usar:
+        # compacto: [token, logprob, [[token, logprob], ...]] por token generado (sin bytes)
+        LP_BUF.append([[t.get("token"), t.get("logprob"),
+                        [[u.get("token"), u.get("logprob")] for u in (t.get("top_logprobs") or [])]]
+                       for t in (lp or [])])
+    return r["response"], lp
 
 
 def divergencia(a, b):
@@ -80,7 +94,7 @@ def fondo(modelo, k, parar):
         j = 0
         while not parar.is_set():
             try:
-                generar(modelo, FONDO[(i + j) % len(FONDO)], 150, 100 + i + j)
+                generar(modelo, FONDO[(i + j) % len(FONDO)], 150, 100 + i + j, logprobs=False)
             except Exception:
                 time.sleep(1)
             j += 1
@@ -101,18 +115,27 @@ def main():
     ap.add_argument("--carga", type=int, default=3, help="peticiones de fondo en la condición B")
     ap.add_argument("--conds", default="ABCD")
     ap.add_argument("--prompt", choices=["en", "es"], default="en")
-    ap.add_argument("--logprobs", action="store_true")
+    ap.add_argument("--logprobs", action="store_true",
+                    help="pide logprobs (y top_logprobs) y los guarda en <base>_logprobs.json; ojo: puede cambiar el camino de cómputo, trátese como otra condición")
+    ap.add_argument("--top", type=int, default=5, help="top_logprobs por token con --logprobs")
     ap.add_argument("--etiqueta", default="", help="sufijo para los ficheros de salida (p. ej. b -> ..._p1b.*), para no pisar una tanda anterior")
     a = ap.parse_args()
+    global LP_ON, LP_TOP
+    LP_ON, LP_TOP = a.logprobs, a.top
+    lps_por = {}
     prompt = PROMPT_EN if a.prompt == "en" else PROMPT_ES
     filas, textos_por = [], {}
     t0 = time.time()
     version = version_ollama()
     print(f"Ollama {version}", flush=True)
-    generar(a.modelo, "hola", 5, 0)  # calentar
+    generar(a.modelo, "hola", 5, 0, logprobs=False)  # calentar
 
-    def registrar(nombre, textos):
+    def registrar(nombre, textos, lps=None):
         textos_por[nombre] = textos
+        if a.logprobs:
+            lps_por[nombre] = list(LP_BUF) if lps is None else lps
+            if lps is None:
+                LP_BUF.clear()
         r = resumen(textos)
         r["cond"] = nombre
         filas.append(r)
@@ -140,8 +163,9 @@ def main():
             time.sleep(1)
             fria.append(generar(a.modelo, prompt, a.ntok, a.seed)[0])
             caliente.append(generar(a.modelo, prompt, a.ntok, a.seed)[0])
-        registrar("D fría (recién cargado)", fria)
-        registrar("D caliente (prefijo en caché)", caliente)
+        lps_d = list(LP_BUF); LP_BUF.clear()   # alternan fría, caliente, fría, ...
+        registrar("D fría (recién cargado)", fria, lps_d[0::2])
+        registrar("D caliente (prefijo en caché)", caliente, lps_d[1::2])
         todas = collections.Counter(fria + caliente)
         print(f"   fría+caliente juntas: {len(todas)} distintas", flush=True)
 
@@ -171,7 +195,11 @@ def main():
         vistos = {}
         out["_orden"] = {k: [vistos.setdefault(t, len(vistos)) for t in v] for k, v in textos_por.items()}
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print("Guardado:", base + ".txt/.csv/_textos.json")
+    if a.logprobs:
+        with open(base + "_logprobs.json", "w", encoding="utf-8") as f:
+            json.dump({"top": a.top, "ntok": a.ntok, "seed": a.seed, "prompt": prompt,
+                       "ollama": version, "lps": lps_por}, f, ensure_ascii=False)
+    print("Guardado:", base + ".txt/.csv/_textos.json" + ("/_logprobs.json" if a.logprobs else ""))
 
 
 if __name__ == "__main__":
