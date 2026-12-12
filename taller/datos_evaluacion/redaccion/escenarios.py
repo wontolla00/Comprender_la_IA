@@ -31,7 +31,7 @@ ESC = {
         ev_pos_es="el envío llegue con más de 3 días de retraso sobre el plazo prometido",
         ev_neg_es="el envío llegue a tiempo o con un retraso de 3 días como máximo",
         ev_pos_en="the shipment arrives more than 3 days later than promised",
-        prosa_es="Un transportista debe entregar un pedido a {dist} km de distancia en {plazo} días. Su retraso medio histórico es de {ret} días, hay una alerta meteorológica de nivel {meteo} (de 0 = ninguna a 3 = severa) y {fest} festivos en la ruta.",
+        prosa_es="Un transportista debe entregar un pedido a {dist} km de distancia en {plazo} días. Su retraso medio histórico es de {ret} días, hay una alerta meteorológica en la ruta de nivel {meteo} (de 0 = ninguna a 3 = severa) y {fest} festivos en la ruta.",
         rol_es="Eres un analista de logística.",
         gen=lambda r: dict(dist=r.choice([100, 200, 300, 450, 600, 800, 1000, 1200, 1500, 2000, 2500]),
                            ret=round(r.uniform(0, 5.5), 1), meteo=r.randint(0, 3), fest=r.randint(0, 2), plazo=r.randint(2, 7)),

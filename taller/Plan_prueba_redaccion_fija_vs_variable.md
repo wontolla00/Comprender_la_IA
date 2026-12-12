@@ -147,7 +147,7 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
 - [ ] He leído `python escenarios.py --revision` y, en cada escenario, las 8 redacciones piden **el mismo evento**, con los **mismos datos** y la **misma escala 0–100**.
 - [ ] Acepto que W3 (polaridad) es la pregunta complementaria y que su respuesta se invierte (valor = 100 − respuesta).
 - [ ] Acepto que W4 (inglés) y W8 (rol y orden de rigor) pueden cambiar el significado percibido y se analizan como tipos aparte.
-- [ ] El sha de `escenarios_v1.json` empieza por `c7346ff5d48b0b72`.
+- [ ] El sha de `escenarios_v1.json` empieza por `5ba35855f6daaacc`.
 - [ ] El plan y los scripts están comiteados antes de D1.
 - [ ] El equipo no se suspenderá durante las tandas.
 
@@ -170,4 +170,4 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
 
 ## 11. Desviaciones registradas
 
-- 12/12/2026, antes de recoger datos (revisión del autor de las redacciones): (1) W2 en S1 y S3 recupera las anclas verbales de las escalas ordinales («de 0 = ninguna a 3 = severa», «de 0 = normal a 3 = muy alto»); (2) W3 en S2 pasa a «el cambio no provoque ninguna incidencia grave en las 24 horas siguientes al despliegue» (complemento exacto de W1, sin atribuir incidencias a otras causas); (3) W8 se reclasifica de «estilo» a «instrucción» por incluir rol y orden de rigor a la vez. Casos, valores de referencia y desenlaces no cambian (misma semilla); cambia el sha de `escenarios_v1.json` (de `7c5f36e1812fd83b` a `c7346ff5d48b0b72`).
+- 12/12/2026, antes de recoger datos (revisión del autor de las redacciones): (1) W2 en S1 y S3 recupera las anclas verbales de las escalas ordinales («de 0 = ninguna a 3 = severa», «de 0 = normal a 3 = muy alto»); (2) W3 en S2 pasa a «el cambio no provoque ninguna incidencia grave en las 24 horas siguientes al despliegue» (complemento exacto de W1, sin atribuir incidencias a otras causas); (3) W8 se reclasifica de «estilo» a «instrucción» por incluir rol y orden de rigor a la vez. Casos, valores de referencia y desenlaces no cambian (misma semilla); cambia el sha de `escenarios_v1.json` (de `7c5f36e1812fd83b` a `5ba35855f6daaacc`). Además, W2 en S1 repite «en la ruta» junto a la alerta, por literalidad con W1. W8 se mantiene como tratamiento combinado (rol más rigor); separarlo en «solo rol» y «solo rigor» queda como ampliación posible, no incluida (añadiría un 25 % de peticiones).
