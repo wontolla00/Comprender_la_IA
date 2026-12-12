@@ -509,3 +509,27 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 **Uso en el manual (sustituye al de la tanda p1b).** Hay una afirmación medida y propia que sí se sostiene: *con un servidor local, temperatura 0 y semilla fija, los logprobs fueron idénticos al bit de la segunda petición en adelante, pero la primera difirió hasta 0,22 nats, y cambiar `num_batch` movió los logprobs hasta 0,2 nats y alteró el texto en empates casi exactos*. Sigue sin ser un resultado general (un modelo) y no explica la tanda p1. Aún no aplicado; decisión del autor, preferiblemente tras ejecutar D con logprobs.
 
 **Siguiente (opcional).** `python test_determinismo.py --modelo qwen2.5:7b --n 50 --parallel 1 --conds D --logprobs --etiqueta lpD` y `python analiza_logprobs.py resultados_determinismo_qwen2.5_7b_p1lpD_logprobs.json`: pone a prueba la hipótesis de la caché de prefijo (unos 3 minutos).
+
+## Estabilidad de una decisión agéntica entre sesiones y redacciones (12/12/2026)
+
+**Motivo.** Las pruebas de determinismo anteriores repetían el mismo prompt seguido, con la caché de prefijo activa. Un agente real consulta en sesiones y momentos distintos y a veces con otra redacción de la misma pregunta. Se midió cuánto se mueve un valor que el agente compararía con un umbral. Scripts: `test_sesiones_decision.py` y `analiza_sesiones.py` (probados antes con un servidor simulado). Datos: `resultados_sesiones_qwen2.5_14b_prob.jsonl`.
+
+**Diseño.** Escenario sintético sin datos personales: 12 envíos (distancia, retraso medio del transportista, alerta meteorológica, festivos, plazo); el modelo escribe un JSON `{"probabilidad": n}` con la probabilidad de más de 3 días de retraso. 4 redacciones: R0 lista formal, R1 prosa, R2 pregunta complementaria («llegar a tiempo», el valor se invierte con 100 − n) y R3 en inglés. Modelo `qwen2.5:14b` (9 GB en una GPU de 8 GB: parte del cálculo en CPU), temperatura 0, semilla 0, Ollama 0.40.13. 3 invocaciones el mismo día (14:18, 14:34 y 14:58, hora local) con 3 sesiones cada una (el modelo se descarga antes de cada sesión y el orden de las 48 peticiones se baraja); 432 peticiones, todas con valor. Sin valor de referencia: se mide variación, no acierto.
+
+**Resultados.**
+1. **Entre sesiones, misma redacción:** 42 de 48 celdas (caso × redacción) idénticas en las 9 sesiones; desviación típica media 0,62 puntos, rango medio 1,56, máximo 20. 12 de 432 valores (2,8 %) difieren del más frecuente de su celda, en 6 celdas, siempre en un escalón de 10 a 20 puntos. Sin deriva entre invocaciones (−0,14, +0,10, +0,03).
+2. **Entre redacciones:** rango medio por caso 26,97 puntos (máximo 55), unas 43 veces la dispersión entre sesiones. Los valores emitidos son múltiplos de 5 (12 valores distintos en total). R3 (inglés) es el más bajo o empata en los 12 casos y R2 (complementaria) suele ser el más alto: parece un sesgo de formulación y no ruido, solo medido en este modelo y escenario. Ejemplo: caso c12, R0 = 75, R1 = 45, R2 = 80, R3 = 25.
+3. **Decisión con umbral 70:** 0 de 48 celdas inestables entre sesiones, pero 3 de 12 casos cambian de decisión según la redacción. En el barrido, la inestabilidad entre sesiones aparece solo con umbrales entre 20 y 55 (hasta 4 de 48 celdas).
+4. **Dónde varían las celdas inestables:** en los casos de valor intermedio (c05, c06, c08, c10), con reparto cercano al empate (c06 R0: 25 en 5 sesiones y 15 en 4). En 7 de las 12 desviaciones la petición anterior de esa sesión tenía la misma redacción (6,8 % de 103 peticiones con esa condición, frente al 1,5 % de 329 en el resto); en c06 R0 la separación es perfecta (las 4 con 15 siguen a una R0, las 5 con 25 siguen a otra redacción).
+
+**Lectura (solo lo que los datos sostienen).**
+- Con el mismo modelo, la misma máquina y un intervalo de unos 50 minutos, la salida fue casi idéntica entre sesiones; no es una garantía: 6 de 48 celdas variaron. No se probó «otro día» ni reinicio del servidor.
+- Dominó la sensibilidad a la redacción, no el ruido de ejecución.
+- La correlación con la petición anterior apunta a que el estado que deja la petición previa en el servidor (reutilización parcial de prefijo en caché) influye en empates casi exactos, en línea con la tanda con logprobs. **Es una hipótesis**, con 12 desviaciones y 9 observaciones en la celda más clara, elegida a posteriori; no se ha controlado.
+
+**Límites.** Un modelo, un escenario sintético, 9 sesiones en menos de una hora del mismo día, sin servidor reiniciado entre invocaciones (no consta), valores redondeados a múltiplos de 5, sin referencia de acierto; determinismo no es corrección.
+
+**Siguiente.** (a) Repetir mañana y tras reiniciar Ollama; (b) `--modo sino` (probabilidad del token SI/NO, valor continuo, sin redondeo); (c) control de la hipótesis: descargar el modelo antes de cada petición, o intercalar una petición neutra con otro prefijo, y comparar celdas inestables; (d) un segundo modelo.
+
+**Uso en el manual.** Apoyo posible para §4.3 o §10 (agentes): el determinismo de ejecución no es el principal riesgo de una decisión por umbral; lo es la formulación, y conviene una zona de escalado alrededor del umbral. Aún no aplicado; decisión del autor.
+
