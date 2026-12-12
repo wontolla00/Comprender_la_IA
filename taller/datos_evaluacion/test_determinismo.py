@@ -36,6 +36,15 @@ def post(path, body, timeout=600):
         return json.loads(r.read())
 
 
+def version_ollama():
+    """Versión del servidor (GET /api/version); 'desconocida' si no responde."""
+    try:
+        with urllib.request.urlopen(HOST + "/api/version", timeout=10) as r:
+            return json.loads(r.read()).get("version", "desconocida")
+    except Exception as e:
+        return f"desconocida ({type(e).__name__})"
+
+
 def generar(modelo, prompt, ntok, seed, extra=None, keep_alive=None, logprobs=False):
     opts = {"temperature": 0, "seed": seed, "num_predict": ntok}
     if extra:
@@ -98,6 +107,8 @@ def main():
     prompt = PROMPT_EN if a.prompt == "en" else PROMPT_ES
     filas, textos_por = [], {}
     t0 = time.time()
+    version = version_ollama()
+    print(f"Ollama {version}", flush=True)
     generar(a.modelo, "hola", 5, 0)  # calentar
 
     def registrar(nombre, textos):
@@ -146,7 +157,8 @@ def main():
         w.writeheader(); w.writerows(filas)
     with open(base + ".txt", "w", encoding="utf-8") as f:
         f.write(f"modelo={a.modelo} prompt={a.prompt} ntok={a.ntok} seed={a.seed} "
-                f"NUM_PARALLEL={a.parallel} carga={a.carga} n={a.n}\n")
+                f"NUM_PARALLEL={a.parallel} carga={a.carga} n={a.n} ollama={version} "
+                f"fecha={time.strftime('%Y-%m-%d %H:%M')}\n")
         for r in filas:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
         for k, m in modas.items():
