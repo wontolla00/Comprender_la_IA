@@ -93,6 +93,7 @@ def main():
     ap.add_argument("--conds", default="ABCD")
     ap.add_argument("--prompt", choices=["en", "es"], default="en")
     ap.add_argument("--logprobs", action="store_true")
+    ap.add_argument("--etiqueta", default="", help="sufijo para los ficheros de salida (p. ej. b -> ..._p1b.*), para no pisar una tanda anterior")
     a = ap.parse_args()
     prompt = PROMPT_EN if a.prompt == "en" else PROMPT_ES
     filas, textos_por = [], {}
@@ -139,7 +140,7 @@ def main():
     print("\nModa igual a la de la primera condición:")
     for k, m in modas.items():
         print(f"  {k:30s} {'sí' if m == ref else 'NO (diverge en car. %d)' % divergencia(ref, m)}")
-    base = f"resultados_determinismo_{a.modelo.replace(':','_')}_p{a.parallel}"
+    base = f"resultados_determinismo_{a.modelo.replace(':','_')}_p{a.parallel}{a.etiqueta}"
     with open(base + ".csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["cond", "n", "unicas", "moda", "div_min", "div_med"])
         w.writeheader(); w.writerows(filas)
