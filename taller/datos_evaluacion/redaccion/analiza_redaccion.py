@@ -107,7 +107,7 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
         print("Se necesitan al menos 2 sesiones válidas; no se calcula nada más."); return None
     wb = "W1"
     triv = [w for w in ws if tipos[w] in ("base", "trivial")]
-    sinext = [w for w in ws if tipos[w] not in ("idioma", "polaridad")]
+    sinext = [w for w in ws if tipos[w] not in ("idioma", "polaridad", "instruccion")]
     pools = {"todas": ws, "solo base y triviales": triv, "sin idioma ni polaridad": sinext}
 
     # ---- 1) componentes de varianza
@@ -140,7 +140,7 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
         rs.sort()
         print(f"  {nombre:24s} SD sesiones {f(a,2)} · SD redacciones {f(b,2)} · cociente {f(r,1)}  [IC95 {f(rs[int(.025*len(rs))],1)}–{f(rs[int(.975*len(rs))-1],1)}]  (n={len(cs)} casos)")
     print("  Efecto por tipo de cambio: diferencia absoluta media entre la media de la redacción y la de W1 (puntos de 0 a 100)")
-    for t in ("trivial", "estilo", "polaridad", "idioma"):
+    for t in ("trivial", "estilo", "instruccion", "polaridad", "idioma"):
         wt = [w for w in ws if tipos[w] == t]
         d = [abs(statistics.mean(V[(c, w)].values()) - statistics.mean(V[(c, wb)].values()))
              for c in casos for w in wt if (c, w) in V and (c, wb) in V]

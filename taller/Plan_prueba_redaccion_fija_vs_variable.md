@@ -42,7 +42,7 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
 | Modelo | 3 | `llama3.1:8b`, `qwen2.5:7b`, `qwen2.5:14b` (dos familias; el 14B usa parte de CPU con una GPU de 8 GB). Sustituto si uno falla el piloto: `nemotron-3.5-bolt:e4b`. |
 | Escenario | 3 | S1 retraso de un envío; S2 incidencia tras un despliegue; S3 avería de una máquina. Sin datos personales. |
 | Caso | 30 por escenario (90) | Muestreo estratificado por probabilidad verdadera: 5 casos por cada uno de 6 tramos (0–.15, .15–.30, .30–.45, .45–.60, .60–.80, .80–1). Esto garantiza casos cerca de cualquier umbral razonable. |
-| Redacción | 8 | W1 base (lista formal ES); **triviales** W5 (campos en orden inverso) y W6 (viñetas y verbos sinónimos); **estilo** W2 (prosa), W7 (telegráfica), W8 (rol e instrucción de rigor); **polaridad** W3 (pregunta complementaria, respuesta invertida); **idioma** W4 (inglés). |
+| Redacción | 8 | W1 base (lista formal ES); **triviales** W5 (campos en orden inverso) y W6 (viñetas y verbos sinónimos); **estilo** W2 (prosa), W7 (telegráfica); **instrucción** W8 (rol y orden de rigor: son dos tratamientos a la vez, no estilo puro); **polaridad** W3 (pregunta complementaria, respuesta invertida); **idioma** W4 (inglés). |
 | Sesión | 6 por modelo en `prob` (2 por día), 3 en `sino` (1 por día) | Una sesión = modelo descargado de memoria + 720 peticiones en orden aleatorio distinto (3 escenarios × 30 casos × 8 redacciones). |
 | Día | 3 (D1, D2, D3) | Separados al menos 24 h; el servidor se reinicia al empezar cada día (lo hace `ejecutar_dia.bat`). |
 | Modo | 2 | `prob`: el modelo escribe `{"probabilidad": n}`; `sino`: el modelo responde SI/NO y se lee la probabilidad del primer token (logprobs). `prob` es lo que haría un agente normal y es el **primario**; `sino` es el análisis de sensibilidad con valor continuo. |
@@ -51,7 +51,7 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
 
 **Valor de referencia.** Cada caso se genera con una función logística conocida p = σ(z(parámetros)) que el LLM nunca ve, y un desenlace y ~ Bernoulli(p) con semilla fija. Así se puede medir exactitud (Brier, AUROC, sesgo frente a p) además de consistencia. Es una referencia **sintética**: dice cuánto se acerca el LLM a una regla conocida, no a la realidad.
 
-**Control de equivalencia.** Antes de empezar, el autor revisa (`python escenarios.py --revision`) un caso por escenario con las 8 redacciones y firma la lista del §8. Los tipos permiten atribuir el efecto: si solo las redacciones **triviales** ya mueven el valor, hay sensibilidad pura; si solo lo hacen idioma y polaridad, hay cambio de significado percibido. Se declara de antemano que W3 (polaridad), W4 (idioma) y W8 (instrucción de rigor) **no** son equivalentes al milímetro.
+**Control de equivalencia.** Antes de empezar, el autor revisa (`python escenarios.py --revision`) un caso por escenario con las 8 redacciones y firma la lista del §8. Los tipos permiten atribuir el efecto: si solo las redacciones **triviales** ya mueven el valor, hay sensibilidad pura; si solo lo hacen idioma y polaridad, hay cambio de significado percibido. Se declara de antemano que W3 (polaridad), W4 (idioma) y W8 (instrucción) **no** son equivalentes al milímetro; W8 va en un tipo propio para no confundir el efecto del estilo con el de una instrucción añadida, y se excluye de la política «sin idioma ni polaridad».
 
 **Tamaño.** 720 celdas por sesión; 18 sesiones `prob` (12.960 peticiones) + 9 sesiones `sino` (6.480): **19.440 peticiones**. Precisión esperada (a confirmar con el piloto): si la desviación típica de la diferencia por caso fuera de 0,2, el error típico con 90 casos sería de 0,2/√90 ≈ 0,021 y el IC95 tendría una semianchura de unos 0,04. Es un supuesto, no un resultado.
 
@@ -146,8 +146,8 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
 
 - [ ] He leído `python escenarios.py --revision` y, en cada escenario, las 8 redacciones piden **el mismo evento**, con los **mismos datos** y la **misma escala 0–100**.
 - [ ] Acepto que W3 (polaridad) es la pregunta complementaria y que su respuesta se invierte (valor = 100 − respuesta).
-- [ ] Acepto que W4 (inglés) y W8 (rol y rigor) pueden cambiar el significado percibido y se analizan como tipos aparte.
-- [ ] El sha de `escenarios_v1.json` empieza por `7c5f36e1812fd83b`.
+- [ ] Acepto que W4 (inglés) y W8 (rol y orden de rigor) pueden cambiar el significado percibido y se analizan como tipos aparte.
+- [ ] El sha de `escenarios_v1.json` empieza por `c7346ff5d48b0b72`.
 - [ ] El plan y los scripts están comiteados antes de D1.
 - [ ] El equipo no se suspenderá durante las tandas.
 
@@ -170,4 +170,4 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
 
 ## 11. Desviaciones registradas
 
-*(vacío: se anota aquí, con fecha y motivo, cualquier cambio respecto a este plan)*
+- 12/12/2026, antes de recoger datos (revisión del autor de las redacciones): (1) W2 en S1 y S3 recupera las anclas verbales de las escalas ordinales («de 0 = ninguna a 3 = severa», «de 0 = normal a 3 = muy alto»); (2) W3 en S2 pasa a «el cambio no provoque ninguna incidencia grave en las 24 horas siguientes al despliegue» (complemento exacto de W1, sin atribuir incidencias a otras causas); (3) W8 se reclasifica de «estilo» a «instrucción» por incluir rol y orden de rigor a la vez. Casos, valores de referencia y desenlaces no cambian (misma semilla); cambia el sha de `escenarios_v1.json` (de `7c5f36e1812fd83b` a `c7346ff5d48b0b72`).

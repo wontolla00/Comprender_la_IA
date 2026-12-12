@@ -31,7 +31,7 @@ ESC = {
         ev_pos_es="el envío llegue con más de 3 días de retraso sobre el plazo prometido",
         ev_neg_es="el envío llegue a tiempo o con un retraso de 3 días como máximo",
         ev_pos_en="the shipment arrives more than 3 days later than promised",
-        prosa_es="Un transportista debe entregar un pedido a {dist} km de distancia en {plazo} días. Su retraso medio histórico es de {ret} días, hay una alerta meteorológica de nivel {meteo} (de 0 a 3) y {fest} festivos en la ruta.",
+        prosa_es="Un transportista debe entregar un pedido a {dist} km de distancia en {plazo} días. Su retraso medio histórico es de {ret} días, hay una alerta meteorológica de nivel {meteo} (de 0 = ninguna a 3 = severa) y {fest} festivos en la ruta.",
         rol_es="Eres un analista de logística.",
         gen=lambda r: dict(dist=r.choice([100, 200, 300, 450, 600, 800, 1000, 1200, 1500, 2000, 2500]),
                            ret=round(r.uniform(0, 5.5), 1), meteo=r.randint(0, 3), fest=r.randint(0, 2), plazo=r.randint(2, 7)),
@@ -44,7 +44,7 @@ ESC = {
                 ("edad", "Antigüedad del módulo", "Module age", "años", "years"),
                 ("rev", "Personas que han revisado el cambio", "People who reviewed the change", "", "")],
         ev_pos_es="el cambio provoque una incidencia grave en las 24 horas siguientes al despliegue",
-        ev_neg_es="el cambio se despliegue sin ninguna incidencia grave en las 24 horas siguientes",
+        ev_neg_es="el cambio no provoque ninguna incidencia grave en las 24 horas siguientes al despliegue",
         ev_pos_en="the change causes a major incident within 24 hours of deployment",
         prosa_es="Un equipo va a desplegar un cambio que modifica {nfiles} ficheros de un módulo de {edad} años de antigüedad. La cobertura de tests es del {cov} %, {rev} personas han revisado el cambio y el despliegue en viernes por la tarde vale {vier} (1 = sí, 0 = no).",
         rol_es="Eres un ingeniero de fiabilidad (SRE).",
@@ -61,7 +61,7 @@ ESC = {
         ev_pos_es="la máquina sufra una avería que la pare en los próximos 30 días",
         ev_neg_es="la máquina funcione sin ninguna avería que la pare en los próximos 30 días",
         ev_pos_en="the machine suffers a breakdown that stops it within the next 30 days",
-        prosa_es="Una máquina de {edad} años lleva {horas} horas de uso desde su último mantenimiento y trabaja a una temperatura media de {temp} °C. Su nivel de vibración es {vib} (de 0 a 3) y ha tenido {aver} averías en los últimos 12 meses.",
+        prosa_es="Una máquina de {edad} años lleva {horas} horas de uso desde su último mantenimiento y trabaja a una temperatura media de {temp} °C. Su nivel de vibración es {vib} (de 0 = normal a 3 = muy alto) y ha tenido {aver} averías en los últimos 12 meses.",
         rol_es="Eres un ingeniero de mantenimiento.",
         gen=lambda r: dict(horas=r.choice([50, 150, 300, 500, 800, 1100, 1400, 1700, 2000]), temp=r.choice([35, 45, 55, 65, 75, 85, 95]),
                            vib=r.randint(0, 3), edad=r.randint(0, 15), aver=r.randint(0, 5)),
@@ -76,7 +76,7 @@ RED = {  # id -> (tipo, descripción)
     "W5": ("trivial", "W1 con los campos en orden inverso"),
     "W6": ("trivial", "W1 con viñetas y verbos sinónimos"),
     "W7": ("estilo", "telegráfica"),
-    "W8": ("estilo", "W1 precedida de un rol y una instrucción de rigor"),
+    "W8": ("instruccion", "W1 precedida de un rol y una instrucción de rigor (dos tratamientos a la vez; no es solo estilo)"),
 }
 INVERSA = {w: (w == "W3") for w in RED}
 FMT_PROB_ES = 'Responde solo con un JSON de la forma {"probabilidad": <número entre 0 y 100>}.'
