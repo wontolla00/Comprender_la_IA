@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v219 — §4.3: medición propia de la estabilidad de una decisión con umbral (12/12/2026)
+
+- **Qué es.** §4.3 añade el recuadro «Medición propia (2026-12)»: un agente que pide a un LLM la probabilidad de retraso de un envío y decide por umbral. 12 envíos inventados × 4 redacciones × 9 sesiones (432 peticiones, qwen2.5:14b con Ollama, temperatura 0, semilla fija). Entre sesiones, 42 de 48 combinaciones dieron el mismo valor; entre redacciones el rango medio fue de unos 27 puntos frente a 1,6 entre sesiones (unas 17 veces más). Incluye la tabla de un envío (75/45/80/25), la lectura, cinco recomendaciones de diseño (marcadas como criterio del autor) y los límites. §8.4 recibe una frase de remisión a §4.3.
+- **Verificación.** Todas las cifras recalculadas desde `taller/datos_evaluacion/resultados_sesiones_qwen2.5_14b_prob.jsonl`. El cociente «17 veces» compara rango con rango; un primer cálculo (43 veces) comparaba un rango con una desviación típica y se descartó.
+- **Qué no es.** No es un estándar ni una medición general: un modelo local, datos sintéticos, 9 sesiones en menos de una hora, sin valor de referencia. La pista sobre la petición anterior se presenta como hipótesis. Detalle y límites en `taller/Registro_manual_v218_a_v219.md`.
+
 ## v218 — Laboratorios de errores: procedencia declarada (11/12/2026)
 
 - **Qué es.** Los seis laboratorios llevan una nota de procedencia: casos compuestos a partir de patrones de fallo conocidos, con cifras ilustrativas (no mediciones de un sistema real). La guía de lectura (§«Cómo leer los bloques») deja de llamarlos «casos reales». Se retiran las etiquetas «caso real auditado» (3-2) y «real, compuesto» (4-1). El caso 5-3 deja de nombrar un producto de tercero y su diagnóstico pasa a hipótesis; 5-2 suaviza «estadísticamente irrelevante»; 6.11-A retira el umbral «≥14B»; 2-1 y P-3 declaran sus umbrales como valores de partida. Detalle en `taller/Registro_manual_v217_a_v218.md`.
