@@ -71,6 +71,12 @@ def valor_sino(lps):
 
 
 def main():
+    # En Windows la salida redirigida al log usa cp1252; un mensaje de error con otros caracteres pararía la sesión.
+    for flujo in (sys.stdout, sys.stderr):
+        try:
+            flujo.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--modelo", required=True)
     ap.add_argument("--modo", choices=["prob", "sino"], default="prob")
