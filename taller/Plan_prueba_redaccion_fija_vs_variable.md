@@ -45,7 +45,7 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
 | Escenario | 3 | S1 retraso de un envío; S2 incidencia tras un despliegue; S3 avería de una máquina. Sin datos personales. |
 | Caso | 30 por escenario (90) | Muestreo estratificado por probabilidad verdadera: 5 casos por cada uno de 6 tramos (0–.15, .15–.30, .30–.45, .45–.60, .60–.80, .80–1). Esto garantiza casos cerca de cualquier umbral razonable. |
 | Redacción | 8 | W1 base (lista formal ES); **triviales** W5 (campos en orden inverso) y W6 (viñetas y verbos sinónimos); **estilo** W2 (prosa), W7 (telegráfica); **instrucción** W8 (rol y orden de rigor: son dos tratamientos a la vez, no estilo puro); **polaridad** W3 (pregunta complementaria, respuesta invertida); **idioma** W4 (inglés). |
-| Sesión | 6 por modelo en `prob` (2 por día), 3 en `sino` (1 por día) | Una sesión = modelo descargado de memoria + 720 peticiones en orden aleatorio distinto (3 escenarios × 30 casos × 8 redacciones). |
+| Sesión | 6 por modelo en `prob` (2 por día), 3 en `sino` (1 por día; solo `qwen2.5:7b` y `qwen2.5:14b` desde el 13/12/2026, ver §11) | Una sesión = modelo descargado de memoria + 720 peticiones en orden aleatorio distinto (3 escenarios × 30 casos × 8 redacciones). |
 | Día | 3 (D1, D2, D3) | Separados al menos 24 h; el servidor se reinicia al empezar cada día (lo hace `ejecutar_dia.bat`). |
 | Modo | 2 | `prob`: el modelo escribe `{"probabilidad": n}`; `sino`: el modelo responde SI/NO y se lee la probabilidad del primer token (logprobs). `prob` es lo que haría un agente normal y es el **primario**; `sino` es el análisis de sensibilidad con valor continuo. |
 
@@ -55,7 +55,7 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
 
 **Control de equivalencia.** Antes de empezar, el autor revisa (`python escenarios.py --revision`) un caso por escenario con las 8 redacciones y firma la lista del §8. Los tipos permiten atribuir el efecto: si solo las redacciones **triviales** ya mueven el valor, hay sensibilidad pura; si solo lo hacen idioma y polaridad, hay cambio de significado percibido. Se declara de antemano que W3 (polaridad), W4 (idioma) y W8 (instrucción) **no** son equivalentes al milímetro; W8 va en un tipo propio para no confundir el efecto del estilo con el de una instrucción añadida, y se excluye de la política «sin idioma ni polaridad».
 
-**Tamaño.** 720 celdas por sesión; 18 sesiones `prob` (12.960 peticiones) + 9 sesiones `sino` (6.480): **19.440 peticiones**. Precisión esperada (a confirmar con el piloto): si la desviación típica de la diferencia por caso fuera de 0,2, el error típico con 90 casos sería de 0,2/√90 ≈ 0,021 y el IC95 tendría una semianchura de unos 0,04. Es un supuesto, no un resultado.
+**Tamaño.** 720 celdas por sesión; 18 sesiones `prob` (12.960 peticiones) + 6 sesiones `sino` (4.320): **17.280 peticiones** (19.440 antes de quitar `llama3.1:8b` del modo `sino` el 13/12/2026). Precisión esperada (a confirmar con el piloto): si la desviación típica de la diferencia por caso fuera de 0,2, el error típico con 90 casos sería de 0,2/√90 ≈ 0,021 y el IC95 tendría una semianchura de unos 0,04. Es un supuesto, no un resultado.
 
 ## 4. Variables y definiciones
 
@@ -103,17 +103,17 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
 
 ## 7. Ejecución y planificación
 
-**Cálculo de tiempos** (por sesión de 720 peticiones). Medido: `qwen2.5:14b` en `prob` ≈ 3,7 s por petición (mediana del piloto del 12/12) → ≈ 44 min por sesión. **Estimado, sin medir:** `llama3.1:8b` y `qwen2.5:7b` ≈ 1,5–2,5 s → 18–30 min; `sino` ≈ 1–2,5 s → 12–30 min. El piloto sustituye estas estimaciones por medidas.
+**Cálculo de tiempos** (por sesión de 720 peticiones). Medido en el piloto (12–13/12): `qwen2.5:14b` `prob` ≈ 3,7 s por petición → ≈ 44 min por sesión; `qwen2.5:7b` `prob` ≈ 2,3 s → ≈ 28 min; `llama3.1:8b` `prob` ≈ 2,4 s → ≈ 29 min; `qwen2.5:14b` `sino` ≈ 2,8 s → ≈ 34 min. Sin medir: `qwen2.5:7b` `sino`, estimado en ≈ 25 min. Total por día ≈ 4,4 h.
 
 | Bloque | Qué | Duración estimada |
 |---|---|---|
 | **D0 · preparación** | Revisión de redacciones, congelar el plan (commit) y **piloto** de los 3 modelos | 1–1,5 h (con su atención al principio) |
-| **D1** | `ejecutar_dia.bat D1` (2 sesiones `prob` + 1 `sino` por modelo) | 3,5–6 h, sin supervisión |
-| **D2** | `ejecutar_dia.bat D2` | 3,5–6 h |
-| **D3** | `ejecutar_dia.bat D3` | 3,5–6 h |
+| **D1** | `ejecutar_dia.bat D1` (2 sesiones `prob` por modelo + 1 `sino` de cada qwen) | ≈ 4,5 h, sin supervisión |
+| **D2** | `ejecutar_dia.bat D2` | ≈ 4,5 h |
+| **D3** | `ejecutar_dia.bat D3` | ≈ 4,5 h |
 | **Análisis** | `analiza_redaccion.py` y registro | 30–45 min |
 
-Total de máquina: **≈ 11–18 h** repartidas en 3 días. Orden recomendado: lanzar cada día por la tarde o noche, con el equipo sin suspensión y conectado a la corriente (si hace falta, `powercfg /change standby-timeout-ac 0` mientras dure la prueba). Calendario de ejemplo si empiezas ya: D0 sábado 12/12 o domingo 13/12; D1 domingo o lunes por la tarde; D2 y D3 en los dos días siguientes; análisis el día siguiente a D3.
+Total de máquina: **≈ 13–14 h** repartidas en 3 días. Orden recomendado: lanzar cada día por la tarde o noche, con el equipo sin suspensión y conectado a la corriente (si hace falta, `powercfg /change standby-timeout-ac 0` mientras dure la prueba). Calendario de ejemplo si empiezas ya: D0 sábado 12/12 o domingo 13/12; D1 domingo o lunes por la tarde; D2 y D3 en los dos días siguientes; análisis el día siguiente a D3.
 
 **Piloto (D0), un modelo cada vez** (perfil `piloto` = escenario S1, 15 casos × 8 redacciones, 120 peticiones por sesión; escribe en ficheros aparte, que **no** entran en el análisis final):
 
@@ -142,7 +142,7 @@ ejecutar_dia.bat D1
 
 **Durante** (opcional, sin analizar resultados): abrir `logs\D1.log` y mirar, cada hora, que la línea de progreso avanza y que «sin valor» sigue por debajo del 5 %. Si Ollama se cae, volver a lanzar el mismo comando: las sesiones incompletas se excluirán solas y se repiten añadiendo sesiones.
 
-**Después de cada día:** no analizar; solo comprobar que los tres `resultados_redaccion_*_prob.jsonl` y los tres `_sino.jsonl` han crecido (≈ 1.440 líneas nuevas por modelo en `prob`, 720 en `sino`).
+**Después de cada día:** no analizar; solo comprobar que los tres `resultados_redaccion_*_prob.jsonl` y los dos `_sino.jsonl` (qwen) han crecido (≈ 1.440 líneas nuevas por modelo en `prob`, 720 en `sino`).
 
 **Tras D3:**
 ```
@@ -187,3 +187,4 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
   5. Columna de acierto frente a p en las mitigaciones y política «promedio de redacciones» con banda de ±0 y ±10.
   Decisiones abiertas sin cambio: W4 pide la clave JSON `"probabilidad"` (en español) dentro de un prompt en inglés; se mantiene y se declara como limitación, para no cambiar el sha ni romper la comparación con los chats ya hechos (S3-29-W4). Queda pendiente de decisión del autor añadir una condición con temperatura distinta de 0; si no se añade, las conclusiones valen solo para temperatura 0.
   Pendiente del piloto: `llama3.1:8b` en `prob` y el modo `sino` (comprobación de logprobs), antes de D1.
+- 13/12/2026, tras la segunda parte del piloto (`piloto_llama8.jsonl`, `piloto_qwen14_sino.jsonl`, `piloto_llama8_sino.jsonl`) y **antes de D1**: (1) **`llama3.1:8b` deja el modo `sino`** y sigue en `prob`. Motivo: rechaza W2 en `sino` en los 15 casos («Lo siento…»), de modo que sus sesiones `sino` superarían siempre el 5 % sin valor y quedarían excluidas; se elige esto y no sustituir el modelo porque H1 solo usa `prob`, donde `llama3.1:8b` funciona (0 % sin valor) y es el único modelo de otra familia. El rechazo se informa como resultado (la redacción decide también si el modelo contesta). (2) **Corrección del ejecutor y del análisis:** en `sino`, si el token emitido no es SI/NO/YES la respuesta cuenta como sin valor (antes se le calculaba un valor con el top-10 de logprobs). (3) El análisis escribe en UTF-8 (en Windows fallaba al redirigir a un fichero). (4) Se anota que `qwen2.5:14b` en `sino` es casi binario (84 de 120 valores < 1 o > 99): el modo `sino` sigue como análisis exploratorio, sin esperar de él un valor continuo. Tamaño: 17.280 peticiones; ≈ 4,5 h por día. Prompts, casos y sha sin cambios.

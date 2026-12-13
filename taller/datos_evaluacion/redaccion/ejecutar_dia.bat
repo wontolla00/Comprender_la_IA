@@ -2,7 +2,7 @@
 rem Lanzador de un DIA de la prueba "redaccion fija frente a variable".
 rem Uso:  ejecutar_dia.bat D1     (despues D2 y D3, en dias distintos)
 rem Reinicia Ollama con OLLAMA_NUM_PARALLEL=1, espera a que responda y lanza, de menor a mayor modelo,
-rem 2 sesiones en modo prob y 1 sesion en modo sino por modelo. Todo queda en logs\<dia>.log
+rem 2 sesiones en modo prob por modelo y 1 sesion en modo sino (solo qwen2.5:7b y qwen2.5:14b). Todo queda en logs\<dia>.log
 setlocal
 set DIA=%1
 if "%DIA%"=="" (
@@ -33,7 +33,7 @@ echo.>> logs\%DIA%.log
 call :corre llama3.1:8b prob 2
 call :corre qwen2.5:7b prob 2
 call :corre qwen2.5:14b prob 2
-call :corre llama3.1:8b sino 1
+rem llama3.1:8b no corre en sino: rechaza W2 en ese modo (piloto 13/12/2026, desviacion en el plan)
 call :corre qwen2.5:7b sino 1
 call :corre qwen2.5:14b sino 1
 echo [%date% %time%] FIN %DIA% >> logs\%DIA%.log
