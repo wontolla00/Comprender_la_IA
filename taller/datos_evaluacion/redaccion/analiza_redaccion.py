@@ -9,6 +9,10 @@ Métrica primaria: ACUERDO entre dos consultas independientes de un mismo caso =
 llamadas (en sesiones distintas) den la misma decisión (valor >= umbral). Política FIJA: la misma redacción
 en ambas llamadas. Política VARIABLE: cada llamada usa una redacción sorteada de la lista (puede repetirse).
 Se calcula de forma exacta con los datos factoriales (sin sorteos). IC 95 % por bootstrap sobre CASOS.
+
+Desviación del 13/12/2026, antes de D1 (ver §11 del plan): exactitud y fija validada frente a p (no frente a y);
+nuevas secciones [2b] sensibilidad a «>» frente a «≥», [2c] dependencia de la plantilla (H7), [3b] promedio de
+redacciones frente a fija (H8), y columna de acierto frente a p en [4]. H1 y su regla no cambian.
 """
 import argparse, collections, itertools, json, math, random, statistics, sys
 
@@ -170,7 +174,8 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
         print(f"  política FIJA (media de las {len(ws)} redacciones usadas como fija): {f(media(fm))} · peor fija {wmin} {f(mk(wmin))} · mejor fija {wmax} {f(mk(wmax))}")
         for nom in pools:
             xs = [por_caso[c][nom] for c in cs]
-            print(f"  política VARIABLE ({nom:26s}): {f(media(xs))}  [IC95 {f(ic_media(xs, A.boot, rng)[0])}–{f(ic_media(xs, A.boot, rng)[1])}]")
+            ic_lo, ic_hi = ic_media(xs, A.boot, rng)   # un solo bootstrap para los dos extremos (desviación 13/12/2026)
+            print(f"  política VARIABLE ({nom:26s}): {f(media(xs))}  [IC95 {f(ic_lo)}–{f(ic_hi)}]")
         print(f"  DIFERENCIA fija − variable(todas): {f(media(dif))}  [IC95 {f(lo)}–{f(hi)}]  (n={len(cs)} casos)")
         for s in sorted(set(P["escen"].values())):
             ss = [i for i, c in enumerate(cs) if P["escen"][c] == s]
@@ -178,12 +183,68 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
         if tau == A.umbral:
             primario = dict(dif=dif, lo=lo, hi=hi, media=media(dif), fija=media(fm), variable=media(var))
 
+    # ---- 2b) sensibilidad a la regla de decisión (desviación 13/12/2026, exploratoria)
+    tau = A.umbral
+    iguales = sum(1 for v in V.values() for x in v.values() if x == tau)
+    total = sum(len(v) for v in V.values())
+    print(f"\n[2b] SENSIBILIDAD a la regla de decisión al umbral {tau}: valores exactamente iguales al umbral {iguales} de {total} ({100*iguales/max(1,total):.1f} %)")
+    for nombre_op, op in (("valor ≥ umbral (plan)", lambda x: x >= tau), ("valor > umbral", lambda x: x > tau)):
+        fm_, var_ = [], []
+        for c in casos:
+            dm = {w: {s: (None if (c, w) not in V or s not in V[(c, w)] else int(op(V[(c, w)][s]))) for s in sess} for w in ws}
+            n1, n0 = conteos(dm, ws, sess)
+            a_var = acuerdo_pares(n1, n0, sess)
+            if a_var is None:
+                continue
+            fm_.append(media([acuerdo_fija([dm[w][s] for s in sess]) for w in ws])); var_.append(a_var)
+        d_ = [a - b for a, b in zip(fm_, var_)]
+        l_, h_ = ic_media(d_, A.boot, rng)
+        print(f"  {nombre_op:24s} fija {f(media(fm_))} · variable {f(media(var_))} · diferencia {f(media(d_))} [IC95 {f(l_)}–{f(h_)}]")
+
+    # ---- 2c) dependencia de la plantilla (H7, secundaria; desviación 13/12/2026)
+    # Para cada caso: decisión de cada redacción con su valor medio entre sesiones (sin ruido de sesión).
+    # Un caso «depende de la plantilla» si no todas las redacciones del grupo dan la misma decisión.
+    # También: probabilidad de que dos plantillas distintas, elegidas al azar, decidan distinto.
+    print("\n[2c] DEPENDENCIA DE LA PLANTILLA (H7): ¿cambia la decisión según qué redacción se haya fijado?")
+    print("     casos dependientes = alguna redacción del grupo decide distinto; desacuerdo entre plantillas = P(dos redacciones distintas al azar deciden distinto)")
+    for tau_ in E["umbrales"]:
+        for nom, pool in (("todas", ws), ("solo base y triviales", triv)):
+            dep, des = [], []
+            for c in casos:
+                ds = [int(statistics.mean(V[(c, w)].values()) >= tau_) for w in pool if (c, w) in V and V[(c, w)]]
+                if len(ds) < 2:
+                    continue
+                dep.append(int(len(set(ds)) > 1))
+                k1 = sum(ds); k = len(ds)
+                des.append(2 * k1 * (k - k1) / (k * (k - 1)))
+            lo_d, hi_d = ic_media(dep, A.boot, rng); lo_s, hi_s = ic_media(des, A.boot, rng)
+            marca = "  ← H7" if (tau_ == A.umbral and nom == "todas") else ""
+            print(f"  umbral {tau_} · {nom:22s} casos dependientes {f(media(dep))} [IC95 {f(lo_d)}–{f(hi_d)}] · desacuerdo entre plantillas {f(media(des))} [IC95 {f(lo_s)}–{f(hi_s)}]  (n={len(dep)}){marca}")
+
     # ---- 3) exactitud frente al valor de referencia
     print("\n[3] EXACTITUD frente al valor de referencia (desenlace y y probabilidad verdadera p que el LLM no ve)")
     y = {c: E["y"][c] for c in casos}; p = {c: E["p"][c] for c in casos}
     base = statistics.mean(y.values()); bs0 = statistics.mean((base - y[c]) ** 2 for c in casos)
     print(f"  Brier de la tasa base (predictor constante {base:.2f}): {f(bs0)}  · menos es mejor; una redacción útil debe quedar por debajo")
-    print("  redacción tipo        Brier   sesgo(v-p)   MAE|v-p|   AUROC(medio por escenario)")
+    tau = A.umbral
+    print(f"  Frente a p (desviación 13/12/2026, preferente): ECM = error cuadrático medio de v/100 frente a p; r = correlación de Pearson entre caso y p;")
+    print(f"  acierto = proporción de llamadas cuya decisión (v ≥ {tau}) coincide con la de la referencia (100·p ≥ {tau}). Frente a y (plan original, ruidoso): Brier y AUROC.")
+    print("  redacción tipo          ECM(p)  sesgo(v-p)  MAE|v-p|  r(v,p)  acierto(p)  |  Brier(y)  AUROC(y)")
+
+    def pearson(a, b):
+        if len(a) < 3 or statistics.pstdev(a) == 0 or statistics.pstdev(b) == 0:
+            return None
+        ma, mb = statistics.mean(a), statistics.mean(b)
+        return sum((x - ma) * (z - mb) for x, z in zip(a, b)) / (len(a) * statistics.pstdev(a) * statistics.pstdev(b))
+
+    def ecm_p(w, cs):
+        xs = [(V[(c, w)][s] / 100 - p[c]) ** 2 for c in cs if (c, w) in V for s in V[(c, w)]]
+        return statistics.mean(xs) if xs else None
+
+    def acierto_p(w, cs):
+        xs = [int((V[(c, w)][s] >= tau) == (100 * p[c] >= tau)) for c in cs if (c, w) in V for s in V[(c, w)]]
+        return statistics.mean(xs) if xs else None
+
     brier_w = {}
     for w in ws:
         bs = [(V[(c, w)][s] / 100 - y[c]) ** 2 for c in casos if (c, w) in V for s in V[(c, w)]]
@@ -196,14 +257,58 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
             if a is not None:
                 aus.append(a)
         brier_w[w] = statistics.mean(bs)
-        print(f"  {w:8s} {tipos[w]:9s} {f(brier_w[w])}   {sesgo:+.3f}      {f(mae)}     {f(media(aus))}")
+        r = pearson([mv[c] for c in mv], [p[c] for c in mv])
+        print(f"  {w:8s} {tipos[w]:11s} {f(ecm_p(w, casos))}   {sesgo:+.3f}      {f(mae)}    {f(r,2)}    {f(acierto_p(w, casos))}      |  {f(brier_w[w])}    {f(media(aus))}")
     # política fija validada: elegir en la mitad A de los casos, evaluar en la B
     selA = [c for i, c in enumerate(casos) if i % 2 == 0]; evB = [c for i, c in enumerate(casos) if i % 2 == 1]
+    eA = {w: ecm_p(w, selA) for w in ws if ecm_p(w, selA) is not None}
+    wstar = min(eA, key=eA.get)          # desviación 13/12/2026: se elige por ECM frente a p, no por Brier frente a y
+    print(f"  FIJA VALIDADA (preferente): se elige por ECM frente a p en la mitad A → {wstar}; en la mitad B (no usada para elegir): "
+          f"ECM {f(ecm_p(wstar, evB))} frente a {f(media([ecm_p(w, evB) for w in ws]))} de la media de las redacciones · "
+          f"acierto(p) {f(acierto_p(wstar, evB))} frente a {f(media([acierto_p(w, evB) for w in ws]))}")
     bA = {w: statistics.mean((V[(c, w)][s] / 100 - y[c]) ** 2 for c in selA if (c, w) in V for s in V[(c, w)]) for w in ws}
-    wstar = min(bA, key=bA.get)
+    wstar_y = min(bA, key=bA.get)
     def brier_B(w):
         return statistics.mean((V[(c, w)][s] / 100 - y[c]) ** 2 for c in evB if (c, w) in V for s in V[(c, w)])
-    print(f"  FIJA VALIDADA: se elige por Brier en la mitad A de los casos → {wstar}; en la mitad B (no usada para elegir): Brier {f(brier_B(wstar))} frente a {f(statistics.mean(brier_B(w) for w in ws))} de la media de las redacciones")
+    print(f"  FIJA VALIDADA según el plan original (Brier frente a y, se conserva por transparencia): {wstar_y}; mitad B: Brier {f(brier_B(wstar_y))} frente a {f(statistics.mean(brier_B(w) for w in ws))} de la media")
+
+    # ---- 3b) promedio de redacciones frente a fija (H8, secundaria; desviación 13/12/2026)
+    # En cada sesión, el valor del caso es la media de las redacciones del grupo; se compara con la fija validada.
+    print(f"\n[3b] PROMEDIO DE REDACCIONES frente a FIJA (H8): ¿promediar varias redacciones se acerca más a p que fijar una? (mitad B, umbral {tau})")
+    def prom(c, s, pool):
+        xs = [V[(c, w)][s] for w in pool if (c, w) in V and s in V[(c, w)]]
+        return statistics.mean(xs) if xs else None
+    filas = [("fija validada " + wstar, lambda c, s: V[(c, wstar)].get(s) if (c, wstar) in V else None),
+             ("promedio de todas", lambda c, s: prom(c, s, ws)),
+             ("promedio de base y triviales", lambda c, s: prom(c, s, triv))]
+    print("  política                         ECM(p)   acierto(p)   acuerdo entre sesiones")
+    for nombre_f, fn in filas:
+        e2, ac, acu = [], [], []
+        for c in evB:
+            vals = {s: fn(c, s) for s in sess}
+            vals = {s: v for s, v in vals.items() if v is not None}
+            for v in vals.values():
+                e2.append((v / 100 - p[c]) ** 2); ac.append(int((v >= tau) == (100 * p[c] >= tau)))
+            ds = [int(v >= tau) for v in vals.values()]
+            a = acuerdo_fija(ds)
+            if a is not None:
+                acu.append(a)
+        print(f"  {nombre_f:32s} {f(media(e2))}    {f(media(ac))}        {f(media(acu))}")
+    difs = []
+    for c in evB:
+        for s in sess:
+            vf, vp = (V[(c, wstar)].get(s) if (c, wstar) in V else None), prom(c, s, ws)
+            if vf is not None and vp is not None:
+                difs.append((vf / 100 - p[c]) ** 2 - (vp / 100 - p[c]) ** 2)
+    por_c = collections.defaultdict(list)
+    i = 0
+    for c in evB:
+        for s in sess:
+            if (c, wstar) in V and s in V[(c, wstar)] and prom(c, s, ws) is not None:
+                por_c[c].append(difs[i]); i += 1
+    dc = [statistics.mean(v) for v in por_c.values()]
+    l8, h8 = ic_media(dc, A.boot, rng)
+    print(f"  ECM(fija) − ECM(promedio de todas), por caso: {f(media(dc),4)} [IC95 {f(l8,4)}–{f(h8,4)}]  (> 0: el promedio se acerca más a p; n={len(dc)} casos)")
     def acuerdos_caso(c, tau_):
         dm_ = {w: {s: (None if (c, w) not in V or s not in V[(c, w)] else int(V[(c, w)][s] >= tau_)) for s in sess} for w in ws}
         n1_, n0_ = conteos(dm_, ws, sess)
@@ -214,10 +319,10 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
     # ---- 4) mitigaciones al umbral primario
     tau = A.umbral
     print(f"\n[4] MITIGACIONES al umbral {tau} · escalado = no se decide y pasa a una persona; acuerdo y exactitud solo sobre lo decidido")
-    print("  política                                   escalado   acuerdo   exactitud frente a y")
+    print("  política                                   escalado   acuerdo   exactitud frente a y   acierto frente a p ≥ umbral")
     def evalua(nombre, calls_por_caso_sesion):
         """calls[c][s] = lista de decisiones 1/0/None(escalada) de las llamadas de esa sesión."""
-        esc, acu, acc = [], [], []
+        esc, acu, acc, accp = [], [], [], []
         for c in casos:
             n1 = {s: sum(1 for d in calls_por_caso_sesion[c][s] if d == 1) for s in sess}
             n0 = {s: sum(1 for d in calls_por_caso_sesion[c][s] if d == 0) for s in sess}
@@ -229,7 +334,9 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
                 acu.append(a)
             if dec:
                 acc.append((sum(n1.values()) * (y[c] == 1) + sum(n0.values()) * (y[c] == 0)) / dec)
-        print(f"  {nombre:42s} {f(media(esc),2)}       {f(media(acu))}     {f(media(acc))}")
+                ref = int(100 * p[c] >= tau)
+                accp.append((sum(n1.values()) * (ref == 1) + sum(n0.values()) * (ref == 0)) / dec)
+        print(f"  {nombre:42s} {f(media(esc),2)}       {f(media(acu))}     {f(media(acc))}                {f(media(accp))}")
     for b in (0, 5, 10, 20):
         calls = {c: {s: [None if abs(V[(c, w)][s] - tau) < b else int(V[(c, w)][s] >= tau) for w in ws if (c, w) in V and s in V[(c, w)]] for s in sess} for c in casos}
         evalua(f"variable + banda de ±{b} puntos", calls)
@@ -244,6 +351,15 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
             ds = {w: int(V[(c, w)][s] >= tau) for w in ws if (c, w) in V and s in V[(c, w)]}
             calls[c][s] = [(1 if all(ds[w] for w in t) else 0 if not any(ds[w] for w in t) else None) for t in itertools.combinations(sorted(ds), 3)]
     evalua("variable + acuerdo de 3 redacciones", calls)
+    for b in (0, 10):
+        calls = {}
+        for c in casos:
+            calls[c] = {}
+            for s in sess:
+                xs = [V[(c, w)][s] for w in ws if (c, w) in V and s in V[(c, w)]]
+                m = statistics.mean(xs) if xs else None
+                calls[c][s] = [] if m is None else [None if abs(m - tau) < b else int(m >= tau)]
+        evalua(f"promedio de las redacciones + banda de ±{b}", calls)
 
     # ---- 5) entre días
     dias = sorted({P["dia"][s] for s in sess})

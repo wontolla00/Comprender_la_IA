@@ -545,3 +545,30 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 
 **Seguimiento.** Protocolo manual para repetirlo con varios chats, con una conversación nueva por prompt: `datos_evaluacion/redaccion/prompts_chat.py` (genera `prompts_chat.md`, 72 prompts, y `respuestas_chat_plantilla.csv`) y `analiza_chat.py`. No forma parte del plan preregistrado.
 
+## Piloto de la prueba «redacción fija frente a variable» (D0, 12/12/2026)
+
+**Qué es.** Piloto previsto en `Plan_prueba_redaccion_fija_vs_variable.md` (§7), ejecutado el 12/12/2026 a las 20:28 (`qwen2.5:14b`) y 20:47 (`qwen2.5:7b`) con `test_redaccion.py --modo prob --perfil piloto --sesiones 2 --dia P`. Perfil piloto: escenario S1, 15 casos × 8 redacciones = 120 peticiones por sesión, 2 sesiones por modelo (480 peticiones). Ollama 0.40.13; sha de escenarios `5ba35855f6daaacc`. Datos: `datos_evaluacion/redaccion/piloto_qwen14.jsonl` y `piloto_qwen7.jsonl`. Según el plan, estos datos **no entran** en el análisis final. Analizado el 13/12/2026 con `analiza_redaccion.py --boot 300` (versión original y versión con la desviación del 13/12).
+
+**Criterios de paso a D1 (plan §7).** Cumplidos para los dos modelos: 0 peticiones sin valor (0 %); 16 (14B) y 22 (7B) valores distintos; ninguna fracción entre 0 y 1; tiempo mediano por petición 3,67 s (14B) y 2,3 s (7B). **Sin ejecutar:** `llama3.1:8b` y el modo `sino` (falta comprobar que el servidor devuelve logprobs). Piloto incompleto.
+
+**Resultados.**
+1. **Entre sesiones:** 112 de 120 celdas idénticas (14B) y 107 de 120 (7B). SD entre sesiones 2,5 y 2,3 puntos; entre redacciones 14,9 y 16,1. Cociente 6,0 (IC95 3,2–16,9) y 7,0 (IC95 5,1–11,9).
+2. **Dependencia de la redacción:** rango medio entre redacciones 31,2 puntos (14B, máx. 75) y 42,1 (7B, máx. 55). Con umbral 50, la decisión depende de la redacción en 8 de 15 casos (14B) y 13 de 15 (7B).
+3. **H1 (acuerdo fija − variable, umbral 50):** 14B 0,992 − 0,800 = 0,192 (IC95 0,085–0,294); 7B 1,000 − 0,648 = 0,352 (IC95 0,267–0,425); agregado 0,272 (IC95 0,205–0,334). La regla del plan da «APOYADA» **ya con 15 casos y dos sesiones**: a temperatura 0 el acuerdo con redacción fija es casi 1 por construcción, de modo que H1 apenas puede fallar.
+4. **El sesgo por redacción depende del modelo:** en 14B la más baja es W4 (inglés, −15 puntos frente a p), como en la fila 16; en 7B, W4 apenas se desvía (−3) y las más altas son W7 y W8 (+19 cada una), con W3 en −12.
+5. **Exactitud:** frente al desenlace y, ninguna redacción mejora el Brier de la tasa base (0,24) y el AUROC queda en 0,45–0,68; pero la media de las 8 redacciones correlaciona con p (r = 0,79 en 14B y 0,59 en 7B). **Malo:** la «fija validada» elegida por Brier frente a y fue peor que la media en la mitad de evaluación en los dos modelos (14B W2: 0,466 frente a 0,369; 7B W4: 0,337 frente a 0,298). Con el criterio corregido (error cuadrático frente a p), en 7B se elige W5, con ECM 0,059 frente a 0,088 y acierto de la decisión frente a p de 0,857 frente a 0,643.
+6. **Hipótesis de la petición anterior (fila 16) no reproducida:** de las peticiones en celdas no idénticas, 3 de 16 (14B) y 2 de 26 (7B) siguen a una petición con la misma redacción, cerca de lo esperable por azar (1/8); 0 y 1 son la primera de su sesión. El «7 de 12» de la fila 16 parece casual.
+
+**Consecuencias (aplicadas el 13/12/2026, antes de D1; desviación registrada en el §11 del plan).** Solo de análisis, sin cambiar prompts ni sha: exactitud y fija validada frente a p; H7 (dependencia de la plantilla) y H8 (promedio frente a fija) como secundarias; sensibilidad a «>» frente a «≥»; corrección de un intervalo mal calculado (dos bootstraps distintos para cada extremo). H1 y su regla no se cambian.
+
+**Límites.** Un escenario, 15 casos, dos sesiones seguidas del mismo día, dos modelos de la misma familia; IC con 300 réplicas.
+
+## Observación anecdótica: la pregunta S3-29-W4 en 9 chats (12–13/12/2026)
+
+**Qué es.** El prompt S3-29-W4 (avería de una máquina, en inglés; probabilidad verdadera 74,1 %) pegado en 9 chats, una conversación cada uno. Registrado a partir del documento de estado del 13/12/2026; **servicios, versiones, fechas y horas no constan** en el repositorio.
+
+**Resultado.** 35, 35, 35, 38, 42, 45, 45, 68 y 80. Media 47, rango 45 puntos. Siete de nueve por debajo de la referencia; con umbral 50, siete dicen «no» y dos «sí».
+
+**Límites.** Una sola pregunta; sin temperatura ni semilla; parte del error puede venir de la tasa base que el modelo supone (el prompt no la da). Material cualitativo, fuera del análisis preregistrado.
+
+**Seguimiento.** Pruebas 4 y 5 reducidas el 13/12/2026 a 6 casos × 5 redacciones (30 prompts por servicio y fase) con `prompts_reducidos.py`: `prompts_chat_reducido.md`, `prompts_chat_fase2_reducido.md` y sus plantillas. Casos S1-04, S1-27, S2-04, S2-11, S3-04, S3-29; redacciones W1, W5, W7, W3, W4. Mismos identificadores y textos que la versión de 72; esta respuesta sigue siendo válida.

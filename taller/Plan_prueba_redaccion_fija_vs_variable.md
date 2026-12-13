@@ -25,6 +25,8 @@ La medición piloto la apoya en un solo modelo, con 12 casos sin valor de refere
 | H4 | Las redacciones difieren en exactitud (Brier, sesgo, AUROC frente al valor de referencia): una redacción fija puede ser consistente y estar sesgada. | Exploratoria | Descriptiva; se informa la fija elegida **por validación** (§5). |
 | H5 | La **banda de escalado** y el **acuerdo de 3 redacciones** reducen el desacuerdo a costa de escalar casos. | Exploratoria | Curva escalado–acuerdo–exactitud; sin umbral de éxito. |
 | H6 | Entre días (con reinicio del servidor) no hay deriva sistemática. | Exploratoria | Diferencia media y tasa de decisiones distintas por pares de días. |
+| H7 | **Dependencia de la plantilla:** en una proporción apreciable de casos, la decisión depende de qué redacción se haya fijado (umbral 50, todas las redacciones, valor medio entre sesiones). *Añadida el 13/12/2026, antes de D1.* | Secundaria | Se informa la proporción de casos dependientes y el desacuerdo entre dos plantillas al azar, con IC95, por modelo; también solo con base y triviales. No decide H1. |
+| H8 | **Promedio frente a fija:** promediar las redacciones se acerca más a p que la redacción fija validada. *Añadida el 13/12/2026, antes de D1.* | Secundaria | Diferencia de ECM frente a p (fija − promedio) por caso en la mitad B, con IC95; > 0 favorece el promedio. No decide H1. |
 
 Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en cualquier texto que lo cite. No hay corrección por comparaciones múltiples porque hay una sola confirmatoria.
 
@@ -63,8 +65,11 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
   - Política **variable**: cada llamada usa una redacción sorteada de las 8 (puede repetirse). Se calcula **exactamente** con los datos factoriales, sin sorteos.
   - Variantes de variable: solo base y triviales (W1, W5, W6); sin idioma ni polaridad.
 - **Componentes de varianza:** SD entre sesiones (misma redacción) y SD entre redacciones (mismo caso, descontado el ruido de sesión), con cociente e IC95 por bootstrap sobre casos. Ambos son desviaciones típicas (comparación homogénea).
-- **Exactitud:** Brier frente a y (y frente a la tasa base), sesgo y MAE frente a p, AUROC por escenario.
-- **Fija validada:** la redacción se elige por Brier en la mitad A de los casos (índices pares) y se evalúa en la mitad B; evita elegir la «mejor» sobre los mismos datos.
+- **Exactitud** (cambiada el 13/12/2026, ver §11): **preferente frente a p** — error cuadrático medio (ECM) de v/100 frente a p, sesgo, MAE, correlación de Pearson con p y **acierto de la decisión** (v ≥ umbral frente a 100·p ≥ umbral). Se conservan Brier frente a y (y frente a la tasa base) y AUROC frente a y, como estaban, pero se declaran secundarios por ruidosos.
+- **Fija validada:** la redacción se elige por **ECM frente a p** en la mitad A de los casos (índices pares) y se evalúa en la mitad B; evita elegir la «mejor» sobre los mismos datos. Se informa también la elegida por Brier frente a y (criterio original).
+- **Dependencia de la plantilla (H7):** con el valor medio de cada redacción entre sesiones, un caso es dependiente si no todas las redacciones dan la misma decisión; desacuerdo entre plantillas = probabilidad de que dos redacciones distintas al azar decidan distinto.
+- **Promedio de redacciones (H8):** en cada sesión, valor del caso = media de las redacciones (todas, o solo base y triviales); se compara con la fija validada en ECM y acierto frente a p y en acuerdo entre sesiones.
+- **Regla de decisión:** la del plan es v ≥ umbral; se informa además, como sensibilidad, v > umbral y la proporción de valores exactamente iguales al umbral.
 - **Mitigaciones:** banda de escalado de ±b puntos alrededor del umbral (b = 0, 5, 10, 20), política fija con banda, y acuerdo de 3 redacciones (se decide solo si las tres coinciden); se informa tasa de escalado, acuerdo y exactitud sobre lo decidido.
 
 ## 5. Análisis (lo ejecuta `analiza_redaccion.py`, sin decisiones manuales)
@@ -73,8 +78,9 @@ Solo H1 es confirmatoria. Todo lo demás es exploratorio y se etiqueta así en c
 2. Componentes de varianza por escenario y total.
 3. Acuerdo fija/variable a los tres umbrales con IC95 (bootstrap sobre casos, 2.000 réplicas, semilla 12345).
 4. H1: tabla por modelo y agregado, con la regla del §2 aplicada y enunciada en el informe.
-5. Exactitud por redacción; fija validada.
-6. Mitigaciones al umbral primario.
+4b. Sensibilidad a «>» frente a «≥» y dependencia de la plantilla (H7).
+5. Exactitud por redacción (frente a p y frente a y); fija validada; promedio frente a fija (H8).
+6. Mitigaciones al umbral primario, con acierto frente a p y la política de promedio con banda.
 7. Diferencias entre días.
 8. Todo el análisis se repite para el modo `sino`.
 
@@ -173,3 +179,11 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
 
 - 12/12/2026, antes de recoger datos (revisión del autor de las redacciones): (1) W2 en S1 y S3 recupera las anclas verbales de las escalas ordinales («de 0 = ninguna a 3 = severa», «de 0 = normal a 3 = muy alto»); (2) W3 en S2 pasa a «el cambio no provoque ninguna incidencia grave en las 24 horas siguientes al despliegue» (complemento exacto de W1, sin atribuir incidencias a otras causas); (3) W8 se reclasifica de «estilo» a «instrucción» por incluir rol y orden de rigor a la vez. Casos, valores de referencia y desenlaces no cambian (misma semilla); cambia el sha de `escenarios_v1.json` (de `7c5f36e1812fd83b` a `5ba35855f6daaacc`). Además, W2 en S1 repite «en la ruta» junto a la alerta, por literalidad con W1. W8 se mantiene como tratamiento combinado (rol más rigor); separarlo en «solo rol» y «solo rigor» queda como ampliación posible, no incluida (añadiría un 25 % de peticiones).
 - 12/12/2026, antes de recoger datos (precisiones, sin cambiar diseño ni sha): (a) el factor **modelo** se analiza como tercer eje junto a sesión y redacción (los tres modelos locales; los chats manuales de `prompts_chat.md` son material cualitativo aparte, fuera del análisis preregistrado); (b) se declara la limitación de la tasa base (§6); (c) el autor prevé usar los resultados, sean cuales sean, en un artículo sobre la volatilidad por modelo en decisiones con umbral en arquitecturas agénticas, citando este plan como preregistro.
+- 13/12/2026, después del piloto parcial (D0: `qwen2.5:14b` y `qwen2.5:7b` en `prob`, escenario S1, 15 casos, 2 sesiones; `piloto_qwen14.jsonl`, `piloto_qwen7.jsonl`) y **antes de D1**. Los datos del piloto no entran en el análisis final. Cambios **solo de análisis**; prompts, casos, diseño y sha (`5ba35855f6daaacc`) no cambian:
+  1. **Exactitud y fija validada frente a p, no frente a y.** Motivo: con y ~ Bernoulli(p), el Brier y el AUROC frente a y están dominados por el ruido del sorteo; en el piloto la fija elegida por Brier frente a y fue peor que la media de las redacciones en la mitad de evaluación en los dos modelos (14B: W2, 0,466 frente a 0,369; 7B: W4, 0,337 frente a 0,298), aunque la media de las redacciones correlaciona con p (r ≈ 0,79 y 0,59). Se conservan las métricas frente a y como secundarias.
+  2. **H7 (dependencia de la plantilla) y H8 (promedio frente a fija), secundarias.** Motivo: el piloto muestra que H1 es casi segura por construcción (temperatura 0: 112/120 y 107/120 celdas idénticas entre sesiones; acuerdo con fija ≈ 0,99–1,00) y salió «APOYADA» ya con 15 casos. H1 y su regla **no se cambian** para no alterar la confirmatoria tras ver datos; H7 y H8 son las que pueden fallar y responden a la pregunta práctica (si la plantilla elegida decide la acción).
+  3. **Sensibilidad a la regla de decisión** («>» frente a «≥») y proporción de valores exactamente en el umbral.
+  4. **Corrección de un error:** el IC95 de la política variable en el bloque de acuerdo se calculaba con dos bootstraps distintos para cada extremo; ahora con uno. No afectaba a H1.
+  5. Columna de acierto frente a p en las mitigaciones y política «promedio de redacciones» con banda de ±0 y ±10.
+  Decisiones abiertas sin cambio: W4 pide la clave JSON `"probabilidad"` (en español) dentro de un prompt en inglés; se mantiene y se declara como limitación, para no cambiar el sha ni romper la comparación con los chats ya hechos (S3-29-W4). Queda pendiente de decisión del autor añadir una condición con temperatura distinta de 0; si no se añade, las conclusiones valen solo para temperatura 0.
+  Pendiente del piloto: `llama3.1:8b` en `prob` y el modo `sino` (comprobación de logprobs), antes de D1.
