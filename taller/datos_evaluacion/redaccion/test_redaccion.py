@@ -55,6 +55,11 @@ def valor_prob(texto):
 def valor_sino(lps):
     if not lps:
         return None
+    # Corrección del 13/12/2026 (piloto): si el token emitido no es SI/NO/YES (p. ej. «Lo siento»),
+    # la respuesta es un rechazo y no tiene valor; antes se calculaba igual con los SI/NO del top-10.
+    primero = (lps[0].get("token") or "").strip().lower().rstrip(".,")
+    if primero not in ("si", "sí", "yes", "no"):
+        return None
     si = no = 0.0
     for u in (lps[0].get("top_logprobs") or []):
         t = (u.get("token") or "").strip().lower()

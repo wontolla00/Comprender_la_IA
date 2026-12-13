@@ -572,3 +572,15 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 **Límites.** Una sola pregunta; sin temperatura ni semilla; parte del error puede venir de la tasa base que el modelo supone (el prompt no la da). Material cualitativo, fuera del análisis preregistrado.
 
 **Seguimiento.** Pruebas 4 y 5 reducidas el 13/12/2026 a 6 casos × 5 redacciones (30 prompts por servicio y fase) con `prompts_reducidos.py`: `prompts_chat_reducido.md`, `prompts_chat_fase2_reducido.md` y sus plantillas. Casos S1-04, S1-27, S2-04, S2-11, S3-04, S3-29; redacciones W1, W5, W7, W3, W4. Mismos identificadores y textos que la versión de 72; esta respuesta sigue siendo válida.
+
+## Piloto, segunda parte: llama3.1:8b y modo `sino` (13/12/2026, 18:42–19:03)
+
+**Qué es.** Lo que faltaba del piloto D0 (ver «Piloto de la prueba “redacción fija frente a variable”»): `llama3.1:8b` en `prob` (2 sesiones) y el modo `sino` con `qwen2.5:14b` y `llama3.1:8b` (1 sesión cada uno), perfil piloto (S1, 15 casos × 8 redacciones). Ollama 0.40.13. Datos: `redaccion/piloto_llama8.jsonl`, `piloto_qwen14_sino.jsonl`, `piloto_llama8_sino.jsonl`; informe conjunto de los cinco pilotos en `redaccion/informe_piloto_2.txt`. Tiempo: 4,5–5,6 min por sesión.
+
+**Resultados.**
+1. **llama3.1:8b, `prob`:** 0 % sin valor. Varía más entre sesiones que los qwen: SD entre sesiones 6,7 puntos (qwen 2,3–2,5); cociente redacciones/sesiones 3,4 (IC95 2,3–6,9). H1: fija 0,975 − variable 0,800 = 0,175 (IC95 0,075–0,269). Con los tres modelos la regla del plan da «APOYADA» (3 de 3), como se esperaba por construcción. H7 al umbral 50: la decisión depende de la redacción en el 53 % de los casos. La fija validada frente a p es W5 (ECM 0,133 frente a 0,153 de la media; acierto 0,857 frente a 0,679); todas las redacciones subestiman p salvo W8.
+2. **Modo `sino`, malo: llama3.1:8b se niega con W2.** Las 15 respuestas a W2 (prosa) empiezan por «Lo siento»; con las demás redacciones responde SI/NO/YES. **El ejecutor les asignaba un valor** (0–0,6 %, es decir, un «NO» de hecho) a partir de los SI/NO que aparecían en el top-10 de logprobs: un sesgo silencioso. Corregido el 13/12: `test_redaccion.py` devuelve «sin valor» si el token emitido no es SI/NO/YES, y `analiza_redaccion.py` aplica la misma regla a los datos ya guardados. Con la corrección, la sesión tiene 12,5 % sin valor y queda excluida por la regla del 5 %; como el rechazo es sistemático en W2, ocurrirá igual en D1–D3. **Decisión pendiente del autor.**
+3. **Modo `sino`, qwen2.5:14b:** 0 % sin valor, pero casi binario: 84 de 120 valores por debajo de 1 o por encima de 99. No da el valor continuo que se esperaba de este modo.
+4. **Error del informe en Windows:** al redirigir la salida a un fichero, la consola usa cp1252 y no sabe escribir «−»; corregido (`sys.stdout.reconfigure(encoding="utf-8")`).
+
+**Límites.** Una o dos sesiones seguidas; un escenario; 15 casos. Con una sola sesión, el modo `sino` no permite calcular acuerdos (el análisis pide al menos 2).

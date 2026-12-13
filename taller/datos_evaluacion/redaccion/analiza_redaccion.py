@@ -377,6 +377,12 @@ def informe(modelo, modo, recs, E, tipos, A, rng):
 
 
 def main():
+    # En Windows, al redirigir a un fichero la consola usa cp1252 y no sabe escribir «−», «≥»…
+    for flujo in (sys.stdout, sys.stderr):
+        try:
+            flujo.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("ficheros", nargs="+")
     ap.add_argument("--escenarios", default="escenarios_v1.json")
@@ -396,6 +402,19 @@ def main():
     if bad:
         print(f"ATENCIÓN: hay registros con otro sha de escenarios ({bad}); no son comparables y se excluyen.")
         recs = [r for r in recs if r.get("sha") == E0["sha256"][:16]]
+    # Corrección del 13/12/2026 (piloto): en modo sino, una respuesta que no empieza por SI/NO/YES es un rechazo
+    # («Lo siento…»); no tiene valor aunque el ejecutor antiguo calculara uno con el top-10 de logprobs.
+    rechazos = collections.Counter()
+    for r in recs:
+        if r.get("modo") == "sino" and r.get("valor") is not None:
+            pal = (r.get("respuesta") or "").strip().split()
+            pal = pal[0].strip(".,;:!¡¿?").lower() if pal else ""
+            if pal not in ("si", "sí", "yes", "no"):
+                r["valor"] = None
+                rechazos[(r["modelo"], r["red"])] += 1
+    if rechazos:
+        print("Respuestas sino que no empiezan por SI/NO/YES (rechazos), tratadas como sin valor: "
+              + "; ".join(f"{m} {w}: {n}" for (m, w), n in sorted(rechazos.items())))
     rng = random.Random(A.semilla)
     grupos = collections.defaultdict(list)
     for r in recs:
