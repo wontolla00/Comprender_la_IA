@@ -85,6 +85,10 @@ def main():
     ap.add_argument("--dia", default="D1", help="etiqueta del día (D1, D2, D3): el análisis compara días")
     ap.add_argument("--escenarios", default="escenarios_v1.json")
     ap.add_argument("--seed", type=int, default=0, help="semilla del modelo (temperatura 0)")
+    ap.add_argument("--temperatura", type=float, default=0.0,
+                    help="temperatura de muestreo. 0 = prueba preregistrada (semilla fija). Mayor que 0: la semilla "
+                         "cambia en cada peticion (derivada de sesion y posicion, y queda en el registro); con semilla "
+                         "fija una misma peticion repetiria siempre el mismo resultado y no habria variacion entre sesiones")
     ap.add_argument("--salida", default="")
     a = ap.parse_args()
     esc = json.load(open(a.escenarios, encoding="utf-8"))
@@ -96,10 +100,11 @@ def main():
         for c in s["casos"][:15 if a.perfil == "piloto" else None]:
             for w in esc["redacciones"]:
                 tareas.append((sid, c["id"], w, c["prompts"][w][a.modo], esc["redacciones"][w]["inversa"], esc["redacciones"][w]["tipo"]))
-    out = a.salida or f"resultados_redaccion_{a.modelo.replace(':', '_')}_{a.modo}.jsonl"
+    etiqueta_t = "" if a.temperatura == 0 else f"_T{str(a.temperatura).replace('.', '')}"
+    out = a.salida or f"resultados_redaccion{etiqueta_t}_{a.modelo.replace(':', '_')}_{a.modo}.jsonl"
     inv = datetime.datetime.now().strftime("%Y%m%d-%H%M")
     version, digest = meta(a.modelo)
-    print(f"Ollama {version} · {a.modelo} · digest {digest} · modo {a.modo} · perfil {a.perfil} · día {a.dia} · "
+    print(f"Ollama {version} · {a.modelo} · digest {digest} · modo {a.modo} · temperatura {a.temperatura} · perfil {a.perfil} · día {a.dia} · "
           f"{len(tareas)} peticiones por sesión · sha escenarios {sha[:12]} -> {out}", flush=True)
     for s in range(1, a.sesiones + 1):
         sid_ses = f"{a.dia}-{inv}-s{s}"
@@ -114,8 +119,9 @@ def main():
         t0 = time.time()
         with open(out, "a", encoding="utf-8") as f:
             for k, (esc_id, caso, w, prompt, inversa, tipo) in enumerate(orden):
+                semilla = a.seed if a.temperatura == 0 else int(hashlib.md5(f"{sid_ses}|{k}".encode()).hexdigest(), 16) % 2**31
                 body = {"model": a.modelo, "prompt": prompt, "stream": False,
-                        "options": {"temperature": 0, "seed": a.seed, "num_predict": 60 if a.modo == "prob" else 3}}
+                        "options": {"temperature": a.temperatura, "seed": semilla, "num_predict": 60 if a.modo == "prob" else 3}}
                 if a.modo == "prob":
                     body["format"] = "json"
                 else:
@@ -123,6 +129,7 @@ def main():
                     body["top_logprobs"] = 10
                 rec = {"ts": datetime.datetime.now().isoformat(timespec="seconds"), "dia": a.dia, "inv": inv, "sesion": sid_ses,
                        "ollama": version, "digest": digest, "modelo": a.modelo, "modo": a.modo, "perfil": a.perfil,
+                       "temperatura": a.temperatura, "seed": semilla,
                        "escenario": esc_id, "caso": caso, "red": w, "tipo": tipo, "orden": k, "sha": sha[:16],
                        "prompt_md5": hashlib.md5(prompt.encode()).hexdigest()[:8]}
                 try:
