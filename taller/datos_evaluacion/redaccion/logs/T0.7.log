@@ -1,0 +1,156 @@
+[15/12/2026 16:05:52,38] inicio temperatura 0.7 sesiones 3 
+{"version":"0.40.13"}
+[15/12/2026 16:06:37,37] llama3.1:8b prob T=0.7 sesiones 3 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · modo prob · temperatura 0.7 · perfil completo · día T1 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_T07_llama3.1_8b_prob.jsonl
+  T1-20261215-1606-s1: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~27.4 min
+  T1-20261215-1606-s1: 100/720 · válidas 100 · sin valor 0 · 4.0 min · quedan ~24.7 min
+  T1-20261215-1606-s1: 150/720 · válidas 150 · sin valor 0 · 5.9 min · quedan ~22.5 min
+  T1-20261215-1606-s1: 200/720 · válidas 200 · sin valor 0 · 7.8 min · quedan ~20.4 min
+  T1-20261215-1606-s1: 250/720 · válidas 250 · sin valor 0 · 9.8 min · quedan ~18.4 min
+  T1-20261215-1606-s1: 300/720 · válidas 300 · sin valor 0 · 11.7 min · quedan ~16.4 min
+  T1-20261215-1606-s1: 350/720 · válidas 350 · sin valor 0 · 13.6 min · quedan ~14.4 min
+  T1-20261215-1606-s1: 400/720 · válidas 400 · sin valor 0 · 15.5 min · quedan ~12.4 min
+  T1-20261215-1606-s1: 450/720 · válidas 450 · sin valor 0 · 17.4 min · quedan ~10.5 min
+  T1-20261215-1606-s1: 500/720 · válidas 500 · sin valor 0 · 19.3 min · quedan ~8.5 min
+  T1-20261215-1606-s1: 550/720 · válidas 550 · sin valor 0 · 21.3 min · quedan ~6.6 min
+  T1-20261215-1606-s1: 600/720 · válidas 600 · sin valor 0 · 23.2 min · quedan ~4.6 min
+  T1-20261215-1606-s1: 650/720 · válidas 650 · sin valor 0 · 25.1 min · quedan ~2.7 min
+  T1-20261215-1606-s1: 700/720 · válidas 700 · sin valor 0 · 27.0 min · quedan ~0.8 min
+  T1-20261215-1606-s1: 720/720 · válidas 720 · sin valor 0 · 27.8 min · quedan ~0.0 min
+sesión T1-20261215-1606-s1: 720 válidas, 0 sin valor (0.0 %), 27.8 min
+  T1-20261215-1606-s2: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~27.1 min
+  T1-20261215-1606-s2: 100/720 · válidas 100 · sin valor 0 · 3.9 min · quedan ~24.5 min
+  T1-20261215-1606-s2: 150/720 · válidas 150 · sin valor 0 · 5.9 min · quedan ~22.3 min
+  T1-20261215-1606-s2: 200/720 · válidas 200 · sin valor 0 · 7.8 min · quedan ~20.2 min
+  T1-20261215-1606-s2: 250/720 · válidas 250 · sin valor 0 · 9.7 min · quedan ~18.2 min
+  T1-20261215-1606-s2: 300/720 · válidas 300 · sin valor 0 · 11.6 min · quedan ~16.3 min
+  T1-20261215-1606-s2: 350/720 · válidas 350 · sin valor 0 · 13.5 min · quedan ~14.3 min
+  T1-20261215-1606-s2: 400/720 · válidas 400 · sin valor 0 · 15.5 min · quedan ~12.4 min
+  T1-20261215-1606-s2: 450/720 · válidas 450 · sin valor 0 · 17.4 min · quedan ~10.4 min
+  T1-20261215-1606-s2: 500/720 · válidas 500 · sin valor 0 · 19.3 min · quedan ~8.5 min
+  T1-20261215-1606-s2: 550/720 · válidas 550 · sin valor 0 · 21.2 min · quedan ~6.6 min
+  T1-20261215-1606-s2: 600/720 · válidas 600 · sin valor 0 · 23.1 min · quedan ~4.6 min
+  T1-20261215-1606-s2: 650/720 · válidas 650 · sin valor 0 · 25.0 min · quedan ~2.7 min
+  T1-20261215-1606-s2: 700/720 · válidas 700 · sin valor 0 · 26.9 min · quedan ~0.8 min
+  T1-20261215-1606-s2: 720/720 · válidas 720 · sin valor 0 · 27.7 min · quedan ~0.0 min
+sesión T1-20261215-1606-s2: 720 válidas, 0 sin valor (0.0 %), 27.7 min
+  T1-20261215-1606-s3: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~27.0 min
+  T1-20261215-1606-s3: 100/720 · válidas 100 · sin valor 0 · 3.9 min · quedan ~24.4 min
+  T1-20261215-1606-s3: 150/720 · válidas 150 · sin valor 0 · 5.9 min · quedan ~22.3 min
+  T1-20261215-1606-s3: 200/720 · válidas 200 · sin valor 0 · 7.8 min · quedan ~20.2 min
+  T1-20261215-1606-s3: 250/720 · válidas 250 · sin valor 0 · 9.7 min · quedan ~18.2 min
+  T1-20261215-1606-s3: 300/720 · válidas 300 · sin valor 0 · 11.6 min · quedan ~16.3 min
+  T1-20261215-1606-s3: 350/720 · válidas 350 · sin valor 0 · 13.5 min · quedan ~14.3 min
+  T1-20261215-1606-s3: 400/720 · válidas 400 · sin valor 0 · 15.4 min · quedan ~12.4 min
+  T1-20261215-1606-s3: 450/720 · válidas 450 · sin valor 0 · 17.4 min · quedan ~10.4 min
+  T1-20261215-1606-s3: 500/720 · válidas 500 · sin valor 0 · 19.3 min · quedan ~8.5 min
+  T1-20261215-1606-s3: 550/720 · válidas 550 · sin valor 0 · 21.2 min · quedan ~6.6 min
+  T1-20261215-1606-s3: 600/720 · válidas 600 · sin valor 0 · 23.1 min · quedan ~4.6 min
+  T1-20261215-1606-s3: 650/720 · válidas 650 · sin valor 0 · 25.0 min · quedan ~2.7 min
+  T1-20261215-1606-s3: 700/720 · válidas 700 · sin valor 0 · 26.9 min · quedan ~0.8 min
+  T1-20261215-1606-s3: 720/720 · válidas 720 · sin valor 0 · 27.7 min · quedan ~0.0 min
+sesión T1-20261215-1606-s3: 720 válidas, 0 sin valor (0.0 %), 27.7 min
+Guardado: resultados_redaccion_T07_llama3.1_8b_prob.jsonl
+[15/12/2026 17:30:07,91] qwen2.5:7b prob T=0.7 sesiones 3 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · modo prob · temperatura 0.7 · perfil completo · día T1 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_T07_qwen2.5_7b_prob.jsonl
+  T1-20261215-1730-s1: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~27.3 min
+  T1-20261215-1730-s1: 100/720 · válidas 100 · sin valor 0 · 3.9 min · quedan ~24.4 min
+  T1-20261215-1730-s1: 150/720 · válidas 150 · sin valor 0 · 5.8 min · quedan ~22.2 min
+  T1-20261215-1730-s1: 200/720 · válidas 200 · sin valor 0 · 7.7 min · quedan ~20.1 min
+  T1-20261215-1730-s1: 250/720 · válidas 250 · sin valor 0 · 9.6 min · quedan ~18.1 min
+  T1-20261215-1730-s1: 300/720 · válidas 300 · sin valor 0 · 11.5 min · quedan ~16.2 min
+  T1-20261215-1730-s1: 350/720 · válidas 350 · sin valor 0 · 13.4 min · quedan ~14.2 min
+  T1-20261215-1730-s1: 400/720 · válidas 400 · sin valor 0 · 15.3 min · quedan ~12.3 min
+  T1-20261215-1730-s1: 450/720 · válidas 450 · sin valor 0 · 17.2 min · quedan ~10.3 min
+  T1-20261215-1730-s1: 500/720 · válidas 500 · sin valor 0 · 19.1 min · quedan ~8.4 min
+  T1-20261215-1730-s1: 550/720 · válidas 550 · sin valor 0 · 21.0 min · quedan ~6.5 min
+  T1-20261215-1730-s1: 600/720 · válidas 600 · sin valor 0 · 22.9 min · quedan ~4.6 min
+  T1-20261215-1730-s1: 650/720 · válidas 650 · sin valor 0 · 24.8 min · quedan ~2.7 min
+  T1-20261215-1730-s1: 700/720 · válidas 700 · sin valor 0 · 26.7 min · quedan ~0.8 min
+  T1-20261215-1730-s1: 720/720 · válidas 720 · sin valor 0 · 27.5 min · quedan ~0.0 min
+sesión T1-20261215-1730-s1: 720 válidas, 0 sin valor (0.0 %), 27.5 min
+  T1-20261215-1730-s2: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~26.3 min
+  T1-20261215-1730-s2: 100/720 · válidas 100 · sin valor 0 · 3.9 min · quedan ~24.0 min
+  T1-20261215-1730-s2: 150/720 · válidas 150 · sin valor 0 · 6.4 min · quedan ~24.3 min
+  T1-20261215-1730-s2: 200/720 · válidas 200 · sin valor 0 · 8.3 min · quedan ~21.6 min
+  T1-20261215-1730-s2: 250/720 · válidas 250 · sin valor 0 · 10.2 min · quedan ~19.2 min
+  T1-20261215-1730-s2: 300/720 · válidas 300 · sin valor 0 · 12.1 min · quedan ~16.9 min
+  T1-20261215-1730-s2: 350/720 · válidas 350 · sin valor 0 · 14.0 min · quedan ~14.8 min
+  T1-20261215-1730-s2: 400/720 · válidas 400 · sin valor 0 · 15.9 min · quedan ~12.7 min
+  T1-20261215-1730-s2: 450/720 · válidas 450 · sin valor 0 · 17.8 min · quedan ~10.7 min
+  T1-20261215-1730-s2: 500/720 · válidas 500 · sin valor 0 · 19.7 min · quedan ~8.7 min
+  T1-20261215-1730-s2: 550/720 · válidas 550 · sin valor 0 · 21.6 min · quedan ~6.7 min
+  T1-20261215-1730-s2: 600/720 · válidas 600 · sin valor 0 · 23.5 min · quedan ~4.7 min
+  T1-20261215-1730-s2: 650/720 · válidas 650 · sin valor 0 · 25.4 min · quedan ~2.7 min
+  T1-20261215-1730-s2: 700/720 · válidas 700 · sin valor 0 · 27.3 min · quedan ~0.8 min
+  T1-20261215-1730-s2: 720/720 · válidas 720 · sin valor 0 · 28.0 min · quedan ~0.0 min
+sesión T1-20261215-1730-s2: 720 válidas, 0 sin valor (0.0 %), 28.0 min
+  T1-20261215-1730-s3: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~26.3 min
+  T1-20261215-1730-s3: 100/720 · válidas 100 · sin valor 0 · 3.9 min · quedan ~24.0 min
+  T1-20261215-1730-s3: 150/720 · válidas 150 · sin valor 0 · 5.8 min · quedan ~21.9 min
+  T1-20261215-1730-s3: 200/720 · válidas 200 · sin valor 0 · 7.7 min · quedan ~19.9 min
+  T1-20261215-1730-s3: 250/720 · válidas 250 · sin valor 0 · 9.6 min · quedan ~18.0 min
+  T1-20261215-1730-s3: 300/720 · válidas 300 · sin valor 0 · 11.5 min · quedan ~16.1 min
+  T1-20261215-1730-s3: 350/720 · válidas 350 · sin valor 0 · 13.4 min · quedan ~14.1 min
+  T1-20261215-1730-s3: 400/720 · válidas 400 · sin valor 0 · 15.3 min · quedan ~12.2 min
+  T1-20261215-1730-s3: 450/720 · válidas 450 · sin valor 0 · 17.2 min · quedan ~10.3 min
+  T1-20261215-1730-s3: 500/720 · válidas 500 · sin valor 0 · 19.1 min · quedan ~8.4 min
+  T1-20261215-1730-s3: 550/720 · válidas 550 · sin valor 0 · 20.9 min · quedan ~6.5 min
+  T1-20261215-1730-s3: 600/720 · válidas 600 · sin valor 0 · 22.8 min · quedan ~4.6 min
+  T1-20261215-1730-s3: 650/720 · válidas 650 · sin valor 0 · 24.7 min · quedan ~2.7 min
+  T1-20261215-1730-s3: 700/720 · válidas 700 · sin valor 0 · 26.6 min · quedan ~0.8 min
+  T1-20261215-1730-s3: 720/720 · válidas 720 · sin valor 0 · 27.4 min · quedan ~0.0 min
+sesión T1-20261215-1730-s3: 720 válidas, 0 sin valor (0.0 %), 27.4 min
+Guardado: resultados_redaccion_T07_qwen2.5_7b_prob.jsonl
+[15/12/2026 18:53:21,32] qwen2.5:14b prob T=0.7 sesiones 3 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · modo prob · temperatura 0.7 · perfil completo · día T1 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_T07_qwen2.5_14b_prob.jsonl
+  T1-20261215-1853-s1: 50/720 · válidas 50 · sin valor 0 · 3.2 min · quedan ~43.5 min
+  T1-20261215-1853-s1: 100/720 · válidas 100 · sin valor 0 · 6.3 min · quedan ~39.0 min
+  T1-20261215-1853-s1: 150/720 · válidas 150 · sin valor 0 · 9.3 min · quedan ~35.4 min
+  T1-20261215-1853-s1: 200/720 · válidas 200 · sin valor 0 · 12.4 min · quedan ~32.1 min
+  T1-20261215-1853-s1: 250/720 · válidas 250 · sin valor 0 · 15.4 min · quedan ~28.9 min
+  T1-20261215-1853-s1: 300/720 · válidas 300 · sin valor 0 · 18.4 min · quedan ~25.8 min
+  T1-20261215-1853-s1: 350/720 · válidas 350 · sin valor 0 · 21.4 min · quedan ~22.6 min
+  T1-20261215-1853-s1: 400/720 · válidas 400 · sin valor 0 · 24.4 min · quedan ~19.5 min
+  T1-20261215-1853-s1: 450/720 · válidas 450 · sin valor 0 · 27.4 min · quedan ~16.5 min
+  T1-20261215-1853-s1: 500/720 · válidas 500 · sin valor 0 · 30.5 min · quedan ~13.4 min
+  T1-20261215-1853-s1: 550/720 · válidas 550 · sin valor 0 · 33.5 min · quedan ~10.4 min
+  T1-20261215-1853-s1: 600/720 · válidas 600 · sin valor 0 · 36.5 min · quedan ~7.3 min
+  T1-20261215-1853-s1: 650/720 · válidas 650 · sin valor 0 · 39.5 min · quedan ~4.3 min
+  T1-20261215-1853-s1: 700/720 · válidas 700 · sin valor 0 · 42.6 min · quedan ~1.2 min
+  T1-20261215-1853-s1: 720/720 · válidas 720 · sin valor 0 · 43.8 min · quedan ~0.0 min
+sesión T1-20261215-1853-s1: 720 válidas, 0 sin valor (0.0 %), 43.8 min
+  T1-20261215-1853-s2: 50/720 · válidas 50 · sin valor 0 · 3.2 min · quedan ~42.8 min
+  T1-20261215-1853-s2: 100/720 · válidas 100 · sin valor 0 · 6.2 min · quedan ~38.6 min
+  T1-20261215-1853-s2: 150/720 · válidas 150 · sin valor 0 · 9.2 min · quedan ~35.1 min
+  T1-20261215-1853-s2: 200/720 · válidas 200 · sin valor 0 · 12.3 min · quedan ~31.9 min
+  T1-20261215-1853-s2: 250/720 · válidas 250 · sin valor 0 · 15.3 min · quedan ~28.7 min
+  T1-20261215-1853-s2: 300/720 · válidas 300 · sin valor 0 · 18.3 min · quedan ~25.6 min
+  T1-20261215-1853-s2: 350/720 · válidas 350 · sin valor 0 · 21.3 min · quedan ~22.5 min
+  T1-20261215-1853-s2: 400/720 · válidas 400 · sin valor 0 · 24.3 min · quedan ~19.5 min
+  T1-20261215-1853-s2: 450/720 · válidas 450 · sin valor 0 · 27.3 min · quedan ~16.4 min
+  T1-20261215-1853-s2: 500/720 · válidas 500 · sin valor 0 · 30.4 min · quedan ~13.4 min
+  T1-20261215-1853-s2: 550/720 · válidas 550 · sin valor 0 · 33.4 min · quedan ~10.3 min
+  T1-20261215-1853-s2: 600/720 · válidas 600 · sin valor 0 · 36.6 min · quedan ~7.3 min
+  T1-20261215-1853-s2: 650/720 · válidas 650 · sin valor 0 · 39.7 min · quedan ~4.3 min
+  T1-20261215-1853-s2: 700/720 · válidas 700 · sin valor 0 · 42.7 min · quedan ~1.2 min
+  T1-20261215-1853-s2: 720/720 · válidas 720 · sin valor 0 · 44.0 min · quedan ~0.0 min
+sesión T1-20261215-1853-s2: 720 válidas, 0 sin valor (0.0 %), 44.0 min
+  T1-20261215-1853-s3: 50/720 · válidas 50 · sin valor 0 · 3.3 min · quedan ~43.8 min
+  T1-20261215-1853-s3: 100/720 · válidas 100 · sin valor 0 · 6.3 min · quedan ~39.1 min
+  T1-20261215-1853-s3: 150/720 · válidas 150 · sin valor 0 · 9.4 min · quedan ~35.6 min
+  T1-20261215-1853-s3: 200/720 · válidas 200 · sin valor 0 · 12.4 min · quedan ~32.3 min
+  T1-20261215-1853-s3: 250/720 · válidas 250 · sin valor 0 · 15.4 min · quedan ~29.0 min
+  T1-20261215-1853-s3: 300/720 · válidas 300 · sin valor 0 · 18.5 min · quedan ~25.9 min
+  T1-20261215-1853-s3: 350/720 · válidas 350 · sin valor 0 · 21.6 min · quedan ~22.8 min
+  T1-20261215-1853-s3: 400/720 · válidas 400 · sin valor 0 · 24.8 min · quedan ~19.8 min
+  T1-20261215-1853-s3: 450/720 · válidas 450 · sin valor 0 · 28.4 min · quedan ~17.1 min
+  T1-20261215-1853-s3: 500/720 · válidas 500 · sin valor 0 · 32.2 min · quedan ~14.2 min
+  T1-20261215-1853-s3: 550/720 · válidas 550 · sin valor 0 · 36.2 min · quedan ~11.2 min
+  T1-20261215-1853-s3: 600/720 · válidas 600 · sin valor 0 · 40.1 min · quedan ~8.0 min
+  T1-20261215-1853-s3: 650/720 · válidas 650 · sin valor 0 · 43.8 min · quedan ~4.7 min
+  T1-20261215-1853-s3: 700/720 · válidas 700 · sin valor 0 · 47.4 min · quedan ~1.4 min
+  T1-20261215-1853-s3: 720/720 · válidas 720 · sin valor 0 · 48.8 min · quedan ~0.0 min
+sesión T1-20261215-1853-s3: 720 válidas, 0 sin valor (0.0 %), 48.8 min
+Guardado: resultados_redaccion_T07_qwen2.5_14b_prob.jsonl
+[15/12/2026 21:10:13,83] FIN temperatura 0.7 

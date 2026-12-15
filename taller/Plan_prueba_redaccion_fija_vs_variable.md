@@ -203,3 +203,4 @@ python analiza_redaccion.py resultados_redaccion_*.jsonl --escenarios escenarios
 
 **Desviación respecto al plan actual.** La limitación «no se generaliza a APIs en la nube» (§6) queda sustituida por: «la prueba 3 solo cubre modelos locales; las APIs se cubren en la fase 3».
 
+- 15/12/2026, tras recoger datos de H9: realizada la condición de temperatura 0,7 tal como se preregistró (3 modelos `prob`, 3 sesiones, 1 día; 0 % sin valor). Las tres expectativas se cumplen; resultados en el registro (sección «Condición de temperatura 0,7») y en `redaccion/informe_redaccion_T07.txt`.

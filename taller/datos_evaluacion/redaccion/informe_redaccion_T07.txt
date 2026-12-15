@@ -1,0 +1,302 @@
+Escenarios escenarios_v1.json sha 5ba35855f6daaacc · registros 6480 · umbral primario 50 · bootstrap 2000 · semilla 12345
+
+====================================================================================================
+MODELO llama3.1:8b · modo prob
+====================================================================================================
+Peticiones: 2160 · sin valor: 0 (0.0 %) · celdas esperadas por sesión: 720
+Sesiones válidas: 3 (días: {'T1': 3}) · excluidas por incompletas o con más de 5 % sin valor: ninguna
+
+[1] ¿CUÁNTO SE MUEVE EL VALOR? Desviación típica entre sesiones (misma redacción) y entre redacciones (mismo caso, sin ruido de sesión)
+  TOTAL                    SD sesiones 18.43 · SD redacciones 14.84 · cociente 0.8  [IC95 0.7–0.9]  (n=90 casos)
+  escenario S1             SD sesiones 23.02 · SD redacciones 15.80 · cociente 0.7  [IC95 0.6–0.8]  (n=30 casos)
+  escenario S2             SD sesiones 15.99 · SD redacciones 17.98 · cociente 1.1  [IC95 1.0–1.3]  (n=30 casos)
+  escenario S3             SD sesiones 15.26 · SD redacciones 9.38 · cociente 0.6  [IC95 0.5–0.7]  (n=30 casos)
+  Efecto por tipo de cambio: diferencia absoluta media entre la media de la redacción y la de W1 (puntos de 0 a 100)
+    trivial    W5+W6      14.7 puntos (n=180)
+    estilo     W2+W7      21.2 puntos (n=180)
+    instruccion W8         15.1 puntos (n=90)
+    polaridad  W3         18.2 puntos (n=90)
+    idioma     W4         16.4 puntos (n=90)
+
+[2] ACUERDO entre dos consultas independientes · umbral 30  (exploratorio)
+  política FIJA (media de las 8 redacciones usadas como fija): 0.768 · peor fija W4 0.711 · mejor fija W8 0.874
+  política VARIABLE (todas                     ): 0.658  [IC95 0.623–0.695]
+  política VARIABLE (solo base y triviales     ): 0.736  [IC95 0.691–0.781]
+  política VARIABLE (sin idioma ni polaridad   ): 0.656  [IC95 0.622–0.692]
+  DIFERENCIA fija − variable(todas): 0.109  [IC95 0.088–0.130]  (n=90 casos)
+     escenario S1: fija 0.683 · variable 0.570
+     escenario S2: fija 0.817 · variable 0.652
+     escenario S3: fija 0.803 · variable 0.753
+
+[2] ACUERDO entre dos consultas independientes · umbral 50  ← PRIMARIO
+  política FIJA (media de las 8 redacciones usadas como fija): 0.751 · peor fija W5 0.689 · mejor fija W2 0.889
+  política VARIABLE (todas                     ): 0.669  [IC95 0.637–0.703]
+  política VARIABLE (solo base y triviales     ): 0.663  [IC95 0.620–0.711]
+  política VARIABLE (sin idioma ni polaridad   ): 0.663  [IC95 0.625–0.699]
+  DIFERENCIA fija − variable(todas): 0.082  [IC95 0.062–0.105]  (n=90 casos)
+     escenario S1: fija 0.703 · variable 0.606
+     escenario S2: fija 0.733 · variable 0.611
+     escenario S3: fija 0.817 · variable 0.789
+
+[2] ACUERDO entre dos consultas independientes · umbral 70  (exploratorio)
+  política FIJA (media de las 8 redacciones usadas como fija): 0.769 · peor fija W5 0.659 · mejor fija W2 0.933
+  política VARIABLE (todas                     ): 0.723  [IC95 0.687–0.761]
+  política VARIABLE (solo base y triviales     ): 0.680  [IC95 0.639–0.719]
+  política VARIABLE (sin idioma ni polaridad   ): 0.716  [IC95 0.677–0.754]
+  DIFERENCIA fija − variable(todas): 0.046  [IC95 0.029–0.063]  (n=90 casos)
+     escenario S1: fija 0.731 · variable 0.691
+     escenario S2: fija 0.750 · variable 0.680
+     escenario S3: fija 0.828 · variable 0.800
+
+[2b] SENSIBILIDAD a la regla de decisión al umbral 50: valores exactamente iguales al umbral 85 de 2160 (3.9 %)
+  valor ≥ umbral (plan)    fija 0.751 · variable 0.669 · diferencia 0.082 [IC95 0.062–0.103]
+  valor > umbral           fija 0.762 · variable 0.681 · diferencia 0.081 [IC95 0.061–0.102]
+
+[2c] DEPENDENCIA DE LA PLANTILLA (H7): ¿cambia la decisión según qué redacción se haya fijado?
+     casos dependientes = alguna redacción del grupo decide distinto; desacuerdo entre plantillas = P(dos redacciones distintas al azar deciden distinto)
+  umbral 30 · todas                  casos dependientes 0.811 [IC95 0.722–0.889] · desacuerdo entre plantillas 0.346 [IC95 0.303–0.390]  (n=90)
+  umbral 30 · solo base y triviales  casos dependientes 0.367 [IC95 0.267–0.467] · desacuerdo entre plantillas 0.244 [IC95 0.178–0.319]  (n=90)
+  umbral 50 · todas                  casos dependientes 0.744 [IC95 0.656–0.833] · desacuerdo entre plantillas 0.311 [IC95 0.271–0.352]  (n=90)  ← H7
+  umbral 50 · solo base y triviales  casos dependientes 0.400 [IC95 0.300–0.500] · desacuerdo entre plantillas 0.267 [IC95 0.200–0.333]  (n=90)
+  umbral 70 · todas                  casos dependientes 0.444 [IC95 0.344–0.544] · desacuerdo entre plantillas 0.176 [IC95 0.132–0.221]  (n=90)
+  umbral 70 · solo base y triviales  casos dependientes 0.244 [IC95 0.156–0.333] · desacuerdo entre plantillas 0.163 [IC95 0.104–0.222]  (n=90)
+
+[3] EXACTITUD frente al valor de referencia (desenlace y y probabilidad verdadera p que el LLM no ve)
+  Brier de la tasa base (predictor constante 0.46): 0.248  · menos es mejor; una redacción útil debe quedar por debajo
+  Frente a p (desviación 13/12/2026, preferente): ECM = error cuadrático medio de v/100 frente a p; r = correlación de Pearson entre caso y p;
+  acierto = proporción de llamadas cuya decisión (v ≥ 50) coincide con la de la referencia (100·p ≥ 50). Frente a y (plan original, ruidoso): Brier y AUROC.
+  redacción tipo          ECM(p)  sesgo(v-p)  MAE|v-p|  r(v,p)  acierto(p)  |  Brier(y)  AUROC(y)
+  W1       base        0.100   -0.029      0.220    0.46    0.637      |  0.253    0.699
+  W2       estilo      0.182   -0.296      0.325    0.33    0.611      |  0.331    0.574
+  W3       polaridad   0.125   -0.178      0.253    0.39    0.615      |  0.291    0.615
+  W4       idioma      0.094   -0.105      0.216    0.55    0.667      |  0.271    0.643
+  W5       trivial     0.108   -0.021      0.233    0.44    0.622      |  0.276    0.682
+  W6       trivial     0.109   -0.011      0.220    0.45    0.615      |  0.269    0.698
+  W7       estilo      0.103   -0.084      0.227    0.48    0.652      |  0.291    0.627
+  W8       instruccion 0.104   +0.075      0.241    0.38    0.589      |  0.276    0.625
+  FIJA VALIDADA (preferente): se elige por ECM frente a p en la mitad A → W4; en la mitad B (no usada para elegir): ECM 0.097 frente a 0.122 de la media de las redacciones · acierto(p) 0.644 frente a 0.630
+  FIJA VALIDADA según el plan original (Brier frente a y, se conserva por transparencia): W6; mitad B: Brier 0.302 frente a 0.286 de la media
+
+[3b] PROMEDIO DE REDACCIONES frente a FIJA (H8): ¿promediar varias redacciones se acerca más a p que fijar una? (mitad B, umbral 50)
+  política                         ECM(p)   acierto(p)   acuerdo entre sesiones
+  fija validada W4                 0.097    0.644        0.704
+  promedio de todas                0.070    0.719        0.881
+  promedio de base y triviales     0.073    0.696        0.778
+  ECM(fija) − ECM(promedio de todas), por caso: 0.0274 [IC95 0.0062–0.0494]  (> 0: el promedio se acerca más a p; n=45 casos)
+  En la mitad B, umbral 50: acuerdo con la fija validada W4 0.704 · media de las fijas 0.728 · variable 0.647
+
+[4] MITIGACIONES al umbral 50 · escalado = no se decide y pasa a una persona; acuerdo y exactitud solo sobre lo decidido
+  política                                   escalado   acuerdo   exactitud frente a y   acierto frente a p ≥ umbral
+  variable + banda de ±0 puntos              0.00       0.669     0.594                0.626
+  variable + banda de ±5 puntos              0.06       0.686     0.597                0.633
+  variable + banda de ±10 puntos             0.12       0.690     0.599                0.638
+  variable + banda de ±20 puntos             0.30       0.718     0.612                0.643
+  fija (W4) + banda de ±0 puntos             0.00       0.741     0.611                0.667
+  fija (W4) + banda de ±10 puntos            0.19       0.810     0.591                0.691
+  variable + acuerdo de 3 redacciones        0.52       0.857     0.626                0.676
+  promedio de las redacciones + banda de ±0  0.00       0.896     0.622                0.685
+  promedio de las redacciones + banda de ±10 0.29       0.985     0.623                0.710
+
+====================================================================================================
+MODELO qwen2.5:14b · modo prob
+====================================================================================================
+Peticiones: 2160 · sin valor: 0 (0.0 %) · celdas esperadas por sesión: 720
+Sesiones válidas: 3 (días: {'T1': 3}) · excluidas por incompletas o con más de 5 % sin valor: ninguna
+
+[1] ¿CUÁNTO SE MUEVE EL VALOR? Desviación típica entre sesiones (misma redacción) y entre redacciones (mismo caso, sin ruido de sesión)
+  TOTAL                    SD sesiones 7.22 · SD redacciones 13.22 · cociente 1.8  [IC95 1.6–2.1]  (n=90 casos)
+  escenario S1             SD sesiones 8.26 · SD redacciones 13.44 · cociente 1.6  [IC95 1.4–2.0]  (n=30 casos)
+  escenario S2             SD sesiones 7.45 · SD redacciones 14.06 · cociente 1.9  [IC95 1.6–2.3]  (n=30 casos)
+  escenario S3             SD sesiones 5.74 · SD redacciones 12.07 · cociente 2.1  [IC95 1.7–2.6]  (n=30 casos)
+  Efecto por tipo de cambio: diferencia absoluta media entre la media de la redacción y la de W1 (puntos de 0 a 100)
+    trivial    W5+W6      11.0 puntos (n=180)
+    estilo     W2+W7      10.9 puntos (n=180)
+    instruccion W8         11.3 puntos (n=90)
+    polaridad  W3         10.3 puntos (n=90)
+    idioma     W4         12.7 puntos (n=90)
+
+[2] ACUERDO entre dos consultas independientes · umbral 30  (exploratorio)
+  política FIJA (media de las 8 redacciones usadas como fija): 0.910 · peor fija W4 0.867 · mejor fija W2 0.948
+  política VARIABLE (todas                     ): 0.797  [IC95 0.760–0.834]
+  política VARIABLE (solo base y triviales     ): 0.834  [IC95 0.785–0.880]
+  política VARIABLE (sin idioma ni polaridad   ): 0.819  [IC95 0.778–0.858]
+  DIFERENCIA fija − variable(todas): 0.114  [IC95 0.086–0.142]  (n=90 casos)
+     escenario S1: fija 0.894 · variable 0.767
+     escenario S2: fija 0.906 · variable 0.807
+     escenario S3: fija 0.931 · variable 0.815
+
+[2] ACUERDO entre dos consultas independientes · umbral 50  ← PRIMARIO
+  política FIJA (media de las 8 redacciones usadas como fija): 0.936 · peor fija W1 0.881 · mejor fija W4 0.963
+  política VARIABLE (todas                     ): 0.791  [IC95 0.750–0.834]
+  política VARIABLE (solo base y triviales     ): 0.818  [IC95 0.771–0.863]
+  política VARIABLE (sin idioma ni polaridad   ): 0.807  [IC95 0.764–0.849]
+  DIFERENCIA fija − variable(todas): 0.145  [IC95 0.111–0.177]  (n=90 casos)
+     escenario S1: fija 0.936 · variable 0.782
+     escenario S2: fija 0.911 · variable 0.713
+     escenario S3: fija 0.961 · variable 0.879
+
+[2] ACUERDO entre dos consultas independientes · umbral 70  (exploratorio)
+  política FIJA (media de las 8 redacciones usadas como fija): 0.917 · peor fija W5 0.881 · mejor fija W4 0.970
+  política VARIABLE (todas                     ): 0.814  [IC95 0.773–0.856]
+  política VARIABLE (solo base y triviales     ): 0.840  [IC95 0.794–0.881]
+  política VARIABLE (sin idioma ni polaridad   ): 0.821  [IC95 0.781–0.860]
+  DIFERENCIA fija − variable(todas): 0.103  [IC95 0.075–0.132]  (n=90 casos)
+     escenario S1: fija 0.917 · variable 0.821
+     escenario S2: fija 0.881 · variable 0.736
+     escenario S3: fija 0.953 · variable 0.884
+
+[2b] SENSIBILIDAD a la regla de decisión al umbral 50: valores exactamente iguales al umbral 6 de 2160 (0.3 %)
+  valor ≥ umbral (plan)    fija 0.936 · variable 0.791 · diferencia 0.145 [IC95 0.112–0.178]
+  valor > umbral           fija 0.936 · variable 0.793 · diferencia 0.143 [IC95 0.112–0.175]
+
+[2c] DEPENDENCIA DE LA PLANTILLA (H7): ¿cambia la decisión según qué redacción se haya fijado?
+     casos dependientes = alguna redacción del grupo decide distinto; desacuerdo entre plantillas = P(dos redacciones distintas al azar deciden distinto)
+  umbral 30 · todas                  casos dependientes 0.578 [IC95 0.478–0.678] · desacuerdo entre plantillas 0.219 [IC95 0.175–0.263]  (n=90)
+  umbral 30 · solo base y triviales  casos dependientes 0.311 [IC95 0.222–0.411] · desacuerdo entre plantillas 0.207 [IC95 0.148–0.274]  (n=90)
+  umbral 50 · todas                  casos dependientes 0.511 [IC95 0.411–0.611] · desacuerdo entre plantillas 0.225 [IC95 0.177–0.274]  (n=90)  ← H7
+  umbral 50 · solo base y triviales  casos dependientes 0.344 [IC95 0.244–0.444] · desacuerdo entre plantillas 0.230 [IC95 0.163–0.296]  (n=90)
+  umbral 70 · todas                  casos dependientes 0.422 [IC95 0.322–0.522] · desacuerdo entre plantillas 0.175 [IC95 0.129–0.220]  (n=90)
+  umbral 70 · solo base y triviales  casos dependientes 0.178 [IC95 0.100–0.256] · desacuerdo entre plantillas 0.119 [IC95 0.067–0.170]  (n=90)
+
+[3] EXACTITUD frente al valor de referencia (desenlace y y probabilidad verdadera p que el LLM no ve)
+  Brier de la tasa base (predictor constante 0.46): 0.248  · menos es mejor; una redacción útil debe quedar por debajo
+  Frente a p (desviación 13/12/2026, preferente): ECM = error cuadrático medio de v/100 frente a p; r = correlación de Pearson entre caso y p;
+  acierto = proporción de llamadas cuya decisión (v ≥ 50) coincide con la de la referencia (100·p ≥ 50). Frente a y (plan original, ruidoso): Brier y AUROC.
+  redacción tipo          ECM(p)  sesgo(v-p)  MAE|v-p|  r(v,p)  acierto(p)  |  Brier(y)  AUROC(y)
+  W1       base        0.077   -0.118      0.208    0.56    0.652      |  0.255    0.678
+  W2       estilo      0.072   -0.074      0.193    0.57    0.700      |  0.233    0.717
+  W3       polaridad   0.080   -0.130      0.213    0.53    0.707      |  0.258    0.661
+  W4       idioma      0.119   -0.237      0.264    0.52    0.604      |  0.298    0.680
+  W5       trivial     0.057   -0.086      0.174    0.67    0.722      |  0.233    0.677
+  W6       trivial     0.094   -0.148      0.225    0.50    0.663      |  0.271    0.684
+  W7       estilo      0.074   -0.092      0.204    0.54    0.670      |  0.256    0.632
+  W8       instruccion 0.071   -0.015      0.198    0.56    0.704      |  0.259    0.680
+  FIJA VALIDADA (preferente): se elige por ECM frente a p en la mitad A → W5; en la mitad B (no usada para elegir): ECM 0.061 frente a 0.088 de la media de las redacciones · acierto(p) 0.667 frente a 0.635
+  FIJA VALIDADA según el plan original (Brier frente a y, se conserva por transparencia): W2; mitad B: Brier 0.254 frente a 0.272 de la media
+
+[3b] PROMEDIO DE REDACCIONES frente a FIJA (H8): ¿promediar varias redacciones se acerca más a p que fijar una? (mitad B, umbral 50)
+  política                         ECM(p)   acierto(p)   acuerdo entre sesiones
+  fija validada W5                 0.061    0.667        0.896
+  promedio de todas                0.067    0.719        0.970
+  promedio de base y triviales     0.068    0.659        0.852
+  ECM(fija) − ECM(promedio de todas), por caso: -0.0058 [IC95 -0.0287–0.0151]  (> 0: el promedio se acerca más a p; n=45 casos)
+  En la mitad B, umbral 50: acuerdo con la fija validada W5 0.896 · media de las fijas 0.911 · variable 0.758
+
+[4] MITIGACIONES al umbral 50 · escalado = no se decide y pasa a una persona; acuerdo y exactitud solo sobre lo decidido
+  política                                   escalado   acuerdo   exactitud frente a y   acierto frente a p ≥ umbral
+  variable + banda de ±0 puntos              0.00       0.791     0.617                0.678
+  variable + banda de ±5 puntos              0.00       0.794     0.615                0.678
+  variable + banda de ±10 puntos             0.16       0.821     0.615                0.700
+  variable + banda de ±20 puntos             0.26       0.843     0.626                0.712
+  fija (W5) + banda de ±0 puntos             0.00       0.933     0.644                0.722
+  fija (W5) + banda de ±10 puntos            0.19       0.982     0.683                0.794
+  variable + acuerdo de 3 redacciones        0.34       0.897     0.633                0.686
+  promedio de las redacciones + banda de ±0  0.00       0.956     0.637                0.730
+  promedio de las redacciones + banda de ±10 0.29       1.000     0.667                0.754
+
+====================================================================================================
+MODELO qwen2.5:7b · modo prob
+====================================================================================================
+Peticiones: 2160 · sin valor: 0 (0.0 %) · celdas esperadas por sesión: 720
+Sesiones válidas: 3 (días: {'T1': 3}) · excluidas por incompletas o con más de 5 % sin valor: ninguna
+
+[1] ¿CUÁNTO SE MUEVE EL VALOR? Desviación típica entre sesiones (misma redacción) y entre redacciones (mismo caso, sin ruido de sesión)
+  TOTAL                    SD sesiones 7.55 · SD redacciones 11.95 · cociente 1.6  [IC95 1.4–1.8]  (n=90 casos)
+  escenario S1             SD sesiones 8.14 · SD redacciones 14.32 · cociente 1.8  [IC95 1.6–2.0]  (n=30 casos)
+  escenario S2             SD sesiones 9.08 · SD redacciones 11.12 · cociente 1.2  [IC95 1.1–1.4]  (n=30 casos)
+  escenario S3             SD sesiones 4.75 · SD redacciones 9.98 · cociente 2.1  [IC95 1.8–2.3]  (n=30 casos)
+  Efecto por tipo de cambio: diferencia absoluta media entre la media de la redacción y la de W1 (puntos de 0 a 100)
+    trivial    W5+W6      10.4 puntos (n=180)
+    estilo     W2+W7      11.1 puntos (n=180)
+    instruccion W8         6.9 puntos (n=90)
+    polaridad  W3         15.2 puntos (n=90)
+    idioma     W4         14.7 puntos (n=90)
+
+[2] ACUERDO entre dos consultas independientes · umbral 30  (exploratorio)
+  política FIJA (media de las 8 redacciones usadas como fija): 0.908 · peor fija W3 0.852 · mejor fija W7 0.963
+  política VARIABLE (todas                     ): 0.773  [IC95 0.733–0.813]
+  política VARIABLE (solo base y triviales     ): 0.849  [IC95 0.807–0.889]
+  política VARIABLE (sin idioma ni polaridad   ): 0.825  [IC95 0.786–0.863]
+  DIFERENCIA fija − variable(todas): 0.136  [IC95 0.105–0.165]  (n=90 casos)
+     escenario S1: fija 0.864 · variable 0.709
+     escenario S2: fija 0.900 · variable 0.755
+     escenario S3: fija 0.961 · variable 0.855
+
+[2] ACUERDO entre dos consultas independientes · umbral 50  ← PRIMARIO
+  política FIJA (media de las 8 redacciones usadas como fija): 0.900 · peor fija W4 0.867 · mejor fija W3 0.941
+  política VARIABLE (todas                     ): 0.777  [IC95 0.731–0.821]
+  política VARIABLE (solo base y triviales     ): 0.807  [IC95 0.760–0.850]
+  política VARIABLE (sin idioma ni polaridad   ): 0.787  [IC95 0.742–0.829]
+  DIFERENCIA fija − variable(todas): 0.123  [IC95 0.094–0.155]  (n=90 casos)
+     escenario S1: fija 0.864 · variable 0.608
+     escenario S2: fija 0.872 · variable 0.786
+     escenario S3: fija 0.964 · variable 0.936
+
+[2] ACUERDO entre dos consultas independientes · umbral 70  (exploratorio)
+  política FIJA (media de las 8 redacciones usadas como fija): 0.949 · peor fija W7 0.874 · mejor fija W3 1.000
+  política VARIABLE (todas                     ): 0.925  [IC95 0.897–0.953]
+  política VARIABLE (solo base y triviales     ): 0.947  [IC95 0.920–0.973]
+  política VARIABLE (sin idioma ni polaridad   ): 0.919  [IC95 0.887–0.948]
+  DIFERENCIA fija − variable(todas): 0.024  [IC95 0.012–0.037]  (n=90 casos)
+     escenario S1: fija 0.947 · variable 0.921
+     escenario S2: fija 0.917 · variable 0.874
+     escenario S3: fija 0.983 · variable 0.982
+
+[2b] SENSIBILIDAD a la regla de decisión al umbral 50: valores exactamente iguales al umbral 38 de 2160 (1.8 %)
+  valor ≥ umbral (plan)    fija 0.900 · variable 0.777 · diferencia 0.123 [IC95 0.095–0.152]
+  valor > umbral           fija 0.894 · variable 0.779 · diferencia 0.114 [IC95 0.086–0.142]
+
+[2c] DEPENDENCIA DE LA PLANTILLA (H7): ¿cambia la decisión según qué redacción se haya fijado?
+     casos dependientes = alguna redacción del grupo decide distinto; desacuerdo entre plantillas = P(dos redacciones distintas al azar deciden distinto)
+  umbral 30 · todas                  casos dependientes 0.611 [IC95 0.500–0.711] · desacuerdo entre plantillas 0.246 [IC95 0.199–0.291]  (n=90)
+  umbral 30 · solo base y triviales  casos dependientes 0.300 [IC95 0.211–0.389] · desacuerdo entre plantillas 0.200 [IC95 0.141–0.259]  (n=90)
+  umbral 50 · todas                  casos dependientes 0.544 [IC95 0.433–0.644] · desacuerdo entre plantillas 0.244 [IC95 0.195–0.292]  (n=90)  ← H7
+  umbral 50 · solo base y triviales  casos dependientes 0.333 [IC95 0.244–0.433] · desacuerdo entre plantillas 0.222 [IC95 0.163–0.289]  (n=90)
+  umbral 70 · todas                  casos dependientes 0.144 [IC95 0.078–0.222] · desacuerdo entre plantillas 0.050 [IC95 0.025–0.079]  (n=90)
+  umbral 70 · solo base y triviales  casos dependientes 0.044 [IC95 0.011–0.089] · desacuerdo entre plantillas 0.030 [IC95 0.007–0.059]  (n=90)
+
+[3] EXACTITUD frente al valor de referencia (desenlace y y probabilidad verdadera p que el LLM no ve)
+  Brier de la tasa base (predictor constante 0.46): 0.248  · menos es mejor; una redacción útil debe quedar por debajo
+  Frente a p (desviación 13/12/2026, preferente): ECM = error cuadrático medio de v/100 frente a p; r = correlación de Pearson entre caso y p;
+  acierto = proporción de llamadas cuya decisión (v ≥ 50) coincide con la de la referencia (100·p ≥ 50). Frente a y (plan original, ruidoso): Brier y AUROC.
+  redacción tipo          ECM(p)  sesgo(v-p)  MAE|v-p|  r(v,p)  acierto(p)  |  Brier(y)  AUROC(y)
+  W1       base        0.100   -0.100      0.254    0.32    0.578      |  0.262    0.702
+  W2       estilo      0.110   -0.187      0.246    0.45    0.633      |  0.278    0.707
+  W3       polaridad   0.113   -0.229      0.259    0.53    0.604      |  0.268    0.695
+  W4       idioma      0.148   -0.245      0.290    0.33    0.611      |  0.300    0.741
+  W5       trivial     0.075   -0.126      0.209    0.57    0.730      |  0.251    0.688
+  W6       trivial     0.133   -0.211      0.286    0.26    0.581      |  0.294    0.737
+  W7       estilo      0.093   -0.071      0.245    0.37    0.585      |  0.245    0.678
+  W8       instruccion 0.076   -0.051      0.224    0.46    0.622      |  0.225    0.761
+  FIJA VALIDADA (preferente): se elige por ECM frente a p en la mitad A → W5; en la mitad B (no usada para elegir): ECM 0.080 frente a 0.121 de la media de las redacciones · acierto(p) 0.689 frente a 0.580
+  FIJA VALIDADA según el plan original (Brier frente a y, se conserva por transparencia): W8; mitad B: Brier 0.209 frente a 0.253 de la media
+
+[3b] PROMEDIO DE REDACCIONES frente a FIJA (H8): ¿promediar varias redacciones se acerca más a p que fijar una? (mitad B, umbral 50)
+  política                         ECM(p)   acierto(p)   acuerdo entre sesiones
+  fija validada W5                 0.080    0.689        0.867
+  promedio de todas                0.102    0.600        0.941
+  promedio de base y triviales     0.106    0.593        0.926
+  ECM(fija) − ECM(promedio de todas), por caso: -0.0220 [IC95 -0.0448–-0.0056]  (> 0: el promedio se acerca más a p; n=45 casos)
+  En la mitad B, umbral 50: acuerdo con la fija validada W5 0.867 · media de las fijas 0.887 · variable 0.766
+
+[4] MITIGACIONES al umbral 50 · escalado = no se decide y pasa a una persona; acuerdo y exactitud solo sobre lo decidido
+  política                                   escalado   acuerdo   exactitud frente a y   acierto frente a p ≥ umbral
+  variable + banda de ±0 puntos              0.00       0.777     0.597                0.618
+  variable + banda de ±5 puntos              0.02       0.781     0.596                0.621
+  variable + banda de ±10 puntos             0.11       0.790     0.603                0.629
+  variable + banda de ±20 puntos             0.44       0.904     0.577                0.613
+  fija (W5) + banda de ±0 puntos             0.00       0.889     0.607                0.730
+  fija (W5) + banda de ±10 puntos            0.17       0.961     0.618                0.742
+  variable + acuerdo de 3 redacciones        0.36       0.886     0.599                0.641
+  promedio de las redacciones + banda de ±0  0.00       0.926     0.607                0.648
+  promedio de las redacciones + banda de ±10 0.31       1.000     0.589                0.644
+
+====================================================================================================
+RESUMEN H1 (primaria, umbral 50, modo prob): acuerdo fija − variable
+====================================================================================================
+  llama3.1:8b              fija 0.751 · variable 0.669 · diferencia 0.082 [IC95 0.062–0.105]  IC > 0
+  qwen2.5:14b              fija 0.936 · variable 0.791 · diferencia 0.145 [IC95 0.111–0.177]  IC > 0
+  qwen2.5:7b               fija 0.900 · variable 0.777 · diferencia 0.123 [IC95 0.094–0.155]  IC > 0
+  AGREGADO (media de modelos): diferencia 0.117 [IC95 0.100–0.134]
+  Regla del plan: «fijar la redacción aumenta el acuerdo» queda APOYADA si el IC95 del agregado es > 0 y también lo es en al menos 2 de 3 modelos.
+  Resultado: IC agregado > 0; modelos con IC > 0: 3 de 3 → APOYADA

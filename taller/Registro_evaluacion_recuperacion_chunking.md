@@ -618,3 +618,19 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 
 **Siguiente.** La fase 3 (modelos frontier por API, con parámetros controlados) queda como trabajo futuro; ver `Plan_prueba_redaccion_fija_vs_variable.md`, §12.
 
+
+## Condición de temperatura 0,7 (H9, exploratoria) en «redacción fija frente a variable» (15/12/2026)
+
+**Qué es.** Extensión preregistrada en el §11 del plan antes de recoger datos: los mismos 90 casos × 8 redacciones, `prob`, llama3.1:8b, qwen2.5:7b y qwen2.5:14b, temperatura 0,7 (resto de parámetros de muestreo por defecto de Ollama 0.40.13), semilla distinta en cada petición (guardada en el registro), 3 sesiones por modelo en un solo día (etiqueta T1; 16:06–21:10 del 15/12). 6.480 peticiones, todas con valor (0 % sin valor). Datos: `redaccion/resultados_redaccion_T07_*_prob.jsonl`, `redaccion/logs/T0.7.log`; informe: `redaccion/informe_redaccion_T07.txt`.
+
+**Expectativas fijadas antes de ver los datos, y resultado.** (a) El acuerdo de la política fija baja respecto a temperatura 0: **cumplida**, de 0,98–0,99 a 0,751 (llama), 0,936 (qwen14) y 0,900 (qwen7). (b) La diferencia fija − variable sigue siendo positiva pero menor que 0,187: **cumplida**, agregado 0,117 (IC95 0,100–0,134); llama 0,082 (0,062–0,105), qwen14 0,145 (0,111–0,177), qwen7 0,123 (0,094–0,155). (c) El cociente entre la variación por redacción y por sesión baja claramente: **cumplida**, de 4,4–5,9 a 0,8 (llama), 1,8 (qwen14) y 1,6 (qwen7).
+
+**Resultados.**
+1. **El muestreo añade mucha variación entre sesiones**: SD entre sesiones 18,4 puntos en llama (a temperatura 0, 4,9), 7,2 en qwen14 (2,5) y 7,6 en qwen7 (2,6). En llama la variación entre sesiones supera ya a la que causa cambiar la redacción (cociente 0,8): con temperatura 0,7 y ese modelo, repetir la misma pregunta mueve el valor más que reformularla.
+2. **Fijar la redacción sigue ayudando, pero no resuelve el problema.** En llama el acuerdo entre dos consultas con la redacción fija es de solo 0,75 (a umbral 50) y el de la variable 0,67. La mejor redacción fija en llama llega a 0,889 (W2) y la peor a 0,689 (W5).
+3. **H7 (dependencia de la plantilla, umbral 50, todas las redacciones):** la decisión depende de la plantilla en el 74 % (llama), 51 % (qwen14) y 54 % (qwen7) de los casos; a temperatura 0 era el 62, 48 y 49 %.
+4. **Exactitud frente a p:** acierto de la decisión 0,58–0,73 según modelo y redacción, parecido al de temperatura 0 (0,55–0,76). El muestreo no empeora ni mejora la exactitud media; lo que cambia es la estabilidad.
+5. **Fija validada (mitad A → mitad B):** mejora en los tres modelos frente a la media de las redacciones (ECM 0,097 frente a 0,122 en llama con W4; 0,061 frente a 0,088 en qwen14 con W5; 0,080 frente a 0,121 en qwen7 con W5). Pero en llama su acuerdo entre sesiones en la mitad B es de solo 0,704.
+6. **H8, promediar redacciones frente a fijar una:** contradice en sentido opuesto según el modelo. llama: el promedio se acerca más a p (diferencia de ECM 0,027, IC95 0,006–0,049) y sube el acuerdo a 0,881; qwen14: sin diferencia (−0,006, IC95 −0,029 a 0,015), con acuerdo 0,970 frente a 0,896; qwen7: la fija es mejor (−0,022, IC95 −0,045 a −0,006). Resultado mixto, igual que a temperatura 0. Promediar sí aumenta el acuerdo entre sesiones en los tres modelos.
+
+**Límites.** Una sola temperatura (0,7), un solo día, 3 sesiones por modelo, solo `prob`, tres modelos locales pequeños; la redacción de W4 conserva la clave JSON en español. Los IC95 son bootstrap sobre casos (2.000 remuestreos), no sobre sesiones.
