@@ -1,0 +1,146 @@
+[15/12/2026 11:02:15,96] inicio D3 
+{"version":"0.40.13"}
+[15/12/2026 11:03:16,78] llama3.1:8b prob sesiones 2 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · modo prob · perfil completo · día D3 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_llama3.1_8b_prob.jsonl
+  D3-20261215-1103-s1: 50/720 · válidas 50 · sin valor 0 · 2.1 min · quedan ~27.8 min
+  D3-20261215-1103-s1: 100/720 · válidas 100 · sin valor 0 · 4.0 min · quedan ~24.8 min
+  D3-20261215-1103-s1: 150/720 · válidas 150 · sin valor 0 · 5.9 min · quedan ~22.6 min
+  D3-20261215-1103-s1: 200/720 · válidas 200 · sin valor 0 · 7.9 min · quedan ~20.5 min
+  D3-20261215-1103-s1: 250/720 · válidas 250 · sin valor 0 · 9.8 min · quedan ~18.4 min
+  D3-20261215-1103-s1: 300/720 · válidas 300 · sin valor 0 · 11.7 min · quedan ~16.4 min
+  D3-20261215-1103-s1: 350/720 · válidas 350 · sin valor 0 · 13.6 min · quedan ~14.4 min
+  D3-20261215-1103-s1: 400/720 · válidas 400 · sin valor 0 · 15.5 min · quedan ~12.4 min
+  D3-20261215-1103-s1: 450/720 · válidas 450 · sin valor 0 · 17.5 min · quedan ~10.5 min
+  D3-20261215-1103-s1: 500/720 · válidas 500 · sin valor 0 · 19.4 min · quedan ~8.5 min
+  D3-20261215-1103-s1: 550/720 · válidas 550 · sin valor 0 · 21.3 min · quedan ~6.6 min
+  D3-20261215-1103-s1: 600/720 · válidas 600 · sin valor 0 · 23.2 min · quedan ~4.6 min
+  D3-20261215-1103-s1: 650/720 · válidas 650 · sin valor 0 · 25.2 min · quedan ~2.7 min
+  D3-20261215-1103-s1: 700/720 · válidas 700 · sin valor 0 · 27.1 min · quedan ~0.8 min
+  D3-20261215-1103-s1: 720/720 · válidas 720 · sin valor 0 · 27.9 min · quedan ~0.0 min
+sesión D3-20261215-1103-s1: 720 válidas, 0 sin valor (0.0 %), 27.9 min
+  D3-20261215-1103-s2: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~27.3 min
+  D3-20261215-1103-s2: 100/720 · válidas 100 · sin valor 0 · 4.0 min · quedan ~24.5 min
+  D3-20261215-1103-s2: 150/720 · válidas 150 · sin valor 0 · 5.9 min · quedan ~22.3 min
+  D3-20261215-1103-s2: 200/720 · válidas 200 · sin valor 0 · 7.8 min · quedan ~20.3 min
+  D3-20261215-1103-s2: 250/720 · válidas 250 · sin valor 0 · 9.7 min · quedan ~18.3 min
+  D3-20261215-1103-s2: 300/720 · válidas 300 · sin valor 0 · 11.7 min · quedan ~16.3 min
+  D3-20261215-1103-s2: 350/720 · válidas 350 · sin valor 0 · 13.6 min · quedan ~14.4 min
+  D3-20261215-1103-s2: 400/720 · válidas 400 · sin valor 0 · 15.5 min · quedan ~12.4 min
+  D3-20261215-1103-s2: 450/720 · válidas 450 · sin valor 0 · 17.4 min · quedan ~10.5 min
+  D3-20261215-1103-s2: 500/720 · válidas 500 · sin valor 0 · 19.4 min · quedan ~8.5 min
+  D3-20261215-1103-s2: 550/720 · válidas 550 · sin valor 0 · 21.3 min · quedan ~6.6 min
+  D3-20261215-1103-s2: 600/720 · válidas 600 · sin valor 0 · 23.2 min · quedan ~4.6 min
+  D3-20261215-1103-s2: 650/720 · válidas 650 · sin valor 0 · 25.1 min · quedan ~2.7 min
+  D3-20261215-1103-s2: 700/720 · válidas 700 · sin valor 0 · 27.1 min · quedan ~0.8 min
+  D3-20261215-1103-s2: 720/720 · válidas 720 · sin valor 0 · 27.8 min · quedan ~0.0 min
+sesión D3-20261215-1103-s2: 720 válidas, 0 sin valor (0.0 %), 27.8 min
+Guardado: resultados_redaccion_llama3.1_8b_prob.jsonl
+[15/12/2026 11:59:15,41] qwen2.5:7b prob sesiones 2 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · modo prob · perfil completo · día D3 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_qwen2.5_7b_prob.jsonl
+  D3-20261215-1159-s1: 50/720 · válidas 50 · sin valor 0 · 2.1 min · quedan ~27.7 min
+  D3-20261215-1159-s1: 100/720 · válidas 100 · sin valor 0 · 4.0 min · quedan ~24.7 min
+  D3-20261215-1159-s1: 150/720 · válidas 150 · sin valor 0 · 5.9 min · quedan ~22.6 min
+  D3-20261215-1159-s1: 200/720 · válidas 200 · sin valor 0 · 7.9 min · quedan ~20.4 min
+  D3-20261215-1159-s1: 250/720 · válidas 250 · sin valor 0 · 9.8 min · quedan ~18.4 min
+  D3-20261215-1159-s1: 300/720 · válidas 300 · sin valor 0 · 11.7 min · quedan ~16.4 min
+  D3-20261215-1159-s1: 350/720 · válidas 350 · sin valor 0 · 13.6 min · quedan ~14.4 min
+  D3-20261215-1159-s1: 400/720 · válidas 400 · sin valor 0 · 15.5 min · quedan ~12.4 min
+  D3-20261215-1159-s1: 450/720 · válidas 450 · sin valor 0 · 17.4 min · quedan ~10.5 min
+  D3-20261215-1159-s1: 500/720 · válidas 500 · sin valor 0 · 19.3 min · quedan ~8.5 min
+  D3-20261215-1159-s1: 550/720 · válidas 550 · sin valor 0 · 21.3 min · quedan ~6.6 min
+  D3-20261215-1159-s1: 600/720 · válidas 600 · sin valor 0 · 23.2 min · quedan ~4.6 min
+  D3-20261215-1159-s1: 650/720 · válidas 650 · sin valor 0 · 25.1 min · quedan ~2.7 min
+  D3-20261215-1159-s1: 700/720 · válidas 700 · sin valor 0 · 27.0 min · quedan ~0.8 min
+  D3-20261215-1159-s1: 720/720 · válidas 720 · sin valor 0 · 27.8 min · quedan ~0.0 min
+sesión D3-20261215-1159-s1: 720 válidas, 0 sin valor (0.0 %), 27.8 min
+  D3-20261215-1159-s2: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~26.8 min
+  D3-20261215-1159-s2: 100/720 · válidas 100 · sin valor 0 · 3.9 min · quedan ~24.3 min
+  D3-20261215-1159-s2: 150/720 · válidas 150 · sin valor 0 · 5.8 min · quedan ~22.2 min
+  D3-20261215-1159-s2: 200/720 · válidas 200 · sin valor 0 · 7.7 min · quedan ~20.1 min
+  D3-20261215-1159-s2: 250/720 · válidas 250 · sin valor 0 · 9.7 min · quedan ~18.1 min
+  D3-20261215-1159-s2: 300/720 · válidas 300 · sin valor 0 · 11.6 min · quedan ~16.2 min
+  D3-20261215-1159-s2: 350/720 · válidas 350 · sin valor 0 · 13.5 min · quedan ~14.2 min
+  D3-20261215-1159-s2: 400/720 · válidas 400 · sin valor 0 · 15.4 min · quedan ~12.3 min
+  D3-20261215-1159-s2: 450/720 · válidas 450 · sin valor 0 · 17.3 min · quedan ~10.4 min
+  D3-20261215-1159-s2: 500/720 · válidas 500 · sin valor 0 · 19.2 min · quedan ~8.4 min
+  D3-20261215-1159-s2: 550/720 · válidas 550 · sin valor 0 · 21.1 min · quedan ~6.5 min
+  D3-20261215-1159-s2: 600/720 · válidas 600 · sin valor 0 · 23.0 min · quedan ~4.6 min
+  D3-20261215-1159-s2: 650/720 · válidas 650 · sin valor 0 · 24.9 min · quedan ~2.7 min
+  D3-20261215-1159-s2: 700/720 · válidas 700 · sin valor 0 · 26.9 min · quedan ~0.8 min
+  D3-20261215-1159-s2: 720/720 · válidas 720 · sin valor 0 · 27.6 min · quedan ~0.0 min
+sesión D3-20261215-1159-s2: 720 válidas, 0 sin valor (0.0 %), 27.6 min
+Guardado: resultados_redaccion_qwen2.5_7b_prob.jsonl
+[15/12/2026 12:54:53,01] qwen2.5:14b prob sesiones 2 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · modo prob · perfil completo · día D3 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_qwen2.5_14b_prob.jsonl
+  D3-20261215-1254-s1: 50/720 · válidas 50 · sin valor 0 · 3.4 min · quedan ~45.1 min
+  D3-20261215-1254-s1: 100/720 · válidas 100 · sin valor 0 · 6.5 min · quedan ~40.2 min
+  D3-20261215-1254-s1: 150/720 · válidas 150 · sin valor 0 · 9.6 min · quedan ~36.5 min
+  D3-20261215-1254-s1: 200/720 · válidas 200 · sin valor 0 · 12.7 min · quedan ~33.0 min
+  D3-20261215-1254-s1: 250/720 · válidas 250 · sin valor 0 · 15.8 min · quedan ~29.7 min
+  D3-20261215-1254-s1: 300/720 · válidas 300 · sin valor 0 · 18.9 min · quedan ~26.5 min
+  D3-20261215-1254-s1: 350/720 · válidas 350 · sin valor 0 · 22.1 min · quedan ~23.3 min
+  D3-20261215-1254-s1: 400/720 · válidas 400 · sin valor 0 · 25.2 min · quedan ~20.1 min
+  D3-20261215-1254-s1: 450/720 · válidas 450 · sin valor 0 · 28.3 min · quedan ~17.0 min
+  D3-20261215-1254-s1: 500/720 · válidas 500 · sin valor 0 · 31.4 min · quedan ~13.8 min
+  D3-20261215-1254-s1: 550/720 · válidas 550 · sin valor 0 · 34.5 min · quedan ~10.7 min
+  D3-20261215-1254-s1: 600/720 · válidas 600 · sin valor 0 · 37.6 min · quedan ~7.5 min
+  D3-20261215-1254-s1: 650/720 · válidas 650 · sin valor 0 · 40.7 min · quedan ~4.4 min
+  D3-20261215-1254-s1: 700/720 · válidas 700 · sin valor 0 · 43.7 min · quedan ~1.2 min
+  D3-20261215-1254-s1: 720/720 · válidas 720 · sin valor 0 · 44.9 min · quedan ~0.0 min
+sesión D3-20261215-1254-s1: 720 válidas, 0 sin valor (0.0 %), 44.9 min
+  D3-20261215-1254-s2: 50/720 · válidas 50 · sin valor 0 · 3.2 min · quedan ~43.1 min
+  D3-20261215-1254-s2: 100/720 · válidas 100 · sin valor 0 · 6.3 min · quedan ~39.2 min
+  D3-20261215-1254-s2: 150/720 · válidas 150 · sin valor 0 · 9.4 min · quedan ~35.7 min
+  D3-20261215-1254-s2: 200/720 · válidas 200 · sin valor 0 · 12.5 min · quedan ~32.5 min
+  D3-20261215-1254-s2: 250/720 · válidas 250 · sin valor 0 · 15.6 min · quedan ~29.3 min
+  D3-20261215-1254-s2: 300/720 · válidas 300 · sin valor 0 · 18.7 min · quedan ~26.2 min
+  D3-20261215-1254-s2: 350/720 · válidas 350 · sin valor 0 · 21.9 min · quedan ~23.2 min
+  D3-20261215-1254-s2: 400/720 · válidas 400 · sin valor 0 · 25.0 min · quedan ~20.0 min
+  D3-20261215-1254-s2: 450/720 · válidas 450 · sin valor 0 · 28.1 min · quedan ~16.9 min
+  D3-20261215-1254-s2: 500/720 · válidas 500 · sin valor 0 · 31.2 min · quedan ~13.7 min
+  D3-20261215-1254-s2: 550/720 · válidas 550 · sin valor 0 · 34.3 min · quedan ~10.6 min
+  D3-20261215-1254-s2: 600/720 · válidas 600 · sin valor 0 · 37.4 min · quedan ~7.5 min
+  D3-20261215-1254-s2: 650/720 · válidas 650 · sin valor 0 · 40.5 min · quedan ~4.4 min
+  D3-20261215-1254-s2: 700/720 · válidas 700 · sin valor 0 · 43.7 min · quedan ~1.2 min
+  D3-20261215-1254-s2: 720/720 · válidas 720 · sin valor 0 · 45.0 min · quedan ~0.0 min
+sesión D3-20261215-1254-s2: 720 válidas, 0 sin valor (0.0 %), 45.0 min
+Guardado: resultados_redaccion_qwen2.5_14b_prob.jsonl
+[15/12/2026 14:25:00,35] qwen2.5:7b sino sesiones 1 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · modo sino · perfil completo · día D3 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_qwen2.5_7b_sino.jsonl
+  D3-20261215-1425-s1: 50/720 · válidas 50 · sin valor 0 · 2.0 min · quedan ~26.6 min
+  D3-20261215-1425-s1: 100/720 · válidas 100 · sin valor 0 · 3.8 min · quedan ~23.5 min
+  D3-20261215-1425-s1: 150/720 · válidas 150 · sin valor 0 · 5.6 min · quedan ~21.2 min
+  D3-20261215-1425-s1: 200/720 · válidas 200 · sin valor 0 · 7.4 min · quedan ~19.2 min
+  D3-20261215-1425-s1: 250/720 · válidas 250 · sin valor 0 · 9.2 min · quedan ~17.3 min
+  D3-20261215-1425-s1: 300/720 · válidas 300 · sin valor 0 · 11.0 min · quedan ~15.4 min
+  D3-20261215-1425-s1: 350/720 · válidas 350 · sin valor 0 · 12.8 min · quedan ~13.5 min
+  D3-20261215-1425-s1: 400/720 · válidas 400 · sin valor 0 · 14.6 min · quedan ~11.7 min
+  D3-20261215-1425-s1: 450/720 · válidas 450 · sin valor 0 · 16.4 min · quedan ~9.8 min
+  D3-20261215-1425-s1: 500/720 · válidas 500 · sin valor 0 · 18.2 min · quedan ~8.0 min
+  D3-20261215-1425-s1: 550/720 · válidas 550 · sin valor 0 · 20.0 min · quedan ~6.2 min
+  D3-20261215-1425-s1: 600/720 · válidas 600 · sin valor 0 · 21.8 min · quedan ~4.4 min
+  D3-20261215-1425-s1: 650/720 · válidas 650 · sin valor 0 · 23.6 min · quedan ~2.5 min
+  D3-20261215-1425-s1: 700/720 · válidas 700 · sin valor 0 · 25.4 min · quedan ~0.7 min
+  D3-20261215-1425-s1: 720/720 · válidas 720 · sin valor 0 · 26.1 min · quedan ~0.0 min
+sesión D3-20261215-1425-s1: 720 válidas, 0 sin valor (0.0 %), 26.1 min
+Guardado: resultados_redaccion_qwen2.5_7b_sino.jsonl
+[15/12/2026 14:51:17,94] qwen2.5:14b sino sesiones 1 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · modo sino · perfil completo · día D3 · 720 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_redaccion_qwen2.5_14b_sino.jsonl
+  D3-20261215-1451-s1: 50/720 · válidas 50 · sin valor 0 · 2.4 min · quedan ~32.7 min
+  D3-20261215-1451-s1: 100/720 · válidas 100 · sin valor 0 · 4.6 min · quedan ~28.6 min
+  D3-20261215-1451-s1: 150/720 · válidas 150 · sin valor 0 · 6.8 min · quedan ~25.8 min
+  D3-20261215-1451-s1: 200/720 · válidas 200 · sin valor 0 · 9.0 min · quedan ~23.3 min
+  D3-20261215-1451-s1: 250/720 · válidas 250 · sin valor 0 · 11.1 min · quedan ~20.9 min
+  D3-20261215-1451-s1: 300/720 · válidas 300 · sin valor 0 · 13.3 min · quedan ~18.6 min
+  D3-20261215-1451-s1: 350/720 · válidas 350 · sin valor 0 · 15.5 min · quedan ~16.4 min
+  D3-20261215-1451-s1: 400/720 · válidas 400 · sin valor 0 · 17.7 min · quedan ~14.1 min
+  D3-20261215-1451-s1: 450/720 · válidas 450 · sin valor 0 · 19.8 min · quedan ~11.9 min
+  D3-20261215-1451-s1: 500/720 · válidas 500 · sin valor 0 · 22.0 min · quedan ~9.7 min
+  D3-20261215-1451-s1: 550/720 · válidas 550 · sin valor 0 · 24.1 min · quedan ~7.5 min
+  D3-20261215-1451-s1: 600/720 · válidas 600 · sin valor 0 · 26.3 min · quedan ~5.3 min
+  D3-20261215-1451-s1: 650/720 · válidas 650 · sin valor 0 · 28.4 min · quedan ~3.1 min
+  D3-20261215-1451-s1: 700/720 · válidas 700 · sin valor 0 · 30.6 min · quedan ~0.9 min
+  D3-20261215-1451-s1: 720/720 · válidas 720 · sin valor 0 · 31.4 min · quedan ~0.0 min
+sesión D3-20261215-1451-s1: 720 válidas, 0 sin valor (0.0 %), 31.4 min
+Guardado: resultados_redaccion_qwen2.5_14b_sino.jsonl
+[15/12/2026 15:22:52,08] FIN D3 
