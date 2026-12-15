@@ -599,3 +599,22 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 7. **H8, promediar redacciones frente a fijar una: sin resultado consistente.** Diferencia de ECM (fija − promedio) en la mitad B: llama +0,021 (IC95 −0,016 a 0,059); qwen14 `prob` −0,007 (−0,028 a 0,012); qwen7 `prob` −0,031 (−0,057 a −0,010), a favor de la fija; `sino`: qwen7 +0,083 (0,058–0,109) y qwen14 +0,074 (0,039–0,117), a favor del promedio. No hay base para recomendar el promedio de forma general.
 
 **Límites.** Solo temperatura 0 (la decisión de añadir una condición con temperatura distinta de 0 sigue abierta); tres modelos locales pequeños, una versión de Ollama; escenarios sintéticos con p conocida; los desenlaces y son simulados. En `sino` hay una sola sesión por día, así que la variación entre sesiones se estima entre días. W4 mantiene la clave JSON «probabilidad» en español. **Desviación sobre la separación entre días:** el plan pedía al menos 24 h y los intervalos reales fueron de 17,7 h (D1–D2) y 22 h (D2–D3); anotada en el §11 del plan. El análisis entre días no muestra efecto.
+
+## Chats manuales, primera tanda reducida: 30 prompts × 9 modelos (13–15/12/2026)
+
+**Qué es.** Versión reducida de la prueba 4: 6 casos (S1-04, S1-27, S2-04, S2-11, S3-04, S3-29) × 5 redacciones (W1, W3, W4, W5, W7) = 30 prompts, en una conversación nueva cada uno, una respuesta por modelo y prompt (270 respuestas, 0 sin valor). Modelos: ChatGPT, Copilot, DeepSeek, Gemini, Kimi, Meta, Mistral, Perplexity y Qwen, en las apps de consumo (versiones exactas no registradas; sin temperatura ni semilla controladas). Datos: `datos_evaluacion/redaccion/respuestas_chat_reducido_20261215.csv`; análisis: `analiza_chat_modelos.py`. No son los 72 prompts del diseño completo ni entran en el análisis preregistrado de la prueba 3.
+
+**Incidencias de datos.** Fechas mal tecleadas en los prompts 4 a 6 (`13/12/0206`, año 2026 con las cifras cambiadas); una hora distinta en una fila (prompt 3, ChatGPT, 19:50 en lugar de 19:55); un decimal con coma («20,1», prompt 16, Mistral), que el análisis lee como 20,1. Ningún cambio afecta a los valores.
+
+**Resultados (valor del evento tras invertir W3; probabilidad verdadera de la fórmula sintética).**
+- **Por modelo:** sesgo medio entre −31,1 (Perplexity) y +7,7 (Qwen); Copilot −0,5 y Meta −3,5; ChatGPT −14,6, DeepSeek −13,1, Kimi −11,8, Mistral −11,9 y Gemini −7,1. Error absoluto medio de 12,9 (Copilot) a 33,4 (Perplexity). Siete de nueve modelos subestiman en promedio.
+- **Entre redacciones, por modelo:** rango medio de 24,8 a 35,1 puntos en el mismo caso. Con umbral 50, de 6 casos son inestables (algunas redacciones por encima y otras por debajo) entre 2 (ChatGPT, Perplexity, Qwen) y 5 (Mistral).
+- **Entre modelos, por prompt:** en 25 de 30 prompts los modelos se reparten entre «sí» y «no» al umbral 50. Rangos por prompt de 12 a 73 puntos; el mayor, S2-04-W4 y S2-11-W4 (12 a 85).
+- **Descomposición:** desviación típica media entre modelos 15,8 puntos (mismo caso y redacción) y entre redacciones 11,1 (mismo modelo y caso); cociente 1,43. El rango entre redacciones incluye el ruido normal de muestreo de cada servicio, que aquí no se separa.
+- **Efecto medio de cada redacción frente a W1:** W3 −3,1, W4 −2,6, W5 −3,0 y W7 +1,6 puntos, con desviaciones típicas de 13 a 25: no hay un sesgo sistemático de redacción, sino cambios individuales grandes que se compensan en la media.
+- **Caso llamativo:** S3-04 con W3 (complementaria) da 18 a 30 en los nueve modelos tras invertir, es decir, todos coinciden; con W4 (inglés) da entre 40 y 95, con ocho de nueve por encima de 50. El mismo caso, con otra redacción, cruza el umbral.
+
+**Lectura.** Con una respuesta por modelo y prompt no se separan sesión, ruido de muestreo y redacción. Lo que sí se ve es que el desacuerdo entre modelos es del mismo orden que el desacuerdo entre redacciones del mismo modelo, y que ambos bastan para cambiar la decisión en la mayoría de los prompts. Los sesgos negativos son coherentes con el aviso del plan sobre la tasa base desconocida para el modelo.
+
+**Siguiente.** La fase 3 (modelos frontier por API, con parámetros controlados) queda como trabajo futuro; ver `Plan_prueba_redaccion_fija_vs_variable.md`, §12.
+
