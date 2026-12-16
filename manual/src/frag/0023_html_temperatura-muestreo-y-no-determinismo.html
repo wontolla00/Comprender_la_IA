@@ -619,7 +619,7 @@
     &lt;!-- TAB 2: Generator --&gt;
     &lt;div id=&quot;generator&quot; class=&quot;tab-content&quot;&gt;
       &lt;div class=&quot;section-title&quot;&gt;Generación token a token&lt;/div&gt;
-      &lt;div class=&quot;section-subtitle&quot;&gt;Observa cómo se acumula el texto con diferentes temperaturas. Con T=0, el mismo error se repite siempre.&lt;/div&gt;
+      &lt;div class=&quot;section-subtitle&quot;&gt;Observa cómo se acumula el texto con diferentes temperaturas. Con T=0, el mismo error tiende a repetirse.&lt;/div&gt;
       
       &lt;div class=&quot;controls-grid&quot;&gt;
         &lt;div class=&quot;control-card&quot;&gt;
@@ -663,7 +663,7 @@
       &lt;/div&gt;
       
       &lt;div class=&quot;info-box warning&quot;&gt;
-        &lt;strong&gt;⚠️ T=0 no elimina alucinaciones:&lt;/strong&gt; Con temperatura 0, el modelo siempre elige el token más probable. Pero si ese token es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo producirá siempre la misma alucinación, con perfecta consistencia. Un sistema determinista que alucina es más peligroso que uno variable: naturaliza el error.
+        &lt;strong&gt;⚠️ T=0 no elimina alucinaciones:&lt;/strong&gt; Con temperatura 0, el modelo elige, en principio, el token más probable. Pero si ese token es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo tenderá a producir la misma alucinación, con alta consistencia (no perfecta: ver §4.3). Un sistema casi determinista que alucina es más peligroso que uno variable: naturaliza el error.
       &lt;/div&gt;
     &lt;/div&gt;
     
@@ -744,7 +744,7 @@
       
       &lt;div class=&quot;theory-card&quot;&gt;
         &lt;h3&gt;⚠️ La paradoja de T=0&lt;/h3&gt;
-        &lt;p&gt;Fijar T=0 hace la respuesta determinista, no más precisa. El modelo siempre elegirá el token más probable. Pero si ese token es incorrecto —porque el patrón estadístico aprendido era erróneo—, el modelo producirá siempre la misma alucinación, con perfecta consistencia.&lt;/p&gt;
+        &lt;p&gt;Fijar T=0 hace la respuesta casi determinista, no más precisa. El modelo elegirá, en principio, el token más probable. Pero si ese token es incorrecto —porque el patrón estadístico aprendido era erróneo—, el modelo tenderá a producir la misma alucinación, con alta consistencia (no perfecta: ver §4.3).&lt;/p&gt;
         &lt;p&gt;&lt;strong style=&quot;color: #e74c3c;&quot;&gt;La alucinación determinista es la más peligrosa:&lt;/strong&gt; se naturaliza. Un usuario que ve la misma respuesta incorrecta repetidamente deja de cuestionarla. Un sistema variable que a veces falla es más fácil de detectar como no confiable.&lt;/p&gt;
       &lt;/div&gt;
       

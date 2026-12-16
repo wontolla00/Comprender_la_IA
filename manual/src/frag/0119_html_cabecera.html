@@ -23,7 +23,7 @@
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:8px 14px;">Producción con contextos largos y presupuesto de inferencia ajustado</td>
 <td style="padding:8px 14px;font-weight:700;color:var(--purple);">Modelos con MLA (DeepSeek)</td>
-<td style="padding:8px 14px;color:var(--muted);">5–13× menos memoria de KV cache = más concurrencia con el mismo hardware</td>
+<td style="padding:8px 14px;color:var(--muted);">≈15× menos memoria de KV cache en DeepSeek-V2 frente a DeepSeek 67B = más concurrencia con el mismo hardware</td>
 </tr>
 <tr>
 <td style="padding:8px 14px;">Comparar dos modelos con el "mismo" contexto nominal</td>
@@ -54,7 +54,7 @@
 <span class="gterm-nombre">MLA (Multi-head Latent Attention)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Variante de atención desarrollada por DeepSeek (V2/V3) que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia — el mismo principio que LoRA, aplicado a la atención. Reduce la memoria de KV cache 5–13× respecto a MHA estándar, permitiendo contextos muy largos con hardware limitado. → Ver sección 5.5c.</div>
+<div class="gterm-def">Variante de atención desarrollada por DeepSeek (V2/V3) que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia — el mismo principio que LoRA, aplicado a la atención. Reduce la memoria de KV cache un 93,3 % (≈15×) en DeepSeek-V2 frente a DeepSeek 67B (DeepSeek-AI, 2024), permitiendo contextos muy largos con hardware limitado. → Ver sección 5.5c.</div>
 </div>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 5.5d — RoPE y YaRN: cómo se extiende el contexto sin reentrenar

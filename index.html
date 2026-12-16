@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v219</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v220</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v219 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v220 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -6489,7 +6489,7 @@ de referencia y de distancia.</p>
     &lt;!-- TAB 2: Generator --&gt;
     &lt;div id=&quot;generator&quot; class=&quot;tab-content&quot;&gt;
       &lt;div class=&quot;section-title&quot;&gt;Generación token a token&lt;/div&gt;
-      &lt;div class=&quot;section-subtitle&quot;&gt;Observa cómo se acumula el texto con diferentes temperaturas. Con T=0, el mismo error se repite siempre.&lt;/div&gt;
+      &lt;div class=&quot;section-subtitle&quot;&gt;Observa cómo se acumula el texto con diferentes temperaturas. Con T=0, el mismo error tiende a repetirse.&lt;/div&gt;
       
       &lt;div class=&quot;controls-grid&quot;&gt;
         &lt;div class=&quot;control-card&quot;&gt;
@@ -6533,7 +6533,7 @@ de referencia y de distancia.</p>
       &lt;/div&gt;
       
       &lt;div class=&quot;info-box warning&quot;&gt;
-        &lt;strong&gt;⚠️ T=0 no elimina alucinaciones:&lt;/strong&gt; Con temperatura 0, el modelo siempre elige el token más probable. Pero si ese token es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo producirá siempre la misma alucinación, con perfecta consistencia. Un sistema determinista que alucina es más peligroso que uno variable: naturaliza el error.
+        &lt;strong&gt;⚠️ T=0 no elimina alucinaciones:&lt;/strong&gt; Con temperatura 0, el modelo elige, en principio, el token más probable. Pero si ese token es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo tenderá a producir la misma alucinación, con alta consistencia (no perfecta: ver §4.3). Un sistema casi determinista que alucina es más peligroso que uno variable: naturaliza el error.
       &lt;/div&gt;
     &lt;/div&gt;
     
@@ -6614,7 +6614,7 @@ de referencia y de distancia.</p>
       
       &lt;div class=&quot;theory-card&quot;&gt;
         &lt;h3&gt;⚠️ La paradoja de T=0&lt;/h3&gt;
-        &lt;p&gt;Fijar T=0 hace la respuesta determinista, no más precisa. El modelo siempre elegirá el token más probable. Pero si ese token es incorrecto —porque el patrón estadístico aprendido era erróneo—, el modelo producirá siempre la misma alucinación, con perfecta consistencia.&lt;/p&gt;
+        &lt;p&gt;Fijar T=0 hace la respuesta casi determinista, no más precisa. El modelo elegirá, en principio, el token más probable. Pero si ese token es incorrecto —porque el patrón estadístico aprendido era erróneo—, el modelo tenderá a producir la misma alucinación, con alta consistencia (no perfecta: ver §4.3).&lt;/p&gt;
         &lt;p&gt;&lt;strong style=&quot;color: #e74c3c;&quot;&gt;La alucinación determinista es la más peligrosa:&lt;/strong&gt; se naturaliza. Un usuario que ve la misma respuesta incorrecta repetidamente deja de cuestionarla. Un sistema variable que a veces falla es más fácil de detectar como no confiable.&lt;/p&gt;
       &lt;/div&gt;
       
@@ -7373,8 +7373,8 @@ renderCrit(); showCrit(crits[0]);
 <h4 id="s0462">0.4.6.2 La paradoja creatividad-alucinación</h4>
 <p>Si eliminamos la capacidad del modelo de predecir más allá de los datos literalmente presentes en su corpus, obtenemos un sistema de recuperación de información, no un modelo generativo. La <span class="gt">alucinación<span class="tt">Generación de texto gramaticalmente correcto y semánticamente fluido pero fácticamente falso. No implica intención engañosa: es consecuencia estructural del modelo probabilístico.</span></span> y la creatividad son dos caras de la misma moneda estadística.</p>
 <h4 id="s0463">0.4.6.3 La ilusión de temperatura cero como solución</h4>
-<p>Fijar <span class="gt">T=0<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span> no elimina las alucinaciones. El <span class="gt">no-determinismo residual<span class="tt">Variabilidad irreducible en sistemas LLM incluso con temperatura=0 y parámetros fijos, debida al hardware paralelo y a la no-asociatividad del punto flotante.</span></span> del hardware puede hacer que el modelo elija <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> ligeramente diferentes incluso con T=0. Además, la alucinación más peligrosa es la determinista: un sistema con T=0 que alucina producirá siempre la misma respuesta errónea.</p>
-<div class="warning"><strong>El vértice más insidioso</strong> Un sistema <span class="gt">determinista<span class="tt">Propiedad de un sistema de producir siempre exactamente la misma salida para la misma entrada. Los LLM son probabilísticos, no deterministas.</span></span> que alucina es estructuralmente más peligroso que uno no-determinista. El sistema determinista repite el mismo error con perfecta consistencia, lo que facilita su naturalización.</div>
+<p>Fijar <span class="gt">T=0<span class="tt">Parámetro que controla la aleatoriedad de la selección de tokens. T=0: casi determinista. T&gt;1: alta creatividad/variabilidad.</span></span> no elimina las alucinaciones. El <span class="gt">no-determinismo residual<span class="tt">Variabilidad irreducible en sistemas LLM incluso con temperatura=0 y parámetros fijos, debida al hardware paralelo y a la no-asociatividad del punto flotante.</span></span> del hardware puede hacer que el modelo elija <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> ligeramente diferentes incluso con T=0. Además, la alucinación más peligrosa es la determinista: un sistema con T=0 que alucina tenderá a producir la misma respuesta errónea.</p>
+<div class="warning"><strong>El vértice más insidioso</strong> Un sistema <span class="gt">determinista<span class="tt">Propiedad de un sistema de producir siempre exactamente la misma salida para la misma entrada. Los LLM son probabilísticos, no deterministas.</span></span> que alucina es estructuralmente más peligroso que uno no-determinista. El sistema determinista repite el mismo error con alta consistencia, lo que facilita su naturalización.</div>
 <h4 id="s0464">0.4.6.4 Lo que sí es posible: contención y gestión</h4>
 <table>
 <tr><th scope="col">Estrategia</th><th scope="col">Mecanismo</th><th scope="col">Reducción estimada</th><th scope="col">Coste</th></tr>
@@ -13675,10 +13675,10 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 2 70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">4K</td><td style="padding:9px 12px">Primera familia LLaMA con GQA.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 3 8B/70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">GQA en todos los tamaños.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mistral 7B</td><td style="padding:9px 12px;text-align:center">GQA + SWA</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K / 32K</td><td style="padding:9px 12px">Sliding Window + sink tokens.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mixtral 8×7B</td><td style="padding:9px 12px;text-align:center">GQA + SWA + MoE</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">32K</td><td style="padding:9px 12px">MoE combinado con GQA.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mixtral 8×7B</td><td style="padding:9px 12px;text-align:center">GQA + MoE (atención densa)</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">32K</td><td style="padding:9px 12px">MoE combinado con GQA.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Gemma 2</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K</td><td style="padding:9px 12px">Atención local + global alternada.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Qwen2 / Qwen2.5</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">GQA, RoPE, contexto muy largo.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">DeepSeek-V2/V3</td><td style="padding:9px 12px;text-align:center">MLA + MoE</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">MLA reduce KV cache 5–13×.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">DeepSeek-V2/V3</td><td style="padding:9px 12px;text-align:center">MLA + MoE</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">MLA reduce la KV cache un 93,3 % (≈15×) en DeepSeek-V2 frente a DeepSeek 67B.</td></tr>
 <tr><td style="padding:9px 12px;font-weight:700">Longformer / BigBird</td><td style="padding:9px 12px;text-align:center">Local + Global</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Sparse</td><td style="padding:9px 12px;text-align:center">4K–16K</td><td style="padding:9px 12px">Optimizados para documentos largos.</td></tr>
 </tbody></table>
 </div>
@@ -13705,7 +13705,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">Mistral 7B</td><td style="padding:9px 12px">SWA + GQA + sink tokens. Ventana deslizante en producción.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">vLLM / PagedAttention</td><td style="padding:9px 12px">Gestión paginada del KV cache. Hasta 24× throughput en inferencia.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">FlashAttention-2/3</td><td style="padding:9px 12px">Paralelismo mejorado, soporte GQA nativo, forward+backward optimizados.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">DeepSeek-V2 / MLA</td><td style="padding:9px 12px">Multi-head Latent Attention: comprime K,V a espacio latente. Reduce KV cache 5–13×.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">DeepSeek-V2 / MLA</td><td style="padding:9px 12px">Multi-head Latent Attention: comprime K,V a espacio latente. Reduce la KV cache un 93,3 % (≈15×) frente a DeepSeek 67B.</td></tr>
 <tr><td style="padding:9px 12px;color:var(--muted)">2024–25</td><td style="padding:9px 12px;font-weight:600">Ring Attention / Ulysses</td><td style="padding:9px 12px">Atención distribuida en anillo entre GPUs para contextos de millones de tokens.</td></tr>
 </tbody></table>
 </div>
@@ -13903,7 +13903,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <!-- ═══ FIN DIAGRAMA: Temperatura ═══ -->
 <div class="warning">
 <strong>⚠️ Temperatura 0 no elimina las alucinaciones</strong>
-    Con temperatura 0, el modelo elige siempre el token más probable. Pero si ese token más probable es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo producirá siempre la misma alucinación, con perfecta consistencia. Un sistema determinista que alucina es más peligroso que uno variable: naturaliza el error.
+    Con temperatura 0, el modelo elige, en principio, el token más probable. Pero si ese token más probable es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo tenderá a producir la misma alucinación, con alta consistencia (no perfecta: ver §4.3). Un sistema casi determinista que alucina es más peligroso que uno variable: naturaliza el error.
   </div>
 <h2 id="s55">5.5 La ventana de contexto: su límite real</h2>
 <p>La ventana de contexto es la cantidad máxima de texto que el modelo puede procesar en una sola llamada. Modelos actuales tienen ventanas de 128K tokens (GPT-4o), 200K (Claude 3.7 Sonnet) o 1M tokens (Gemini 1.5 Pro). Un token equivale aproximadamente a 0.75 palabras en inglés o 0.6 palabras en español.</p>
@@ -14043,7 +14043,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <p>El resultado es una curva de rendimiento en forma de U: precisión alta cuando la información crítica está en las primeras o últimas posiciones, degradación significativa cuando está en el centro. El sesgo no depende de si el modelo "recuerda" el contenido —lo ha procesado— sino de cuánto peso asigna a esa posición al generar la respuesta.</p>
 <div class="warning">
 <strong>⚠️ Temperatura 0 no resuelve este problema</strong>
-    Fijar temperatura = 0 hace la respuesta determinista, no más precisa respecto al contenido del contexto. El sesgo posicional opera antes de la generación, en la capa de atención. Un modelo a temperatura 0 ignorará sistemáticamente la información del centro del contexto de la misma forma que a temperatura 0.7 — solo lo hará de forma reproducible.
+    Fijar temperatura = 0 hace la respuesta casi determinista, no más precisa respecto al contenido del contexto. El sesgo posicional opera antes de la generación, en la capa de atención. Un modelo a temperatura 0 ignorará sistemáticamente la información del centro del contexto de la misma forma que a temperatura 0.7 — solo lo hará de forma (casi) reproducible.
   </div>
 <h3>Umbrales orientativos para decisiones de arquitectura</h3>
 <p>La evidencia empírica disponible (Liu et al. 2024 y benchmarks posteriores como NIAH evolucionado) sugiere los siguientes umbrales orientativos — no son valores exactos universales, sino rangos donde el degradamiento empieza a ser significativo en tareas que requieren razonamiento multi-paso:</p>
@@ -14098,7 +14098,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 </table>
 <div class="callout">
 <strong>📊 Más allá del sesgo posicional: LongBench v2 y el techo de la comprensión profunda</strong>
-    El sesgo "lost in the middle" descrito arriba no es la única limitación del contexto largo. Una observación complementaria, recogida en el <em>AI Index Report 2026</em> de Stanford, refuerza el argumento estructural por una vía distinta: en LongBench v2 (Bai et al., 2025) — un benchmark de comprensión profunda sobre contextos largos diseñado por expertos humanos — los expertos humanos obtuvieron un 53,7% de precisión bajo un límite de 15 minutos, y el mejor modelo alcanzó un 57,7%. Es un margen muy estrecho, especialmente en contraste con los benchmarks estructurados donde los modelos superan ampliamente las líneas base humanas.<br/><br/>
+    El sesgo "lost in the middle" descrito arriba no es la única limitación del contexto largo. Una observación complementaria, recogida en el <em>AI Index Report 2026</em> de Stanford (que cita a Bai et al., 2025), refuerza el argumento estructural por una vía distinta: en LongBench v2 (Bai et al., arXiv, diciembre de 2024) — un benchmark de comprensión profunda sobre contextos largos diseñado por expertos humanos — los expertos humanos obtuvieron un 53,7% de precisión bajo un límite de 15 minutos, y los modelos, según el artículo original, un 50,1% respondiendo directamente y un 57,7% con razonamiento largo (o1-preview). Son resultados de modelos de 2024, sin revisar con los actuales. Es un margen estrecho, especialmente en contraste con los benchmarks estructurados donde los modelos superan ampliamente las líneas base humanas.<br/><br/>
     La lección operativa: una ventana de contexto grande permite al modelo <em>procesar</em> volúmenes extensos, pero no garantiza que <em>comprenda profundamente</em> ese volumen. Para tareas de razonamiento sobre el conjunto del input, la diferencia entre la longitud aceptada y la longitud realmente utilizable sigue siendo grande. Esto es independiente del fenómeno "lost in the middle" — los expertos humanos también tienen ese límite, pero los modelos no han cerrado significativamente la brecha pese a las mejoras en sus ventanas. Cuando la tarea requiere comprensión profunda y no solo recuperación, la arquitectura RAG con descomposición sigue produciendo resultados más fiables que un único pase sobre contexto largo.
   </div>
 <div class="quiz-cp" id="quiz-cap5">
@@ -14115,9 +14115,9 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">2</span>Un sistema RAG con 64K tokens de contexto obtiene buenas respuestas para preguntas sobre el inicio y el final del documento, pero falla en el centro. ¿Cuál es el diagnóstico más probable?</div>
 <div class="quiz-opts">
-<button calidad="" class="quiz-opt" con="" contenido.')"="" contextos="" data-correct="false" del="" documentado="" el="" embedding="" en="" está="" in="" investigación="" la="" largos.="" lost="" middle\",="" ni="" no="" onclick="quizAnswer('quiz-cap5',1,this,false,'Incorrecto. Este patrón simétrico (bien en extremos, mal en centro) es la firma característica del fenómeno \" relacionado="" sobre="" the="">El modelo de embedding no indexó bien los fragmentos centrales</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',1,this,true,'Correcto. La curva U de atención muestra que los modelos atienden mejor a posiciones extremas. En ventanas de 64K, el nadir puede caer al 10-15% de retención. Los fragmentos críticos deben colocarse al inicio o al final del contexto.')">Fenómeno \"lost in the middle\": la atención del modelo degrada para posiciones centrales del contexto</button>
-<button calidad="" class="quiz-opt" con="" contenido.')"="" contextos="" data-correct="false" del="" documentado="" el="" embedding="" en="" está="" in="" investigación="" la="" largos.="" lost="" middle\",="" ni="" no="" onclick="quizAnswer('quiz-cap5',1,this,false,'Incorrecto. Este patrón simétrico (bien en extremos, mal en centro) es la firma característica del fenómeno \" relacionado="" sobre="" the="">Los fragmentos del centro son de peor calidad que los extremos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',1,this,false,'Incorrecto. Este patrón simétrico (bien en extremos, mal en centro) es la firma característica del fenómeno «lost in the middle», documentado en la investigación sobre contextos largos. No está relacionado con la calidad del embedding.')">El modelo de embedding no indexó bien los fragmentos centrales</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',1,this,true,'Correcto. La curva U de atención muestra que los modelos atienden mejor a posiciones extremas. En ventanas de 64K, el nadir puede caer al 10-15% de retención. Los fragmentos críticos deben colocarse al inicio o al final del contexto.')">Fenómeno «lost in the middle»: la atención del modelo degrada para posiciones centrales del contexto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',1,this,false,'Incorrecto. Este patrón simétrico (bien en extremos, mal en centro) es la firma característica del fenómeno «lost in the middle», documentado en la investigación sobre contextos largos. No depende de que el contenido del centro sea de peor calidad.')">Los fragmentos del centro son de peor calidad que los extremos</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>
@@ -14319,7 +14319,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
             </div>
 </div>
 <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
-<strong>Modelos que la usan:</strong> Mistral 7B/8×7B, algunos modelos Phi. Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
+<strong>Modelos que la usan:</strong> Mistral 7B, algunos modelos Phi. Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
           </div>
 </div>
 <div>
@@ -14370,23 +14370,23 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0;font-size:.78rem;">
 <div style="padding:12px;background:var(--accent-light);border-radius:8px;text-align:center;">
 <div style="font-weight:700;color:var(--accent);margin-bottom:6px;">MHA estándar</div>
-<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">KV = d × n_heads</div>
-<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">Ej: 4096 × 32 = 131K por token</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">KV = 2 × n_heads × d_head</div>
+<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">Ej: 2 × 32 × 128 = 8.192 valores por token y capa</div>
 </div>
 <div style="padding:12px;background:var(--purple-light);border-radius:8px;text-align:center;">
 <div style="font-weight:700;color:var(--purple);margin-bottom:6px;">MLA</div>
 <div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">KV_compressed = d_c</div>
-<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">Ej: 512 por token (10× menos)</div>
+<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">d_c mucho menor que 2 × n_heads × d_head</div>
 </div>
 <div style="padding:12px;background:var(--green-light);border-radius:8px;text-align:center;">
 <div style="font-weight:700;color:var(--green);margin-bottom:6px;">Ahorro</div>
-<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">5–13×</div>
-<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">menos memoria de KV cache</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:700;">≈15×</div>
+<div style="color:var(--muted);margin-top:4px;font-size:.72rem;">menos memoria de KV cache (DeepSeek-V2 frente a DeepSeek 67B)</div>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px;font-size:.78rem;">
 <div style="padding:10px 14px;background:var(--green-light);border-radius:6px;">
-<strong style="color:var(--green);">Ventaja principal:</strong> en contextos largos, la KV cache comprimida (5–13× menos memoria, ver arriba) es lo que le permite a DeepSeek-V3 sostener una ventana de contexto que un modelo denso de 70B con MHA agotaría antes, a igualdad de memoria disponible. Esto es un ahorro sobre la caché de contexto, no sobre los pesos del modelo: cargar los 671B parámetros totales de DeepSeek-V3 (aunque solo ~37B se activen por token) sigue exigiendo más VRAM base que un denso de 70B — ver la distinción entre parámetros totales y activos en <a href="#s57b">5.7b</a>. Es una de las razones clave de su eficiencia en producción, no la única.
+<strong style="color:var(--green);">Ventaja principal:</strong> en contextos largos, la KV cache comprimida (≈15× menos memoria en DeepSeek-V2 frente a DeepSeek 67B, ver arriba) es lo que le permite a DeepSeek-V3 sostener una ventana de contexto que un modelo denso de 70B con MHA agotaría antes, a igualdad de memoria disponible. Esto es un ahorro sobre la caché de contexto, no sobre los pesos del modelo: cargar los 671B parámetros totales de DeepSeek-V3 (aunque solo ~37B se activen por token) sigue exigiendo más VRAM base que un denso de 70B — ver la distinción entre parámetros totales y activos en <a href="#s57b">5.7b</a>. Es una de las razones clave de su eficiencia en producción, no la única.
         </div>
 <div style="padding:10px 14px;background:var(--yellow-light);border-radius:6px;">
 <strong style="color:var(--yellow);">Límite:</strong> la compresión introduce una ligera pérdida de información. En tareas que requieren recordar detalles exactos de contextos muy largos, puede ser inferior a MHA puro.
@@ -14432,7 +14432,7 @@ function attnTab(tab) {
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:8px 14px;">Producción con contextos largos y presupuesto de inferencia ajustado</td>
 <td style="padding:8px 14px;font-weight:700;color:var(--purple);">Modelos con MLA (DeepSeek)</td>
-<td style="padding:8px 14px;color:var(--muted);">5–13× menos memoria de KV cache = más concurrencia con el mismo hardware</td>
+<td style="padding:8px 14px;color:var(--muted);">≈15× menos memoria de KV cache en DeepSeek-V2 frente a DeepSeek 67B = más concurrencia con el mismo hardware</td>
 </tr>
 <tr>
 <td style="padding:8px 14px;">Comparar dos modelos con el "mismo" contexto nominal</td>
@@ -14463,7 +14463,7 @@ function attnTab(tab) {
 <span class="gterm-nombre">MLA (Multi-head Latent Attention)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Variante de atención desarrollada por DeepSeek (V2/V3) que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia — el mismo principio que LoRA, aplicado a la atención. Reduce la memoria de KV cache 5–13× respecto a MHA estándar, permitiendo contextos muy largos con hardware limitado. → Ver sección 5.5c.</div>
+<div class="gterm-def">Variante de atención desarrollada por DeepSeek (V2/V3) que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia — el mismo principio que LoRA, aplicado a la atención. Reduce la memoria de KV cache un 93,3 % (≈15×) en DeepSeek-V2 frente a DeepSeek 67B (DeepSeek-AI, 2024), permitiendo contextos muy largos con hardware limitado. → Ver sección 5.5c.</div>
 </div>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 5.5d — RoPE y YaRN: cómo se extiende el contexto sin reentrenar
@@ -14598,7 +14598,7 @@ function attnTab(tab) {
 <td style="padding:7px 12px;font-weight:700;">Qwen 2.5</td>
 <td style="padding:7px 12px;">32K tokens</td>
 <td style="padding:7px 12px;color:var(--green);font-weight:700;">128K tokens</td>
-<td style="padding:7px 12px;color:var(--muted);">Incorporado en el preentrenamiento</td>
+<td style="padding:7px 12px;color:var(--muted);">Se activa en inferencia (<code>rope_scaling</code>, YaRN, factor 4); el modelo se entrega con 32K. La variante Qwen2.5-1M sí tuvo entrenamiento de contexto largo</td>
 </tr>
 </tbody>
 </table>
@@ -14726,7 +14726,7 @@ function attnTab(tab) {
 </tbody>
 </table>
 <h3 id="s573">5.7.3 Qué cambia exactamente: el impacto en las distribuciones de probabilidad</h3>
-<p>Cuando haces fine-tuning, no reescribes el modelo. Inclines ligeramente el terreno de probabilidades en una dirección específica. Un ejemplo concreto:</p>
+<p>Cuando haces fine-tuning, no reescribes el modelo. Inclinas ligeramente el terreno de probabilidades en una dirección específica. Un ejemplo concreto:</p>
 <div class="callout">
 <strong>Antes del fine-tuning</strong> — prompt: "El plazo legal para responder es ___"<br/>
     Distribución del modelo base: "aproximadamente" (18%), "de" (15%), "un" (14%), "variable" (8%), otros (45%)<br/><br/>
@@ -14756,13 +14756,13 @@ function attnTab(tab) {
 <td><strong>LoRA</strong> (Low-Rank Adaptation)</td>
 <td>Solo matrices de bajo rango añadidas a las capas de atención. El modelo base queda congelado.</td>
 <td>Bajo (GPU consumer, horas)</td>
-<td>La técnica estándar en 2024–2026. 1–10% de parámetros entrenables. Ideal para adaptar modelos grandes con recursos limitados.</td>
+<td>La técnica estándar en 2024–2026. Muy pocos parámetros entrenables: el artículo original (Hu et al., 2021) los reduce 10.000× frente al ajuste completo de GPT-3 175B (≈ 0,01 %). Ideal para adaptar modelos grandes con recursos limitados.</td>
 </tr>
 <tr>
 <td><strong>QLoRA</strong></td>
 <td>LoRA + cuantización del modelo base a 4-bit durante el entrenamiento</td>
-<td>Muy bajo (puede hacerse en GPU de 24GB)</td>
-<td>Cuando quieres fine-tuning de modelos de 7B–70B en hardware asequible. Ligera degradación vs LoRA puro.</td>
+<td>Muy bajo (el artículo original ajusta un modelo de 65B en una sola GPU de 48 GB)</td>
+<td>Cuando quieres fine-tuning de modelos grandes en una sola GPU, con hardware asequible. Ligera degradación vs LoRA puro.</td>
 </tr>
 <tr>
 <td><strong>PEFT / Adapter layers</strong></td>
@@ -14836,7 +14836,7 @@ function attnTab(tab) {
 <strong>⚠️ Señales de catastrophic forgetting en producción</strong>
     El modelo responde correctamente preguntas del dominio pero empieza a fallar en instrucciones básicas de formato, idioma o razonamiento general. Solución: learning rate más bajo, early stopping, regularización L2, o cambiar a LoRA (que por diseño limita la magnitud de los cambios).
   </div>
-<p>La regla práctica: <strong>si puedes conseguir el resultado con RAG + buen prompt, no hagas fine-tuning</strong>. El fine-tuning es costoso, frágil ante cambios de dominio y difícil de depurar. Reservalo para casos donde el comportamiento que necesitas no es expresable con instrucciones.</p>
+<p>La regla práctica: <strong>si puedes conseguir el resultado con RAG + buen prompt, no hagas fine-tuning</strong>. El fine-tuning es costoso, frágil ante cambios de dominio y difícil de depurar. Resérvalo para casos donde el comportamiento que necesitas no es expresable con instrucciones.</p>
 <h3 id="s577">5.7.7 Ejercicio práctico: fine-tuning con LoRA<span class="version-badge">2025-11</span></h3>
 <div class="callout">
 <strong>📓 Ejemplo ejecutable: 05 · fine-tuning con LoRA</strong>
@@ -15244,8 +15244,8 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 </div>
 <div class="nota" id="s57c-bitnet-2026-11"><strong>🔎 Matiz (2026-11) · BitNet: entrenar en ternario no es cuantizar después</strong> Todo lo de esta sección es cuantización <em>post-entrenamiento</em>: el modelo se entrena en alta precisión y se reduce después. BitNet b1.58 es otra cosa: el modelo se entrena desde el principio con pesos ternarios (−1, 0, +1; unos 1,58 bits por peso). El único modelo entrenado así a escala con informe técnico es BitNet b1.58 2B4T (Microsoft; 2,4 mil millones de parámetros, 4 billones de tokens; arXiv 2504.12285). Las cifras de memoria, velocidad y energía son de los propios autores, no de una réplica independiente, y en el 2B4T la energía es una estimación. De un modelo de ese tamaño no se deduce cómo se comportaría uno de cientos de miles de millones de parámetros. Mientras no haya réplica independiente ni modelos mayores entrenados, se trata como línea a observar, no como alternativa de producción.</div>
 <h3 id="s57c2b">5.7c.2b El mecanismo común: el problema de los outliers</h3>
-<p>La tabla anterior compara GPTQ/AWQ/bitsandbytes como productos — qué son, dónde se usan, qué calidad dan. Lo que no explica es <strong>por qué</strong> dan resultados distintos entre sí, y esa razón es la misma en los cinco métodos que existen para resolverlo: en un modelo entrenado a escala, aproximadamente el <strong>0,1% de las dimensiones ocultas concentra valores hasta 20 veces mayores</strong> que el resto de la matriz de pesos — un hallazgo bien documentado en la literatura de cuantización (Dettmers et al.). Redondear esas dimensiones a la misma rejilla de 4 bits que el resto rompe la precisión de <em>todo</em> el tensor, no solo de esas posiciones: el rango que la rejilla tiene que cubrir lo fija el valor más extremo.</p>
-<p>Los cinco métodos que vas a encontrarte se diferencian únicamente en <strong>en qué punto del pipeline resuelven ese problema</strong>:</p>
+<p>La tabla anterior compara GPTQ/AWQ/bitsandbytes como productos — qué son, dónde se usan, qué calidad dan. Lo que no explica es <strong>por qué</strong> dan resultados distintos entre sí, y esa razón es la misma en los cinco métodos que existen para resolverlo: en un modelo entrenado a escala, aproximadamente el <strong>0,1% de las dimensiones de las activaciones (los estados ocultos) concentra valores hasta 20 veces mayores</strong> que el resto — no en los pesos, sino en lo que circula por el modelo durante la inferencia — un hallazgo bien documentado en la literatura de cuantización (Dettmers et al.). Redondear esas dimensiones a la misma rejilla de 4 bits que el resto rompe la precisión de <em>todo</em> el tensor, no solo de esas posiciones: el rango que la rejilla tiene que cubrir lo fija el valor más extremo.</p>
+<p>Los cinco métodos que vas a encontrarte se diferencian únicamente en <strong>el punto del pipeline en el que resuelven ese problema</strong>:</p>
 <table>
 <thead><tr><th scope="col">Método</th><th scope="col">Cuándo actúa</th><th scope="col">Cómo trata los outliers</th></tr></thead>
 <tbody>
@@ -15938,8 +15938,8 @@ syncInputs();
 <h3 id="s57f2">5.7f.2 Por qué esto te importa aunque no entrenes modelos</h3>
 <p>La misma lógica de proporción se traslada, a otra escala, a las decisiones que sí tomas en este manual:</p>
 <ul>
-<li><strong>Fine-tuning (§1.6b, Cap. 5.1-5.7).</strong> Un modelo pequeño ajustado con pocos cientos de ejemplos de baja calidad reproduce el mismo error de Gopher en miniatura: parámetros suficientes, datos insuficientes para que el ajuste generalice. El síntoma es el mismo — memoriza los ejemplos de entrenamiento sin aprender el patrón subyacente.</li>
-<li><strong>RAFT (§1.8).</strong> La pregunta "¿cuántos documentos necesito para que el RAFT valga la pena frente a RAG puro?" es una versión práctica de la misma proporción: pocos documentos con mucho ajuste sobreajusta: muchos documentos con poco ajuste no mueve la aguja.</li>
+<li><strong>Fine-tuning (§1.6b, §5.7).</strong> Un modelo pequeño ajustado con pocos cientos de ejemplos de baja calidad reproduce el mismo error de Gopher en miniatura: parámetros suficientes, datos insuficientes para que el ajuste generalice. El síntoma es el mismo — memoriza los ejemplos de entrenamiento sin aprender el patrón subyacente.</li>
+<li><strong>RAFT (§1.8).</strong> La pregunta "¿cuántos documentos necesito para que el RAFT valga la pena frente a RAG puro?" es una versión práctica de la misma proporción: pocos documentos con mucho ajuste sobreajusta; muchos documentos con poco ajuste no mueve la aguja.</li>
 <li><strong>Evaluación de modelos de terceros.</strong> Cuando un proveedor anuncia un modelo más pequeño con benchmarks superiores a uno mayor de la competencia, las leyes de escalado dan el marco correcto para preguntar por la composición y el volumen de su corpus de entrenamiento antes de aceptar la comparación al pie de la letra.</li>
 </ul>
 <p style="font-size:.85rem;color:var(--muted);">Referencias: Kaplan, J. et al., "Scaling Laws for Neural Language Models" (OpenAI, 2020). Hoffmann, J. et al., "Training Compute-Optimal Large Language Models" (DeepMind, 2022) — el paper que introdujo "Chinchilla" y la proporción ~20 tokens/parámetro como referencia de la industria desde entonces.</p>
@@ -34518,7 +34518,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">MLA (Multi-head Latent Attention)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Variante de atención que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia. Desarrollada por DeepSeek (V2/V3). Reduce la memoria de KV cache 5–13× respecto a MHA estándar. → Ver sección 5.5c.</div>
+<div class="gterm-def">Variante de atención que comprime las KV caches en un espacio latente de baja dimensión durante la inferencia. Desarrollada por DeepSeek (V2/V3). Reduce la memoria de KV cache un 93,3 % (≈15×) en DeepSeek-V2 frente a DeepSeek 67B (DeepSeek-AI, 2024). → Ver sección 5.5c.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">

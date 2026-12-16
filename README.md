@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v219** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v220** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v220** | Cap. 5: correcciones verificadas contra fuente primaria (Mixtral, YaRN, outliers, LongBench v2, MLA, LoRA/QLoRA, temperatura 0) |
 | **v219** | §4.3: medición propia de la estabilidad de una decisión con umbral (sesión frente a redacción) |
 | **v218** | Laboratorios de errores: procedencia declarada (casos compuestos, cifras ilustrativas) |
 | **v217** | Laboratorios de errores: casos 3-4, 3-3, 2-4 y 3-2 corregidos |

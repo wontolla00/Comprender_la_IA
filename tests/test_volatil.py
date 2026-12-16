@@ -64,6 +64,7 @@ EDITADOS = EDITADOS + ("⬠ El pentágono del modelo efectivo: manda el lado má
 EDITADOS = EDITADOS + ("0–1 Umbral orientativo: >0.75 para producción", "Alto riesgo de alucinación")
 EDITADOS = EDITADOS + ("Un caso con fecha: cómo escala Anthropic el marcado en Claude 2026-08", "El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse", "Es el mismo patrón de las tres familias de mecanismos descritas arriba, con las fechas pue")  # v215 (reescrito el 11/12/2026, ver taller/Registro_manual_v214_a_v215.md)
 EDITADOS = EDITADOS + ("El trabajo de Liang et al. (Patterns, 2023",)  # v216 (11/12/2026, ver taller/Registro_manual_v215_a_v216.md)
+EDITADOS = EDITADOS + ("MLA reduce KV cache 5–13×", "Multi-head Latent Attention: comprime K,V a espacio latente. Reduce KV cache", "Fenómeno \\\"lost in the middle\\\"", "5–13× menos memoria de KV cache", "Incorporado en el preentrenamiento", "Cuando haces fine-tuning, no reescribes el modelo. Inclines", "La técnica estándar en 2024–2026. 1–10% de parámetros", "Muy bajo (puede hacerse en GPU de 24GB)", "Cuando quieres fine-tuning de modelos de 7B–70B", "0,1% de las dimensiones ocultas concentra", "Los cinco métodos que vas a encontrarte se diferencian únicamente en en qué punto", "Fine-tuning (§1.6b, Cap. 5.1-5.7)")  # v220
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

@@ -40,7 +40,7 @@
 </tbody>
 </table>
 <h3 id="s573">5.7.3 Qué cambia exactamente: el impacto en las distribuciones de probabilidad</h3>
-<p>Cuando haces fine-tuning, no reescribes el modelo. Inclines ligeramente el terreno de probabilidades en una dirección específica. Un ejemplo concreto:</p>
+<p>Cuando haces fine-tuning, no reescribes el modelo. Inclinas ligeramente el terreno de probabilidades en una dirección específica. Un ejemplo concreto:</p>
 <div class="callout">
 <strong>Antes del fine-tuning</strong> — prompt: "El plazo legal para responder es ___"<br/>
     Distribución del modelo base: "aproximadamente" (18%), "de" (15%), "un" (14%), "variable" (8%), otros (45%)<br/><br/>
@@ -70,13 +70,13 @@
 <td><strong>LoRA</strong> (Low-Rank Adaptation)</td>
 <td>Solo matrices de bajo rango añadidas a las capas de atención. El modelo base queda congelado.</td>
 <td>Bajo (GPU consumer, horas)</td>
-<td>La técnica estándar en 2024–2026. 1–10% de parámetros entrenables. Ideal para adaptar modelos grandes con recursos limitados.</td>
+<td>La técnica estándar en 2024–2026. Muy pocos parámetros entrenables: el artículo original (Hu et al., 2021) los reduce 10.000× frente al ajuste completo de GPT-3 175B (≈ 0,01 %). Ideal para adaptar modelos grandes con recursos limitados.</td>
 </tr>
 <tr>
 <td><strong>QLoRA</strong></td>
 <td>LoRA + cuantización del modelo base a 4-bit durante el entrenamiento</td>
-<td>Muy bajo (puede hacerse en GPU de 24GB)</td>
-<td>Cuando quieres fine-tuning de modelos de 7B–70B en hardware asequible. Ligera degradación vs LoRA puro.</td>
+<td>Muy bajo (el artículo original ajusta un modelo de 65B en una sola GPU de 48 GB)</td>
+<td>Cuando quieres fine-tuning de modelos grandes en una sola GPU, con hardware asequible. Ligera degradación vs LoRA puro.</td>
 </tr>
 <tr>
 <td><strong>PEFT / Adapter layers</strong></td>
@@ -150,7 +150,7 @@
 <strong>⚠️ Señales de catastrophic forgetting en producción</strong>
     El modelo responde correctamente preguntas del dominio pero empieza a fallar en instrucciones básicas de formato, idioma o razonamiento general. Solución: learning rate más bajo, early stopping, regularización L2, o cambiar a LoRA (que por diseño limita la magnitud de los cambios).
   </div>
-<p>La regla práctica: <strong>si puedes conseguir el resultado con RAG + buen prompt, no hagas fine-tuning</strong>. El fine-tuning es costoso, frágil ante cambios de dominio y difícil de depurar. Reservalo para casos donde el comportamiento que necesitas no es expresable con instrucciones.</p>
+<p>La regla práctica: <strong>si puedes conseguir el resultado con RAG + buen prompt, no hagas fine-tuning</strong>. El fine-tuning es costoso, frágil ante cambios de dominio y difícil de depurar. Resérvalo para casos donde el comportamiento que necesitas no es expresable con instrucciones.</p>
 <h3 id="s577">5.7.7 Ejercicio práctico: fine-tuning con LoRA<span class="version-badge">2025-11</span></h3>
 <div class="callout">
 <strong>📓 Ejemplo ejecutable: 05 · fine-tuning con LoRA</strong>
