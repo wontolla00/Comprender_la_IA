@@ -1,7 +1,7 @@
 <h2 id="s68">6.8 LightRAG: GraphRAG ligero para entornos locales y privados</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
-    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. LightRAG supera a RAG vectorial estándar en comprehensiveness (+35%), diversity (+37%) y empowerment (+35%) según benchmarks publicados.
+    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. En el paper (Guo et al., 2024, arXiv:2410.05779), con un LLM como juez, LightRAG gana el 61–84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple según el conjunto de datos, y frente a GraphRAG queda en empate técnico en comprehensiveness (≈50–54 %) con ventaja en diversity (59–77 %). Son tasas de victoria, no mejoras porcentuales.
   </div>
 <h3 id="s681">6.8.1 GraphRAG estándar vs. LightRAG: diferencias arquitectónicas</h3>
 <!-- WIDGET: Comparación GraphRAG vs LightRAG -->
@@ -45,7 +45,7 @@
 <div style="margin-bottom:8px;"><strong>Query:</strong></div>
 <ul style="padding-left:16px;color:var(--muted);margin-bottom:12px;">
 <li>Local: 1-3 calls</li>
-<li>Global: <span style="color:#ca8a04;font-weight:700;">3-8 calls</span> (community summaries pre-calculados)</li>
+<li>Global: <span style="color:#ca8a04;font-weight:700;">3-8 calls</span> (palabras clave de alto nivel sobre las relaciones del grafo)</li>
 <li>Hybrid / Mix: combina vector + grafo</li>
 </ul>
 <div style="margin-bottom:8px;"><strong>Modelo mínimo viable:</strong></div>
@@ -81,7 +81,7 @@
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:10px 14px;"><code style="background:var(--purple-light);color:var(--purple);padding:2px 6px;border-radius:4px;">global</code></td>
-<td style="padding:10px 14px;color:var(--muted);">Community summaries — vista de pájaro del corpus</td>
+<td style="padding:10px 14px;color:var(--muted);">Palabras clave de alto nivel: relaciones y temas generales del corpus (LightRAG no construye comunidades)</td>
 <td style="padding:10px 14px;">¿Cuáles son los temas dominantes? ¿Cuál es el argumento central?</td>
 <td style="padding:10px 14px;color:#ca8a04;">Medio</td>
 </tr>
@@ -93,7 +93,7 @@
 </tr>
 <tr>
 <td style="padding:10px 14px;"><code style="background:var(--green-light);color:var(--green);padding:2px 6px;border-radius:4px;">mix</code></td>
-<td style="padding:10px 14px;color:var(--muted);">Grafo + vectores + reranking</td>
+<td style="padding:10px 14px;color:var(--muted);">Grafo + vectores + reranking (modo de la implementación; no figura en el paper)</td>
 <td style="padding:10px 14px;">Modo por defecto recomendado en producción (si hay modelo de reranking)</td>
 <td style="padding:10px 14px;color:#dc2626;">Alto</td>
 </tr>
@@ -101,6 +101,6 @@
 </table>
 </div>
 <div style="padding:16px 20px;background:var(--yellow-light);border:1px solid var(--yellow);border-radius:10px;margin:20px 0;font-size:.85rem;">
-<strong>⚠️ Nota de producción:</strong> LightRAG recomienda un LLM de <strong>mínimo 32B parámetros</strong> con ventana de contexto de 32K para extracción de calidad durante la indexación. Con modelos &lt;14B, la extracción de entidades es incompleta y el grafo resultante tiene baja cobertura. → Ver sección <a href="#s610">6.10</a> para guía detallada de viabilidad por tamaño de modelo.
+<strong>⚠️ Nota de producción:</strong> para extracción de calidad durante la indexación conviene un LLM de <strong>al menos 32B parámetros</strong> con ventana de contexto de 32K (cifra orientativa de uso; el paper evalúa con GPT-4o-mini). Con modelos &lt;14B, la extracción de entidades es incompleta y el grafo resultante tiene baja cobertura. → Ver sección <a href="#s610">6.10</a> para guía detallada de viabilidad por tamaño de modelo.
   </div>
 <hr class="sep"/>

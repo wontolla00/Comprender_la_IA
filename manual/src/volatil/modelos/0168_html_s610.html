@@ -4,7 +4,7 @@
     Los benchmarks de GraphRAG y LightRAG se publican con modelos cloud (GPT-4o, Claude 3.5 Sonnet). Esta sección te da los números reales cuando el modelo es local (Ollama) en hardware sin GPU dedicada o con GPU de consumo. Son los números que nadie publica porque nadie quiere mostrar que su sistema tarda 8 horas en indexar un PDF.
   </div>
 <h3 id="s6101">6.10.1 La barrera del contexto: num_ctx y su impacto</h3>
-<p>Ollama usa por defecto una ventana de contexto de <strong>2048 tokens</strong>. LightRAG necesita mínimo <strong>32.768 tokens</strong> para extracción de entidades confiable. La diferencia es de 16×. Aumentar <code>num_ctx</code> en Ollama tiene un coste directo en RAM y velocidad:</p>
+<p>Según su documentación (consultada el 16/12/2026), Ollama usa por defecto una ventana de contexto de <strong>4.096 tokens</strong> con menos de 24 GiB de VRAM (32.768 entre 24 y 48 GiB; 256K con 48 GiB o más). LightRAG necesita mínimo <strong>32.768 tokens</strong> para extracción de entidades confiable. En una GPU de consumo la diferencia es de 8×. Aumentar <code>num_ctx</code> en Ollama tiene un coste directo en RAM y velocidad:</p>
 <!-- WIDGET: Impacto de num_ctx -->
 <div id="w-numctx" style="margin:20px 0 32px;font-family:system-ui,sans-serif;">
 <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;">
@@ -22,7 +22,7 @@
 </thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
-<td style="padding:10px 12px;font-weight:700;">2.048 <span style="color:var(--muted);font-weight:400;font-size:.75rem;">(defecto)</span></td>
+<td style="padding:10px 12px;font-weight:700;">2.048 <span style="color:var(--muted);font-weight:400;font-size:.75rem;">(defecto anterior)</span></td>
 <td style="padding:10px 12px;">~0 GB</td>
 <td style="padding:10px 12px;">8-15 tok/s</td>
 <td style="padding:10px 12px;">~45 seg</td>
@@ -30,28 +30,28 @@
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:10px 12px;font-weight:700;">8.192</td>
-<td style="padding:10px 12px;">+1.5 GB</td>
+<td style="padding:10px 12px;">+0,5 GB</td>
 <td style="padding:10px 12px;">6-10 tok/s</td>
 <td style="padding:10px 12px;">~70 seg</td>
 <td style="padding:10px 12px;color:#ca8a04;font-weight:700;">⚠️ Mínimo viable</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);background:var(--orange-light);">
 <td style="padding:10px 12px;font-weight:700;">16.384</td>
-<td style="padding:10px 12px;">+3.5 GB</td>
+<td style="padding:10px 12px;">+0,9 GB</td>
 <td style="padding:10px 12px;">4-7 tok/s</td>
 <td style="padding:10px 12px;">~110 seg</td>
 <td style="padding:10px 12px;color:#ca8a04;font-weight:700;">⚠️ Aceptable</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:10px 12px;font-weight:700;">32.768</td>
-<td style="padding:10px 12px;">+7 GB</td>
+<td style="padding:10px 12px;">+1,9 GB</td>
 <td style="padding:10px 12px;">2-4 tok/s</td>
 <td style="padding:10px 12px;">~180 seg</td>
 <td style="padding:10px 12px;color:#16a34a;font-weight:700;">✅ Recomendado</td>
 </tr>
 <tr>
 <td style="padding:10px 12px;font-weight:700;">65.536</td>
-<td style="padding:10px 12px;">+14 GB</td>
+<td style="padding:10px 12px;">+3,8 GB</td>
 <td style="padding:10px 12px;">&lt;2 tok/s</td>
 <td style="padding:10px 12px;">&gt;400 seg</td>
 <td style="padding:10px 12px;color:#16a34a;font-weight:700;">✅ Óptimo (requiere GPU)</td>
@@ -59,7 +59,7 @@
 </tbody>
 </table>
 </div>
-<div style="margin-top:12px;font-size:.73rem;color:var(--muted);">*Estimaciones basadas en hardware de consumo (CPU: i7-12700, 32 GB RAM). Con GPU NVIDIA RTX 3090: velocidad ×8-15. Valores varían significativamente por modelo y hardware.</div>
+<div style="margin-top:12px;font-size:.73rem;color:var(--muted);">*Estimaciones basadas en hardware de consumo (CPU: i7-12700, 32 GB RAM). Con GPU NVIDIA RTX 3090: velocidad ×8-15. Valores varían significativamente por modelo y hardware. La columna de RAM es la caché KV calculada para Qwen2.5-7B en fp16 (28 capas × 4 cabezas KV × 128 d × 2 × 2 B ≈ 57 KB por token), sin búferes de cómputo; un modelo sin GQA necesita varias veces más.</div>
 </div>
 </div>
 <h3 id="s6102">6.10.2 Estimación de tiempo de indexación por tamaño de documento</h3>

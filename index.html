@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v223</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v224</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v223 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v224 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1456,10 +1456,10 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6102">· 6.10.2 Estimación de tiempo de indexación por tamaño de documento</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6103">· 6.10.3 Recomendaciones por perfil de hardware</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s610b">· 6.10b El resurgir deliberado de los embeddings estáticos</a></div>
-<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s611">· 6.11 Memoria compilada: Wiki Memory y MEMO</a><span class="badge-propuesta">★ Propuesta del autor</span></div>
+<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s611">· 6.11 Memoria compilada: Wiki Memory y MeMo</a><span class="badge-propuesta">★ Propuesta del autor</span></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6111">· 6.11.1 El límite que todos los RAG comparten</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6112">· 6.11.2 Wiki Memory — el corpus como enciclopedia interna</a></div>
-<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6113">· 6.11.3 MEMO — el corpus como modelo</a></div>
+<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6113">· 6.11.3 MeMo — el corpus como modelo</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6114">· 6.11.4 Los tres paradigmas: cuándo usar cada uno</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6115">· 6.11.5 La tabla completa de decisión de retrieval</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6116">· 6.11.6 Tres memorias distintas, no una: procedimiento, corrección, relación</a></div>
@@ -1686,7 +1686,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item"><a href="#apendice-referencias">Apéndice C — Referencias técnicas esenciales</a><span style="background:#f3f4f6;color:#374151;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">💡 Referencia</span></div>
 <div class="toc-item"><a href="#apendice-notas-campo">Apéndice D — Junio 2026: lo que cambió mientras imprimíamos</a><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span></div>
 <div class="toc-item"><a href="#indice-autor">Índice de conceptos del autor <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· las secciones marcadas ★ Propuesta del autor, en un solo lugar</span></a></div>
-<div class="toc-item"><a href="#glosario">Glosario extendido <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· 111 términos · incl. GQA, MoE, YaRN, MEMO, LoRA, RoPE…</span></a><span style="background:#ede9fe;color:#5b21b6;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;"></span></div>
+<div class="toc-item"><a href="#glosario">Glosario extendido <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· 111 términos · incl. GQA, MoE, YaRN, MeMo, LoRA, RoPE…</span></a><span style="background:#ede9fe;color:#5b21b6;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;"></span></div>
 </div>
 <div class="toc-part">
 <div class="toc-part-title">Módulo 6 · Ciberseguridad de LLM + extensión multimodal <span style="font-weight:400;font-size:.8rem;color:var(--muted);">Según tu stack</span></div>
@@ -15913,6 +15913,7 @@ syncInputs();
 </div>
 <div class="gterm-def">Scheduling a nivel de iteración (introducido por Orca, Yu et al. OSDI 2022) donde el servidor de inferencia sustituye una petición terminada por una nueva de la cola en cada paso de decode, en vez de esperar a que todo el lote termine (batching estático). No cambia el resultado de cada petición ni el techo de tokens/s por petición — mejora el throughput agregado del servidor al mantener la GPU siempre ocupada con trabajo útil. Se combina con PagedAttention (§5.5c); juntas explican buena parte de la ventaja de throughput de vLLM/SGLang sobre servidores sin ninguna de las dos. → Ver sección 5.7d.</div>
 </div>
+<div class="callout"><strong>Un caso real con números: poda + destilación + MTP en un solo pipeline</strong> <span class="version-badge caducidad-alta">2026-06 · caduca rápido</span> — Las tres técnicas de <a href="#s57b">5.7b</a>–<a href="#s57d">5.7d</a> no son alternativas: se componen. Un ejemplo documentado de 2026 (derivado comunitario de Qwen3.6-35B MoE, junio de 2026): (1) poda de expertos vía REAP — se eliminan 51 de 256 expertos según peso del router × norma de activación, dejando ~29B parámetros totales con ~3B activos; (2) destilación LoRA sobre 14.250 trazas de razonamiento de un modelo frontera — que no solo recupera la pérdida de la poda sino que <em>gana</em> capacidad neta (ARC-Challenge 0.616 vs. 0.532 del modelo base sin podar); (3) injerto de una cabeza de predicción multi-token (MTP) para decodificación auto-especulativa: +39–67% de velocidad de generación con scores idénticos a cuatro decimales. El resultado corre en hardware de consumo. La lección de arquitectura que sobrevive aunque este caso concreto caduque: el coste de inferencia no se optimiza eligiendo <em>una</em> técnica del menú — los despliegues eficientes de 2026 apilan poda, destilación, cuantización y decodificación especulativa como capas independientes, cada una con su verificación de no-regresión. Las cifras concretas de este pipeline (Qwen3.6-35B, REAP, 14.250 trazas) son del caso, no del principio — trátalas como ilustración con fecha, no como benchmark de referencia. Caso sin fuente primaria enlazada: no verificado de forma independiente.</div>
 <h2 id="s57e" data-vida="volatil" data-nivel="profundidad">5.7e Arquitecturas de hardware: por qué el chip importa tanto como el modelo  <span class="level-tag level-avanzado">Avanzado · Infraestructura</span><span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
 <p>La sección anterior explicó por qué el decode está limitado por ancho de banda de memoria. Esa misma tensión — mover datos versus calcular — es la que define, chip a chip, la evolución completa del hardware de IA: de la flexibilidad de propósito general (CPU) a la especialización extrema (LPU), cada generación sacrifica algo de generalidad a cambio de mover menos datos. Las matemáticas nunca fueron lo difícil; alimentar las unidades de cálculo lo suficientemente rápido, sí.</p>
 <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
@@ -16034,7 +16035,6 @@ syncInputs();
 <div class="chapter-header c6" id="cap6">
 <div class="chapter-tag">Capítulo 6 · Módulo 2</div>
 
-<div class="callout"><strong>Un caso real con números: poda + destilación + MTP en un solo pipeline</strong> <span class="version-badge caducidad-alta">2026-06 · caduca rápido</span> — Las tres técnicas de <a href="#s57b">5.7b</a>–<a href="#s57d">5.7d</a> no son alternativas: se componen. Un ejemplo documentado de 2026 (derivado comunitario de Qwen3.6-35B MoE, dos meses de antigüedad a fecha de esta edición): (1) poda de expertos vía REAP — se eliminan 51 de 256 expertos según peso del router × norma de activación, dejando ~29B parámetros totales con ~3B activos; (2) destilación LoRA sobre 14.250 trazas de razonamiento de un modelo frontera — que no solo recupera la pérdida de la poda sino que <em>gana</em> capacidad neta (ARC-Challenge 0.616 vs. 0.532 del modelo base sin podar); (3) injerto de una cabeza de predicción multi-token (MTP) para decodificación auto-especulativa: +39–67% de velocidad de generación con scores idénticos a cuatro decimales. El resultado corre en hardware de consumo. La lección de arquitectura que sobrevive aunque este caso concreto caduque: el coste de inferencia no se optimiza eligiendo <em>una</em> técnica del menú — los despliegues eficientes de 2026 apilan poda, destilación, cuantización y decodificación especulativa como capas independientes, cada una con su verificación de no-regresión. Las cifras concretas de este pipeline (Qwen3.6-35B, REAP, 14.250 trazas) son del caso, no del principio — trátalas como ilustración con fecha, no como benchmark de referencia.</div>
 <h2 class="h1">Búsqueda vectorial avanzada</h2>
 <p class="chapter-subtitle">Por qué la búsqueda semántica sola no es suficiente, y cómo combinarla con lo mejor de la búsqueda clásica.</p>
 <div class="chapter-meta"><span>⏱ ≈ 3 h 40 min de lectura</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 2 del Módulo 1</span></div>
@@ -17279,7 +17279,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <li>Captura <strong>relaciones cruzadas</strong> entre entidades en páginas distantes</li>
 <li>Responde preguntas multi-hop ("¿qué empresas financian a investigadores de alineamiento?")</li>
 <li>Global search permite síntesis de corpus completo</li>
-<li>Supera a RAG vectorial en comprehensiveness (67% vs 32% en benchmarks)</li>
+<li>Frente a un RAG vectorial simple, gana el 72–83 % de las comparaciones de comprehensiveness en el paper original (Edge et al., 2024; juez LLM)</li>
 </ul>
 <div style="color:#f87171;font-weight:600;margin-bottom:6px;font-size:.78rem;">❌ Límites estructurales</div>
 <ul style="color:rgba(255,255,255,.8);padding-left:16px;font-size:.78rem;">
@@ -17418,7 +17418,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <h2 id="s68">6.8 LightRAG: GraphRAG ligero para entornos locales y privados</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
-    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. LightRAG supera a RAG vectorial estándar en comprehensiveness (+35%), diversity (+37%) y empowerment (+35%) según benchmarks publicados.
+    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. En el paper (Guo et al., 2024, arXiv:2410.05779), con un LLM como juez, LightRAG gana el 61–84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple según el conjunto de datos, y frente a GraphRAG queda en empate técnico en comprehensiveness (≈50–54 %) con ventaja en diversity (59–77 %). Son tasas de victoria, no mejoras porcentuales.
   </div>
 <h3 id="s681">6.8.1 GraphRAG estándar vs. LightRAG: diferencias arquitectónicas</h3>
 <!-- WIDGET: Comparación GraphRAG vs LightRAG -->
@@ -17462,7 +17462,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <div style="margin-bottom:8px;"><strong>Query:</strong></div>
 <ul style="padding-left:16px;color:var(--muted);margin-bottom:12px;">
 <li>Local: 1-3 calls</li>
-<li>Global: <span style="color:#ca8a04;font-weight:700;">3-8 calls</span> (community summaries pre-calculados)</li>
+<li>Global: <span style="color:#ca8a04;font-weight:700;">3-8 calls</span> (palabras clave de alto nivel sobre las relaciones del grafo)</li>
 <li>Hybrid / Mix: combina vector + grafo</li>
 </ul>
 <div style="margin-bottom:8px;"><strong>Modelo mínimo viable:</strong></div>
@@ -17498,7 +17498,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:10px 14px;"><code style="background:var(--purple-light);color:var(--purple);padding:2px 6px;border-radius:4px;">global</code></td>
-<td style="padding:10px 14px;color:var(--muted);">Community summaries — vista de pájaro del corpus</td>
+<td style="padding:10px 14px;color:var(--muted);">Palabras clave de alto nivel: relaciones y temas generales del corpus (LightRAG no construye comunidades)</td>
 <td style="padding:10px 14px;">¿Cuáles son los temas dominantes? ¿Cuál es el argumento central?</td>
 <td style="padding:10px 14px;color:#ca8a04;">Medio</td>
 </tr>
@@ -17510,7 +17510,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </tr>
 <tr>
 <td style="padding:10px 14px;"><code style="background:var(--green-light);color:var(--green);padding:2px 6px;border-radius:4px;">mix</code></td>
-<td style="padding:10px 14px;color:var(--muted);">Grafo + vectores + reranking</td>
+<td style="padding:10px 14px;color:var(--muted);">Grafo + vectores + reranking (modo de la implementación; no figura en el paper)</td>
 <td style="padding:10px 14px;">Modo por defecto recomendado en producción (si hay modelo de reranking)</td>
 <td style="padding:10px 14px;color:#dc2626;">Alto</td>
 </tr>
@@ -17518,7 +17518,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </table>
 </div>
 <div style="padding:16px 20px;background:var(--yellow-light);border:1px solid var(--yellow);border-radius:10px;margin:20px 0;font-size:.85rem;">
-<strong>⚠️ Nota de producción:</strong> LightRAG recomienda un LLM de <strong>mínimo 32B parámetros</strong> con ventana de contexto de 32K para extracción de calidad durante la indexación. Con modelos &lt;14B, la extracción de entidades es incompleta y el grafo resultante tiene baja cobertura. → Ver sección <a href="#s610">6.10</a> para guía detallada de viabilidad por tamaño de modelo.
+<strong>⚠️ Nota de producción:</strong> para extracción de calidad durante la indexación conviene un LLM de <strong>al menos 32B parámetros</strong> con ventana de contexto de 32K (cifra orientativa de uso; el paper evalúa con GPT-4o-mini). Con modelos &lt;14B, la extracción de entidades es incompleta y el grafo resultante tiene baja cobertura. → Ver sección <a href="#s610">6.10</a> para guía detallada de viabilidad por tamaño de modelo.
   </div>
 <hr class="sep"/>
 <h2 id="s69">6.9 Arquitectura híbrida: PageIndex + LightRAG + embeddings</h2>
@@ -17553,7 +17553,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <div style="background:var(--teal-light);border:2px solid var(--teal);border-radius:10px;padding:14px 10px;">
 <div style="font-size:.8rem;font-weight:700;color:var(--teal);margin-bottom:6px;">🕸 Capa 2</div>
 <div style="font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:4px;">LightRAG</div>
-<div style="font-size:.7rem;color:var(--muted);">Grafo de entidades<br/>+ community summaries<br/>+ vector store</div>
+<div style="font-size:.7rem;color:var(--muted);">Grafo de entidades y relaciones<br/>+ palabras clave bajo/alto nivel<br/>+ vector store</div>
 </div>
 </div>
 <div style="text-align:center;">
@@ -17605,7 +17605,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </div>
 <div style="background:var(--teal-light);border:1px solid var(--teal);border-radius:8px;padding:12px;font-size:.75rem;">
 <div style="font-weight:700;color:var(--teal);margin-bottom:4px;">🕸 Contexto LightRAG</div>
-<div style="color:var(--muted);">Entidades, relaciones y community summaries relevantes a la query</div>
+<div style="color:var(--muted);">Entidades y relaciones relevantes a la query</div>
 </div>
 </div>
 <div style="display:flex;justify-content:center;margin-bottom:8px;">
@@ -17879,7 +17879,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
     Los benchmarks de GraphRAG y LightRAG se publican con modelos cloud (GPT-4o, Claude 3.5 Sonnet). Esta sección te da los números reales cuando el modelo es local (Ollama) en hardware sin GPU dedicada o con GPU de consumo. Son los números que nadie publica porque nadie quiere mostrar que su sistema tarda 8 horas en indexar un PDF.
   </div>
 <h3 id="s6101">6.10.1 La barrera del contexto: num_ctx y su impacto</h3>
-<p>Ollama usa por defecto una ventana de contexto de <strong>2048 tokens</strong>. LightRAG necesita mínimo <strong>32.768 tokens</strong> para extracción de entidades confiable. La diferencia es de 16×. Aumentar <code>num_ctx</code> en Ollama tiene un coste directo en RAM y velocidad:</p>
+<p>Según su documentación (consultada el 16/12/2026), Ollama usa por defecto una ventana de contexto de <strong>4.096 tokens</strong> con menos de 24 GiB de VRAM (32.768 entre 24 y 48 GiB; 256K con 48 GiB o más). LightRAG necesita mínimo <strong>32.768 tokens</strong> para extracción de entidades confiable. En una GPU de consumo la diferencia es de 8×. Aumentar <code>num_ctx</code> en Ollama tiene un coste directo en RAM y velocidad:</p>
 <!-- WIDGET: Impacto de num_ctx -->
 <div id="w-numctx" style="margin:20px 0 32px;font-family:system-ui,sans-serif;">
 <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;">
@@ -17897,7 +17897,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border);background:var(--green-light);">
-<td style="padding:10px 12px;font-weight:700;">2.048 <span style="color:var(--muted);font-weight:400;font-size:.75rem;">(defecto)</span></td>
+<td style="padding:10px 12px;font-weight:700;">2.048 <span style="color:var(--muted);font-weight:400;font-size:.75rem;">(defecto anterior)</span></td>
 <td style="padding:10px 12px;">~0 GB</td>
 <td style="padding:10px 12px;">8-15 tok/s</td>
 <td style="padding:10px 12px;">~45 seg</td>
@@ -17905,28 +17905,28 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:10px 12px;font-weight:700;">8.192</td>
-<td style="padding:10px 12px;">+1.5 GB</td>
+<td style="padding:10px 12px;">+0,5 GB</td>
 <td style="padding:10px 12px;">6-10 tok/s</td>
 <td style="padding:10px 12px;">~70 seg</td>
 <td style="padding:10px 12px;color:#ca8a04;font-weight:700;">⚠️ Mínimo viable</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);background:var(--orange-light);">
 <td style="padding:10px 12px;font-weight:700;">16.384</td>
-<td style="padding:10px 12px;">+3.5 GB</td>
+<td style="padding:10px 12px;">+0,9 GB</td>
 <td style="padding:10px 12px;">4-7 tok/s</td>
 <td style="padding:10px 12px;">~110 seg</td>
 <td style="padding:10px 12px;color:#ca8a04;font-weight:700;">⚠️ Aceptable</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:10px 12px;font-weight:700;">32.768</td>
-<td style="padding:10px 12px;">+7 GB</td>
+<td style="padding:10px 12px;">+1,9 GB</td>
 <td style="padding:10px 12px;">2-4 tok/s</td>
 <td style="padding:10px 12px;">~180 seg</td>
 <td style="padding:10px 12px;color:#16a34a;font-weight:700;">✅ Recomendado</td>
 </tr>
 <tr>
 <td style="padding:10px 12px;font-weight:700;">65.536</td>
-<td style="padding:10px 12px;">+14 GB</td>
+<td style="padding:10px 12px;">+3,8 GB</td>
 <td style="padding:10px 12px;">&lt;2 tok/s</td>
 <td style="padding:10px 12px;">&gt;400 seg</td>
 <td style="padding:10px 12px;color:#16a34a;font-weight:700;">✅ Óptimo (requiere GPU)</td>
@@ -17934,7 +17934,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </tbody>
 </table>
 </div>
-<div style="margin-top:12px;font-size:.73rem;color:var(--muted);">*Estimaciones basadas en hardware de consumo (CPU: i7-12700, 32 GB RAM). Con GPU NVIDIA RTX 3090: velocidad ×8-15. Valores varían significativamente por modelo y hardware.</div>
+<div style="margin-top:12px;font-size:.73rem;color:var(--muted);">*Estimaciones basadas en hardware de consumo (CPU: i7-12700, 32 GB RAM). Con GPU NVIDIA RTX 3090: velocidad ×8-15. Valores varían significativamente por modelo y hardware. La columna de RAM es la caché KV calculada para Qwen2.5-7B en fp16 (28 capas × 4 cabezas KV × 128 d × 2 × 2 B ≈ 57 KB por token), sin búferes de cómputo; un modelo sin GQA necesita varias veces más.</div>
 </div>
 </div>
 <h3 id="s6102">6.10.2 Estimación de tiempo de indexación por tamaño de documento</h3>
@@ -18107,7 +18107,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
 <div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
 <div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Sensibilidad al ruido</div>
-<div style="color:#94a3b8;">Documentos irrelevantes en el corpus degradan la recuperación. HippoRAG2 cae un 11,55% al duplicar distractores.</div>
+<div style="color:#94a3b8;">Documentos irrelevantes en el corpus degradan la recuperación. HippoRAG2 baja 11,55 puntos al añadir dos documentos distractores por cada documento de evidencia (BrowseComp-Plus).</div>
 </div>
 <div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
 <div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Coste proporcional al corpus</div>
@@ -18120,7 +18120,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </div>
 </div>
 </div>
-<p>Dos arquitecturas emergentes atacan estos límites desde ángulos distintos: <strong>Wiki Memory</strong> (memoria compilada en texto estructurado) y <strong>MEMO</strong> (memoria parametrizada en los pesos de un modelo). No son mejoras de RAG — son un cambio de pregunta.</p>
+<p>Dos arquitecturas emergentes atacan estos límites desde ángulos distintos: <strong>Wiki Memory</strong> (memoria compilada en texto estructurado) y <strong>MeMo</strong> (memoria parametrizada en los pesos de un modelo). No son mejoras de RAG — son un cambio de pregunta.</p>
 <hr class="sep" style="margin:36px 0;"/>
 <div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> Wiki Memory es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h3 id="s6112">6.11.2 Wiki Memory — el corpus como enciclopedia interna<span class="version-badge">2026-08</span></h3>
 <p>La idea central es simple: en lugar de que el LLM lea documentos brutos en cada query, primero los <em>estudia</em> y construye una wiki estructurada de páginas de conocimiento. Las queries futuras se responden desde esa wiki, no desde los documentos originales.</p>
@@ -18227,12 +18227,12 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </table>
 </div>
 <hr class="sep" style="margin:36px 0;"/>
-<h3 id="s6113">6.11.3 MEMO — el corpus como modelo</h3>
-<p>MEMO (<em>Memory as a Model</em>, arXiv:2605.15156, mayo 2026) lleva la idea de la memoria compilada un paso más allá: en lugar de construir una enciclopedia de texto, <strong>entrena un modelo pequeño dedicado</strong> para que el conocimiento del corpus viva en sus pesos. Las preguntas se hacen a ese modelo como si fuera un colega que ya se leyó todo.</p>
-<!-- Arquitectura MEMO visual -->
+<h3 id="s6113">6.11.3 MeMo — el corpus como modelo</h3>
+<p>MeMo (<em>MeMo: Memory as a Model</em>, Quek et al., arXiv:2605.15156, mayo de 2026) lleva la idea de la memoria compilada un paso más allá: en lugar de construir una enciclopedia de texto, <strong>entrena un modelo pequeño dedicado</strong> para que el conocimiento del corpus viva en sus pesos. Las preguntas se hacen a ese modelo como si fuera un colega que ya se leyó todo.</p>
+<!-- Arquitectura MeMo visual -->
 <div id="w-memo-arch" style="margin:28px 0;font-family:system-ui,sans-serif;">
 <div style="background:linear-gradient(135deg,#0c4a6e,#0e7490,#0891b2);border-radius:14px;padding:24px;color:white;">
-<div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">🧠 ARQUITECTURA MEMO — DOS FASES</div>
+<div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">🧠 ARQUITECTURA MeMo — DOS FASES</div>
 <p style="font-size:.75rem;color:rgba(255,255,255,.6);margin:0 0 20px;font-style:italic;">Selecciona una fase para ver el detalle</p>
 <!-- Tab selector -->
 <div style="display:flex;gap:8px;margin-bottom:16px;">
@@ -18253,7 +18253,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </div>
 <div style="text-align:center;">
 <div style="font-size:1rem;margin-bottom:4px;">→</div>
-<div style="font-size:.65rem;color:rgba(255,255,255,.5);text-align:center;">GENERATOR<br/>(qwen2.5:14b)</div>
+<div style="font-size:.65rem;color:rgba(255,255,255,.5);text-align:center;">GENERATOR<br/>(Qwen2.5-32B)</div>
 </div>
 <div style="background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:16px;text-align:center;">
 <div style="font-size:1.4rem;margin-bottom:6px;">✨</div>
@@ -18271,34 +18271,29 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </div>
 </div>
 <div style="margin-top:14px;background:rgba(0,0,0,.2);border-radius:8px;padding:12px;font-size:.75rem;color:rgba(255,255,255,.75);">
-<strong>Coste de entrenamiento (paper oficial con H200):</strong> ~240 GPU-h para generación de reflections + ~180 GPU-h para fine-tuning del MEMORY 14B. Con hardware de consumo (RTX 4090/5090) y MEMORY 3B: estimado 4–12 horas de fine-tuning con LoRA en 4-bit.
+<strong>Coste de entrenamiento (paper oficial con H200):</strong> ~240 GPU-h para generación de reflections + ~180 GPU-h para fine-tuning del MEMORY 14B (caso BrowseComp-Plus; en NarrativeQA, ~200 y ~150). Con hardware de consumo (RTX 4090/5090) y MEMORY 3B: estimado 4–12 horas de fine-tuning con LoRA en 4-bit.
       </div>
 </div>
 <!-- Inference phase (hidden by default) -->
 <div id="memo-phase-infer" style="display:none;">
 <div style="display:grid;grid-template-columns:1fr;gap:12px;">
 <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:16px;">
-<div style="font-weight:700;font-size:.82rem;margin-bottom:12px;color:#7dd3fc;">Protocolo de 4 etapas (EXECUTIVE → MEMORY)</div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.75rem;">
+<div style="font-weight:700;font-size:.82rem;margin-bottom:12px;color:#7dd3fc;">Protocolo de 3 etapas (EXECUTIVE → MEMORY; nombres de etapa del paper, descripción resumida)</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.75rem;">
 <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
 <div style="font-size:1.1rem;margin-bottom:4px;">①</div>
 <div style="font-weight:700;color:#7dd3fc;">Grounding</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Extrae entidades y conceptos clave de la query</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Ancla la pregunta en lo que el corpus contiene</div>
 </div>
 <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
 <div style="font-size:1.1rem;margin-bottom:4px;">②</div>
-<div style="font-weight:700;color:#7dd3fc;">Decompose</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Divide la pregunta en N sub-preguntas independientes</div>
+<div style="font-weight:700;color:#7dd3fc;">Identificación de entidades</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Localiza las entidades de la pregunta</div>
 </div>
 <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
 <div style="font-size:1.1rem;margin-bottom:4px;">③</div>
-<div style="font-weight:700;color:#7dd3fc;">Retrieve</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Cada sub-pregunta → MEMORY responde desde sus pesos</div>
-</div>
-<div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
-<div style="font-size:1.1rem;margin-bottom:4px;">④</div>
-<div style="font-weight:700;color:#7dd3fc;">Synthesize</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">EXECUTIVE sintetiza respuestas intermedias en respuesta final</div>
+<div style="font-weight:700;color:#7dd3fc;">Búsqueda de respuesta y síntesis</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">El EXECUTIVE interroga al MEMORY y sintetiza la respuesta final</div>
 </div>
 </div>
 </div>
@@ -18320,7 +18315,7 @@ function memoTab(phase) {
 }
 </script>
 <h4>Los números que importan</h4>
-<p>Los benchmarks del paper son los más claros en favor de MEMO. NarrativeQA obliga al sistema a conectar información a lo largo de novelas completas — exactamente el tipo de pregunta donde la búsqueda vectorial tiene su techo:</p>
+<p>Los benchmarks del paper son los más claros en favor de MeMo. NarrativeQA obliga al sistema a conectar información a lo largo de novelas completas — exactamente el tipo de pregunta donde la búsqueda vectorial tiene su techo. Cada barra indica qué modelo hace de Executive; solo se comparan entre sí las del mismo Executive (Quek et al., 2026, tabla de NarrativeQA; exactitud en %):</p>
 <!-- Benchmark visual -->
 <div style="margin:24px 0;font-family:system-ui,sans-serif;border:1px solid var(--border);border-radius:12px;overflow:hidden;">
 <div style="background:var(--accent);color:white;padding:12px 20px;font-weight:700;font-size:.85rem;">
@@ -18328,55 +18323,67 @@ function memoTab(phase) {
   </div>
 <div style="padding:20px;background:var(--card-bg);">
 <div style="display:flex;flex-direction:column;gap:12px;">
-<!-- MEMO -->
 <div>
 <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="font-weight:700;color:var(--accent);">🧠 MEMO (Gemini-Flash 2.0)</span>
-<span style="font-weight:700;color:var(--accent);">53.58%</span>
-</div>
-<div style="background:var(--border);border-radius:4px;height:24px;overflow:hidden;">
-<div style="background:var(--accent);height:100%;width:53.58%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;">
-<span style="color:white;font-size:.72rem;font-weight:700;">53.58</span>
-</div>
-</div>
-</div>
-<!-- MEMO Qwen -->
-<div>
-<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="color:var(--text);">🧠 MEMO (Qwen2.5-32B)</span>
-<span style="font-weight:600;">38.52%</span>
+<span style="font-weight:700;color:var(--accent);">🧠 MeMo (Executive Gemini-3-Flash)</span>
+<span style="font-weight:700;color:var(--accent);">53,58</span>
 </div>
 <div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
-<div style="background:#0891b2;height:100%;width:38.52%;border-radius:4px;"></div>
+<div style="background:var(--accent);height:100%;width:53.58%;border-radius:4px;"></div>
 </div>
 </div>
-<!-- HippoRAG2 -->
 <div>
 <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="color:var(--muted);">🦛 HippoRAG2</span>
-<span style="color:var(--muted);">23.21%</span>
+<span style="color:var(--text);">📦 RAG denso NV-Embed-V2 (Gemini-3-Flash)</span>
+<span style="color:var(--text);">26,62</span>
+</div>
+<div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
+<div style="background:var(--muted);height:100%;width:26.62%;border-radius:4px;"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
+<span style="color:var(--text);">🦛 HippoRAG2 (Gemini-3-Flash)</span>
+<span style="color:var(--text);">23,21</span>
 </div>
 <div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
 <div style="background:var(--muted);height:100%;width:23.21%;border-radius:4px;"></div>
 </div>
 </div>
-<!-- RAG vectorial -->
 <div>
 <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="color:var(--muted);">📦 RAG vectorial estándar</span>
-<span style="color:var(--muted);">~18–22%</span>
+<span style="color:var(--text);">🧠 MeMo (Executive Qwen2.5-32B-I)</span>
+<span style="color:var(--text);">26,85</span>
 </div>
 <div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
-<div style="background:#94a3b8;height:100%;width:20%;border-radius:4px;"></div>
+<div style="background:#0891b2;height:100%;width:26.85%;border-radius:4px;"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
+<span style="color:var(--text);">🦛 HippoRAG2 (Qwen2.5-32B-I)</span>
+<span style="color:var(--text);">21,39</span>
+</div>
+<div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
+<div style="background:var(--muted);height:100%;width:21.39%;border-radius:4px;"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
+<span style="color:var(--text);">📦 RAG denso NV-Embed-V2 (Qwen2.5-32B-I)</span>
+<span style="color:var(--text);">20,59</span>
+</div>
+<div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
+<div style="background:var(--muted);height:100%;width:20.59%;border-radius:4px;"></div>
 </div>
 </div>
 </div>
 <div style="margin-top:16px;padding:10px 14px;background:var(--orange-light);border:1px solid var(--orange);border-radius:8px;font-size:.78rem;">
-<strong>Robustez al ruido:</strong> cuando se duplicaron los documentos distractores, HippoRAG2 cayó 11,55%. MEMO bajó menos de 2%. Para bases documentales con ruido, la diferencia es prácticamente operacional.
+<strong>Robustez al ruido</strong> (BrowseComp-Plus, MuSiQue; N = nº de documentos de evidencia): con N distractores, HippoRAG2 baja 6,22 y 5,16 puntos, y MeMo varía +0,55 y −1,77 (dentro de una desviación típica); con 2N, HippoRAG2 baja 11,55 puntos en BrowseComp-Plus (62,33 → 50,78). NarrativeQA no tiene documentos negativos y no entra en esta prueba.
     </div>
 </div>
 </div>
-<!-- Tabla ventajas / límites / riesgos MEMO -->
+<!-- Tabla ventajas / límites / riesgos MeMo -->
 <div style="margin:24px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-family:system-ui,sans-serif;font-size:.82rem;">
 <div style="background:var(--green-light);border:1px solid var(--green);border-radius:10px;padding:16px;">
 <div style="font-weight:700;color:var(--green);margin-bottom:10px;">✅ Ventajas</div>
@@ -18385,7 +18392,7 @@ function memoTab(phase) {
 <li>Robusto al ruido documental</li>
 <li>Plug-and-play con cualquier LLM como Executive</li>
 <li>Sin olvido catastrófico del LLM principal</li>
-<li>Razonamiento multi-documento real (+30% sobre GraphRAG en NarrativeQA)</li>
+<li>Razonamiento multi-documento: supera a HippoRAG2 y a un RAG denso en NarrativeQA con el mismo Executive</li>
 </ul>
 </div>
 <div style="background:var(--yellow-light);border:1px solid var(--yellow);border-radius:10px;padding:16px;">
@@ -18393,7 +18400,7 @@ function memoTab(phase) {
 <ul style="padding-left:16px;color:var(--text);line-height:1.8;">
 <li>Coste upfront elevado: horas-GPU para reflections + fine-tuning</li>
 <li>Inviable para corpus que cambian diariamente</li>
-<li>Actualización continua requiere model merging (−11% a −19% accuracy)</li>
+<li>Actualización continua requiere model merging (−11 a −19 puntos de exactitud en NarrativeQA)</li>
 <li>Capacidad finita: corpus muy densos saturan el MEMORY</li>
 </ul>
 </div>
@@ -18406,8 +18413,8 @@ function memoTab(phase) {
 </div>
 </div>
 <div class="warning" style="border-color:var(--red);background:var(--red-light);">
-<strong>🚨 El riesgo más importante de MEMO: alucinaciones internalizadas</strong><br/>
-  En RAG, una alucinación es puntual — afecta a una respuesta y desaparece. En MEMO, si el GENERATOR produce pares QA incorrectos durante la generación de reflections, esos errores se <em>internalizan en los pesos del MEMORY</em> durante el fine-tuning. El modelo aprende la información errónea como si fuera un hecho. No hay forma de detectarlo mirando los parámetros. La salvaguarda es auditar la calidad de los reflections antes del fine-tuning, y mantener siempre el corpus original como fuente de verdad verificable.
+<strong>🚨 El riesgo más importante de MeMo: alucinaciones internalizadas</strong><br/>
+  En RAG, una alucinación es puntual — afecta a una respuesta y desaparece. En MeMo, si el GENERATOR produce pares QA incorrectos durante la generación de reflections, esos errores se <em>internalizan en los pesos del MEMORY</em> durante el fine-tuning. El modelo aprende la información errónea como si fuera un hecho. No hay forma de detectarlo mirando los parámetros. La salvaguarda es auditar la calidad de los reflections antes del fine-tuning, y mantener siempre el corpus original como fuente de verdad verificable.
 </div>
 <hr class="sep" style="margin:36px 0;"/>
 <h3 id="s6114">6.11.4 Los tres paradigmas: cuándo usar cada uno<span class="version-badge">2025-11</span></h3>
@@ -18466,17 +18473,17 @@ function memUpdate() {
   if (v1 === 'diario') {
     r = "<strong style='color:#60a5fa;font-size:1rem;'>📦 RAG vectorial estándar</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>El corpus cambia con demasiada frecuencia para amortizar ningún tipo de compilación. RAG vectorial con BM25 híbrido es la elección correcta. Prioriza la calidad del chunking y el modelo de embedding.</p>";
   } else if (v3 === 'si') {
-    r = "<strong style='color:#34d399;font-size:1rem;'>📦 RAG vectorial + re-ranking</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>La trazabilidad exacta es un requisito. Solo RAG vectorial puede devolver el snippet exacto con su fuente. Wiki Memory y MEMO son incompatibles con requisitos de auditoría estrictos.</p>";
+    r = "<strong style='color:#34d399;font-size:1rem;'>📦 RAG vectorial + re-ranking</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>La trazabilidad exacta es un requisito. Solo RAG vectorial puede devolver el snippet exacto con su fuente. Wiki Memory y MeMo son incompatibles con requisitos de auditoría estrictos.</p>";
   } else if (v2 === 'puntual') {
     r = "<strong style='color:#60a5fa;font-size:1rem;'>📦 RAG vectorial estándar</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Para preguntas puntuales, el RAG vectorial con re-ranking es suficiente y más simple. La memoria compilada añade complejidad sin beneficio claro para este tipo de query.</p>";
   } else if (v2 === 'estructural' && v1 === 'estable') {
     r = "<strong style='color:#a78bfa;font-size:1rem;'>🗂 Wiki Memory</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Tu caso de uso es el ideal para Wiki Memory: corpus estable, preguntas de síntesis estructural, sin requisito de cita exacta. La wiki compila el conocimiento una vez y responde rápido en queries repetidas. Asegura auditoría periódica de las páginas generadas.</p>";
   } else if (v2 === 'multidoc' && v1 === 'estable' && v4 === 'si') {
-    r = "<strong style='color:#fbbf24;font-size:1rem;'>🧠 MEMO</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Síntesis multi-documento con corpus estable y GPU disponible: MEMO es la arquitectura con mayor techo de calidad. Empieza con un MEMORY de 1.5B–3B con LoRA en 4-bit. Los benchmarks muestran +130% sobre HippoRAG2 en NarrativeQA.</p>";
+    r = "<strong style='color:#fbbf24;font-size:1rem;'>🧠 MeMo</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Síntesis multi-documento con corpus estable y GPU disponible: MeMo es la arquitectura con mayor techo de calidad. Empieza con un MEMORY de 1.5B–3B con LoRA en 4-bit. Los benchmarks muestran +130% sobre HippoRAG2 en NarrativeQA.</p>";
   } else if (v2 === 'multidoc' && v1 === 'estable' && v4 === 'no') {
-    r = "<strong style='color:#a78bfa;font-size:1rem;'>🗂 Wiki Memory como alternativa a MEMO</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Sin GPU para fine-tuning, Wiki Memory es el mejor compromiso disponible: consolida el corpus, mejora la síntesis multi-doc, y no requiere entrenamiento. La calidad será menor que MEMO pero el coste de implementación es radicalmente inferior.</p>";
+    r = "<strong style='color:#a78bfa;font-size:1rem;'>🗂 Wiki Memory como alternativa a MeMo</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Sin GPU para fine-tuning, Wiki Memory es el mejor compromiso disponible: consolida el corpus, mejora la síntesis multi-doc, y no requiere entrenamiento. La calidad será menor que MeMo pero el coste de implementación es radicalmente inferior.</p>";
   } else if (v2 === 'multidoc' && v1 === 'mensual') {
-    r = "<strong style='color:#a78bfa;font-size:1rem;'>🗂 Wiki Memory + RAG como fallback</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Con actualizaciones mensuales, MEMO requeriría reentrenamiento frecuente. Wiki Memory con recompilación mensual es viable. Mantén RAG vectorial para las partes del corpus más dinámicas.</p>";
+    r = "<strong style='color:#a78bfa;font-size:1rem;'>🗂 Wiki Memory + RAG como fallback</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Con actualizaciones mensuales, MeMo requeriría reentrenamiento frecuente. Wiki Memory con recompilación mensual es viable. Mantén RAG vectorial para las partes del corpus más dinámicas.</p>";
   } else {
     r = "<strong style='color:#60a5fa;font-size:1rem;'>📦 RAG vectorial estándar</strong><p style='margin:8px 0 0;font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;'>Para tu combinación de requisitos, RAG vectorial con búsqueda híbrida BM25+semántica y re-ranking ofrece el mejor equilibrio entre calidad, trazabilidad y coste de mantenimiento.</p>";
   }
@@ -18531,7 +18538,7 @@ function memUpdate() {
 <td style="padding:10px 14px;font-weight:700;">6.11.2</td>
 </tr>
 <tr style="background:var(--teal-light);">
-<td style="padding:10px 14px;font-weight:700;">MEMO</td>
+<td style="padding:10px 14px;font-weight:700;">MeMo</td>
 <td style="padding:10px 14px;color:var(--muted);">Síntesis multi-doc robusta, corpus grande estable</td>
 <td style="padding:10px 14px;color:var(--red);font-weight:700;">❌ No (pesos)</td>
 <td style="padding:10px 14px;color:var(--red);">❌ No</td>
@@ -18543,9 +18550,9 @@ function memUpdate() {
 </div>
 <div class="resultado-final">
 <strong>💡 La regla de oro de la memoria en sistemas de IA (2026)</strong>
-<p style="margin:12px 0 0;line-height:1.8;">La pregunta no es "¿qué arquitectura es mejor?" sino "¿cuánto puedo pagar en trazabilidad a cambio de calidad de síntesis?". RAG vectorial es el punto de partida universal — trazabilidad perfecta, actualización inmediata, coste predecible. Wiki Memory y MEMO tienen sentido únicamente cuando el corpus es estable, la trazabilidad exacta no es un requisito hard, y la síntesis multi-documento es la tarea dominante. Cambiar de RAG a MEMO por modas tecnológicas sin cumplir esas tres condiciones es una deuda técnica disfrazada de innovación.</p>
+<p style="margin:12px 0 0;line-height:1.8;">La pregunta no es "¿qué arquitectura es mejor?" sino "¿cuánto puedo pagar en trazabilidad a cambio de calidad de síntesis?". RAG vectorial es el punto de partida universal — trazabilidad perfecta, actualización inmediata, coste predecible. Wiki Memory y MeMo tienen sentido únicamente cuando el corpus es estable, la trazabilidad exacta no es un requisito hard, y la síntesis multi-documento es la tarea dominante. Cambiar de RAG a MeMo por modas tecnológicas sin cumplir esas tres condiciones es una deuda técnica disfrazada de innovación.</p>
 </div>
-<!-- Lab caso: cuando MEMO fracasa -->
+<!-- Lab caso: cuando MeMo fracasa -->
 <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:32px 0;">
 <div style="background:var(--orange);color:white;padding:12px 20px;font-weight:700;font-size:.85rem;">
     🔬 Caso de laboratorio 6.11 — Cuando la memoria compilada falla
@@ -18582,19 +18589,19 @@ function memUpdate() {
 </div>
 </div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un equipo quiere usar MEMO para responder preguntas sobre políticas regulatorias que se actualizan mensualmente. ¿Cuál es el problema principal?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un equipo quiere usar MeMo para responder preguntas sobre políticas regulatorias que se actualizan mensualmente. ¿Cuál es el problema principal?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El modelo sí puede manejar documentos legales. El problema es otro.')">MEMO no puede procesar documentos legales técnicos</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El coste de inferencia de MEMO es en realidad fijo e independiente del tamaño del corpus — es una de sus ventajas.')">El coste de inferencia de MEMO es demasiado alto para corpus regulatorios</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',1,this,true,'Correcto. MEMO requiere reentrenar el MEMORY model cuando el corpus cambia. Con actualizaciones mensuales, eso implica un ciclo de fine-tuning cada mes. El model merging como alternativa conlleva una pérdida de accuracy del 11-19%. Para corpus dinámicos, RAG vectorial o Wiki Memory son más adecuados.')">Cada actualización mensual requiere reentrenar el MEMORY model, y el model merging conlleva una pérdida de accuracy del 11–19%</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El modelo sí puede manejar documentos legales. El problema es otro.')">MeMo no puede procesar documentos legales técnicos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El coste de inferencia de MeMo es en realidad fijo e independiente del tamaño del corpus — es una de sus ventajas.')">El coste de inferencia de MeMo es demasiado alto para corpus regulatorios</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',1,this,true,'Correcto. MeMo requiere reentrenar el MEMORY model cuando el corpus cambia. Con actualizaciones mensuales, eso implica un ciclo de fine-tuning cada mes. El model merging como alternativa conlleva una pérdida de 11–19 puntos de exactitud en NarrativeQA. Para corpus dinámicos, RAG vectorial o Wiki Memory son más adecuados.')">Cada actualización mensual requiere reentrenar el MEMORY model, y el model merging conlleva una pérdida de 11–19 puntos de exactitud</button>
 </div>
 </div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿En qué situación específica tiene más sentido adoptar MEMO en lugar de RAG vectorial?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿En qué situación específica tiene más sentido adoptar MeMo en lugar de RAG vectorial?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'MEMO no es adecuado para corpus dinámicos. Precisamente el cambio frecuente del corpus es el principal contraargumento.')">Corpus de noticias que se actualiza cada hora, donde la velocidad de respuesta es crítica</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'Si la trazabilidad exacta es un requisito (auditoría, legal), MEMO es un bloqueador: responde desde pesos, no devuelve snippets exactos.')">Sistema de compliance donde cada respuesta debe citar el artículo exacto de la regulación</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',2,this,true,'Correcto. Este es el perfil ideal de MEMO: corpus estable, preguntas de síntesis que cruzan muchos documentos, sin requisito de cita exacta. El paper muestra +130% sobre HippoRAG2 en NarrativeQA, que es exactamente este tipo de tarea.')">Análisis de un corpus de 200 informes de investigación estables, donde las preguntas requieren conectar información dispersa en múltiples informes</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'MeMo no es adecuado para corpus dinámicos. Precisamente el cambio frecuente del corpus es el principal contraargumento.')">Corpus de noticias que se actualiza cada hora, donde la velocidad de respuesta es crítica</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'Si la trazabilidad exacta es un requisito (auditoría, legal), MeMo es un bloqueador: responde desde pesos, no devuelve snippets exactos.')">Sistema de compliance donde cada respuesta debe citar el artículo exacto de la regulación</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',2,this,true,'Correcto. Este es el perfil ideal de MeMo: corpus estable, preguntas de síntesis que cruzan muchos documentos, sin requisito de cita exacta. En NarrativeQA, con el mismo Executive (Gemini-3-Flash), el paper da 53,58 frente a 23,21 de HippoRAG2, que es exactamente este tipo de tarea.')">Análisis de un corpus de 200 informes de investigación estables, donde las preguntas requieren conectar información dispersa en múltiples informes</button>
 </div>
 </div>
 </div>
@@ -18608,27 +18615,27 @@ function memUpdate() {
 </div>
 <div class="gterm" id="gt-memo">
 <div class="gterm-header">
-<span class="gterm-nombre">MEMO (Memory as a Model)</span>
+<span class="gterm-nombre">MeMo (Memory as a Model)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura de memoria parametrizada (arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY como si fuera un colega con el corpus memorizado. Ventaja: coste de inferencia fijo, robusto al ruido. Riesgo: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">Arquitectura de memoria parametrizada (Quek et al., arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY como si fuera un colega con el corpus memorizado. Ventaja: coste de inferencia fijo, robusto al ruido. Riesgo: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm" id="gt-reflections">
 <div class="gterm-header">
-<span class="gterm-nombre">Reflections (MEMO)</span>
+<span class="gterm-nombre">Reflections (MeMo)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus de documentos, utilizados para el fine-tuning supervisado del MEMORY model. El paper define cinco tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus de documentos, utilizados para el fine-tuning supervisado del MEMORY model. El paper define cinco tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm" id="gt-executive">
 <div class="gterm-header">
-<span class="gterm-nombre">Executive (MEMO)</span>
+<span class="gterm-nombre">Executive (MeMo)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, el modelo de lenguaje grande (LLM principal) que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive (de Qwen a Gemini, por ejemplo) no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, el modelo de lenguaje grande (LLM principal) que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive (de Qwen a Gemini, por ejemplo) no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
 </div>
 <h3 id="s6116">6.11.6 Tres memorias distintas, no una: procedimiento, corrección, relación</h3>
-<p>Wiki Memory y MEMO, arriba, compilan <em>conocimiento</em>: el sistema estudia documentos una vez y responde desde ahí en lugar de recuperar siempre. Hay un problema distinto, propio de agentes que ejecutan tareas repetidas en lugar de solo responder preguntas, que conviene separar con nombre propio porque se confunde con facilidad: la memoria de <strong>cómo</strong> hacer algo, la de <strong>qué salió mal</strong> la última vez, y la de <strong>cómo se relacionan</strong> las cosas encontradas — tres ejes que no se sustituyen entre sí.</p>
+<p>Wiki Memory y MeMo, arriba, compilan <em>conocimiento</em>: el sistema estudia documentos una vez y responde desde ahí en lugar de recuperar siempre. Hay un problema distinto, propio de agentes que ejecutan tareas repetidas en lugar de solo responder preguntas, que conviene separar con nombre propio porque se confunde con facilidad: la memoria de <strong>cómo</strong> hacer algo, la de <strong>qué salió mal</strong> la última vez, y la de <strong>cómo se relacionan</strong> las cosas encontradas — tres ejes que no se sustituyen entre sí.</p>
 <div class="callout-normativo">
 <strong>⚠️ Nota de atribución</strong>
     Lo que sigue describe un patrón de diseño observado en sistemas de agentes en producción (documentado para Kimi Agent Swarm de Moonshot AI, agosto 2026), no una funcionalidad que este manual pueda verificar de forma independiente en su totalidad. El "context graph" (memoria de relación, más abajo) está confirmado por fuentes externas. La convención de "Skill" descrita —una carpeta con instrucciones, scripts y referencias, cargada automáticamente al inicio de una ejecución— coincide, rasgo por rasgo, con la función Skills ya existente de Claude/Claude Code, y no se ha podido confirmar de forma independiente como una función propia de Kimi bajo ese nombre. Trátese el patrón como diseño transferible, no como afirmación verificada sobre un producto concreto.
@@ -18657,7 +18664,7 @@ function memUpdate() {
   DocLang fue anunciado en junio de 2026. Es un estándar emergente sin adopción consolidada en el momento de escribir este manual. Se incluye no como solución establecida sino como <strong>debate abierto</strong> que todo arquitecto de sistemas RAG debería conocer.
 </div>
 <h3 id="s6121">6.12.1 El problema que DocLang intenta resolver</h3>
-<p>Todas las arquitecturas cubiertas en este capítulo — vectorial, jerárquica, GraphRAG, Wiki Memory, MEMO — comparten un punto de partida silencioso: el documento original fue escrito para ser leído por humanos. El pipeline de IA lo transforma después: lo fragmenta, lo vectoriza, lo indexa, lo reescribe para la wiki, lo destila en pesos. Esta transformación es costosa, frágil y siempre implica pérdida de información.</p>
+<p>Todas las arquitecturas cubiertas en este capítulo — vectorial, jerárquica, GraphRAG, Wiki Memory, MeMo — comparten un punto de partida silencioso: el documento original fue escrito para ser leído por humanos. El pipeline de IA lo transforma después: lo fragmenta, lo vectoriza, lo indexa, lo reescribe para la wiki, lo destila en pesos. Esta transformación es costosa, frágil y siempre implica pérdida de información.</p>
 <p>DocLang invierte esa lógica. En lugar de transformar documentos humanos para que las máquinas los entiendan, propone crear documentos que nazcan ya en un formato nativo para IA — estructurado, semánticamente etiquetado, con roles de lectura y orden explícitos. Es, en la analogía de sus promotores, lo que HTML fue para la web: no un formato para mostrar a humanos, sino un estándar para que los sistemas lo interpreten consistentemente.</p>
 <!-- DocLang vs RAG pipeline visual -->
 <div style="margin:24px 0;font-family:system-ui,sans-serif;">
@@ -34281,10 +34288,10 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 <div class="gterm" id="gt-executive-glos">
 <div class="gterm-header">
-<span class="gterm-nombre">Executive (MEMO)</span>
+<span class="gterm-nombre">Executive (MeMo)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, el modelo de lenguaje grande que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, el modelo de lenguaje grande que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34455,7 +34462,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">LightRAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (community summaries), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). Supera al RAG vectorial en comprehensiveness (+35%), diversity (+37%) y empowerment (+35%) según benchmarks. Requiere ≥32B parámetros para extracción de calidad óptima; modelos de 14B producen resultados aceptables. → Ver Cap. 6, sección 6.8.</div>
+<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (palabras clave de alto nivel sobre relaciones), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). En el paper gana entre el 61 y el 84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple y empata con GraphRAG (≈50–54 %). Para extracción de calidad conviene ≥32B parámetros (orientativo); con 14B el resultado es aceptable. → Ver Cap. 6, sección 6.8.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34513,10 +34520,10 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 <div class="gterm" id="gt-memo-glos">
 <div class="gterm-header">
-<span class="gterm-nombre">MEMO (Memory as a Model)</span>
+<span class="gterm-nombre">MeMo (Memory as a Model)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura de memoria parametrizada (arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY en lenguaje natural. Ventajas: coste de inferencia fijo, robusto al ruido documental (+130% sobre HippoRAG2 en NarrativeQA). Riesgos: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">Arquitectura de memoria parametrizada (Quek et al., arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY en lenguaje natural. Ventajas: coste de inferencia fijo, robusto al ruido documental (+130% sobre HippoRAG2 en NarrativeQA). Riesgos: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm" id="gt-mla-glos">
 <div class="gterm-header">
@@ -34598,7 +34605,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">num_ctx (Ollama)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 2.048. Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (~1.5-2 GB por cada 8K tokens de KV cache adicional) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
+<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 4.096 con menos de 24 GiB de VRAM (mayor con más VRAM). Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (en un 7B con GQA, ≈0,5 GB de caché KV por cada 8K tokens; más en modelos sin GQA) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
 </div>
 <!-- O -->
 <div id="g-o" style="scroll-margin-top:80px;"></div>
@@ -34726,10 +34733,10 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 <div class="gterm" id="gt-reflections-glos">
 <div class="gterm-header">
-<span class="gterm-nombre">Reflections (MEMO)</span>
+<span class="gterm-nombre">Reflections (MeMo)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus, usados para el fine-tuning supervisado del MEMORY model. Se definen 5 tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus, usados para el fine-tuning supervisado del MEMORY model. Se definen 5 tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -35140,7 +35147,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:7px 12px;">Síntesis multi-documento robusta, corpus estable</td>
-<td style="padding:7px 12px;font-weight:700;">MEMO</td>
+<td style="padding:7px 12px;font-weight:700;">MeMo</td>
 <td style="padding:7px 12px;color:var(--red);">Alto (fine-tuning)</td>
 <td style="padding:7px 12px;color:var(--green);">Fijo</td>
 <td style="padding:7px 12px;"><a href="#s611" style="color:var(--accent);">6.11</a></td>
@@ -35532,7 +35539,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 <div class="resultado-final">
 <strong>💡 La regla más importante de este apéndice</strong>
-<p style="margin:10px 0 0;line-height:1.8;">La sofisticación de la arquitectura debe justificarse contra el caso base más simple que resuelve el problema. En IA, el caso base más simple que funciona es siempre mejor que el sistema más elegante que falla de forma opaca. Empieza con RAG vectorial + BM25 + reranker. Solo añade GraphRAG, agentes o MEMO cuando puedas medir que aportan sobre ese baseline.</p>
+<p style="margin:10px 0 0;line-height:1.8;">La sofisticación de la arquitectura debe justificarse contra el caso base más simple que resuelve el problema. En IA, el caso base más simple que funciona es siempre mejor que el sistema más elegante que falla de forma opaca. Empieza con RAG vectorial + BM25 + reranker. Solo añade GraphRAG, agentes o MeMo cuando puedas medir que aportan sobre ese baseline.</p>
 </div>
 <hr class="sep" style="margin:32px 0;"/>
 <!-- ══════════════════════════════════════════════════════════════════════════ -->

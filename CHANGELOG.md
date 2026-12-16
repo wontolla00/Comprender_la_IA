@@ -2,6 +2,17 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v224 — Cap. 6: MeMo, LightRAG y GraphRAG con las cifras de sus papers; §6.10 con el contexto actual de Ollama (16/12/2026)
+
+- **Qué es.** Aplicación de los puntos A1–A5 de `taller/Informe_revision_cap6.md`. Las cifras se contrastaron con los papers y la documentación el 16/12/2026.
+- **Caja «poda + destilación + MTP».** Estaba en el fragmento `0129` tras la cabecera del Cap. 6; pasa al final de §5.7d (volátil/modelos). «Dos meses de antigüedad» pasa a «junio de 2026» y se declara sin fuente primaria enlazada.
+- **§6.11.3 (MeMo).** Nombre y autores (Quek et al., arXiv 2605.15156). Barras de NarrativeQA con el Executive de cada una (Gemini-3-Flash: MeMo 53,58, RAG denso NV-Embed-V2 26,62, HippoRAG2 23,21; Qwen2.5-32B-I: 26,85, 20,59 y 21,39). Eliminados «38,52 %», «~18–22 %» y «+30 % sobre GraphRAG» (sin respaldo en el paper). Generador Qwen2.5-32B (el 14B es el MEMORY); protocolo de 3 etapas; GPU-h con su caso; ruido (N y 2N) y fusión de modelos en puntos. Mismo cambio en checkpoint, glosario, tablas y selector (MEMO → MeMo).
+- **§6.8 (LightRAG).** Se sustituyen «+35/+37/+35 %» por las tasas de victoria del paper (Guo et al.): 61–84 % frente a un RAG simple, ≈50–54 % frente a GraphRAG en comprehensiveness. El modo `global` usa palabras clave de alto nivel, no comunidades; `mix` se declara de la implementación. Misma corrección en glosario y en la capa LightRAG del diagrama de §6.9.1.
+- **§6.7.1 (GraphRAG).** «67 % vs 32 %» (era LightRAG vs NaiveRAG) pasa a 72–83 % de Edge et al. 2024.
+- **§6.10.1.** Contexto por defecto de Ollama: 4.096 con <24 GiB (documentación del 16/12/2026), brecha 8×; columna de RAM recalculada como caché KV de Qwen2.5-7B (≈57 KB/token); glosario `num_ctx` actualizado.
+- **Pendiente.** Puntos B6–B17 (v225) y C18–C21 del informe; la fuente de la caja de poda; la referencia de «Daly».
+- **Tests.** Verdes salvo `menciones_movidas` (1 mención de §2.4b, preexistente). `test_volatil` con 17 prefijos EDITADOS nuevos; `index.f5.sha256` regenerada.
+
 ## v223 — §4.4 con referencias; HyperRAG reunido en una sola mención (16/12/2026)
 
 - **Qué es.** §4.4: tras la comparativa de catálogos, párrafo que declara que la lista es una adaptación práctica del manual, no un estándar, y remite a las *model cards* (Mitchell et al., «Model Cards for Model Reporting», 2019, arXiv 1810.03993) y a OpenLineage (estándar abierto de linaje), ambos consultados el 16/12/2026. §5.7d y §5.7g: las tres menciones «no está implementado en HyperRAG» pasan a una sola frase en el recuadro de alcance de §5.7d, que cubre también §5.7g.

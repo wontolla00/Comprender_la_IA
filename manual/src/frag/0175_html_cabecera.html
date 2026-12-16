@@ -47,7 +47,7 @@
 <td style="padding:10px 14px;font-weight:700;">6.11.2</td>
 </tr>
 <tr style="background:var(--teal-light);">
-<td style="padding:10px 14px;font-weight:700;">MEMO</td>
+<td style="padding:10px 14px;font-weight:700;">MeMo</td>
 <td style="padding:10px 14px;color:var(--muted);">Síntesis multi-doc robusta, corpus grande estable</td>
 <td style="padding:10px 14px;color:var(--red);font-weight:700;">❌ No (pesos)</td>
 <td style="padding:10px 14px;color:var(--red);">❌ No</td>
@@ -59,9 +59,9 @@
 </div>
 <div class="resultado-final">
 <strong>💡 La regla de oro de la memoria en sistemas de IA (2026)</strong>
-<p style="margin:12px 0 0;line-height:1.8;">La pregunta no es "¿qué arquitectura es mejor?" sino "¿cuánto puedo pagar en trazabilidad a cambio de calidad de síntesis?". RAG vectorial es el punto de partida universal — trazabilidad perfecta, actualización inmediata, coste predecible. Wiki Memory y MEMO tienen sentido únicamente cuando el corpus es estable, la trazabilidad exacta no es un requisito hard, y la síntesis multi-documento es la tarea dominante. Cambiar de RAG a MEMO por modas tecnológicas sin cumplir esas tres condiciones es una deuda técnica disfrazada de innovación.</p>
+<p style="margin:12px 0 0;line-height:1.8;">La pregunta no es "¿qué arquitectura es mejor?" sino "¿cuánto puedo pagar en trazabilidad a cambio de calidad de síntesis?". RAG vectorial es el punto de partida universal — trazabilidad perfecta, actualización inmediata, coste predecible. Wiki Memory y MeMo tienen sentido únicamente cuando el corpus es estable, la trazabilidad exacta no es un requisito hard, y la síntesis multi-documento es la tarea dominante. Cambiar de RAG a MeMo por modas tecnológicas sin cumplir esas tres condiciones es una deuda técnica disfrazada de innovación.</p>
 </div>
-<!-- Lab caso: cuando MEMO fracasa -->
+<!-- Lab caso: cuando MeMo fracasa -->
 <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:32px 0;">
 <div style="background:var(--orange);color:white;padding:12px 20px;font-weight:700;font-size:.85rem;">
     🔬 Caso de laboratorio 6.11 — Cuando la memoria compilada falla
@@ -98,19 +98,19 @@
 </div>
 </div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un equipo quiere usar MEMO para responder preguntas sobre políticas regulatorias que se actualizan mensualmente. ¿Cuál es el problema principal?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un equipo quiere usar MeMo para responder preguntas sobre políticas regulatorias que se actualizan mensualmente. ¿Cuál es el problema principal?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El modelo sí puede manejar documentos legales. El problema es otro.')">MEMO no puede procesar documentos legales técnicos</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El coste de inferencia de MEMO es en realidad fijo e independiente del tamaño del corpus — es una de sus ventajas.')">El coste de inferencia de MEMO es demasiado alto para corpus regulatorios</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',1,this,true,'Correcto. MEMO requiere reentrenar el MEMORY model cuando el corpus cambia. Con actualizaciones mensuales, eso implica un ciclo de fine-tuning cada mes. El model merging como alternativa conlleva una pérdida de accuracy del 11-19%. Para corpus dinámicos, RAG vectorial o Wiki Memory son más adecuados.')">Cada actualización mensual requiere reentrenar el MEMORY model, y el model merging conlleva una pérdida de accuracy del 11–19%</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El modelo sí puede manejar documentos legales. El problema es otro.')">MeMo no puede procesar documentos legales técnicos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El coste de inferencia de MeMo es en realidad fijo e independiente del tamaño del corpus — es una de sus ventajas.')">El coste de inferencia de MeMo es demasiado alto para corpus regulatorios</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',1,this,true,'Correcto. MeMo requiere reentrenar el MEMORY model cuando el corpus cambia. Con actualizaciones mensuales, eso implica un ciclo de fine-tuning cada mes. El model merging como alternativa conlleva una pérdida de 11–19 puntos de exactitud en NarrativeQA. Para corpus dinámicos, RAG vectorial o Wiki Memory son más adecuados.')">Cada actualización mensual requiere reentrenar el MEMORY model, y el model merging conlleva una pérdida de 11–19 puntos de exactitud</button>
 </div>
 </div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿En qué situación específica tiene más sentido adoptar MEMO en lugar de RAG vectorial?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿En qué situación específica tiene más sentido adoptar MeMo en lugar de RAG vectorial?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'MEMO no es adecuado para corpus dinámicos. Precisamente el cambio frecuente del corpus es el principal contraargumento.')">Corpus de noticias que se actualiza cada hora, donde la velocidad de respuesta es crítica</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'Si la trazabilidad exacta es un requisito (auditoría, legal), MEMO es un bloqueador: responde desde pesos, no devuelve snippets exactos.')">Sistema de compliance donde cada respuesta debe citar el artículo exacto de la regulación</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',2,this,true,'Correcto. Este es el perfil ideal de MEMO: corpus estable, preguntas de síntesis que cruzan muchos documentos, sin requisito de cita exacta. El paper muestra +130% sobre HippoRAG2 en NarrativeQA, que es exactamente este tipo de tarea.')">Análisis de un corpus de 200 informes de investigación estables, donde las preguntas requieren conectar información dispersa en múltiples informes</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'MeMo no es adecuado para corpus dinámicos. Precisamente el cambio frecuente del corpus es el principal contraargumento.')">Corpus de noticias que se actualiza cada hora, donde la velocidad de respuesta es crítica</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'Si la trazabilidad exacta es un requisito (auditoría, legal), MeMo es un bloqueador: responde desde pesos, no devuelve snippets exactos.')">Sistema de compliance donde cada respuesta debe citar el artículo exacto de la regulación</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',2,this,true,'Correcto. Este es el perfil ideal de MeMo: corpus estable, preguntas de síntesis que cruzan muchos documentos, sin requisito de cita exacta. En NarrativeQA, con el mismo Executive (Gemini-3-Flash), el paper da 53,58 frente a 23,21 de HippoRAG2, que es exactamente este tipo de tarea.')">Análisis de un corpus de 200 informes de investigación estables, donde las preguntas requieren conectar información dispersa en múltiples informes</button>
 </div>
 </div>
 </div>
@@ -124,27 +124,27 @@
 </div>
 <div class="gterm" id="gt-memo">
 <div class="gterm-header">
-<span class="gterm-nombre">MEMO (Memory as a Model)</span>
+<span class="gterm-nombre">MeMo (Memory as a Model)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura de memoria parametrizada (arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY como si fuera un colega con el corpus memorizado. Ventaja: coste de inferencia fijo, robusto al ruido. Riesgo: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">Arquitectura de memoria parametrizada (Quek et al., arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY como si fuera un colega con el corpus memorizado. Ventaja: coste de inferencia fijo, robusto al ruido. Riesgo: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm" id="gt-reflections">
 <div class="gterm-header">
-<span class="gterm-nombre">Reflections (MEMO)</span>
+<span class="gterm-nombre">Reflections (MeMo)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus de documentos, utilizados para el fine-tuning supervisado del MEMORY model. El paper define cinco tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus de documentos, utilizados para el fine-tuning supervisado del MEMORY model. El paper define cinco tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm" id="gt-executive">
 <div class="gterm-header">
-<span class="gterm-nombre">Executive (MEMO)</span>
+<span class="gterm-nombre">Executive (MeMo)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, el modelo de lenguaje grande (LLM principal) que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive (de Qwen a Gemini, por ejemplo) no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, el modelo de lenguaje grande (LLM principal) que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive (de Qwen a Gemini, por ejemplo) no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
 </div>
 <h3 id="s6116">6.11.6 Tres memorias distintas, no una: procedimiento, corrección, relación</h3>
-<p>Wiki Memory y MEMO, arriba, compilan <em>conocimiento</em>: el sistema estudia documentos una vez y responde desde ahí en lugar de recuperar siempre. Hay un problema distinto, propio de agentes que ejecutan tareas repetidas en lugar de solo responder preguntas, que conviene separar con nombre propio porque se confunde con facilidad: la memoria de <strong>cómo</strong> hacer algo, la de <strong>qué salió mal</strong> la última vez, y la de <strong>cómo se relacionan</strong> las cosas encontradas — tres ejes que no se sustituyen entre sí.</p>
+<p>Wiki Memory y MeMo, arriba, compilan <em>conocimiento</em>: el sistema estudia documentos una vez y responde desde ahí en lugar de recuperar siempre. Hay un problema distinto, propio de agentes que ejecutan tareas repetidas en lugar de solo responder preguntas, que conviene separar con nombre propio porque se confunde con facilidad: la memoria de <strong>cómo</strong> hacer algo, la de <strong>qué salió mal</strong> la última vez, y la de <strong>cómo se relacionan</strong> las cosas encontradas — tres ejes que no se sustituyen entre sí.</p>
 <div class="callout-normativo">
 <strong>⚠️ Nota de atribución</strong>
     Lo que sigue describe un patrón de diseño observado en sistemas de agentes en producción (documentado para Kimi Agent Swarm de Moonshot AI, agosto 2026), no una funcionalidad que este manual pueda verificar de forma independiente en su totalidad. El "context graph" (memoria de relación, más abajo) está confirmado por fuentes externas. La convención de "Skill" descrita —una carpeta con instrucciones, scripts y referencias, cargada automáticamente al inicio de una ejecución— coincide, rasgo por rasgo, con la función Skills ya existente de Claude/Claude Code, y no se ha podido confirmar de forma independiente como una función propia de Kimi bajo ese nombre. Trátese el patrón como diseño transferible, no como afirmación verificada sobre un producto concreto.
@@ -173,7 +173,7 @@
   DocLang fue anunciado en junio de 2026. Es un estándar emergente sin adopción consolidada en el momento de escribir este manual. Se incluye no como solución establecida sino como <strong>debate abierto</strong> que todo arquitecto de sistemas RAG debería conocer.
 </div>
 <h3 id="s6121">6.12.1 El problema que DocLang intenta resolver</h3>
-<p>Todas las arquitecturas cubiertas en este capítulo — vectorial, jerárquica, GraphRAG, Wiki Memory, MEMO — comparten un punto de partida silencioso: el documento original fue escrito para ser leído por humanos. El pipeline de IA lo transforma después: lo fragmenta, lo vectoriza, lo indexa, lo reescribe para la wiki, lo destila en pesos. Esta transformación es costosa, frágil y siempre implica pérdida de información.</p>
+<p>Todas las arquitecturas cubiertas en este capítulo — vectorial, jerárquica, GraphRAG, Wiki Memory, MeMo — comparten un punto de partida silencioso: el documento original fue escrito para ser leído por humanos. El pipeline de IA lo transforma después: lo fragmenta, lo vectoriza, lo indexa, lo reescribe para la wiki, lo destila en pesos. Esta transformación es costosa, frágil y siempre implica pérdida de información.</p>
 <p>DocLang invierte esa lógica. En lugar de transformar documentos humanos para que las máquinas los entiendan, propone crear documentos que nazcan ya en un formato nativo para IA — estructurado, semánticamente etiquetado, con roles de lectura y orden explícitos. Es, en la analogía de sus promotores, lo que HTML fue para la web: no un formato para mostrar a humanos, sino un estándar para que los sistemas lo interpreten consistentemente.</p>
 <!-- DocLang vs RAG pipeline visual -->
 <div style="margin:24px 0;font-family:system-ui,sans-serif;">

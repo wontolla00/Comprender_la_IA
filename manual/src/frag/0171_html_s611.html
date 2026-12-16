@@ -23,7 +23,7 @@
 <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
 <div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
 <div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Sensibilidad al ruido</div>
-<div style="color:#94a3b8;">Documentos irrelevantes en el corpus degradan la recuperación. HippoRAG2 cae un 11,55% al duplicar distractores.</div>
+<div style="color:#94a3b8;">Documentos irrelevantes en el corpus degradan la recuperación. HippoRAG2 baja 11,55 puntos al añadir dos documentos distractores por cada documento de evidencia (BrowseComp-Plus).</div>
 </div>
 <div style="background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:8px;padding:12px;font-size:.75rem;">
 <div style="color:#fca5a5;font-weight:700;margin-bottom:6px;">⚠ Coste proporcional al corpus</div>
@@ -36,7 +36,7 @@
 </div>
 </div>
 </div>
-<p>Dos arquitecturas emergentes atacan estos límites desde ángulos distintos: <strong>Wiki Memory</strong> (memoria compilada en texto estructurado) y <strong>MEMO</strong> (memoria parametrizada en los pesos de un modelo). No son mejoras de RAG — son un cambio de pregunta.</p>
+<p>Dos arquitecturas emergentes atacan estos límites desde ángulos distintos: <strong>Wiki Memory</strong> (memoria compilada en texto estructurado) y <strong>MeMo</strong> (memoria parametrizada en los pesos de un modelo). No son mejoras de RAG — son un cambio de pregunta.</p>
 <hr class="sep" style="margin:36px 0;"/>
 <div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> Wiki Memory es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h3 id="s6112">6.11.2 Wiki Memory — el corpus como enciclopedia interna<span class="version-badge">2026-08</span></h3>
 <p>La idea central es simple: en lugar de que el LLM lea documentos brutos en cada query, primero los <em>estudia</em> y construye una wiki estructurada de páginas de conocimiento. Las queries futuras se responden desde esa wiki, no desde los documentos originales.</p>
@@ -143,12 +143,12 @@
 </table>
 </div>
 <hr class="sep" style="margin:36px 0;"/>
-<h3 id="s6113">6.11.3 MEMO — el corpus como modelo</h3>
-<p>MEMO (<em>Memory as a Model</em>, arXiv:2605.15156, mayo 2026) lleva la idea de la memoria compilada un paso más allá: en lugar de construir una enciclopedia de texto, <strong>entrena un modelo pequeño dedicado</strong> para que el conocimiento del corpus viva en sus pesos. Las preguntas se hacen a ese modelo como si fuera un colega que ya se leyó todo.</p>
-<!-- Arquitectura MEMO visual -->
+<h3 id="s6113">6.11.3 MeMo — el corpus como modelo</h3>
+<p>MeMo (<em>MeMo: Memory as a Model</em>, Quek et al., arXiv:2605.15156, mayo de 2026) lleva la idea de la memoria compilada un paso más allá: en lugar de construir una enciclopedia de texto, <strong>entrena un modelo pequeño dedicado</strong> para que el conocimiento del corpus viva en sus pesos. Las preguntas se hacen a ese modelo como si fuera un colega que ya se leyó todo.</p>
+<!-- Arquitectura MeMo visual -->
 <div id="w-memo-arch" style="margin:28px 0;font-family:system-ui,sans-serif;">
 <div style="background:linear-gradient(135deg,#0c4a6e,#0e7490,#0891b2);border-radius:14px;padding:24px;color:white;">
-<div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">🧠 ARQUITECTURA MEMO — DOS FASES</div>
+<div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">🧠 ARQUITECTURA MeMo — DOS FASES</div>
 <p style="font-size:.75rem;color:rgba(255,255,255,.6);margin:0 0 20px;font-style:italic;">Selecciona una fase para ver el detalle</p>
 <!-- Tab selector -->
 <div style="display:flex;gap:8px;margin-bottom:16px;">
@@ -169,7 +169,7 @@
 </div>
 <div style="text-align:center;">
 <div style="font-size:1rem;margin-bottom:4px;">→</div>
-<div style="font-size:.65rem;color:rgba(255,255,255,.5);text-align:center;">GENERATOR<br/>(qwen2.5:14b)</div>
+<div style="font-size:.65rem;color:rgba(255,255,255,.5);text-align:center;">GENERATOR<br/>(Qwen2.5-32B)</div>
 </div>
 <div style="background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:16px;text-align:center;">
 <div style="font-size:1.4rem;margin-bottom:6px;">✨</div>
@@ -187,34 +187,29 @@
 </div>
 </div>
 <div style="margin-top:14px;background:rgba(0,0,0,.2);border-radius:8px;padding:12px;font-size:.75rem;color:rgba(255,255,255,.75);">
-<strong>Coste de entrenamiento (paper oficial con H200):</strong> ~240 GPU-h para generación de reflections + ~180 GPU-h para fine-tuning del MEMORY 14B. Con hardware de consumo (RTX 4090/5090) y MEMORY 3B: estimado 4–12 horas de fine-tuning con LoRA en 4-bit.
+<strong>Coste de entrenamiento (paper oficial con H200):</strong> ~240 GPU-h para generación de reflections + ~180 GPU-h para fine-tuning del MEMORY 14B (caso BrowseComp-Plus; en NarrativeQA, ~200 y ~150). Con hardware de consumo (RTX 4090/5090) y MEMORY 3B: estimado 4–12 horas de fine-tuning con LoRA en 4-bit.
       </div>
 </div>
 <!-- Inference phase (hidden by default) -->
 <div id="memo-phase-infer" style="display:none;">
 <div style="display:grid;grid-template-columns:1fr;gap:12px;">
 <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:16px;">
-<div style="font-weight:700;font-size:.82rem;margin-bottom:12px;color:#7dd3fc;">Protocolo de 4 etapas (EXECUTIVE → MEMORY)</div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.75rem;">
+<div style="font-weight:700;font-size:.82rem;margin-bottom:12px;color:#7dd3fc;">Protocolo de 3 etapas (EXECUTIVE → MEMORY; nombres de etapa del paper, descripción resumida)</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:.75rem;">
 <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
 <div style="font-size:1.1rem;margin-bottom:4px;">①</div>
 <div style="font-weight:700;color:#7dd3fc;">Grounding</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Extrae entidades y conceptos clave de la query</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Ancla la pregunta en lo que el corpus contiene</div>
 </div>
 <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
 <div style="font-size:1.1rem;margin-bottom:4px;">②</div>
-<div style="font-weight:700;color:#7dd3fc;">Decompose</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Divide la pregunta en N sub-preguntas independientes</div>
+<div style="font-weight:700;color:#7dd3fc;">Identificación de entidades</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Localiza las entidades de la pregunta</div>
 </div>
 <div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
 <div style="font-size:1.1rem;margin-bottom:4px;">③</div>
-<div style="font-weight:700;color:#7dd3fc;">Retrieve</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">Cada sub-pregunta → MEMORY responde desde sus pesos</div>
-</div>
-<div style="background:rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;">
-<div style="font-size:1.1rem;margin-bottom:4px;">④</div>
-<div style="font-weight:700;color:#7dd3fc;">Synthesize</div>
-<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">EXECUTIVE sintetiza respuestas intermedias en respuesta final</div>
+<div style="font-weight:700;color:#7dd3fc;">Búsqueda de respuesta y síntesis</div>
+<div style="color:rgba(255,255,255,.6);font-size:.7rem;margin-top:4px;">El EXECUTIVE interroga al MEMORY y sintetiza la respuesta final</div>
 </div>
 </div>
 </div>

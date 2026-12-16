@@ -1,6 +1,6 @@
 
 <h4>Los números que importan</h4>
-<p>Los benchmarks del paper son los más claros en favor de MEMO. NarrativeQA obliga al sistema a conectar información a lo largo de novelas completas — exactamente el tipo de pregunta donde la búsqueda vectorial tiene su techo:</p>
+<p>Los benchmarks del paper son los más claros en favor de MeMo. NarrativeQA obliga al sistema a conectar información a lo largo de novelas completas — exactamente el tipo de pregunta donde la búsqueda vectorial tiene su techo. Cada barra indica qué modelo hace de Executive; solo se comparan entre sí las del mismo Executive (Quek et al., 2026, tabla de NarrativeQA; exactitud en %):</p>
 <!-- Benchmark visual -->
 <div style="margin:24px 0;font-family:system-ui,sans-serif;border:1px solid var(--border);border-radius:12px;overflow:hidden;">
 <div style="background:var(--accent);color:white;padding:12px 20px;font-weight:700;font-size:.85rem;">
@@ -8,55 +8,67 @@
   </div>
 <div style="padding:20px;background:var(--card-bg);">
 <div style="display:flex;flex-direction:column;gap:12px;">
-<!-- MEMO -->
 <div>
 <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="font-weight:700;color:var(--accent);">🧠 MEMO (Gemini-Flash 2.0)</span>
-<span style="font-weight:700;color:var(--accent);">53.58%</span>
-</div>
-<div style="background:var(--border);border-radius:4px;height:24px;overflow:hidden;">
-<div style="background:var(--accent);height:100%;width:53.58%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;">
-<span style="color:white;font-size:.72rem;font-weight:700;">53.58</span>
-</div>
-</div>
-</div>
-<!-- MEMO Qwen -->
-<div>
-<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="color:var(--text);">🧠 MEMO (Qwen2.5-32B)</span>
-<span style="font-weight:600;">38.52%</span>
+<span style="font-weight:700;color:var(--accent);">🧠 MeMo (Executive Gemini-3-Flash)</span>
+<span style="font-weight:700;color:var(--accent);">53,58</span>
 </div>
 <div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
-<div style="background:#0891b2;height:100%;width:38.52%;border-radius:4px;"></div>
+<div style="background:var(--accent);height:100%;width:53.58%;border-radius:4px;"></div>
 </div>
 </div>
-<!-- HippoRAG2 -->
 <div>
 <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="color:var(--muted);">🦛 HippoRAG2</span>
-<span style="color:var(--muted);">23.21%</span>
+<span style="color:var(--text);">📦 RAG denso NV-Embed-V2 (Gemini-3-Flash)</span>
+<span style="color:var(--text);">26,62</span>
+</div>
+<div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
+<div style="background:var(--muted);height:100%;width:26.62%;border-radius:4px;"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
+<span style="color:var(--text);">🦛 HippoRAG2 (Gemini-3-Flash)</span>
+<span style="color:var(--text);">23,21</span>
 </div>
 <div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
 <div style="background:var(--muted);height:100%;width:23.21%;border-radius:4px;"></div>
 </div>
 </div>
-<!-- RAG vectorial -->
 <div>
 <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
-<span style="color:var(--muted);">📦 RAG vectorial estándar</span>
-<span style="color:var(--muted);">~18–22%</span>
+<span style="color:var(--text);">🧠 MeMo (Executive Qwen2.5-32B-I)</span>
+<span style="color:var(--text);">26,85</span>
 </div>
 <div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
-<div style="background:#94a3b8;height:100%;width:20%;border-radius:4px;"></div>
+<div style="background:#0891b2;height:100%;width:26.85%;border-radius:4px;"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
+<span style="color:var(--text);">🦛 HippoRAG2 (Qwen2.5-32B-I)</span>
+<span style="color:var(--text);">21,39</span>
+</div>
+<div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
+<div style="background:var(--muted);height:100%;width:21.39%;border-radius:4px;"></div>
+</div>
+</div>
+<div>
+<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:.82rem;">
+<span style="color:var(--text);">📦 RAG denso NV-Embed-V2 (Qwen2.5-32B-I)</span>
+<span style="color:var(--text);">20,59</span>
+</div>
+<div style="background:var(--border);border-radius:4px;height:20px;overflow:hidden;">
+<div style="background:var(--muted);height:100%;width:20.59%;border-radius:4px;"></div>
 </div>
 </div>
 </div>
 <div style="margin-top:16px;padding:10px 14px;background:var(--orange-light);border:1px solid var(--orange);border-radius:8px;font-size:.78rem;">
-<strong>Robustez al ruido:</strong> cuando se duplicaron los documentos distractores, HippoRAG2 cayó 11,55%. MEMO bajó menos de 2%. Para bases documentales con ruido, la diferencia es prácticamente operacional.
+<strong>Robustez al ruido</strong> (BrowseComp-Plus, MuSiQue; N = nº de documentos de evidencia): con N distractores, HippoRAG2 baja 6,22 y 5,16 puntos, y MeMo varía +0,55 y −1,77 (dentro de una desviación típica); con 2N, HippoRAG2 baja 11,55 puntos en BrowseComp-Plus (62,33 → 50,78). NarrativeQA no tiene documentos negativos y no entra en esta prueba.
     </div>
 </div>
 </div>
-<!-- Tabla ventajas / límites / riesgos MEMO -->
+<!-- Tabla ventajas / límites / riesgos MeMo -->
 <div style="margin:24px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-family:system-ui,sans-serif;font-size:.82rem;">
 <div style="background:var(--green-light);border:1px solid var(--green);border-radius:10px;padding:16px;">
 <div style="font-weight:700;color:var(--green);margin-bottom:10px;">✅ Ventajas</div>
@@ -65,7 +77,7 @@
 <li>Robusto al ruido documental</li>
 <li>Plug-and-play con cualquier LLM como Executive</li>
 <li>Sin olvido catastrófico del LLM principal</li>
-<li>Razonamiento multi-documento real (+30% sobre GraphRAG en NarrativeQA)</li>
+<li>Razonamiento multi-documento: supera a HippoRAG2 y a un RAG denso en NarrativeQA con el mismo Executive</li>
 </ul>
 </div>
 <div style="background:var(--yellow-light);border:1px solid var(--yellow);border-radius:10px;padding:16px;">
@@ -73,7 +85,7 @@
 <ul style="padding-left:16px;color:var(--text);line-height:1.8;">
 <li>Coste upfront elevado: horas-GPU para reflections + fine-tuning</li>
 <li>Inviable para corpus que cambian diariamente</li>
-<li>Actualización continua requiere model merging (−11% a −19% accuracy)</li>
+<li>Actualización continua requiere model merging (−11 a −19 puntos de exactitud en NarrativeQA)</li>
 <li>Capacidad finita: corpus muy densos saturan el MEMORY</li>
 </ul>
 </div>
@@ -86,8 +98,8 @@
 </div>
 </div>
 <div class="warning" style="border-color:var(--red);background:var(--red-light);">
-<strong>🚨 El riesgo más importante de MEMO: alucinaciones internalizadas</strong><br/>
-  En RAG, una alucinación es puntual — afecta a una respuesta y desaparece. En MEMO, si el GENERATOR produce pares QA incorrectos durante la generación de reflections, esos errores se <em>internalizan en los pesos del MEMORY</em> durante el fine-tuning. El modelo aprende la información errónea como si fuera un hecho. No hay forma de detectarlo mirando los parámetros. La salvaguarda es auditar la calidad de los reflections antes del fine-tuning, y mantener siempre el corpus original como fuente de verdad verificable.
+<strong>🚨 El riesgo más importante de MeMo: alucinaciones internalizadas</strong><br/>
+  En RAG, una alucinación es puntual — afecta a una respuesta y desaparece. En MeMo, si el GENERATOR produce pares QA incorrectos durante la generación de reflections, esos errores se <em>internalizan en los pesos del MEMORY</em> durante el fine-tuning. El modelo aprende la información errónea como si fuera un hecho. No hay forma de detectarlo mirando los parámetros. La salvaguarda es auditar la calidad de los reflections antes del fine-tuning, y mantener siempre el corpus original como fuente de verdad verificable.
 </div>
 <hr class="sep" style="margin:36px 0;"/>
 <h3 id="s6114">6.11.4 Los tres paradigmas: cuándo usar cada uno<span class="version-badge">2025-11</span></h3>

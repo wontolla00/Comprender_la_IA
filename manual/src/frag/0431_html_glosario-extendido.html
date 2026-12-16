@@ -224,10 +224,10 @@
 </div>
 <div class="gterm" id="gt-executive-glos">
 <div class="gterm-header">
-<span class="gterm-nombre">Executive (MEMO)</span>
+<span class="gterm-nombre">Executive (MeMo)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, el modelo de lenguaje grande que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, el modelo de lenguaje grande que permanece congelado y se encarga del razonamiento: descompone la query del usuario en sub-preguntas, interroga al MEMORY en lenguaje natural, y sintetiza las respuestas intermedias en la respuesta final. Es plug-and-play: cambiar el Executive no requiere reentrenar el MEMORY. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -398,7 +398,7 @@
 <span class="gterm-nombre">LightRAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (community summaries), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). Supera al RAG vectorial en comprehensiveness (+35%), diversity (+37%) y empowerment (+35%) según benchmarks. Requiere ≥32B parámetros para extracción de calidad óptima; modelos de 14B producen resultados aceptables. → Ver Cap. 6, sección 6.8.</div>
+<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (palabras clave de alto nivel sobre relaciones), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). En el paper gana entre el 61 y el 84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple y empata con GraphRAG (≈50–54 %). Para extracción de calidad conviene ≥32B parámetros (orientativo); con 14B el resultado es aceptable. → Ver Cap. 6, sección 6.8.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -456,10 +456,10 @@
 </div>
 <div class="gterm" id="gt-memo-glos">
 <div class="gterm-header">
-<span class="gterm-nombre">MEMO (Memory as a Model)</span>
+<span class="gterm-nombre">MeMo (Memory as a Model)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura de memoria parametrizada (arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY en lenguaje natural. Ventajas: coste de inferencia fijo, robusto al ruido documental (+130% sobre HippoRAG2 en NarrativeQA). Riesgos: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">Arquitectura de memoria parametrizada (Quek et al., arXiv:2605.15156, 2026) que entrena un modelo pequeño dedicado (MEMORY, 1.5B–14B) sobre un corpus mediante fine-tuning supervisado con pares QA sintéticos ("reflections"). En inferencia, un modelo grande (EXECUTIVE) descompone las queries y consulta al MEMORY en lenguaje natural. Ventajas: coste de inferencia fijo, robusto al ruido documental (+130% sobre HippoRAG2 en NarrativeQA). Riesgos: pérdida de trazabilidad, alucinaciones internalizadas, inviable para corpus dinámicos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm" id="gt-mla-glos">
 <div class="gterm-header">
@@ -541,7 +541,7 @@
 <span class="gterm-nombre">num_ctx (Ollama)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 2.048. Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (~1.5-2 GB por cada 8K tokens de KV cache adicional) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
+<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 4.096 con menos de 24 GiB de VRAM (mayor con más VRAM). Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (en un 7B con GQA, ≈0,5 GB de caché KV por cada 8K tokens; más en modelos sin GQA) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
 </div>
 <!-- O -->
 <div id="g-o" style="scroll-margin-top:80px;"></div>
@@ -669,10 +669,10 @@
 </div>
 <div class="gterm" id="gt-reflections-glos">
 <div class="gterm-header">
-<span class="gterm-nombre">Reflections (MEMO)</span>
+<span class="gterm-nombre">Reflections (MeMo)</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">En la arquitectura MEMO, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus, usados para el fine-tuning supervisado del MEMORY model. Se definen 5 tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
+<div class="gterm-def">En la arquitectura MeMo, pares pregunta-respuesta sintéticos generados automáticamente por el GENERATOR a partir del corpus, usados para el fine-tuning supervisado del MEMORY model. Se definen 5 tipos: extracción directa de hechos, consolidación y reescritura, verificación, surfacing de entidades, y síntesis cross-document. La calidad de los reflections determina directamente la calidad del MEMORY — errores en este paso se internalizan en los pesos. → Ver sección 6.11.3.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
