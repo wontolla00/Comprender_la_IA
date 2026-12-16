@@ -1,10 +1,10 @@
 <h2 id="s55c" data-nivel="profundidad">5.5c Capas de atención híbridas: por qué los contextos largos no son gratis</h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
-  Sabes que GPT-4o tiene 128K tokens de contexto y Gemini 1.5 Pro tiene 1M. Pero dos modelos con el mismo límite nominal pueden comportarse muy diferente en latencia, coste y calidad con contextos largos. La razón está en cómo implementan la atención internamente. Esta sección te da el modelo mental para entender esas diferencias — no para implementarlas, sino para tomar mejores decisiones de selección y uso.
+  Sabes que modelos como GPT-4o (128K) o Gemini 1.5 Pro (1M), de 2024-2025, anuncian ventanas muy largas. Pero dos modelos con el mismo límite nominal pueden comportarse muy diferente en latencia, coste y calidad con contextos largos. La razón está en cómo implementan la atención internamente. Esta sección te da el modelo mental para entender esas diferencias — no para implementarlas, sino para tomar mejores decisiones de selección y uso.
 </div>
 <h3 id="s55c1">5.5c.1 El problema original: la atención estándar no escala</h3>
-<p>La atención estándar (Multi-Head Attention, MHA) calcula relaciones entre todos los pares de tokens en el contexto. Si el contexto tiene N tokens, el coste es proporcional a N². Doblas el contexto, cuadruplicas el cómputo y la memoria.</p>
+<p>La atención estándar (Multi-Head Attention, MHA) calcula relaciones entre todos los pares de tokens en el contexto. Si el contexto tiene N tokens, el coste es proporcional a N². Doblas el contexto, cuadruplicas el cómputo (y la matriz de atención, si no se usa FlashAttention); la caché KV, en cambio, crece de forma lineal.</p>
 <!-- Visual del problema de escalado -->
 <div style="margin:24px 0;font-family:system-ui,sans-serif;">
 <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
@@ -49,7 +49,7 @@
 <div style="padding:6px;background:var(--accent-light);border-radius:4px;color:var(--accent);">MLA</div>
 </div>
 </div>
-<div style="font-size:.75rem;color:var(--muted);font-style:italic;">* Valores orientativos para un modelo de 7B parámetros en hardware de consumo. Varían según arquitectura y hardware.</div>
+<div style="font-size:.75rem;color:var(--muted);font-style:italic;">* Valores orientativos para un modelo de 7B–8B parámetros en hardware de consumo. La memoria KV corresponde a un modelo de 8B con GQA (8 grupos de claves/valores, 32 capas, 128 KB por token en FP16); con MHA completo (por ejemplo, Llama 2 7B) serían 512 KB por token. Varían según arquitectura y hardware.</div>
 </div>
 </div>
 </div>
@@ -150,7 +150,7 @@
 <div>
 <div style="font-weight:700;color:var(--teal);font-size:.9rem;margin-bottom:10px;">Sliding Window Attention (SWA)</div>
 <p style="font-size:.82rem;line-height:1.8;color:var(--text);">En lugar de atender a todos los tokens anteriores, cada token solo atiende a los W tokens más recientes (la "ventana"). La información más antigua llega de forma indirecta a través de capas anteriores.</p>
-<p style="font-size:.82rem;line-height:1.8;color:var(--text);margin-top:8px;">Mistral usa capas alternas: algunas con SWA local (W≈4096) y otras con atención global completa. Esto captura tanto detalle local como contexto global.</p>
+<p style="font-size:.82rem;line-height:1.8;color:var(--text);margin-top:8px;">Mistral 7B aplica una ventana de W = 4096 tokens (Jiang et al., 2023). La información lejana no desaparece del todo: al apilar capas, la influencia se propaga hacia atrás (hasta ≈131K tokens en la última capa, según el artículo). Otros modelos, como Gemma 2, alternan capas locales y globales.</p>
 <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
 <div style="padding:8px 12px;background:var(--green-light);border-radius:6px;">
 <strong style="color:var(--green);">Ventaja:</strong> coste O(N·W) en lugar de O(N²). Contextos de 128K a coste casi lineal.
@@ -160,7 +160,7 @@
             </div>
 </div>
 <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
-<strong>Modelos que la usan:</strong> Mistral 7B, algunos modelos Phi. Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
+<strong>Modelos que la usan:</strong> Mistral 7B y Gemma 2 (este, alternada con capas globales). Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
           </div>
 </div>
 <div>

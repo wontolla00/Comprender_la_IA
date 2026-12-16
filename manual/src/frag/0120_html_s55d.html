@@ -1,7 +1,7 @@
 <h2 id="s55d" data-nivel="profundidad">5.5d RoPE y YaRN: cómo se extiende el contexto sin reentrenar</h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
-  La sección 5.5 explica que Llama 3 tiene 128K tokens de contexto y Gemini 1.5 Pro tiene 1M. Pero ¿por qué algunos modelos pueden extender su contexto sin reentrenar desde cero y otros no? La respuesta está en cómo el modelo codifica la posición de cada token. Sin entender esto, la tabla de contextos de la sección 5.5 es solo números — con esto, entiendes por qué esos números son posibles.
+  La sección 5.5 recoge ventanas como las de GPT-4o (128K), Claude 3.7 Sonnet (200K) o Gemini 1.5 Pro (1M). Pero ¿por qué algunos modelos pueden extender su contexto sin reentrenar desde cero y otros no? La respuesta está en cómo el modelo codifica la posición de cada token. Sin entender esto, las cifras de contexto de la sección 5.5 son solo números — con esto, entiendes por qué esos números son posibles.
 </div>
 <h3 id="s55d1">5.5d.1 El problema: los modelos no saben dónde está cada token</h3>
 <p>Un transformer procesa todos los tokens en paralelo — a diferencia de un humano que lee de izquierda a derecha. Esto es eficiente, pero crea un problema: sin información adicional, el modelo no sabe si "Juan golpeó a Pedro" o "Pedro golpeó a Juan". Necesita <strong>codificación posicional</strong> — una forma de decirle al modelo "este token está en la posición 1, este en la 42, este en la 8.193".</p>

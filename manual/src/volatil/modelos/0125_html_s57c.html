@@ -1,7 +1,7 @@
 <h2 id="s57c" data-vida="volatil" data-nivel="profundidad">5.7c Cuantización y destilación: cómo caben los modelos grandes en hardware pequeño <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
-  Cuando ejecutas <code>ollama pull qwen2.5:14b</code> y el modelo ocupa 9 GB en lugar de los ~28 GB que ocuparía en precisión completa, estás usando cuantización. Cuando usas DeepSeek-R1 de 1.5B que rinde como un modelo de 7B de hace dos años, estás usando el resultado de destilación. Estas técnicas son la razón por la que el stack local que usas es posible. Esta sección explica qué está pasando debajo.
+  Cuando ejecutas <code>ollama pull qwen2.5:14b</code> y el modelo ocupa 9 GB en lugar de los ~28 GB que ocuparía en precisión completa, estás usando cuantización. Cuando usas una versión pequeña destilada de DeepSeek-R1 (por ejemplo, la de 1,5B), estás usando el resultado de una destilación. Estas técnicas son la razón por la que el stack local que usas es posible. Esta sección explica qué está pasando debajo.
 </div>
 <h3 id="s57c1">5.7c.1 Cuantización — reducir la precisión para reducir el tamaño</h3>
 <p>Los pesos de un modelo se almacenan originalmente como números de 32-bit o 16-bit de punto flotante (fp32 / bf16). La cuantización los convierte a representaciones de menor precisión — típicamente 8-bit (int8) o 4-bit (int4/Q4). La analogía: en lugar de guardar "3.14159265" guardas "3.14". Pierdes algo de precisión; ganas el doble o cuádruple de espacio.</p>
@@ -106,6 +106,7 @@
 </tbody>
 </table>
 </div>
+<p style="font-size:.8rem;color:var(--muted);font-style:italic;">Los porcentajes son órdenes de magnitud orientativos de la práctica habitual, no una medición propia ni de una fuente única: dependen del modelo, la tarea y el método. Mide con tu propio conjunto de evaluación.</p>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ La regla práctica de cuantización</strong><br/>
   Para uso en producción local, <strong>Q4_K_M es el punto de equilibrio recomendado</strong>: la pérdida de calidad es imperceptible en la mayoría de tareas, y el ahorro de memoria es ~3.5× respecto a bf16. Por debajo de Q4 (Q3, Q2), la degradación se vuelve perceptible en tareas de razonamiento y matemáticas. Por encima de Q5/Q6, el ahorro adicional es marginal respecto a la pérdida de calidad casi nula.
@@ -163,14 +164,14 @@
 </thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border);">
-<td style="padding:7px 12px;font-weight:700;">DeepSeek-R1 1.5B</td>
-<td style="padding:7px 12px;color:var(--muted);">DeepSeek-R1 671B</td>
-<td style="padding:7px 12px;color:var(--green);">Rinde comparable a modelos de 7B de 2023 en razonamiento matemático</td>
+<td style="padding:7px 12px;font-weight:700;">DeepSeek-R1-Distill (1,5B–70B)</td>
+<td style="padding:7px 12px;color:var(--muted);">DeepSeek-R1 (671B)</td>
+<td style="padding:7px 12px;color:var(--green);">Variante por muestras: ajuste supervisado de 2–3 épocas de los modelos base (Qwen2.5, Llama) sobre ≈ 800.000 muestras generadas con R1 (DeepSeek-AI, 2025), no con sus distribuciones de probabilidad</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:7px 12px;font-weight:700;">Phi-3 Mini (3.8B)</td>
-<td style="padding:7px 12px;color:var(--muted);">GPT-4 + datos sintéticos</td>
-<td style="padding:7px 12px;color:var(--green);">Supera a Llama 2 13B en varios benchmarks</td>
+<td style="padding:7px 12px;color:var(--muted);">Sin teacher declarado: datos web filtrados y datos sintéticos</td>
+<td style="padding:7px 12px;color:var(--green);">3,8B parámetros y 3,3 billones de tokens de entrenamiento (Abdin et al., 2024); el artículo no describe una destilación clásica</td>
 </tr>
 <tr>
 <td style="padding:7px 12px;font-weight:700;">DistilBERT</td>
@@ -193,7 +194,7 @@
 <span class="gterm-nombre">Destilación (Knowledge Distillation)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Técnica de compresión en la que un modelo pequeño (student) aprende a imitar las distribuciones de probabilidad de un modelo grande (teacher), en lugar de aprender directamente de etiquetas. El student absorbe no solo las respuestas correctas sino la estructura del conocimiento del teacher. Permite crear modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplos: DeepSeek-R1 1.5B (teacher: R1 671B), Phi-3 Mini (teacher: GPT-4). → Ver sección 5.7c.</div>
+<div class="gterm-def">Técnica de compresión en la que un modelo pequeño (student) aprende a imitar las distribuciones de probabilidad de un modelo grande (teacher), en lugar de aprender directamente de etiquetas. El student absorbe no solo las respuestas correctas sino la estructura del conocimiento del teacher. Permite crear modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplo: las versiones pequeñas DeepSeek-R1-Distill, ajustadas con muestras generadas por R1 (variante por muestras). → Ver sección 5.7c.</div>
 </div>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 5.7d — Optimización de inferencia: FlashAttention e inferencia especulativa

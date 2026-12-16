@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v220</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v221</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v220 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v221 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -12550,7 +12550,7 @@ function score(){
 <h2 id="s52">5.2 El mecanismo de atención: por qué el contexto importa</h2>
 <p>La pieza central de la arquitectura Transformer es el <span class="gt">mecanismo de atención<span class="tt">Mecanismo que permite al modelo ponderar la importancia de cada token del contexto al generar el siguiente. "Prestar atención" a las partes relevantes del input.</span></span>. Para entenderlo sin matemáticas, usa esta imagen:</p>
 <p>Imagina que estás leyendo la frase: <em>"El banco estaba lleno de gente porque había cola"</em>. Para entender "banco" (¿financiero o asiento de parque?), tu cerebro mira al resto de la frase y pondera la importancia de cada palabra. "Gente", "cola" y "lleno" tienen mucho peso. "había" y "de" tienen poco. Eso es la atención.</p>
-<p>El modelo hace lo mismo para cada token, mirando a los demás tokens del contexto (en un modelo generativo, a los anteriores) y calculando cuánto "peso" darle a cada uno. Esto ocurre en múltiples capas paralelas llamadas "cabezas de atención", cada una especializada en detectar distintos tipos de relación: sintáctica, semántica, de referencia, temporal.</p>
+<p>El modelo hace lo mismo para cada token, mirando a los demás tokens del contexto (en un modelo generativo, a los anteriores) y calculando cuánto "peso" darle a cada uno. Esto ocurre en múltiples capas paralelas llamadas "cabezas de atención", que tienden a captar patrones distintos (algunas siguen relaciones sintácticas o de referencia, por ejemplo), aunque su reparto no es limpio ni todas son interpretables.</p>
 <div style="margin:32px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(16,185,129,.3);background:var(--card,#fff)">
 <div style="background:rgba(16,185,129,.06);padding:8px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(16,185,129,.15)">
 <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#059669;font-weight:700">🎮 SIMULADOR AVANZADO</span>
@@ -13064,7 +13064,7 @@ function score(){
 </div>
 <div class="callout" style="border-left:5px solid #f59e0b;background:#fffbeb;">
 <strong>⚠️ El error simétrico: "intent-first" como nueva ortodoxia</strong>
-    Una corriente de pensamiento reciente reacciona contra el exceso de "ontología" y "contexto" como palabras de moda proponiendo lo contrario: que lo único que de verdad necesita un agente es <em>intent</em> — bien escrito, dirigido, "hacia dónde apunta la decisión" — y que context/semántica son pasivos, secundarios. El diagnóstico de origen es correcto (intent mal formulado es la causa más común de fracaso en transformación); la conclusión no se sigue. Es el mismo error que el recuadro anterior nombra, con el signo cambiado: declarar ganadora una altitud en vez de diagnosticar cuál falta. Un intent impecable sin meaning (glosario, ontología, definiciones acordadas) es aspiración vacía — el propio argumento intent-first lo admite de pasada y luego lo olvida. Y un intent perfecto que no quepa o se pierda en la window sigue sin llegar al modelo. Las tres altitudes son co-necesarias; no hay "-first" que valga. Lo que sí es aprovechable de esa corriente: su definición operativa de un buen intent —lenguaje natural, markdown, enlaces, legible por humano y máquina— coincide, punto por punto, con la definición de <a href="#s612">DocLang (§6.12)</a> de este manual, con la ventaja de que aquí ya está resuelta la gobernanza documental asociada (§6.12.4) que esa corriente todavía no aborda.
+    Una corriente de pensamiento reciente (sin una fuente única que citar aquí) reacciona contra el exceso de "ontología" y "contexto" como palabras de moda proponiendo lo contrario: que lo único que de verdad necesita un agente es <em>intent</em> — bien escrito, dirigido, "hacia dónde apunta la decisión" — y que context/semántica son pasivos, secundarios. El diagnóstico de origen es correcto (intent mal formulado es la causa más común de fracaso en transformación); la conclusión no se sigue. Es el mismo error que el recuadro anterior nombra, con el signo cambiado: declarar ganadora una altitud en vez de diagnosticar cuál falta. Un intent impecable sin meaning (glosario, ontología, definiciones acordadas) es aspiración vacía — el propio argumento intent-first lo admite de pasada y luego lo olvida. Y un intent perfecto que no quepa o se pierda en la window sigue sin llegar al modelo. Las tres altitudes son co-necesarias; no hay "-first" que valga. Lo que sí es aprovechable de esa corriente: su definición operativa de un buen intent —lenguaje natural, markdown, enlaces, legible por humano y máquina— coincide, punto por punto, con la definición de <a href="#s612">DocLang (§6.12)</a> de este manual, con la ventaja de que aquí ya está resuelta la gobernanza documental asociada (§6.12.4) que esa corriente todavía no aborda.
   </div>
 <div class="callout">
 <strong>💡 Por qué esto importa para la arquitectura</strong>
@@ -13668,16 +13668,16 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <th style="padding:10px 12px;text-align:left;border-bottom:2px solid rgba(99,102,241,.3)" scope="col">Notas</th>
 </tr></thead>
 <tbody>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">GPT-2 / GPT-3</td><td style="padding:9px 12px;text-align:center">MHA Causal</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">2K / 4K</td><td style="padding:9px 12px">Sin cross-attention. Sin RoPE.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">GPT-2 / GPT-3</td><td style="padding:9px 12px;text-align:center">MHA Causal</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">1K / 2K</td><td style="padding:9px 12px">Sin cross-attention. Sin RoPE.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">BERT</td><td style="padding:9px 12px;text-align:center">MHA Bidireccional</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">512</td><td style="padding:9px 12px">Sin causal masking. Solo encoder.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">T5 / BART</td><td style="padding:9px 12px;text-align:center">MHA + Cross</td><td style="padding:9px 12px;text-align:center">Relativa</td><td style="padding:9px 12px;text-align:center">Densa</td><td style="padding:9px 12px;text-align:center">512–8K</td><td style="padding:9px 12px">Cross-attention decoder→encoder.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 2 7B/13B</td><td style="padding:9px 12px;text-align:center">MHA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">4K</td><td style="padding:9px 12px">MHA en modelos pequeños.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 2 70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">4K</td><td style="padding:9px 12px">Primera familia LLaMA con GQA.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 3 8B/70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">GQA en todos los tamaños.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mistral 7B</td><td style="padding:9px 12px;text-align:center">GQA + SWA</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K / 32K</td><td style="padding:9px 12px">Sliding Window + sink tokens.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">LLaMA 3 8B/70B</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K (128K desde Llama 3.1)</td><td style="padding:9px 12px">GQA en todos los tamaños.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mistral 7B</td><td style="padding:9px 12px;text-align:center">GQA + SWA</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K</td><td style="padding:9px 12px">Ventana deslizante de 4096 tokens.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Mixtral 8×7B</td><td style="padding:9px 12px;text-align:center">GQA + MoE (atención densa)</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">32K</td><td style="padding:9px 12px">MoE combinado con GQA.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Gemma 2</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">8K</td><td style="padding:9px 12px">Atención local + global alternada.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Qwen2 / Qwen2.5</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">GQA, RoPE, contexto muy largo.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">Qwen2 / Qwen2.5</td><td style="padding:9px 12px;text-align:center">GQA Causal</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">32K (128K con YaRN)</td><td style="padding:9px 12px">GQA, RoPE; el contexto largo se activa con YaRN.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;font-weight:700">DeepSeek-V2/V3</td><td style="padding:9px 12px;text-align:center">MLA + MoE</td><td style="padding:9px 12px;text-align:center">RoPE</td><td style="padding:9px 12px;text-align:center">FlashAttn</td><td style="padding:9px 12px;text-align:center">128K</td><td style="padding:9px 12px">MLA reduce la KV cache un 93,3 % (≈15×) en DeepSeek-V2 frente a DeepSeek 67B.</td></tr>
 <tr><td style="padding:9px 12px;font-weight:700">Longformer / BigBird</td><td style="padding:9px 12px;text-align:center">Local + Global</td><td style="padding:9px 12px;text-align:center">Absoluta</td><td style="padding:9px 12px;text-align:center">Sparse</td><td style="padding:9px 12px;text-align:center">4K–16K</td><td style="padding:9px 12px">Optimizados para documentos largos.</td></tr>
 </tbody></table>
@@ -13703,7 +13703,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2022</td><td style="padding:9px 12px;font-weight:600">FlashAttention (Dao et al.)</td><td style="padding:9px 12px">Ingeniería de memoria GPU: misma matemática, 2–4× más rápido. Cambio de paradigma.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">LLaMA-2 70B / GQA</td><td style="padding:9px 12px">GQA como estándar de producción. Equilibrio calidad/KV cache.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">Mistral 7B</td><td style="padding:9px 12px">SWA + GQA + sink tokens. Ventana deslizante en producción.</td></tr>
-<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">vLLM / PagedAttention</td><td style="padding:9px 12px">Gestión paginada del KV cache. Hasta 24× throughput en inferencia.</td></tr>
+<tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2023</td><td style="padding:9px 12px;font-weight:600">vLLM / PagedAttention</td><td style="padding:9px 12px">Gestión paginada del KV cache. Hasta 24× el throughput de Hugging Face Transformers (Kwon et al., 2023).</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">FlashAttention-2/3</td><td style="padding:9px 12px">Paralelismo mejorado, soporte GQA nativo, forward+backward optimizados.</td></tr>
 <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 12px;color:var(--muted)">2024</td><td style="padding:9px 12px;font-weight:600">DeepSeek-V2 / MLA</td><td style="padding:9px 12px">Multi-head Latent Attention: comprime K,V a espacio latente. Reduce la KV cache un 93,3 % (≈15×) frente a DeepSeek 67B.</td></tr>
 <tr><td style="padding:9px 12px;color:var(--muted)">2024–25</td><td style="padding:9px 12px;font-weight:600">Ring Attention / Ulysses</td><td style="padding:9px 12px">Atención distribuida en anillo entre GPUs para contextos de millones de tokens.</td></tr>
@@ -13906,7 +13906,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
     Con temperatura 0, el modelo elige, en principio, el token más probable. Pero si ese token más probable es incorrecto (porque el patrón estadístico aprendido era erróneo), el modelo tenderá a producir la misma alucinación, con alta consistencia (no perfecta: ver §4.3). Un sistema casi determinista que alucina es más peligroso que uno variable: naturaliza el error.
   </div>
 <h2 id="s55">5.5 La ventana de contexto: su límite real</h2>
-<p>La ventana de contexto es la cantidad máxima de texto que el modelo puede procesar en una sola llamada. Modelos actuales tienen ventanas de 128K tokens (GPT-4o), 200K (Claude 3.7 Sonnet) o 1M tokens (Gemini 1.5 Pro). Un token equivale aproximadamente a 0.75 palabras en inglés o 0.6 palabras en español.</p>
+<p>La ventana de contexto es la cantidad máxima de texto que el modelo puede procesar en una sola llamada. Las ventanas anunciadas van de decenas de miles a millones de tokens: por ejemplo 128K (GPT-4o), 200K (Claude 3.7 Sonnet) o 1M (Gemini 1.5 Pro), modelos de 2024-2025; consulta la ficha vigente del modelo que uses. Un token equivale aproximadamente a 0.75 palabras en inglés o 0.6 palabras en español.</p>
 <table>
 <thead><tr><th scope="col">Longitud</th><th scope="col">Equivalente aproximado</th><th scope="col">Cabe en 128K tokens</th></tr></thead>
 <tbody>
@@ -14160,10 +14160,10 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <h2 id="s55c" data-nivel="profundidad">5.5c Capas de atención híbridas: por qué los contextos largos no son gratis</h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
-  Sabes que GPT-4o tiene 128K tokens de contexto y Gemini 1.5 Pro tiene 1M. Pero dos modelos con el mismo límite nominal pueden comportarse muy diferente en latencia, coste y calidad con contextos largos. La razón está en cómo implementan la atención internamente. Esta sección te da el modelo mental para entender esas diferencias — no para implementarlas, sino para tomar mejores decisiones de selección y uso.
+  Sabes que modelos como GPT-4o (128K) o Gemini 1.5 Pro (1M), de 2024-2025, anuncian ventanas muy largas. Pero dos modelos con el mismo límite nominal pueden comportarse muy diferente en latencia, coste y calidad con contextos largos. La razón está en cómo implementan la atención internamente. Esta sección te da el modelo mental para entender esas diferencias — no para implementarlas, sino para tomar mejores decisiones de selección y uso.
 </div>
 <h3 id="s55c1">5.5c.1 El problema original: la atención estándar no escala</h3>
-<p>La atención estándar (Multi-Head Attention, MHA) calcula relaciones entre todos los pares de tokens en el contexto. Si el contexto tiene N tokens, el coste es proporcional a N². Doblas el contexto, cuadruplicas el cómputo y la memoria.</p>
+<p>La atención estándar (Multi-Head Attention, MHA) calcula relaciones entre todos los pares de tokens en el contexto. Si el contexto tiene N tokens, el coste es proporcional a N². Doblas el contexto, cuadruplicas el cómputo (y la matriz de atención, si no se usa FlashAttention); la caché KV, en cambio, crece de forma lineal.</p>
 <!-- Visual del problema de escalado -->
 <div style="margin:24px 0;font-family:system-ui,sans-serif;">
 <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
@@ -14208,7 +14208,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div style="padding:6px;background:var(--accent-light);border-radius:4px;color:var(--accent);">MLA</div>
 </div>
 </div>
-<div style="font-size:.75rem;color:var(--muted);font-style:italic;">* Valores orientativos para un modelo de 7B parámetros en hardware de consumo. Varían según arquitectura y hardware.</div>
+<div style="font-size:.75rem;color:var(--muted);font-style:italic;">* Valores orientativos para un modelo de 7B–8B parámetros en hardware de consumo. La memoria KV corresponde a un modelo de 8B con GQA (8 grupos de claves/valores, 32 capas, 128 KB por token en FP16); con MHA completo (por ejemplo, Llama 2 7B) serían 512 KB por token. Varían según arquitectura y hardware.</div>
 </div>
 </div>
 </div>
@@ -14309,7 +14309,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <div>
 <div style="font-weight:700;color:var(--teal);font-size:.9rem;margin-bottom:10px;">Sliding Window Attention (SWA)</div>
 <p style="font-size:.82rem;line-height:1.8;color:var(--text);">En lugar de atender a todos los tokens anteriores, cada token solo atiende a los W tokens más recientes (la "ventana"). La información más antigua llega de forma indirecta a través de capas anteriores.</p>
-<p style="font-size:.82rem;line-height:1.8;color:var(--text);margin-top:8px;">Mistral usa capas alternas: algunas con SWA local (W≈4096) y otras con atención global completa. Esto captura tanto detalle local como contexto global.</p>
+<p style="font-size:.82rem;line-height:1.8;color:var(--text);margin-top:8px;">Mistral 7B aplica una ventana de W = 4096 tokens (Jiang et al., 2023). La información lejana no desaparece del todo: al apilar capas, la influencia se propaga hacia atrás (hasta ≈131K tokens en la última capa, según el artículo). Otros modelos, como Gemma 2, alternan capas locales y globales.</p>
 <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
 <div style="padding:8px 12px;background:var(--green-light);border-radius:6px;">
 <strong style="color:var(--green);">Ventaja:</strong> coste O(N·W) en lugar de O(N²). Contextos de 128K a coste casi lineal.
@@ -14319,7 +14319,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
             </div>
 </div>
 <div style="margin-top:10px;font-size:.75rem;color:var(--muted);">
-<strong>Modelos que la usan:</strong> Mistral 7B, algunos modelos Phi. Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
+<strong>Modelos que la usan:</strong> Mistral 7B y Gemma 2 (este, alternada con capas globales). Útil cuando el razonamiento local (contexto cercano) domina sobre el global.
           </div>
 </div>
 <div>
@@ -14448,7 +14448,7 @@ function attnTab(tab) {
 </div>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚡ Frontera de investigación — rediseñar la atención alrededor de la caché, no comprimirla después</strong><br/>
-  MLA trata la caché KV como un coste que se comprime tras el hecho. DeepSeek-V4 (arXiv:2606.19348, 2026) desplaza el punto de partida: combina atención dispersa comprimida, atención densamente comprimida y una ventana deslizante local en un mismo esquema híbrido, diseñado desde cero para que la caché nunca llegue a crecer sin control. El resultado, en contexto de 1M tokens frente a su predecesor V3.2: <strong>~10% del tamaño de caché KV y ~27% del cómputo por token</strong>. La lectura no es "otro modelo más rápido" — es que el campo ha empezado a diseñar la arquitectura de atención en función de la caché, no la caché en función de la arquitectura. Nota de caducidad: cifras y arquitectura de un modelo concreto, alta volatilidad; el principio de fondo (rediseñar en vez de comprimir después) es el dato estable.
+  MLA trata la caché KV como un coste que se comprime tras el hecho. DeepSeek-V4 (arXiv:2606.19348, 2026) desplaza el punto de partida: combina atención dispersa comprimida, atención densamente comprimida y una ventana deslizante local en un mismo esquema híbrido, diseñado desde cero para que la caché nunca llegue a crecer sin control. El resultado, en la variante V4-Pro y en contexto de 1M tokens frente a su predecesor V3.2: <strong>~10% del tamaño de caché KV y ~27% del cómputo por token</strong>. La lectura no es "otro modelo más rápido" — es que el campo ha empezado a diseñar la arquitectura de atención en función de la caché, no la caché en función de la arquitectura. Nota de caducidad: cifras y arquitectura de un modelo concreto, alta volatilidad; el principio de fondo (rediseñar en vez de comprimir después) es el dato estable.
 </div>
 <!-- Glosario inline -->
 <div class="gterm" id="gt-gqa">
@@ -14473,7 +14473,7 @@ function attnTab(tab) {
 <h2 id="s55d" data-nivel="profundidad">5.5d RoPE y YaRN: cómo se extiende el contexto sin reentrenar</h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
-  La sección 5.5 explica que Llama 3 tiene 128K tokens de contexto y Gemini 1.5 Pro tiene 1M. Pero ¿por qué algunos modelos pueden extender su contexto sin reentrenar desde cero y otros no? La respuesta está en cómo el modelo codifica la posición de cada token. Sin entender esto, la tabla de contextos de la sección 5.5 es solo números — con esto, entiendes por qué esos números son posibles.
+  La sección 5.5 recoge ventanas como las de GPT-4o (128K), Claude 3.7 Sonnet (200K) o Gemini 1.5 Pro (1M). Pero ¿por qué algunos modelos pueden extender su contexto sin reentrenar desde cero y otros no? La respuesta está en cómo el modelo codifica la posición de cada token. Sin entender esto, las cifras de contexto de la sección 5.5 son solo números — con esto, entiendes por qué esos números son posibles.
 </div>
 <h3 id="s55d1">5.5d.1 El problema: los modelos no saben dónde está cada token</h3>
 <p>Un transformer procesa todos los tokens en paralelo — a diferencia de un humano que lee de izquierda a derecha. Esto es eficiente, pero crea un problema: sin información adicional, el modelo no sabe si "Juan golpeó a Pedro" o "Pedro golpeó a Juan". Necesita <strong>codificación posicional</strong> — una forma de decirle al modelo "este token está en la posición 1, este en la 42, este en la 8.193".</p>
@@ -14711,11 +14711,11 @@ function attnTab(tab) {
 <tr>
 <td><strong>Inicialización desde óptimo local</strong></td>
 <td>Los pesos del modelo preentrenado ya están en un punto muy bueno del "paisaje de error". El fine-tuning solo da pasos pequeños hacia un mínimo cercano, no recorre el paisaje entero.</td>
-<td>El modelo no tiene que aprender caminos enteros, solo ajustar los últimos metros. 500 ejemplos son suficientes para esos ajustes.</td>
+<td>El modelo no tiene que aprender caminos enteros, solo ajustar los últimos metros. Para ajustes de estilo y vocabulario suelen bastar del orden de cientos de ejemplos (orientativo; depende de la tarea y de la calidad de los datos).</td>
 </tr>
 <tr>
 <td><strong>Learning rate mínimo</strong></td>
-<td>Se usa una tasa de aprendizaje 10–1000× menor que en el preentrenamiento. Los cambios en los pesos son infinitesimales.</td>
+<td>Se usa una tasa de aprendizaje órdenes de magnitud menor que en el preentrenamiento (orientativo). Los cambios en los pesos son infinitesimales.</td>
 <td>Cambios pequeños en los pesos causan grandes cambios de comportamiento en el subdominio específico sin destruir el conocimiento general (<em>catastrophic forgetting</em> minimizado).</td>
 </tr>
 <tr>
@@ -14731,7 +14731,7 @@ function attnTab(tab) {
 <strong>Antes del fine-tuning</strong> — prompt: "El plazo legal para responder es ___"<br/>
     Distribución del modelo base: "aproximadamente" (18%), "de" (15%), "un" (14%), "variable" (8%), otros (45%)<br/><br/>
 <strong>Después del fine-tuning con documentos del RGPD</strong><br/>
-    Distribución ajustada: "de un mes" (62%), "de 30 días" (21%), "variable según" (9%), otros (8%)<br/><br/>
+    Distribución ajustada: "de un mes" (62%), "de 30 días" (21%), "variable según" (9%), otros (8%)<br/><em>Cifras ilustrativas, no medidas.</em><br/><br/>
     El modelo <strong>no ha aprendido nueva gramática</strong>. Ha aprendido que en el contexto del RGPD, ese hueco tiene una distribución muy diferente a la del lenguaje general.
   </div>
 <p>El impacto es <strong>local y contextual</strong>: el modelo ajusta las probabilidades para secuencias similares a las de tu dataset de entrenamiento, pero sin alterar los patrones lingüísticos generales. Por eso puede especializarse sin "olvidar" el lenguaje.</p>
@@ -14805,7 +14805,7 @@ function attnTab(tab) {
 <tr>
 <td>Tono, estilo o formato específico y consistente</td>
 <td>✅ Sí</td>
-<td>El fine-tuning es la única forma fiable de fijar el comportamiento lingüístico</td>
+<td>El fine-tuning fija el comportamiento en los pesos; un prompt de sistema o ejemplos en contexto también ayudan, pero hay que repetirlos en cada llamada y pueden desviarse</td>
 </tr>
 <tr>
 <td>Corpus estático de dominio muy específico (jerga, terminología)</td>
@@ -14971,14 +14971,14 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 # el conocimiento del fine-tuning aplicado.</pre>
 <div class="warning">
 <strong>⚠️ Dos limitaciones de este código que importan en producción</strong>
-<strong>1. DataCollatorForLanguageModeling no enmascara la instrucción.</strong> El código de entrenamiento calcula la pérdida sobre el texto completo (instrucción + respuesta), lo que hace que el modelo también aprenda a reproducir las instrucciones. En producción, usa <code>DataCollatorForCompletionOnlyLM</code> de la librería <code>trl</code>, que enmascara la parte de instrucción y solo aprende de la respuesta. Esto mejora la calidad del fine-tuning y reduce la cantidad de ejemplos necesarios.<br/><br/>
+<strong>1. DataCollatorForLanguageModeling no enmascara la instrucción.</strong> El código de entrenamiento calcula la pérdida sobre el texto completo (instrucción + respuesta), lo que hace que el modelo también aprenda a reproducir las instrucciones. En producción, entrena solo sobre la respuesta: en la librería <code>trl</code> se configura con <code>SFTConfig(completion_only_loss=True)</code> (conjuntos prompt-completion) o <code>assistant_only_loss=True</code> (conversacionales), según su documentación de <code>SFTTrainer</code> consultada el 16/12/2026. Versiones anteriores usaban <code>DataCollatorForCompletionOnlyLM</code>, que esa página ya no menciona. Así el modelo no aprende a reproducir las instrucciones.<br/><br/>
 <strong>2. La alternativa recomendada en 2025 es SFTTrainer.</strong> La librería <code>trl</code> (Transformer Reinforcement Learning) ofrece <code>SFTTrainer</code>, que gestiona automáticamente el chat template, el enmascaramiento de instrucciones y el packing de secuencias cortas. Es equivalente conceptualmente a lo que muestra este código, pero más robusto y con menos código propenso a error: <code>from trl import SFTTrainer</code>. Si vas a implementar fine-tuning en producción, usa SFTTrainer; si estás aprendiendo el mecanismo, este código es suficiente para entender las piezas.
   </div>
 <div class="callout">
 <strong>📊 Qué esperar de este ejercicio</strong>
-    Con entre 50 y 200 ejemplos bien seleccionados y 3 sesiones de entrenamiento con LoRA, el modelo base responderá el doble de veces utilizando la terminología y el estilo propios de tu dominio (en comparación con el modelo sin ajustar).
+    Con entre 50 y 200 ejemplos bien seleccionados y unas pocas épocas de entrenamiento con LoRA, lo esperable es que el modelo adopte mejor la terminología y el estilo de tu dominio que el modelo sin ajustar. Es una expectativa orientativa, no una medición: compruébalo con tu propio conjunto de evaluación.
 
-Con más de 500 ejemplos, la mejora es muy notable (mayor precisión, fluidez y coherencia).
+Con más ejemplos (varios cientos), cabe esperar una mejora mayor, pero depende de la calidad de los datos.
 
 Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos recursos que el modelo original. En producción, puedes fusionar el adaptador LoRA con los pesos del modelo base usando el método <code>merge_and_unload()</code>, sin añadir ninguna sobrecarga adicional. 
   </div>
@@ -15133,7 +15133,7 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 <h2 id="s57c" data-vida="volatil" data-nivel="profundidad">5.7c Cuantización y destilación: cómo caben los modelos grandes en hardware pequeño <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
-  Cuando ejecutas <code>ollama pull qwen2.5:14b</code> y el modelo ocupa 9 GB en lugar de los ~28 GB que ocuparía en precisión completa, estás usando cuantización. Cuando usas DeepSeek-R1 de 1.5B que rinde como un modelo de 7B de hace dos años, estás usando el resultado de destilación. Estas técnicas son la razón por la que el stack local que usas es posible. Esta sección explica qué está pasando debajo.
+  Cuando ejecutas <code>ollama pull qwen2.5:14b</code> y el modelo ocupa 9 GB en lugar de los ~28 GB que ocuparía en precisión completa, estás usando cuantización. Cuando usas una versión pequeña destilada de DeepSeek-R1 (por ejemplo, la de 1,5B), estás usando el resultado de una destilación. Estas técnicas son la razón por la que el stack local que usas es posible. Esta sección explica qué está pasando debajo.
 </div>
 <h3 id="s57c1">5.7c.1 Cuantización — reducir la precisión para reducir el tamaño</h3>
 <p>Los pesos de un modelo se almacenan originalmente como números de 32-bit o 16-bit de punto flotante (fp32 / bf16). La cuantización los convierte a representaciones de menor precisión — típicamente 8-bit (int8) o 4-bit (int4/Q4). La analogía: en lugar de guardar "3.14159265" guardas "3.14". Pierdes algo de precisión; ganas el doble o cuádruple de espacio.</p>
@@ -15238,6 +15238,7 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 </tbody>
 </table>
 </div>
+<p style="font-size:.8rem;color:var(--muted);font-style:italic;">Los porcentajes son órdenes de magnitud orientativos de la práctica habitual, no una medición propia ni de una fuente única: dependen del modelo, la tarea y el método. Mide con tu propio conjunto de evaluación.</p>
 <div class="callout" style="border-color:var(--orange);background:var(--orange-light);">
 <strong>⚠ La regla práctica de cuantización</strong><br/>
   Para uso en producción local, <strong>Q4_K_M es el punto de equilibrio recomendado</strong>: la pérdida de calidad es imperceptible en la mayoría de tareas, y el ahorro de memoria es ~3.5× respecto a bf16. Por debajo de Q4 (Q3, Q2), la degradación se vuelve perceptible en tareas de razonamiento y matemáticas. Por encima de Q5/Q6, el ahorro adicional es marginal respecto a la pérdida de calidad casi nula.
@@ -15295,14 +15296,14 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 </thead>
 <tbody>
 <tr style="border-bottom:1px solid var(--border);">
-<td style="padding:7px 12px;font-weight:700;">DeepSeek-R1 1.5B</td>
-<td style="padding:7px 12px;color:var(--muted);">DeepSeek-R1 671B</td>
-<td style="padding:7px 12px;color:var(--green);">Rinde comparable a modelos de 7B de 2023 en razonamiento matemático</td>
+<td style="padding:7px 12px;font-weight:700;">DeepSeek-R1-Distill (1,5B–70B)</td>
+<td style="padding:7px 12px;color:var(--muted);">DeepSeek-R1 (671B)</td>
+<td style="padding:7px 12px;color:var(--green);">Variante por muestras: ajuste supervisado de 2–3 épocas de los modelos base (Qwen2.5, Llama) sobre ≈ 800.000 muestras generadas con R1 (DeepSeek-AI, 2025), no con sus distribuciones de probabilidad</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:7px 12px;font-weight:700;">Phi-3 Mini (3.8B)</td>
-<td style="padding:7px 12px;color:var(--muted);">GPT-4 + datos sintéticos</td>
-<td style="padding:7px 12px;color:var(--green);">Supera a Llama 2 13B en varios benchmarks</td>
+<td style="padding:7px 12px;color:var(--muted);">Sin teacher declarado: datos web filtrados y datos sintéticos</td>
+<td style="padding:7px 12px;color:var(--green);">3,8B parámetros y 3,3 billones de tokens de entrenamiento (Abdin et al., 2024); el artículo no describe una destilación clásica</td>
 </tr>
 <tr>
 <td style="padding:7px 12px;font-weight:700;">DistilBERT</td>
@@ -15325,7 +15326,7 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 <span class="gterm-nombre">Destilación (Knowledge Distillation)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Técnica de compresión en la que un modelo pequeño (student) aprende a imitar las distribuciones de probabilidad de un modelo grande (teacher), en lugar de aprender directamente de etiquetas. El student absorbe no solo las respuestas correctas sino la estructura del conocimiento del teacher. Permite crear modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplos: DeepSeek-R1 1.5B (teacher: R1 671B), Phi-3 Mini (teacher: GPT-4). → Ver sección 5.7c.</div>
+<div class="gterm-def">Técnica de compresión en la que un modelo pequeño (student) aprende a imitar las distribuciones de probabilidad de un modelo grande (teacher), en lugar de aprender directamente de etiquetas. El student absorbe no solo las respuestas correctas sino la estructura del conocimiento del teacher. Permite crear modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplo: las versiones pequeñas DeepSeek-R1-Distill, ajustadas con muestras generadas por R1 (variante por muestras). → Ver sección 5.7c.</div>
 </div>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 5.7d — Optimización de inferencia: FlashAttention e inferencia especulativa
@@ -15344,7 +15345,7 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 <div class="callout concept">
 <strong>Por qué esta distinción organiza el resto de la sección</strong>
 <p>FlashAttention (abajo) ataca principalmente el coste de prefill/entrenamiento — reduce el material que hay que mover para calcular atención sobre todo el prompt a la vez. La inferencia especulativa (abajo) ataca decode — convierte varios pasos secuenciales, cada uno limitado por ancho de banda, en una sola verificación paralela. Son complementarias precisamente porque atacan fases distintas, no porque una sea "mejor" que la otra.</p>
-<p>El mismo diagnóstico explica por qué la caché KV (§5.5c) se volvió la restricción alrededor de la cual se rediseña la arquitectura del modelo, no solo el servidor: en contextos largos, decode pasa más tiempo cargando caché KV que cargando pesos. DeepSeek-V4 (abril 2026) rediseñó la atención en torno a esto — combina Compressed Sparse Attention (compresión 4× vía pooling con compuerta softmax + atención dispersa) con Heavily Compressed Attention (consolida 128 tokens en una sola entrada + atención densa sobre esa versión comprimida). Cifras citadas textualmente del abstract del paper primario: <strong>27% de los FLOPs de inferencia por token</strong> y <strong>10% del tamaño de caché KV</strong> frente a DeepSeek-V3.2, a 1M de tokens de contexto — verificado contra <a href="https://arxiv.org/abs/2606.19348" target="_blank" rel="noopener">arXiv 2606.19348</a>, no solo citado de una fuente secundaria.</p>
+<p>El mismo diagnóstico explica por qué la caché KV (§5.5c) se volvió la restricción alrededor de la cual se rediseña la arquitectura del modelo, no solo el servidor: en contextos largos, decode pasa más tiempo cargando caché KV que cargando pesos. DeepSeek-V4 (abril 2026) rediseñó la atención en torno a esto — combina Compressed Sparse Attention (compresión 4× vía pooling con compuerta softmax + atención dispersa) con Heavily Compressed Attention (consolida 128 tokens en una sola entrada + atención densa sobre esa versión comprimida). Cifras citadas textualmente del abstract del paper primario: <strong>27% de los FLOPs de inferencia por token</strong> y <strong>10% del tamaño de caché KV</strong> (variante V4-Pro) frente a DeepSeek-V3.2, a 1M de tokens de contexto — verificado contra <a href="https://arxiv.org/abs/2606.19348" target="_blank" rel="noopener">arXiv 2606.19348</a>, no solo citado de una fuente secundaria.</p>
 </div>
 <p style="font-size:.85rem;color:var(--muted);font-style:italic;">Diagnóstico práctico: cuando alguien dice "mi modelo va lento", la primera pregunta es cuál de las dos — lento para arrancar (prefill, optimiza TTFT) o lento para fluir (decode, optimiza ITL) — porque la solución no es la misma: más cómputo ayuda a la primera y casi nunca a la segunda.</p>
 <h3>El techo cuantitativo: intensidad aritmética y el punto de equilibrio</h3>
@@ -15921,10 +15922,11 @@ syncInputs();
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;font-weight:700;">LPU</td><td style="padding:8px 12px;">Pesos enteramente en SRAM on-chip: cero cache misses, ejecución determinista programada por el compilador (Groq)</td><td style="padding:8px 12px;">Latencia de decode extraordinaria; memoria por chip tan limitada que un modelo grande exige cientos de chips enlazados</td><td style="padding:8px 12px;">Inferencia interactiva donde la latencia por token es el KPI</td></tr>
 </tbody>
 </table>
-<p>Leída de arriba abajo, la tabla es la historia de una sola variable: <strong>la distancia entre los pesos y las unidades de cálculo</strong>. La CPU los tiene en DRAM, a un viaje largo; la GPU los acerca con HBM; la TPU hace que los datos fluyan sin volver a memoria; la NPU y la LPU los meten directamente en el chip. Cada paso reduce el tiempo de espera — el factor que §5.7d identificó como el límite real del decode — y cada paso restringe qué más puede hacer el chip. No hay un "mejor" absoluto: hay un punto correcto en esa curva para cada carga de trabajo, y por eso los despliegues serios mezclan (CPU para orquestar, GPU para prefill masivo, LPU o NPU donde la latencia o el vatio mandan).</p>
+<p>Leída de arriba abajo, la tabla es la historia de una sola variable: <strong>la distancia entre los pesos y las unidades de cálculo</strong>. La CPU los tiene en DRAM, a un viaje largo; la GPU los acerca con HBM; la TPU hace que los datos fluyan sin volver a memoria; la LPU los mete directamente en el chip. Cada paso reduce el tiempo de espera — el factor que §5.7d identificó como el límite real del decode — y cada paso restringe qué más puede hacer el chip. No hay un "mejor" absoluto: hay un punto correcto en esa curva para cada carga de trabajo, y por eso los despliegues serios mezclan (CPU para orquestar, GPU para prefill masivo, LPU o NPU donde la latencia o el vatio mandan).</p>
+<div class="nota" id="s57e-groq-2026-12"><strong>🔎 Matiz (2026-12) · Groq tras el acuerdo con Nvidia</strong> En diciembre de 2025, Groq y Nvidia anunciaron un acuerdo de licencia no exclusiva de la tecnología de inferencia de Groq; su fundador, Jonathan Ross, su presidente y otros miembros del equipo se incorporan a Nvidia, y Groq sigue como empresa independiente con GroqCloud en marcha (<a href="https://techblog.comsoc.org/2025/12/26/groq-and-nvidia-in-non-exclusive-ai-inference-technology-licensing-agreement-top-groq-execs-joining-nvidia/" target="_blank" rel="noopener">IEEE ComSoc, 26/12/2025</a>). El comunicado no da precio; la prensa lo cifró en unos 20.000 millones de dólares, cifra no confirmada por las partes en lo que he leído. Para elegir hardware, el mensaje de la tabla no cambia, pero la hoja de ruta de la LPU como producto independiente es ahora una incógnita.</div>
 <div class="callout">
 <strong>💡 La frontera siguiente: KV cache disaggregado</strong>
-  La misma lógica de especialización se está aplicando ya no al chip sino a la <em>topología</em> del servicio: separar físicamente el prefill (limitado por cómputo) del decode (limitado por memoria) en pools de hardware distintos, con el KV cache (§5.5c) transferido o compartido entre ambos. Los primeros despliegues documentados reportan hasta 14× de mejora en time-to-first-token para contextos largos con cache reutilizable. Es la conclusión natural de este capítulo: si las dos fases tienen física distinta, servirlas desde el mismo hardware era la anomalía.</div>
+  La misma lógica de especialización se está aplicando ya no al chip sino a la <em>topología</em> del servicio: separar físicamente el prefill (limitado por cómputo) del decode (limitado por memoria) en pools de hardware distintos, con el KV cache (§5.5c) transferido o compartido entre ambos. Se han reportado mejoras de time-to-first-token en contextos largos con caché reutilizable, pero la magnitud depende del sistema y no hay una cifra general. Es la conclusión natural de este capítulo: si las dos fases tienen física distinta, servirlas desde el mismo hardware era la anomalía.</div>
 <h2 id="s57f" data-nivel="fundamento">5.7f Leyes de escalado: cuántos datos necesita tu modelo</h2>
 <p>Las secciones anteriores explican cómo se ejecuta un modelo ya entrenado. Falta una pregunta anterior, que determina el tamaño y el volumen de datos con el que ese modelo se entrenó en primer lugar — y que rige, con la misma lógica, cuántos ejemplos necesitas para un fine-tuning (§1.6b, §1.8) o un RAFT (§1.8) razonables.</p>
 <p>Kaplan et al. (OpenAI, 2020) midieron que la pérdida de un modelo de lenguaje escala como ley de potencia con tres variables independientes: parámetros, tokens de entrenamiento y cómputo. La lectura que se popularizó de ese resultado —invertir el presupuesto sobre todo en más parámetros— resultó incompleta: optimizaba la pérdida a un presupuesto de cómputo fijo, pero calibraba mal el reparto óptimo entre tamaño y datos.</p>
@@ -15934,12 +15936,12 @@ syncInputs();
 <strong>💡 El caso que fijó la regla: Gopher (280B) contra Chinchilla (70B)</strong>
     Gopher, con 280.000 millones de parámetros, se entrenó con ~300.000 millones de tokens — muy por debajo de la proporción óptima. Chinchilla, con el mismo presupuesto de cómputo pero solo 70.000 millones de parámetros, se entrenó con ~1,4 billones de tokens — cuatro veces más datos, cuatro veces menos parámetros. Chinchilla superó a Gopher en la mayoría de evaluaciones, y además resultó más barato de servir en inferencia por ser más pequeño. Un modelo "peor dotado" en parámetros pero bien alimentado de datos venció a uno mayor y peor alimentado, al mismo coste de entrenamiento.
   </div>
-<p>La consecuencia práctica no es una cifra que debas reproducir tú mismo —salvo que entrenes un modelo desde cero, lo cual queda fuera del alcance de este manual (Cap. 17-18 tratan los roles y la transición, no el pretraining)—, sino un criterio de lectura: cuando dos modelos de tamaños distintos compiten y uno "sorprende" por rendir mejor con menos parámetros, la primera pregunta no es sobre la arquitectura, es sobre cuántos tokens vio cada uno durante el entrenamiento. La proporción ~20:1 es también la referencia rápida para juzgar si un anuncio de "modelo pequeño y potente" es un logro de datos y curación, o una cifra de marketing sin ese trabajo detrás.</p>
+<p>La consecuencia práctica no es una cifra que debas reproducir tú mismo —salvo que entrenes un modelo desde cero, lo cual queda fuera del alcance de este manual (Cap. 17-18 tratan los roles y la transición, no el pretraining)—, sino un criterio de lectura: cuando dos modelos de tamaños distintos compiten y uno "sorprende" por rendir mejor con menos parámetros, la primera pregunta no es sobre la arquitectura, es sobre cuántos tokens vio cada uno durante el entrenamiento. La proporción ~20:1 es la referencia de cómputo óptimo de entrenamiento, no un listón de calidad: muchos modelos recientes se entrenan con muchos más tokens por parámetro a propósito, para abaratar la inferencia (Llama 3 8B, más de 15 billones de tokens según su ficha: unos 1.900 por parámetro). Úsala para preguntarte cuántos datos vio un modelo pequeño, no para dar por bueno o malo un anuncio.</p>
 <h3 id="s57f2">5.7f.2 Por qué esto te importa aunque no entrenes modelos</h3>
 <p>La misma lógica de proporción se traslada, a otra escala, a las decisiones que sí tomas en este manual:</p>
 <ul>
-<li><strong>Fine-tuning (§1.6b, §5.7).</strong> Un modelo pequeño ajustado con pocos cientos de ejemplos de baja calidad reproduce el mismo error de Gopher en miniatura: parámetros suficientes, datos insuficientes para que el ajuste generalice. El síntoma es el mismo — memoriza los ejemplos de entrenamiento sin aprender el patrón subyacente.</li>
-<li><strong>RAFT (§1.8).</strong> La pregunta "¿cuántos documentos necesito para que el RAFT valga la pena frente a RAG puro?" es una versión práctica de la misma proporción: pocos documentos con mucho ajuste sobreajusta; muchos documentos con poco ajuste no mueve la aguja.</li>
+<li><strong>Fine-tuning (§1.6b, §5.7).</strong> Un modelo pequeño ajustado con pocos cientos de ejemplos de baja calidad se parece, por analogía del autor, al error de Gopher en miniatura: parámetros suficientes, datos insuficientes para que el ajuste generalice. El síntoma es el mismo — memoriza los ejemplos de entrenamiento sin aprender el patrón subyacente.</li>
+<li><strong>RAFT (§1.8).</strong> La pregunta "¿cuántos documentos necesito para que el RAFT valga la pena frente a RAG puro?" es, por analogía del autor (no un resultado de las leyes de escalado), una versión de la misma proporción: pocos documentos con mucho ajuste sobreajusta; muchos documentos con poco ajuste no mueve la aguja.</li>
 <li><strong>Evaluación de modelos de terceros.</strong> Cuando un proveedor anuncia un modelo más pequeño con benchmarks superiores a uno mayor de la competencia, las leyes de escalado dan el marco correcto para preguntar por la composición y el volumen de su corpus de entrenamiento antes de aceptar la comparación al pie de la letra.</li>
 </ul>
 <p style="font-size:.85rem;color:var(--muted);">Referencias: Kaplan, J. et al., "Scaling Laws for Neural Language Models" (OpenAI, 2020). Hoffmann, J. et al., "Training Compute-Optimal Large Language Models" (DeepMind, 2022) — el paper que introdujo "Chinchilla" y la proporción ~20 tokens/parámetro como referencia de la industria desde entonces.</p>
@@ -34226,7 +34228,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Destilación (Knowledge Distillation)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Técnica donde un modelo pequeño (student) aprende imitando las distribuciones de probabilidad de un modelo grande (teacher). Produce modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplos: DeepSeek-R1 1.5B, Phi-3 Mini. → Ver sección <a href="#s57c">5.7c</a>.</div>
+<div class="gterm-def">Técnica donde un modelo pequeño (student) aprende imitando las distribuciones de probabilidad de un modelo grande (teacher). Produce modelos pequeños que superan en calidad a modelos de su mismo tamaño entrenados sin destilación. Ejemplo: las versiones pequeñas DeepSeek-R1-Distill, ajustadas con muestras generadas por R1. → Ver sección <a href="#s57c">5.7c</a>.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
