@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v221</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v222</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v221 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v222 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -11867,7 +11867,7 @@ renderLevels(); renderPool(); showDetail(levels[0]);
 <p><em>Referencia cruzada: §2.5.4 (cuándo declarar), §4.7 (procedencia del contenido), §10.9.6 (el mismo patrón aplicado a la memoria recuperada), §13.6 (niveles de evidencia y no compensación), §16 (AI Act, Arts. 12 y 15).</em></p>
 </div>
 <h3 id="s47-claude">Un caso con fecha: cómo marca Anthropic lo que genera Claude <span class="version-badge caducidad-alta">2026-12 · caduca rápido</span></h3>
-<p>El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse (ver <a href="#cap16">Cap. 16</a>)— es también la fecha que Anthropic eligió para delimitar el alcance de su marcado legible por máquina en Claude: los modelos lanzados a partir de esa fecha lo soportan desde el lanzamiento. Estado verificado el 11/12/2026 en la página de soporte de Anthropic «How Claude marks AI-generated content» (la página no indica fecha de publicación, solo «actualizado esta semana»): <strong>los modelos anteriores al corte ya se han adaptado</strong> (la lista actual incluye Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5, además de versiones anteriores), sin fechas publicadas para esa adaptación; en algunos de ellos la marca de texto puede no aparecer si se fijan <code>temperature</code>, <code>top_p</code> o <code>top_k</code> a valores no predeterminados. El marcado se aplica en todo el mundo. <strong>La detección no es una API pública</strong>: está en vista previa privada para organizaciones elegibles (reguladores, fuerzas de seguridad, medios, verificadores, investigadores, educación y sociedad civil de la UE) y empresas seleccionadas, y existe además una herramienta gratuita para comprobar las credenciales de contenido de archivos.</p>
+<p>El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse a los sistemas nuevos; a los ya comercializados se les dio hasta el 2 de diciembre de 2026 (ver <a href="#s45-calendario">el calendario</a> y el <a href="#cap16">Cap. 16</a>)— es también la fecha que Anthropic eligió para delimitar el alcance de su marcado legible por máquina en Claude: los modelos lanzados a partir de esa fecha lo soportan desde el lanzamiento. Estado verificado el 11/12/2026 en la página de soporte de Anthropic «How Claude marks AI-generated content» (la página no indica fecha de publicación, solo «actualizado esta semana»): <strong>los modelos anteriores al corte ya se han adaptado</strong> (la lista actual incluye Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5, además de versiones anteriores), sin fechas publicadas para esa adaptación; en algunos de ellos la marca de texto puede no aparecer si se fijan <code>temperature</code>, <code>top_p</code> o <code>top_k</code> a valores no predeterminados. El marcado se aplica en todo el mundo. <strong>La detección no es una API pública</strong>: está en vista previa privada para organizaciones elegibles (reguladores, fuerzas de seguridad, medios, verificadores, investigadores, educación y sociedad civil de la UE) y empresas seleccionadas, y existe además una herramienta gratuita para comprobar las credenciales de contenido de archivos.</p>
 <p>Es el mismo patrón de las tres familias de mecanismos descritas arriba, con las fechas puestas: para ti, el texto marcado sigue sin poder comprobarse por tu cuenta, porque la detección de la marca de texto no es pública. Trátalo como el resto del contenido con sello de fecha de este capítulo: la mecánica (marca de agua débil en texto factual, C2PA frágil ante la limpieza de metadatos) es estable; la lista de modelos, el acceso a la detección y las condiciones concretas no lo son — verifica el estado actual antes de tomar una decisión de arquitectura sobre ello.</p>
 <hr class="sep"/>
 <div class="resultado-final">
@@ -11991,7 +11991,7 @@ cursor.executemany("INSERT INTO ventas VALUES (?,?,?)", [
 ])
 conn.commit()
 
-# ── Paso 1: LLM genera SQL (temperature=0, determinista) ────────
+# ── Paso 1: LLM genera SQL (temperature=0, casi determinista) ───
 def generar_sql(pregunta: str) -&gt; str:
     schema = cursor.execute(
         "SELECT sql FROM sqlite_master WHERE type='table'"
@@ -12004,10 +12004,14 @@ def generar_sql(pregunta: str) -&gt; str:
     ])
     return r["message"]["content"].strip()
 
-# ── Paso 2: Código ejecuta el SQL (lógica determinista) ─────────
+# ── Paso 2: Código valida y ejecuta el SQL (solo lectura) ───────
+# En producción, además: conexión de solo lectura y usuario con permisos mínimos.
 def ejecutar_sql(sql: str) -&gt; list:
-    cursor.execute(sql)
-    return cursor.fetchall()
+    limpio = sql.strip().rstrip(";").strip()
+    if ";" in limpio or not limpio.lower().startswith("select"):
+        raise ValueError("Solo se permite una consulta SELECT")
+    cursor.execute(limpio)
+    return cursor.fetchmany(100)
 
 # ── Paso 3: LLM interpreta los resultados ───────────────────────
 def interpretar(pregunta: str, resultados: list) -&gt; str:
@@ -12187,13 +12191,13 @@ function score(){
 </div>
 <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
 <li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Describir</span><span>el mecanismo de atención y explicar por qué la longitud del contexto afecta al rendimiento y al coste.</span></li>
-<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Comparar</span><span>SFT, LoRA y RLHF y seleccionar la técnica de ajuste apropiada para un caso de uso dado.</span></li>
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Comparar</span><span>SFT, LoRA y QLoRA y seleccionar la técnica de ajuste apropiada para un caso de uso dado.</span></li>
 <li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Evaluar</span><span>si un comportamiento de un LLM es un problema de arquitectura (pesos) o de uso (prompt/contexto).</span></li>
 </ul>
 <div class="expands">🔄 <strong>Ampliando Cap. 0:</strong> en el Capítulo 0 viste que los LLMs predicen el siguiente token. Esta sección entra en el mecanismo de atención que hace posible esa predicción — no es contenido nuevo, es la profundización que el Cap. 0 prometía.</div>
 <div class="callout" id="mapa-cap5" style="border-left-color:#0369a1;">
 <strong>🗺 Mapa de este capítulo</strong>
-<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo tiene tres niveles de profundidad. El núcleo (5.1-5.7) basta para la mayoría de los lectores; el resto es consulta puntual.</em></p>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo tiene un núcleo y cuatro bloques de profundidad. El núcleo (5.0-5.7) basta para la mayoría de los lectores; el resto es consulta puntual.</em></p>
 </div>
 <div style="overflow-x:auto;margin:14px 0 28px;">
 <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
@@ -14037,7 +14041,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
     litmUpdate();
   })();
   </script>
-<p>El fenómeno "lost in the middle" no es un problema de memoria ni de atención dispersa. Es un sesgo posicional inherente a la arquitectura Transformer, documentado empíricamente por Liu et al. (2024) en un estudio sobre recuperación de información en contextos largos.</p>
+<p>El fenómeno "lost in the middle" no es un problema de memoria ni de atención dispersa. Es un sesgo posicional que los modelos muestran en la práctica (no una propiedad fija de la arquitectura; ver la nota de actualización más abajo), documentado empíricamente por Liu et al. (2024) en un estudio sobre recuperación de información en contextos largos.</p>
 <h3>El mecanismo: por qué ocurre estructuralmente</h3>
 <p>Durante el entrenamiento, los LLM procesan documentos donde la información relevante aparece con mayor frecuencia al principio (resúmenes, introducciones) o al final (conclusiones, referencias). El modelo aprende este sesgo estadístico del corpus de entrenamiento y lo reproduce en inferencia: asigna más peso a los tokens de las posiciones extremas del contexto.</p>
 <p>El resultado es una curva de rendimiento en forma de U: precisión alta cuando la información crítica está en las primeras o últimas posiciones, degradación significativa cuando está en el centro. El sesgo no depende de si el modelo "recuerda" el contenido —lo ha procesado— sino de cuánto peso asigna a esa posición al generar la respuesta.</p>
@@ -14149,7 +14153,7 @@ CrossAttention(Q<sub>dec</sub>, K<sub>enc</sub>, V<sub>enc</sub>) = softmax(Q<su
 <p>Todo lo anterior describe un efecto real y bien documentado. Lo que conviene añadir es <strong>cuánto</strong> queda de él, porque el resultado original se mide sobre modelos y longitudes de 2023 y se sigue citando en 2026 como si fuera una propiedad invariante de la arquitectura transformer. No lo es. La magnitud depende del modelo, del entrenamiento en contexto largo, y de la longitud concreta a la que se opere. En los modelos actuales entrenados explícitamente para contextos largos el efecto es sensiblemente más débil que en las curvas que ilustran el paper original.</p>
 <p>Esto no lo invalida como criterio de diseño — poner las restricciones duras arriba y lo relevante cerca del final sigue siendo lo correcto por defecto, y no cuesta nada. Lo que cambia es <strong>cuánto esfuerzo merece</strong>. Reordenar un prompt es barato. Rediseñar un pipeline de ensamblado entero alrededor de una curva medida en otro modelo, no.</p>
 <p><strong>El criterio, y esto es lo transferible más allá de este efecto concreto:</strong> cuando una recomendación de colocación tenga un coste no trivial, mídela en tu corpus con tu modelo antes de adoptarla. Un A/B de posición es sencillo — mismo contexto recuperado en los dos brazos, la única variable es dónde va la pregunta — y devuelve un número en una tarde.</p>
-<p>Hay que diseñarlo con dos precauciones, porque sin ellas mide ruido:</p>
+<p>Hay que diseñarlo y leerlo con dos reglas, porque sin ellas mide ruido:</p>
 <ul>
 <li><strong>Repeticiones.</strong> Con temperatura distinta de cero, una sola pasada mostrará una diferencia entre los brazos exista o no. Hay que ejecutar varias y comparar la diferencia contra la dispersión entre pasadas.</li>
 <li><strong>Un veredicto de "no hay diferencia" es un resultado válido y bueno.</strong> Si la brecha no supera el ruido, la conclusión es <em>deja el defecto y deja de pensar en esto</em>. La mayor parte del valor de medir no está en encontrar la mejora: está en poder dejar de perseguirla.</li>
@@ -15831,7 +15835,7 @@ syncInputs();
 <li><strong>DSpark</strong>: una variante de DFlash con una cabeza Markov ligera — un forward pass paralelo seguido de un ajuste secuencial ligero de qué token queda seleccionado en cada posición.</li>
 </ul>
 <p>Cifras citadas textualmente del post (no de un gráfico): <strong>2.87× y 2.79×</strong> para DFlash sobre MATH500 y HumanEval respectivamente (gemma-4-26B-A4B-it), <strong>2.68×</strong> para DFlash sobre Kimi-K2.5, y <strong>2.20×</strong> para MTP nativo sobre Qwen3.5-122B-A10B en MATH500 — todos frente a decodificación sin especulación, no frente al draft+verify clásico de dos modelos descrito arriba.</p>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Patrón ya visto en este manual con la cuantización (§5.7c): el concepto general se cubre con un solo ejemplo canónico, y las variantes concretas que compiten hoy en producción quedan fuera hasta que se revisan explícitamente. Ninguna de las cinco está implementada en HyperRAG — corre sobre Ollama, sin motor de serving vLLM/SGLang detrás, el mismo límite de alcance que las mitigaciones de prefix caching de <a href="#s154c">§15.4c</a>.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Ninguna de las cinco está implementada en HyperRAG — corre sobre Ollama, sin motor de serving vLLM/SGLang detrás, el mismo límite de alcance que las mitigaciones de prefix caching de <a href="#s154c">§15.4c</a>.</p>
 </div>
 <div class="resultado-final">
 <strong>💡 Resumen — las tres capas de optimización</strong>
@@ -15901,7 +15905,6 @@ syncInputs();
     <b>Goodput.</b> El rendimiento (<i>throughput</i>) cuenta todo lo que sirve el sistema; el <i>goodput</i> cuenta solo lo que llega dentro del objetivo de servicio. DistServe (Zhong et al., arXiv 2401.09670) lo define como la tasa máxima de peticiones que se sirve cumpliendo el objetivo (por ejemplo, que el 90 % de las peticiones cumpla los límites de TTFT y TPOT), por GPU. Un sistema puede subir su rendimiento y bajar su goodput si las peticiones llegan tarde.
     <b>Chunked prefill.</b> Sarathi-Serve (Agrawal et al., OSDI 2024) trocea el prefill de un prompt largo y lo mezcla con los pasos de decodificación en curso, con una planificación que evita parones, para que un prefill largo no congele las respuestas que ya están saliendo. Reduce esa interferencia, pero no la elimina; la alternativa más radical es separar prefill y decode en grupos de GPU distintos, como se vio arriba. Las mejoras que reportan sus autores dependen de su montaje (modelos, GPU y carga concretos): no las tomes como cifra general.
     <b>Caché KV cuantizada.</b> vLLM permite guardar la caché KV en FP8 (parámetro <code>kv_cache_dtype</code>: <code>fp8</code>, <code>fp8_e4m3</code> o <code>fp8_e5m2</code>). Cada token ocupa menos bytes, así que caben más contexto o más peticiones en la misma memoria. Sin calibración las escalas valen 1,0 y la documentación recomienda calibrar; el efecto sobre la calidad hay que medirlo en tu propia tarea (consultado el 30/10/2026).
-    Origen: un post divulgativo sobre «Inference Engineering» (Tech with Mak). Las definiciones se contrastaron con DistServe, Sarathi-Serve y la documentación de vLLM, leídos el 30/10/2026 con una herramienta de lectura web que resume.
   </div>
 <div class="gterm" id="gt-continuous-batching">
 <div class="gterm-header">

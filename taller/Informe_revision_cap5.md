@@ -1,6 +1,6 @@
 # Informe de revisión del Cap. 5 (cómo funciona un LLM por dentro) — 16/12/2026
 
-Estado: **solo lectura y verificación; el manual NO se ha tocado.** Propuestas pendientes de aprobación del autor (se aplicarían como v220 en adelante, en tandas pequeñas).
+Estado a 16/12/2026: informe redactado en solo lectura; después aplicado por tandas: **tanda 1 → v220, tanda 2 → v221, tanda 3 (puntos 13–15) → v222** (ver `Registro_manual_v219_a_v220.md`, `v220_a_v221.md`, `v221_a_v222.md`). Pendiente de decisión del autor: puntos 12 (mover cajas de §5.2) y 16 (dividir el capítulo).
 Base: `index.html` v219. Texto del capítulo extraído del HTML construido (≈ 20.000 palabras visibles, sin el código de los ejemplos), leído de principio a fin. Fragmentos: `0103`–`0128` en `manual/src/frag/` y `0124`–`0127` (+ §5.7g) en `manual/src/volatil/modelos/`. Fuentes consultadas el 16/12/2026 con una herramienta de lectura web que resume; lo que solo se vio en el resumen de una página está marcado.
 
 No se han tocado las secciones ★ (§5.5e, la nota del autor de §5.7b, el concepto «el precio de la sorpresa» de §5.7d).

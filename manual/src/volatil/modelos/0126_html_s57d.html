@@ -496,7 +496,7 @@ syncInputs();
 <li><strong>DSpark</strong>: una variante de DFlash con una cabeza Markov ligera — un forward pass paralelo seguido de un ajuste secuencial ligero de qué token queda seleccionado en cada posición.</li>
 </ul>
 <p>Cifras citadas textualmente del post (no de un gráfico): <strong>2.87× y 2.79×</strong> para DFlash sobre MATH500 y HumanEval respectivamente (gemma-4-26B-A4B-it), <strong>2.68×</strong> para DFlash sobre Kimi-K2.5, y <strong>2.20×</strong> para MTP nativo sobre Qwen3.5-122B-A10B en MATH500 — todos frente a decodificación sin especulación, no frente al draft+verify clásico de dos modelos descrito arriba.</p>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Patrón ya visto en este manual con la cuantización (§5.7c): el concepto general se cubre con un solo ejemplo canónico, y las variantes concretas que compiten hoy en producción quedan fuera hasta que se revisan explícitamente. Ninguna de las cinco está implementada en HyperRAG — corre sobre Ollama, sin motor de serving vLLM/SGLang detrás, el mismo límite de alcance que las mitigaciones de prefix caching de <a href="#s154c">§15.4c</a>.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Ninguna de las cinco está implementada en HyperRAG — corre sobre Ollama, sin motor de serving vLLM/SGLang detrás, el mismo límite de alcance que las mitigaciones de prefix caching de <a href="#s154c">§15.4c</a>.</p>
 </div>
 <div class="resultado-final">
 <strong>💡 Resumen — las tres capas de optimización</strong>
@@ -566,7 +566,6 @@ syncInputs();
     <b>Goodput.</b> El rendimiento (<i>throughput</i>) cuenta todo lo que sirve el sistema; el <i>goodput</i> cuenta solo lo que llega dentro del objetivo de servicio. DistServe (Zhong et al., arXiv 2401.09670) lo define como la tasa máxima de peticiones que se sirve cumpliendo el objetivo (por ejemplo, que el 90 % de las peticiones cumpla los límites de TTFT y TPOT), por GPU. Un sistema puede subir su rendimiento y bajar su goodput si las peticiones llegan tarde.
     <b>Chunked prefill.</b> Sarathi-Serve (Agrawal et al., OSDI 2024) trocea el prefill de un prompt largo y lo mezcla con los pasos de decodificación en curso, con una planificación que evita parones, para que un prefill largo no congele las respuestas que ya están saliendo. Reduce esa interferencia, pero no la elimina; la alternativa más radical es separar prefill y decode en grupos de GPU distintos, como se vio arriba. Las mejoras que reportan sus autores dependen de su montaje (modelos, GPU y carga concretos): no las tomes como cifra general.
     <b>Caché KV cuantizada.</b> vLLM permite guardar la caché KV en FP8 (parámetro <code>kv_cache_dtype</code>: <code>fp8</code>, <code>fp8_e4m3</code> o <code>fp8_e5m2</code>). Cada token ocupa menos bytes, así que caben más contexto o más peticiones en la misma memoria. Sin calibración las escalas valen 1,0 y la documentación recomienda calibrar; el efecto sobre la calidad hay que medirlo en tu propia tarea (consultado el 30/10/2026).
-    Origen: un post divulgativo sobre «Inference Engineering» (Tech with Mak). Las definiciones se contrastaron con DistServe, Sarathi-Serve y la documentación de vLLM, leídos el 30/10/2026 con una herramienta de lectura web que resume.
   </div>
 <div class="gterm" id="gt-continuous-batching">
 <div class="gterm-header">

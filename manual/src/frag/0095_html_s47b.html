@@ -21,7 +21,7 @@
 <p><em>Referencia cruzada: §2.5.4 (cuándo declarar), §4.7 (procedencia del contenido), §10.9.6 (el mismo patrón aplicado a la memoria recuperada), §13.6 (niveles de evidencia y no compensación), §16 (AI Act, Arts. 12 y 15).</em></p>
 </div>
 <h3 id="s47-claude">Un caso con fecha: cómo marca Anthropic lo que genera Claude <span class="version-badge caducidad-alta">2026-12 · caduca rápido</span></h3>
-<p>El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse (ver <a href="#cap16">Cap. 16</a>)— es también la fecha que Anthropic eligió para delimitar el alcance de su marcado legible por máquina en Claude: los modelos lanzados a partir de esa fecha lo soportan desde el lanzamiento. Estado verificado el 11/12/2026 en la página de soporte de Anthropic «How Claude marks AI-generated content» (la página no indica fecha de publicación, solo «actualizado esta semana»): <strong>los modelos anteriores al corte ya se han adaptado</strong> (la lista actual incluye Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5, además de versiones anteriores), sin fechas publicadas para esa adaptación; en algunos de ellos la marca de texto puede no aparecer si se fijan <code>temperature</code>, <code>top_p</code> o <code>top_k</code> a valores no predeterminados. El marcado se aplica en todo el mundo. <strong>La detección no es una API pública</strong>: está en vista previa privada para organizaciones elegibles (reguladores, fuerzas de seguridad, medios, verificadores, investigadores, educación y sociedad civil de la UE) y empresas seleccionadas, y existe además una herramienta gratuita para comprobar las credenciales de contenido de archivos.</p>
+<p>El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse a los sistemas nuevos; a los ya comercializados se les dio hasta el 2 de diciembre de 2026 (ver <a href="#s45-calendario">el calendario</a> y el <a href="#cap16">Cap. 16</a>)— es también la fecha que Anthropic eligió para delimitar el alcance de su marcado legible por máquina en Claude: los modelos lanzados a partir de esa fecha lo soportan desde el lanzamiento. Estado verificado el 11/12/2026 en la página de soporte de Anthropic «How Claude marks AI-generated content» (la página no indica fecha de publicación, solo «actualizado esta semana»): <strong>los modelos anteriores al corte ya se han adaptado</strong> (la lista actual incluye Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5, además de versiones anteriores), sin fechas publicadas para esa adaptación; en algunos de ellos la marca de texto puede no aparecer si se fijan <code>temperature</code>, <code>top_p</code> o <code>top_k</code> a valores no predeterminados. El marcado se aplica en todo el mundo. <strong>La detección no es una API pública</strong>: está en vista previa privada para organizaciones elegibles (reguladores, fuerzas de seguridad, medios, verificadores, investigadores, educación y sociedad civil de la UE) y empresas seleccionadas, y existe además una herramienta gratuita para comprobar las credenciales de contenido de archivos.</p>
 <p>Es el mismo patrón de las tres familias de mecanismos descritas arriba, con las fechas puestas: para ti, el texto marcado sigue sin poder comprobarse por tu cuenta, porque la detección de la marca de texto no es pública. Trátalo como el resto del contenido con sello de fecha de este capítulo: la mecánica (marca de agua débil en texto factual, C2PA frágil ante la limpieza de metadatos) es estable; la lista de modelos, el acceso a la detección y las condiciones concretas no lo son — verifica el estado actual antes de tomar una decisión de arquitectura sobre ello.</p>
 <hr class="sep"/>
 <div class="resultado-final">
@@ -145,7 +145,7 @@ cursor.executemany("INSERT INTO ventas VALUES (?,?,?)", [
 ])
 conn.commit()
 
-# ── Paso 1: LLM genera SQL (temperature=0, determinista) ────────
+# ── Paso 1: LLM genera SQL (temperature=0, casi determinista) ───
 def generar_sql(pregunta: str) -&gt; str:
     schema = cursor.execute(
         "SELECT sql FROM sqlite_master WHERE type='table'"
@@ -158,10 +158,14 @@ def generar_sql(pregunta: str) -&gt; str:
     ])
     return r["message"]["content"].strip()
 
-# ── Paso 2: Código ejecuta el SQL (lógica determinista) ─────────
+# ── Paso 2: Código valida y ejecuta el SQL (solo lectura) ───────
+# En producción, además: conexión de solo lectura y usuario con permisos mínimos.
 def ejecutar_sql(sql: str) -&gt; list:
-    cursor.execute(sql)
-    return cursor.fetchall()
+    limpio = sql.strip().rstrip(";").strip()
+    if ";" in limpio or not limpio.lower().startswith("select"):
+        raise ValueError("Solo se permite una consulta SELECT")
+    cursor.execute(limpio)
+    return cursor.fetchmany(100)
 
 # ── Paso 3: LLM interpreta los resultados ───────────────────────
 def interpretar(pregunta: str, resultados: list) -&gt; str:
