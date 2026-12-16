@@ -21,6 +21,6 @@ Fragmentos `0103`, `0104`, `0113`, `0117`, `0119`, `0120`, `0123`, `0128`, `0431
 - Reescribí frases del autor: la de §5.7.7 («el doble de veces… 3 sesiones») pasa a una expectativa sin cifra; la de §5.7f.1 gana una salvedad. Si prefieres otra redacción, dímelo.
 - «Cabezas especializadas» y «corriente intent-first»: suavizados sin fuente nueva (no había ninguna que citar).
 - La nota de Groq lleva mi juicio («la hoja de ruta de la LPU… es ahora una incógnita»): es una inferencia mía; quítala si la consideras excesiva.
-- Qwen2 y GPT-3 no se comprobaron en primario.
+- Qwen2 y GPT-3 se comprobaron después, a petición del autor: GPT-3 nctx = 2048 (Brown et al., 2020, §2.1); Qwen2-7B-Instruct 32.768 de serie y 131.072 con YaRN. Solo se leyó la ficha de la variante 7B-Instruct de Qwen2.
 - `menciones_movidas` sigue fallando (mención de §2.4b en `0095_html_s47b`, preexistente).
 - El resto de la tanda 2 que NO se tocó: Mistral queda en 8K; no se tocó la fila de Gemma 2 ni las de T5/BERT; DeepSeek-V4 «abril 2026» queda hasta aclarar la fecha.
