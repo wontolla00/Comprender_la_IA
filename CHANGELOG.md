@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v223 — §4.4 con referencias; HyperRAG reunido en una sola mención (16/12/2026)
+
+- **Qué es.** §4.4: tras la comparativa de catálogos, párrafo que declara que la lista es una adaptación práctica del manual, no un estándar, y remite a las *model cards* (Mitchell et al., «Model Cards for Model Reporting», 2019, arXiv 1810.03993) y a OpenLineage (estándar abierto de linaje), ambos consultados el 16/12/2026. §5.7d y §5.7g: las tres menciones «no está implementado en HyperRAG» pasan a una sola frase en el recuadro de alcance de §5.7d, que cubre también §5.7g.
+- **Decisiones del autor (16/12/2026) que no cambian el texto.** §5.2: mover las ≈ 650 palabras de cajas de contexto, al llegar a la revisión del Cap. 10 (destino por decidir). División del Cap. 5: se decide con la revisión completa. Arts. 19 y 26 del AI Act: se contrastan en la revisión del Cap. 16.
+- **Tests.** Verdes salvo `menciones_movidas` (1 mención de §2.4b, preexistente). Referencia `index.f5.sha256` regenerada.
+
 ## v222 — Cap. 5: coherencia interna y notas de proceso fuera del texto; §4.7b: SQL de solo lectura (16/12/2026)
 
 - **Qué es.** Tanda 3 del informe del Cap. 5 (partes no estructurales) y pendientes del informe del Cap. 4. Cap. 5: el objetivo «Comparar SFT, LoRA y RLHF» pasa a «SFT, LoRA y QLoRA» (RLHF no se trata en el capítulo; está en §9.6); el mapa dice «un núcleo y cuatro bloques» (no «tres niveles») y el núcleo es 5.0-5.7; §5.5b ya no dice que «lost in the middle» es inherente a la arquitectura (contradecía la nota de actualización de la misma sección) y «dos precauciones» pasa a «dos reglas». §4.7b: el código Text-to-SQL solo ejecuta una sentencia SELECT (probado con consultas válidas y con `DROP`, `DELETE` y dos sentencias; no se ejecutó con Ollama), con aviso de conexión de solo lectura en producción; «temperature=0, determinista» → «casi determinista»; el Art. 50.2 se precisa: 2 de agosto de 2026 para sistemas nuevos y hasta el 2 de diciembre de 2026 para los ya comercializados.

@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v222</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v223</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v222 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v223 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -11706,6 +11706,7 @@ Solo cruzan fronteras entre proveedores la importación de RDF/OWL de Fabric y e
 </ul>
 </div>
 </div>
+<p style="font-size:.88rem;color:var(--muted);">La lista de la derecha es una adaptación práctica de este manual, no un estándar. Dos referencias para ampliarla: las <em>model cards</em> (Mitchell et al., <a href="https://arxiv.org/abs/1810.03993" target="_blank" rel="noopener">«Model Cards for Model Reporting»</a>, 2019), que proponen documentar el uso previsto de un modelo y su rendimiento por grupos; y <a href="https://openlineage.io/" target="_blank" rel="noopener">OpenLineage</a>, un estándar abierto para registrar el linaje (qué trabajos, ejecuciones y conjuntos de datos producen cada resultado), útil para rellenar la fila de datos de entrenamiento.</p>
 <h2 id="s45">4.5 El AI Act y lo que implica para ti <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
 <p>El AI Act europeo (en vigor desde agosto 2024; calendario de obligaciones revisado en julio de 2026 por el "Digital Omnibus" — ver <a href="#s45-calendario">la actualización del calendario</a>) clasifica los sistemas de IA por nivel de riesgo. Como profesional de datos en una organización europea, hay tres cosas que te afectan directamente:</p>
 <p><strong>Si tu sistema es de alto riesgo</strong> (recursos humanos, crédito, educación, infraestructura crítica), necesitarás: documentación técnica, gestión de riesgos documentada, monitorización continua de calidad, y capacidad de auditoría. Es un marco de producto y de procesos, no de protección de datos personales: el RGPD sigue aplicándose en paralelo.</p>
@@ -15340,7 +15341,7 @@ Costo de inferencia: una vez entrenado, el modelo ajustado consume los mismos re
 <h2 id="s57d" data-vida="volatil" data-nivel="profundidad">5.7d Optimización de inferencia: FlashAttention e inferencia especulativa  <span class="level-tag level-avanzado">Avanzado · Infraestructura</span><span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
 <div class="callout">
 <strong>🧵 Alcance de esta sección</strong>
-  Estas técnicas operan principalmente en la capa del proveedor del modelo o del servidor de inferencia — no son decisiones que tomes al construir un sistema RAG. Las incluimos porque aparecen en documentación técnica, benchmarks y conversaciones de arquitectura. Saber qué son te permite interpretar correctamente esas fuentes.
+  Estas técnicas operan principalmente en la capa del proveedor del modelo o del servidor de inferencia — no son decisiones que tomes al construir un sistema RAG. Las incluimos porque aparecen en documentación técnica, benchmarks y conversaciones de arquitectura. Saber qué son te permite interpretar correctamente esas fuentes. Ninguna de las técnicas de esta sección y de §5.7g está activa en HyperRAG, el laboratorio de RAG de este manual: corre sobre Ollama, en un solo proceso y con un solo usuario, sin motor de serving (vLLM, SGLang) detrás, el mismo límite de alcance que las mitigaciones de prefix caching de <a href="#s154c">§15.4c</a>.
 </div>
 <h3>El diagnóstico previo: ¿prefill o decode?</h3>
 <p>Cada llamada a <code>generate()</code> pasa por dos fases con cuellos de botella distintos, y las técnicas de esta sección se reparten entre las dos — sin nombrar la fase, sus beneficios parecen intercambiables cuando no lo son.</p>
@@ -15835,7 +15836,6 @@ syncInputs();
 <li><strong>DSpark</strong>: una variante de DFlash con una cabeza Markov ligera — un forward pass paralelo seguido de un ajuste secuencial ligero de qué token queda seleccionado en cada posición.</li>
 </ul>
 <p>Cifras citadas textualmente del post (no de un gráfico): <strong>2.87× y 2.79×</strong> para DFlash sobre MATH500 y HumanEval respectivamente (gemma-4-26B-A4B-it), <strong>2.68×</strong> para DFlash sobre Kimi-K2.5, y <strong>2.20×</strong> para MTP nativo sobre Qwen3.5-122B-A10B en MATH500 — todos frente a decodificación sin especulación, no frente al draft+verify clásico de dos modelos descrito arriba.</p>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Ninguna de las cinco está implementada en HyperRAG — corre sobre Ollama, sin motor de serving vLLM/SGLang detrás, el mismo límite de alcance que las mitigaciones de prefix caching de <a href="#s154c">§15.4c</a>.</p>
 </div>
 <div class="resultado-final">
 <strong>💡 Resumen — las tres capas de optimización</strong>
@@ -15898,7 +15898,7 @@ syncInputs();
 <strong>Cifras verificadas contra fuente primaria, no de una infografía</strong>
 <p>Orca (Yu et al., OSDI 2022) mide <strong>36,9× de mejora de throughput</strong> frente a NVIDIA FasterTransformer, al mismo nivel de latencia, sobre un modelo GPT-3 de 175B — verificado contra el <a href="https://www.usenix.org/system/files/osdi22-yu.pdf" target="_blank" rel="noopener">paper primario (USENIX OSDI'22)</a>. El anuncio original de vLLM (junio 2023, verificado contra <a href="https://vllm.ai/blog/2023-06-20-vllm" target="_blank" rel="noopener">el blog primario</a>, no una cita de segunda mano) combina continuous batching con PagedAttention (§5.5c) y reporta <strong>hasta 24×</strong> más throughput que HuggingFace Transformers sin optimizar, y <strong>hasta 3,5×</strong> frente a HuggingFace TGI — que en 2023 ya tenía su propia forma de batching dinámico. La comparación contra TGI importa más que la de 24×: aísla lo que aporta específicamente PagedAttention + continuous batching juntos, frente a un servidor que ya intentaba resolver el mismo problema por otra vía.</p>
 </div>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Continuous batching y PagedAttention (§5.5c) resuelven desperdicios distintos y se combinan: PagedAttention evita fragmentar la memoria de la caché KV entre peticiones; continuous batching evita que la GPU calcule pasos vacíos para plazas que ya terminaron. Ninguna de las dos está activa en HyperRAG hoy — corre sobre Ollama en modo de un solo usuario, sin motor de serving multi-tenant detrás (mismo límite de alcance ya declarado para la inferencia especulativa de arriba y para el prefix caching de <a href="#s154c">§15.4c</a>).</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Continuous batching y PagedAttention (§5.5c) resuelven desperdicios distintos y se combinan: PagedAttention evita fragmentar la memoria de la caché KV entre peticiones; continuous batching evita que la GPU calcule pasos vacíos para plazas que ya terminaron.</p>
 <div class="nota" id="s57d-matiz-2026-10">
 <strong>🔎 Matiz (2026-10) · Latencia y rendimiento de servicio: TPOT, goodput, chunked prefill y caché KV cuantizada</strong>
     <b>TPOT.</b> Además de TTFT e ITL (arriba) se usa mucho TPOT (<i>time per output token</i>): el tiempo por token de salida tras el primero. Muchas herramientas llaman TPOT al promedio de una petición e ITL a los intervalos individuales entre tokens, pero las definiciones varían: comprueba la de la herramienta que uses antes de comparar cifras.
@@ -16005,7 +16005,7 @@ syncInputs();
 <strong>Reducir top-k, con cifras verificadas: el error no está donde parece</strong>
 <p>Bajar de K=8 a K=4 expertos no solo cambia cuáles participan: también cambia la escala combinada de sus contribuciones si el resto del cálculo sigue normalizando como si hubiera 8. El paper "Training-Free Halving of Activated Experts" (<a href="https://arxiv.org/abs/2609.04575" target="_blank" rel="noopener">arXiv 2609.04575</a>, verificado contra el abstract primario) separa las dos causas: activa K1 expertos pero normaliza contra la masa de probabilidad de un conjunto de referencia K2 mayor. Cifras citadas textualmente: en Qwen3.6-35B-A3B, reducir de 8 a 4 expertos pierde <strong>4,65 puntos de MMLU</strong> con la renormalización estándar, pero solo <strong>0,35 puntos</strong> con su corrección — con el cómputo de expertos enrutados a la mitad en ambos casos. En Qwen3.5-397B-A17B (11× mayor), reducir de 10 a 5 expertos pierde solo 0,55 puntos con un conjunto de referencia adecuado. Son resultados de checkpoints y evaluaciones concretas, no una regla general para cualquier modelo — pero sí evidencia de que "menos expertos" y "peor normalizado" son dos decisiones distintas que este manual no debe fundir en una sola.</p>
 </div>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Los límites de capacidad por experto (tokens descartados si un experto se satura) existen en algunos runtimes de entrenamiento y en algunos motores de inferencia concretos — no es un comportamiento universal de MoE en producción. Verifica la implementación real antes de asumir que existe. Ninguna de las técnicas de esta sección — dispatch/combine, expert parallelism, placement — está activa en HyperRAG hoy: corre sobre Ollama, un solo proceso, sin motor de serving multi-GPU detrás, mismo límite de alcance que §5.7d/<a href="#s154c">§15.4c</a>.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Los límites de capacidad por experto (tokens descartados si un experto se satura) existen en algunos runtimes de entrenamiento y en algunos motores de inferencia concretos — no es un comportamiento universal de MoE en producción. Verifica la implementación real antes de asumir que existe.</p>
 <div class="gterm" id="gt-expert-parallelism">
 <div class="gterm-header">
 <span class="gterm-nombre">Expert Parallelism (EP)</span>
