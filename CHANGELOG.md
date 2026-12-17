@@ -2,6 +2,11 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v238 (17/12/2026) — Cap. 8, §8.5: valor por defecto de max_tokens corregido
+
+- La línea añadida en v237 decía que el valor por defecto de `max_tokens` en `dspy.LM` (1.000) dispara el error con modelos de razonamiento de OpenAI. Es falso en la documentación vigente: `temperature` y `max_tokens` valen `None` por defecto y con `None` no se dispara. El 1.000 procedía de una versión antigua de la firma que devolvió una búsqueda. Ahora: el error salta si se pasa una `temperature` distinta de 1 o un `max_tokens` menor de 16.000 (p. ej. el 300 del ejemplo, al cambiar a un modelo de razonamiento).
+- Registro: `taller/Registro_manual_v237_a_v238.md`.
+
 ## v237 (17/12/2026) — Cap. 8, §8.5: DSPy con modelos de razonamiento (B6)
 
 - Tabla «¿Usar DSPy?»: la fila «modelo de razonamiento nativo: ❌ Contraproducente» (sin fuente) pasa a «⚠️ Con matices». `ChainOfThought` usa el razonamiento nativo cuando existe (documentación de DSPy), así que no lo duplica; la optimización cuesta más porque cada llamada razona (Azure: los tokens de razonamiento se facturan como salida); optimizar lo que rodea al razonamiento antes que el razonamiento es criterio de diseño, no medido.
