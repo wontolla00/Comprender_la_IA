@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v239 (17/12/2026) — Cap. 8, §8.5: Self-ask, Reflexion y Generated Knowledge con fuente (B7)
+
+- Self-ask (Press et al., 2022, arXiv:2210.03350), Reflexion (Shinn et al., 2023, arXiv:2303.11366) y Generated Knowledge Prompting (Liu et al., 2022, arXiv:2110.08387) llevan ahora su cita y una descripción ajustada a los resúmenes de los artículos.
+- Se retiran lo no respaldado: «donde el orden no es obvio» (Self-ask), «evaluador separado… bucle interno de calidad» (Reflexion: lo propio es aprender entre intentos con memoria de reflexiones) y «mejora la precisión factual en dominios especializados» (el artículo mide sentido común).
+- Pendiente en B8: la frase final sobre `dspy.ReAct` y `dspy.ProgramOfThought`.
+- Registro: `taller/Registro_manual_v238_a_v239.md`.
+
 ## v238 (17/12/2026) — Cap. 8, §8.5: valor por defecto de max_tokens corregido
 
 - La línea añadida en v237 decía que el valor por defecto de `max_tokens` en `dspy.LM` (1.000) dispara el error con modelos de razonamiento de OpenAI. Es falso en la documentación vigente: `temperature` y `max_tokens` valen `None` por defecto y con `None` no se dispara. El 1.000 procedía de una versión antigua de la firma que devolvió una búsqueda. Ahora: el error salta si se pasa una `temperature` distinta de 1 o un `max_tokens` menor de 16.000 (p. ej. el 300 del ejemplo, al cambiar a un modelo de razonamiento).

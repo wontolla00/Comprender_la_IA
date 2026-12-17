@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v238</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v239</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v238 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v239 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20663,9 +20663,9 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 </table>
 <p style="font-size:.85em;color:var(--muted);">Con modelos de razonamiento de OpenAI, <code>dspy.LM</code> lanza un error de configuración si se le pasa una <code>temperature</code> distinta de 1 o un <code>max_tokens</code> menor de 16.000 (como el 300 del ejemplo de arriba, si cambias a un modelo de razonamiento); sin pasar ninguno de los dos no se dispara. Fuente: código de <code>dspy.LM</code> (consultado el 17/12/2026), documentación de Azure OpenAI (15/12/2026) y guía de OpenAI para o1 (citada por VentureBeat, 12/09/2024).</p>
 <h3>Otras arquitecturas de razonamiento automático</h3>
-<p><strong>Self-ask:</strong> el modelo se pregunta subpreguntas a sí mismo antes de responder. Útil para tareas multi-paso donde el orden no es obvio.</p>
-<p><strong>Reflexión:</strong> el modelo genera una respuesta, luego la evalúa con un evaluador separado (o consigo mismo) y corrige si es necesario. Implementa un bucle interno de calidad.</p>
-<p><strong>Generated Knowledge Prompting:</strong> el modelo genera primero hechos relevantes sobre la pregunta, luego responde basándose en ellos. Mejora la precisión factual en dominios especializados.</p>
+<p><strong>Self-ask</strong> (Press et al., 2022, arXiv:2210.03350): el modelo se plantea y responde subpreguntas antes de contestar la pregunta inicial. Pensada para preguntas compuestas (multi-hop); la estructura permite conectar un buscador que responda las subpreguntas.</p>
+<p><strong>Reflexion</strong> (Shinn et al., 2023, arXiv:2303.11366): tras un intento, el agente convierte la señal de retroalimentación (numérica o en texto, externa o simulada) en una reflexión verbal y la guarda en memoria para el siguiente intento, sin actualizar los pesos del modelo.</p>
+<p><strong>Generated Knowledge Prompting</strong> (Liu et al., 2022, arXiv:2110.08387): el modelo genera primero enunciados de conocimiento relacionados con la pregunta y se usan como contexto adicional al responder. El artículo lo evalúa en razonamiento de sentido común (NumerSense, CommonsenseQA 2.0, QASC), no en dominios especializados.</p>
 <p>Estas técnicas pueden combinarse con DSPy: DSPy proporciona módulos (<code>dspy.ReAct</code>, <code>dspy.ProgramOfThought</code>) para implementarlas sin escribir el prompt a mano.</p>
 <h2 id="s86">8.6 Automatización de pruebas de prompt en CI/CD<span class="version-badge">2025-11</span></h2>
 <p>Los prompts son código. Un cambio de prompt sin pruebas automáticas es un cambio sin revisión. Integra la evaluación de prompts en tu pipeline de CI/CD:</p>

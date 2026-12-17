@@ -49,3 +49,5 @@ Alcance: fragmentos `0194`–`0209` (8.0b a 8.9), ≈ 8.900 palabras. Cap. 8 no 
 
 ## Resultado
 Sin cambios aplicados. A1–A9 y A12 son correcciones mecánicas (propongo aplicarlas todas); A10, A11, B10 y C3 tocan secciones tuyas (★) y esperan tu «aplica».
+
+**Nota (v239):** en B8 revisar también la frase final de «Otras arquitecturas» de §8.5 (`dspy.ReAct`, `dspy.ProgramOfThought`).

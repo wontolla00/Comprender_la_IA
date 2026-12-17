@@ -81,6 +81,7 @@ EDITADOS = EDITADOS + ('El fine-tuning pasa a ser pertinente cuando el few-shot 
 EDITADOS = EDITADOS + ('🔍 Caso real citado, verificado antes de escribirlo', 'HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) im', '🔍 Caso real citado, verificado antes de escribirlo')  # v235
 EDITADOS = EDITADOS + ('DSPy (Stanford, 2023–2025) abstrae el prompt engineering como un problema de optimización.',)  # v236
 EDITADOS = EDITADOS + ('Usas un modelo de razonamiento nativo (o1, o3, Gemini Thinking)',)  # v237
+EDITADOS = EDITADOS + ('Generated Knowledge Prompting:',)  # v239
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
