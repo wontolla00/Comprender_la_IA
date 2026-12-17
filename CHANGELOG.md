@@ -2,6 +2,16 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v231 (17/12/2026) — Cap. 8, §8.7b: cifras de Chakrabarti verificadas contra la v2
+
+- Recuadro «Respaldo empírico externo» de §8.7b (sección ★ Propuesta del autor, aprobado por el autor): las cifras citaban la v1 (11/08/2026) del artículo arXiv:2608.11095; se verificaron leyendo los PDF completos de la v1 y la v2 (20/11/2026).
+- Mejora del seguimiento de instrucciones: 23,1 % (v1) → 17,7 % a pequeña escala (v2; 11 repositorios reales, 680 pares, comentarios reconstruidos del historial, un solo paso de poda). Equivale a +6,7 puntos absolutos (37,5 % → 44,2 %, §4.4 de la v2).
+- Reescrituras entre las «muertes» de instrucciones: 76,8 % → 67,2 % (84.233 de 125.270 muertes).
+- Pendiente del log-hazard: −0,032 (valor puntual de la v1) → −0,043 por commit, intervalo −0,054 a −0,032 (v2).
+- «Añadir cuesta O(1)» corregido: lo que cuesta O(1) es registrar el porqué; reconstruirlo después cuesta O(2^|D|). Crecimiento tras la reescritura verificado: +4,8 % por commit frente a +2,8 %.
+- «La confirma» → «es coherente con ella». Se añaden los límites del alcance (mundos pequeños, una semilla) y el dato de que solo el 0,9 % de las instrucciones reales registra un motivo (los ficheros que lo hacen se reescriben un 33 % menos).
+- Registro: `taller/Registro_manual_v230_a_v231.md`.
+
 ## v230 (17/12/2026) — Cap. 8: errores y contradicciones del informe de revisión
 
 - §8.2: GBNF es «GGML BNF» (llama.cpp), no «Grammar-Based Neural Format». El ejemplo de «JSON garantizado» pasa de `json_object` (JSON mode: solo JSON válido) a `json_schema` con `strict: true` (Structured Outputs), con una frase que explica la diferencia y avisa de negativas y respuestas truncadas.
