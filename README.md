@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v232** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v233** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v233** | Cap. 8: afirmación sin fuente sobre «segunda causa de fallos en RAG» sustituida por formulación cualitativa |
 | **v232** | Cap. 8: Chain-of-Thought con su fuente (Wei et al., 2022) y rango de ejemplos few-shot unificado como orientativo |
 | **v231** | Cap. 8, §8.7b: cifras de Chakrabarti según la v2 del artículo (17,7 %, 67,2 %, pendiente −0,043) y matices del alcance |
 | **v230** | Cap. 8: GBNF, JSON mode frente a Structured Outputs, API actual de DSPy y evaluación en test, Humanloop retirada, LLMLingua con su fuente, remisiones de 8.8b, notebook inexistente |

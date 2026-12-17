@@ -2,6 +2,11 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v233 (17/12/2026) — Cap. 8: afirmación sin fuente sobre fallos en RAG (B2)
+
+- Introducción del Cap. 8: «el prompt engineering mal hecho es la segunda causa principal de fallos en sistemas RAG en producción, después de los problemas de retrieval» no tenía fuente ni medición propia. Pasa a una formulación cualitativa («fuente frecuente de fallos»), con remisión a los cinco puntos de fallo de §7.1.
+- Registro: `taller/Registro_manual_v232_a_v233.md`.
+
 ## v232 (17/12/2026) — Cap. 8: Chain-of-Thought con fuente y few-shot unificado (B1)
 
 - §8.2: el Chain-of-Thought cita a Wei et al. (2022, arXiv:2201.11903) y acota la afirmación a lo que el artículo muestra (aritmética, sentido común y razonamiento simbólico, en modelos suficientemente grandes, con ejemplos que incluyen el razonamiento). Se retira «mejora significativamente la calidad», sin fuente.
