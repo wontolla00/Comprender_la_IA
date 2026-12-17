@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v227</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v228</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v227 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v228 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -19360,7 +19360,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </div>
 </div>
 <div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
-<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Chunking semántico o jerárquico (padre→hijo) para preservar contexto estructural. Añadir metadata del documento al chunk (título, sección, página). Chunk overlap de 10-15% para queries que cruzan límites de chunk.</p>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Chunking semántico o jerárquico (padre→hijo) para preservar contexto estructural. Añadir metadata del documento al chunk (título, sección, página). Chunk overlap de 10-20% (orientativo) para queries que cruzan límites de chunk.</p>
 </div>
 </div>
 </div>
@@ -19374,9 +19374,9 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </div>
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
 <div style="display:flex;flex-direction:column;gap:5px;">
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Recall@5 y MRR en el golden dataset</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Hit Rate@5 y MRR en el golden dataset (§6.5)</div>
 <div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Prueba búsqueda híbrida (BM25 + vectorial) si el retrieval semántico solo es insuficiente</div>
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Analiza queries con Recall@5=0: ¿el fragmento correcto está en el índice?</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Analiza queries con Hit Rate@5=0: ¿el fragmento correcto está en el índice?</div>
 </div>
 </div>
 <div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
@@ -19471,14 +19471,14 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <h2 id="s72">7.2 Técnicas de optimización por capa</h2>
 <h3>Optimización del corpus</h3>
 <ul>
-<li><strong>Deduplicación semántica:</strong> detecta y elimina documentos casi idénticos con similitud coseno &gt; 0.95. Evita que el sistema recupere la misma información dos veces y deje fuera algo más relevante.</li>
+<li><strong>Deduplicación semántica:</strong> detecta y elimina documentos casi idénticos con similitud coseno &gt; 0.95 (umbral orientativo). Evita que el sistema recupere la misma información dos veces y deje fuera algo más relevante.</li>
 <li><strong>Metadatos de vigencia:</strong> añade <code>valid_from</code> y <code>valid_until</code> a cada documento indexado. Filtra por metadatos en el retrieval antes de buscar por similitud.</li>
 <li><strong>Enriquecimiento con resúmenes:</strong> genera un resumen de cada documento y embeddéalo junto al contenido. Los resúmenes capturan mejor la búsqueda de tema general; el contenido, las preguntas específicas.</li>
 </ul>
 <h3>Optimización del chunking</h3>
 <ul>
 <li><strong>Chunking jerárquico (parent-child):</strong> los chunks pequeños se usan para retrieval preciso; si uno se recupera, se envía al LLM el chunk padre (más grande, más contexto). Combina precisión de búsqueda con riqueza de contexto.</li>
-<li><strong>Solapamiento (overlap):</strong> los chunks se solapan un 10-20% con el siguiente para evitar que el corte parta un argumento a mitad.</li>
+<li><strong>Solapamiento (overlap):</strong> los chunks se solapan un 10-20% (orientativo) con el siguiente para evitar que el corte parta un argumento a mitad.</li>
 <li><strong>Respeta la estructura:</strong> para documentos con secciones, capítulos o artículos, el corte siempre en límites estructurales, nunca en medio de una sección.</li>
 </ul>
 <h3>Chunking contextual: más allá del tamaño fijo</h3>
@@ -19488,7 +19488,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <tbody>
 <tr><td><strong>Chunking semántico</strong></td><td>En vez de cortar por tamaño fijo, detecta cambios de tema midiendo la similitud coseno entre frases consecutivas. Corta cuando la similitud cae bruscamente.</td><td>Documentos narrativos largos con temas variables (informes, transcripts, artículos)</td><td>Medio (embedding de cada frase durante indexación)</td></tr>
 <tr><td><strong>Prefixing con contexto sintético</strong></td><td>Un LLM genera un resumen de 1-2 frases del documento original y lo antepone a cada chunk. El chunk queda como: "[Contexto: documento sobre normativa GDPR sección 4.3 sobre transferencias internacionales] [chunk original…]"</td><td>Corpus con muchos documentos similares donde el chunk pierde significado fuera de su documento origen</td><td>Medio-alto (llamada LLM por chunk durante indexación; amortizable con modelos baratos)</td></tr>
-<tr><td><strong>Late chunking</strong></td><td>Invierte el orden de las operaciones: embebe el documento completo con un encoder de contexto largo y agrupa los vectores por fragmento <em>después</em>. Cada vector arrastra el contexto de todo el documento sin ninguna llamada a un LLM.</td><td>Documentos largos con referencias cruzadas entre secciones (contratos, normativa, papers) donde el prefixing sintético sería demasiado caro</td><td>Bajo (un solo pase de embedding por documento; exige encoder de contexto largo — ver §1.4)</td></tr>
+<tr><td><strong>Late chunking</strong> (Günther et al., 2024, arXiv:2409.04701)</td><td>Invierte el orden de las operaciones: embebe el documento completo con un encoder de contexto largo y agrupa los vectores por fragmento <em>después</em>. Cada vector arrastra el contexto de todo el documento sin ninguna llamada a un LLM.</td><td>Documentos largos con referencias cruzadas entre secciones (contratos, normativa, papers) donde el prefixing sintético sería demasiado caro</td><td>Bajo (un solo pase de embedding por documento; exige encoder de contexto largo — ver §1.4)</td></tr>
 <tr><td><strong>Compresión contextual</strong></td><td>Tras recuperar el top-K, un LLM secundario extrae solo las frases relevantes de cada chunk antes de pasarlo al LLM principal. Reduce ruido y tokens.</td><td>Chunks grandes donde solo una parte es relevante para la query</td><td>Medio (llamada LLM adicional en el path de query)</td></tr>
 </tbody>
 </table>
@@ -19521,7 +19521,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <td><strong>Multi-query retrieval</strong></td>
 <td>Un LLM genera 3-5 reformulaciones de la pregunta original (sinónimos, ángulos alternativos, subpreguntas). Se recuperan resultados para cada variante y se fusionan con RRF o deduplicación por ID.</td>
 <td>Preguntas ambiguas o formuladas con terminología distinta a la del corpus</td>
-<td>1 llamada LLM extra + retrieval paralelo. ~+200-400 ms</td>
+<td>1 llamada LLM extra + retrieval paralelo. ~+200-400 ms (orientativo: depende del modelo y de la red)</td>
 </tr>
 <tr>
 <td><strong>Step-back prompting</strong></td>
@@ -19531,7 +19531,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </tr>
 <tr>
 <td><strong>HyDE (Hypothetical Document Embeddings)</strong> — Gao et al., 2022 (<a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener">arXiv:2212.10496</a>)</td>
-<td>El LLM genera un fragmento hipotético de cómo sería la respuesta ideal, y ese fragmento — no la query original — se usa como vector de búsqueda. Funciona porque el espacio de embeddings es más denso entre fragmentos que entre preguntas y fragmentos.</td>
+<td>El LLM genera un fragmento hipotético de cómo sería la respuesta ideal, y ese fragmento — no la query original — se usa como vector de búsqueda. Idea de Gao et al. (2022, arXiv:2212.10496): un documento hipotético, aunque contenga detalles falsos, se parece más a los documentos reales que la pregunta; solo se leyó el resumen del artículo.</td>
 <td>Preguntas muy específicas con vocabulario técnico; dominios donde las preguntas y los documentos tienen distribuciones léxicas muy distintas</td>
 <td>1 llamada LLM. Riesgo: el fragmento hipotético puede alucinar y sesgar el retrieval. Los autores sostienen que el codificador filtra los detalles falsos del fragmento; su resumen no cuantifica cuánto</td>
 </tr>
@@ -19574,7 +19574,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
   </div>
 </div>
 <h3>Self-RAG: verificar la propia respuesta antes de entregarla</h3>
-<p>Todo lo anterior en esta sección detecta el grounding falso <em>después</em> del hecho — RAGAS sobre una muestra, un umbral semanal, un guardarraíl que escala a revisión humana (§3.7). <strong>Self-RAG</strong> (Asai et al., 2023) ataca el mismo problema en el momento de generar: el modelo se autoevalúa antes de que la respuesta llegue al usuario, en vez de esperar a que una auditoría posterior la marque.</p>
+<p>Todo lo anterior en esta sección detecta el grounding falso <em>después</em> del hecho — RAGAS sobre una muestra, un umbral semanal, un guardarraíl que escala a revisión humana (§3.7). <strong>Self-RAG</strong> (Asai et al., 2023, arXiv:2310.11511; ICLR 2024) ataca el mismo problema en el momento de generar: el modelo se autoevalúa antes de que la respuesta llegue al usuario, en vez de esperar a que una auditoría posterior la marque.</p>
 <div class="callout concept">
 <strong>La técnica real: tokens de reflexión entrenados</strong>
 <p>Self-RAG no es un prompt — el paper entrena al propio modelo generador para emitir tokens especiales intercalados con el texto: <code>[Retrieve]</code> (¿hace falta recuperar más contexto aquí?), <code>[IsREL]</code> (¿el fragmento recuperado es relevante?), <code>[IsSUP]</code> (¿la afirmación que se acaba de escribir está respaldada por el fragmento?), <code>[IsUSE]</code> (¿la respuesta completa es útil?). El modelo aprende a autocriticarse token a token durante el propio decoding, no en una llamada aparte. Eso exige fine-tuning del generador — no es algo que se active con una instrucción sobre un modelo ya entrenado.</p>
@@ -19584,7 +19584,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <p>La alternativa que no requiere reentrenar nada: después de generar la respuesta, una <strong>llamada aparte</strong> le pide al mismo modelo (sin tocar sus pesos) que juzgue dos de las tres categorías del paper — si la respuesta está <em>grounded</em> (respaldada por el contexto, equivalente aproximado a IsSUP) y si es <em>relevant</em> (responde a la pregunta hecha, equivalente aproximado a IsUSE/IsREL). Si falla alguna, se regenera la respuesta exactamente una vez con la corrección indicada; si el juicio no se puede parsear, el sistema falla abierto (asume que la respuesta está bien) para que un fallo del paso de crítica nunca se convierta en un fallo de cara al usuario.</p>
 <p>Esto es más barato, funciona en cualquier modelo ya desplegado, y es una señal <strong>más débil</strong> que la del paper: es el mismo modelo revisando su propio trabajo, con los puntos ciegos correlacionados que eso implica, no un crítico entrenado por separado para esa tarea. Llamar "Self-RAG" a esta versión sin esa salvedad sería sobreclaim — es una aproximación inspirada en la técnica, no una reproducción de ella.</p>
 </div>
-<p><strong>Caso real citado, verificado antes de escribirlo.</strong> HyperRAG (del mismo autor de este manual) implementa esta aproximación como <code>self_critique_enabled</code> — apagado por defecto, con regeneración acotada a un único intento (nunca puede entrar en bucle) y con el fallo-abierto descrito arriba. Verificado con seis tests que cubren el pipeline completo: desactivado no añade ninguna llamada; sin problema no regenera; con problema regenera exactamente una vez; con <code>regenerate=False</code> solo anota el juicio sin regenerar; el JSON se parsea correctamente con o sin valla de markdown; y una respuesta no parseable del crítico falla abierto en vez de bloquear la respuesta.</p>
+<p><strong>Caso real.</strong> HyperRAG (del mismo autor de este manual) implementa esta aproximación como <code>self_critique_enabled</code> — apagado por defecto, con regeneración acotada a un único intento (nunca puede entrar en bucle) y con el fallo-abierto descrito arriba. Seis tests cubren el pipeline completo: desactivado no añade ninguna llamada; sin problema no regenera; con problema regenera exactamente una vez; con <code>regenerate=False</code> solo anota el juicio sin regenerar; el JSON se parsea correctamente con o sin valla de markdown; y una respuesta no parseable del crítico falla abierto en vez de bloquear la respuesta.</p>
 <p>Encaja como una capa más, no como sustituto de las anteriores: la detección offline (RAGAS/faithfulness) sigue siendo necesaria para medir tendencias agregadas que una crítica por-consulta no puede ver, y el guardarraíl de escalado a humano (§3.7) sigue siendo la última línea para los casos de alto riesgo donde ni la autocorrección automática es aceptable sin revisión.</p>
 <div class="nota" id="s73-control-2026-11">
 <strong>🔎 Matiz (2026-11) · Tres momentos en que un RAG puede decidir adaptarse (Adaptive-RAG, CRAG y Self-RAG) y dónde está cada técnica de las listas</strong>
@@ -19624,7 +19624,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <p>El grounding falso es el caso donde el modelo <em>ignora</em> el contexto recuperado. Hay un caso más sutil que faithfulness no mide: el modelo <em>usa</em> el fragmento recuperado, la respuesta es factualmente consistente con él — y aun así lo que llega al usuario no es el documento sino su paráfrasis vertida a través de la distribución del generador. El vocabulario raro se sustituye por sinónimos frecuentes, la sintaxis idiosincrática se normaliza, el registro se aplana. La fórmula compacta: <strong>la huella consultada no es la huella transmitida</strong>. Faithfulness mide consistencia factual; no mide fidelidad estilística ni distribucional. Para corpus donde la forma es parte del contenido (legal, literario, testimonial, histórico), esto es una pérdida real que ninguna métrica estándar de RAG detecta.</p>
 <p>El mismo razonamiento se extiende a las otras dos capas del pipeline, y conviene tenerlas nombradas porque desmontan una promesa frecuente ("RAG resuelve la homogeneización"):</p>
 <p><strong>El índice hereda la deriva del corpus.</strong> El archivo del que la recuperación extrae no está fuera del ecosistema: es el ecosistema, indexado. Si la web indexada se vuelve mayoritariamente sintética, la recuperación devuelve el centro — con cita. RAG desplaza la dependencia de los pesos al índice; no la elimina.</p>
-<p><strong>El recuperador también centra.</strong> Los modelos de embedding y los re-rankers están entrenados y optimizados por relevancia y satisfacción del usuario — las mismas presiones de centrado que el generador. El documento raro puede persistir en la base vectorial mientras deja de ser encontrable: su representación vive lejos de donde caen las consultas, y la disponibilidad sustituye a la existencia. Este es el fundamento de por qué el re-ranking con diversidad (MMR, sección 6.3b) no es un refinamiento cosmético sino una contramedida estructural — y de por qué merece estar en el pipeline de cualquier corpus donde las colas importen. Para la escala de ecosistema de este mismo argumento, ver 20.5.</p>
+<p><strong>El recuperador también centra.</strong> Hipótesis del autor, no un resultado medido aquí: los modelos de embedding y los re-rankers se entrenan y se optimizan por relevancia, y esa presión podría favorecer también lo central. El documento raro puede persistir en la base vectorial mientras deja de ser encontrable: su representación vive lejos de donde caen las consultas, y la disponibilidad sustituye a la existencia. El re-ranking con diversidad (MMR, sección 6.3b) reduce la redundancia entre los resultados y deja sitio a candidatos menos centrales, pero solo reordena lo que el recuperador ya trajo: si el documento raro no entra en el top-K, MMR no lo recupera. Para la escala de ecosistema de este mismo argumento, ver 20.5.</p>
 <h2 id="s74">7.4 Evaluación continua en producción</h2>
 <p>La evaluación no acaba cuando el sistema se despliega. El corpus cambia, las preguntas evolucionan, y los modelos de embedding y LLM se actualizan. Sin monitorización continua, la degradación es silenciosa.</p>
 <table>
@@ -20184,9 +20184,9 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <p>Cuando un sistema RAG falla, sabes exactamente dónde mirar primero y qué herramientas usar para diagnosticarlo en menos de 15 minutos. Tienes un menú de técnicas de optimización para cada capa del pipeline. Y sabes qué monitorizar en producción para detectar la degradación antes de que llegue al usuario.</p>
 </div>
 <hr class="sep"/>
-<h2>7.x Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
-<p>El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sistema RAG. Incluye las cuatro métricas principales de RAGAS y un informe accionable automático. Requiere <code>pip install ragas langchain-openai datasets</code>.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install ragas langchain-openai datasets
+<h2>7.5 Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
+<p>El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sistema RAG. Incluye las cuatro métricas principales de RAGAS y un informe accionable automático. Requiere <code>pip install ragas langchain-openai datasets</code>. El código usa los nombres de columna y la función <code>evaluate</code> de versiones anteriores de RAGAS (<code>question</code>, <code>answer</code>, <code>contexts</code>, <code>ground_truth</code>); la documentación actual recomienda otra API, con <code>user_input</code>, <code>response</code>, <code>retrieved_contexts</code> y <code>reference</code>. Ajusta el código a la versión que tengas instalada.</p>
+<pre><span class="exec-badge">Sin ejecutar en esta edición · sigue la API de RAGAS anterior: comprueba tu versión</span><br/># pip install ragas langchain-openai datasets
 from ragas import evaluate
 from ragas.metrics import (
     faithfulness,

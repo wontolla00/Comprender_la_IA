@@ -51,7 +51,7 @@
 </div>
 </div>
 <div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>
-<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Chunking semántico o jerárquico (padre→hijo) para preservar contexto estructural. Añadir metadata del documento al chunk (título, sección, página). Chunk overlap de 10-15% para queries que cruzan límites de chunk.</p>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;font-size:.77rem;">Chunking semántico o jerárquico (padre→hijo) para preservar contexto estructural. Añadir metadata del documento al chunk (título, sección, página). Chunk overlap de 10-20% (orientativo) para queries que cruzan límites de chunk.</p>
 </div>
 </div>
 </div>
@@ -65,9 +65,9 @@
 </div>
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
 <div style="display:flex;flex-direction:column;gap:5px;">
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Recall@5 y MRR en el golden dataset</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Hit Rate@5 y MRR en el golden dataset (§6.5)</div>
 <div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Prueba búsqueda híbrida (BM25 + vectorial) si el retrieval semántico solo es insuficiente</div>
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Analiza queries con Recall@5=0: ¿el fragmento correcto está en el índice?</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Analiza queries con Hit Rate@5=0: ¿el fragmento correcto está en el índice?</div>
 </div>
 </div>
 <div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">✓ Corrección</div>

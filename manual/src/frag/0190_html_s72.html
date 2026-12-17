@@ -1,14 +1,14 @@
 <h2 id="s72">7.2 Técnicas de optimización por capa</h2>
 <h3>Optimización del corpus</h3>
 <ul>
-<li><strong>Deduplicación semántica:</strong> detecta y elimina documentos casi idénticos con similitud coseno &gt; 0.95. Evita que el sistema recupere la misma información dos veces y deje fuera algo más relevante.</li>
+<li><strong>Deduplicación semántica:</strong> detecta y elimina documentos casi idénticos con similitud coseno &gt; 0.95 (umbral orientativo). Evita que el sistema recupere la misma información dos veces y deje fuera algo más relevante.</li>
 <li><strong>Metadatos de vigencia:</strong> añade <code>valid_from</code> y <code>valid_until</code> a cada documento indexado. Filtra por metadatos en el retrieval antes de buscar por similitud.</li>
 <li><strong>Enriquecimiento con resúmenes:</strong> genera un resumen de cada documento y embeddéalo junto al contenido. Los resúmenes capturan mejor la búsqueda de tema general; el contenido, las preguntas específicas.</li>
 </ul>
 <h3>Optimización del chunking</h3>
 <ul>
 <li><strong>Chunking jerárquico (parent-child):</strong> los chunks pequeños se usan para retrieval preciso; si uno se recupera, se envía al LLM el chunk padre (más grande, más contexto). Combina precisión de búsqueda con riqueza de contexto.</li>
-<li><strong>Solapamiento (overlap):</strong> los chunks se solapan un 10-20% con el siguiente para evitar que el corte parta un argumento a mitad.</li>
+<li><strong>Solapamiento (overlap):</strong> los chunks se solapan un 10-20% (orientativo) con el siguiente para evitar que el corte parta un argumento a mitad.</li>
 <li><strong>Respeta la estructura:</strong> para documentos con secciones, capítulos o artículos, el corte siempre en límites estructurales, nunca en medio de una sección.</li>
 </ul>
 <h3>Chunking contextual: más allá del tamaño fijo</h3>
@@ -18,7 +18,7 @@
 <tbody>
 <tr><td><strong>Chunking semántico</strong></td><td>En vez de cortar por tamaño fijo, detecta cambios de tema midiendo la similitud coseno entre frases consecutivas. Corta cuando la similitud cae bruscamente.</td><td>Documentos narrativos largos con temas variables (informes, transcripts, artículos)</td><td>Medio (embedding de cada frase durante indexación)</td></tr>
 <tr><td><strong>Prefixing con contexto sintético</strong></td><td>Un LLM genera un resumen de 1-2 frases del documento original y lo antepone a cada chunk. El chunk queda como: "[Contexto: documento sobre normativa GDPR sección 4.3 sobre transferencias internacionales] [chunk original…]"</td><td>Corpus con muchos documentos similares donde el chunk pierde significado fuera de su documento origen</td><td>Medio-alto (llamada LLM por chunk durante indexación; amortizable con modelos baratos)</td></tr>
-<tr><td><strong>Late chunking</strong></td><td>Invierte el orden de las operaciones: embebe el documento completo con un encoder de contexto largo y agrupa los vectores por fragmento <em>después</em>. Cada vector arrastra el contexto de todo el documento sin ninguna llamada a un LLM.</td><td>Documentos largos con referencias cruzadas entre secciones (contratos, normativa, papers) donde el prefixing sintético sería demasiado caro</td><td>Bajo (un solo pase de embedding por documento; exige encoder de contexto largo — ver §1.4)</td></tr>
+<tr><td><strong>Late chunking</strong> (Günther et al., 2024, arXiv:2409.04701)</td><td>Invierte el orden de las operaciones: embebe el documento completo con un encoder de contexto largo y agrupa los vectores por fragmento <em>después</em>. Cada vector arrastra el contexto de todo el documento sin ninguna llamada a un LLM.</td><td>Documentos largos con referencias cruzadas entre secciones (contratos, normativa, papers) donde el prefixing sintético sería demasiado caro</td><td>Bajo (un solo pase de embedding por documento; exige encoder de contexto largo — ver §1.4)</td></tr>
 <tr><td><strong>Compresión contextual</strong></td><td>Tras recuperar el top-K, un LLM secundario extrae solo las frases relevantes de cada chunk antes de pasarlo al LLM principal. Reduce ruido y tokens.</td><td>Chunks grandes donde solo una parte es relevante para la query</td><td>Medio (llamada LLM adicional en el path de query)</td></tr>
 </tbody>
 </table>
@@ -51,7 +51,7 @@
 <td><strong>Multi-query retrieval</strong></td>
 <td>Un LLM genera 3-5 reformulaciones de la pregunta original (sinónimos, ángulos alternativos, subpreguntas). Se recuperan resultados para cada variante y se fusionan con RRF o deduplicación por ID.</td>
 <td>Preguntas ambiguas o formuladas con terminología distinta a la del corpus</td>
-<td>1 llamada LLM extra + retrieval paralelo. ~+200-400 ms</td>
+<td>1 llamada LLM extra + retrieval paralelo. ~+200-400 ms (orientativo: depende del modelo y de la red)</td>
 </tr>
 <tr>
 <td><strong>Step-back prompting</strong></td>
@@ -61,7 +61,7 @@
 </tr>
 <tr>
 <td><strong>HyDE (Hypothetical Document Embeddings)</strong> — Gao et al., 2022 (<a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener">arXiv:2212.10496</a>)</td>
-<td>El LLM genera un fragmento hipotético de cómo sería la respuesta ideal, y ese fragmento — no la query original — se usa como vector de búsqueda. Funciona porque el espacio de embeddings es más denso entre fragmentos que entre preguntas y fragmentos.</td>
+<td>El LLM genera un fragmento hipotético de cómo sería la respuesta ideal, y ese fragmento — no la query original — se usa como vector de búsqueda. Idea de Gao et al. (2022, arXiv:2212.10496): un documento hipotético, aunque contenga detalles falsos, se parece más a los documentos reales que la pregunta; solo se leyó el resumen del artículo.</td>
 <td>Preguntas muy específicas con vocabulario técnico; dominios donde las preguntas y los documentos tienen distribuciones léxicas muy distintas</td>
 <td>1 llamada LLM. Riesgo: el fragmento hipotético puede alucinar y sesgar el retrieval. Los autores sostienen que el codificador filtra los detalles falsos del fragmento; su resumen no cuantifica cuánto</td>
 </tr>

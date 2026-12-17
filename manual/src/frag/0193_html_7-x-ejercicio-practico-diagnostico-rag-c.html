@@ -1,6 +1,6 @@
-<h2>7.x Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
-<p>El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sistema RAG. Incluye las cuatro métricas principales de RAGAS y un informe accionable automático. Requiere <code>pip install ragas langchain-openai datasets</code>.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install ragas langchain-openai datasets
+<h2>7.5 Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
+<p>El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sistema RAG. Incluye las cuatro métricas principales de RAGAS y un informe accionable automático. Requiere <code>pip install ragas langchain-openai datasets</code>. El código usa los nombres de columna y la función <code>evaluate</code> de versiones anteriores de RAGAS (<code>question</code>, <code>answer</code>, <code>contexts</code>, <code>ground_truth</code>); la documentación actual recomienda otra API, con <code>user_input</code>, <code>response</code>, <code>retrieved_contexts</code> y <code>reference</code>. Ajusta el código a la versión que tengas instalada.</p>
+<pre><span class="exec-badge">Sin ejecutar en esta edición · sigue la API de RAGAS anterior: comprueba tu versión</span><br/># pip install ragas langchain-openai datasets
 from ragas import evaluate
 from ragas.metrics import (
     faithfulness,

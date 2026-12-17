@@ -2,6 +2,14 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v228 (17/12/2026) — Cap. 7: puntos B6–B13 del informe de revisión
+
+- §7.1 y §7.2: solapamiento unificado en 10-20 % (orientativo); el widget de 7.1 usa Hit Rate@5 y MRR (como §6.5) en lugar de Recall@5.
+- §7.2: HyDE sin la explicación sin fuente («espacio de embeddings más denso»; ahora, la idea de Gao et al. 2022, arXiv:2212.10496, solo resumen leído); late chunking con su cita (Günther et al., 2024, arXiv:2409.04701); latencia de multi-query y umbral de deduplicación marcados como orientativos.
+- §7.3: Self-RAG con arXiv:2310.11511 e ICLR 2024; frases de proceso retiradas («Caso real citado, verificado antes de escribirlo»); el recuperador «centra» pasa a hipótesis del autor y MMR deja de presentarse como contramedida estructural (solo reordena lo ya recuperado).
+- Ejercicio renumerado 7.5; la etiqueta «Ejecutable» se sustituye por «Sin ejecutar en esta edición» con aviso de que el código usa la API anterior de RAGAS.
+- No verificado: la API actual de RAGAS (solo la documentación de Context Precision); el código del ejercicio sigue sin ejecutarse. Pendientes: C14 (recuadro Adaptive-RAG/CRAG, ≈ 860 palabras) y C15 (fidelidad distribucional), que requieren elegir destino.
+
 ## v227 (17/12/2026) — Cap. 7: errores y contradicciones del informe de revisión
 
 - §7.4: la regla de los tres umbrales de faithfulness contradecía sus cifras. Ahora: bloqueo 0.70 ≤ promedio semanal 0.75 ≤ alerta por interacción 0.80, con la razón de cada orden.
