@@ -18,11 +18,11 @@ print(f"Tokens comprimidos: {resultado['compressed_tokens']}")
 print(f"Ratio real: {resultado['ratio']}")  # comprueba el tipo del valor devuelto en tu versión
 prompt_comprimido = resultado['compressed_prompt']</pre>
 <h3>Prompt caching</h3>
-<p>Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en muchas consultas, los proveedores ofrecen caching que reduce el coste de esos tokens entre un 50% y un 90%. Ver Capítulo 15 (MLOps) para la implementación en producción.</p>
+<p>Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en muchas consultas, los proveedores ofrecen caching: leer esos tokens de la caché cuesta una fracción del precio de entrada (descuentos de entre el 50 % y el 90 % o más según proveedor y modelo, dic. 2026), y en algunos proveedores escribir en ella cuesta más que la entrada normal (Anthropic: 1,25× o 2×), de modo que solo compensa si el prefijo se reutiliza. Ver <a href="#s154b">§15.4b</a> (tabla fechada) y el Capítulo 15 (MLOps) para la implementación en producción.</p>
 <p class="vida-enlace"><em>Material volátil: <a href="#s88-proxies">§8.8 (caching como capa externa: proxies transparentes)</a>, en volatil/herramientas.</em></p>
 <div class="warning">
 <strong>⚠️ Prompt compression y modelos de razonamiento</strong>
-    No apliques compresión agresiva a prompts dirigidos a modelos de razonamiento nativo (o1, o3). Estos modelos son más sensibles a la pérdida de contexto que los modelos estándar; la compresión puede degradar significativamente la calidad del razonamiento.
+    No asumas que la compresión es inocua con modelos de razonamiento nativo (o1, o3): en este manual no hay una medición con ellos, y en un estudio de 2026 (arXiv:2603.23527, según su resumen) el efecto de comprimir dependía mucho del benchmark. Evalúa con tu métrica antes y después de comprimir.
   </div>
 <h3>Semantic caching</h3>
 <p>El caching de prefijo de arriba solo ahorra cuando el prompt es <em>idéntico</em> al de una consulta anterior, carácter a carácter. El semantic caching resuelve un caso distinto: consultas <em>parecidas pero no iguales</em> — "¿cuál es la política de vacaciones?" y "¿cuántos días de vacaciones tengo?" — que un usuario de un sistema RAG formula de mil maneras sobre la misma pregunta de fondo. El mecanismo: se embebe la consulta entrante, se busca por similitud contra un índice de consultas ya respondidas, y si la distancia queda por debajo de un umbral, se devuelve la respuesta cacheada sin volver a llamar al LLM.</p>

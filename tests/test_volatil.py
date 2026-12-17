@@ -82,6 +82,7 @@ EDITADOS = EDITADOS + ('🔍 Caso real citado, verificado antes de escribirlo', 
 EDITADOS = EDITADOS + ('DSPy (Stanford, 2023–2025) abstrae el prompt engineering como un problema de optimización.',)  # v236
 EDITADOS = EDITADOS + ('Usas un modelo de razonamiento nativo (o1, o3, Gemini Thinking)',)  # v237
 EDITADOS = EDITADOS + ('Generated Knowledge Prompting:',)  # v239
+EDITADOS = EDITADOS + ('Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en m',)  # v240
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

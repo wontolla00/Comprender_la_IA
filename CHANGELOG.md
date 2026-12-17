@@ -2,6 +2,11 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v240 (17/12/2026) — Cap. 8, §8.8: caching fechado y advertencia de compresión (B8)
+
+- Caching: el descuento «50-90 %» pasa a «50-90 % o más según proveedor y modelo, dic. 2026», se añade que escribir en caché puede costar más que la entrada normal (Anthropic 1,25× o 2×) y se enlaza §15.4b.
+- Compresión y modelos de razonamiento: se retira «más sensibles a la pérdida de contexto… degradar significativamente» (sin fuente); queda la recomendación de medir antes y después, con arXiv:2603.23527 como referencia.
+
 ## v239 (17/12/2026) — Cap. 8, §8.5: Self-ask, Reflexion y Generated Knowledge con fuente (B7)
 
 - Self-ask (Press et al., 2022, arXiv:2210.03350), Reflexion (Shinn et al., 2023, arXiv:2303.11366) y Generated Knowledge Prompting (Liu et al., 2022, arXiv:2110.08387) llevan ahora su cita y una descripción ajustada a los resúmenes de los artículos.
