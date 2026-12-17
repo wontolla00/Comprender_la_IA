@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v232 (17/12/2026) — Cap. 8: Chain-of-Thought con fuente y few-shot unificado (B1)
+
+- §8.2: el Chain-of-Thought cita a Wei et al. (2022, arXiv:2201.11903) y acota la afirmación a lo que el artículo muestra (aritmética, sentido común y razonamiento simbólico, en modelos suficientemente grandes, con ejemplos que incluyen el razonamiento). Se retira «mejora significativamente la calidad», sin fuente.
+- §8.2 y §8.4c: el número de ejemplos few-shot aparecía como 2-5, 2-6 y 4-6 sin distinguir. Ahora: 2-5 como punto de partida orientativo; 4-6 solo para los «ejemplos de oro» de frontera, también orientativo y a ajustar con el golden dataset.
+- Registro: `taller/Registro_manual_v231_a_v232.md`.
+
 ## v231 (17/12/2026) — Cap. 8, §8.7b: cifras de Chakrabarti verificadas contra la v2
 
 - Recuadro «Respaldo empírico externo» de §8.7b (sección ★ Propuesta del autor, aprobado por el autor): las cifras citaban la v1 (11/08/2026) del artículo arXiv:2608.11095; se verificaron leyendo los PDF completos de la v1 y la v2 (20/11/2026).

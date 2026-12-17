@@ -1,6 +1,6 @@
 <h2 id="s82">8.2 Las técnicas con mayor impacto</h2>
 <h3>Few-shot prompting: el instrumento más potente</h3>
-<p>Proporcionar 2-5 ejemplos del par (input, output esperado) dentro del prompt es la técnica con mayor retorno por inversión. El modelo aprende el patrón de tus ejemplos mucho mejor que de cualquier descripción abstracta.</p>
+<p>Proporcionar unos pocos ejemplos (2-5 como punto de partida orientativo) del par (input, output esperado) dentro del prompt es la técnica con mayor retorno por inversión. El modelo aprende el patrón de tus ejemplos mucho mejor que de cualquier descripción abstracta.</p>
 <pre>Tarea: Clasifica el sentimiento de estas reseñas como POSITIVO, NEGATIVO o NEUTRO.
 
 Ejemplos:
@@ -17,7 +17,7 @@ Ahora clasifica:
 Reseña: "{{reseña_a_clasificar}}"
 Sentimiento:</pre>
 <h3>Chain-of-Thought (CoT): fuerza al modelo a razonar</h3>
-<p>Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que "piense paso a paso" antes de dar la respuesta mejora significativamente la calidad. El razonamiento visible también facilita detectar cuándo el modelo comete un error intermedio.</p>
+<p>Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que razone paso a paso antes de dar la respuesta (o mostrarle ejemplos que incluyan ese razonamiento) mejora el rendimiento en tareas de aritmética, sentido común y razonamiento simbólico en modelos suficientemente grandes (Wei et al., 2022, arXiv:2201.11903). El razonamiento visible también facilita detectar cuándo el modelo comete un error intermedio.</p>
 <pre>Analiza si este contrato cumple las tres condiciones siguientes.
 Razona cada condición por separado antes de dar tu conclusión final.
 

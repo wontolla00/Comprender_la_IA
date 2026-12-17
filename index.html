@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v231</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v232</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v231 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v232 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20304,7 +20304,7 @@ if all(v &gt;= 0.8 for v in [resultado['faithfulness'], resultado['answer_releva
 </ul>
 <h2 id="s82">8.2 Las técnicas con mayor impacto</h2>
 <h3>Few-shot prompting: el instrumento más potente</h3>
-<p>Proporcionar 2-5 ejemplos del par (input, output esperado) dentro del prompt es la técnica con mayor retorno por inversión. El modelo aprende el patrón de tus ejemplos mucho mejor que de cualquier descripción abstracta.</p>
+<p>Proporcionar unos pocos ejemplos (2-5 como punto de partida orientativo) del par (input, output esperado) dentro del prompt es la técnica con mayor retorno por inversión. El modelo aprende el patrón de tus ejemplos mucho mejor que de cualquier descripción abstracta.</p>
 <pre>Tarea: Clasifica el sentimiento de estas reseñas como POSITIVO, NEGATIVO o NEUTRO.
 
 Ejemplos:
@@ -20321,7 +20321,7 @@ Ahora clasifica:
 Reseña: "{{reseña_a_clasificar}}"
 Sentimiento:</pre>
 <h3>Chain-of-Thought (CoT): fuerza al modelo a razonar</h3>
-<p>Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que "piense paso a paso" antes de dar la respuesta mejora significativamente la calidad. El razonamiento visible también facilita detectar cuándo el modelo comete un error intermedio.</p>
+<p>Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que razone paso a paso antes de dar la respuesta (o mostrarle ejemplos que incluyan ese razonamiento) mejora el rendimiento en tareas de aritmética, sentido común y razonamiento simbólico en modelos suficientemente grandes (Wei et al., 2022, arXiv:2201.11903). El razonamiento visible también facilita detectar cuándo el modelo comete un error intermedio.</p>
 <pre>Analiza si este contrato cumple las tres condiciones siguientes.
 Razona cada condición por separado antes de dar tu conclusión final.
 
@@ -20435,7 +20435,7 @@ const response = await openai.chat.completions.create({
     Afirmar que un buen system prompt convierte al LLM en un sistema determinista, reproducible y auditable es una simplificación incorrecta. El prompt comprime la distribución de outputs, pero no elimina la naturaleza probabilística del modelo. Con temperatura=0 y semilla fija en la misma infraestructura, se obtiene reproducibilidad funcional alta (el manual no fija una cifra medida), no determinismo absoluto. Las fuentes reales de variación en producción son: actualizaciones del modelo por el proveedor, cambios de infraestructura y llamadas concurrentes sin semilla fijada.
   </div>
 <h2 id="s84c" data-nivel="profundidad">8.4c Few-shot como técnica de calibración cultural y de dominio</h2>
-<p>El few-shot prompting proporciona 2-6 ejemplos del par (input → output esperado) dentro del prompt. Es la técnica con mayor retorno por inversión para dominios con lenguaje específico, porque opera como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
+<p>El few-shot prompting proporciona unos pocos ejemplos (2-5 como punto de partida; ver §8.2) del par (input → output esperado) dentro del prompt. Es la técnica con mayor retorno por inversión para dominios con lenguaje específico, porque opera como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
 <h3>Por qué los modelos aprenden por analogía, no solo por definición</h3>
 <p>Aunque el system prompt puede <em>definir</em> teóricamente los criterios, los modelos de lenguaje tienen mucha mayor dificultad para aplicar definiciones abstractas que para replicar patrones concretos. Esta asimetría tiene consecuencias prácticas importantes:</p>
 <div class="comparativa">
@@ -20457,7 +20457,7 @@ Contexto cultural: [descripción del lenguaje y normas específicas del dominio]
 No censures el lenguaje natural del entorno — tu objetivo es detectar [descripción precisa de lo problemático].
 
 // CAPA 2: Few-shot — los "ejemplos de oro"
-// Incluir 4-6 ejemplos frontera con razonamiento explícito:
+// Incluir 4-6 ejemplos frontera con razonamiento explícito (rango orientativo; ajústalo midiendo en el golden dataset):
 
 Ejemplo 1:
 Mensaje: "[Texto con vocabulario específico del dominio, pero contenido legítimo]"
@@ -20477,10 +20477,10 @@ Mensaje: {{mensaje}}
 </code></pre>
 <div class="callout">
 <strong>💡 Por qué los ejemplos deben incluir el razonamiento</strong>
-    Cuando el few-shot incluye el proceso de pensamiento en cada ejemplo (no solo la clasificación final), el modelo replica ese razonamiento en producción (Chain-of-Thought implícito). Esto produce dos ventajas: mayor precisión en casos frontera, y outputs auditables donde se puede leer por qué el modelo tomó una decisión.
+    Cuando el few-shot incluye el proceso de pensamiento en cada ejemplo (no solo la clasificación final), el modelo replica ese razonamiento en producción (Chain-of-Thought implícito, ver §8.2). Esto produce dos ventajas: mayor precisión en casos frontera, y outputs auditables donde se puede leer por qué el modelo tomó una decisión.
   </div>
 <h3>Cuándo el few-shot supera al fine-tuning</h3>
-<p>Un conjunto de 4-6 ejemplos cuidadosamente seleccionados (los "ejemplos de oro") supera frecuentemente al fine-tuning en las primeras fases de un proyecto porque:</p>
+<p>Un conjunto reducido (orientativamente 4-6) de ejemplos cuidadosamente seleccionados (los "ejemplos de oro") supera frecuentemente al fine-tuning en las primeras fases de un proyecto porque:</p>
 <ul>
 <li>No requiere corpus labellisé de miles de ejemplos</li>
 <li>Los criterios pueden modificarse cambiando el prompt, sin reentrenar</li>
