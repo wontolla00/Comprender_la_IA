@@ -3,7 +3,7 @@
 <table>
 <thead><tr><th scope="col">Métrica</th><th scope="col">Qué mide</th><th scope="col">Umbral orientativo en producción</th></tr></thead>
 <tbody>
-<tr><td>Hit Rate@5</td><td>¿El documento correcto aparece en los 5 primeros resultados?</td><td>&gt; 0.85</td></tr>
+<tr><td>Hit Rate@5</td><td>¿El documento correcto aparece en los 5 primeros resultados?</td><td>&gt; 0.85 (objetivo orientativo; alarma por debajo de 0.80)</td></tr>
 <tr><td>MRR (Mean Reciprocal Rank)</td><td>Media, sobre las consultas, del inverso del puesto del primer resultado relevante (1/puesto)</td><td>&gt; 0.70</td></tr>
 <tr><td>Recall@10</td><td>¿Cuántos de los documentos relevantes aparecen en los 10 primeros?</td><td>&gt; 0.90</td></tr>
 <tr><td>NDCG</td><td>Calidad del ranking ponderada por posición y relevancia</td><td>Depende del dominio</td></tr>
@@ -11,7 +11,7 @@
 </table>
 <div class="warning">
 <strong>⚠️ Error típico de diagnóstico</strong>
-    Cuando el sistema RAG produce respuestas incorrectas, el primer instinto suele ser "mejorar el prompt" o "usar un modelo mejor". Con frecuencia, el problema está antes: en el retrieval. Mide siempre Hit Rate@5 primero. Si es inferior a 0.80, el LLM no puede salvarte: está respondiendo sobre documentos que no son los correctos.
+    Cuando el sistema RAG produce respuestas incorrectas, el primer instinto suele ser "mejorar el prompt" o "usar un modelo mejor". Con frecuencia, el problema está antes: en el retrieval. Mide siempre Hit Rate@5 primero. Si es inferior a 0.80 (umbral de alarma orientativo), el LLM no puede salvarte: está respondiendo sobre documentos que no son los correctos.
   </div>
 <div class="nota" id="s65-ejemplo-2026-11">
 <strong>🔎 Ejemplo (2026-11) · Las cuatro métricas sobre una misma consulta, calculadas a mano</strong>

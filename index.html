@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v224</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v225</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v224 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v225 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1463,7 +1463,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6114">· 6.11.4 Los tres paradigmas: cuándo usar cada uno</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6115">· 6.11.5 La tabla completa de decisión de retrieval</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6116">· 6.11.6 Tres memorias distintas, no una: procedimiento, corrección, relación</a></div>
-<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6117">· 6.11.7 Dónde vive el grafo en este mismo proyecto</a></div>
+<div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6117">· 6.11.7 Memoria de relación y capa de grafo: el mismo objeto</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s612">· 6.12 DocLang: cuando el documento se escribe para la máquina</a><span class="badge-propuesta">★ Propuesta del autor</span><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span><span style="background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">📘 Recomendado</span><span style="background:#ede9fe;color:#5b21b6;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;"></span></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6121">· 6.12.1 El problema que DocLang intenta resolver</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s6122">· 6.12.2 Quién está detrás y por qué importa</a></div>
@@ -16146,7 +16146,7 @@ syncInputs();
 <script>
   (function(){
     var queries=[
-      {q:'Art. 6(2)(b) AI Act',bm25:'🟢 MUY ALTO — coincidencia exacta de la cita legal: "Art.", "6", "(2)", "(b)", "AI", "Act". TF-IDF dará score muy alto al documento que contiene exactamente esta referencia.',vec:'🔴 BAJO — el embedding no puede distinguir "Art. 6(2)(a)" de "Art. 6(2)(b)". Los vectores son semánticamente similares porque ambas son referencias legales al mismo artículo.',winner:'BM25',why:'Cuando la búsqueda requiere coincidencia exacta de identificadores (artículos, cláusulas, referencias), BM25 es insustituible. Un embedding no puede capturar la diferencia entre sub-apartados del mismo artículo.'},
+      {q:'Art. 6(3)(b) AI Act',bm25:'🟢 MUY ALTO — coincidencia exacta de la cita legal: "Art.", "6", "(3)", "(b)", "AI", "Act". TF-IDF dará score muy alto al documento que contiene exactamente esta referencia.',vec:'🔴 BAJO — el embedding no puede distinguir "Art. 6(3)(a)" de "Art. 6(3)(b)". Los vectores son semánticamente similares porque ambas son referencias legales al mismo artículo.',winner:'BM25',why:'Cuando la búsqueda requiere coincidencia exacta de identificadores (artículos, cláusulas, referencias), BM25 es insustituible. Un embedding no puede capturar la diferencia entre sub-apartados del mismo artículo.'},
       {q:'¿Cómo saber si un sistema es de alto riesgo?',bm25:'🔴 BAJO — ninguna palabra clave de la query ("cómo", "saber", "si") coincide exactamente con los términos técnicos del corpus. "alto riesgo" podría tener buen score si aparece en los documentos.',vec:'🟢 ALTO — el embedding entiende la intención: "cómo saber si" → criterios de clasificación. Recuperará documentos que expliquen los criterios de alto riesgo aunque no usen las mismas palabras.',winner:'Vectorial',why:'Queries en lenguaje natural con intención conceptual son el territorio de la búsqueda vectorial. El usuario pregunta por un proceso, no por un término exacto.'},
       {q:'BERT-family domain adaptation',bm25:'🟢 ALTO — "BERT-family" es un término técnico específico con alta TF-IDF (infrecuente en el corpus general). "domain adaptation" también es un término técnico distintivo.',vec:'🟡 MEDIO — el embedding conoce BERT y domain adaptation como conceptos relacionados, pero puede recuperar documentos sobre fine-tuning general que no mencionan explícitamente BERT.',winner:'Híbrida (ventaja BM25)',why:'Términos técnicos específicos del dominio técnico favorecen a BM25. La búsqueda híbrida aprovecha la precisión léxica de BM25 mientras la vectorial complementa con contexto semántico.'},
       {q:'¿Qué requisitos hay para los proveedores de IA?',bm25:'🔴 BAJO — "requisitos", "proveedores" son palabras comunes con bajo IDF. La query no contiene términos técnicos que discriminen bien.',vec:'🟢 ALTO — el embedding entiende que "requisitos para proveedores" → obligaciones, compliance, AI Act. Recuperará documentos sobre obligaciones legales aunque usen vocabulario distinto.',winner:'Vectorial',why:'Preguntas genéricas sobre obligaciones o requisitos son consultas conceptuales donde la semántica importa más que las palabras exactas. El vectorial supera claramente al léxico aquí.'},
@@ -16204,7 +16204,7 @@ syncInputs();
 #hibw72 h2.h1{font-size:1.1rem;color:var(--text);margin:0}
 </style>
 <h2 class="h1">Búsqueda híbrida — ponderada vs RRF</h2>
-<p class="sub">Manual distingue: RRF = 1/(k+rango), no normaliza scores; RRF es más robusto que la combinación lineal ponderada. Pruébalo con las dos.</p>
+<p class="sub">RRF = 1/(k+rango) no normaliza scores. Cormack et al. (2009) la compararon con Condorcet y con métodos de aprendizaje de ranking, no con la combinación lineal ponderada: pruébalas con las dos.</p>
 
 <div class="card">
 <label style="font-size:.8rem;font-weight:700">Query</label>
@@ -16234,7 +16234,7 @@ syncInputs();
 </div>
 
 <div class="warn yellow">
-<strong>Manual:</strong> RRF declarado más robusto que ponderada porque no depende de normalización de scores. Código ejemplo del manual usa ponderada como baseline y etiqueta RRF como alternativa robusta.
+<strong>Nota:</strong> RRF evita normalizar scores (Cormack et al., 2009; k=60 fijado en un estudio piloto). Frente a la combinación lineal ponderada no hay aquí una comparación propia: valídalas con tu golden dataset.
 </div>
 </div>
 
@@ -16292,8 +16292,8 @@ render();
 <tbody>
 <tr><td>Sin re-ranking</td><td>Los top-K del retrieval van directamente al LLM</td><td>Ninguno</td><td>Línea base</td></tr>
 <tr><td>Cross-encoder (open-weight)</td><td>Modelo local evalúa cada par (query, documento) conjuntamente. Sin llamada API.</td><td>Bajo-medio (CPU/GPU propia)</td><td>+10-20% en calidad</td></tr>
-<tr><td>BGE-Reranker-v2-m3</td><td>Reranker multilingüe open-weight de BAAI. Corre en CPU con 500 ms en 20 docs.</td><td>Muy bajo (self-hosted)</td><td>+8-18%</td></tr>
-<tr><td>Jina Reranker v3</td><td>Multilingüe, soporta 89 idiomas, excelente en español técnico.</td><td>Bajo (API o self-hosted)</td><td>+8-15%</td></tr>
+<tr><td>BGE-Reranker-v2-m3</td><td>Reranker multilingüe open-weight de BAAI. Corre en CPU (orden de 500 ms para 20 docs; cifra orientativa, no medida en esta edición).</td><td>Muy bajo (self-hosted)</td><td>+8-18%</td></tr>
+<tr><td>Jina Reranker v3</td><td>Multilingüe, soporta 93 idiomas listados en su ficha (24 de entrenamiento; evaluado en MIRACL con 18).</td><td>Bajo (API o self-hosted)</td><td>+8-15%</td></tr>
 <tr><td>Cohere Rerank</td><td>API de re-ranking gestionada con modelos propios de Cohere</td><td>Medio (por llamada API)</td><td>+8-15%</td></tr>
 <tr><td>LLM-as-reranker</td><td>El LLM puntúa la relevancia de cada fragmento</td><td>Alto (tokens por fragmento)</td><td>+5-12%, variable</td></tr>
 </tbody>
@@ -16302,7 +16302,7 @@ render();
 <div class="nota" id="s63-mecanismo-2026-11"><strong>🔎 Matiz (2026-11) · Por qué hay dos etapas, y qué cuesta la segunda</strong> El recuperador inicial (bi-encoder) codifica cada documento por separado, así que sus vectores se calculan una vez y se indexan: buscar entre millones es una comparación rápida. El cross-encoder, en cambio, lee la consulta y el documento <em>juntos</em>, y cada palabra de uno puede atender a cada palabra del otro. Eso lo hace más preciso y es también lo que impide precomputar nada: hay que ejecutar el modelo una vez por cada par (consulta, candidato) en el momento de la consulta. De ahí el embudo (millones de documentos, decenas o cientos de candidatos, los pocos que llegan al LLM) y que el coste crezca de forma aproximadamente lineal con el número de candidatos. Con la cifra de arriba (BGE-v2-m3, unos 500 ms por 20 documentos en CPU), reordenar 100 candidatos serían del orden de 2,5 s. Es una extrapolación lineal de este manual, no una medición; en GPU suele ser bastante menos, así que el hardware pesa tanto como el modelo. Mide en el tuyo antes de fijar cuántos candidatos reordenas. <strong>Y la puntuación no es una probabilidad.</strong> Un cross-encoder devuelve un logit; aplicarle una sigmoide lo acota a [0, 1], pero no lo calibra (<a href="#s31b">§3.1b</a>): un 0,9 no significa que el 90 % de esos casos sean relevantes. Sirve para ordenar; úsalo como umbral solo después de calibrarlo con tus datos.</div>
 <div class="callout">
 <strong>💡 Rerankers open-weight: la alternativa económica para producción</strong>
-    Cohere Rerank es excelente pero introduce dependencia de API externa y coste por llamada. Para producción con presupuesto ajustado o requisitos de privacidad, <strong>BGE-Reranker-v2-m3</strong> (HuggingFace: BAAI/bge-reranker-v2-m3) y <strong>Jina Reranker v3</strong> ofrecen precisión comparable ejecutándose localmente. BGE-v2-m3 en CPU tarda ~500 ms para 20 documentos — perfectamente aceptable si el re-ranking no está en el path crítico de latencia. Para corpus en español técnico, Jina v3 suele superar a las alternativas por su cobertura multilingüe.
+    Cohere Rerank es excelente pero introduce dependencia de API externa y coste por llamada. Para producción con presupuesto ajustado o requisitos de privacidad, <strong>BGE-Reranker-v2-m3</strong> (HuggingFace: BAAI/bge-reranker-v2-m3) y <strong>Jina Reranker v3</strong> ofrecen precisión comparable ejecutándose localmente. BGE-v2-m3 en CPU tarda del orden de 500 ms para 20 documentos (orientativo) — perfectamente aceptable si el re-ranking no está en el path crítico de latencia. Jina v3 obtiene el mejor BEIR de su propia comparativa (61,85 frente a 56,51 de BGE-v2-m3), pero en MIRACL, multilingüe, BGE-v2-m3 queda por delante (69,32 frente a 66,83; Wang et al., arXiv 2509.25085). Para español técnico, compara ambos con tu golden dataset.
     <br/><br/>
 <strong>Patrón de fallback económico:</strong> usa el cross-encoder local para el 90% del tráfico y reserva Cohere para los casos donde el sistema detecte baja confianza (scores muy cercanos entre los top-3 candidatos).
   </div>
@@ -16342,7 +16342,7 @@ render();
 </table>
 <div class="callout">
 <strong>💡 MMR en LangChain y LlamaIndex</strong>
-    Ambos frameworks implementan MMR de forma nativa. En LangChain: <code>vectorstore.as_retriever(search_type="mmr", search_kwargs={"k": 5, "lambda_mult": 0.7})</code>. En LlamaIndex: <code>VectorIndexRetriever(similarity_top_k=20)</code> seguido de un <code>MMRPostprocessor(threshold=0.7)</code>. El patrón habitual: recuperar un top-K amplio (20-50 candidatos) con el retrieval estándar, y luego aplicar MMR para reducir a los 5-10 fragmentos finales que pasarán al LLM.
+    Ambos frameworks implementan MMR de forma nativa. En LangChain: <code>vectorstore.as_retriever(search_type="mmr", search_kwargs={"k": 5, "lambda_mult": 0.7})</code>. En LlamaIndex, MMR se activa como modo de consulta del vector store (<code>vector_store_query_mode="mmr"</code>, con un umbral <code>mmr_threshold</code>); comprueba los nombres en la documentación de tu versión. El λ original (Carbonell y Goldstein, 1998) pondera relevancia frente a novedad: λ=1 es ranking por relevancia pura, y sus autores sugieren valores bajos (≈0,3) para explorar el espacio de información y más altos (≈0,7) para centrarse en la consulta. El patrón habitual: recuperar un top-K amplio (20-50 candidatos) con el retrieval estándar, y luego aplicar MMR para reducir a los 5-10 fragmentos finales que pasarán al LLM.
   </div>
 <!-- ═══ DIAGRAMA: MMR ═══ -->
 <p style="margin:10px 0 12px;font-size:0.92rem;line-height:1.7;color:#374151;">
@@ -16435,7 +16435,7 @@ render();
 </table>
 <div class="warning">
 <strong>⚠️ El error clásico con MMR</strong>
-    Activar MMR sin ajustar el pool de candidatos inicial. Si recuperas solo 5 documentos y luego aplicas MMR, el resultado es casi igual al retrieval estándar — no hay suficientes candidatos para seleccionar. MMR necesita un pool amplio (mínimo 3-4× el top-K final) para que la selección por diversidad tenga efecto real. Recupera 20-50, filtra a 5-10 con MMR.
+    Activar MMR sin ajustar el pool de candidatos inicial. Si recuperas solo 5 documentos y luego aplicas MMR, el resultado es casi igual al retrieval estándar — no hay suficientes candidatos para seleccionar. MMR necesita un pool amplio (orientativamente 3-4× el top-K final) para que la selección por diversidad tenga efecto real. Recupera 20-50, filtra a 5-10 con MMR.
   </div>
 <h2 id="s64">6.4 Índices ANN: la ingeniería detrás de la velocidad</h2>
 <p>Con millones de vectores, comparar la query contra todos ellos uno a uno es computacionalmente inviable. Los algoritmos de búsqueda aproximada de vecinos (ANN) resuelven esto sacrificando una pequeña cantidad de precisión a cambio de velocidad:</p>
@@ -16453,7 +16453,7 @@ render();
     Para corpus menores de 100K documentos, la búsqueda exacta (Flat) es perfectamente viable y elimina la complejidad de configurar HNSW. Por encima de eso, HNSW con los parámetros por defecto de cualquier BD vectorial moderna suele dar resultados suficientes (regla práctica del autor, sin cifra medida). No necesitas tunear el índice hasta que tengas evidencia de que el rendimiento es un problema real.
   </div>
 <h3>Caso de estudio: compresión de índices — cuando la cuantización llega al retrieval</h3>
-<p>La misma idea que en <a href="#s57c">§5.7c</a> aplica a los pesos del modelo — reducir la precisión para reducir el tamaño — se aplica también al índice vectorial, y la aritmética es igual de contundente: 10 millones de vectores en float32 ocupan ~31 GB; cuantizados a 2-4 bits, alrededor de 4 GB. Motores recientes como <em>Turbovec</em> ilustran hacia dónde va esta ingeniería: cuantización a 2-4 bits sin fase de entrenamiento separada (a diferencia de PQ, que requiere entrenar los codebooks), instrucciones SIMD (NEON/AVX) para comparar vectores comprimidos sin descomprimirlos, y filtrado <em>dentro</em> de la búsqueda — por tenant, permisos o fecha — en lugar del post-filtrado clásico que obliga a recuperar de más para descartar después. El dato honesto: en los escenarios más agresivos de 2 bits, FAISS todavía gana en algunos casos — no es una superioridad universal, es un punto distinto en el mismo triángulo velocidad-precisión-memoria de la tabla anterior. La lección transferible no es la herramienta sino el patrón: el coste de memoria del índice es una variable de diseño tan optimizable como el coste de inferencia del modelo.</p>
+<p>La misma idea que en <a href="#s57c">§5.7c</a> aplica a los pesos del modelo — reducir la precisión para reducir el tamaño — se aplica también al índice vectorial, y la aritmética es igual de contundente: 10 millones de vectores de 768 dimensiones en float32 ocupan ~31 GB; cuantizados a 2-4 bits, alrededor de 4 GB. Motores recientes como <em>Turbovec</em> ilustran hacia dónde va esta ingeniería: cuantización a 2-4 bits sin fase de entrenamiento separada (a diferencia de PQ, que requiere entrenar los codebooks), instrucciones SIMD (NEON/AVX) para comparar vectores comprimidos sin descomprimirlos, y filtrado <em>dentro</em> de la búsqueda — por tenant, permisos o fecha — en lugar del post-filtrado clásico que obliga a recuperar de más para descartar después. El dato honesto: no es una superioridad universal (las cifras de velocidad y precisión proceden del propio proyecto, sin contraste independiente aquí); es un punto distinto en el mismo triángulo velocidad-precisión-memoria de la tabla anterior. La lección transferible no es la herramienta sino el patrón: el coste de memoria del índice es una variable de diseño tan optimizable como el coste de inferencia del modelo.</p>
 <h3 id="s64b">6.4b Calculadora: cuánto pesa tu índice antes de elegir el motor</h3>
 <p>El tamaño de un índice vectorial es una multiplicación, y conviene hacerla antes de elegir motor o infraestructura: <strong>chunks × dimensión × bytes por valor</strong>. Dos palancas la reducen sin cambiar de arquitectura: la <em>dimensión</em> (truncar embeddings Matryoshka, <a href="#s24c">§2.4c</a>) y la <em>precisión</em> de cada valor (cuantización, §6.4 arriba y <a href="#s57c">§5.7c</a>). Se componen: media dimensión y un cuarto de precisión son un octavo del tamaño. La figura calcula ambas a la vez. Usa gigabytes decimales (1 GB = 10⁹ bytes) y solo cuenta los vectores, multiplicados por la sobrecarga y las réplicas que tú indiques.</p>
 <section id="cal64" aria-label="Calculadora interactiva: tamaño de un índice vectorial según dimensión y precisión">
@@ -16539,7 +16539,7 @@ render();
 <table>
 <thead><tr><th scope="col">Métrica</th><th scope="col">Qué mide</th><th scope="col">Umbral orientativo en producción</th></tr></thead>
 <tbody>
-<tr><td>Hit Rate@5</td><td>¿El documento correcto aparece en los 5 primeros resultados?</td><td>&gt; 0.85</td></tr>
+<tr><td>Hit Rate@5</td><td>¿El documento correcto aparece en los 5 primeros resultados?</td><td>&gt; 0.85 (objetivo orientativo; alarma por debajo de 0.80)</td></tr>
 <tr><td>MRR (Mean Reciprocal Rank)</td><td>Media, sobre las consultas, del inverso del puesto del primer resultado relevante (1/puesto)</td><td>&gt; 0.70</td></tr>
 <tr><td>Recall@10</td><td>¿Cuántos de los documentos relevantes aparecen en los 10 primeros?</td><td>&gt; 0.90</td></tr>
 <tr><td>NDCG</td><td>Calidad del ranking ponderada por posición y relevancia</td><td>Depende del dominio</td></tr>
@@ -16547,7 +16547,7 @@ render();
 </table>
 <div class="warning">
 <strong>⚠️ Error típico de diagnóstico</strong>
-    Cuando el sistema RAG produce respuestas incorrectas, el primer instinto suele ser "mejorar el prompt" o "usar un modelo mejor". Con frecuencia, el problema está antes: en el retrieval. Mide siempre Hit Rate@5 primero. Si es inferior a 0.80, el LLM no puede salvarte: está respondiendo sobre documentos que no son los correctos.
+    Cuando el sistema RAG produce respuestas incorrectas, el primer instinto suele ser "mejorar el prompt" o "usar un modelo mejor". Con frecuencia, el problema está antes: en el retrieval. Mide siempre Hit Rate@5 primero. Si es inferior a 0.80 (umbral de alarma orientativo), el LLM no puede salvarte: está respondiendo sobre documentos que no son los correctos.
   </div>
 <div class="nota" id="s65-ejemplo-2026-11">
 <strong>🔎 Ejemplo (2026-11) · Las cuatro métricas sobre una misma consulta, calculadas a mano</strong>
@@ -16697,9 +16697,9 @@ render();
 </div>
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:8px;">⚙ Estructura jerárquica</div>
 <div style="display:flex;flex-direction:column;gap:5px;">
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 0:</strong> comunidades de bajo nivel (entidades individuales)</div>
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 1:</strong> clusters de comunidades (temas)</div>
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 2:</strong> meta-comunidades (sectores, dominios)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Nivel 0:</strong> comunidades raíz (las más amplias y menos numerosas)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Niveles intermedios:</strong> subcomunidades (temas)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;"><strong>Niveles superiores:</strong> comunidades de bajo nivel (las más finas y numerosas; Edge et al., 2024, C0–C3)</div>
 <div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">La query determina qué nivel de granularidad usar</div>
 </div>
 </div>
@@ -16757,10 +16757,10 @@ render();
 <table>
 <thead><tr><th scope="col">Paso</th><th scope="col">Qué ocurre</th><th scope="col">Herramienta recomendada</th><th scope="col">Coste orientativo</th></tr></thead>
 <tbody>
-<tr><td><strong>1. Extracción de entidades y relaciones</strong></td><td>Un LLM lee cada chunk e identifica entidades (personas, sistemas, productos) y relaciones entre ellas (depende_de, pertenece_a, provee_a)</td><td>Microsoft GraphRAG SDK, LLMGraphTransformer (LangChain)</td><td>0.8–5 USD / 1K páginas según modelo. El mayor coste del pipeline.</td></tr>
+<tr><td><strong>1. Extracción de entidades y relaciones</strong></td><td>Un LLM lee cada chunk e identifica entidades (personas, sistemas, productos) y relaciones entre ellas (depende_de, pertenece_a, provee_a)</td><td>Microsoft GraphRAG SDK, LLMGraphTransformer (LangChain)</td><td>≈0.8–5 USD / 1K páginas según modelo (orden de magnitud orientativo, sin fuente primaria). El mayor coste del pipeline.</td></tr>
 <tr><td><strong>2. Construcción del grafo</strong></td><td>Las entidades y relaciones se almacenan en un grafo de conocimiento</td><td>Neo4j, KuzuDB (embebible, sin servidor), NetworkX (prototipos)</td><td>Infraestructura: bajo si KuzuDB embebido; medio si Neo4j gestionado</td></tr>
 <tr><td><strong>3. Community detection</strong></td><td>Se detectan comunidades temáticas en el grafo para responder preguntas globales ("¿de qué trata este corpus?")</td><td>Leiden algorithm (incluido en MS GraphRAG)</td><td>CPU local, sin coste adicional</td></tr>
-<tr><td><strong>4. Query híbrida</strong></td><td>Las queries se enrutan entre búsqueda vectorial (preguntas locales) y traversal del grafo (preguntas relacionales)</td><td>LlamaIndex PropertyGraphIndex, MS GraphRAG query engine</td><td>+150-400 ms de latencia vs. vectorial puro</td></tr>
+<tr><td><strong>4. Query híbrida</strong></td><td>Las queries se enrutan entre búsqueda vectorial (preguntas locales) y traversal del grafo (preguntas relacionales)</td><td>LlamaIndex PropertyGraphIndex, MS GraphRAG query engine</td><td>+150-400 ms de latencia vs. vectorial puro (orientativo, sin medición propia)</td></tr>
 </tbody>
 </table>
 <div class="warning">
@@ -17225,7 +17225,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
                   │  └─ 1.2 [p.7-18] "Fundamentos"<br/>
                   └─ Cap.2 [p.19-45] …<br/>
                 ↓ texto de página cacheado por nodo<br/>
-                ↓ query → scoring por título + texto → páginas
+                ↓ query → selección de nodos → páginas<br/>(PageIndex: un LLM razona sobre el árbol; implementación del autor: scoring por título + texto)
               </div>
 <div style="color:#4ade80;font-weight:600;margin-bottom:6px;font-size:.78rem;">✅ Puntos fuertes</div>
 <ul style="color:rgba(255,255,255,.8);padding-left:16px;margin-bottom:10px;font-size:.78rem;">
@@ -17254,7 +17254,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </table>
 <div style="margin-top:14px;background:rgba(16,185,129,.15);border-radius:6px;padding:10px;font-size:.75rem;color:rgba(255,255,255,.7);">
 <strong style="color:#6ee7b7;">Coste de indexación:</strong> medio — LLM calls para TOC, sin embeddings.<br/>
-<strong style="color:#6ee7b7;">Coste de query:</strong> muy bajo — scoring por keywords + títulos.
+<strong style="color:#6ee7b7;">Coste de query:</strong> muy bajo en la implementación del autor (scoring por keywords + títulos); PageIndex usa un LLM para razonar sobre el árbol y cuesta más.
               </div>
 </div>
 </div>
@@ -17364,7 +17364,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <div style="width:12px;height:12px;border-radius:50%;background:#dc2626;flex-shrink:0;"></div>
 <span style="color:var(--text);">Nodos &gt;8000 tok — riesgo alto</span>
 </div>
-<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;"><strong>Mitigación:</strong> configurar <code>max_token_num_each_node ≤ 2000</code>. El sistema subdivide recursivamente nodos grandes.</div>
+<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;"><strong>Mitigación:</strong> limitar el tamaño máximo de nodo (orientativamente ≈2.000 tokens; el nombre del parámetro depende de la implementación) y subdividir recursivamente los nodos grandes.</div>
 </div>
 <div style="background:linear-gradient(160deg,var(--pink-light),var(--bg));border-radius:10px;padding:14px;border:1px solid var(--border);">
 <div style="font-weight:700;color:var(--pink);margin-bottom:8px;">③ GraphRAG (community)</div>
@@ -17443,7 +17443,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <li>Global search: <span style="color:#dc2626;font-weight:700;">10-50 calls</span> (map-reduce sobre comunidades)</li>
 </ul>
 <div style="margin-bottom:8px;"><strong>Modelo mínimo recomendado:</strong></div>
-<div style="padding:8px 12px;background:var(--red-light);border-radius:6px;font-size:.75rem;">GPT-4o o equivalente cloud. Con modelos &lt;32B, extracción de entidades poco fiable.</div>
+<div style="padding:8px 12px;background:var(--red-light);border-radius:6px;font-size:.75rem;">GPT-4o o equivalente cloud. Con modelos &lt;14B, extracción de entidades poco fiable (entre 14B y 32B, calidad reducida).</div>
 </div>
 </div>
 <div style="background:var(--card-bg);padding:20px;">
@@ -17591,7 +17591,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 <div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:.78rem;">
 <div style="font-weight:700;color:var(--purple);margin-bottom:8px;">🔀 Router de retrieval (multi-señal)</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--text);">
-<div>✦ <strong>Señal 1 — Títulos de sección</strong><br/><span style="color:var(--muted);">Matching accent-normalizado entre pregunta y títulos del árbol PageIndex (peso ×3)</span></div>
+<div>✦ <strong>Señal 1 — Títulos de sección</strong><br/><span style="color:var(--muted);">Matching accent-normalizado entre pregunta y títulos del árbol jerárquico (peso ×3; implementación del autor inspirada en PageIndex)</span></div>
 <div>✦ <strong>Señal 2 — Texto de páginas</strong><br/><span style="color:var(--muted);">Token overlap log-normalizado contra texto cacheado de cada página</span></div>
 <div>✦ <strong>Señal 3 — Grafo LightRAG</strong><br/><span style="color:var(--muted);">Entidades + relaciones del grafo de conocimiento (modo local/global/hybrid)</span></div>
 <div>✦ <strong>Fallback distribuido</strong><br/><span style="color:var(--muted);">Si score combinado &lt; umbral → muestreo distribuido de páginas (portada, cuartos, final)</span></div>
@@ -17658,7 +17658,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </div>
 </div>
 <div id="dec-q2" style="display:none;">
-<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Tienes modelo ≥14B o acceso a cloud para la extracción del grafo?</div>
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Tienes modelo ≥14B (idealmente ≥32B) o acceso a cloud para la extracción del grafo?</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;">
 <button onclick="decRes('R_FULL')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
 <button onclick="decRes('R_PI_ONLY')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>
@@ -18072,7 +18072,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
   </div>
 <h3 id="s610b">6.10b El resurgir deliberado de los embeddings estáticos</h3>
 <p>El Cap. 0 explica por qué los embeddings estáticos (word2vec, GloVe) se abandonaron: un vector fijo por palabra no distingue "voy al banco" de "me siento en el banco". Esa limitación no ha desaparecido. Lo que ha cambiado en 2026 es que, para un uso concreto, deja de ser descalificante: un embedding estático entrenado a gran escala específicamente para retrieval —no un word2vec genérico— puede servir de <strong>primera etapa barata</strong> dentro de un pipeline de dos fases, con un reranker o un encoder contextual resolviendo después la ambigüedad que la primera etapa no distingue.</p>
-<p>El caso público que fija la cifra: <em>Lattice</em> (proyecto de retrieval estático, reproducido y verificado de forma independiente en agosto de 2026) sustituye la atención por una tabla de embeddings — una fila aprendida por token — con <em>mean pooling</em> y normalización, sin ninguna capa de atención. El artefacto de despliegue resultante, con 512 dimensiones y cuantización int4, ocupa <strong>7,94 MB</strong> y corre en CPU sin dependencia de inferencia remota. El coste de calidad frente al modelo contextual completo es de <strong>-1,1% relativo en NDCG@10</strong> sobre un benchmark BEIR de 12 tareas —cifra que mezcla la reducción de dimensión y la cuantización, no solo esta última—, y el propio proyecto documenta la limitación esperable: al no tener atención, pierde orden de palabras, polisemia y composicionalidad.</p>
+<p>El caso público que fija la cifra: <em>Lattice</em> (proyecto de retrieval estático, cifras de la ficha del propio proyecto, sin reproducción independiente conocida) sustituye la atención por una tabla de embeddings — una fila aprendida por token — con <em>mean pooling</em> y normalización, sin ninguna capa de atención. El artefacto de despliegue resultante, con 512 dimensiones y cuantización int4, ocupa <strong>7,94 MB</strong> y corre en CPU sin dependencia de inferencia remota. El coste de calidad frente al modelo contextual completo es de <strong>-1,1% relativo en NDCG@10</strong> sobre BEIR (según la ficha del proyecto, solo en inglés) —cifra que mezcla la reducción de dimensión y la cuantización, no solo esta última—, y el propio proyecto documenta la limitación esperable: al no tener atención, pierde orden de palabras, polisemia y composicionalidad.</p>
 <div class="callout">
 <strong>💡 Cuándo tiene sentido, y cuándo no</strong>
     Encaja donde este mismo apartado ya valora el despliegue 100% local — sin llamada externa, con restricción real de memoria o CPU, offline por diseño. No encaja como sustituto general de un encoder contextual: pierde exactamente en los casos donde el orden de las palabras cambia el significado ("el perro muerde al hombre" frente a "el hombre muerde al perro" quedan casi indistinguibles en el vector), y a fecha de esta edición la cobertura pública verificada es solo en inglés — sin evidencia de una variante multilingüe madura, un bloqueo real para cualquier corpus en varios idiomas.
@@ -18638,7 +18638,7 @@ function memUpdate() {
 <p>Wiki Memory y MeMo, arriba, compilan <em>conocimiento</em>: el sistema estudia documentos una vez y responde desde ahí en lugar de recuperar siempre. Hay un problema distinto, propio de agentes que ejecutan tareas repetidas en lugar de solo responder preguntas, que conviene separar con nombre propio porque se confunde con facilidad: la memoria de <strong>cómo</strong> hacer algo, la de <strong>qué salió mal</strong> la última vez, y la de <strong>cómo se relacionan</strong> las cosas encontradas — tres ejes que no se sustituyen entre sí.</p>
 <div class="callout-normativo">
 <strong>⚠️ Nota de atribución</strong>
-    Lo que sigue describe un patrón de diseño observado en sistemas de agentes en producción (documentado para Kimi Agent Swarm de Moonshot AI, agosto 2026), no una funcionalidad que este manual pueda verificar de forma independiente en su totalidad. El "context graph" (memoria de relación, más abajo) está confirmado por fuentes externas. La convención de "Skill" descrita —una carpeta con instrucciones, scripts y referencias, cargada automáticamente al inicio de una ejecución— coincide, rasgo por rasgo, con la función Skills ya existente de Claude/Claude Code, y no se ha podido confirmar de forma independiente como una función propia de Kimi bajo ese nombre. Trátese el patrón como diseño transferible, no como afirmación verificada sobre un producto concreto.
+    Lo que sigue describe un patrón de diseño observado en sistemas de agentes en producción (documentado para Kimi Agent Swarm de Moonshot AI, agosto 2026), no una funcionalidad verificada en su totalidad. El "context graph" (memoria de relación, más abajo) está confirmado por fuentes externas. La convención de "Skill" descrita —una carpeta con instrucciones, scripts y referencias, cargada automáticamente al inicio de una ejecución— coincide, rasgo por rasgo, con la función Skills ya existente de Claude/Claude Code, y no consta en fuentes externas como función de Kimi con ese nombre. Trátese el patrón como diseño transferible, no como afirmación verificada sobre un producto concreto.
   </div>
 <p>Los tres ejes:</p>
 <ul>
@@ -18651,7 +18651,7 @@ function memUpdate() {
 <strong>⚠️ El riesgo que este patrón no resuelve por sí solo</strong>
     Un fichero de memoria de corrección que solo <em>añade</em> reglas —"lección destilada de la última revisión", cargada automáticamente, sin ningún mecanismo de poda— es exactamente el objeto que §8.7b describe como deuda técnica del prompt, y exactamente el que Chakrabarti (§8.7b, arXiv:2608.11095) mide creciendo sin límite en ficheros CLAUDE.md/AGENTS.md reales: añadir una regla cuesta nada, borrarla con seguridad exige recordar por qué se añadió. Una memoria de corrección bien diseñada necesita el mismo campo <code>why</code> con número verificable que propone §8.7b.3 — no basta con que el fichero se lea automáticamente; también hay que poder retirar de él lo que ya no hace falta.
   </div>
-<h3 id="s6117">6.11.7 Dónde vive el grafo en este mismo proyecto</h3>
+<h3 id="s6117">6.11.7 Memoria de relación y capa de grafo: el mismo objeto</h3>
 <p>La memoria de relación de este apartado —un grafo de entidades y aristas construido por agentes en paralelo— es, en esencia, lo que una capa de grafo dentro de un motor de recuperación está para hacer. Vale la pena decirlo sin rodeos: es exactamente el mismo objeto que persigue GraphRAG (§6.6), con una motivación distinta (memoria acumulada entre ejecuciones de agente, en vez de recuperación dentro de una sola consulta). Un sistema que ya tenga una capa de grafo construida y medida no necesita reinventar este patrón desde cero — necesita decidir si también quiere alimentarla entre sesiones, no solo dentro de cada una.</p>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 6.12 — DocLang: cuando el documento se escribe para la máquina
@@ -18717,7 +18717,7 @@ function memUpdate() {
 <p>Esto no es un argumento contra DocLang. Es un argumento contra adoptarlo sin pensar en qué clase de documentos son candidatos legítimos y cuáles no.</p>
 <div class="callout" style="border-color:var(--slate);background:var(--card-bg);">
 <strong>📋 Este riesgo no es teórico — ya ocurrió tres veces</strong><br/>
-  El mecanismo que DocLang puede activar tiene precedentes documentados. Los sistemas ERP de los años noventa y dos mil recodificaron el conocimiento organizativo en rutinas de "mejores prácticas" que solo consultores e IT podían leer: la organización no perdió el proceso, perdió la capacidad de negociarlo (Van Stijn y Wensley, 2005). Los sistemas de historia clínica electrónica produjeron <em>note bloat</em> documentado — más del 50% del texto en notas hospitalarias duplicado — porque los incentivos de facturación desincentivaron el razonamiento clínico aunque los campos existieran. El sistema de certificación del Boeing 737 MAX estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
+  El mecanismo que DocLang puede activar tiene precedentes documentados. Los sistemas ERP de los años noventa y dos mil recodificaron el conocimiento organizativo en rutinas de "mejores prácticas" que solo consultores e IT podían leer: la organización no perdió el proceso, perdió la capacidad de negociarlo (Van Stijn y Wensley, 2005; cita no verificada). Los sistemas de historia clínica electrónica produjeron <em>note bloat</em> documentado: alrededor de la mitad del texto de las notas estaba duplicado de texto previo (50,1 % en 104 millones de notas de Penn Medicine, Steinkamp et al., 2022; 54 % en notas de evolución hospitalarias, Wrenn et al., 2010), en buena parte como respuesta a un paradigma de documentación mal diseñado, aunque los campos existieran. El sistema de certificación del Boeing 737 MAX estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
   El patrón en los tres casos es el mismo: <strong>un sistema optimizado para recuperar respuestas de-optimiza silenciosamente la preservación de la incertidumbre</strong>. DocLang no inventa ese mecanismo. Lo mueve aguas arriba, al momento en que se escribe el documento.
 </div>
 <!-- Decision table -->
@@ -18823,7 +18823,7 @@ def busqueda_hibrida(query, k=3, alpha=0.5):
     query_embedding = model.encode(query, convert_to_tensor=True)
     semantic_scores = util.cos_sim(query_embedding, corpus_embeddings)[0].numpy()
 
-    # Combinación lineal (Reciprocal Rank Fusion es alternativa más robusta)
+    # Combinación lineal ponderada (alternativa: Reciprocal Rank Fusion, que no requiere normalizar scores; Cormack et al., 2009)
     hybrid_scores = (1 - alpha) * bm25_scores_norm + alpha * semantic_scores
 
     # Top-k resultados
@@ -18832,8 +18832,8 @@ def busqueda_hibrida(query, k=3, alpha=0.5):
 
 # Prueba con diferentes queries
 queries = [
-    "plazo RGPD solicitud",          # Léxico: BM25 debería ganar
-    "cuánto tiempo tengo de garantía",  # Semántico: embedding debería ganar
+    "plazo RGPD solicitud",          # Léxico: cabe esperar ventaja de BM25
+    "cuánto tiempo tengo de garantía",  # Semántico: cabe esperar ventaja del embedding
     "riesgo reglamento IA",          # Híbrido: ambos aportan
 ]
 
@@ -18909,6 +18909,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <p>Un sistema RAG puede simular algunos de estos comportamientos metiendo más contexto en el prompt. El problema es que esa estrategia tiene tres límites duros que convergen en producción: los tokens cuestan, más contexto degrada la calidad del modelo (lost in the middle, Cap. 5.5b), y los transcripts son el formato equivocado para recuperar información estructurada — no puedes preguntarle a un historial de conversación "¿cuál es la preferencia de formato de este usuario?" y obtener una respuesta limpia.</p>
 <h3 id="s6132">6.13.2 Los cinco tipos de memoria que los sistemas reales necesitan</h3>
 <p>Cuando se dice "añadir memoria" a un agente, en la práctica se habla de hasta cinco sistemas distintos con requisitos de almacenamiento y recuperación completamente diferentes. Tratarlos como uno solo produce fallos específicos y predecibles:</p>
+<p>La taxonomía y la puerta de promoción de esta sección siguen, en lo esencial, la arquitectura de Jeremy Daly: <a href="https://blogs.oracle.com/developers/from-rag-to-memory-systems-building-stateful-ai-architecture" target="_blank" rel="noopener">«From RAG to Memory Systems: Building Stateful AI Architecture»</a> (Oracle Developers Blog, 4 de junio de 2026). Lo marcado ★ es aportación del autor de este manual.</p>
 <section id="mem5" aria-label="Figura interactiva: los cinco tipos de memoria de un agente">
 <style>
 #mem5{--bg:#0e1a2b;--card:#13253a;--line:#1e3350;--txt:#e8f0f8;--mut:#9fb3c8;
@@ -32520,7 +32521,7 @@ validateArchitecture();
 <td style="padding:8px 14px;font-weight:700;">ERP (años 90–2000)</td>
 <td style="padding:8px 14px;color:var(--muted);">Procesos como rutinas de "mejores prácticas"</td>
 <td style="padding:8px 14px;color:var(--muted);">La capacidad de negociar el proceso. "¿Por qué hacemos esto así?" ya no tenía respuesta humana.</td>
-<td style="padding:8px 14px;color:var(--muted);">Cuando algo fallaba y solo consultores podían leer el sistema (Van Stijn y Wensley, 2005)</td>
+<td style="padding:8px 14px;color:var(--muted);">Cuando algo fallaba y solo consultores podían leer el sistema (Van Stijn y Wensley, 2005; cita no verificada)</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
 <td style="padding:8px 14px;font-weight:700;">Historia clínica electrónica (2009–2018)</td>
@@ -35750,7 +35751,7 @@ window.addEventListener('scroll', () => {
 </tr>
 <tr>
 <td><strong>Jina Reranker v3</strong> (Jina AI)</td>
-<td>Multilingüe, 89 idiomas. Opción API o self-hosted. Buena relación calidad/coste en español.</td>
+<td>Multilingüe, 93 idiomas listados. Opción API o self-hosted. Buena relación calidad/coste en español.</td>
 <td>Alternativa a BGE cuando se necesita mejor soporte multilingüe o API gestionada.</td>
 <td>Vendor lock-in si se usa vía API. Evalúa la opción self-hosted para datos sensibles.</td>
 </tr>

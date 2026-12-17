@@ -68,7 +68,7 @@
 <div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:.78rem;">
 <div style="font-weight:700;color:var(--purple);margin-bottom:8px;">🔀 Router de retrieval (multi-señal)</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--text);">
-<div>✦ <strong>Señal 1 — Títulos de sección</strong><br/><span style="color:var(--muted);">Matching accent-normalizado entre pregunta y títulos del árbol PageIndex (peso ×3)</span></div>
+<div>✦ <strong>Señal 1 — Títulos de sección</strong><br/><span style="color:var(--muted);">Matching accent-normalizado entre pregunta y títulos del árbol jerárquico (peso ×3; implementación del autor inspirada en PageIndex)</span></div>
 <div>✦ <strong>Señal 2 — Texto de páginas</strong><br/><span style="color:var(--muted);">Token overlap log-normalizado contra texto cacheado de cada página</span></div>
 <div>✦ <strong>Señal 3 — Grafo LightRAG</strong><br/><span style="color:var(--muted);">Entidades + relaciones del grafo de conocimiento (modo local/global/hybrid)</span></div>
 <div>✦ <strong>Fallback distribuido</strong><br/><span style="color:var(--muted);">Si score combinado &lt; umbral → muestreo distribuido de páginas (portada, cuartos, final)</span></div>
@@ -135,7 +135,7 @@
 </div>
 </div>
 <div id="dec-q2" style="display:none;">
-<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Tienes modelo ≥14B o acceso a cloud para la extracción del grafo?</div>
+<div style="padding:14px 18px;background:var(--accent-light);border-radius:10px;border:1px solid var(--border);margin-bottom:12px;color:var(--text);font-weight:600;">¿Tienes modelo ≥14B (idealmente ≥32B) o acceso a cloud para la extracción del grafo?</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;">
 <button onclick="decRes('R_FULL')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--green-light);border:1px solid var(--green);border-radius:8px;cursor:pointer;color:var(--green);font-weight:600;font-size:.82rem;">✅ Sí</button>
 <button onclick="decRes('R_PI_ONLY')" style="flex:1;min-width:120px;padding:10px 16px;background:var(--orange-light);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-weight:600;font-size:.82rem;">❌ No</button>

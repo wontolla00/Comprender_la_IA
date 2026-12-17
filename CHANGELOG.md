@@ -2,6 +2,25 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v225 (17/12/2026) — Cap. 6: citas y cifras contrastadas con sus fuentes (hallazgos B7–B17)
+
+Lectura de los PDF aportados (Wrenn 2010, Steinkamp 2022, Cormack 2009, Carbonell y Goldstein 1998, Jina Reranker v3, Calderon 2026, RAPTOR, Reglamento 2024/1689, Daly 2026) y corrección de lo que no coincidía.
+
+- **6.2 (widget léxico):** «Art. 6(2)(a)/(b)» → «Art. 6(3)(a)/(b)». El art. 6(2) no tiene letras; la excepción de «mejorar el resultado de una actividad humana previamente realizada» es el 6(3)(b) (texto oficial).
+- **6.3:** Jina v3 «89 idiomas» → «93 idiomas listados (24 de entrenamiento; MIRACL con 18)»; «suele superar» sustituido por las cifras del paper (BEIR 61,85 frente a 56,51 de BGE; MIRACL 66,83 frente a 69,32); latencias de BGE marcadas orientativas.
+- **6.3b:** quitado `MMRPostprocessor(threshold=0.7)` (API no verificada); λ de Carbonell y Goldstein (0,3 explorar, 0,7 centrarse); pool 3-4× como orientativo.
+- **6.10b Lattice:** fuera «verificado de forma independiente en agosto de 2026» y «12 tareas BEIR» (no constan en la ficha del proyecto).
+- **6.7.1 ② / 6.9 / 6.7.x:** declarado que el scoring por título+texto y el router ×3 son implementación del autor inspirada en PageIndex (que usa un LLM sobre el árbol); `max_token_num_each_node` sustituido por una indicación genérica.
+- **6.6 widget:** niveles de GraphRAG corregidos (nivel 0 = comunidades raíz, las más amplias; Edge et al., C0–C3).
+- **6.4:** «31 GB» con «768 dimensiones, float32»; afirmación sobre FAISS retirada (sin fuente).
+- **6.6/6.7/6.9:** costes y latencia de GraphRAG marcados orientativos; umbrales de modelo unificados (≥32B recomendado, 14–32B calidad reducida, <14B insuficiente).
+- **6.5:** Hit Rate@5 > 0,85 como objetivo y < 0,80 como alarma, ambos orientativos.
+- **RRF (widget y ejercicio):** citada la fuente (Cormack et al., 2009; k=60 de un estudio piloto) y aclarado que no compararon con la combinación lineal; etiquetas «debería ganar» → «cabe esperar».
+- **Notas de proceso fuera del texto del lector:** «Manual distingue/Manual:», 6.11.6 («no se ha podido confirmar…»), 6.11.7 (título «Memoria de relación y capa de grafo: el mismo objeto»; índice actualizado).
+- **6.13.6 (con el sí del autor):** duplicación en notas clínicas con fuentes: 50,1 % en 104 M de notas de Penn Medicine (Steinkamp et al., 2022) y 54 % en notas de evolución (Wrenn et al., 2010); retirada la causa «incentivos de facturación», que no está en Penn. «Van Stijn y Wensley, 2005» marcado «cita no verificada» (el PDF tiene tres autores y bibliografía hasta 2000).
+- **6.13.2 (con el sí del autor):** referencia a Jeremy Daly, «From RAG to Memory Systems» (Oracle Developers Blog, 4/06/2026), que el manual citaba tres veces sin presentar.
+- **Pendiente:** cifras de MCAS (0,6°→2,5°) sin documento primario; estudio de Penn y Daly leídos; falta contrastar 6.13 con el artículo de Daly (umbrales, esquemas).
+
 ## v224 — Cap. 6: MeMo, LightRAG y GraphRAG con las cifras de sus papers; §6.10 con el contexto actual de Ollama (16/12/2026)
 
 - **Qué es.** Aplicación de los puntos A1–A5 de `taller/Informe_revision_cap6.md`. Las cifras se contrastaron con los papers y la documentación el 16/12/2026.

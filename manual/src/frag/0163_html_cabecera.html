@@ -44,7 +44,7 @@
 <div style="width:12px;height:12px;border-radius:50%;background:#dc2626;flex-shrink:0;"></div>
 <span style="color:var(--text);">Nodos &gt;8000 tok — riesgo alto</span>
 </div>
-<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;"><strong>Mitigación:</strong> configurar <code>max_token_num_each_node ≤ 2000</code>. El sistema subdivide recursivamente nodos grandes.</div>
+<div style="font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;"><strong>Mitigación:</strong> limitar el tamaño máximo de nodo (orientativamente ≈2.000 tokens; el nombre del parámetro depende de la implementación) y subdividir recursivamente los nodos grandes.</div>
 </div>
 <div style="background:linear-gradient(160deg,var(--pink-light),var(--bg));border-radius:10px;padding:14px;border:1px solid var(--border);">
 <div style="font-weight:700;color:var(--pink);margin-bottom:8px;">③ GraphRAG (community)</div>

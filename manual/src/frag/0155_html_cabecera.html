@@ -15,10 +15,10 @@
 <table>
 <thead><tr><th scope="col">Paso</th><th scope="col">Qué ocurre</th><th scope="col">Herramienta recomendada</th><th scope="col">Coste orientativo</th></tr></thead>
 <tbody>
-<tr><td><strong>1. Extracción de entidades y relaciones</strong></td><td>Un LLM lee cada chunk e identifica entidades (personas, sistemas, productos) y relaciones entre ellas (depende_de, pertenece_a, provee_a)</td><td>Microsoft GraphRAG SDK, LLMGraphTransformer (LangChain)</td><td>0.8–5 USD / 1K páginas según modelo. El mayor coste del pipeline.</td></tr>
+<tr><td><strong>1. Extracción de entidades y relaciones</strong></td><td>Un LLM lee cada chunk e identifica entidades (personas, sistemas, productos) y relaciones entre ellas (depende_de, pertenece_a, provee_a)</td><td>Microsoft GraphRAG SDK, LLMGraphTransformer (LangChain)</td><td>≈0.8–5 USD / 1K páginas según modelo (orden de magnitud orientativo, sin fuente primaria). El mayor coste del pipeline.</td></tr>
 <tr><td><strong>2. Construcción del grafo</strong></td><td>Las entidades y relaciones se almacenan en un grafo de conocimiento</td><td>Neo4j, KuzuDB (embebible, sin servidor), NetworkX (prototipos)</td><td>Infraestructura: bajo si KuzuDB embebido; medio si Neo4j gestionado</td></tr>
 <tr><td><strong>3. Community detection</strong></td><td>Se detectan comunidades temáticas en el grafo para responder preguntas globales ("¿de qué trata este corpus?")</td><td>Leiden algorithm (incluido en MS GraphRAG)</td><td>CPU local, sin coste adicional</td></tr>
-<tr><td><strong>4. Query híbrida</strong></td><td>Las queries se enrutan entre búsqueda vectorial (preguntas locales) y traversal del grafo (preguntas relacionales)</td><td>LlamaIndex PropertyGraphIndex, MS GraphRAG query engine</td><td>+150-400 ms de latencia vs. vectorial puro</td></tr>
+<tr><td><strong>4. Query híbrida</strong></td><td>Las queries se enrutan entre búsqueda vectorial (preguntas locales) y traversal del grafo (preguntas relacionales)</td><td>LlamaIndex PropertyGraphIndex, MS GraphRAG query engine</td><td>+150-400 ms de latencia vs. vectorial puro (orientativo, sin medición propia)</td></tr>
 </tbody>
 </table>
 <div class="warning">

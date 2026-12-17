@@ -1,5 +1,5 @@
 <h2 class="h1">Búsqueda híbrida — ponderada vs RRF</h2>
-<p class="sub">Manual distingue: RRF = 1/(k+rango), no normaliza scores; RRF es más robusto que la combinación lineal ponderada. Pruébalo con las dos.</p>
+<p class="sub">RRF = 1/(k+rango) no normaliza scores. Cormack et al. (2009) la compararon con Condorcet y con métodos de aprendizaje de ranking, no con la combinación lineal ponderada: pruébalas con las dos.</p>
 
 <div class="card">
 <label style="font-size:.8rem;font-weight:700">Query</label>
@@ -29,7 +29,7 @@
 </div>
 
 <div class="warn yellow">
-<strong>Manual:</strong> RRF declarado más robusto que ponderada porque no depende de normalización de scores. Código ejemplo del manual usa ponderada como baseline y etiqueta RRF como alternativa robusta.
+<strong>Nota:</strong> RRF evita normalizar scores (Cormack et al., 2009; k=60 fijado en un estudio piloto). Frente a la combinación lineal ponderada no hay aquí una comparación propia: valídalas con tu golden dataset.
 </div>
 </div>
 

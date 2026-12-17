@@ -73,7 +73,7 @@
                   │  └─ 1.2 [p.7-18] "Fundamentos"<br/>
                   └─ Cap.2 [p.19-45] …<br/>
                 ↓ texto de página cacheado por nodo<br/>
-                ↓ query → scoring por título + texto → páginas
+                ↓ query → selección de nodos → páginas<br/>(PageIndex: un LLM razona sobre el árbol; implementación del autor: scoring por título + texto)
               </div>
 <div style="color:#4ade80;font-weight:600;margin-bottom:6px;font-size:.78rem;">✅ Puntos fuertes</div>
 <ul style="color:rgba(255,255,255,.8);padding-left:16px;margin-bottom:10px;font-size:.78rem;">
@@ -102,7 +102,7 @@
 </table>
 <div style="margin-top:14px;background:rgba(16,185,129,.15);border-radius:6px;padding:10px;font-size:.75rem;color:rgba(255,255,255,.7);">
 <strong style="color:#6ee7b7;">Coste de indexación:</strong> medio — LLM calls para TOC, sin embeddings.<br/>
-<strong style="color:#6ee7b7;">Coste de query:</strong> muy bajo — scoring por keywords + títulos.
+<strong style="color:#6ee7b7;">Coste de query:</strong> muy bajo en la implementación del autor (scoring por keywords + títulos); PageIndex usa un LLM para razonar sobre el árbol y cuesta más.
               </div>
 </div>
 </div>

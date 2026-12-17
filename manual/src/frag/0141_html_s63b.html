@@ -26,7 +26,7 @@
 </table>
 <div class="callout">
 <strong>💡 MMR en LangChain y LlamaIndex</strong>
-    Ambos frameworks implementan MMR de forma nativa. En LangChain: <code>vectorstore.as_retriever(search_type="mmr", search_kwargs={"k": 5, "lambda_mult": 0.7})</code>. En LlamaIndex: <code>VectorIndexRetriever(similarity_top_k=20)</code> seguido de un <code>MMRPostprocessor(threshold=0.7)</code>. El patrón habitual: recuperar un top-K amplio (20-50 candidatos) con el retrieval estándar, y luego aplicar MMR para reducir a los 5-10 fragmentos finales que pasarán al LLM.
+    Ambos frameworks implementan MMR de forma nativa. En LangChain: <code>vectorstore.as_retriever(search_type="mmr", search_kwargs={"k": 5, "lambda_mult": 0.7})</code>. En LlamaIndex, MMR se activa como modo de consulta del vector store (<code>vector_store_query_mode="mmr"</code>, con un umbral <code>mmr_threshold</code>); comprueba los nombres en la documentación de tu versión. El λ original (Carbonell y Goldstein, 1998) pondera relevancia frente a novedad: λ=1 es ranking por relevancia pura, y sus autores sugieren valores bajos (≈0,3) para explorar el espacio de información y más altos (≈0,7) para centrarse en la consulta. El patrón habitual: recuperar un top-K amplio (20-50 candidatos) con el retrieval estándar, y luego aplicar MMR para reducir a los 5-10 fragmentos finales que pasarán al LLM.
   </div>
 <!-- ═══ DIAGRAMA: MMR ═══ -->
 <p style="margin:10px 0 12px;font-size:0.92rem;line-height:1.7;color:#374151;">
