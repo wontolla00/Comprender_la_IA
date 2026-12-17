@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v234** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v235** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v235** | Cap. 8, §8.8: HyperRAG descrito como motor de laboratorio (sin «producción»); script para reproducir las similitudes; voz de proceso retirada en §15.4b |
 | **v234** | Cap. 8: voces de proceso retiradas (§8.2, §8.4c, §8.8); umbrales de fine-tuning integrados en el texto |
 | **v233** | Cap. 8: afirmación sin fuente sobre «segunda causa de fallos en RAG» sustituida por formulación cualitativa |
 | **v232** | Cap. 8: Chain-of-Thought con su fuente (Wei et al., 2022) y rango de ejemplos few-shot unificado como orientativo |

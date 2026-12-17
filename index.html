@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v234</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v235</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v234 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v235 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20838,7 +20838,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
   </div>
 <div class="callout concept">
 <strong>🔍 Caso real: HyperRAG</strong>
-<p>HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) implementa esta misma caché semántica, con <code>rag_cache_threshold = 0.92</code>. Su clave ya incluye <code>(top_k, capas activas)</code> desde que se corrigió el fallo documentado en §13.15, Caso 1 — pero el valor del umbral en sí nunca se había medido contra un tipo concreto de falso positivo: la negación. Reproducido con el mismo bi-encoder que usa HyperRAG en producción (<code>sentence-transformers/all-MiniLM-L6-v2</code>), no citado de una fuente externa:</p>
+<p>HyperRAG (motor RAG de laboratorio del propio autor de este manual) implementa esta misma caché semántica, con <code>rag_cache_threshold = 0.92</code>. Su clave ya incluye <code>(top_k, capas activas)</code> desde que se corrigió el fallo documentado en §13.15, Caso 1 — pero el valor del umbral en sí nunca se había medido contra un tipo concreto de falso positivo: la negación. Reproducido con el mismo bi-encoder que usa HyperRAG (<code>sentence-transformers/all-MiniLM-L6-v2</code>), no citado de una fuente externa:</p>
 <table>
 <thead><tr><th scope="col">Par de consultas</th><th scope="col">Similitud coseno</th><th scope="col">¿Hit bajo el umbral 0.92?</th></tr></thead>
 <tbody>
@@ -29398,7 +29398,7 @@ jobs:
 <p>Anthropic y OpenAI cobran la escritura por encima del precio de entrada (prima que se amortiza solo si el prefijo se reutiliza suficientes veces antes de expirar). Gemini factura la escritura <em>por debajo</em> del precio de entrada — la economía es la contraria, y un cálculo de ROI que asuma el patrón de Anthropic para un despliegue en Gemini se equivoca en el sentido opuesto al esperado, no solo en la magnitud.</p>
 </div>
 <div class="callout concept">
-<strong>🔍 Caso real citado, verificado antes de escribirlo</strong>
+<strong>🔍 Caso real: Empreinte</strong>
 <p>Empreinte (la herramienta de observabilidad y gobernanza de coste de LLM que usa el propio autor de este manual, ver §8.x y el caso de HyperRAG citado ahí) auditaba coste sin ningún concepto de tokens de caché: el cliente que registra las llamadas (<code>llm_client.py</code>) solo capturaba <code>tokens_in</code>/<code>tokens_out</code> del objeto <code>usage</code>, nunca <code>cache_creation_input_tokens</code> ni <code>cache_read_input_tokens</code> — campos que litellm sí expone cuando el proveedor los reporta. Y el motor de coste (<code>cost_engine.py</code>) aplicaba una tarifa plana por modelo, sin ningún tier de caché. Efecto: para cualquier llamada con prompt caching activo en un proveedor de pago, el dashboard de coste se equivocaba de forma sistemática — sobrestimando los tokens leídos de caché (facturados a su precio real, mucho más bajo) e infraestimando los de escritura (facturados a su precio real, más alto).</p>
 <p>La corrección no asumió el ratio 0.1×/1.25× de Anthropic como universal — habría sido exactamente el error que muestra la tabla de arriba. En su lugar, lee la tarifa de caché real por modelo desde la API de OpenRouter cuando está publicada, y cuando no lo está para un modelo concreto, lo declara explícitamente (<code>cache_pricing_known: False</code> en el registro) en vez de mostrar una cifra con precisión falsa.</p>
 </div>

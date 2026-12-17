@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v235 (17/12/2026) — Cap. 8: HyperRAG y Empreinte (B4)
+
+- §8.8: HyperRAG deja de ser «usado en producción por Empreinte» y pasa a «motor RAG de laboratorio del propio autor», coherente con §5.7d (corre sobre Ollama, un solo proceso y un solo usuario). «El bi-encoder que usa HyperRAG en producción» → «que usa HyperRAG».
+- Las similitudes coseno de §8.8 (0,928 / 0,966 / 0,992) siguen siendo las medidas en v77 (`Registro_manual_v76_a_v77.md`). No se pudieron recalcular en esta sesión (Hugging Face bloqueado); se añade `taller/reproducir_similitudes_cache_semantica.py` para repetirlas.
+- §15.4b: el título «Caso real citado, verificado antes de escribirlo» pasa a «Caso real: Empreinte» (voz de proceso que B3 no cubría).
+- Registro: `taller/Registro_manual_v234_a_v235.md`.
+
 ## v234 (17/12/2026) — Cap. 8: voces de proceso retiradas (B3)
 
 - §8.2: «Caso real, verificado en agosto de 2026» → «Caso real (agosto de 2026)»; «verificado contra la batería de tests» → «comprobado con la batería de tests».

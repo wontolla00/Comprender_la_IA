@@ -78,6 +78,7 @@ EDITADOS = EDITADOS + ('Structured output: JSON garantizado', 'Gestión de promp
 EDITADOS = EDITADOS + ('📌 Respaldo empírico externo, agosto 2026',)  # v231
 EDITADOS = EDITADOS + ('Proporcionar 2-5 ejemplos del par (input, output esperado) dentro del prompt es la técnica', 'Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que "piense ', 'El few-shot prompting proporciona 2-6 ejemplos del par (input → output esperado) dentro de', 'Un conjunto de 4-6 ejemplos cuidadosamente seleccionados (los "ejemplos de oro") supera fr')  # v232
 EDITADOS = EDITADOS + ('El fine-tuning pasa a ser pertinente cuando el few-shot no supera el 85% de precisión en e', 'Corrección (sep. 2026): estas cifras (85%, 1.000 ejemplos, 9-12 meses) son un orden de mag')  # v234
+EDITADOS = EDITADOS + ('🔍 Caso real citado, verificado antes de escribirlo', 'HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) im', '🔍 Caso real citado, verificado antes de escribirlo')  # v235
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
