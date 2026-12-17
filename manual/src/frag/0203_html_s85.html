@@ -106,10 +106,11 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <tr><td>El prompt manual es largo y frágil (cambia con pequeñas modificaciones)</td><td>✅ Sí</td></tr>
 <tr><td>El prompt se usará en producción con miles de consultas</td><td>✅ La inversión se amortiza</td></tr>
 <tr><td>Estás en fase de prototipo, sin golden dataset</td><td>❌ No merece la pena aún</td></tr>
-<tr><td>Usas un modelo de razonamiento nativo (o1, o3, Gemini Thinking)</td><td>❌ Contraproducente</td></tr>
+<tr><td>Usas un modelo de razonamiento nativo (o1, o3, GPT-5/6, Gemini Thinking)</td><td>⚠️ Con matices: <code>ChainOfThought</code> ya usa el razonamiento nativo del modelo cuando existe, así que no duplica el razonamiento. Deja margen de tokens para razonar; la optimización cuesta más porque cada llamada razona. Como criterio de diseño (no medido), optimiza lo que rodea al razonamiento (recuperación, contexto, evaluación) antes que el razonamiento mismo, y compara con y sin optimización</td></tr>
 <tr><td>El LLM base no puede realizar la tarea (necesita fine-tuning)</td><td>❌ DSPy no lo solucionará</td></tr>
 </tbody>
 </table>
+<p style="font-size:.85em;color:var(--muted);">Con modelos de razonamiento de OpenAI, <code>dspy.LM</code> lanza un error de configuración si <code>temperature</code> es distinta de 1 o <code>max_tokens</code> es menor de 16.000; el valor por defecto de <code>max_tokens</code> (1.000) lo dispara. Fuente: código de <code>dspy.LM</code> (consultado el 17/12/2026), documentación de Azure OpenAI (15/12/2026) y guía de OpenAI para o1 (citada por VentureBeat, 12/09/2024).</p>
 <h3>Otras arquitecturas de razonamiento automático</h3>
 <p><strong>Self-ask:</strong> el modelo se pregunta subpreguntas a sí mismo antes de responder. Útil para tareas multi-paso donde el orden no es obvio.</p>
 <p><strong>Reflexión:</strong> el modelo genera una respuesta, luego la evalúa con un evaluador separado (o consigo mismo) y corrige si es necesario. Implementa un bucle interno de calidad.</p>

@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v237 (17/12/2026) — Cap. 8, §8.5: DSPy con modelos de razonamiento (B6)
+
+- Tabla «¿Usar DSPy?»: la fila «modelo de razonamiento nativo: ❌ Contraproducente» (sin fuente) pasa a «⚠️ Con matices». `ChainOfThought` usa el razonamiento nativo cuando existe (documentación de DSPy), así que no lo duplica; la optimización cuesta más porque cada llamada razona (Azure: los tokens de razonamiento se facturan como salida); optimizar lo que rodea al razonamiento antes que el razonamiento es criterio de diseño, no medido.
+- Línea nueva bajo la tabla: `dspy.LM` lanza error de configuración con modelos de razonamiento de OpenAI si `temperature` ≠ 1 o `max_tokens` < 16.000 (el valor por defecto, 1.000, lo dispara), con fuentes y fechas.
+- Registro: `taller/Registro_manual_v236_a_v237.md`.
+
 ## v236 (17/12/2026) — Cap. 8, §8.5: DSPy con fuente y optimizadores actualizados (B5)
 
 - «DSPy (Stanford, 2023–2025)» → Khattab et al., 2023, arXiv:2310.03714 (título, autor principal y fecha de envío, 5/10/2023, comprobados en arXiv; solo el resumen).

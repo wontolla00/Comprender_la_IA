@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v236** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v237** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v237** | Cap. 8, §8.5: DSPy con modelos de razonamiento, de «contraproducente» a «con matices», con fuentes y el error de configuración de dspy.LM |
 | **v236** | Cap. 8, §8.5: DSPy con su fuente (Khattab et al., 2023), lista de optimizadores actualizada y cifras sin fuente retiradas |
 | **v235** | Cap. 8, §8.8: HyperRAG descrito como motor de laboratorio (sin «producción»); script para reproducir las similitudes; voz de proceso retirada en §15.4b |
 | **v234** | Cap. 8: voces de proceso retiradas (§8.2, §8.4c, §8.8); umbrales de fine-tuning integrados en el texto |
