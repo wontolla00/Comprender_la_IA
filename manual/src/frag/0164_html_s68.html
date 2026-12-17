@@ -1,7 +1,7 @@
 <h2 id="s68">6.8 LightRAG: GraphRAG ligero para entornos locales y privados</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
-    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. En el paper (Guo et al., 2024, arXiv:2410.05779), con un LLM como juez, LightRAG gana el 61–84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple según el conjunto de datos, y frente a GraphRAG queda en empate técnico en comprehensiveness (≈50–54 %) con ventaja en diversity (59–77 %). Son tasas de victoria, no mejoras porcentuales.
+    La sección 6.6 presentó GraphRAG (Microsoft, 2024) como el estándar de recuperación basada en grafos. Esta sección introduce LightRAG (HKUDS, 2024-2025), una implementación alternativa diseñada específicamente para reducir la carga computacional durante la indexación y hacerla viable en entornos con modelos más pequeños o sin acceso a cloud. En el paper (Guo et al., 2024, arXiv:2410.05779), con un LLM como juez, LightRAG gana el 61–84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple según el conjunto de datos, y frente a GraphRAG queda cerca del empate en comprehensiveness (≈50–54 %; el paper no aporta test de significación) y con más holgura en diversity (59–77 %). Son tasas de victoria, no mejoras porcentuales.
   </div>
 <h3 id="s681">6.8.1 GraphRAG estándar vs. LightRAG: diferencias arquitectónicas</h3>
 <!-- WIDGET: Comparación GraphRAG vs LightRAG -->
