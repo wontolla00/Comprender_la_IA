@@ -164,7 +164,7 @@
 <p>La memoria de relación de este apartado —un grafo de entidades y aristas construido por agentes en paralelo— es, en esencia, lo que una capa de grafo dentro de un motor de recuperación está para hacer. Vale la pena decirlo sin rodeos: es exactamente el mismo objeto que persigue GraphRAG (§6.6), con una motivación distinta (memoria acumulada entre ejecuciones de agente, en vez de recuperación dentro de una sola consulta). Un sistema que ya tenga una capa de grafo construida y medida no necesita reinventar este patrón desde cero — necesita decidir si también quiere alimentarla entre sesiones, no solo dentro de cada una.</p>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 6.12 — DocLang: cuando el documento se escribe para la máquina
-     Insertar entre 6.11 y 6.x (ejercicio práctico)
+     Insertar entre 6.11 y 6.13
      ═══════════════════════════════════════════════════════════════════════════ -->
 <hr class="sep"/>
 <div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> DocLang es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h2 id="s612">6.12 DocLang: cuando el documento se escribe para la máquina<span class="version-badge">2026-08</span></h2>
@@ -226,7 +226,7 @@
 <p>Esto no es un argumento contra DocLang. Es un argumento contra adoptarlo sin pensar en qué clase de documentos son candidatos legítimos y cuáles no.</p>
 <div class="callout" style="border-color:var(--slate);background:var(--card-bg);">
 <strong>📋 Este riesgo no es teórico — ya ocurrió tres veces</strong><br/>
-  El mecanismo que DocLang puede activar tiene precedentes documentados. Los sistemas ERP de los años noventa y dos mil recodificaron el conocimiento organizativo en rutinas de "mejores prácticas" que solo consultores e IT podían leer: la organización no perdió el proceso, perdió la capacidad de negociarlo (Van Stijn y Wensley, 2005; cita no verificada). Los sistemas de historia clínica electrónica produjeron <em>note bloat</em> documentado: alrededor de la mitad del texto de las notas estaba duplicado de texto previo (50,1 % en 104 millones de notas de Penn Medicine, Steinkamp et al., 2022; 54 % en notas de evolución hospitalarias, Wrenn et al., 2010), en buena parte como respuesta a un paradigma de documentación mal diseñado, aunque los campos existieran. El sistema de certificación del Boeing 737 MAX estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
+  El mecanismo que DocLang puede activar tiene precedentes documentados. Los precedentes —los sistemas ERP, la historia clínica electrónica y el sistema de certificación del Boeing 737 MAX— se desarrollan, con sus cifras y fuentes, en <a href="#s6136">§6.13.6</a>. En el último, el sistema estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
   El patrón en los tres casos es el mismo: <strong>un sistema optimizado para recuperar respuestas de-optimiza silenciosamente la preservación de la incertidumbre</strong>. DocLang no inventa ese mecanismo. Lo mueve aguas arriba, al momento en que se escribe el documento.
 </div>
 <!-- Decision table -->

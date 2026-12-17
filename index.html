@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v225</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v226</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v225 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v226 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -16067,7 +16067,7 @@ syncInputs();
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Retrieval — núcleo</td><td style="padding:8px 12px;"><a href="#s61">6.1 Punto ciego semántico</a> · <a href="#s62">6.2 Búsqueda híbrida</a> · <a href="#s63">6.3 Re-ranking</a> · <a href="#s63b">6.3b Diversidad (MMR)</a> · <a href="#s64">6.4 Índices ANN</a> · <a href="#s65">6.5 Métricas de retrieval</a></td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">GraphRAG e indexación estructural</td><td style="padding:8px 12px;"><a href="#s65b">6.5b Entidades/ontología/grafo</a> · <a href="#s66">6.6 GraphRAG</a> · <a href="#s67">6.7 Indexación jerárquica</a> · <a href="#s68">6.8 LightRAG</a> · <a href="#s69">6.9 Arquitectura híbrida</a> · <a href="#s610">6.10 Viabilidad con modelos locales</a></td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Memoria y estándares emergentes ★</td><td style="padding:8px 12px;"><a href="#s611">6.11 Memoria compilada</a> · <a href="#s612">6.12 DocLang</a> · <a href="#s613">6.13 Sistemas de memoria</a></td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Práctica</td><td style="padding:8px 12px;"><a href="#s6x">6.x Ejercicio: búsqueda híbrida</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Práctica</td><td style="padding:8px 12px;"><a href="#s614">6.14 Ejercicio: búsqueda híbrida</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -16597,7 +16597,7 @@ render();
   </div>
 <div class="callout">
 <strong>🧵 Un instrumento que la investigación de factualidad paramétrica encontró por su cuenta</strong>
-    La misma construcción aparece en <em>Empty Shelves or Lost Keys? Recall Is the Bottleneck for Parametric Factuality</em> (Calderon et al., Google Research / Technion, ICML 2026), para un problema distinto: separar los hechos que un LLM <strong>no tiene</strong> —estantería vacía— de los que tiene y <strong>no consigue recuperar</strong> —llaves perdidas—. Su medida de codificación es la misma idea del techo: cebar al modelo con el contexto original y preguntar. Su resultado, sobre 4 millones de respuestas y 13 modelos, es que en los modelos de frontera la codificación está <strong>saturada al 95-98%</strong> y lo que falla es el acceso. La distinción tiene consecuencias opuestas de inversión: una estantería vacía se arregla con más datos o más modelo; unas llaves perdidas, con post-entrenamiento, prompting o razonamiento en inferencia. Confundirlas es caro. El techo del oráculo es esa misma separación aplicada al sustrato del contexto en vez de al de los pesos. <strong>Con una advertencia que conviene aprender de segunda mano:</strong> en el laboratorio que motivó esta sección, un hueco de 42 puntos entre el techo y el sistema parecía exactamente un fallo de acceso al contexto — llaves perdidas dentro de la ventana. No lo era. Era <strong>un compresor LLM activo por defecto</strong> que no aparecía en ninguna etiqueta; apagado, el hueco se redujo a 1-2 casos sobre 38. La medida de techo hizo su trabajo —señaló que el problema no estaba en la recuperación— pero <strong>no dice qué hay en medio</strong>. Antes de concluir que el modelo no sabe usar lo que recibe, enumera todo lo que toca el contexto entre el retrieval y la generación (§13.15). <strong>Matiz medido después, y que cambia la receta:</strong> el coste no era de "comprimir el contexto" en general — era del <em>modo</em> concreto, que hacía la extracción con el mismo LLM que genera la respuesta, una tarea distinta a la que ese modelo no rendía bien con ese prompt. Un modo alternativo sin LLM (un cross-encoder puntuando y recortando por frase) comprimía <em>más</em> caracteres y no costó nada medible en la misma condición. La pregunta útil no es "¿comprimir cuesta?": es "¿qué modo, y comparado con qué?" — la arquitectura de comprimir y la competencia del modelo haciéndolo son dos variables distintas, y confundirlas atribuye a una técnica entera lo que es defecto de una implementación concreta.
+    La misma construcción aparece en <em>Empty Shelves or Lost Keys? Recall Is the Bottleneck for Parametric Factuality</em> (Calderon et al., Google Research / Technion, ICML 2026), para un problema distinto: separar los hechos que un LLM <strong>no tiene</strong> —estantería vacía— de los que tiene y <strong>no consigue recuperar</strong> —llaves perdidas—. Su medida de codificación es la del techo: cebar al modelo con el contexto original y preguntar. Con 4 millones de respuestas y 13 modelos, la codificación en los modelos de frontera está <strong>saturada al 95-98%</strong> y lo que falla es el acceso. Las inversiones son opuestas: una estantería vacía se arregla con más datos o más modelo; unas llaves perdidas, con post-entrenamiento, prompting o razonamiento en inferencia. El techo del oráculo aplica esa separación al contexto en vez de a los pesos.<br/><br/><strong>Una advertencia aprendida de segunda mano:</strong> en el laboratorio que motivó esta sección, un hueco de 42 puntos entre el techo y el sistema parecía un fallo de acceso al contexto. No lo era: era un compresor LLM activo por defecto que no aparecía en ninguna etiqueta; apagado, el hueco quedó en 1-2 casos sobre 38. La medida de techo señaló que el problema no estaba en la recuperación, pero no dice qué hay en medio: antes de concluir que el modelo no sabe usar lo que recibe, enumera todo lo que toca el contexto entre el retrieval y la generación (§13.15). <strong>Matiz medido después:</strong> el coste no era de comprimir en general, sino de ese modo, que hacía la extracción con el mismo LLM que genera la respuesta; un cross-encoder que puntuaba y recortaba por frase comprimía más caracteres sin coste medible en la misma condición. La pregunta útil no es «¿comprimir cuesta?», sino «¿qué modo, y comparado con qué?».
   </div>
 <p style="font-size:.88rem;">Dos hallazgos adicionales del mismo paper, verificados directamente en la fuente y con implicación práctica más allá de la cifra de saturación: primero, reencuadran la «maldición de la reversión» (un modelo que responde «Oasis tocó primero en el Boardwalk» pero falla ante «¿quién tocó primero en el Boardwalk?») como fallo de <strong>acceso</strong>, no de conocimiento faltante — el hecho está codificado y es reconocible en formato de opción múltiple, solo falla al generarlo en la dirección inversa a como se aprendió. Segundo, el <em>razonamiento en tiempo de inferencia</em> («thinking») recupera una fracción sustancial de estos fallos de acceso, lo que sugiere que parte del techo del oráculo de un sistema puede subir sin tocar el modelo ni el corpus, simplemente dejando que el modelo razone antes de responder sobre el fragmento recuperado.</p>
 <h2 id="s65b" data-nivel="profundidad">6.5b Antes de GraphRAG: seis términos que se confunden — de la resolución de entidades al grafo de conocimiento</h2>
@@ -18655,7 +18655,7 @@ function memUpdate() {
 <p>La memoria de relación de este apartado —un grafo de entidades y aristas construido por agentes en paralelo— es, en esencia, lo que una capa de grafo dentro de un motor de recuperación está para hacer. Vale la pena decirlo sin rodeos: es exactamente el mismo objeto que persigue GraphRAG (§6.6), con una motivación distinta (memoria acumulada entre ejecuciones de agente, en vez de recuperación dentro de una sola consulta). Un sistema que ya tenga una capa de grafo construida y medida no necesita reinventar este patrón desde cero — necesita decidir si también quiere alimentarla entre sesiones, no solo dentro de cada una.</p>
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECCIÓN 6.12 — DocLang: cuando el documento se escribe para la máquina
-     Insertar entre 6.11 y 6.x (ejercicio práctico)
+     Insertar entre 6.11 y 6.13
      ═══════════════════════════════════════════════════════════════════════════ -->
 <hr class="sep"/>
 <div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> DocLang es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h2 id="s612">6.12 DocLang: cuando el documento se escribe para la máquina<span class="version-badge">2026-08</span></h2>
@@ -18717,7 +18717,7 @@ function memUpdate() {
 <p>Esto no es un argumento contra DocLang. Es un argumento contra adoptarlo sin pensar en qué clase de documentos son candidatos legítimos y cuáles no.</p>
 <div class="callout" style="border-color:var(--slate);background:var(--card-bg);">
 <strong>📋 Este riesgo no es teórico — ya ocurrió tres veces</strong><br/>
-  El mecanismo que DocLang puede activar tiene precedentes documentados. Los sistemas ERP de los años noventa y dos mil recodificaron el conocimiento organizativo en rutinas de "mejores prácticas" que solo consultores e IT podían leer: la organización no perdió el proceso, perdió la capacidad de negociarlo (Van Stijn y Wensley, 2005; cita no verificada). Los sistemas de historia clínica electrónica produjeron <em>note bloat</em> documentado: alrededor de la mitad del texto de las notas estaba duplicado de texto previo (50,1 % en 104 millones de notas de Penn Medicine, Steinkamp et al., 2022; 54 % en notas de evolución hospitalarias, Wrenn et al., 2010), en buena parte como respuesta a un paradigma de documentación mal diseñado, aunque los campos existieran. El sistema de certificación del Boeing 737 MAX estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
+  El mecanismo que DocLang puede activar tiene precedentes documentados. Los precedentes —los sistemas ERP, la historia clínica electrónica y el sistema de certificación del Boeing 737 MAX— se desarrollan, con sus cifras y fuentes, en <a href="#s6136">§6.13.6</a>. En el último, el sistema estaba completamente documentado: cuando los investigadores de la FAA necesitaron reconstruir el razonamiento detrás del diseño del MCAS, encontraron requisitos. No encontraron la duda.<br/><br/>
   El patrón en los tres casos es el mismo: <strong>un sistema optimizado para recuperar respuestas de-optimiza silenciosamente la preservación de la incertidumbre</strong>. DocLang no inventa ese mecanismo. Lo mueve aguas arriba, al momento en que se escribe el documento.
 </div>
 <!-- Decision table -->
@@ -18779,82 +18779,6 @@ function memUpdate() {
 <div class="gterm-def">Estándar emergente de formato de documento nativo para IA, gobernado por la Linux Foundation (LF AI &amp; Data), con IBM, Nvidia y Red Hat como fundadores del grupo de trabajo (2026). Propone documentos estructurados desde su creación para consumo por LLMs y agentes, eliminando el coste de transformación del pipeline RAG. Incorpora controles de gobernanza para privacidad y uso de contenido. Construido sobre DocLing. La pregunta de qué tipos de documentos son candidatos legítimos a este formato es un debate abierto con implicaciones técnicas y éticas. → Ver sección 6.12. <span class="norm-vigencia" title="Estándar emergente — sin adopción consolidada en 2026">⚡ alta caducidad</span></div>
 </div>
 <hr class="sep"/>
-<h2 id="s6x">6.x Ejercicio práctico: búsqueda híbrida BM25 + semántica<span class="version-badge">2025-11</span></h2>
-<div class="callout">
-<strong>📓 Ejemplo ejecutable: 06 · búsqueda híbrida</strong>
-    Requiere: <code>pip install rank-bm25 sentence-transformers numpy</code><br/>
-    Coste: ejecutable en CPU (sin GPU). Tiempo estimado: 3–5 minutos en Colab gratuito.<br/>
-<span style="font-size:.78rem;color:var(--muted);">El código completo está en el bloque siguiente; cópialo en un notebook propio (no se distribuye un archivo .ipynb aparte).</span>
-</div>
-<p>La búsqueda híbrida combina recuperación léxica (BM25) y semántica (vectores). Es un patrón muy extendido en producción para cubrir los puntos ciegos de cada enfoque; no es obligatorio: si tu corpus y tus consultas son puramente conceptuales, o puramente de términos exactos, un solo método medido en tu golden dataset puede bastar. Decide con una evaluación, no por costumbre.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install rank-bm25 sentence-transformers numpy
-from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer, util
-import numpy as np
-
-# Corpus de ejemplo (en producción: tus documentos chunkeados)
-corpus = [
-    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
-    "La garantía legal mínima en la UE es de dos años desde la entrega.",
-    "El AI Act clasifica los sistemas IA en cuatro niveles de riesgo.",
-    "Los sistemas de alto riesgo requieren registro en la base de datos de la UE.",
-    "La temperatura controla la aleatoriedad de las respuestas del modelo.",
-    "BM25 es el algoritmo de recuperación léxica más usado en producción.",
-]
-
-# ── BM25 (léxico) ────────────────────────────────────────────────
-tokenized_corpus = [doc.lower().split() for doc in corpus]
-bm25 = BM25Okapi(tokenized_corpus)
-
-# ── Embedding semántico ──────────────────────────────────────────
-model = SentenceTransformer('all-MiniLM-L6-v2')
-corpus_embeddings = model.encode(corpus, convert_to_tensor=True)
-
-def busqueda_hibrida(query, k=3, alpha=0.5):
-    """
-    Búsqueda híbrida: combina BM25 y similitud semántica.
-    alpha: peso de la búsqueda semántica (0=solo BM25, 1=solo semántica)
-    """
-    # BM25 scores (normalizados a [0,1])
-    bm25_scores = bm25.get_scores(query.lower().split())
-    bm25_scores_norm = bm25_scores / (bm25_scores.max() + 1e-9)
-
-    # Semantic scores
-    query_embedding = model.encode(query, convert_to_tensor=True)
-    semantic_scores = util.cos_sim(query_embedding, corpus_embeddings)[0].numpy()
-
-    # Combinación lineal ponderada (alternativa: Reciprocal Rank Fusion, que no requiere normalizar scores; Cormack et al., 2009)
-    hybrid_scores = (1 - alpha) * bm25_scores_norm + alpha * semantic_scores
-
-    # Top-k resultados
-    top_indices = np.argsort(hybrid_scores)[::-1][:k]
-    return [(corpus[i], round(float(hybrid_scores[i]), 3)) for i in top_indices]
-
-# Prueba con diferentes queries
-queries = [
-    "plazo RGPD solicitud",          # Léxico: cabe esperar ventaja de BM25
-    "cuánto tiempo tengo de garantía",  # Semántico: cabe esperar ventaja del embedding
-    "riesgo reglamento IA",          # Híbrido: ambos aportan
-]
-
-for query in queries:
-    print(f"\nQuery: '{query}'")
-    resultados = busqueda_hibrida(query, k=2, alpha=0.5)
-    for doc, score in resultados:
-        print(f"  [{score:.3f}] {doc[:70]}...")
-
-# ── Comparar alpha values ────────────────────────────────────────
-print("\n=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
-for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
-    top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
-    print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
-</pre>
-<p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
-<div class="nav-caps">
-<a class="nav-cap" href="#cap5"><div class="nav-dir">← Anterior</div>
-<div data-lab-ref="6"></div>
-<div class="nav-title">Cap. 5 · Cómo funciona un LLM</div></a>
-</div>
 <!-- ═══ SECCIÓN 6.13 ═══ -->
 <h2 id="s613">6.13 De RAG a sistemas de memoria: cuándo el retrieval no es suficiente</h2>
 <div class="callout">
@@ -19012,19 +18936,19 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <p>La clave está en el paso 2: el transcript de la conversación <strong>no se incluye en el prompt</strong>. Se sustituye por un resumen comprimido de los últimos turnos y por memoria estructurada. El sistema no acumula contexto — lo reconstruye. Esto hace que el tamaño del prompt sea predecible y acotado independientemente de cuánto dure la conversación.</p>
 <div class="callout">
 <strong>💡 Por qué el prompt no crece con conversaciones largas</strong>
-    El tamaño del prompt en un sistema de memoria bien diseñado es función del número de hechos y episodios relevantes a la query actual, no de la longitud de la conversación. Una conversación de 200 turnos produce el mismo tamaño de prompt que una de 10, porque el transcript no entra en el prompt — entra comprimido en memoria episódica. Esta es la solución al problema de "lost in the middle" a largo plazo: no ventanas de contexto más grandes, sino no meter el transcript en el contexto.
+    El tamaño del prompt en un sistema de memoria bien diseñado lo acota un presupuesto de tokens para los hechos y episodios relevantes a la query actual, no la longitud de la conversación. Una conversación de 200 turnos no hace crecer el prompt, porque el transcript no entra en él: queda en la memoria de traza y de él se destilan hechos y episodios. Esta es la solución al problema de "lost in the middle" a largo plazo: no ventanas de contexto más grandes, sino no meter el transcript en el contexto.
   </div>
-<h3 id="ca-puerta-promocion">6.13.4 La puerta de promoción: el componente más crítico <span class="epi-tag epi-autor">Concepto del autor</span></h3>
+<h3 id="ca-puerta-promocion">6.13.4 La puerta de promoción: el componente más crítico</h3>
 <p>El componente que distingue un sistema de memoria fiable de uno que se envenena a sí mismo es la <strong>puerta de promoción</strong> — el mecanismo que decide qué observaciones de una conversación se convierten en memoria durable y cuáles permanecen como ruido efímero.</p>
 <p>Sin puerta de promoción, cualquier cosa que el modelo diga se convierte en un candidato a memoria. El sistema aprende de sus propios errores como si fueran hechos verificados, acumula afirmaciones contradictorias, y empieza a comportarse de forma inconsistente a medida que la memoria se contamina.</p>
 <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0;">
-<div style="font-weight:700;font-size:.88rem;margin-bottom:14px;">Reglas mínimas por tipo de memoria para la puerta de promoción</div>
+<div style="font-weight:700;font-size:.88rem;margin-bottom:14px;">Reglas mínimas por tipo de memoria para la puerta de promoción (umbrales de partida de Daly: ajústalos con tus datos)</div>
 <div style="display:grid;gap:10px;">
 <div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
-<span style="color:var(--accent);font-weight:700;">Preferencias</span> — umbral de confianza ≥ 0.5, clave de preferencia no vacía. En producción: requiere confirmación explícita del usuario o repetición en al menos 2 turnos independientes.
+<span style="color:var(--accent);font-weight:700;">Preferencias</span> — umbral de confianza ≥ 0.5, clave de preferencia no vacía. En producción se refuerza con confirmación explícita del usuario o con repetición a lo largo de varios turnos.
       </div>
 <div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
-<span style="color:var(--green);font-weight:700;">Hechos</span> — requiere run_id de procedencia y confianza ≥ 0.7. Los hechos que contradicen un hecho existente no crean un nuevo registro: abren un flujo de superación donde el antiguo se marca como superseded_by. (Es el disparador por contradicción entre memorias; el que actúa cuando cambia la <em>fuente</em> es otro: <a href="#s6137">§6.13.7</a>.)
+<span style="color:var(--green);font-weight:700;">Hechos</span> — requiere run_id de procedencia y confianza ≥ 0.7. Antes de escribir, deduplica por hash del contenido más ámbito (tenant, usuario, agente). Los hechos que contradicen un hecho existente no crean un nuevo registro: abren un flujo de superación donde el antiguo se marca como superseded_by. (Es el disparador por contradicción entre memorias; el que actúa cuando cambia la <em>fuente</em> es otro: <a href="#s6137">§6.13.7</a>.)
       </div>
 <div style="background:var(--bg);border-radius:6px;padding:12px 14px;">
 <span style="color:var(--purple);font-weight:700;">Episodios</span> — se promueven solo en el cierre de una tarea completada. No se promueven conversaciones parciales ni intentos fallidos.
@@ -19036,7 +18960,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </div>
 <div class="warning">
 <strong>⚠️ Antipatrón: calcular el status desde el caller</strong>
-    Si la función que promueve memoria acepta un parámetro <code>status</code> del llamador, en algún momento alguien pasará <code>status="active"</code> desde un lugar inesperado. El status debe calcularse dentro de la puerta de promoción a partir del tipo y el scope del registro, nunca aceptarse como parámetro externo.
+    Si la función que promueve memoria acepta un parámetro <code>status</code> del llamador, en algún momento alguien pasará <code>status="active"</code> desde un lugar inesperado. El status debe calcularse dentro de la puerta de promoción a partir del tipo y el scope del registro, nunca aceptarse como parámetro externo. En el diseño de Daly, los hechos y políticas con ámbito de tenant entran como <code>provisional</code> y no se recuperan por búsqueda semántica hasta pasar a <code>active</code>; las preferencias, los episodios y la memoria de agente entran como <code>active</code>.
   </div>
 <h4>Dos filosofías de puerta en producción</h4>
 <p>Dos arquitecturas de producción documentadas en 2026 ilustran los dos extremos del diseño de esta puerta:</p>
@@ -19063,13 +18987,13 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <p>La puerta de promoción de la sección 6.13.4 resuelve un problema concreto: evitar que las alucinaciones del agente contaminen la memoria factual. El umbral de confianza ≥0.7 para <code>fact_memory</code> es correcto para ese objetivo. Pero reproduce, sin quererlo, el patrón estructural que ha producido los fallos más graves en tres generaciones de sistemas de información:</p>
 <div style="margin:20px 0;display:grid;gap:10px;">
 <div style="background:var(--card-bg);border-left:4px solid var(--red);padding:14px 18px;border-radius:0 8px 8px 0;">
-<strong>ERP</strong> — guardó el proceso. Perdió la negociación que lo produjo. Los acuerdos de excepción que justificaban las reglas de negocio desaparecieron, no por decisión, sino porque ningún campo del modelo de datos tenía sitio para "acordamos esto porque la alternativa era peor".
+<strong>ERP</strong> — guardó el proceso. Perdió la negociación que lo produjo. Los acuerdos de excepción que justificaban las reglas de negocio desaparecieron, no por decisión, sino porque ningún campo del modelo de datos tenía sitio para "acordamos esto porque la alternativa era peor" (Van Stijn y Wensley, 2005; cita no verificada).
     </div>
 <div style="background:var(--card-bg);border-left:4px solid var(--yellow);padding:14px 18px;border-radius:0 8px 8px 0;">
-<strong>Historia clínica electrónica</strong> — guardó los datos clínicos. Perdió el razonamiento diagnóstico. El resultado documentado: más del 50% del texto en las notas clínicas es duplicado, porque los médicos rellenan campos estructurados que no capturan la incertidumbre diagnóstica real y compensan escribiendo el razonamiento como texto libre que nadie recupera sistemáticamente.
+<strong>Historia clínica electrónica</strong> — guardó los datos clínicos. Perdió el razonamiento diagnóstico. El resultado documentado: alrededor de la mitad del texto de las notas estaba duplicado de texto previo (50,1 % en 104 millones de notas de Penn Medicine, Steinkamp et al., 2022; 54 % en notas de evolución hospitalarias, Wrenn et al., 2010), en buena parte como respuesta a un paradigma de documentación mal diseñado.
     </div>
 <div style="background:var(--card-bg);border-left:4px solid var(--red);border-left-width:4px;padding:14px 18px;border-radius:0 8px 8px 0;">
-<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad. La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
+<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad (informe final del KNKT sobre el Lion Air 610, octubre de 2019, según la prensa; informe no contrastado directamente). La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
     </div>
 </div>
 <p>En los tres casos el sistema estaba optimizado para recuperar respuestas. La duda que no cabía en un campo desapareció, no por decisión explícita, sino por incentivo estructural: era más fácil no registrarla.</p>
@@ -19103,7 +19027,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
     </div>
 <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
 <div style="font-family:var(--ff-mono);color:var(--muted);font-size:.8rem;font-weight:700;margin-bottom:6px;">3. trace_memory</div>
-      Para decisiones de alto riesgo, invertir la jerarquía: la narrativa de excepción es el artefacto primario, el extracto estructurado el derivado. En el modelo de Daly, la traza captura eventos estructurados y el texto es documentación. En decisiones donde la incertidumbre es el dato relevante, el texto que describe por qué se tomó la decisión a pesar de la duda es más valioso que el log estructurado de qué se hizo.
+      Para decisiones de alto riesgo, invertir la jerarquía: la narrativa de excepción es el artefacto primario, el extracto estructurado el derivado. En el modelo de Daly, la traza es un registro de eventos para replay. En decisiones donde la incertidumbre es el dato relevante, el texto que describe por qué se tomó la decisión a pesar de la duda es más valioso que el log estructurado de qué se hizo.
     </div>
 </div>
 <div class="warning">
@@ -19283,7 +19207,83 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
   }
   reset();
 })();
-</script>
+</script><span id="s6x"></span><h2 id="s614">6.14 Ejercicio práctico: búsqueda híbrida BM25 + semántica<span class="version-badge">2025-11</span></h2>
+<div class="callout">
+<strong>📓 Ejemplo ejecutable: 06 · búsqueda híbrida</strong>
+    Requiere: <code>pip install rank-bm25 sentence-transformers numpy</code><br/>
+    Coste: ejecutable en CPU (sin GPU). Tiempo estimado: 3–5 minutos en Colab gratuito.<br/>
+<span style="font-size:.78rem;color:var(--muted);">El código completo está en el bloque siguiente; cópialo en un notebook propio (no se distribuye un archivo .ipynb aparte).</span>
+</div>
+<p>La búsqueda híbrida combina recuperación léxica (BM25) y semántica (vectores). Es un patrón muy extendido en producción para cubrir los puntos ciegos de cada enfoque; no es obligatorio: si tu corpus y tus consultas son puramente conceptuales, o puramente de términos exactos, un solo método medido en tu golden dataset puede bastar. Decide con una evaluación, no por costumbre.</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install rank-bm25 sentence-transformers numpy
+from rank_bm25 import BM25Okapi
+from sentence_transformers import SentenceTransformer, util
+import numpy as np
+
+# Corpus de ejemplo (en producción: tus documentos chunkeados)
+corpus = [
+    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
+    "La garantía legal mínima en la UE es de dos años desde la entrega.",
+    "El AI Act clasifica los sistemas IA en cuatro niveles de riesgo.",
+    "Los sistemas de alto riesgo requieren registro en la base de datos de la UE.",
+    "La temperatura controla la aleatoriedad de las respuestas del modelo.",
+    "BM25 es el algoritmo de recuperación léxica más usado en producción.",
+]
+
+# ── BM25 (léxico) ────────────────────────────────────────────────
+tokenized_corpus = [doc.lower().split() for doc in corpus]
+bm25 = BM25Okapi(tokenized_corpus)
+
+# ── Embedding semántico ──────────────────────────────────────────
+model = SentenceTransformer('all-MiniLM-L6-v2')
+corpus_embeddings = model.encode(corpus, convert_to_tensor=True)
+
+def busqueda_hibrida(query, k=3, alpha=0.5):
+    """
+    Búsqueda híbrida: combina BM25 y similitud semántica.
+    alpha: peso de la búsqueda semántica (0=solo BM25, 1=solo semántica)
+    """
+    # BM25 scores (normalizados a [0,1])
+    bm25_scores = bm25.get_scores(query.lower().split())
+    bm25_scores_norm = bm25_scores / (bm25_scores.max() + 1e-9)
+
+    # Semantic scores
+    query_embedding = model.encode(query, convert_to_tensor=True)
+    semantic_scores = util.cos_sim(query_embedding, corpus_embeddings)[0].numpy()
+
+    # Combinación lineal ponderada (alternativa: Reciprocal Rank Fusion, que no requiere normalizar scores; Cormack et al., 2009)
+    hybrid_scores = (1 - alpha) * bm25_scores_norm + alpha * semantic_scores
+
+    # Top-k resultados
+    top_indices = np.argsort(hybrid_scores)[::-1][:k]
+    return [(corpus[i], round(float(hybrid_scores[i]), 3)) for i in top_indices]
+
+# Prueba con diferentes queries
+queries = [
+    "plazo RGPD solicitud",          # Léxico: cabe esperar ventaja de BM25
+    "cuánto tiempo tengo de garantía",  # Semántico: cabe esperar ventaja del embedding
+    "riesgo reglamento IA",          # Híbrido: ambos aportan
+]
+
+for query in queries:
+    print(f"\nQuery: '{query}'")
+    resultados = busqueda_hibrida(query, k=2, alpha=0.5)
+    for doc, score in resultados:
+        print(f"  [{score:.3f}] {doc[:70]}...")
+
+# ── Comparar alpha values ────────────────────────────────────────
+print("\n=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
+for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
+    top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
+    print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
+</pre>
+<p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap5"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="6"></div>
+<div class="nav-title">Cap. 5 · Cómo funciona un LLM</div></a>
+</div>
+
 </section>
 <!-- ═══ CAP 7 ═══ -->
 <div class="transition-bridge"><span class="tb-icon">↳</span><span>Aun con buena recuperación, los sistemas RAG fallan. El Cap. 7 da el framework para diagnosticar exactamente dónde.</span></div>

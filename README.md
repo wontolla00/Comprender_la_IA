@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v225** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v226** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v226** | Cap. 6: §6.13 contrastada con Daly (D1–D8); paralelo ERP/EHR/MCAS desarrollado solo en §6.13.6; ejercicio pasado a §6.14 al final del capítulo; §6.5a recortada |
 | **v225** | Cap. 6: citas y cifras contrastadas con sus fuentes (AI Act art. 6(3), Jina v3, MMR, RRF, PageIndex, Lattice, niveles de GraphRAG); notas de proceso fuera del texto; duplicación en notas clínicas con Penn y Wrenn |
 | **v224** | Cap. 6: MeMo, LightRAG y GraphRAG con las cifras de sus papers; §6.10 con el contexto por defecto actual de Ollama; caja de poda+destilación+MTP movida a §5.7d |
 | **v223** | §4.4: referencias (model cards, OpenLineage); §5.7d/§5.7g: tres menciones a HyperRAG reunidas en una |

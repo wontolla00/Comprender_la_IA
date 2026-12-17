@@ -2,6 +2,15 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v226 (17/12/2026) — Cap. 6: §6.13 contrastada con Daly; ejercicio a §6.14; §6.5a recortada
+
+- **Contraste con Daly (PDF leído; informe en `taller/Contraste_6.13_Daly_2026-12-17.md`):** 6.13.3: el transcript «queda en la memoria de traza y de él se destilan hechos y episodios» (antes «entra comprimido en memoria episódica») y el prompt lo acota un presupuesto de tokens (antes «mismo tamaño en 200 turnos que en 10»). 6.13.4: quitado «al menos 2 turnos independientes» (criterio no presente en Daly); umbrales presentados como valores de partida; añadidas la deduplicación por hash + ámbito y el cálculo del estado por ámbito y tipo (`provisional` transitorio en Daly). 6.13.6: «la traza es un registro de eventos para replay».
+- **6.13.4:** retirada la etiqueta «Concepto del autor» (la puerta, sus reglas y el antipatrón del `status` son de Daly); las aportaciones del autor siguen marcadas ★ en 6.13.6.
+- **Paralelo ERP / historia clínica / MCAS (C18):** desarrollado solo en 6.13.6, con fuentes (Penn y Wrenn; KNKT según la prensa; Van Stijn y Wensley «cita no verificada»); en 6.12.3 queda una frase con remisión a §6.13.6. Corregida en 6.13.6 la causa de la duplicación de notas («campos estructurados…»), que no está en Penn ni en Wrenn.
+- **Ejercicio (C19):** «6.x» pasa a «6.14», al final del capítulo (tras 6.13.7), con la navegación «← Anterior» al final. El ancla antigua `#s6x` se conserva.
+- **§6.5a (C21):** párrafo del techo del oráculo recortado de ≈385 a ≈215 palabras, con la cifra de Calderon, la advertencia del compresor (42 puntos → 1-2 de 38) y el matiz del modo de compresión.
+- **Pendiente:** C20 (dividir el capítulo) al terminar la revisión; MCAS sin informe primario; Van Stijn y Wensley.
+
 ## v225 (17/12/2026) — Cap. 6: citas y cifras contrastadas con sus fuentes (hallazgos B7–B17)
 
 Lectura de los PDF aportados (Wrenn 2010, Steinkamp 2022, Cormack 2009, Carbonell y Goldstein 1998, Jina Reranker v3, Calderon 2026, RAPTOR, Reglamento 2024/1689, Daly 2026) y corrección de lo que no coincidía.
