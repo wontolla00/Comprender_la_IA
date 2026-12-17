@@ -77,6 +77,7 @@ EDITADOS = EDITADOS + ('Una ordenación por momento. Las listas de «técnicas d
 EDITADOS = EDITADOS + ('Structured output: JSON garantizado', 'Gestión de prompts + human-in-the-loop', 'Herramientas como LLMLingua (Microsoft) comprimen el prompt eliminando palabras redundante', '§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.', 'Es tentador tratar la orquestación en grafo como la solución por defecto una vez que se do', 'El repositorio del manual incluye el notebook 08_prompt_engineering.ipynb con los siguient', '📓 Notebook: 08_prompt_engineering.ipynb')  # v230
 EDITADOS = EDITADOS + ('📌 Respaldo empírico externo, agosto 2026',)  # v231
 EDITADOS = EDITADOS + ('Proporcionar 2-5 ejemplos del par (input, output esperado) dentro del prompt es la técnica', 'Para problemas que requieren razonamiento en múltiples pasos, pedir al modelo que "piense ', 'El few-shot prompting proporciona 2-6 ejemplos del par (input → output esperado) dentro de', 'Un conjunto de 4-6 ejemplos cuidadosamente seleccionados (los "ejemplos de oro") supera fr')  # v232
+EDITADOS = EDITADOS + ('El fine-tuning pasa a ser pertinente cuando el few-shot no supera el 85% de precisión en e', 'Corrección (sep. 2026): estas cifras (85%, 1.000 ejemplos, 9-12 meses) son un orden de mag')  # v234
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

@@ -31,7 +31,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
     Un umbral demasiado laxo devuelve la respuesta de una pregunta distinta que solo se parece en superficie — "¿cuántos días de vacaciones tengo?" y "¿puedo acumular vacaciones al año siguiente?" pueden quedar peligrosamente cerca en el espacio de embeddings sin ser la misma pregunta. Es el mismo riesgo de falso positivo por similitud coseno que ya trata el Cap. 6 para retrieval — aquí la consecuencia es peor, porque la respuesta cacheada se sirve sin que el LLM vuelva a mirar la pregunta real. No lo actives en dominios de alto riesgo (§11) sin medir la tasa de falsos positivos con un golden dataset de pares "parecidos pero distintos", no solo de pares idénticos.
   </div>
 <div class="callout concept">
-<strong>🔍 Caso real citado, verificado antes de escribirlo</strong>
+<strong>🔍 Caso real: HyperRAG</strong>
 <p>HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) implementa esta misma caché semántica, con <code>rag_cache_threshold = 0.92</code>. Su clave ya incluye <code>(top_k, capas activas)</code> desde que se corrigió el fallo documentado en §13.15, Caso 1 — pero el valor del umbral en sí nunca se había medido contra un tipo concreto de falso positivo: la negación. Reproducido con el mismo bi-encoder que usa HyperRAG en producción (<code>sentence-transformers/all-MiniLM-L6-v2</code>), no citado de una fuente externa:</p>
 <table>
 <thead><tr><th scope="col">Par de consultas</th><th scope="col">Similitud coseno</th><th scope="col">¿Hit bajo el umbral 0.92?</th></tr></thead>

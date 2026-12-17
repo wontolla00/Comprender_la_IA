@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v234 (17/12/2026) — Cap. 8: voces de proceso retiradas (B3)
+
+- §8.2: «Caso real, verificado en agosto de 2026» → «Caso real (agosto de 2026)»; «verificado contra la batería de tests» → «comprobado con la batería de tests».
+- §8.8: el título del recuadro «Caso real citado, verificado antes de escribirlo» pasa a «Caso real: HyperRAG».
+- §8.4c: el párrafo «Corrección (sep. 2026)» se integra en el texto como aviso de que 85 %, 1.000 ejemplos y 9-12 meses son umbrales orientativos del autor; sin cambio de contenido.
+- Registro: `taller/Registro_manual_v233_a_v234.md`.
+
 ## v233 (17/12/2026) — Cap. 8: afirmación sin fuente sobre fallos en RAG (B2)
 
 - Introducción del Cap. 8: «el prompt engineering mal hecho es la segunda causa principal de fallos en sistemas RAG en producción, después de los problemas de retrieval» no tenía fuente ni medición propia. Pasa a una formulación cualitativa («fuente frecuente de fallos»), con remisión a los cinco puntos de fallo de §7.1.

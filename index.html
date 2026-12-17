@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v233</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v234</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v233 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v234 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20370,7 +20370,7 @@ const response = await openai.chat.completions.create({
 <p>El modo anterior, <code>response_format: { type: "json_object" }</code> (JSON mode), solo garantiza que la salida sea JSON válido, no que tenga los campos que esperas; con <code>strict: true</code> y un esquema, la API garantiza el esquema. Una negativa del modelo o una respuesta cortada por longitud no cumplen el esquema, así que valida igualmente el resultado antes de usarlo (documentación de OpenAI, Structured Outputs).</p>
 <div class="callout">
 <strong>💡 Structured output local: gramática restringida (GBNF) en vez de API alojada</strong>
-    El ejemplo anterior asume una API alojada (OpenAI, Anthropic, Google) con <code>response_format</code> gestionado por el proveedor. En despliegue local (llama.cpp, Ollama) la garantía es distinta pero igual de real: <strong>decodificación restringida por gramática</strong> (GBNF, «GGML BNF», el formato de gramáticas de llama.cpp, o directamente JSON Schema) enmascara los tokens candidatos en cada paso de generación para que el modelo sea incapaz de emitir uno que rompa el schema. No es post-validación: es restricción token a token, antes de que el token se emita. La garantía es sobre la <em>sintaxis</em>, no sobre el <em>contenido</em> — un modelo con salida restringida sigue pudiendo poner un verbo donde el schema esperaba un sustantivo, solo que ya no puede romper las comillas o los corchetes al hacerlo. Caso real, verificado en agosto de 2026: HyperRAG (motor RAG del mismo autor de este manual) sustituyó en su capa de extracción de grafo un patrón de generación libre + reparación por regex + reintento por chunk fallido, por decodificación restringida vía <code>response_format</code> (litellm 1.90.4 + Ollama local) — verificado contra la batería de tests del proyecto (666 casos, sin regresiones) y con una extracción real de dos chunks que produjo el grafo correcto en un único intento, sin caer al reintento que el patrón anterior necesitaba.
+    El ejemplo anterior asume una API alojada (OpenAI, Anthropic, Google) con <code>response_format</code> gestionado por el proveedor. En despliegue local (llama.cpp, Ollama) la garantía es distinta pero igual de real: <strong>decodificación restringida por gramática</strong> (GBNF, «GGML BNF», el formato de gramáticas de llama.cpp, o directamente JSON Schema) enmascara los tokens candidatos en cada paso de generación para que el modelo sea incapaz de emitir uno que rompa el schema. No es post-validación: es restricción token a token, antes de que el token se emita. La garantía es sobre la <em>sintaxis</em>, no sobre el <em>contenido</em> — un modelo con salida restringida sigue pudiendo poner un verbo donde el schema esperaba un sustantivo, solo que ya no puede romper las comillas o los corchetes al hacerlo. Caso real (agosto de 2026): HyperRAG (motor RAG del mismo autor de este manual) sustituyó en su capa de extracción de grafo un patrón de generación libre + reparación por regex + reintento por chunk fallido, por decodificación restringida vía <code>response_format</code> (litellm 1.90.4 + Ollama local) — comprobado con la batería de tests del proyecto (666 casos, sin regresiones) y con una extracción real de dos chunks que produjo el grafo correcto en un único intento, sin caer al reintento que el patrón anterior necesitaba.
   </div>
 <h3>El prompt de sistema: tu configuración permanente</h3>
 <p>El prompt de sistema se ejecuta antes que cualquier mensaje del usuario y define el comportamiento base del modelo para toda la conversación. Es donde configuras el rol, las restricciones globales, el tono, el formato por defecto y las reglas de grounding si usas RAG.</p>
@@ -20487,8 +20487,7 @@ Mensaje: {{mensaje}}
 <li>El resultado es inmediatamente auditable (el prompt es el modelo de decisión)</li>
 <li>Evita el riesgo de sobreajuste a un corpus pequeño o sesgado</li>
 </ul>
-<p>El fine-tuning pasa a ser pertinente cuando el few-shot no supera el 85% de precisión en el golden dataset y se dispone de más de 1.000 ejemplos etiquetados de calidad — típicamente entre 9 y 12 meses tras el lanzamiento de un sistema en producción (umbrales orientativos del autor, no un estándar).</p>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Corrección (sep. 2026): estas cifras (85%, 1.000 ejemplos, 9-12 meses) son un orden de magnitud ilustrativo, no un umbral validado empíricamente — el punto de cruce real depende de la criticidad de la tarea, el coste de cada tipo de error, la calidad del corpus y la capacidad del modelo base. Mismo aviso que este manual ya aplica a la tabla de mitigación de alucinaciones (§0.4.2): una cifra redonda sin fuente ni metodología es una heurística de partida, no una métrica empírica.</p>
+<p>El fine-tuning pasa a ser pertinente cuando el few-shot no supera el 85% de precisión en el golden dataset y se dispone de más de 1.000 ejemplos etiquetados de calidad — típicamente entre 9 y 12 meses tras el lanzamiento de un sistema en producción. Son umbrales orientativos del autor, un orden de magnitud ilustrativo y no un estándar: el punto de cruce real depende de la criticidad de la tarea, el coste de cada tipo de error, la calidad del corpus y la capacidad del modelo base. Como en la tabla de mitigación de alucinaciones (§0.4.2), una cifra redonda sin fuente ni metodología es una heurística de partida, no una métrica empírica.</p>
 <h2 id="s84d" data-nivel="profundidad">8.4d Confidencialidad de los artefactos de producción: qué proteger y por qué</h2>
 <p>La ingeniería de prompts cubre habitualmente el diseño y la iteración de los prompts. Pero no aborda una cuestión crítica para los sistemas en producción: <strong>¿qué artefactos del sistema IA deben ser tratados como secretos operativos?</strong> Esta pregunta no es teórica — tiene implicaciones directas sobre la seguridad del sistema.</p>
 <div class="callout concept">
@@ -20838,7 +20837,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
     Un umbral demasiado laxo devuelve la respuesta de una pregunta distinta que solo se parece en superficie — "¿cuántos días de vacaciones tengo?" y "¿puedo acumular vacaciones al año siguiente?" pueden quedar peligrosamente cerca en el espacio de embeddings sin ser la misma pregunta. Es el mismo riesgo de falso positivo por similitud coseno que ya trata el Cap. 6 para retrieval — aquí la consecuencia es peor, porque la respuesta cacheada se sirve sin que el LLM vuelva a mirar la pregunta real. No lo actives en dominios de alto riesgo (§11) sin medir la tasa de falsos positivos con un golden dataset de pares "parecidos pero distintos", no solo de pares idénticos.
   </div>
 <div class="callout concept">
-<strong>🔍 Caso real citado, verificado antes de escribirlo</strong>
+<strong>🔍 Caso real: HyperRAG</strong>
 <p>HyperRAG (motor RAG del propio autor de este manual, usado en producción por Empreinte) implementa esta misma caché semántica, con <code>rag_cache_threshold = 0.92</code>. Su clave ya incluye <code>(top_k, capas activas)</code> desde que se corrigió el fallo documentado en §13.15, Caso 1 — pero el valor del umbral en sí nunca se había medido contra un tipo concreto de falso positivo: la negación. Reproducido con el mismo bi-encoder que usa HyperRAG en producción (<code>sentence-transformers/all-MiniLM-L6-v2</code>), no citado de una fuente externa:</p>
 <table>
 <thead><tr><th scope="col">Par de consultas</th><th scope="col">Similitud coseno</th><th scope="col">¿Hit bajo el umbral 0.92?</th></tr></thead>
