@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v229</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v230</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v229 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v230 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20272,7 +20272,7 @@ if all(v &gt;= 0.8 for v in [resultado['faithfulness'], resultado['answer_releva
 </div>
 <div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
-<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Evaluar</strong> — Evaluarás la fragilidad de un prompt con al menos 3 métricas de DSPy y rediseñarás el prompt más frágil para superar el umbral de robustez definido.</p>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Evaluar</strong> — Evaluarás la fragilidad de un prompt con al menos 3 métricas de prompt (§8.4) y rediseñarás el prompt más frágil para superar el umbral de robustez definido.</p>
 </div>
 <div class="callout">
 <strong>📌 Nota de alcance</strong>
@@ -20337,23 +20337,40 @@ Análisis por condición:
 <strong>⚠️ Chain-of-Thought contraproducente en modelos de razonamiento</strong>
     Modelos como o1, o3 (OpenAI) o Gemini 2.0 Flash Thinking ya realizan razonamiento interno antes de responder. Añadir "piensa paso a paso" puede ser contraproducente: duplica el trabajo y a veces empeora el resultado. Ver Capítulo 9 para las reglas específicas de cada tipo de modelo.
   </div>
-<h3>Structured output: JSON garantizado</h3>
+<h3>Structured output: JSON que cumple tu esquema</h3>
 <p>Cuando necesitas que el output sea parseable por código, no confíes en que el modelo produzca JSON correctamente por instrucción. Usa el modo de salida estructurada de la API:</p>
-<pre>// OpenAI — structured output garantizado por API
+<pre>// OpenAI — Structured Outputs: la respuesta cumple el esquema que declaras
 const response = await openai.chat.completions.create({
-  model: "gpt-4o",
-  response_format: { type: "json_object" },  // garantiza JSON válido
+  model: "gpt-4o",  // ejemplo fechado: usa un modelo que admita Structured Outputs
+  response_format: {
+    type: "json_schema",
+    json_schema: {
+      name: "factura",
+      strict: true,
+      schema: {
+        type: "object",
+        properties: {
+          nombre: { type: "string" },
+          fecha: { type: "string" },
+          importe: { type: "number" }
+        },
+        required: ["nombre", "fecha", "importe"],
+        additionalProperties: false
+      }
+    }
+  },
   messages: [{
     role: "system",
-    content: "Extrae los campos: nombre, fecha, importe. Devuelve SOLO JSON."
+    content: "Extrae los campos de la factura."
   }, {
     role: "user",
     content: texto_factura
   }]
 });</pre>
+<p>El modo anterior, <code>response_format: { type: "json_object" }</code> (JSON mode), solo garantiza que la salida sea JSON válido, no que tenga los campos que esperas; con <code>strict: true</code> y un esquema, la API garantiza el esquema. Una negativa del modelo o una respuesta cortada por longitud no cumplen el esquema, así que valida igualmente el resultado antes de usarlo (documentación de OpenAI, Structured Outputs).</p>
 <div class="callout">
 <strong>💡 Structured output local: gramática restringida (GBNF) en vez de API alojada</strong>
-    El ejemplo anterior asume una API alojada (OpenAI, Anthropic, Google) con <code>response_format</code> gestionado por el proveedor. En despliegue local (llama.cpp, Ollama) la garantía es distinta pero igual de real: <strong>decodificación restringida por gramática</strong> (GBNF — Grammar-Based Neural Format — o directamente JSON Schema) enmascara los tokens candidatos en cada paso de generación para que el modelo sea incapaz de emitir uno que rompa el schema. No es post-validación: es restricción token a token, antes de que el token se emita. La garantía es sobre la <em>sintaxis</em>, no sobre el <em>contenido</em> — un modelo con salida restringida sigue pudiendo poner un verbo donde el schema esperaba un sustantivo, solo que ya no puede romper las comillas o los corchetes al hacerlo. Caso real, verificado en agosto de 2026: HyperRAG (motor RAG del mismo autor de este manual) sustituyó en su capa de extracción de grafo un patrón de generación libre + reparación por regex + reintento por chunk fallido, por decodificación restringida vía <code>response_format</code> (litellm 1.90.4 + Ollama local) — verificado contra la batería de tests del proyecto (666 casos, sin regresiones) y con una extracción real de dos chunks que produjo el grafo correcto en un único intento, sin caer al reintento que el patrón anterior necesitaba.
+    El ejemplo anterior asume una API alojada (OpenAI, Anthropic, Google) con <code>response_format</code> gestionado por el proveedor. En despliegue local (llama.cpp, Ollama) la garantía es distinta pero igual de real: <strong>decodificación restringida por gramática</strong> (GBNF, «GGML BNF», el formato de gramáticas de llama.cpp, o directamente JSON Schema) enmascara los tokens candidatos en cada paso de generación para que el modelo sea incapaz de emitir uno que rompa el schema. No es post-validación: es restricción token a token, antes de que el token se emita. La garantía es sobre la <em>sintaxis</em>, no sobre el <em>contenido</em> — un modelo con salida restringida sigue pudiendo poner un verbo donde el schema esperaba un sustantivo, solo que ya no puede romper las comillas o los corchetes al hacerlo. Caso real, verificado en agosto de 2026: HyperRAG (motor RAG del mismo autor de este manual) sustituyó en su capa de extracción de grafo un patrón de generación libre + reparación por regex + reintento por chunk fallido, por decodificación restringida vía <code>response_format</code> (litellm 1.90.4 + Ollama local) — verificado contra la batería de tests del proyecto (666 casos, sin regresiones) y con una extracción real de dos chunks que produjo el grafo correcto en un único intento, sin caer al reintento que el patrón anterior necesitaba.
   </div>
 <h3>El prompt de sistema: tu configuración permanente</h3>
 <p>El prompt de sistema se ejecuta antes que cualquier mensaje del usuario y define el comportamiento base del modelo para toda la conversación. Es donde configuras el rol, las restricciones globales, el tono, el formato por defecto y las reglas de grounding si usas RAG.</p>
@@ -20537,14 +20554,14 @@ Mensaje: {{mensaje}}
 <p>El ajuste manual de prompts —probar, observar, modificar, repetir— es el método más común, pero también el menos eficiente. Existen frameworks que tratan el prompt como un programa optimizable, no como una instrucción de lenguaje natural.</p>
 <h3>¿Qué es DSPy?<span class="version-badge">2025-11</span></h3>
 <p>DSPy (Stanford, 2023–2025) abstrae el prompt engineering como un problema de optimización. En lugar de escribir el prompt manualmente, defines la firma de entrada/salida, los módulos que combinan las llamadas al LLM, unos pocos ejemplos de entrenamiento y una métrica de calidad. DSPy busca automáticamente la mejor instrucción, el mejor formato de few-shot y la mejor estructura de razonamiento.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install dspy-ai ragas sentence-transformers
+<pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># pip install dspy ragas sentence-transformers
 import dspy
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
 # 1. Configurar el LM
-lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=300)
-dspy.settings.configure(lm=lm)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)
+dspy.configure(lm=lm)
 
 # 2. Definir la firma: declara qué entra y qué sale
 class ResponderConContexto(dspy.Signature):
@@ -20556,6 +20573,7 @@ class ResponderConContexto(dspy.Signature):
 # 3. Definir el módulo (cómo se llama al LLM)
 class RAGModule(dspy.Module):
     def __init__(self):
+        super().__init__()
         self.responder = dspy.ChainOfThought(ResponderConContexto)
     def forward(self, contexto, pregunta):
         return self.responder(contexto=contexto, pregunta=pregunta)
@@ -20574,7 +20592,10 @@ ejemplos = [
     ),
     # Añade 15-20 ejemplos más de tu dominio específico
 ]
-train_set = [ex.with_inputs("contexto", "pregunta") for ex in ejemplos]
+todos = [ex.with_inputs("contexto", "pregunta") for ex in ejemplos]
+# Separa antes de optimizar: nunca evalúes con los ejemplos que usa el optimizador
+corte = int(len(todos) * 0.7)
+train_set, test_set = todos[:corte], todos[corte:]
 
 # 5. Definir la métrica de calidad
 def metric_exactitud(example, prediction, trace=None):
@@ -20593,9 +20614,9 @@ optimizador = BootstrapFewShot(metric=metric_exactitud, max_bootstrapped_demos=4
 modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)
 
 # 7. Evaluar sobre un conjunto de test independiente
-evaluador = Evaluate(devset=train_set, metric=metric_exactitud, num_threads=4)
-score = evaluador(modelo_optimizado)
-print(f"Exactitud tras optimización: {score:.1%}")
+evaluador = Evaluate(devset=test_set, metric=metric_exactitud, num_threads=4)
+score = evaluador(modelo_optimizado).score  # porcentaje, p. ej. 67.3
+print(f"Exactitud tras optimización: {score:.1f} %")
 
 # 8. Guardar el prompt optimizado como artefacto de producción
 modelo_optimizado.save("prompts/rag_v2.json")  # JSON con instrucciones + ejemplos óptimos</pre>
@@ -20615,6 +20636,7 @@ from datasets import Dataset
 # Métrica de faithfulness para usar dentro de DSPy
 def metric_faithfulness_dspy(example, prediction, trace=None):
     """Mide si la respuesta está soportada por el contexto recuperado."""
+    # La llamada a ragas.evaluate sigue la API anterior de RAGAS (ver §7.5)
     dataset = Dataset.from_dict({
         "question": [example.pregunta],
         "answer":   [prediction.respuesta],
@@ -20649,6 +20671,7 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 import json, sys, argparse
 import dspy
 from dspy.evaluate import Evaluate
+from rag_module import RAGModule  # la clase de §8.5, guardada en rag_module.py
 
 def cargar_golden_dataset(path):
     with open(path) as f:
@@ -20665,15 +20688,15 @@ def main():
     parser.add_argument("--min-exactitud", type=float, default=0.85)
     args = parser.parse_args()
 
-    lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=200)
-    dspy.settings.configure(lm=lm)
+    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+    dspy.configure(lm=lm)
 
     dataset = cargar_golden_dataset(args.golden_dataset)
     modelo = RAGModule()
     modelo.load(args.prompt_path)
 
     evaluador = Evaluate(devset=dataset, metric=metric_exactitud, num_threads=4)
-    score = evaluador(modelo)
+    score = evaluador(modelo).score / 100  # .score es un porcentaje (p. ej. 67.3)
 
     print(f"Exactitud: {score:.1%} (mínimo requerido: {args.min_exactitud:.1%})")
     if score &lt; args.min_exactitud:
@@ -20683,7 +20706,7 @@ def main():
 
 if __name__ == "__main__":
     main()</pre>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># .github/workflows/prompt_tests.yml
+<pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># .github/workflows/prompt_tests.yml
 name: Prompt Validation
 on: [pull_request]
 jobs:
@@ -20692,7 +20715,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar dependencias
-        run: pip install dspy-ai ragas sentence-transformers datasets
+        run: pip install dspy ragas sentence-transformers datasets
       - name: Evaluar prompt contra golden dataset
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -20709,7 +20732,6 @@ jobs:
 <tbody>
 <tr><td><strong>LangSmith</strong></td><td>Trazabilidad + evaluación + versionado de prompts</td><td>Comercial (freemium)</td></tr>
 <tr><td><strong>PromptLayer</strong></td><td>Versionado de prompts, comparativas A/B, logs</td><td>Comercial</td></tr>
-<tr><td><strong>HumanLoop</strong></td><td>Gestión de prompts + human-in-the-loop</td><td>Comercial</td></tr>
 <tr><td><strong>MLflow (plugin)</strong></td><td>Versionado básico de prompts como artefactos</td><td>Open source</td></tr>
 </tbody>
 </table>
@@ -20780,8 +20802,8 @@ sunset_check: "reevaluar en cada cambio de familia de modelo"</pre>
   </div>
 <h2 id="s88">8.8 Reducción de coste y latencia</h2>
 <h3>Prompt compression</h3>
-<p>Herramientas como LLMLingua (Microsoft) comprimen el prompt eliminando palabras redundantes sin perder calidad. Pueden reducir el tamaño del prompt hasta un 80% con una pérdida de calidad del 1–5%. Útil para prompts largos con instrucciones + ejemplos + contexto.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install llmlingua
+<p>Herramientas como LLMLingua (Microsoft; Jiang et al., 2023, arXiv:2310.05736) comprimen el prompt eliminando tokens poco informativos. En los experimentos de sus autores (GSM8K y BBH con GPT-3.5-turbo) lograron hasta 20x de compresión con unos 1,5 puntos de pérdida; el resultado depende de la tarea y del modelo, así que mídelo sobre tu caso (§8.4). Útil para prompts largos con instrucciones + ejemplos + contexto.</p>
+<pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># pip install llmlingua
 from llmlingua import PromptCompressor
 
 compresor = PromptCompressor()
@@ -20790,12 +20812,12 @@ prompt_largo = """
 """
 resultado = compresor.compress_prompt(
     prompt_largo,
-    ratio=0.4,        # Conserva el 40% de los tokens (comprime un 60%)
+    rate=0.4,         # fracción de tokens que se conserva; comprueba el nombre del argumento en el README de tu versión
     target_token=200  # O define el número de tokens objetivo
 )
 print(f"Tokens originales: {resultado['origin_tokens']}")
 print(f"Tokens comprimidos: {resultado['compressed_tokens']}")
-print(f"Ratio real: {resultado['ratio']:.1%}")
+print(f"Ratio real: {resultado['ratio']}")  # comprueba el tipo del valor devuelto en tu versión
 prompt_comprimido = resultado['compressed_prompt']</pre>
 <h3>Prompt caching</h3>
 <p>Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en muchas consultas, los proveedores ofrecen caching que reduce el coste de esos tokens entre un 50% y un 90%. Ver Capítulo 15 (MLOps) para la implementación en producción.</p>
@@ -20881,9 +20903,9 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <h2 id="s88b" data-nivel="profundidad">8.8b Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</h2>
 <div class="callout">
 <strong>🧵 Por qué esto no es GraphRAG</strong>
-    El Cap. 6 (§6.5b–6.6) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
+    El Cap. 6 (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
   </div>
-<p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que un pipeline agéntico de 4 nodos con un modelo de equilibrio multiplica la latencia base por 4. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
+<p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que la fiabilidad se multiplica a lo largo de una cadena de agentes, y que cada nodo añade además su propia latencia. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
 <h3>1 · Ver el grafo que ya tienes</h3>
 <p>Antes de escribir código de orquestación, dibuja el grafo real del trabajo: nodos = encargos concretos (no "agentes" genéricos), aristas = dependencias de datos reales, no el orden en que se te ocurrió escribirlos. La pregunta que separa una dependencia real de una arbitraria es simple: ¿el nodo B necesita literalmente un output de A para empezar, o solo lo estás secuenciando por costumbre? La mayoría de pipelines "agénticos" que se comportan como cadenas lineales tienen, en realidad, un grafo con mucho más paralelismo disponible del que su implementación aprovecha.</p>
 <h3>2 · Mover la flota</h3>
@@ -20899,7 +20921,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <h3>3 · Confiar en lo que sale</h3>
 <p>Un grafo con más nodos tiene más superficie de fallo silencioso, no menos: cada arista es un punto donde un output plausible pero incorrecto se propaga sin que nada lo detecte. Tres medidas, en orden de coste creciente:</p>
 <ul>
-<li><strong>Verificación adversarial</strong> — un nodo cuya única función es intentar refutar el output del nodo anterior, no reformularlo con otras palabras, y que recibe el output y el criterio de aceptación pero no el historial de razonamiento del nodo que lo produjo (contexto fresco), para no heredar su encuadre. Aplica el mismo principio de §7 (el verificador no puede compartir el encuadre del que verifica) al interior del grafo.</li>
+<li><strong>Verificación adversarial</strong> — un nodo cuya única función es intentar refutar el output del nodo anterior, no reformularlo con otras palabras, y que recibe el output y el criterio de aceptación pero no el historial de razonamiento del nodo que lo produjo (contexto fresco), para no heredar su encuadre. Aplica el mismo principio de §12.2 (el verificador no puede compartir el encuadre del que verifica) al interior del grafo.</li>
 <li><strong>Aislamiento de nodos</strong> — cada nodo recibe solo el contexto que necesita, no el historial completo del grafo. Reduce la propagación de un error de encuadre temprano a todos los nodos posteriores, al coste de que el nodo aislado puede repetir un error que otro nodo ya corrigió.</li>
 <li><strong>Ciclos con convergencia garantizada ("loop until dry")</strong> — cuando un nodo puede reintentar, el ciclo necesita una condición de parada explícita e independiente del propio nodo (número máximo de iteraciones, o un criterio de convergencia medido desde fuera), no "hasta que el modelo diga que ya está bien".</li>
 </ul>
@@ -20907,13 +20929,13 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <p>La regla que ya viste en §8.8 (reducción de coste) aplica con más fuerza cuantos más nodos tiene el grafo: no todos los nodos necesitan el mismo modelo. Escalona el coste por nodo según lo que ese nodo realmente decide — un modelo barato y rápido para nodos de clasificación o extracción estructurada, uno caro solo en los nodos donde el razonamiento en sí es el producto. El pipeline lineal es el comportamiento por defecto del grafo; el fan-out con barrera es la excepción que se activa solo donde el paralelismo genuino lo justifica, no la arquitectura por defecto de cada nodo nuevo que se añade.</p>
 <div class="callout concept">
 <h4 id="ca-grafo-diagnostico">📐 Concepto del autor: el grafo no sustituye al diagnóstico de §8.0b <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
-<p>Es tentador tratar la orquestación en grafo como la solución por defecto una vez que se domina el patrón. No lo es. Cada nodo añadido es, simultáneamente, más superficie de fallo (bloque 3), más latencia acumulada (§10.3) y más coste (bloque 4). El grafo de ejecución es la respuesta correcta cuando el grafo del trabajo (bloque 1) ya tiene paralelismo real que un pipeline lineal no puede expresar — no cuando un pipeline lineal ya resolvería el problema y el grafo solo lo hace parecer más sofisticado.</p>
+<p>Es tentador tratar la orquestación en grafo como la solución por defecto una vez que se domina el patrón. No lo es. Cada nodo añadido es, simultáneamente, más superficie de fallo (bloque 3), más latencia acumulada, menor fiabilidad conjunta (§10.3) y más coste (bloque 4). El grafo de ejecución es la respuesta correcta cuando el grafo del trabajo (bloque 1) ya tiene paralelismo real que un pipeline lineal no puede expresar — no cuando un pipeline lineal ya resolvería el problema y el grafo solo lo hace parecer más sofisticado.</p>
 </div>
 <h2 id="s89">8.9 Ejercicios prácticos<span class="version-badge">2025-11</span></h2>
-<p>El repositorio del manual incluye el notebook <code>08_prompt_engineering.ipynb</code> con los siguientes ejercicios ejecutables:</p>
+<p>Los ejercicios siguientes se copian en un notebook propio (el manual no distribuye un archivo <code>.ipynb</code> aparte):</p>
 <div class="callout">
-<strong>📓 Notebook: 08_prompt_engineering.ipynb</strong>
-<strong>Requisitos:</strong> <code>pip install dspy-ai ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
+<strong>📓 Ejercicios para un notebook propio</strong>
+<strong>Requisitos:</strong> <code>pip install dspy ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
 <strong>Coste estimado por ejecución completa:</strong> &lt;$1 con gpt-4o-mini.
   </div>
 <pre># ── EJERCICIO 1: Optimización manual vs DSPy ──────────────────────
@@ -20925,8 +20947,8 @@ import dspy, json
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
-lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=200)
-dspy.settings.configure(lm=lm)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+dspy.configure(lm=lm)
 
 # Carga tu golden dataset (mínimo 20 ejemplos)
 with open("tests/golden_prompts.json") as f:
@@ -20936,6 +20958,7 @@ train, test = dataset[:15], dataset[15:]
 
 class RAGModule(dspy.Module):
     def __init__(self):
+        super().__init__()
         self.responder = dspy.ChainOfThought("contexto, pregunta -&gt; respuesta")
     def forward(self, contexto, pregunta):
         return self.responder(contexto=contexto, pregunta=pregunta)
@@ -20946,15 +20969,15 @@ def metric_exactitud(example, prediction, trace=None):
 # Baseline: módulo sin optimizar
 baseline = RAGModule()
 ev = Evaluate(devset=test, metric=metric_exactitud, num_threads=2)
-score_baseline = ev(baseline)
-print(f"Baseline (sin DSPy): {score_baseline:.1%}")
+score_baseline = ev(baseline).score  # porcentaje, p. ej. 67.3
+print(f"Baseline (sin DSPy): {score_baseline:.1f} %")
 
 # Optimizado con DSPy
 opt = BootstrapFewShot(metric=metric_exactitud, max_bootstrapped_demos=3)
 modelo_opt = opt.compile(RAGModule(), trainset=train)
-score_opt = ev(modelo_opt)
-print(f"Optimizado con DSPy: {score_opt:.1%}")
-print(f"Mejora: {score_opt - score_baseline:+.1%}")
+score_opt = ev(modelo_opt).score
+print(f"Optimizado con DSPy: {score_opt:.1f} %")
+print(f"Mejora: {score_opt - score_baseline:+.1f} puntos")
 
 # ── EJERCICIO 2: Evaluación de robustez ───────────────────────────
 from sentence_transformers import SentenceTransformer, util

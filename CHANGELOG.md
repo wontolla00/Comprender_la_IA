@@ -2,6 +2,17 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v230 (17/12/2026) — Cap. 8: errores y contradicciones del informe de revisión
+
+- §8.2: GBNF es «GGML BNF» (llama.cpp), no «Grammar-Based Neural Format». El ejemplo de «JSON garantizado» pasa de `json_object` (JSON mode: solo JSON válido) a `json_schema` con `strict: true` (Structured Outputs), con una frase que explica la diferencia y avisa de negativas y respuestas truncadas.
+- §8.5, §8.6, §8.9 (DSPy): API actual (`dspy.LM('openai/…')`, `dspy.configure`, `super().__init__()`), `Evaluate(...).score` como porcentaje (se corrigen los formatos `:.1%`), paquete `dspy` en lugar de `dspy-ai`. §8.5 evalúa ahora sobre un conjunto de test separado (antes, el mismo de optimización). §8.6 importa `RAGModule` en lugar de usarlo sin definir. Etiqueta «Ejecutable» sustituida por «Sin ejecutar en esta edición» en §8.5, §8.6 y §8.8.
+- §8.7: retirada Humanloop de la tabla (plataforma cerrada el 8/09/2025).
+- §8.8: LLMLingua con la cifra de su artículo (hasta 20x con ≈ 1,5 puntos de pérdida sobre GSM8K y BBH, arXiv:2310.05736) en lugar de «80 % con 1–5 %». El código sigue sin ejecutarse; los nombres de argumento y de valor devuelto se marcan «comprueba en tu versión».
+- §8.8b: tres remisiones corregidas (§10.3 trata fiabilidad, no latencia; el principio del verificador está en §12.2, no en el Cap. 7; GraphRAG está en §6.6 y §6.8–§6.10).
+- §8.9: se retira la afirmación de un notebook `08_prompt_engineering.ipynb` en el repositorio (no existe; el manual no distribuye `.ipynb`).
+- Objetivo del capítulo: «métricas de DSPy» → «métricas de prompt (§8.4)».
+- No aplicado, a decisión del autor: A10 (el informe lo tomó por un error y no lo es), A11 (cifras de Chakrabarti en §8.7b), B1–B13 y C1–C3.
+
 ## v229 (17/12/2026) — Cap. 7: C14 y C15 del informe de revisión
 
 - §7.3, recuadro «Matiz (2026-11)»: de ≈ 860 a ≈ 520 palabras. Se conservan la ordenación por momento (del autor), una o dos frases de cada artículo con su punto débil, las dos cifras de laboratorio y la tabla de remisiones, que pasa de 20 a 12 filas agrupadas (mismos destinos).

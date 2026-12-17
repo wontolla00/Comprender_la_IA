@@ -2,14 +2,14 @@
 <p>El ajuste manual de prompts —probar, observar, modificar, repetir— es el método más común, pero también el menos eficiente. Existen frameworks que tratan el prompt como un programa optimizable, no como una instrucción de lenguaje natural.</p>
 <h3>¿Qué es DSPy?<span class="version-badge">2025-11</span></h3>
 <p>DSPy (Stanford, 2023–2025) abstrae el prompt engineering como un problema de optimización. En lugar de escribir el prompt manualmente, defines la firma de entrada/salida, los módulos que combinan las llamadas al LLM, unos pocos ejemplos de entrenamiento y una métrica de calidad. DSPy busca automáticamente la mejor instrucción, el mejor formato de few-shot y la mejor estructura de razonamiento.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install dspy-ai ragas sentence-transformers
+<pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># pip install dspy ragas sentence-transformers
 import dspy
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
 # 1. Configurar el LM
-lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=300)
-dspy.settings.configure(lm=lm)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)
+dspy.configure(lm=lm)
 
 # 2. Definir la firma: declara qué entra y qué sale
 class ResponderConContexto(dspy.Signature):
@@ -21,6 +21,7 @@ class ResponderConContexto(dspy.Signature):
 # 3. Definir el módulo (cómo se llama al LLM)
 class RAGModule(dspy.Module):
     def __init__(self):
+        super().__init__()
         self.responder = dspy.ChainOfThought(ResponderConContexto)
     def forward(self, contexto, pregunta):
         return self.responder(contexto=contexto, pregunta=pregunta)
@@ -39,7 +40,10 @@ ejemplos = [
     ),
     # Añade 15-20 ejemplos más de tu dominio específico
 ]
-train_set = [ex.with_inputs("contexto", "pregunta") for ex in ejemplos]
+todos = [ex.with_inputs("contexto", "pregunta") for ex in ejemplos]
+# Separa antes de optimizar: nunca evalúes con los ejemplos que usa el optimizador
+corte = int(len(todos) * 0.7)
+train_set, test_set = todos[:corte], todos[corte:]
 
 # 5. Definir la métrica de calidad
 def metric_exactitud(example, prediction, trace=None):
@@ -58,9 +62,9 @@ optimizador = BootstrapFewShot(metric=metric_exactitud, max_bootstrapped_demos=4
 modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)
 
 # 7. Evaluar sobre un conjunto de test independiente
-evaluador = Evaluate(devset=train_set, metric=metric_exactitud, num_threads=4)
-score = evaluador(modelo_optimizado)
-print(f"Exactitud tras optimización: {score:.1%}")
+evaluador = Evaluate(devset=test_set, metric=metric_exactitud, num_threads=4)
+score = evaluador(modelo_optimizado).score  # porcentaje, p. ej. 67.3
+print(f"Exactitud tras optimización: {score:.1f} %")
 
 # 8. Guardar el prompt optimizado como artefacto de producción
 modelo_optimizado.save("prompts/rag_v2.json")  # JSON con instrucciones + ejemplos óptimos</pre>
@@ -80,6 +84,7 @@ from datasets import Dataset
 # Métrica de faithfulness para usar dentro de DSPy
 def metric_faithfulness_dspy(example, prediction, trace=None):
     """Mide si la respuesta está soportada por el contexto recuperado."""
+    # La llamada a ragas.evaluate sigue la API anterior de RAGAS (ver §7.5)
     dataset = Dataset.from_dict({
         "question": [example.pregunta],
         "answer":   [prediction.respuesta],

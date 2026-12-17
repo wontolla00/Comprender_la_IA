@@ -4,6 +4,7 @@
 import json, sys, argparse
 import dspy
 from dspy.evaluate import Evaluate
+from rag_module import RAGModule  # la clase de §8.5, guardada en rag_module.py
 
 def cargar_golden_dataset(path):
     with open(path) as f:
@@ -20,15 +21,15 @@ def main():
     parser.add_argument("--min-exactitud", type=float, default=0.85)
     args = parser.parse_args()
 
-    lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=200)
-    dspy.settings.configure(lm=lm)
+    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+    dspy.configure(lm=lm)
 
     dataset = cargar_golden_dataset(args.golden_dataset)
     modelo = RAGModule()
     modelo.load(args.prompt_path)
 
     evaluador = Evaluate(devset=dataset, metric=metric_exactitud, num_threads=4)
-    score = evaluador(modelo)
+    score = evaluador(modelo).score / 100  # .score es un porcentaje (p. ej. 67.3)
 
     print(f"Exactitud: {score:.1%} (mínimo requerido: {args.min_exactitud:.1%})")
     if score &lt; args.min_exactitud:
@@ -38,7 +39,7 @@ def main():
 
 if __name__ == "__main__":
     main()</pre>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># .github/workflows/prompt_tests.yml
+<pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># .github/workflows/prompt_tests.yml
 name: Prompt Validation
 on: [pull_request]
 jobs:
@@ -47,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Instalar dependencias
-        run: pip install dspy-ai ragas sentence-transformers datasets
+        run: pip install dspy ragas sentence-transformers datasets
       - name: Evaluar prompt contra golden dataset
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

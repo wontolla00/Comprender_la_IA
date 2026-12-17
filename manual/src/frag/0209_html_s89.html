@@ -1,8 +1,8 @@
 <h2 id="s89">8.9 Ejercicios prácticos<span class="version-badge">2025-11</span></h2>
-<p>El repositorio del manual incluye el notebook <code>08_prompt_engineering.ipynb</code> con los siguientes ejercicios ejecutables:</p>
+<p>Los ejercicios siguientes se copian en un notebook propio (el manual no distribuye un archivo <code>.ipynb</code> aparte):</p>
 <div class="callout">
-<strong>📓 Notebook: 08_prompt_engineering.ipynb</strong>
-<strong>Requisitos:</strong> <code>pip install dspy-ai ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
+<strong>📓 Ejercicios para un notebook propio</strong>
+<strong>Requisitos:</strong> <code>pip install dspy ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
 <strong>Coste estimado por ejecución completa:</strong> &lt;$1 con gpt-4o-mini.
   </div>
 <pre># ── EJERCICIO 1: Optimización manual vs DSPy ──────────────────────
@@ -14,8 +14,8 @@ import dspy, json
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
-lm = dspy.OpenAI(model='gpt-4o-mini', max_tokens=200)
-dspy.settings.configure(lm=lm)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+dspy.configure(lm=lm)
 
 # Carga tu golden dataset (mínimo 20 ejemplos)
 with open("tests/golden_prompts.json") as f:
@@ -25,6 +25,7 @@ train, test = dataset[:15], dataset[15:]
 
 class RAGModule(dspy.Module):
     def __init__(self):
+        super().__init__()
         self.responder = dspy.ChainOfThought("contexto, pregunta -&gt; respuesta")
     def forward(self, contexto, pregunta):
         return self.responder(contexto=contexto, pregunta=pregunta)
@@ -35,15 +36,15 @@ def metric_exactitud(example, prediction, trace=None):
 # Baseline: módulo sin optimizar
 baseline = RAGModule()
 ev = Evaluate(devset=test, metric=metric_exactitud, num_threads=2)
-score_baseline = ev(baseline)
-print(f"Baseline (sin DSPy): {score_baseline:.1%}")
+score_baseline = ev(baseline).score  # porcentaje, p. ej. 67.3
+print(f"Baseline (sin DSPy): {score_baseline:.1f} %")
 
 # Optimizado con DSPy
 opt = BootstrapFewShot(metric=metric_exactitud, max_bootstrapped_demos=3)
 modelo_opt = opt.compile(RAGModule(), trainset=train)
-score_opt = ev(modelo_opt)
-print(f"Optimizado con DSPy: {score_opt:.1%}")
-print(f"Mejora: {score_opt - score_baseline:+.1%}")
+score_opt = ev(modelo_opt).score
+print(f"Optimizado con DSPy: {score_opt:.1f} %")
+print(f"Mejora: {score_opt - score_baseline:+.1f} puntos")
 
 # ── EJERCICIO 2: Evaluación de robustez ───────────────────────────
 from sentence_transformers import SentenceTransformer, util

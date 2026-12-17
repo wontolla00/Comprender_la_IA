@@ -1,7 +1,7 @@
 <h2 id="s88">8.8 Reducción de coste y latencia</h2>
 <h3>Prompt compression</h3>
-<p>Herramientas como LLMLingua (Microsoft) comprimen el prompt eliminando palabras redundantes sin perder calidad. Pueden reducir el tamaño del prompt hasta un 80% con una pérdida de calidad del 1–5%. Útil para prompts largos con instrucciones + ejemplos + contexto.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install llmlingua
+<p>Herramientas como LLMLingua (Microsoft; Jiang et al., 2023, arXiv:2310.05736) comprimen el prompt eliminando tokens poco informativos. En los experimentos de sus autores (GSM8K y BBH con GPT-3.5-turbo) lograron hasta 20x de compresión con unos 1,5 puntos de pérdida; el resultado depende de la tarea y del modelo, así que mídelo sobre tu caso (§8.4). Útil para prompts largos con instrucciones + ejemplos + contexto.</p>
+<pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># pip install llmlingua
 from llmlingua import PromptCompressor
 
 compresor = PromptCompressor()
@@ -10,12 +10,12 @@ prompt_largo = """
 """
 resultado = compresor.compress_prompt(
     prompt_largo,
-    ratio=0.4,        # Conserva el 40% de los tokens (comprime un 60%)
+    rate=0.4,         # fracción de tokens que se conserva; comprueba el nombre del argumento en el README de tu versión
     target_token=200  # O define el número de tokens objetivo
 )
 print(f"Tokens originales: {resultado['origin_tokens']}")
 print(f"Tokens comprimidos: {resultado['compressed_tokens']}")
-print(f"Ratio real: {resultado['ratio']:.1%}")
+print(f"Ratio real: {resultado['ratio']}")  # comprueba el tipo del valor devuelto en tu versión
 prompt_comprimido = resultado['compressed_prompt']</pre>
 <h3>Prompt caching</h3>
 <p>Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en muchas consultas, los proveedores ofrecen caching que reduce el coste de esos tokens entre un 50% y un 90%. Ver Capítulo 15 (MLOps) para la implementación en producción.</p>
