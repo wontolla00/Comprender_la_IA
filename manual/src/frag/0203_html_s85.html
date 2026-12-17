@@ -1,7 +1,7 @@
 <h2 id="s85">8.5 Optimización algorítmica de prompts: DSPy</h2>
 <p>El ajuste manual de prompts —probar, observar, modificar, repetir— es el método más común, pero también el menos eficiente. Existen frameworks que tratan el prompt como un programa optimizable, no como una instrucción de lenguaje natural.</p>
 <h3>¿Qué es DSPy?<span class="version-badge">2025-11</span></h3>
-<p>DSPy (Stanford, 2023–2025) abstrae el prompt engineering como un problema de optimización. En lugar de escribir el prompt manualmente, defines la firma de entrada/salida, los módulos que combinan las llamadas al LLM, unos pocos ejemplos de entrenamiento y una métrica de calidad. DSPy busca automáticamente la mejor instrucción, el mejor formato de few-shot y la mejor estructura de razonamiento.</p>
+<p>DSPy (Khattab et al., 2023, arXiv:2310.03714; Stanford) abstrae el prompt engineering como un problema de optimización. En lugar de escribir el prompt manualmente, defines la firma de entrada/salida, los módulos que combinan las llamadas al LLM, unos pocos ejemplos de entrenamiento y una métrica de calidad. DSPy busca automáticamente la mejor instrucción, el mejor formato de few-shot y la mejor estructura de razonamiento.</p>
 <pre><span class="exec-badge">Sin ejecutar en esta edición · comprueba la API de tu versión</span><br/># pip install dspy ragas sentence-transformers
 import dspy
 from dspy.teleprompt import BootstrapFewShot
@@ -26,7 +26,7 @@ class RAGModule(dspy.Module):
     def forward(self, contexto, pregunta):
         return self.responder(contexto=contexto, pregunta=pregunta)
 
-# 4. Golden dataset (20-200 ejemplos son suficientes)
+# 4. Golden dataset (decenas de ejemplos como punto de partida; el tamaño necesario depende de la tarea y se comprueba midiendo)
 ejemplos = [
     dspy.Example(
         contexto="El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
@@ -71,10 +71,12 @@ modelo_optimizado.save("prompts/rag_v2.json")  # JSON con instrucciones + ejempl
 <p style="font-size:.85em;color:var(--muted);">El umbral 0,85 de <code>metric_semantica</code> es orientativo y no está calibrado. <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés y no se ha medido cómo puntúa la similitud entre respuestas en español. En pruebas del autor (08/12/2026, bancos sintéticos, recuperación de fragmentos, no comparación de respuestas), la mejor coincidencia de una pregunta ajena al corpus tenía una similitud media de ≈ 0,47 en español frente a ≈ 0,15 en inglés: las escalas no son comparables entre idiomas. Calibra el umbral con pares de respuestas correctas e incorrectas de tu dominio.</p>
 <div class="callout">
 <strong>💡 Optimizadores disponibles en DSPy</strong>
-<strong>BootstrapFewShot:</strong> genera ejemplos few-shot a partir del dataset. El más rápido y económico.<br/>
+<strong>BootstrapFewShot:</strong> genera ejemplos few-shot a partir del dataset. Es el punto de partida más simple.<br/>
 <strong>BootstrapFewShotWithRandomSearch:</strong> añade búsqueda aleatoria sobre el número de ejemplos.<br/>
-<strong>COPRO:</strong> optimiza instrucciones y ejemplos conjuntamente. Más costoso, mejores resultados.<br/>
-<strong>MIPRO:</strong> el más avanzado; usa un LLM como meta-optimizador. Para producción de alto valor.
+<strong>COPRO:</strong> optimiza las instrucciones; trata la métrica como un número, sin más información.<br/>
+<strong>MIPROv2:</strong> propone instrucciones y optimiza a la vez los ejemplos few-shot.<br/>
+<strong>GEPA:</strong> lee el <em>feedback</em> en texto que devuelve la métrica y lo usa para proponer la siguiente instrucción; exige una métrica que lo devuelva.<br/>
+<em>Ninguno es el mejor en general: sin una métrica que dé feedback, COPRO o MIPROv2 pueden rendir más que GEPA con el mismo presupuesto (documentación de DSPy, dic. 2026; la lista cambia entre versiones).</em>
   </div>
 <h3>Métricas de evaluación con DSPy y RAGAS</h3>
 <pre>from ragas.metrics import faithfulness, answer_relevancy

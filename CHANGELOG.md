@@ -2,6 +2,13 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v236 (17/12/2026) — Cap. 8, §8.5: DSPy con fuente y optimizadores actualizados (B5)
+
+- «DSPy (Stanford, 2023–2025)» → Khattab et al., 2023, arXiv:2310.03714 (título, autor principal y fecha de envío, 5/10/2023, comprobados en arXiv; solo el resumen).
+- Lista de optimizadores actualizada con la documentación de DSPy (dic. 2026): se añade GEPA (usa el feedback en texto de la métrica); MIPROv2 pasa de «meta-optimizador con un LLM» a «propone instrucciones y optimiza los ejemplos few-shot»; se retiran «COPRO: más costoso, mejores resultados» y «el más avanzado; para producción de alto valor» (sin fuente). Nota: ninguno es el mejor en general; sin métrica con feedback, COPRO o MIPROv2 pueden rendir más que GEPA.
+- «20-200 ejemplos son suficientes» → «decenas de ejemplos como punto de partida; el tamaño depende de la tarea».
+- Registro: `taller/Registro_manual_v235_a_v236.md`.
+
 ## v235 (17/12/2026) — Cap. 8: HyperRAG y Empreinte (B4)
 
 - §8.8: HyperRAG deja de ser «usado en producción por Empreinte» y pasa a «motor RAG de laboratorio del propio autor», coherente con §5.7d (corre sobre Ollama, un solo proceso y un solo usuario). «El bi-encoder que usa HyperRAG en producción» → «que usa HyperRAG».
