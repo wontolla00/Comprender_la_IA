@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v229 (17/12/2026) — Cap. 7: C14 y C15 del informe de revisión
+
+- §7.3, recuadro «Matiz (2026-11)»: de ≈ 860 a ≈ 520 palabras. Se conservan la ordenación por momento (del autor), una o dos frases de cada artículo con su punto débil, las dos cifras de laboratorio y la tabla de remisiones, que pasa de 20 a 12 filas agrupadas (mismos destinos).
+- «Fidelidad distribucional»: en §7.3 queda el núcleo (faithfulness no mide fidelidad estilística) y una remisión; los apartados «El índice hereda la deriva del corpus» y «El recuperador también centra» (con la corrección de MMR de v228) pasan a §20.5, en un apartado nuevo «El índice y el recuperador también centran». La frase de §20.5 que remitía a §7.3 apunta ahora al apartado siguiente.
+- Lo retirado de la tabla es redacción, no contenido de fuente: no se han cambiado cifras ni citas. Las descripciones de Adaptive-RAG y CRAG se acortaron sobre los resúmenes ya leídos; sigue sin leerse ningún artículo completo.
+
 ## v228 (17/12/2026) — Cap. 7: puntos B6–B13 del informe de revisión
 
 - §7.1 y §7.2: solapamiento unificado en 10-20 % (orientativo); el widget de 7.1 usa Hit Rate@5 y MRR (como §6.5) en lugar de Recall@5.

@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v228** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v229** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v229** | Cap. 7: recuadro de Adaptive-RAG/CRAG recortado (≈ 860 → ≈ 520 palabras); el argumento «el índice y el recuperador también centran» pasa de §7.3 a §20.5 |
 | **v228** | Cap. 7: umbrales orientativos marcados, identificadores de Self-RAG, HyDE y late chunking, MMR sin sobrevender, ejercicio 7.5 con aviso de versión de RAGAS, Hit Rate@5 unificado |
 | **v227** | Cap. 7: umbrales de faithfulness coherentes (bloqueo ≤ promedio ≤ alerta); Context Precision y reranking bien definidos; prefixing con contexto sintético con la evidencia de Anthropic; remisiones de «cinco pasos» corregidas |
 | **v226** | Cap. 6: §6.13 contrastada con Daly (D1–D8); paralelo ERP/EHR/MCAS desarrollado solo en §6.13.6; ejercicio pasado a §6.14 al final del capítulo; §6.5a recortada |
