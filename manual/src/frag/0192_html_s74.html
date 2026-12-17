@@ -12,7 +12,7 @@
 </table>
 <div class="callout-umbral">
 <strong>📐 Por qué los umbrales de faithfulness no coinciden entre capítulos</strong><br/>
-    Este manual usa tres cifras distintas para faithfulness en tres sitios — 0.7 como guardarraíl de bloqueo pre-respuesta (Cap. 3.7), 0.80 como umbral de alerta operativa por interacción (Cap. 7.3), y 0.75 como umbral sobre el <em>promedio semanal</em> (tabla anterior). No es una inconsistencia: son tres puntos de control con propósitos distintos y granularidades distintas — un promedio agregado tolera más variación puntual que una alerta por interacción individual, que a su vez debe ser más permisiva que un guardarraíl de bloqueo automático (falsos positivos ahí tienen coste alto: negar una respuesta válida). La relación que debes mantener al adaptar estas cifras a tu contexto es <strong>umbral de bloqueo ≤ umbral de alerta por interacción ≤ umbral de promedio agregado</strong>, no que las tres cifras coincidan.
+    Este manual usa tres cifras distintas para faithfulness en tres sitios — 0.7 como guardarraíl de bloqueo pre-respuesta (Cap. 3.7), 0.80 como umbral de alerta operativa por interacción (Cap. 7.3), y 0.75 como umbral sobre el <em>promedio semanal</em> (tabla anterior). No es una inconsistencia: son tres puntos de control con propósitos distintos y granularidades distintas — un promedio agregado es más estable que una medida individual, así que su umbral puede quedar por debajo de la alerta individual; la alerta por interacción solo avisa (un falso positivo cuesta poco) y por eso es la más sensible; y el bloqueo automático es el más bajo, porque un falso positivo ahí niega una respuesta válida. La relación que debes mantener al adaptar estas cifras a tu contexto es <strong>umbral de bloqueo ≤ umbral de promedio agregado ≤ umbral de alerta por interacción</strong> (0.70 ≤ 0.75 ≤ 0.80), no que las tres cifras coincidan.
   </div>
 <h3>Evaluación offline vs. online: las dos mitades que necesitas</h3>
 <p>Un error frecuente es confundir "evaluar el sistema" con ejecutar métricas sobre un dataset de prueba. Eso es evaluación <em>offline</em>, y es solo la mitad del trabajo.</p>
@@ -49,7 +49,7 @@
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(185,28,28,.25);background:var(--card,#fff)">
 <div style="background:rgba(185,28,28,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(185,28,28,.15)">
 <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#b91c1c;font-weight:700">🩺 DIAGNÓSTICO INTERACTIVO</span>
-<span style="font-size:.8rem;color:var(--muted)">Árbol de decisión de 5 pasos + mapa imprimible de escritorio</span>
+<span style="font-size:.8rem;color:var(--muted)">Árbol de decisión de 5 tipos de fallo + mapa imprimible de escritorio</span>
 </div>
 <iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;es&quot;&gt;
@@ -389,7 +389,7 @@
                 &lt;p&gt;El LLM recibió la información pero fue incapaz de extraerla o priorizarla.&lt;/p&gt;
                 &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
                     &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Analiza la posición del chunk valioso dentro del prompt enviado.&lt;/li&gt;
-                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Aplica técnicas de Reranking (p. ej., Cohere, BGE-Reranker) para mover lo crucial al principio o al final. Reduce el parámetro K (número de chunks recuperados) para evitar sobrecarga de contexto.&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Reordena los chunks para que lo crucial quede al principio o al final (§5.5b) y, si el problema es qué chunks entran, usa un reranker (p. ej., Cohere, BGE-Reranker; §6.3). Reduce el parámetro K (número de chunks recuperados) para evitar sobrecarga de contexto.&lt;/li&gt;
                 &lt;/ul&gt;
                 &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
             &lt;/div&gt;
@@ -535,7 +535,7 @@
 <tbody>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;width:160px;vertical-align:top;">Entradas</td><td style="padding:10px 12px;">Un cliente pregunta por su derecho a compensación tras un corte de suministro prolongado. El sistema responde que “no hay información disponible”. El documento fuente —el contrato estándar de suministro, 40 páginas— sí está indexado; la cláusula de compensación está en la página 27.</td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Restricciones</td><td style="padding:10px 12px;">El presupuesto de latencia es de 3 segundos por respuesta. No se puede aumentar el tamaño de chunk sin degradar la precisión en otras consultas más cortas.</td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Aplicando el árbol de diagnóstico de arriba: el chunk relevante <em>sí</em> aparece en el top-K recuperado, pero queda en una posición intermedia del prompt y el modelo lo ignora — <strong>Fallo Tipo 2 (Lost in the Middle)</strong>. El equipo añade reranking (Cohere o BGE-Reranker, ya vistos en este capítulo) para situar los chunks más relevantes en los extremos del prompt, y reduce K de 8 a 5.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Aplicando el árbol de diagnóstico de arriba: el chunk relevante <em>sí</em> aparece en el top-K recuperado, pero queda en una posición intermedia del prompt y el modelo lo ignora — <strong>Fallo Tipo 2 (Lost in the Middle)</strong>. El equipo reordena los chunks para que los más relevantes queden en los extremos del prompt (§5.5b), usa un reranker (Cohere o BGE-Reranker, §6.3) para decidir cuáles entran, y reduce K de 8 a 5.</td></tr>
 <tr><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Trade-offs asumidos</td><td style="padding:10px 12px;">Reducir K a 5 mejora la precisión en consultas de compensación, pero introduce riesgo de perder recall en consultas que legítimamente sintetizan información de más de 5 fragmentos (p. ej., comparativas de tarifas). El equipo decide monitorizar ese caso concreto en el golden dataset (Cap. 13).</td></tr>
 </tbody>
 </table>

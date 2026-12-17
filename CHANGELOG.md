@@ -2,6 +2,15 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v227 (17/12/2026) — Cap. 7: errores y contradicciones del informe de revisión
+
+- §7.4: la regla de los tres umbrales de faithfulness contradecía sus cifras. Ahora: bloqueo 0.70 ≤ promedio semanal 0.75 ≤ alerta por interacción 0.80, con la razón de cada orden.
+- §7.1 (Fallo 4, Prompt): el diagnóstico medía «Context Precision» como uso del contexto; pasa a Faithfulness y se aclara que Context Precision mide el orden de lo recuperado.
+- §7.2 (prefixing con contexto sintético): retirados el coste «0,002 USD/chunk», los «~200 USD» y el «10-25 %» sin fuente; se citan las cifras de Anthropic (Contextual Retrieval, septiembre de 2024: −35 %, −49 %, −67 % sobre el top-20, marcadas como cifras de Anthropic); retiradas `ContextualCompressionRetriever` y `SemanticChunker` como herramientas de esta técnica.
+- Cap. 7 (objetivo e introducción) y widget de 7.4: «5 pasos del Cap.6.5» → cinco puntos de fallo de §7.1 y protocolo de 15 minutos; «Árbol de decisión de 5 pasos» → «5 tipos de fallo».
+- §7.4 (plantilla Meridian y árbol): reranking y reordenación por posición ya no se confunden; remisiones a §5.5b y §6.3. «Fallo Tipo 2 (Lost in the Middle)» se mantiene: coincide con el árbol de 7.4 (el informe lo había señalado por error).
+- No verificado: el coste de Contextual Retrieval (no se leyó la cifra de coste en la fuente primaria; se quitó). Pendientes del informe: B6–B13 y C14–C15, a decisión del autor.
+
 ## v226 (17/12/2026) — Cap. 6: §6.13 contrastada con Daly; ejercicio a §6.14; §6.5a recortada
 
 - **Contraste con Daly (PDF leído; informe en `taller/Contraste_6.13_Daly_2026-12-17.md`):** 6.13.3: el transcript «queda en la memoria de traza y de él se destilan hechos y episodios» (antes «entra comprimido en memoria episódica») y el prompt lo acota un presupuesto de tokens (antes «mismo tamaño en 200 turnos que en 10»). 6.13.4: quitado «al menos 2 turnos independientes» (criterio no presente en Daly); umbrales presentados como valores de partida; añadidas la deduplicación por hash + ámbito y el cálculo del estado por ámbito y tipo (`provisional` transitorio en Daly). 6.13.6: «la traza es un registro de eventos para replay».

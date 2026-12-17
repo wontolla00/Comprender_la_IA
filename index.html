@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v226</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v227</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v226 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v227 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -19296,7 +19296,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 7</span><dl><dt>Decisión que habilita:</dt><dd>Diagnosticar en qué eslabón de la cadena (recuperación, síntesis, ruido, alucinación, formato) está el fallo, no "probar cosas" al azar.</dd><dt>Riesgo si se ignora:</dt><dd>Aplicar la solución equivocada (p. ej. reranking) a un problema que en realidad es de recuperación, perdiendo semanas de iteración.</dd><dt>Qué hacer mañana:</dt><dd>Usa el árbol de diagnóstico interactivo de este capítulo la próxima vez que un usuario reporte una respuesta rara del sistema.</dd></dl></div>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
-    Un sistema RAG en producción que "a veces falla" es la situación más frustrante en IA aplicada. Este capítulo te da el framework de diagnóstico sistemático para encontrar el eslabón roto en cinco pasos y las técnicas de optimización probadas para cada tipo de fallo.
+    Un sistema RAG en producción que "a veces falla" es la situación más frustrante en IA aplicada. Este capítulo te da el framework de diagnóstico sistemático para encontrar el eslabón roto entre cinco puntos de fallo y las técnicas de optimización probadas para cada tipo de fallo.
   </div>
 <div style="background:linear-gradient(135deg,#450a0a,#7f1d1d);border-radius:10px;padding:18px 22px;margin-bottom:24px;color:white;font-size:.88rem;">
 <div style="font-family:system-ui,sans-serif;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:8px;">🧭 Caso ancla de este capítulo</div>
@@ -19305,7 +19305,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </div>
 <div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
-<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Diagnosticar</strong> — Diagnosticarás un RAG fallido aplicando los 5 pasos del Cap.6.5 y producirás un informe de causa raíz con propuesta de corrección.</p>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Diagnosticar</strong> — Diagnosticarás un RAG fallido aplicando los cinco puntos de fallo de §7.1 y el protocolo de 15 minutos y producirás un informe de causa raíz con propuesta de corrección.</p>
 </div>
 <h2 id="s71">7.1 Los cinco puntos de fallo en un pipeline RAG</h2>
 <div id="w-fallos-rag" style="margin:28px 0 36px;font-family:system-ui,sans-serif;">
@@ -19394,7 +19394,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </div>
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">🔧 Diagnóstico</div>
 <div style="display:flex;flex-direction:column;gap:5px;">
-<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Context Precision: ¿el modelo usa el contexto correcto o ignora fragmentos relevantes?</div>
+<div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Mide Faithfulness: ¿la respuesta se apoya en el contexto recuperado o lo ignora? (Context Precision mide otra cosa: el orden de lo recuperado)</div>
 <div style="background:rgba(251,191,36,.1);border-radius:5px;padding:6px 9px;">Prueba few-shot con ejemplos de cómo usar el contexto correctamente</div>
 </div>
 </div>
@@ -19494,7 +19494,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </table>
 <div class="callout">
 <strong>💡 El patrón de prefixing en práctica</strong>
-    La técnica de mayor impacto por coste es el prefixing con contexto sintético. El proceso: (1) indexar con modelo barato (GPT-4o-mini, Claude Haiku) para generar el prefijo de contexto; (2) almacenar el chunk como prefijo + contenido original; (3) el retriever busca sobre el texto enriquecido. Coste típico de indexación: 0,002 USD/chunk con modelos baratos. Para un corpus de 100.000 chunks, ~200 USD de inversión única que reduce la tasa de fallo de recuperación entre un 10-25% en corpus con documentos temáticamente similares (reducción de fallos sobre la tasa base, no puntos de recall — ver el matiz en §1.4). <strong>Herramienta:</strong> LangChain <code>ContextualCompressionRetriever</code> o LlamaIndex <code>SemanticChunker</code>.
+    La técnica de mayor impacto por coste es el prefixing con contexto sintético. El proceso: (1) indexar con modelo barato (GPT-4o-mini, Claude Haiku) para generar el prefijo de contexto; (2) almacenar el chunk como prefijo + contenido original; (3) el retriever busca sobre el texto enriquecido. Evidencia: el Contextual Retrieval de Anthropic (<a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">septiembre de 2024</a>) antepone a cada chunk un contexto de 50-100 tokens generado con Claude 3 Haiku. En su evaluación sobre el top-20 redujo los fallos de recuperación un 35 % con embeddings contextuales, un 49 % añadiendo BM25 contextual y un 67 % añadiendo además reranking (cifras de Anthropic sobre sus propios conjuntos de datos, sin reproducción independiente aquí; son reducciones relativas de la tasa de fallo, no puntos de recall — ver el matiz en §1.4). El coste de indexación depende del modelo, de la longitud de los documentos y de si se usa caché de prompt: calcúlalo con tus precios vigentes antes de lanzarlo sobre todo el corpus. <strong>Herramienta:</strong> es un paso propio del pipeline de indexación (un prompt por chunk, con el documento y el chunk); <code>ContextualCompressionRetriever</code> (LangChain) comprime resultados y <code>SemanticChunker</code> (LlamaIndex) decide los cortes: resuelven otros problemas.
   </div>
 <div class="warning">
 <strong>⚠️ Cuándo el chunking contextual no aporta</strong>
@@ -19639,7 +19639,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </table>
 <div class="callout-umbral">
 <strong>📐 Por qué los umbrales de faithfulness no coinciden entre capítulos</strong><br/>
-    Este manual usa tres cifras distintas para faithfulness en tres sitios — 0.7 como guardarraíl de bloqueo pre-respuesta (Cap. 3.7), 0.80 como umbral de alerta operativa por interacción (Cap. 7.3), y 0.75 como umbral sobre el <em>promedio semanal</em> (tabla anterior). No es una inconsistencia: son tres puntos de control con propósitos distintos y granularidades distintas — un promedio agregado tolera más variación puntual que una alerta por interacción individual, que a su vez debe ser más permisiva que un guardarraíl de bloqueo automático (falsos positivos ahí tienen coste alto: negar una respuesta válida). La relación que debes mantener al adaptar estas cifras a tu contexto es <strong>umbral de bloqueo ≤ umbral de alerta por interacción ≤ umbral de promedio agregado</strong>, no que las tres cifras coincidan.
+    Este manual usa tres cifras distintas para faithfulness en tres sitios — 0.7 como guardarraíl de bloqueo pre-respuesta (Cap. 3.7), 0.80 como umbral de alerta operativa por interacción (Cap. 7.3), y 0.75 como umbral sobre el <em>promedio semanal</em> (tabla anterior). No es una inconsistencia: son tres puntos de control con propósitos distintos y granularidades distintas — un promedio agregado es más estable que una medida individual, así que su umbral puede quedar por debajo de la alerta individual; la alerta por interacción solo avisa (un falso positivo cuesta poco) y por eso es la más sensible; y el bloqueo automático es el más bajo, porque un falso positivo ahí niega una respuesta válida. La relación que debes mantener al adaptar estas cifras a tu contexto es <strong>umbral de bloqueo ≤ umbral de promedio agregado ≤ umbral de alerta por interacción</strong> (0.70 ≤ 0.75 ≤ 0.80), no que las tres cifras coincidan.
   </div>
 <h3>Evaluación offline vs. online: las dos mitades que necesitas</h3>
 <p>Un error frecuente es confundir "evaluar el sistema" con ejecutar métricas sobre un dataset de prueba. Eso es evaluación <em>offline</em>, y es solo la mitad del trabajo.</p>
@@ -19676,7 +19676,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(185,28,28,.25);background:var(--card,#fff)">
 <div style="background:rgba(185,28,28,.06);padding:8px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(185,28,28,.15)">
 <span style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#b91c1c;font-weight:700">🩺 DIAGNÓSTICO INTERACTIVO</span>
-<span style="font-size:.8rem;color:var(--muted)">Árbol de decisión de 5 pasos + mapa imprimible de escritorio</span>
+<span style="font-size:.8rem;color:var(--muted)">Árbol de decisión de 5 tipos de fallo + mapa imprimible de escritorio</span>
 </div>
 <iframe loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;es&quot;&gt;
@@ -20016,7 +20016,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
                 &lt;p&gt;El LLM recibió la información pero fue incapaz de extraerla o priorizarla.&lt;/p&gt;
                 &lt;ul style=&quot;margin-top: 10px;&quot;&gt;
                     &lt;li&gt;&lt;strong&gt;Acción inmediata:&lt;/strong&gt; Analiza la posición del chunk valioso dentro del prompt enviado.&lt;/li&gt;
-                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Aplica técnicas de Reranking (p. ej., Cohere, BGE-Reranker) para mover lo crucial al principio o al final. Reduce el parámetro K (número de chunks recuperados) para evitar sobrecarga de contexto.&lt;/li&gt;
+                    &lt;li&gt;&lt;strong&gt;Solución:&lt;/strong&gt; Reordena los chunks para que lo crucial quede al principio o al final (§5.5b) y, si el problema es qué chunks entran, usa un reranker (p. ej., Cohere, BGE-Reranker; §6.3). Reduce el parámetro K (número de chunks recuperados) para evitar sobrecarga de contexto.&lt;/li&gt;
                 &lt;/ul&gt;
                 &lt;button class=&quot;btn-reset&quot; onclick=&quot;resetFlow()&quot;&gt;Empezar de nuevo&lt;/button&gt;
             &lt;/div&gt;
@@ -20162,7 +20162,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <tbody>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;width:160px;vertical-align:top;">Entradas</td><td style="padding:10px 12px;">Un cliente pregunta por su derecho a compensación tras un corte de suministro prolongado. El sistema responde que “no hay información disponible”. El documento fuente —el contrato estándar de suministro, 40 páginas— sí está indexado; la cláusula de compensación está en la página 27.</td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Restricciones</td><td style="padding:10px 12px;">El presupuesto de latencia es de 3 segundos por respuesta. No se puede aumentar el tamaño de chunk sin degradar la precisión en otras consultas más cortas.</td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Aplicando el árbol de diagnóstico de arriba: el chunk relevante <em>sí</em> aparece en el top-K recuperado, pero queda en una posición intermedia del prompt y el modelo lo ignora — <strong>Fallo Tipo 2 (Lost in the Middle)</strong>. El equipo añade reranking (Cohere o BGE-Reranker, ya vistos en este capítulo) para situar los chunks más relevantes en los extremos del prompt, y reduce K de 8 a 5.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Decisión elegida</td><td style="padding:10px 12px;">Aplicando el árbol de diagnóstico de arriba: el chunk relevante <em>sí</em> aparece en el top-K recuperado, pero queda en una posición intermedia del prompt y el modelo lo ignora — <strong>Fallo Tipo 2 (Lost in the Middle)</strong>. El equipo reordena los chunks para que los más relevantes queden en los extremos del prompt (§5.5b), usa un reranker (Cohere o BGE-Reranker, §6.3) para decidir cuáles entran, y reduce K de 8 a 5.</td></tr>
 <tr><td style="padding:10px 12px;font-weight:700;vertical-align:top;">Trade-offs asumidos</td><td style="padding:10px 12px;">Reducir K a 5 mejora la precisión en consultas de compensación, pero introduce riesgo de perder recall en consultas que legítimamente sintetizan información de más de 5 fragmentos (p. ej., comparativas de tarifas). El equipo decide monitorizar ese caso concreto en el golden dataset (Cap. 13).</td></tr>
 </tbody>
 </table>
