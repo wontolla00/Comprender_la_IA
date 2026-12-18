@@ -23,7 +23,8 @@
 <tr>
 <th scope="col">Criterio</th>
 <th scope="col">LangChain / LangGraph</th>
-<th scope="col">AutoGen (Microsoft)</th>
+<th scope="col">AutoGen (Microsoft; sucesor: Agent Framework)</th>
+<th scope="col">Microsoft Agent Framework (v1.0, abr. 2026)</th>
 <th scope="col">CrewAI</th>
 <th scope="col">OpenAI Agents SDK</th>
 <th scope="col">Implementación custom</th>
@@ -34,6 +35,7 @@
 <td>Trazabilidad nativa</td>
 <td>Media — LangSmith añade observabilidad, pero requiere configuración explícita y cuenta externa</td>
 <td>Baja — los logs multi-agente son verbosos pero no estructurados para auditoría</td>
+<td>Middleware estable para interceptar la ejecución (logging, políticas de cumplimiento); la observabilidad con OpenTelemetry figura en vista previa en el anuncio de la 1.0. Sin valorar en uso</td>
 <td>Baja — abstracciones de alto nivel ocultan el flujo real de decisiones</td>
 <td>Alta — tracing integrado de fábrica (traza visual en la plataforma de OpenAI) sin necesidad de una herramienta externa como LangSmith</td>
 <td>Alta — tú defines exactamente qué se registra y cómo</td>
@@ -42,6 +44,7 @@
 <td>Debugging en producción</td>
 <td>Medio — LangGraph es más debuggeable que LangChain clásico gracias a su modelo de grafo explícito</td>
 <td>Difícil — el flujo conversacional entre agentes es difícil de reproducir</td>
+<td>Workflows en grafo estables, con checkpointing y reanudación; DevUI (depurador local en navegador) en vista previa. Sin valorar en uso</td>
 <td>Difícil — las abstracciones de "roles" ocultan el prompt real enviado</td>
 <td>Medio-Alto — el modelo de agents + handoffs + guardrails es explícito y visualizable, pero el ecosistema de tooling de terceros es aún más reducido que el de LangGraph</td>
 <td>Fácil — control total sobre cada llamada y su resultado</td>
@@ -49,7 +52,8 @@
 <tr>
 <td>Madurez (2026)</td>
 <td>Alta — ecosistema amplio, pero historial de breaking changes frecuentes entre versiones</td>
-<td>Media — activo, respaldado por Microsoft Research, API menos estable</td>
+<td>Predecesor de Microsoft Agent Framework (v1.0 en abril de 2026); para proyectos nuevos, evaluar el sucesor</td>
+<td>v1.0 estable para .NET y Python, con compromiso de soporte a largo plazo (3 de abril de 2026); Go en vista previa pública; sin historial largo en producción</td>
 <td>Media — popular para demos, menos casos documentados en producción real</td>
 <td>Media — lanzado en 2025 como sucesor de Swarm; adopción en crecimiento rápido pero con menos historial en producción a gran escala que LangChain/LangGraph</td>
 <td>N/A — depende de tu equipo</td>
@@ -58,6 +62,7 @@
 <td>Velocidad de prototipado</td>
 <td>Alta</td>
 <td>Media</td>
+<td>No evaluada</td>
 <td>Alta</td>
 <td>Alta — API minimalista, pensada explícitamente para prototipado rápido</td>
 <td>Baja — semanas vs días</td>
@@ -66,12 +71,14 @@
 <td>Recomendado para…</td>
 <td>Prototipos, sistemas de riesgo bajo-medio con equipo familiar con el ecosistema</td>
 <td>Investigación, multi-agente experimental, equipos con acceso a soporte MS</td>
+<td>Equipos .NET o Azure, o que migran desde Semantic Kernel o AutoGen; conectores a varios proveedores de modelo (incluidos Anthropic, OpenAI y Ollama), MCP y aprobaciones humanas en los patrones de orquestación</td>
 <td>Demos, PoC rápidos, sistemas donde la velocidad de construcción supera al control</td>
 <td>Equipos ya dentro del ecosistema OpenAI (modelos, Assistants API) que priorizan tracing nativo sin añadir una herramienta de observabilidad externa</td>
 <td>Sistemas de Nivel 3–4, producción crítica, auditorías regulatorias, equipos con tiempo de desarrollo</td>
 </tr>
 </tbody>
 </table>
+<p><em>Valoraciones del autor, sin medición, a diciembre de 2026. La columna de Microsoft Agent Framework resume el anuncio de la versión 1.0 (3 de abril de 2026), no una prueba propia.</em></p>
 <div class="callout">
 <strong>💡 La regla práctica</strong>
     Usa un framework para llegar al prototipo. Evalúa si sus abstracciones son compatibles con tus requisitos de trazabilidad. Si no lo son, el coste de migrar a custom antes de producción es menor que el de depurar un incidente en producción sin logs útiles.
