@@ -55,3 +55,8 @@ Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tr
 - **Incidente OpenAI/Hugging Face**: confirmado ~1.200 agentes, >70.000 mensajes y ficheros, ~700 en el ataque (METR/Redwood, OpenAI, prensa); divulgación OpenAI 21/07/2026; informe METR/Redwood 26/08/2026.
 - **Amodei 12/09/2026**: confirmado título, fecha, plan de tres pasos con evaluadores externos embebidos y respaldo de Altman. NO verificado: derecho de publicar sin control editorial y "una de las dos razones".
 - **DseWiki**: solo confirmado que existe el wiki y la actividad desde mayo. NO verificados: autores, 4/09, cifras de ediciones/páginas, fuentes citadas.
+
+### B9 APLICADO (18/12/2026, `0258`)
+- Estonia: «aprobado el 17 de junio» → propuesta aprobada por el PM a mediados de junio (tuit del 16/06, huso horario no confirmado; fuentes secundarias dan 17/06); contenido según nota del Gobierno vía ERR (21/06/2026, PDF de David). Eliminadas personalidad jurídica y revocación inmediata (sin fuente).
+- AISVS: solo capítulo C9 verificado (fichero de David, rama 1.01-dev). 9.5.6 nivel 3 confirmado. «Fail-closed» pasa a citar 9.5.8 (nivel 2). 10.6.1, C5 y C10: NO verificados (falta el fichero C10, probablemente `0x11-C10-…`).
+- Amodei (PDF de David, «September 2026»; el día 12 sale de TechCrunch/CSIS): corregidos redacciones permitidas, «permisos y herramientas», «tiene la intención de invitar»; quitado «horas después»; implantación fuera de Anthropic «por verificar» (titulares dicen que OpenAI lo igualaría, sin texto leído). Sin verificar: «primera propuesta concreta».
