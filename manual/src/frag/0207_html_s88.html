@@ -78,7 +78,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso P-3 — Sensibilidad no detectada por pruebas manuales</div>
 <div class="lab-io">
-<div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVA, NEGATIVA o NEUTRAL."</div>
+<div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVO, NEGATIVO o NEUTRO."</div>
 <div class="lab-output"><strong>Problema:</strong> El prompt funciona bien en pruebas manuales, pero en producción las reseñas con emojis o sarcasmo se clasifican mal sistemáticamente.</div>
 </div>
 <div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (por ejemplo, un umbral de coseno de 0.85 como punto de partida, a calibrar con tus datos).</div>
