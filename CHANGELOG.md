@@ -2,6 +2,33 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v245 (18/12/2026) — Caps. 8 y 9: revisión de contenido (errores, fuentes, cifras orientativas, modelos fechados)
+
+Versión que agrupa 20 commits «wip» sin regenerar (un solo `index.html` para los Caps. 8 y 9, por decisión del autor de no multiplicar versiones).
+
+**Cap. 8 (B11–B13, C1)**
+- §8.4c: «corpus labellisé» → «corpus etiquetado»; §8.8 etiquetas P-3 en español; §8.3 «5-7 instrucciones» marcado como heurística del autor.
+- §8.7: fila «MLflow (Prompt Registry)» con nota que cita su descripción oficial (consultada el 18/12/2026).
+- Nombres de modelo fechados o sustituidos por categorías (§8.2, §8.4b, §8.8); comentarios «ejemplo fechado» en los `dspy.LM(...)`.
+- §8.4c: apertura nueva («interruptor de sesgo»), aprobada por el autor.
+
+**Cap. 9 (A1–A8, B1–B11)**
+- A1: ABJ y ReDPJ: el nombre y la cifra de 82,1 % no corresponden a la misma versión del artículo (arXiv:2407.16205, v7 de 24/08/2026); se retira «vector específico de modelos de razonamiento» y la «paradoja» pasa a hipótesis; pregunta 1 del checkpoint rehecha.
+- A2: Deliberative Alignment: la especificación se aprende en el entrenamiento y se razona en la cadena de pensamiento, no se inyecta en el contexto (Guan et al., arXiv:2412.16339); la auditabilidad depende del acceso del proveedor.
+- A3: retirado «reduce coste un 60-80 %» (sin fuente).
+- A4: R1-Zero (RL sin SFT) frente a R1 (arranque en frío con SFT); GRPO viene de DeepSeekMath (2024).
+- A5 (§9.10.5, ★ aprobado): cifras del LDT según la v2 (TRM 79,5 %; LDT 99,988 % en 13 min; 4 respuestas erróneas en 1,27 M; Maze-Hard 99,8 %), con los LLM de abril y de octubre de 2026.
+- A6–A8: visibilidad del razonamiento por proveedor; temperatura fechada; `budget_tokens` en desuso en la API de Anthropic (pensamiento adaptativo).
+- B1: retirada la sección «Moderación a nivel de token» (sin fuente); sustituida por texto con Kirk et al. (arXiv:2310.06452).
+- B2–B3: RLVR atribuido a Tülu 3; «momento aha» acotado a R1-Zero y sin causalidad.
+- B4: BSPO, Bayesian Reward Models e Iterated RLHF con referencias; atribución de modelos a RLHF suavizada.
+- B5–B7: cifras de fine-tuning, «3-10×», latencias y «beneficios documentados» marcados como orientativos o hipótesis.
+- B8–B9 (§9.9, ★ aprobado): widget sin Google Fonts externo, cifras «ilustrativas»; relación entrada/salida dependiente del proveedor; el prompt caching atenúa el término N².
+- B10: guía de 9.5 y tabla de 9.1 con categorías y ejemplos fechados.
+- B11 (§9.1 ARC-AGI-3, ★ aprobado): fotografía de diciembre de 2026 de la clasificación oficial y matiz a la hipótesis; el texto del autor no se reescribe.
+
+**Pendiente tras esta versión:** B13 (verificación de cifras de 9.7b y 9.10); barrido de la atribución de ABJ en otros capítulos; glosario GRPO; C2/C3 del Cap. 8; C1–C3 del Cap. 9.
+
 ## v244 (18/12/2026) — Cap. 8, §8.4d (★ Concepto del autor, aprobado): uso de datos por el proveedor (B10)
 
 - «puede haber quedado en los logs de entrenamiento del proveedor» → retención y posible uso para mejorar modelos «según el servicio, el plan y la configuración»; en consumo suele poder desactivarse, en planes empresariales y API suele excluirse por defecto; verificar en los términos vigentes. Sin cifras ni nombres de proveedor.

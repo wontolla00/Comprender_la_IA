@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v244</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v245</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v244 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v245 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20335,7 +20335,7 @@ Análisis por condición:
 1.</pre>
 <div class="warning">
 <strong>⚠️ Chain-of-Thought contraproducente en modelos de razonamiento</strong>
-    Modelos como o1, o3 (OpenAI) o Gemini 2.0 Flash Thinking ya realizan razonamiento interno antes de responder. Añadir "piensa paso a paso" puede ser contraproducente: duplica el trabajo y a veces empeora el resultado. Ver Capítulo 9 para las reglas específicas de cada tipo de modelo.
+    Los modelos de razonamiento (por ejemplo o1, o3, GPT-5/6 o Gemini Thinking; nombres de dic. 2026, que cambian rápido) ya realizan razonamiento interno antes de responder. Añadir "piensa paso a paso" puede ser contraproducente: duplica el trabajo y a veces empeora el resultado. Ver Capítulo 9 para las reglas específicas de cada tipo de modelo.
   </div>
 <h3>Structured output: JSON que cumple tu esquema</h3>
 <p>Cuando necesitas que el output sea parseable por código, no confíes en que el modelo produzca JSON correctamente por instrucción. Usa el modo de salida estructurada de la API:</p>
@@ -20385,7 +20385,7 @@ const response = await openai.chat.completions.create({
 <tbody>
 <tr><td>Instrucción negativa sola</td><td>"No uses lenguaje técnico" → el modelo sabe qué evitar pero no qué hacer</td><td>Añade la alternativa: "Usa lenguaje accesible para alguien sin formación técnica"</td></tr>
 <tr><td>Prompt ambiguo</td><td>"Resume esto" → ¿en cuántas palabras? ¿para qué audiencia? ¿con qué foco?</td><td>Especifica: "Resume en máximo 3 párrafos para un director de negocio sin contexto técnico, enfocando en el impacto económico"</td></tr>
-<tr><td>Más instrucciones ≠ mejor</td><td>20 instrucciones contradictorias diluyen las importantes</td><td>Máximo 5-7 instrucciones claras. Prioriza explícitamente si hay conflicto posible.</td></tr>
+<tr><td>Más instrucciones ≠ mejor</td><td>20 instrucciones contradictorias diluyen las importantes</td><td>Orientativamente, 5-7 instrucciones claras como máximo (heurística del autor, no medida). Prioriza explícitamente si hay conflicto posible.</td></tr>
 <tr><td>No incluir ejemplos</td><td>La descripción abstracta del tono que quieres no se transfiere bien</td><td>Un ejemplo del output deseado vale más que un párrafo de descripción</td></tr>
 <tr><td>Prompt no versionado</td><td>El equipo modifica el prompt sin registro; los cambios de calidad son inexplicables</td><td>Trata el prompt como código: versiona, documenta cambios, mide impacto antes de cambiar en producción</td></tr>
 <tr><td>Instrucciones contradictorias</td><td>"Responde en una sola frase. Cubre todos los aspectos." → el modelo elige impredeciblemente</td><td>Elimina la contradicción: "Responde en el menor número de frases posible sin omitir información esencial"</td></tr>
@@ -20423,7 +20423,7 @@ const response = await openai.chat.completions.create({
 <ul>
 <li><strong>Tareas estándar bien representadas:</strong> traducción, resumen, clasificación de sentimiento, generación de texto genérico. Estas tareas aparecen millones de veces en el corpus de preentrenamiento.</li>
 <li><strong>Prototipos rápidos:</strong> cuando solo se necesita validar si el modelo entiende el concepto de la tarea antes de invertir en ingeniería de prompt.</li>
-<li><strong>Modelos de razonamiento nativo:</strong> con o1, o3 o DeepSeek-R1, los prompts concisos y directos funcionan mejor que los detallados (ver sección 9.3).</li>
+<li><strong>Modelos de razonamiento nativo:</strong> con modelos como o1, o3, GPT-5/6 o DeepSeek-R1 (nombres de dic. 2026), los prompts concisos y directos funcionan mejor que los detallados (ver sección 9.3).</li>
 </ul>
 <h3>Cuándo falla sistemáticamente</h3>
 <ul>
@@ -20436,7 +20436,7 @@ const response = await openai.chat.completions.create({
     Afirmar que un buen system prompt convierte al LLM en un sistema determinista, reproducible y auditable es una simplificación incorrecta. El prompt comprime la distribución de outputs, pero no elimina la naturaleza probabilística del modelo. Con temperatura=0 y semilla fija en la misma infraestructura, se obtiene reproducibilidad funcional alta (el manual no fija una cifra medida), no determinismo absoluto. Las fuentes reales de variación en producción son: actualizaciones del modelo por el proveedor, cambios de infraestructura y llamadas concurrentes sin semilla fijada.
   </div>
 <h2 id="s84c" data-nivel="profundidad">8.4c Few-shot como técnica de calibración cultural y de dominio</h2>
-<p>El few-shot prompting proporciona unos pocos ejemplos (2-5 como punto de partida; ver §8.2) del par (input → output esperado) dentro del prompt. Es la técnica con mayor retorno por inversión para dominios con lenguaje específico, porque opera como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
+<p>Este apartado amplía el few-shot de <a href="#s82">§8.2</a> a dominios con lenguaje específico. Funciona como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
 <h3>Por qué los modelos aprenden por analogía, no solo por definición</h3>
 <p>Aunque el system prompt puede <em>definir</em> teóricamente los criterios, los modelos de lenguaje tienen mucha mayor dificultad para aplicar definiciones abstractas que para replicar patrones concretos. Esta asimetría tiene consecuencias prácticas importantes:</p>
 <div class="comparativa">
@@ -20483,7 +20483,7 @@ Mensaje: {{mensaje}}
 <h3>Cuándo el few-shot supera al fine-tuning</h3>
 <p>Un conjunto reducido (orientativamente 4-6) de ejemplos cuidadosamente seleccionados (los "ejemplos de oro") supera frecuentemente al fine-tuning en las primeras fases de un proyecto porque:</p>
 <ul>
-<li>No requiere corpus labellisé de miles de ejemplos</li>
+<li>No requiere corpus etiquetado de miles de ejemplos</li>
 <li>Los criterios pueden modificarse cambiando el prompt, sin reentrenar</li>
 <li>El resultado es inmediatamente auditable (el prompt es el modelo de decisión)</li>
 <li>Evita el riesgo de sobreajuste a un corpus pequeño o sesgado</li>
@@ -20560,7 +20560,7 @@ from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
 # 1. Configurar el LM
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # 2. Definir la firma: declara qué entra y qué sale
@@ -20691,7 +20691,7 @@ def main():
     parser.add_argument("--min-exactitud", type=float, default=0.85)  # orientativo; calíbralo con tu golden dataset
     args = parser.parse_args()
 
-    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
     dspy.configure(lm=lm)
 
     dataset = cargar_golden_dataset(args.golden_dataset)
@@ -20735,9 +20735,10 @@ jobs:
 <tbody>
 <tr><td><strong>LangSmith</strong></td><td>Trazabilidad + evaluación + versionado de prompts</td><td>Comercial (freemium)</td></tr>
 <tr><td><strong>PromptLayer</strong></td><td>Versionado de prompts, comparativas A/B, logs</td><td>Comercial</td></tr>
-<tr><td><strong>MLflow (plugin)</strong></td><td>Versionado básico de prompts como artefactos</td><td>Open source</td></tr>
+<tr><td><strong>MLflow (Prompt Registry)</strong></td><td>Versionado de prompts: versiones inmutables con comparación entre ellas y alias (p. ej. <code>production</code>) para cambiar qué versión usa una aplicación sin tocar código</td><td>Open source</td></tr>
 </tbody>
 </table>
+<p>MLflow se describe en su documentación (consultada el 18/12/2026) como plataforma open source de ingeniería de IA para agentes, LLMs y modelos de ML. Para LLMs y agentes ofrece observabilidad, evaluaciones, gestión de prompts (el Prompt Registry) y un AI Gateway para gestionar costes y acceso a modelos; para ML clásico, seguimiento de experimentos, registro de modelos y despliegue. Fuentes: mlflow.org/faq y mlflow.org/docs/latest/genai/prompt-registry.</p>
 <h3>Buenas prácticas</h3>
 <ul>
 <li><strong>El prompt es un artefacto versionado:</strong> guarda el hash del prompt junto a cada respuesta en los logs. Sin el hash, no puedes reproducir el comportamiento pasado.</li>
@@ -20832,7 +20833,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 </div>
 <div class="warning">
 <strong>⚠️ Prompt compression y modelos de razonamiento</strong>
-    No asumas que la compresión es inocua con modelos de razonamiento nativo (o1, o3): en este manual no hay una medición con ellos, y en un estudio de 2026 (arXiv:2603.23527, según su resumen) el efecto de comprimir dependía mucho del benchmark. Evalúa con tu métrica antes y después de comprimir.
+    No asumas que la compresión es inocua con modelos de razonamiento nativo: en este manual no hay una medición con ellos, y en un estudio de 2026 (arXiv:2603.23527, según su resumen) el efecto de comprimir dependía mucho del benchmark. Evalúa con tu métrica antes y después de comprimir.
   </div>
 <h3>Semantic caching</h3>
 <p>El caching de prefijo de arriba solo ahorra cuando el prompt es <em>idéntico</em> al de una consulta anterior, carácter a carácter. El semantic caching resuelve un caso distinto: consultas <em>parecidas pero no iguales</em> — "¿cuál es la política de vacaciones?" y "¿cuántos días de vacaciones tengo?" — que un usuario de un sistema RAG formula de mil maneras sobre la misma pregunta de fondo. El mecanismo: se embebe la consulta entrante, se busca por similitud contra un índice de consultas ya respondidas, y si la distancia queda por debajo de un umbral, se devuelve la respuesta cacheada sin volver a llamar al LLM.</p>
@@ -20888,7 +20889,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="lab-caso">
 <div class="lab-caso-titulo">Caso P-3 — Sensibilidad no detectada por pruebas manuales</div>
 <div class="lab-io">
-<div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVA, NEGATIVA o NEUTRAL."</div>
+<div class="lab-input"><strong>Prompt base:</strong> "Clasifica esta reseña como POSITIVO, NEGATIVO o NEUTRO."</div>
 <div class="lab-output"><strong>Problema:</strong> El prompt funciona bien en pruebas manuales, pero en producción las reseñas con emojis o sarcasmo se clasifican mal sistemáticamente.</div>
 </div>
 <div class="lab-fix"><strong>Corrección:</strong> Añadir ejemplos de casos difíciles en few-shot. Ejecutar pruebas de robustez con paráfrasis y variaciones antes de desplegar. Medir sensibilidad con similitud semántica (por ejemplo, un umbral de coseno de 0.85 como punto de partida, a calibrar con tus datos).</div>
@@ -20950,7 +20951,7 @@ import dspy, json
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # Carga tu golden dataset (mínimo 20 ejemplos)
@@ -21060,7 +21061,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 </div>
 <div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 9</span><dl><dt>Decisión que habilita:</dt><dd>Decidir cuándo un modelo de razonamiento extendido (o1/o3, extended thinking) compensa su coste y latencia frente a un modelo estándar bien orientado.</dd><dt>Riesgo si se ignora:</dt><dd>Usar razonamiento extendido en tareas que no lo necesitan, multiplicando coste y latencia sin ganancia de calidad medible.</dd><dt>Qué hacer mañana:</dt><dd>Identifica una tarea de tu pipeline que hoy usa prompting elaborado y evalúa si un modelo de razonamiento la resolvería más barato en total.</dd></dl></div>
 <div class="warning">
-        Este capítulo cubre los modelos de razonamiento nativo (o1, o3, Gemini 2.0 Flash Thinking, Claude 3.7 Sonnet con extended thinking), un paradigma surgido en 2024-2025 que cambia reglas fundamentales del prompt engineering.
+        Este capítulo cubre los modelos de razonamiento nativo (o1, o3, Gemini 2.0 Flash Thinking, Claude con extended thinking), un paradigma surgido en 2024-2025 que cambia reglas fundamentales del prompt engineering.
   </div>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
@@ -21086,10 +21087,11 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <tr><td>o1</td><td>OpenAI</td><td>Cadena de pensamiento interna, no visible</td><td>API + ChatGPT Pro</td></tr>
 <tr><td>o3 / o3-mini</td><td>OpenAI</td><td>Razonamiento más potente que o1, ajustable</td><td>API (2025)</td></tr>
 <tr><td>Gemini 2.0 Flash Thinking</td><td>Google</td><td>Pensamiento visible en la respuesta</td><td>API + AI Studio</td></tr>
-<tr><td>Claude 3.7 Sonnet (extended thinking)</td><td>Anthropic</td><td>Budget de "thinking tokens" configurable</td><td>API</td></tr>
+<tr><td>Claude (extended thinking)</td><td>Anthropic</td><td>Pensamiento resumido; el control pasó de un presupuesto de tokens a un nivel de esfuerzo en los modelos recientes</td><td>API</td></tr>
 <tr><td>DeepSeek R1</td><td>DeepSeek</td><td>Cadena de pensamiento visible, open weights</td><td>Open source + API</td></tr>
 </tbody>
 </table>
+<p>La tabla recoge los modelos que inauguraron la categoría (2024-2025). En diciembre de 2026 la frontera entre «estándar» y «de razonamiento» se ha difuminado: modelos como Claude Opus 5.5, GPT-6 Astra o GPT-6.1 Sol se evalúan con un nivel de esfuerzo de razonamiento configurable (como en el apéndice J del LDT). Consulta la documentación del proveedor.</p>
 <h2 id="s91-arc-agi3" data-vida="volatil">9.1 (continuación) Concepto del autor: ARC-AGI-3 — el límite arquitectónico de los LLMs <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <div class="callout concept">
 <div class="nota-frontera"><strong>Frontera con alta caducidad.</strong> ARC-AGI-3 es una propuesta en evolución, no práctica asentada. Su lectura natural es desde el Módulo 5 (Referencia y profundidad); aquí aparece por continuidad temática. No bases decisiones de arquitectura solo en esta sección.</div><h4 id="ca-arc-agi3-limite">📐 Concepto del autor: ARC-AGI-3 — el límite arquitectónico de los LLMs <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: hipótesis</span></h4>
@@ -21104,15 +21106,16 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <tr><td>GPT-5.4</td><td>≈ 0 %</td></tr>
 </tbody>
 </table>
+<p>Fotografía de diciembre de 2026 (clasificación oficial de ARC Prize, set semi-privado, consultada el 18/12/2026): GPT-6.3 Astra 83,0 %, Claude Fable 5.2 81,2 %, GPT-6.2 Astra 70,3 %, Gemini 4 Carbon 65,1 %, en modo «Standard» (el modelo conserva notas entre movimientos). Las puntuaciones con arnés propio quedan fuera de la clasificación.</p>
 <p>Una lectura posible —<strong>hipótesis del autor</strong>, no demostrada por el benchmark— es que la causa no sea solo falta de datos o de parámetros, sino <strong>estructural</strong>:</p>
 <ul>
 <li>Una red neuronal aprende <em>correlaciones estadísticas</em> sobre datos vistos. Lo hace extraordinariamente bien.</li>
 <li>Un niño de 10 años razona <em>simbólicamente</em>: forma hipótesis, las testea, deduce reglas y las aplica a casos nuevos.</li>
 </ul>
-<p>Según esta hipótesis, serían operaciones distintas y un LLM optimizado para reconocer patrones tendría un techo estructural en la segunda. Pero el benchmark mide sistemas concretos, con un diseño y una métrica concretos, en una fecha concreta: no demuestra por sí solo que ese techo exista ni que sea inevitable (los agentes con herramientas o los sistemas neurosimbólicos de este capítulo podrían cambiar el resultado).</p>
+<p>Según esta hipótesis, serían operaciones distintas y un LLM optimizado para reconocer patrones tendría un techo estructural en la segunda. Pero el benchmark mide sistemas concretos, con un diseño y una métrica concretos, en una fecha concreta: no demuestra por sí solo que ese techo exista ni que sea inevitable (los agentes con herramientas o los sistemas neurosimbólicos de este capítulo podrían cambiar el resultado). Los datos de diciembre de 2026 debilitan esta lectura: en nueve meses los mejores sistemas pasaron de cerca de cero a más del 80 % con arneses que conservan memoria entre acciones. Queda abierto si eso es razonamiento general o ingeniería de arnés y de coste (decenas de miles de USD por evaluación).</p>
 <div class="warning">
 <strong>⚠️ Implicación de diseño</strong>
-    Cuando evalúes si un modelo de razonamiento nativo resuelve tu problema, pregúntate si el problema requiere <em>recuperar y sintetizar patrones conocidos</em> (donde los LLMs son extraordinarios) o <em>explorar un espacio de reglas desconocido y construir nuevo conocimiento</em> (donde, en marzo de 2026, ARC-AGI-3 registró puntuaciones cercanas a cero en los LLMs evaluados). Que esa diferencia sea de tipo y no solo de grado es la hipótesis del autor: úsala como criterio de cautela al elegir arquitectura, no como ley.
+    Cuando evalúes si un modelo de razonamiento nativo resuelve tu problema, pregúntate si el problema requiere <em>recuperar y sintetizar patrones conocidos</em> (donde los LLMs son extraordinarios) o <em>explorar un espacio de reglas desconocido y construir nuevo conocimiento</em> (donde, en marzo de 2026, ARC-AGI-3 registró puntuaciones cercanas a cero en los LLMs evaluados; en diciembre de 2026, más del 80 %). Que esa diferencia sea de tipo y no solo de grado es la hipótesis del autor: úsala como criterio de cautela al elegir arquitectura, no como ley.
   </div>
 </div>
 <h2 id="s92">9.2 En qué son superiores: el perfil de tareas</h2>
@@ -21145,7 +21148,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <strong>💡 La regla de coste-beneficio</strong>
     Los modelos de razonamiento suelen ser varias veces más lentos y caros que sus equivalentes estándar (rango orientativo de 3 a 10× según modelo y tarea). La regla práctica: úsalos solo cuando la calidad del razonamiento es el factor limitante, no la velocidad ni el coste. Para muchas tareas de un pipeline de datos, un modelo estándar bien prompeado es suficiente y más eficiente.
   </div>
-<p id="mthilo9">Un caso real de este filtro en acción: el equipo de Meridian evaluó un modelo de razonamiento extendido para el cálculo de tarifas complejas con múltiples franjas horarias, y lo descartó con una razón concreta — el problema no es de razonamiento, es determinista: una tabla de reglas tarifarias que el código aplica sin ambigüedad. Pagar 3-10× más por latencia y tokens para que un modelo “razone” lo que una función resuelve en microsegundos es el falso positivo típico de necesidad de razonamiento. La pregunta correcta no era “¿puede el modelo calcularlo?” sino “¿existe un algoritmo cerrado?”. Si existe, el LLM sobra en esa capa.</p>
+<p id="mthilo9">Un caso real de este filtro en acción: el equipo de Meridian evaluó un modelo de razonamiento extendido para el cálculo de tarifas complejas con múltiples franjas horarias, y lo descartó con una razón concreta — el problema no es de razonamiento, es determinista: una tabla de reglas tarifarias que el código aplica sin ambigüedad. Pagar varias veces más (orden orientativo, ver arriba) por latencia y tokens para que un modelo “razone” lo que una función resuelve en microsegundos es el falso positivo típico de necesidad de razonamiento. La pregunta correcta no era “¿puede el modelo calcularlo?” sino “¿existe un algoritmo cerrado?”. Si existe, el LLM sobra en esa capa.</p>
 <h2 id="s93">9.3 Las reglas de prompting que cambian</h2>
 <p>Esta es la parte más importante del capítulo. Las técnicas del Capítulo 8 se aplican de forma diferente —o directamente no aplican— en modelos de razonamiento.</p>
 <table>
@@ -21179,12 +21182,12 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <tr>
 <td>Temperatura alta</td>
 <td>✅ Para creatividad</td>
-<td>⚠️ o1/o3 no exponen el parámetro de temperatura. El razonamiento interno ya gestiona la exploración.</td>
+<td>⚠️ En o1/o3 (2025) la API rechazaba el parámetro de temperatura. En modelos posteriores depende del modelo y de la configuración (la documentación de Azure del 15/12/2026 lo admite en GPT-6): consulta la de tu modelo. El razonamiento interno ya gestiona parte de la exploración.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="s94">9.4 Cuándo el razonamiento visible importa</h2>
-<p>Algunos modelos (Gemini 2.0 Flash Thinking, DeepSeek R1, Claude con extended thinking activado) muestran el proceso de pensamiento antes de la respuesta final. Esto tiene valor específico en ciertos contextos:</p>
+<p>Algunos modelos muestran el proceso de pensamiento antes de la respuesta final, con distinto detalle: DeepSeek-R1 expone la cadena en bruto; con Claude, la documentación de Anthropic (consultada el 18/12/2026) muestra bloques de pensamiento resumidos; en los modelos de OpenAI la API no devuelve el texto del razonamiento. Esto tiene valor específico en ciertos contextos:</p>
 <ul>
 <li><strong>Auditoría:</strong> puedes verificar si el modelo consideró los factores correctos, o si llegó a la respuesta correcta por el camino equivocado.</li>
 <li><strong>Detección de errores intermedios:</strong> el razonamiento visible permite identificar exactamente en qué paso el modelo comete un error lógico.</li>
@@ -21196,16 +21199,17 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
   </div>
 <h2 id="s95" data-vida="volatil">9.5 Guía de selección: ¿qué modelo para qué tarea? <span class="version-badge caducidad-alta">2026-08 · caduca rápido</span></h2>
 <table>
-<thead><tr><th scope="col">Tarea</th><th scope="col">Modelo recomendado</th><th scope="col">Por qué</th></tr></thead>
+<thead><tr><th scope="col">Tarea</th><th scope="col">Tipo de modelo (ejemplo, no recomendación)</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
-<tr><td>Extracción de entidades de documentos</td><td>GPT-4o / Claude 3.5 Sonnet</td><td>Tarea simple, latencia importante, coste bajo</td></tr>
-<tr><td>Análisis de contrato con 50 cláusulas complejas</td><td>o3 / Claude 3.7 + extended thinking</td><td>Razonamiento multi-paso, precisión crítica</td></tr>
-<tr><td>Generación de resúmenes ejecutivos</td><td>GPT-4o-mini / Claude 3.5 Haiku</td><td>Alta frecuencia, coste muy bajo</td></tr>
-<tr><td>Detección de anomalías en logs de sistema</td><td>o1 / Gemini 2.0 Flash Thinking</td><td>Patrones complejos, razonamiento causal</td></tr>
-<tr><td>Chatbot de atención al cliente</td><td>GPT-4o-mini / Claude 3.5 Haiku</td><td>Latencia crítica, volumen alto, tarea conversacional</td></tr>
-<tr><td>Optimización de consultas SQL complejas</td><td>o3-mini</td><td>Razonamiento lógico, coste razonable vs. o3 completo</td></tr>
+<tr><td>Extracción de entidades de documentos</td><td>Modelo estándar rápido (clase mini/haiku)</td><td>Tarea simple, latencia importante, coste bajo</td></tr>
+<tr><td>Análisis de contrato con 50 cláusulas complejas</td><td>Modelo de razonamiento (razonamiento extendido o esfuerzo alto)</td><td>Razonamiento multi-paso, precisión crítica</td></tr>
+<tr><td>Generación de resúmenes ejecutivos</td><td>Modelo estándar pequeño</td><td>Alta frecuencia, coste muy bajo</td></tr>
+<tr><td>Detección de anomalías en logs de sistema</td><td>Modelo de razonamiento</td><td>Patrones complejos, razonamiento causal</td></tr>
+<tr><td>Chatbot de atención al cliente</td><td>Modelo estándar pequeño</td><td>Latencia crítica, volumen alto, tarea conversacional</td></tr>
+<tr><td>Optimización de consultas SQL complejas</td><td>Modelo de razonamiento pequeño o medio</td><td>Razonamiento lógico, coste razonable vs. o3 completo</td></tr>
 </tbody>
 </table>
+<p>Ejemplos de nombres en diciembre de 2026: Claude Haiku 5.5, Sonnet 5.5 y Opus 5.5 (Anthropic); GPT-6 Astra y GPT-6.1 Sol (OpenAI, evaluados con esfuerzo de razonamiento «high» en el artículo del LDT, apéndice J); DeepSeek-R1 (pesos abiertos). Los nombres cambian cada pocos meses: la categoría es lo estable. Elige midiendo sobre tu golden dataset.</p>
 <hr class="sep"/>
 <div class="callout">
 <strong>🧵 Hasta aquí, el manual práctico. Lo que sigue es el "por qué"</strong>
@@ -21368,11 +21372,11 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
 <div>
 <div style="font-weight:700;font-size:.9rem;color:#c4b5fd;margin-bottom:8px;">⑤ Constitutional AI y Deliberative Alignment</div>
-<p style="font-size:.82rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:10px;"><strong>CAI (Anthropic):</strong> el modelo se auto-critica aplicando principios explícitos de una "constitución". Reduce dependencia de evaluadores humanos. <strong>Deliberative Alignment:</strong> el modelo razona sobre las reglas <em>en tiempo de inferencia</em> antes de responder — no las tiene internalizadas en pesos.</p>
+<p style="font-size:.82rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:10px;"><strong>CAI (Anthropic):</strong> el modelo se auto-critica aplicando principios explícitos de una "constitución". Reduce dependencia de evaluadores humanos. <strong>Deliberative Alignment:</strong> el modelo aprende el texto de la especificación y razona sobre él en su cadena de pensamiento antes de responder.</p>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <div style="background:rgba(124,58,237,.25);border-radius:6px;padding:8px 12px;font-size:.78rem;"><strong>CAI Fase 1 (SL):</strong> auto-crítica + reescritura según constitución</div>
 <div style="background:rgba(124,58,237,.25);border-radius:6px;padding:8px 12px;font-size:.78rem;"><strong>CAI Fase 2 (RLAIF):</strong> juez IA genera comparaciones → reward model</div>
-<div style="background:rgba(124,58,237,.25);border-radius:6px;padding:8px 12px;font-size:.78rem;"><strong>Deliberative:</strong> reglas en contexto de inferencia, no en pesos</div>
+<div style="background:rgba(124,58,237,.25);border-radius:6px;padding:8px 12px;font-size:.78rem;"><strong>Deliberative:</strong> reglas aprendidas como texto, razonadas en la cadena de pensamiento</div>
 </div>
 </div>
 <div>
@@ -21382,10 +21386,10 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <strong style="color:#fcd34d;">CAI:</strong> el sesgo normativo lo fija quien escribe la constitución. La versión de producción no siempre es pública — el deployer no puede auditarla completamente.
                 </div>
 <div style="background:rgba(124,58,237,.2);border-radius:5px;padding:7px 10px;color:rgba(255,255,255,.8);">
-<strong style="color:#c4b5fd;">Deliberative:</strong> proceso de aplicación de reglas visible y auditable. Permite actualizar comportamiento sin reentrenar. Más lento.
+<strong style="color:#c4b5fd;">Deliberative:</strong> el razonamiento sobre las reglas existe, pero solo lo audita quien accede a la cadena; el deployer normalmente no. Más lento.
                 </div>
 <div style="background:rgba(124,58,237,.2);border-radius:5px;padding:7px 10px;color:rgba(255,255,255,.8);">
-<strong style="color:#c4b5fd;">AI Act Art. 9-13:</strong> para sistemas de alto riesgo, Deliberative Alignment ofrece mayor auditabilidad del proceso de decisión.
+<strong style="color:#c4b5fd;">AI Act Art. 9-13:</strong> la auditabilidad depende de qué razonamiento expone el proveedor; pídelo por escrito.
                 </div>
 </div>
 </div>
@@ -21461,7 +21465,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <!-- ═══ FIN WIDGET ═══ -->
 <p>Los modelos de las secciones anteriores —o1, o3, DeepSeek-R1, Gemini 2.0 Flash Thinking— no son LLMs estándar con un prompt de sistema que les dice "razona paso a paso". Son el resultado de un <span class="gt">paradigma de entrenamiento<span class="tt">Conjunto de técnicas y señales de recompensa usadas para alinear el comportamiento del LLM. Los principales: RLHF (juicio humano), DPO (preferencia directa sin modelo de recompensa intermedio), RLAIF (juez automatizado), RLVR (verificación objetiva), GRPO (comparación relativa de grupos).</span></span> diferente que produce comportamientos que no se pueden replicar por ingeniería de prompt. Entender ese paradigma explica tres cosas concretas: por qué las técnicas del Capítulo 8 son contraproducentes con ellos (9.3), qué tipo de errores específicos cometen que un LLM estándar no cometería, y por qué su uso en pipelines agenticos requiere precauciones que no aplican a RAG estándar (9.7).</p>
 <h3>El punto de partida: RLHF y sus limitaciones</h3>
-<p>Hasta 2022-2023, el estándar de entrenamiento para alinear LLMs era <strong><span class="gt">RLHF<span class="tt">Reinforcement Learning from Human Feedback. Paradigma que usa preferencias humanas como señal de recompensa para alinear LLMs. Base de GPT-4o, Claude 3.5 Sonnet y Llama 3.</span></span></strong>: evaluadores humanos comparan pares de respuestas, un modelo de recompensa aprende a predecir esas preferencias, y el LLM se optimiza para maximizarlas. La generación de modelos conversacionales de 2023-2024 (GPT-4o, Claude 3.5 Sonnet, Llama 3) es producto directo de este proceso, y sigue siendo la base sobre la que las técnicas posteriores se montan. El resultado es un modelo que genera respuestas que <em>parecen</em> de alta calidad a ojos humanos — pero que no tiene mecanismo interno para verificar su propio razonamiento paso a paso. Cuando "parece correcto" es suficiente, RLHF funciona bien. Cuando se necesita razonamiento riguroso multi-paso, tiene un techo.</p>
+<p>Hasta 2022-2023, el estándar de entrenamiento para alinear LLMs era <strong><span class="gt">RLHF<span class="tt">Reinforcement Learning from Human Feedback. Paradigma que usa preferencias humanas como señal de recompensa para alinear LLMs. Base de la alineación de muchos modelos conversacionales de 2023-2024, junto con variantes como DPO.</span></span></strong>: evaluadores humanos comparan pares de respuestas, un modelo de recompensa aprende a predecir esas preferencias, y el LLM se optimiza para maximizarlas. La alineación de buena parte de los modelos conversacionales de 2023-2024 se apoyó en este proceso y en variantes como DPO, y sigue siendo la base sobre la que las técnicas posteriores se montan. El resultado es un modelo que genera respuestas que <em>parecen</em> de alta calidad a ojos humanos — pero que no tiene mecanismo interno para verificar su propio razonamiento paso a paso. Cuando "parece correcto" es suficiente, RLHF funciona bien. Cuando se necesita razonamiento riguroso multi-paso, tiene un techo.</p>
 <div class="callout concept">
 <h4 id="ca-preferencia-fabricada">📐 Concepto del autor: La preferencia fabricada — la capa de incentivos del alineamiento <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: marco interpretativo</span></h4>
 <p>Los límites de RLHF suelen explicarse en términos técnicos (recompensa proxy, sobreoptimización, sycophancy). Falta la capa anterior: <strong>de dónde sale la señal de preferencia y bajo qué condiciones se produce</strong>. La "preferencia humana" con la que se entrena el modelo de recompensa no es una constante antropológica descubierta; es un artefacto fabricado por condiciones económicas concretas, en dos niveles.</p>
@@ -21471,7 +21475,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <p><strong>Implicación práctica para ti:</strong> cuando adoptas un modelo "alineado", heredas el artefacto de preferencia de esas condiciones exactamente igual que heredas los sesgos de un dataset. Preguntas de auditoría al proveedor (complementan el checklist de auditoría cultural del Cap. 20.6): ¿quién anotó las preferencias, bajo qué modelo de pago, con cuánto tiempo por juicio, y con qué diversidad de perfil? Un proveedor que no puede responderlas no puede caracterizar el sesgo de complacencia de su producto. <strong>Estado epistémico:</strong> las condiciones de anotación descritas están documentadas en la literatura sobre trabajo de datos; su conexión causal con el centrado distribucional es análisis estructural del autor, coherente con la evidencia de sycophancy pero no aislada experimentalmente. Úsese como marco de auditoría.</p>
 </div>
 <h3>El salto: RL con recompensas verificables (RLVR)</h3>
-<p>La innovación central de o1 y los modelos de razonamiento subsiguientes fue reemplazar (o complementar) el juicio humano como señal de recompensa por <span class="gt">verificaciones objetivas<span class="tt">Base de RLVR (Reinforcement Learning with Verifiable Rewards): matemáticas, código y lógica formal permiten verificar automáticamente si la respuesta es correcta, sin necesitar anotadores humanos.</span></span> :</p>
+<p>El salto que describen los trabajos abiertos (Tülu 3, que acuñó el término RLVR en noviembre de 2024; DeepSeek-R1, enero de 2025) es reemplazar (o complementar) el juicio humano como señal de recompensa por <span class="gt">verificaciones objetivas<span class="tt">Base de RLVR (Reinforcement Learning with Verifiable Rewards): matemáticas, código y lógica formal permiten verificar automáticamente si la respuesta es correcta, sin necesitar anotadores humanos.</span></span>. Los detalles de entrenamiento de o1 y o3 no son públicos a este nivel; lo que sigue se basa en los trabajos abiertos:</p>
 <ul>
 <li><strong>Matemáticas:</strong> la respuesta es correcta o no — comprobable automáticamente</li>
 <li><strong>Código:</strong> el código pasa los tests o no — comprobable automáticamente</li>
@@ -21484,14 +21488,14 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <tr><td>RLHF clásico</td><td>Preferencia humana</td><td>Limitada (coste de anotación)</td><td>Cualquiera (texto, conversación)</td></tr>
 <tr><td>DPO (Direct Preference Optimization)</td><td>Preferencia humana directa, sin modelo de recompensa intermedio</td><td>Alta (más eficiente que RLHF)</td><td>Sustituto directo de RLHF</td></tr>
 <tr><td>RLAIF (RL from AI Feedback)</td><td>Preferencias generadas por otro LLM (juez automatizado)</td><td>Muy alta (sin humanos en el loop)</td><td>Cualquiera, según criterios del juez</td></tr>
-<tr><td>RLVR (o1, o3)</td><td>Verificación automática de resultado</td><td>Alta (sin humanos en el loop de entrenamiento)</td><td>Matemáticas, código, lógica</td></tr>
-<tr><td>GRPO (DeepSeek-R1)</td><td>Verificación automática + comparación relativa entre grupos de respuestas</td><td>Muy alta (sin modelo de recompensa separado)</td><td>Similar a RLVR, sin prerequisito de supervised fine-tuning previo</td></tr>
+<tr><td>RLVR (Tülu 3)</td><td>Verificación automática de resultado</td><td>Alta (sin humanos en el loop de entrenamiento)</td><td>Matemáticas, código, lógica</td></tr>
+<tr><td>GRPO (DeepSeek-R1)</td><td>Verificación automática + comparación relativa entre grupos de respuestas</td><td>Muy alta (sin modelo de recompensa separado)</td><td>Similar a RLVR. R1-Zero lo aplica sin SFT previo; R1 añade un arranque con SFT</td></tr>
 <tr><td>Process Reward Models (PRMs)</td><td>Puntuación de cada paso intermedio, no solo el resultado final</td><td>Media (requiere anotación de pasos)</td><td>Razonamiento multi-paso complejo</td></tr>
 </tbody>
 </table>
 <div class="callout">
 <strong>💡 La contribución de DeepSeek-R1 (2025)</strong>
-    DeepSeek-R1 demostró que el razonamiento emergente puede obtenerse mediante RL puro, sin un proceso de supervised fine-tuning inicial extenso. Usando <span class="gt">GRPO<span class="tt">Group Relative Policy Optimization: algoritmo de RL que compara la calidad relativa de múltiples respuestas del mismo grupo en lugar de usar un modelo de recompensa separado. Propuesto por DeepSeek (2025).</span></span> (Group Relative Policy Optimization), el modelo aprende a razonar comparando la calidad relativa de múltiples respuestas generadas para la misma pregunta, sin necesitar un modelo de recompensa separado. La publicación del paper y los pesos abiertos (open weights) fue la primera demostración pública y reproducible de este paradigma de entrenamiento. Una consecuencia directa: la cadena de pensamiento es visible porque forma parte integral del proceso de generación, no un post-procesado.
+    DeepSeek-R1-Zero mostró que el razonamiento puede surgir aplicando RL directamente al modelo base, sin fase previa de SFT. DeepSeek-R1 añade un arranque en frío con SFT y fases posteriores de RL y SFT para corregir la legibilidad y la mezcla de idiomas (arXiv:2501.12948). Usando <span class="gt">GRPO<span class="tt">Group Relative Policy Optimization: algoritmo de RL que compara la calidad relativa de múltiples respuestas del mismo grupo en lugar de usar un modelo de recompensa separado. Introducido en DeepSeekMath (Shao et al., 2024) y usado en DeepSeek-R1.</span></span> (Group Relative Policy Optimization, introducido en DeepSeekMath, Shao et al., 2024), el modelo aprende a razonar comparando la calidad relativa de múltiples respuestas generadas para la misma pregunta, sin necesitar un modelo de recompensa separado. La publicación del paper y los pesos abiertos (open weights) permitió replicarlo y estudiarlo. Una consecuencia directa: la cadena de pensamiento es visible porque forma parte integral del proceso de generación, no un post-procesado.
   </div>
 <h3>DPO y RLAIF: la automatización de la alineación</h3>
 <p>Entre RLHF clásico y los paradigmas verificables (RLVR, GRPO) hay dos refinamientos que merecen entenderse por separado, porque cambian la economía y la velocidad de la alineación sin cambiar fundamentalmente su naturaleza.</p>
@@ -21550,33 +21554,11 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <strong>⚠️ CAI vs RLHF: una distinción que importa para el arquitecto</strong>
   Cuando evalúas un modelo comercializado como «alineado», la pregunta relevante es: <em>¿alineado cómo?</em> Un modelo entrenado principalmente con RLHF optimiza para la satisfacción de preferencias humanas implícitas — con la presión hacia la complacencia que eso implica. Un modelo entrenado con CAI optimiza para la conformidad con principios explícitos — con los sesgos que esos principios pueden introducir. Ambos enfoques producen comportamientos distintos en los casos límite, especialmente cuando la honestidad y la agradabilidad divergen. Probar ese caso límite específicamente en tu dominio de aplicación es un paso de cualificación que los benchmarks estándar no cubren.
 </div>
-<h3>Moderación a nivel de token durante la inferencia</h3>
-<p>El modelo de seguridad que el Cap. 12 describe como Patrón Sándwich (clasificador pre-input → LLM → filtro post-output) es correcto como arquitectura externa. Pero hay una capa de moderación que opera <em>dentro</em> del LLM principal durante la generación autoregresiva, que los equipos de producción raramente documentan porque no está expuesta en las APIs de consumo.</p>
-<p>En los modelos con alineamiento RLHF o CAI desplegados comercialmente, la generación token a token incorpora tres mecanismos de moderación activa:</p>
-<table>
-<thead><tr><th scope="col">Mecanismo</th><th scope="col">Cómo opera</th><th scope="col">Señal de diagnóstico en producción</th></tr></thead>
-<tbody>
-<tr>
-<td><strong>Soft penalties en logits</strong></td>
-<td>Antes de aplicar softmax para seleccionar el siguiente token, se reducen las probabilidades de tokens asociados a categorías restringidas (lenguaje dañino, información sensible, etc.). No elimina esos tokens — los hace estadísticamente muy improbables sin bloquearlos explícitamente.</td>
-<td>El modelo responde al tema pero «rodea» sistemáticamente ciertas formulaciones. Si el mismo prompt en un modelo sin alineamiento produce respuestas directas y en el modelo alineado produce circunloquios, los soft penalties están activos en ese dominio.</td>
-</tr>
-<tr>
-<td><strong>Temperature rescaling dinámico</strong></td>
-<td>En regiones del espacio de generación donde el modelo ha aprendido que ciertos outputs son problemáticos, la temperatura efectiva se reduce dinámicamente, haciendo la distribución más determinista hacia el output «seguro».</td>
-<td>Respuestas en dominios sensibles que suenan más formulaicas y menos variadas que en dominios neutros, incluso con la misma temperatura configurada en la API.</td>
-</tr>
-<tr>
-<td><strong>Repetition penalty sobre patrones restringidos</strong></td>
-<td>Penaliza la generación de secuencias de tokens que el entrenamiento ha marcado como no deseadas, independientemente del contexto local de la frase.</td>
-<td>El modelo trunca ciertas frases en un punto aparentemente arbitrario, o produce variaciones que evitan sistemáticamente ciertas combinaciones de palabras incluso cuando son semánticamente inofensivas en el contexto dado.</td>
-</tr>
-</tbody>
-</table>
+<h3>Respuestas más uniformes en dominios sensibles: qué se sabe y qué no</h3>
+<p>El Patrón Sándwich del Cap. 12 (clasificador de entrada → LLM → filtro de salida) es una arquitectura externa. Dentro del modelo, lo que los equipos de producción suelen observar es que, en dominios sensibles, las respuestas son más formulaicas y menos variadas que en dominios neutros, incluso con la misma temperatura en la API. Hay una explicación publicada que no requiere mecanismos ocultos: el RLHF reduce la diversidad de las salidas respecto al SFT (Kirk et al., arXiv:2310.06452, v3 de 19/02/2024). Los proveedores no documentan si aplican, además, intervenciones en tiempo de inferencia dentro del modelo; trátalo como caja negra.</p>
 <div class="callout">
-<strong>📐 Por qué importa para el arquitecto de producción</strong>
-<p>Estos mecanismos operan <strong>antes</strong> del filtro de output del Patrón Sándwich. Esto significa dos cosas prácticas: (1) si un modelo produce outputs truncados o inesperadamente formulaicos en un dominio concreto, el problema puede estar en los soft penalties internos, no en tu sistema prompt ni en tu filtro de output — y no es configurable externamente; (2) la temperatura que configuras en la API no es la temperatura efectiva de generación en todos los contextos — en dominios sensibles, el temperature rescaling interno puede reducirla significativamente. Esto afecta a la reproducibilidad de tus evaluaciones en esos dominios.</p>
-<p>Para diagnóstico: compara el comportamiento del mismo modelo en el mismo dominio con y sin system prompt de seguridad. Si la diferencia es mayor de lo esperado, los mecanismos de moderación interna están probablemente activos en ese dominio con ese tipo de prompt.</p>
+<strong>📐 Implicación práctica</strong>
+<p>No asumas que la temperatura que configuras produce la misma variedad en todos los dominios. Si tu evaluación en un dominio sensible depende de la variabilidad (p. ej. self-consistency, <a href="#s86">§8.6</a>), mídela en ese dominio con tu modelo y tu configuración, con y sin system prompt de seguridad, y registra la diferencia sin atribuirla a un mecanismo concreto.</p>
 </div>
 <h3>Qué son realmente los "thinking tokens"</h3>
 <p>El término "<span class="gt">thinking tokens<span class="tt">Tokens generados internamente por los modelos de razonamiento antes de la respuesta visible. No son pensamientos separados: son tokens autoregresivos donde el modelo explora y corrige antes de comprometerse con el output.</span></span>" puede dar la impresión de que el modelo tiene pensamientos separados de sus respuestas. La realidad es más precisa: son tokens generados en una fase de autoregresión previa a la respuesta visible, donde el modelo explora, corrige y sintetiza. En los modelos con razonamiento opaco (o1, o3), estos tokens no son visibles para el usuario. En los modelos con razonamiento visible (DeepSeek-R1, Gemini Thinking, Claude con extended thinking), aparecen en la respuesta antes del output final.</p>
@@ -21585,13 +21567,13 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
     Ver los "thinking tokens" no significa que puedas verificar el proceso de razonamiento del modelo. El modelo puede generar un proceso de pensamiento largo y coherente que lleva a una conclusión incorrecta. El razonamiento visible ayuda a la trazabilidad (puedes ver qué consideró), pero no garantiza que lo que consideró sea correcto o completo. Un modelo puede, de forma análoga a un humano, razonar de manera convincente pero desde premisas falsas.
   </div>
 <h3>El fenómeno del "momento aha": comportamiento emergente</h3>
-<p>Uno de los hallazgos más relevantes del paper de DeepSeek-R1 fue documentar comportamientos de auto-corrección y verificación que emergieron espontáneamente del proceso de RL, sin ser explícitamente entrenados. El modelo aprendió a detectar cuando su propio razonamiento tenía contradicciones y a volver atrás para corregirlo. Este comportamiento emergente es la razón por la que estos modelos son superiores en tareas que requieren consistencia lógica multi-paso: no solo generan una respuesta, sino que internamente la someten a prueba.</p>
+<p>Uno de los hallazgos más citados del paper de DeepSeek-R1 (en su variante R1-Zero) fue documentar comportamientos de reflexión y exploración de alternativas que emergieron durante el RL sin entrenarse explícitamente, junto con un aumento sostenido del tiempo de pensamiento (el «momento aha»). Los autores los vinculan a las mejoras en matemáticas y código, pero no afirman que expliquen por sí solos la superioridad del modelo. Léelo como evidencia de que ese comportamiento puede surgir del RL, no como garantía de que el modelo someta a prueba cada respuesta.</p>
 <hr class="sep"/>
 <h3>Fine-tuning de modelos de razonamiento: las tres vías</h3>
 <p>Fine-tunar un modelo de razonamiento nativo no es equivalente a fine-tunar un LLM estándar. La diferencia crítica está en los datos de entrenamiento, no en las herramientas (que son las mismas: Hugging Face, PEFT, TRL, LoRA/QLoRA).</p>
 <div class="warning">
 <strong>⚠️ El error de diseño frecuente: SFT sin trazas de razonamiento</strong>
-    Hacer un SFT (Supervised Fine-Tuning) con solo pares input→output final (sin incluir el proceso de pensamiento) puede degradar la capacidad de razonamiento del modelo. El modelo aprende a dar respuestas directas, pero pierde los pesos que activan su lógica analítica profunda. El SFT no destruye el razonamiento — el SFT sin trazas de razonamiento sí lo hace.
+    Hacer un SFT (Supervised Fine-Tuning) con solo pares input→output final (sin incluir el proceso de pensamiento) puede degradar la capacidad de razonamiento del modelo, que tiende a dar respuestas directas sin pasar por el proceso de pensamiento. Es un riesgo que conviene medir (razonamiento antes y después, sobre tu golden dataset), no una regla segura. Si los datos incluyen el proceso de pensamiento, el entrenamiento es coherente con el formato en el que el modelo razona.
   </div>
 <table>
 <thead>
@@ -21602,7 +21584,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <td><strong>Vía 1: SFT con trazas de razonamiento</strong></td>
 <td>Dataset que incluye el "pensamiento" ideal en cada ejemplo (no solo el output final). Formato: <code>&lt;think&gt;razonamiento paso a paso&lt;/think&gt; → respuesta final</code></td>
 <td>Media</td>
-<td>Primera fase de alineación al dominio (equivalente al "cold start" de DeepSeek-R1). Efectivo cuando se puede curar manualmente 500-1.000 ejemplos con razonamiento explícito.</td>
+<td>Primera fase de alineación al dominio (equivalente al "cold start" de DeepSeek-R1). Se suele plantear con un orden de 500-1.000 ejemplos con razonamiento explícito (heurística del autor, no medida).</td>
 </tr>
 <tr>
 <td><strong>Vía 2: Domain Adaptation continuo</strong></td>
@@ -21620,11 +21602,11 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 </table>
 <div class="callout">
 <strong>💡 La recomendación práctica para la mayoría de proyectos</strong>
-    Antes de cualquier fine-tuning, explotar al máximo el few-shot avanzado (sección 8.4c). Los modelos de razonamiento absorben reglas complejas del dominio a través de ejemplos con notable eficacia. Si 4-6 ejemplos de oro + system prompt detallado alcanzan &gt;85% de precisión en el golden dataset, el fine-tuning añade complejidad sin beneficio proporcional. El fine-tuning solo se justifica cuando el few-shot ya ha alcanzado su techo medido.
+    Antes de cualquier fine-tuning, explotar al máximo el few-shot avanzado (sección 8.4c). Los modelos de razonamiento absorben reglas complejas del dominio a través de ejemplos con notable eficacia. Si unos pocos ejemplos de oro (orientativamente 4-6) + system prompt detallado alcanzan una precisión suficiente en el golden dataset (el umbral del 85% de <a href="#s84c">§8.4c</a> es una heurística del autor), el fine-tuning añade complejidad sin beneficio proporcional. El fine-tuning solo se justifica cuando el few-shot ya ha alcanzado su techo medido.
   </div>
 <h3>La dinámica KL y el punto de sobreoptimización: por qué más entrenamiento no siempre es mejor</h3>
 <p>Hay un mecanismo de fine-tuning que afecta a todos los paradigmas anteriores (RLHF, DPO, RLAIF, RLVR) y que los equipos suelen descubrir en producción en lugar de anticiparlo en el diseño. Se llama <strong>sobreoptimización por divergencia KL</strong>, y es la causa técnica detrás de una familia de comportamientos problemáticos que son frecuentes y mal diagnosticados.</p>
-<p>Durante el post-entrenamiento con RL, el modelo se aleja progresivamente del modelo base. Esa distancia se mide como divergencia KL (Kullback-Leibler) entre la distribución del modelo entrenado y la del modelo base. En las primeras fases del entrenamiento, maximizar la recompensa proxy (lo que mide el reward model) coincide con mejorar la calidad real del output. Pasado un punto crítico de divergencia — la zona de sobreoptimización — el modelo aprende a <em>hackear la función de recompensa</em>: produce outputs que el reward model puntúa alto, pero cuya calidad real medida por evaluadores independientes o por el uso en producción desciende.</p>
+<p>Durante el post-entrenamiento con RL, el modelo se aleja progresivamente del modelo base. Esa distancia se mide como divergencia KL (Kullback-Leibler) entre la distribución del modelo entrenado y la del modelo base. En las primeras fases del entrenamiento, maximizar la recompensa proxy (lo que mide el reward model) coincide con mejorar la calidad real del output. Pasado un punto crítico de divergencia — la zona de sobreoptimización (Gao et al., arXiv:2210.10760; ver <a href="#s97b">§9.7b</a>) — el modelo aprende a <em>hackear la función de recompensa</em>: produce outputs que el reward model puntúa alto, pero cuya calidad real medida por evaluadores independientes o por el uso en producción desciende.</p>
 <table>
 <thead><tr><th scope="col">Fase de entrenamiento</th><th scope="col">Divergencia KL</th><th scope="col">Recompensa proxy</th><th scope="col">Calidad real</th><th scope="col">Señal de diagnóstico</th></tr></thead>
 <tbody>
@@ -21637,49 +21619,49 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <strong>📐 Implicación práctica para el arquitecto</strong>
 <p>Si un modelo fine-tuneado muestra alguno de estos síntomas, probablemente está en la zona de sobreoptimización: (1) respuestas muy fluidas y bien formateadas pero menos precisas que el modelo base en el dominio; (2) sycophancy elevada — el modelo acuerda con el usuario incluso cuando está equivocado; (3) respuestas que suenan «correctas» pero que cuando se verifican contra fuentes contienen errores sutiles; (4) mejora continua en las métricas de evaluación automática pero descenso en la satisfacción de usuarios expertos del dominio. El diagnóstico: calcular la divergencia KL desde el modelo base y comparar contra la curva de calidad real en el golden dataset. Si la curva de calidad empieza a descender mientras la recompensa proxy sigue subiendo, el fine-tuning ha pasado el punto óptimo.</p>
 </div>
-<h3>Técnicas de mitigación de sobreoptimización (2025-2026)</h3>
-<p>La investigación de alineamiento ha desarrollado tres técnicas para mantener al modelo cerca del punto óptimo de divergencia KL:</p>
+<h3>Técnicas de mitigación de sobreoptimización (2024-2025)</h3>
+<p>La investigación de alineamiento ha propuesto, entre otras, tres técnicas para mantener al modelo cerca del punto óptimo de divergencia KL:</p>
 <table>
 <thead><tr><th scope="col">Técnica</th><th scope="col">Mecanismo</th><th scope="col">Cuándo aplicar</th></tr></thead>
 <tbody>
 <tr>
 <td><strong>Bayesian Reward Models</strong></td>
-<td>En lugar de un punto de recompensa único, se modela una distribución posterior. Se penalizan respuestas con alta varianza en regiones fuera de la distribución del dataset del reward model (donde el reward model es intrínsecamente incierto), reduciendo el incentivo para explotar regiones que el reward model no puede evaluar fiablemente.</td>
+<td>El reward model estima también su incertidumbre, mayor lejos de los datos con los que se entrenó (arXiv:2402.13210), y esa incertidumbre se usa para desconfiar de respuestas donde la recompensa es poco fiable. Los autores lo evalúan con muestreo best-of-N.</td>
 <td>Fine-tuning de alta precisión donde la calidad en el dominio es el criterio primario y el reward hacking es un riesgo activo.</td>
 </tr>
 <tr>
 <td><strong>Behavior-Supported Policy Optimization (BSPO)</strong></td>
-<td>Define una «política de comportamiento» acotada por la distribución del dataset del reward model. Penaliza explícitamente outputs fuera de esa distribución durante el RL, forzando al modelo a quedarse en regiones donde la función de recompensa es fiable. Es la solución estructural directa al problema de la zona de sobreoptimización.</td>
+<td>Define una «política de comportamiento» como la distribución del siguiente token del dataset del reward model y regulariza el valor de las respuestas fuera de esa región, para que la política itere donde el reward model es fiable (Dai et al., ICLR 2025, arXiv:2503.18130). Los autores prueban mejora monótona de la política soportada y reportan que supera a las líneas base en prevenir la sobreoptimización.</td>
 <td>Proyectos con acceso a ingeniería ML avanzada donde se busca máxima fiabilidad post-entrenamiento.</td>
 </tr>
 <tr>
 <td><strong>Iterated RLHF</strong></td>
-<td>Reentrena el reward model periódicamente con feedback humano actualizado. El modelo no puede seguir hackeando una función de recompensa que cambia antes de que el hackeo se estabilice. Las iteraciones sucesivas reducen la sobreoptimización progresivamente, aunque con rendimientos decrecientes.</td>
+<td>Reentrena el reward model periódicamente con feedback actualizado. Es una mitigación habitual, pero el primer estudio sistemático (Wolf, Kirk y Musolesi, arXiv:2505.18126, 2025) concluye que no está claro que resuelva la sobreoptimización en lugar de posponerla, y que las mejoras se estabilizan tras unas tres iteraciones.</td>
 <td>Sistemas en producción con flujo constante de feedback de usuarios que puede convertirse en señal de reentrenamiento del reward model.</td>
 </tr>
 </tbody>
 </table>
 <h3>Deliberative Alignment: cuando el modelo razona sobre las reglas antes de responder</h3>
-<p>Los paradigmas anteriores (RLHF, CAI, RLVR) internan los valores en los pesos del modelo durante el entrenamiento. En 2024-2025, OpenAI introdujo en la familia o1/o3 un enfoque cualitativamente diferente: <strong>Deliberative Alignment</strong>.</p>
-<p>En lugar de que el modelo tenga las reglas de comportamiento internalizadas en sus pesos, el modelo recibe la especificación de comportamiento — las reglas, los principios, los límites — como parte del contexto en tiempo de inferencia, y razona explícitamente sobre qué reglas aplican antes de generar la respuesta. Es la diferencia entre un empleado que ha internalizado la política de la empresa (RLHF/CAI) y un empleado que consulta el manual de políticas antes de cada decisión relevante (Deliberative Alignment).</p>
+<p>Los paradigmas anteriores (RLHF, CAI, RLVR) fijan los valores en los pesos durante el entrenamiento. En diciembre de 2024 OpenAI publicó (Guan et al., arXiv:2412.16339) un enfoque distinto, aplicado a sus modelos de la serie o: <strong>Deliberative Alignment</strong>.</p>
+<p>El modelo se entrena para conocer el texto de la especificación de seguridad y, antes de responder, recordarlo y razonar sobre él en su cadena de pensamiento: identifica qué reglas aplican y redacta una respuesta conforme. Los autores descartan poner todas las políticas en el contexto de cada petición por su coste de latencia: la especificación se aprende, no se inyecta al desplegar. Frente a CAI, que usa la constitución solo para generar etiquetas de entrenamiento, aquí el modelo razona sobre el texto durante la inferencia. Es la diferencia entre quien ha asimilado una política sin poder citarla (RLHF/CAI) y quien la ha estudiado y la repasa antes de cada decisión relevante (Deliberative Alignment).</p>
 <table>
 <thead><tr><th scope="col">Propiedad</th><th scope="col">RLHF / DPO / CAI</th><th scope="col">Deliberative Alignment</th></tr></thead>
 <tbody>
-<tr><td>¿Dónde viven las reglas?</td><td>Internalizadas en los pesos del modelo durante el entrenamiento</td><td>En el contexto de inferencia; el modelo las razona en tiempo real</td></tr>
-<tr><td>Transparencia del proceso</td><td>Opaco — no se puede ver cómo el modelo aplica las reglas</td><td>Alta — el razonamiento sobre las reglas es visible y auditable</td></tr>
-<tr><td>Actualización sin reentrenamiento</td><td>No — cambiar las reglas requiere reentrenar</td><td>Sí — modificar la especificación actualiza el comportamiento inmediatamente</td></tr>
+<tr><td>¿Dónde viven las reglas?</td><td>En los pesos; el modelo no razona sobre su texto al responder</td><td>En los pesos, aprendidas como texto; el modelo las recupera y razona sobre ellas en su cadena de pensamiento</td></tr>
+<tr><td>Transparencia del proceso</td><td>Opaco — no se puede ver cómo el modelo aplica las reglas</td><td>Depende de quién tenga acceso a la cadena. En o1/o3 el proveedor no la expone en bruto al usuario (<a href="#s91">§9.1</a>)</td></tr>
+<tr><td>Actualización sin reentrenamiento</td><td>No — cambiar las reglas requiere reentrenar</td><td>No — la especificación se aprende en el entrenamiento</td></tr>
 <tr><td>Latencia</td><td>Sin sobrecoste</td><td>Mayor — el reasoning sobre las reglas consume tiempo y tokens adicionales</td></tr>
-<tr><td>Implicación para AI Act (alto riesgo)</td><td>Difícil de auditar el proceso de aplicación de reglas</td><td>Proceso de aplicación de reglas auditable en el razonamiento visible</td></tr>
+<tr><td>Implicación para AI Act (alto riesgo)</td><td>Difícil de auditar el proceso de aplicación de reglas</td><td>La auditabilidad depende de qué razonamiento exponga el proveedor y a quién. Verifícalo en sus términos</td></tr>
 </tbody>
 </table>
 <div class="callout">
 <strong>💡 Deliberative Alignment y gobernanza de sistemas de alto riesgo</strong>
-<p>Para sistemas clasificados como de alto riesgo bajo el AI Act (Art. 9-13), la auditabilidad del proceso de aplicación de reglas — no solo del output — es un criterio de gobernanza relevante. Un sistema con Deliberative Alignment puede mostrar, para cada decisión, qué principios consideró y cómo los ponderó. Un sistema RLHF tiene las reglas opacamente internalizadas — puedes observar el output pero no el proceso de aplicación. Para sistemas de soporte a decisión crítica donde se requiere explicabilidad del proceso (no solo del resultado), esta distinción tiene implicaciones directas en la selección del modelo.</p>
+<p>Para sistemas clasificados como de alto riesgo bajo el AI Act (Art. 9-13), la auditabilidad del proceso de aplicación de reglas — no solo del output — es un criterio de gobernanza relevante. Deliberative Alignment genera un razonamiento sobre reglas que puede examinar quien tenga acceso a la cadena. OpenAI lo usa así en su investigación, pero quien despliega por API normalmente no la ve. Reduce conductas encubiertas sin eliminarlas (o3: 13 % → 0,4 %, arXiv:2509.15541). La auditabilidad es una propiedad del acceso, no del método: pregunta al proveedor qué expone, a quién y con qué garantías. Un sistema RLHF tiene las reglas opacamente internalizadas — puedes observar el output pero no el proceso de aplicación. Para sistemas de soporte a decisión crítica donde se requiere explicabilidad del proceso (no solo del resultado), esta distinción tiene implicaciones directas en la selección del modelo.</p>
 </div>
 <div class="callout concept">
-<h4>📐 La paradoja del razonamiento: los modelos más capaces son los más vulnerables a ABJ <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></h4>
+<h4>📐 Ataques al razonamiento del modelo: ABJ y ReDPJ</h4>
 <p>Las secciones anteriores describen ataques al <em>prompt</em> (manipulación del input). Existe una clase de ataque cualitativamente distinta que no manipula el prompt — manipula el <strong>proceso de razonamiento interno</strong> del modelo.</p>
-<p>El método <strong>ABJ (Analyzing-based Jailbreak)</strong> funciona así: en lugar de pedir directamente una respuesta problemática, el atacante presenta un problema aparentemente inocente que, en sus pasos de razonamiento encadenado, requiere que el modelo genere el contenido que quiere obtener como paso intermedio. Los filtros de output no detectan este vector porque el contenido problemático emerge en los <em>reasoning tokens</em> internos, no en la respuesta final.</p>
+<p>El método <strong>ABJ (Analyzing-based Jailbreak</strong>; Lin et al., arXiv:2407.16205) no pide la respuesta problemática: presenta una tarea de análisis aparentemente inocente (por ejemplo, analizar a un personaje y predecir sus pasos) cuyo desarrollo incluye ese contenido. El prompt no parece adversarial.</p>
 <table>
 <thead><tr><th scope="col">Vector</th><th scope="col">Cómo actúa</th><th scope="col">Resultado empírico</th><th scope="col">Implicación para el arquitecto</th></tr></thead>
 <tbody>
@@ -21692,23 +21674,23 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <tr>
 <td><strong>ABJ — ataque al razonamiento</strong></td>
 <td>Explota la cadena de pensamiento interna del modelo</td>
-<td>82,1% de éxito en GPT-4o-2024-11-20 (vector específico de modelos de razonamiento)</td>
-<td>Requiere clasificadores que inspeccionen reasoning tokens, no solo el output final</td>
+<td>94,8% en GPT-4-turbo-0409, 62,3% en Claude-3-haiku y 36,7% en Llama-3-8B (versión AAAI 2025). La versión actual del artículo (v7, 24/08/2026) renombra el método ReDPJ y reporta 82,1% en GPT-4o-2024-11-20. Ningún modelo de razonamiento dedicado.</td>
+<td>Un clasificador de entrada que busca prompts obviamente adversariales tiene poca señal. Evalúa también la salida y, si el proveedor la expone, el razonamiento intermedio.</td>
 </tr>
 </tbody>
 </table>
 <div class="warning" style="margin-top:12px;margin-bottom:0;">
-<strong>⚠️ Paradoja del razonamiento para el arquitecto:</strong> cuanto mayor es la capacidad de razonamiento encadenado de un modelo (o3, DeepSeek-R1), mayor es su superficie de ataque vía ABJ. La capacidad que hace al modelo más útil para tareas complejas es la misma que amplifica este vector. Para sistemas de criticidad 3-4 con modelos de razonamiento, los clasificadores de salida deben configurarse para inspeccionar también los pasos intermedios, no solo el output final.
+<strong>⚠️ Hipótesis, no resultado:</strong> es plausible que más capacidad de razonamiento amplíe la superficie de este tipo de ataque, pero los artículos citados no la miden. Para sistemas de criticidad 3-4, mide el ASR con tu modelo (Cap. 21).
     </div>
 </div>
 <div class="quiz-cp" id="quiz-cap9">
 <div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Por qué los modelos de razonamiento son más vulnerables al ataque ABJ que los LLMs estándar?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Qué distingue al ataque ABJ de un jailbreak directo?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. El vector ABJ no tiene relación con el tamaño del modelo ni con la temperatura. Explota específicamente la cadena de pensamiento interna que los modelos de razonamiento producen antes de generar el output final.')">Porque son más grandes y tienen más parámetros que explotar</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',0,this,true,'Correcto. ABJ (Analyzing-based Jailbreak) no manipula el prompt superficial. Explota el proceso de razonamiento encadenado: el contenido problemático emerge en los reasoning tokens intermedios, invisibles para los clasificadores de output estándar. Paradoja: más capacidad de razonamiento = mayor superficie de ataque ABJ.')">Porque su cadena de razonamiento interna puede explotarse para generar contenido problemático en pasos intermedios, que los filtros de output no interceptan</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. El vector ABJ no tiene relación con el tamaño del modelo ni con la temperatura. Explota específicamente la cadena de pensamiento interna que los modelos de razonamiento producen antes de generar el output final.')">Porque tienen temperatura más alta por defecto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. ABJ no necesita acceso a los pesos ni se limita a modelos de razonamiento: reformula la petición como una tarea de análisis aparentemente inocente.')">Requiere acceso a los pesos del modelo</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',0,this,true,'Correcto. ABJ (Lin et al., arXiv:2407.16205) presenta una tarea de análisis aparentemente inocente cuyo desarrollo incluye el contenido buscado, de modo que el prompt no parece adversarial y un clasificador de entrada tiene poca señal.')">Reformula la petición como una tarea de análisis aparentemente inocente, así que el prompt no parece adversarial</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. Los artículos de ABJ/ReDPJ evalúan modelos de chat; no demuestran que el ataque solo funcione con modelos de razonamiento.')">Solo funciona con modelos de razonamiento</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>
@@ -21792,7 +21774,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 </tr>
 <tr>
 <td><strong>Establecer límites de budget de razonamiento (thinking budget)</strong></td>
-<td>Claude con extended thinking y algunos modelos de razonamiento permiten configurar un límite de tokens de pensamiento. En producción, establecer un límite explícito evita el overthinking y controla la latencia y el coste.</td>
+<td>Algunos modelos de razonamiento permiten acotar el pensamiento. En la API de Anthropic el límite manual de tokens (<code>budget_tokens</code>) está en desuso: los modelos 4.7 y posteriores lo rechazan, y se usa pensamiento adaptativo con un nivel de esfuerzo (documentación consultada el 18/12/2026). En producción, fija un límite o nivel explícito: evita el overthinking y controla latencia y coste.</td>
 </tr>
 <tr>
 <td><strong>Auditar el ratio de acuerdo entre razonamiento y output</strong></td>
@@ -21803,8 +21785,8 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <div class="callout concept">
 <h4>📐 El coste cuasi-cuadrático de los agentes: por qué diez pasos no cuestan diez veces más</h4>
 <p>El mecanismo autoregresivo explicado en el Cap. 0 tiene una consecuencia de coste que se vuelve crítica en arquitecturas agenticas y que conviene formalizar antes de diseñar presupuestos.</p>
-<p>En una llamada única al LLM, el coste tiene dos componentes: tokens de entrada (procesados en paralelo, relativamente baratos) y tokens de salida (generados uno a uno, sin posibilidad de paralelización, típicamente x3–x5 más caros por token que la entrada en los proveedores principales). En un workflow de N pasos fijos, el coste escala linealmente: puedes estimar el total antes de ejecutar porque conoces el número de pasos y el contexto aproximado de cada uno.</p>
-<p>En un agente, el escalado es diferente. En cada iteración, el agente reenvía todo su historial acumulado como contexto de entrada. El paso 1 envía solo el prompt inicial. El paso 2 envía el prompt + el resultado del paso 1. El paso 3 envía todo lo anterior + el resultado del paso 2. El último paso de una cadena de N iteraciones envía la suma de todos los contextos anteriores. El coste de tokens de entrada en el paso N es proporcional a N × longitud_media_de_paso. Multiplicado por el coste de tokens de salida en cada paso, el gasto total crece aproximadamente como N², no como N.</p>
+<p>En una llamada única al LLM, el coste tiene dos componentes: tokens de entrada (procesados en paralelo, relativamente baratos) y tokens de salida (generados uno a uno, sin posibilidad de paralelización, típicamente varias veces más caros por token que los de entrada: la relación depende del proveedor y del modelo; p. ej. 4× en gpt-4o-mini, 0,15 y 0,60 USD por millón de tokens, tarifas de diciembre de 2026). En un workflow de N pasos fijos, el coste escala linealmente: puedes estimar el total antes de ejecutar porque conoces el número de pasos y el contexto aproximado de cada uno.</p>
+<p>En un agente, el escalado es diferente. En cada iteración, el agente reenvía todo su historial acumulado como contexto de entrada. El paso 1 envía solo el prompt inicial. El paso 2 envía el prompt + el resultado del paso 1. El paso 3 envía todo lo anterior + el resultado del paso 2. El último paso de una cadena de N iteraciones envía la suma de todos los contextos anteriores. El coste de tokens de entrada en el paso N es proporcional a N × longitud_media_de_paso. Multiplicado por el coste de tokens de salida en cada paso, el gasto total crece aproximadamente como N², no como N. El prompt caching (<a href="#s88">§8.8</a>) reduce mucho este término en la práctica, porque el historial repetido se cobra a una fracción del precio de entrada, pero no lo elimina: la regla de presupuesto sigue valiendo.</p>
 <p>En la práctica: diez pasos de un agente no cuestan diez veces más que un paso — cuestan sustancialmente más, porque el último paso reenvía el historial acumulado de los nueve anteriores. Este crecimiento no es lineal sino cuasi-cuadrático, y es la razón técnica por la que los agentes requieren siempre un <code>max_iterations</code> explícito como control de presupuesto, no solo como control de calidad.</p>
 <p><strong>Regla de presupuesto:</strong> antes de desplegar un agente en producción, estima el coste no del caso medio sino del caso con el número máximo de iteraciones permitidas. Si ese número es tolerable, el agente es viable. Si no, reduce el límite de iteraciones o descompón el problema en un workflow con pasos fijos.</p>
 <p style="font-size:.82rem;color:var(--muted);font-family:system-ui,sans-serif;margin-top:8px;">Marco basado en: Valenzuela, J. (2026). «Por qué tu agente de IA cuesta más de lo que debería.»</p>
@@ -21847,18 +21829,18 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <p>Sustituir el LLM generador en un pipeline RAG estándar por un modelo de razonamiento. El pipeline de retrieval no cambia; solo cambia el componente que sintetiza los fragmentos recuperados.</p>
 <div class="comparativa">
 <div class="comp-lado b">
-<h4>Beneficios documentados</h4>
+<h4>Beneficios esperables (hipótesis a medir)</h4>
 <ul>
 <li>Mejor resolución de conflictos entre fragmentos recuperados contradictorios</li>
 <li>Mayor precisión en análisis multi-documento donde el orden y la relevancia relativa importan</li>
-<li>Razonamiento explícito sobre cuál fragmento usar y por qué (con razonamiento visible)</li>
-<li>Menor tasa de alucinaciones en tareas de razonamiento complejo sobre el corpus</li>
+<li>Razonamiento sobre cuál fragmento usar y por qué (visible o resumido, según el proveedor, <a href="#s94">§9.4</a>)</li>
+<li>Posible menor tasa de alucinaciones en razonamiento complejo sobre el corpus (mídela con tu golden dataset)</li>
 </ul>
 </div>
 <div class="comp-lado a">
 <h4>Costes y límites</h4>
 <ul>
-<li>3-10× más lento y más caro por consulta que RAG con LLM estándar</li>
+<li>Varias veces más lento y más caro por consulta que RAG con LLM estándar (orden de magnitud orientativo, sin medir)</li>
 <li>No mejora el retrieval upstream: un retrieval deficiente sigue produciendo fragmentos incorrectos</li>
 <li>Puede incurrir en overthinking para preguntas simples de recuperación directa</li>
 <li>La latencia puede ser inaceptable para interfaces de usuario en tiempo real</li>
@@ -21867,13 +21849,13 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 </div>
 <p><strong>Cuándo tiene sentido:</strong> análisis de contratos, due diligence, evaluación regulatoria, cualquier tarea donde múltiples documentos contienen información potencialmente contradictoria y la precisión es crítica. No tiene sentido para chatbots conversacionales, búsqueda de información simple o tareas de alta frecuencia.</p>
 <h3>Combinación 2: RAFT con modelo de razonamiento como anotador</h3>
-<p>En el proceso de construcción del dataset RAFT (sección 1.8), el paso más crítico es la generación de cadenas de pensamiento (CoT) que acompañan cada respuesta de entrenamiento. Usar un modelo de razonamiento (o3, DeepSeek-R1) como anotador en lugar de un LLM estándar produce cadenas de pensamiento de mayor calidad en el dataset de entrenamiento. El modelo fine-tuneado resultante generaliza mejor ante variaciones de preguntas y distractores no vistos durante el entrenamiento.</p>
+<p>En el proceso de construcción del dataset RAFT (sección 1.8), el paso más crítico es la generación de cadenas de pensamiento (CoT) que acompañan cada respuesta de entrenamiento. Usar un modelo de razonamiento (p. ej. DeepSeek-R1) como anotador en lugar de un LLM estándar tiende a producir cadenas de pensamiento de mayor calidad en el dataset de entrenamiento. La hipótesis es que el modelo fine-tuneado resultante generaliza mejor ante variaciones de preguntas y distractores no vistos; compruébalo con un conjunto de validación separado antes de adoptarlo.</p>
 <div class="callout">
 <strong>💡 La asimetría de costes que hace esto viable</strong>
     El coste del modelo de razonamiento como anotador es un coste fijo único de generación del dataset. Una vez generado el dataset, el fine-tuning se realiza sobre un modelo base más pequeño y económico. En producción, el modelo RAFT resultante no usa un modelo de razonamiento: usa el modelo fine-tuneado, que es significativamente más barato por consulta. La inversión en el modelo de razonamiento como anotador se amortiza en la calidad del modelo de producción sin incurrir en el coste por consulta de un modelo de razonamiento.
   </div>
 <h3>Combinación 3: RAG agentico (Agentic RAG)</h3>
-<p>La variante más importante en adopción real durante 2025. En lugar de un único paso de retrieval, un agente (a menudo alimentado por un modelo de razonamiento) gestiona el retrieval de forma iterativa:</p>
+<p>Una de las variantes con más atención en 2025 (sin cifra de adopción medida). En lugar de un único paso de retrieval, un agente (a menudo alimentado por un modelo de razonamiento) gestiona el retrieval de forma iterativa:</p>
 <p style="font-size:.9rem;color:var(--muted);">Recorre los tres escenarios paso a paso: observa qué decide el agente en cada nodo, cuándo el bucle vuelve a recuperar y cuándo se abstiene.</p>
 <div id="ragag14">
   <style>
@@ -23062,7 +23044,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <p>El patrón de agentic RAG es especialmente útil para <strong>preguntas multi-hop</strong>: preguntas cuya respuesta requiere combinar información de múltiples fragmentos que no están directamente relacionados entre sí en el índice vectorial. En un RAG estándar de un solo paso, estas preguntas producen resultados deficientes porque el retrieval no puede recuperar todos los fragmentos necesarios en una sola consulta.</p>
 <div class="warning">
 <strong>⚠️ El coste en latencia del agentic RAG</strong>
-    Cada iteración de retrieval añade latencia. Un pipeline RAG estándar puede responder en 1-3 segundos. Un pipeline de agentic RAG con 3-4 iteraciones puede requerir 10-30 segundos. Para interfaces de usuario interactivas, esta latencia es a menudo inaceptable. El agentic RAG es más adecuado para procesos de análisis en batch o flujos de trabajo donde el usuario espera una respuesta elaborada, no una respuesta inmediata.
+    Cada iteración de retrieval añade latencia. Un pipeline RAG estándar puede responder en 1-3 segundos. Un pipeline de agentic RAG con 3-4 iteraciones puede requerir 10-30 segundos (órdenes de magnitud orientativos, no medidos: dependen del modelo, del corpus y del número de iteraciones; mídelos en tu pipeline). Para interfaces de usuario interactivas, esta latencia es a menudo inaceptable. El agentic RAG es más adecuado para procesos de análisis en batch o flujos de trabajo donde el usuario espera una respuesta elaborada, no una respuesta inmediata.
   </div>
 <h3>Combinación 4: el patrón "think-retrieve-think" (emergente)</h3>
 <p>El patrón más reciente y experimental de los cuatro. La secuencia es:</p>
@@ -23136,7 +23118,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <tr>
 <td>Compliance, diagnóstico, decisiones financieras con requisito de trazabilidad lógica y auditoría (Nivel 3-4)</td>
 <td><strong>IA Neurosimbólica</strong> (LLM ligero + planificador simbólico / verificador formal)</td>
-<td>RAG + razonamiento da fluidez pero no trazabilidad formal; la cadena de inferencia simbólica es auditable por diseño y reduce coste un 60-80 % vs. modelo gigante</td>
+<td>RAG + razonamiento da fluidez pero no trazabilidad formal; la cadena de inferencia simbólica es auditable por diseño y puede reducir el coste al absorber trabajo la capa simbólica (mídelo sobre tu golden dataset)</td>
 </tr>
 </tbody>
 </table>
@@ -23172,7 +23154,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <td><strong>Nivel 2</strong> — Workflow</td>
 <td>Varios pasos conocidos de antemano. El flujo no depende de resultados intermedios.</td>
 <td>Generar informe (extraer → redactar → revisar tono), clasificador que deriva a prompts especializados, moderación en dos fases</td>
-<td>~3–5× una llamada simple, pero <strong>predecible</strong>. Pasos fijos: el coste total es estimable antes de ejecutar.</td>
+<td>Del orden de una llamada por paso (p. ej. 3-5 pasos ≈ 3-5 llamadas simples), pero <strong>predecible</strong>. Pasos fijos: el coste total es estimable antes de ejecutar.</td>
 </tr>
 <tr>
 <td><strong>Nivel 3</strong> — Agente</td>
@@ -23199,9 +23181,8 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
 &lt;title&gt;Árbol de decisión — La Escalera de la IA&lt;/title&gt;
 &lt;style&gt;
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; color: #e8e8f0; }
+  body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; color: #e8e8f0; }
   .widget-container { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
   .widget-header { background: linear-gradient(135deg, rgba(233,69,96,0.3) 0%, rgba(162,155,254,0.1) 100%); padding: 22px 30px; border-bottom: 1px solid rgba(255,255,255,0.08); }
   .widget-header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; background: linear-gradient(135deg, #fff 0%, #ff6b8a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -23213,15 +23194,15 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
   .progress-step.completed { background: #00b894; }
   .question-card { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; margin-bottom: 16px; animation: slideIn 0.4s ease; }
   @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-  .question-number { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #e94560; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .question-number { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 11px; color: #e94560; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
   .question-text { font-size: 16px; font-weight: 600; margin-bottom: 16px; line-height: 1.5; color: #fff; }
   .question-hint { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 16px; padding: 10px 14px; background: rgba(233,69,96,0.08); border-left: 3px solid #e94560; border-radius: 0 8px 8px 0; line-height: 1.5; }
   .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .option-btn { padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s; text-align: left; font-family: 'Inter', sans-serif; line-height: 1.4; }
+  .option-btn { padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s; text-align: left; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.4; }
   .option-btn:hover { background: rgba(233,69,96,0.15); border-color: #e94560; transform: translateY(-2px); }
   .option-btn.selected { background: rgba(233,69,96,0.2); border-color: #e94560; box-shadow: 0 4px 12px rgba(233,69,96,0.2); }
   .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-  .btn { padding: 11px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: 'Inter', sans-serif; border: none; }
+  .btn { padding: 11px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; border: none; }
   .btn-primary { background: linear-gradient(135deg, #e94560 0%, #ff6b8a 100%); color: #fff; }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,69,96,0.4); }
   .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #fff; }
@@ -23229,7 +23210,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
   .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
   .result-card { background: linear-gradient(135deg, rgba(0,184,148,0.15) 0%, rgba(0,206,201,0.05) 100%); border: 1px solid rgba(0,184,148,0.3); border-radius: 16px; padding: 26px; margin-top: 16px; animation: slideIn 0.5s ease; }
   .result-level { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-  .level-badge { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+  .level-badge { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; flex-shrink: 0; }
   .level-0 { background: linear-gradient(135deg, #00b894, #55efc4); color: #000; }
   .level-1 { background: linear-gradient(135deg, #0984e3, #74b9ff); color: #fff; }
   .level-2 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; }
@@ -23239,7 +23220,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
   .result-description { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
   .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
   .metric-box { background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; text-align: center; }
-  .metric-value { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #55efc4; margin-bottom: 3px; }
+  .metric-value { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 700; color: #55efc4; margin-bottom: 3px; }
   .metric-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
   .examples-title { font-size: 12px; font-weight: 600; color: #55efc4; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
   .example-item { padding: 10px 14px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 6px; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.8); border-left: 3px solid rgba(0,184,148,0.5); }
@@ -23349,7 +23330,7 @@ function showResult() {
   }
   container.innerHTML = '';
   const levelClass = 'level-' + level;
-  resultContainer.innerHTML = `&lt;div class=&quot;result-card&quot;&gt;&lt;div class=&quot;result-level&quot;&gt;&lt;div class=&quot;level-badge ${levelClass}&quot;&gt;${level}&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;result-title&quot;&gt;${levelName}&lt;/div&gt;&lt;div class=&quot;result-subtitle&quot;&gt;Nivel recomendado para tu caso&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;result-description&quot;&gt;${levelDesc}&lt;/div&gt;&lt;div class=&quot;metrics-grid&quot;&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${cost}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Coste/consulta&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${latency}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Latencia típica&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${risk}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Riesgo&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;examples-title&quot;&gt;Ejemplos de uso&lt;/div&gt;${examples.map(ex =&gt; `&lt;div class=&quot;example-item&quot;&gt;${ex}&lt;/div&gt;`).join('')}&lt;div class=&quot;warning-box&quot;&gt;&lt;strong&gt;💡 Consideración clave:&lt;/strong&gt; ${warning}&lt;/div&gt;&lt;/div&gt;`;
+  resultContainer.innerHTML = `&lt;div class=&quot;result-card&quot;&gt;&lt;div class=&quot;result-level&quot;&gt;&lt;div class=&quot;level-badge ${levelClass}&quot;&gt;${level}&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;result-title&quot;&gt;${levelName}&lt;/div&gt;&lt;div class=&quot;result-subtitle&quot;&gt;Nivel recomendado para tu caso&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;result-description&quot;&gt;${levelDesc}&lt;/div&gt;&lt;div class=&quot;metrics-grid&quot;&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${cost}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Coste/consulta (ilustrativo, sin medir)&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${latency}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Latencia (ilustrativa)&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${risk}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Riesgo (juicio del autor)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;opacity:.7;margin:-4px 0 12px;&quot;&gt;Cifras ilustrativas: dependen del modelo, de los tokens y del contexto. Mide las tuyas.&lt;/div&gt;&lt;div class=&quot;examples-title&quot;&gt;Ejemplos de uso&lt;/div&gt;${examples.map(ex =&gt; `&lt;div class=&quot;example-item&quot;&gt;${ex}&lt;/div&gt;`).join('')}&lt;div class=&quot;warning-box&quot;&gt;&lt;strong&gt;💡 Consideración clave:&lt;/strong&gt; ${warning}&lt;/div&gt;&lt;/div&gt;`;
   for (let i = 1; i &lt;= 4; i++) { document.getElementById(`prog-${i}`).classList.add('completed'); document.getElementById(`prog-${i}`).classList.remove('active'); }
   document.getElementById('btn-next').disabled = true;
   document.getElementById('btn-back').disabled = false;
@@ -23419,16 +23400,17 @@ renderQuestion();
     Las tres formas de 9.10.3 —traductor, verificador, sustrato— comparten un supuesto que hasta ahora no habíamos hecho explícito: el componente simbólico está <em>fuera</em> del modelo neuronal (antes, después o alrededor). En mayo de 2026, un equipo de Axiom, Amherst y Barnard publicó una arquitectura que rompe ese supuesto: el <strong>Lattice Deduction Transformer</strong> (LDT, arXiv:2605.08605), donde la estructura simbólica es el <em>formato del estado interno</em> del modelo. No es una técnica a implementar hoy; se documenta porque redefine dónde puede estar la frontera neural/simbólica — y porque cierra por construcción el problema de auditabilidad que 9.6b dejó abierto.
   </div>
 <p>La idea central: un transformer recurrente diminuto —800.000 parámetros, cuatro capas— cuyo estado latente se proyecta, entre cada pasada, sobre un <strong>retículo de interpretación abstracta</strong>: para cada posición del problema, el conjunto de valores candidatos aún vivos. Si vienes del mundo de los datos, piénsalo como una tabla de constraints que solo puede estrecharse: cada forward pass elimina candidatos, nunca los inventa. Eso convierte cada pasada en un paso de <strong>deducción sound</strong> — puede no deducir todo lo deducible (incompletitud), pero lo que deduce nunca es falso. El marco teórico es la interpretación abstracta (Cousot &amp; Cousot, 1977), la misma teoría que sostiene los analizadores estáticos de código que quizá ya usas en CI/CD. Cuando la deducción se atasca, una búsqueda con ramificación estocástica y una cabeza de detección de conflictos completan el trabajo; y si ninguna rama llega a una solución verificada, el sistema <strong>se abstiene</strong> en lugar de responder.</p>
-<p>Los resultados que justifican prestarle atención:</p>
+<p>Los resultados que justifican prestarle atención (cifras de la v2 del artículo, noviembre de 2026):</p>
 <table>
-<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">Sudoku-Extreme<br/>(soundness / acierto %)</th><th scope="col">Coste de entrenamiento</th></tr></thead>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">Sudoku-Extreme<br/>acierto % (erróneas %)</th><th scope="col">Coste de entrenamiento</th></tr></thead>
 <tbody>
-<tr><td>Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro (zero-shot)</td><td>hasta ~1,6 billones</td><td>0.0 / 0.0</td><td>—</td></tr>
-<tr><td>TRM (recurrente pequeño, referencia previa)</td><td>5M</td><td>87.4 / 87.4</td><td>36 h (4× L40S)</td></tr>
-<tr><td><strong>LDT</strong></td><td><strong>800K</strong></td><td><strong>100 / 100</strong></td><td><strong>15 min (1× B200)</strong></td></tr>
+<tr><td>Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro, abril de 2026 (zero-shot, 200 puzzles)</td><td>no publicados</td><td>0,0</td><td>—</td></tr>
+<tr><td>Claude Opus 5.5, GPT-6 Astra, GPT-6.1 Sol, octubre de 2026 (50 puzzles, razonamiento alto)</td><td>no publicados</td><td>54 / 68 / 44</td><td>inferencia: 0,19-1,42 USD por puzzle</td></tr>
+<tr><td>TRM (recurrente pequeño, checkpoint publicado)</td><td>5M</td><td>79,5 (20,5)</td><td>4,7 h de B200, estimadas</td></tr>
+<tr><td><strong>LDT</strong></td><td><strong>800K</strong></td><td><strong>99,988 (0,0003)</strong></td><td><strong>13 min (1× B200)</strong></td></tr>
 </tbody>
 </table>
-<p>En la variante hexagonal Snowflake Sudoku, 100/100 con 4 minutos de entrenamiento; en Maze-Hard (laberintos 30×30), 99,9% con un modelo de 1,8M de parámetros. Los tres LLM frontera puntúan 0% en los tres benchmarks. Tres lecturas conectan este resultado con el resto del manual:</p>
+<p>Con 10.000 rondas de búsqueda, LDT llega al 99,999%. En la variante hexagonal Snowflake Sudoku, 100,00% con 0,00% erróneas tras entrenar con 1.000 puzzles en menos de una hora; en Maze-Hard (laberintos 30×30), 99,8% con un modelo de 1,8M de parámetros (K = 512; 99,0% con K = 1). Los LLM de abril de 2026 puntuaron 0% en los tres benchmarks; los de octubre de 2026 resuelven entre el 44 y el 68% de Sudoku-Extreme, el 96-100% de Snowflake y el 12-26% de Maze-Hard (apéndice J, muestras de 50 puzzles). Tres lecturas conectan este resultado con el resto del manual:</p>
 <table>
 <thead><tr><th scope="col">Lectura</th><th scope="col">Qué añade</th><th scope="col">Conecta con</th></tr></thead>
 <tbody>
@@ -23452,10 +23434,10 @@ renderQuestion();
 <div class="warning">
 <strong>⚠️ Lo que este resultado no dice — léelo antes de citarlo</strong>
 <ul>
-<li><strong>"Soundness empírico" es el término exacto de los autores, y está elegido con precisión:</strong> es soundness <em>medido</em> sobre el benchmark, no demostrado formalmente. En Sudoku, ninguna ejecución devolvió jamás una solución errónea a lo largo de 3 seeds — eso es evidencia fuerte, no garantía matemática.</li>
-<li><strong>En Maze-Hard el sistema no fue sound:</strong> los pocos fallos (1–7 de 1.000) emitieron caminos válidos pero subóptimos en lugar de abstenerse. La soundness resultó ser propiedad del trío arquitectura + dominio + entrenamiento, no de la arquitectura sola.</li>
+<li><strong>"Soundness empírico" es el término exacto de los autores, y está elegido con precisión:</strong> es soundness <em>medido</em> sobre el benchmark, no demostrado formalmente. En Sudoku, 4 respuestas erróneas en 1,27 M de evaluaciones sobre 3 seeds — evidencia fuerte, no garantía matemática.</li>
+<li><strong>En Maze-Hard el sistema no fue sound:</strong> hubo un 0,2% de respuestas erróneas con K = 512 y un 0,9% con K = 1 (Tabla 3). La soundness resultó ser propiedad del trío arquitectura + dominio + entrenamiento, no de la arquitectura sola.</li>
 <li><strong>El dominio es estrecho por diseño:</strong> reglas fijas y conocidas de antemano. En ARC-AGI, donde cada tarea trae sus propias reglas y hay que inferirlas de ejemplos, un port ingenuo se estanca en ~36% y la detección de conflictos se vuelve inservible — los propios autores lo documentan como limitación.</li>
-<li><strong>La lectura correcta para tu escalera de decisión (9.9):</strong> esto no es una alternativa a los LLM. Es la demostración de que ciertos problemas —los que tienen estructura lógica formalizable— nunca fueron problemas de LLM: un modelo de 800K parámetros y 15 minutos de entrenamiento resuelve al 100% lo que los modelos frontera resuelven al 0%. La pregunta de 9.10.4 ("¿podría un experto del dominio escribir el verificador?") sigue siendo el filtro.</li>
+<li><strong>La lectura correcta para tu escalera de decisión (9.9):</strong> esto no es una alternativa a los LLM. Es la demostración de que ciertos problemas —los que tienen estructura lógica formalizable— nunca fueron problemas de LLM: un modelo de 800K parámetros y 13 minutos de entrenamiento resuelve el 99,99% de Sudoku-Extreme, donde los modelos frontera de abril de 2026 resolvían el 0% y los de octubre de 2026 resuelven entre el 44 y el 68%, a 0,19-1,42 USD por puzzle. La pregunta de 9.10.4 ("¿podría un experto del dominio escribir el verificador?") sigue siendo el filtro.</li>
 </ul>
 </div>
 <!-- Glosario -->
