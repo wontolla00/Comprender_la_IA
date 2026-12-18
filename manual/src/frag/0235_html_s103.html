@@ -3,7 +3,7 @@
 <strong>★ Concepto del autor</strong><br/>
     "Entropía acumulada" es terminología propia de este manual para describir la degradación de fiabilidad en cadenas de agentes. El fenómeno está documentado en la literatura técnica bajo distintos nombres. La fórmula multiplicativa del Cap. 10.3 es una <strong>intuición ilustrativa</strong>, no un modelo empírico validado — los errores reales se correlacionan y amplifican de forma no lineal.
   </div>
-<p>Cada agente en un pipeline introduce variabilidad. La variabilidad no se suma: se multiplica. Un error del 3% en el agente 1 que alimenta al agente 2 que alimenta al agente 3 puede producir un error del 15-20% en el output final, incluso si cada agente individual es razonablemente fiable.</p>
+<p>Cada agente en un pipeline introduce variabilidad. La fiabilidad de la cadena no es la media de la de sus agentes: es su producto. Con un 3% de error por agente y errores independientes, tres agentes encadenados dan un error del 8,7% en el output final (1 − 0,97³) y siete, del 19% (1 − 0,97⁷), incluso si cada agente individual es razonablemente fiable.</p>
 <div class="warning">
 <strong>⚠️ Antes de leer esta fórmula: un límite importante</strong>
     El modelo matemático que sigue asume que los errores de cada agente son <strong>eventos independientes</strong>. En la práctica, no lo son. Un agente que toma una decisión equivocada en el paso 2 condiciona y sesga la decisión del paso 3 —el siguiente agente recibe una premisa falsa y construye sobre ella. Los errores se correlacionan y pueden amplificarse de forma no lineal. La fórmula es útil para desarrollar la intuición, no para hacer predicciones de fiabilidad en producción.
