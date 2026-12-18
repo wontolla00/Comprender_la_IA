@@ -42,7 +42,7 @@
 </tbody>
 </table>
 <h3>La respuesta directa a "3 semanas de entrega"</h3>
-<p>El argumento de las 3 semanas es legítimo. Pero tiene un supuesto oculto: que el sistema entregado en 3 semanas funcionará igual de bien en la semana 12. En IA aplicada, eso es frecuentemente falso. Tres patrones de fallo documentados en proyectos de consultora con frameworks:</p>
+<p>El argumento de las 3 semanas es legítimo. Pero tiene un supuesto oculto: que el sistema entregado en 3 semanas funcionará igual de bien en la semana 12. En IA aplicada, eso es frecuentemente falso. Tres patrones de fallo observados en proyectos de consultora con frameworks:</p>
 <ol style="line-height:1.9;">
 <li><strong>Degradación por corpus:</strong> el cliente añade documentos al corpus sin proceso de validación. El framework no alerta. La calidad baja silenciosamente durante semanas. El equipo de consultora ya no está cuando el cliente lo detecta.</li>
 <li><strong>Actualización de dependencia:</strong> LangChain actualiza una versión menor. La API de un componente cambia. El sistema en producción empieza a fallar intermitentemente. Sin logs estructurados, el debugging tarda días.</li>
