@@ -87,3 +87,6 @@ Fuentes: BSPO, Dai et al., ICLR 2025, arXiv:2503.18130 (copias de arXiv e ICLR; 
 
 ## B6 aplicado (wip, 18/12/2026)
 «3-10×» y latencias «1-3 s / 10-30 s» marcados como orientativos, sin medir: 0212 (caso Meridian, se remite a la definición orientativa de 9.2), 0221 (costes y límites), 0225 (agentic RAG). Las cifras del widget de 9.9 quedan para B8.
+
+## B7 aplicado (wip, 18/12/2026)
+0221 (9.8): «Beneficios documentados» → «Beneficios esperables (hipótesis a medir)»; razonamiento visible → «visible o resumido, según el proveedor» (§9.4); alucinaciones «posible… mídela»; RAFT con anotador: «tiende a… la hipótesis es…»; «o3» → ejemplo DeepSeek-R1; agentic RAG «más importante en adopción» → «con más atención en 2025 (sin cifra de adopción medida)». Sin fuentes nuevas: se retiran afirmaciones, no se añaden.
