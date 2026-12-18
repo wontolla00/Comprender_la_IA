@@ -84,3 +84,14 @@ Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tr
 - Pendiente de decidir (no tocado): el primer párrafo de §21.7b abre con «La ingeniería de prompts cubre habitualmente…», que leído en Cap. 21 pierde su punto de apoyo.
 - Sin residuos de `s84d`/`8.4d` en `manual/src`.
 - C2 (apertura de §21.7b): «La ingeniería de prompts cubre habitualmente… Pero no aborda una cuestión crítica para los sistemas en producción: ¿qué artefactos del sistema IA deben ser tratados como secretos operativos?» → «Un sistema en producción maneja artefactos que no deben circular como el resto de la documentación: ¿cuáles deben tratarse como secretos operativos?» (frase conservada: «Esta pregunta no es teórica…»).
+
+## Verificación de fuentes de §10.2 y §10.9 (18/12/2026, PDF de David y búsqueda web)
+- **Kim et al.** (arXiv:2512.08296 v3, 8/04/2026; PDF): 260 configuraciones; amplificación de error 1,0/4,4/7,8/17,2× (híbrido 5,1×); p=0,658; +80,8 % finanzas; PlanCraft −39 % a −70 %; umbral 45 %; SWE-bench y Terminal-Bench con 20 casos. Presupuesto de tokens de razonamiento igualado (≈4.800/prueba); el multiagente gasta 1,6–6,2× más tokens. Sin cambios.
+- **Procedural Graphs** (arXiv:2609.09153 v1, 8/09/2026; PDF): 21 de 24 primero o empatado (19 victorias, 2 empates, 3 derrotas). Puerta de validación acepta si NO empeora (incluye empates). Corregido «mejora»→«no empeora» y «demuestra»→«muestra».
+- **Zhang et al.** (arXiv:2609.35738 v1, 28/09/2026; PDF): la edición se conserva si mejora en un conjunto de DESARROLLO; el reservado (held-out) mide la evaluación final. Corregida la redacción.
+- **AEPD** (V1.2, febrero 2026, 76 págs.; PDF): verificada (pp. 22-27, 62-63, 74, nota 45). Sin cambios.
+- **AISVS C10** (fichero de David): solo llega a 10.4; no existe 10.6.1. Ya sustituido por 9.5.8 (C9). «C5» sin verificar.
+- **Tran y Kiela**: arXiv:2604.02460 (Stanford, 2/04/2026), por resumen web. Verificado el resultado; «solo texto y sin herramientas» marcado no verificada.
+- **Jwalapuram et al.**: arXiv:2606.13003 (11/06/2026; Salesforce AI Research), por resumen del abstract. Verificado «hasta 10× más caros» y que el multiagente diseñado por expertos supera al automático en el dataset sintético. Marcados no verificada: 57,0→96,5 %, «flujo de trabajo determinista», «solo OpenAI y Google». Falta el PDF.
+- **Uber** (23/11/2026; resumen web): verificadas escala (>5.000 skills, >1 M invocaciones), 13 %/6×/31 %/87 %, 46 %/32 %, «papercuts». Marcados no verificada: spec.md, agentes Claude Code/Codex/OpenCode, 100+ herramientas MCP con 50.000–70.000 tokens. Falta la página guardada como PDF.
+- **No revisado**: guía de OpenAI, artículo de Anthropic (23/01/2026) y su sistema de investigación (3–10×, 15×, 80 % varianza) en §10.2.
