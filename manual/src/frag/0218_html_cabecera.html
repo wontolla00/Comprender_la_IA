@@ -91,33 +91,11 @@
 <strong>⚠️ CAI vs RLHF: una distinción que importa para el arquitecto</strong>
   Cuando evalúas un modelo comercializado como «alineado», la pregunta relevante es: <em>¿alineado cómo?</em> Un modelo entrenado principalmente con RLHF optimiza para la satisfacción de preferencias humanas implícitas — con la presión hacia la complacencia que eso implica. Un modelo entrenado con CAI optimiza para la conformidad con principios explícitos — con los sesgos que esos principios pueden introducir. Ambos enfoques producen comportamientos distintos en los casos límite, especialmente cuando la honestidad y la agradabilidad divergen. Probar ese caso límite específicamente en tu dominio de aplicación es un paso de cualificación que los benchmarks estándar no cubren.
 </div>
-<h3>Moderación a nivel de token durante la inferencia</h3>
-<p>El modelo de seguridad que el Cap. 12 describe como Patrón Sándwich (clasificador pre-input → LLM → filtro post-output) es correcto como arquitectura externa. Pero hay una capa de moderación que opera <em>dentro</em> del LLM principal durante la generación autoregresiva, que los equipos de producción raramente documentan porque no está expuesta en las APIs de consumo.</p>
-<p>En los modelos con alineamiento RLHF o CAI desplegados comercialmente, la generación token a token incorpora tres mecanismos de moderación activa:</p>
-<table>
-<thead><tr><th scope="col">Mecanismo</th><th scope="col">Cómo opera</th><th scope="col">Señal de diagnóstico en producción</th></tr></thead>
-<tbody>
-<tr>
-<td><strong>Soft penalties en logits</strong></td>
-<td>Antes de aplicar softmax para seleccionar el siguiente token, se reducen las probabilidades de tokens asociados a categorías restringidas (lenguaje dañino, información sensible, etc.). No elimina esos tokens — los hace estadísticamente muy improbables sin bloquearlos explícitamente.</td>
-<td>El modelo responde al tema pero «rodea» sistemáticamente ciertas formulaciones. Si el mismo prompt en un modelo sin alineamiento produce respuestas directas y en el modelo alineado produce circunloquios, los soft penalties están activos en ese dominio.</td>
-</tr>
-<tr>
-<td><strong>Temperature rescaling dinámico</strong></td>
-<td>En regiones del espacio de generación donde el modelo ha aprendido que ciertos outputs son problemáticos, la temperatura efectiva se reduce dinámicamente, haciendo la distribución más determinista hacia el output «seguro».</td>
-<td>Respuestas en dominios sensibles que suenan más formulaicas y menos variadas que en dominios neutros, incluso con la misma temperatura configurada en la API.</td>
-</tr>
-<tr>
-<td><strong>Repetition penalty sobre patrones restringidos</strong></td>
-<td>Penaliza la generación de secuencias de tokens que el entrenamiento ha marcado como no deseadas, independientemente del contexto local de la frase.</td>
-<td>El modelo trunca ciertas frases en un punto aparentemente arbitrario, o produce variaciones que evitan sistemáticamente ciertas combinaciones de palabras incluso cuando son semánticamente inofensivas en el contexto dado.</td>
-</tr>
-</tbody>
-</table>
+<h3>Respuestas más uniformes en dominios sensibles: qué se sabe y qué no</h3>
+<p>El Patrón Sándwich del Cap. 12 (clasificador de entrada → LLM → filtro de salida) es una arquitectura externa. Dentro del modelo, lo que los equipos de producción suelen observar es que, en dominios sensibles, las respuestas son más formulaicas y menos variadas que en dominios neutros, incluso con la misma temperatura en la API. Hay una explicación publicada que no requiere mecanismos ocultos: el RLHF reduce la diversidad de las salidas respecto al SFT (Kirk et al., arXiv:2310.06452, v3 de 19/02/2024). Los proveedores no documentan si aplican, además, intervenciones en tiempo de inferencia dentro del modelo; trátalo como caja negra.</p>
 <div class="callout">
-<strong>📐 Por qué importa para el arquitecto de producción</strong>
-<p>Estos mecanismos operan <strong>antes</strong> del filtro de output del Patrón Sándwich. Esto significa dos cosas prácticas: (1) si un modelo produce outputs truncados o inesperadamente formulaicos en un dominio concreto, el problema puede estar en los soft penalties internos, no en tu sistema prompt ni en tu filtro de output — y no es configurable externamente; (2) la temperatura que configuras en la API no es la temperatura efectiva de generación en todos los contextos — en dominios sensibles, el temperature rescaling interno puede reducirla significativamente. Esto afecta a la reproducibilidad de tus evaluaciones en esos dominios.</p>
-<p>Para diagnóstico: compara el comportamiento del mismo modelo en el mismo dominio con y sin system prompt de seguridad. Si la diferencia es mayor de lo esperado, los mecanismos de moderación interna están probablemente activos en ese dominio con ese tipo de prompt.</p>
+<strong>📐 Implicación práctica</strong>
+<p>No asumas que la temperatura que configuras produce la misma variedad en todos los dominios. Si tu evaluación en un dominio sensible depende de la variabilidad (p. ej. self-consistency, <a href="#s86">§8.6</a>), mídela en ese dominio con tu modelo y tu configuración, con y sin system prompt de seguridad, y registra la diferencia sin atribuirla a un mecanismo concreto.</p>
 </div>
 <h3>Qué son realmente los "thinking tokens"</h3>
 <p>El término "<span class="gt">thinking tokens<span class="tt">Tokens generados internamente por los modelos de razonamiento antes de la respuesta visible. No son pensamientos separados: son tokens autoregresivos donde el modelo explora y corrige antes de comprometerse con el output.</span></span>" puede dar la impresión de que el modelo tiene pensamientos separados de sus respuestas. La realidad es más precisa: son tokens generados en una fase de autoregresión previa a la respuesta visible, donde el modelo explora, corrige y sintetiza. En los modelos con razonamiento opaco (o1, o3), estos tokens no son visibles para el usuario. En los modelos con razonamiento visible (DeepSeek-R1, Gemini Thinking, Claude con extended thinking), aparecen en la respuesta antes del output final.</p>
