@@ -38,7 +38,7 @@
 </tr>
 <tr>
 <td><strong>Establecer límites de budget de razonamiento (thinking budget)</strong></td>
-<td>Claude con extended thinking y algunos modelos de razonamiento permiten configurar un límite de tokens de pensamiento. En producción, establecer un límite explícito evita el overthinking y controla la latencia y el coste.</td>
+<td>Algunos modelos de razonamiento permiten acotar el pensamiento. En la API de Anthropic el límite manual de tokens (<code>budget_tokens</code>) está en desuso: los modelos 4.7 y posteriores lo rechazan, y se usa pensamiento adaptativo con un nivel de esfuerzo (documentación consultada el 18/12/2026). En producción, fija un límite o nivel explícito: evita el overthinking y controla latencia y coste.</td>
 </tr>
 <tr>
 <td><strong>Auditar el ratio de acuerdo entre razonamiento y output</strong></td>
