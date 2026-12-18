@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v240</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v241</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v240 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v241 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20666,7 +20666,7 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <p><strong>Self-ask</strong> (Press et al., 2022, arXiv:2210.03350): el modelo se plantea y responde subpreguntas antes de contestar la pregunta inicial. Pensada para preguntas compuestas (multi-hop); la estructura permite conectar un buscador que responda las subpreguntas.</p>
 <p><strong>Reflexion</strong> (Shinn et al., 2023, arXiv:2303.11366): tras un intento, el agente convierte la señal de retroalimentación (numérica o en texto, externa o simulada) en una reflexión verbal y la guarda en memoria para el siguiente intento, sin actualizar los pesos del modelo.</p>
 <p><strong>Generated Knowledge Prompting</strong> (Liu et al., 2022, arXiv:2110.08387): el modelo genera primero enunciados de conocimiento relacionados con la pregunta y se usan como contexto adicional al responder. El artículo lo evalúa en razonamiento de sentido común (NumerSense, CommonsenseQA 2.0, QASC), no en dominios especializados.</p>
-<p>Estas técnicas pueden combinarse con DSPy: DSPy proporciona módulos (<code>dspy.ReAct</code>, <code>dspy.ProgramOfThought</code>) para implementarlas sin escribir el prompt a mano.</p>
+<p>Estas técnicas pueden combinarse con DSPy: <code>dspy.ReAct</code> implementa el bucle de razonamiento y herramientas sin escribir el prompt a mano (DSPy 3.5, dic. 2026). <code>dspy.ProgramOfThought</code>, que versiones anteriores incluían, se eliminó en la 3.5; para programas que ejecutan código, la documentación actual propone <code>dspy.RLM</code> (Zhang, Kraska y Khattab, 2025), que no es un equivalente exacto.</p>
 <h2 id="s86">8.6 Automatización de pruebas de prompt en CI/CD<span class="version-badge">2025-11</span></h2>
 <p>Los prompts son código. Un cambio de prompt sin pruebas automáticas es un cambio sin revisión. Integra la evaluación de prompts en tu pipeline de CI/CD:</p>
 <pre># evaluate_prompt.py — script de evaluación para CI/CD

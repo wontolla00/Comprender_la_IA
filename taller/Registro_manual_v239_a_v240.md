@@ -15,5 +15,5 @@ No se encontró ninguna fuente que respalde que los modelos de razonamiento sean
 ## Pendiente para Cap. 15
 §15.4b dice que Anthropic y OpenAI cobran la escritura por encima del precio de entrada; la guía de OpenAI indica caching automático sin cargo adicional por escritura. Revisar y fechar la tabla.
 
-## Pendiente de B8
+## 
 Última frase de «Otras arquitecturas» (§8.5) sobre `dspy.ReAct` / `dspy.ProgramOfThought` (a petición de David).

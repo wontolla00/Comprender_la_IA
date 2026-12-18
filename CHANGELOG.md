@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v241 (18/12/2026) — Cap. 8, §8.5: ProgramOfThought eliminado en DSPy 3.5 (B8)
+
+- `dspy.ReAct` se mantiene (DSPy 3.5, dic. 2026). `dspy.ProgramOfThought` se retira de la frase: obsoleto en 3.4 y eliminado en 3.5 según la página oficial de `dspy.RLM`, que se cita como alternativa para programas que ejecutan código (Zhang, Kraska y Khattab, 2025), sin equivalencia exacta.
+
 ## v240 (17/12/2026) — Cap. 8, §8.8: caching fechado y advertencia de compresión (B8)
 
 - Caching: el descuento «50-90 %» pasa a «50-90 % o más según proveedor y modelo, dic. 2026», se añade que escribir en caché puede costar más que la entrada normal (Anthropic 1,25× o 2×) y se enlaza §15.4b.
