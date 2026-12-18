@@ -494,32 +494,9 @@
       ↳ <strong>Por qué RAG funciona:</strong> RAG no "enseña" cosas nuevas al modelo — no modifica sus pesos. Lo que hace es meter información actualizada y específica directamente en el prompt, para que la atención trabaje sobre ella en tiempo real en lugar de depender solo del conocimiento estático de los pesos. Si quieres cambiar lo que el modelo "sabe" de forma permanente, necesitas fine-tuning o reentrenamiento, no RAG.
     </div>
 </div>
-<div class="qa-box" style="margin-top:0;">
-<div class="qa-label">💬 El negocio pregunta</div>
-<div class="qa-q">En las reuniones de proyecto, arquitectura dice que "falta contexto", producto dice que "falta contexto" y negocio dice que "falta contexto" — y cada uno propone una solución distinta. ¿Es la misma palabra?</div>
-<div class="qa-a">
-<p>No. "Contexto" se usa hoy para tres cosas que operan en capas distintas, resueltas por perfiles distintos, con herramientas distintas. Confundirlas es la causa más frecuente de que un proyecto de IA empresarial se estanque discutiendo la palabra equivocada:</p>
-<table>
-<thead><tr><th scope="col">Altitud</th><th scope="col">Qué pregunta</th><th scope="col">Quién la posee</th><th scope="col">Se resuelve con</th></tr></thead>
-<tbody>
-<tr><td><strong>Intent</strong> (negocio)</td><td>¿Para qué existe esto? ¿Hacia dónde apunta la decisión?</td><td>Producto, negocio, dirección</td><td>Objetivos explícitos, políticas, criterios de priorización</td></tr>
-<tr><td><strong>Meaning</strong> (arquitectura de la información)</td><td>¿Qué significa "cliente", "riesgo", "calidad" en esta organización?</td><td>Arquitectos de datos, gobierno del dato</td><td>Glosarios, ontologías, modelos conceptuales, grafos de entidades</td></tr>
-<tr><td><strong>Window</strong> (ingeniería)</td><td>¿Qué tokens caben realmente en la llamada al modelo, y en qué orden?</td><td>Ingenieros de IA/ML</td><td>Chunking, recuperación, re-ranking, compresión de contexto (ver 5.2 más abajo)</td></tr>
-</tbody>
-</table>
-<p>Las tres son necesarias y ninguna sustituye a las otras. Un glosario de negocio impecable (meaning) no ayuda si el prompt satura la ventana con ruido (window). Una ventana de contexto perfectamente diseñada no sirve de nada si nadie ha decidido qué se supone que el sistema debe priorizar cuando dos objetivos entran en conflicto (intent). Y un "intent" bien redactado en un documento no es meaning: sigue necesitando definiciones sólidas debajo para no quedarse en aspiración vacía.</p>
-</div>
-<div class="qa-coda">
-      ↳ <strong>Señal de alarma:</strong> si en una reunión alguien dice "necesitamos añadir contexto a la IA" y nadie pregunta "¿a qué altitud te refieres?", es probable que el proyecto termine resolviendo la altitud equivocada — casi siempre la más fácil de medir (window), no la que realmente estaba bloqueando el resultado (intent).
-    </div>
-</div>
-<div class="callout" style="border-left:5px solid #f59e0b;background:#fffbeb;">
-<strong>⚠️ El error simétrico: "intent-first" como nueva ortodoxia</strong>
-    Una corriente de pensamiento reciente (sin una fuente única que citar aquí) reacciona contra el exceso de "ontología" y "contexto" como palabras de moda proponiendo lo contrario: que lo único que de verdad necesita un agente es <em>intent</em> — bien escrito, dirigido, "hacia dónde apunta la decisión" — y que context/semántica son pasivos, secundarios. El diagnóstico de origen es correcto (intent mal formulado es la causa más común de fracaso en transformación); la conclusión no se sigue. Es el mismo error que el recuadro anterior nombra, con el signo cambiado: declarar ganadora una altitud en vez de diagnosticar cuál falta. Un intent impecable sin meaning (glosario, ontología, definiciones acordadas) es aspiración vacía — el propio argumento intent-first lo admite de pasada y luego lo olvida. Y un intent perfecto que no quepa o se pierda en la window sigue sin llegar al modelo. Las tres altitudes son co-necesarias; no hay "-first" que valga. Lo que sí es aprovechable de esa corriente: su definición operativa de un buen intent —lenguaje natural, markdown, enlaces, legible por humano y máquina— coincide, punto por punto, con la definición de <a href="#s612">DocLang (§6.12)</a> de este manual, con la ventaja de que aquí ya está resuelta la gobernanza documental asociada (§6.12.4) que esa corriente todavía no aborda.
-  </div>
 <div class="callout">
 <strong>💡 Por qué esto importa para la arquitectura</strong>
-    La ventana de contexto (context window) es el límite de cuántos tokens puede "ver" el modelo simultáneamente. Lo que queda fuera de esa ventana no existe para el modelo: ni recuerdos, ni instrucciones anteriores, ni documentos que recuperaste hace tres turnos. Diseñar para este límite —qué pones dentro, qué dejas fuera y en qué orden— es una decisión de arquitectura crítica que muchos equipos descuidan. Esta es la altitud <strong>window</strong> de la caja anterior — la única de las tres que se resuelve puramente con ingeniería.
+    La ventana de contexto (context window) es el límite de cuántos tokens puede "ver" el modelo simultáneamente. Lo que queda fuera de esa ventana no existe para el modelo: ni recuerdos, ni instrucciones anteriores, ni documentos que recuperaste hace tres turnos. Diseñar para este límite —qué pones dentro, qué dejas fuera y en qué orden— es una decisión de arquitectura crítica que muchos equipos descuidan. Esta es la altitud <strong>window</strong>, una de las tres de «contexto» que distingue <a href="#s612">§6.12</a> — la única de las tres que se resuelve puramente con ingeniería.
   </div>
 <hr class="sep"/>
 <details class="sec-plegada" style="border:1px solid var(--border,#e2e8f0);border-radius:10px;margin:28px 0;padding:0 18px 12px;background:#fffdf5;">

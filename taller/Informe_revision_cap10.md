@@ -70,3 +70,9 @@ Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tr
 
 ### C4 APLICADO (18/12/2026): #112 en §9.7 (`0219`)
 - Párrafo nuevo tras la «Regla de presupuesto»: Panigrahy et al., arXiv:2605.22883 v3 (24/11/2026): 11.621 objetivos, 8 modelos, 3 plataformas; cada fallo ≈ energía de un intento completo; 6 de 14 clasificaciones cambian al ordenar por EpSG. Fuente leída por resumen de WebFetch (ficha arXiv), no texto completo. No usado: rango OOI 0,04×–51,21×.
+
+### C5 APLICADO (18/12/2026): recuadros de «contexto» de §5.2 → inicio de §6.12 (opción A)
+- Movidos de `0103` (§5.2) a `0175` (§6.12, antes de 6.12.1): «El negocio pregunta» (tres altitudes intent/meaning/window) y «El error simétrico: intent-first». 492 palabras. En §5.2 queda «Por qué esto importa para la arquitectura».
+- Ajustes: «(ver 5.2 más abajo)» → «(ver §5.2)»; «de la caja anterior» → «una de las tres de «contexto» que distingue §6.12»; en intent-first, «DocLang (§6.12) de este manual» → «DocLang de esta sección».
+- Incidente de proceso: un primer intento falló en una aserción (la frase llevaba `<strong>`), pero el commit del informe se hizo igualmente sin los cambios; lo deshice (reset local, sin push) y rehice el movimiento.
+- A vigilar en v246: `menciones_movidas`, `test_volatil` (EDITADOS), remisiones.
