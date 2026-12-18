@@ -3,7 +3,7 @@
 <p>El patrón de agentic RAG es especialmente útil para <strong>preguntas multi-hop</strong>: preguntas cuya respuesta requiere combinar información de múltiples fragmentos que no están directamente relacionados entre sí en el índice vectorial. En un RAG estándar de un solo paso, estas preguntas producen resultados deficientes porque el retrieval no puede recuperar todos los fragmentos necesarios en una sola consulta.</p>
 <div class="warning">
 <strong>⚠️ El coste en latencia del agentic RAG</strong>
-    Cada iteración de retrieval añade latencia. Un pipeline RAG estándar puede responder en 1-3 segundos. Un pipeline de agentic RAG con 3-4 iteraciones puede requerir 10-30 segundos. Para interfaces de usuario interactivas, esta latencia es a menudo inaceptable. El agentic RAG es más adecuado para procesos de análisis en batch o flujos de trabajo donde el usuario espera una respuesta elaborada, no una respuesta inmediata.
+    Cada iteración de retrieval añade latencia. Un pipeline RAG estándar puede responder en 1-3 segundos. Un pipeline de agentic RAG con 3-4 iteraciones puede requerir 10-30 segundos (órdenes de magnitud orientativos, no medidos: dependen del modelo, del corpus y del número de iteraciones; mídelos en tu pipeline). Para interfaces de usuario interactivas, esta latencia es a menudo inaceptable. El agentic RAG es más adecuado para procesos de análisis en batch o flujos de trabajo donde el usuario espera una respuesta elaborada, no una respuesta inmediata.
   </div>
 <h3>Combinación 4: el patrón "think-retrieve-think" (emergente)</h3>
 <p>El patrón más reciente y experimental de los cuatro. La secuencia es:</p>

@@ -84,3 +84,6 @@ Fuentes: BSPO, Dai et al., ICLR 2025, arXiv:2503.18130 (copias de arXiv e ICLR; 
 
 ## B5 aplicado (wip, 18/12/2026)
 0218: «SFT sin trazas» (retirado el mecanismo «pierde los pesos que activan su lógica analítica profunda» y la frase absoluta; ahora riesgo a medir), «500-1.000 ejemplos» y «4-6 ejemplos / >85 %» marcados como heurística del autor (como §8.4c). Sin estudio encontrado que cuantifique la degradación por SFT sin trazas.
+
+## B6 aplicado (wip, 18/12/2026)
+«3-10×» y latencias «1-3 s / 10-30 s» marcados como orientativos, sin medir: 0212 (caso Meridian, se remite a la definición orientativa de 9.2), 0221 (costes y límites), 0225 (agentic RAG). Las cifras del widget de 9.9 quedan para B8.
