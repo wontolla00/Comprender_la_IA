@@ -51,16 +51,17 @@
     Las tres formas de 9.10.3 —traductor, verificador, sustrato— comparten un supuesto que hasta ahora no habíamos hecho explícito: el componente simbólico está <em>fuera</em> del modelo neuronal (antes, después o alrededor). En mayo de 2026, un equipo de Axiom, Amherst y Barnard publicó una arquitectura que rompe ese supuesto: el <strong>Lattice Deduction Transformer</strong> (LDT, arXiv:2605.08605), donde la estructura simbólica es el <em>formato del estado interno</em> del modelo. No es una técnica a implementar hoy; se documenta porque redefine dónde puede estar la frontera neural/simbólica — y porque cierra por construcción el problema de auditabilidad que 9.6b dejó abierto.
   </div>
 <p>La idea central: un transformer recurrente diminuto —800.000 parámetros, cuatro capas— cuyo estado latente se proyecta, entre cada pasada, sobre un <strong>retículo de interpretación abstracta</strong>: para cada posición del problema, el conjunto de valores candidatos aún vivos. Si vienes del mundo de los datos, piénsalo como una tabla de constraints que solo puede estrecharse: cada forward pass elimina candidatos, nunca los inventa. Eso convierte cada pasada en un paso de <strong>deducción sound</strong> — puede no deducir todo lo deducible (incompletitud), pero lo que deduce nunca es falso. El marco teórico es la interpretación abstracta (Cousot &amp; Cousot, 1977), la misma teoría que sostiene los analizadores estáticos de código que quizá ya usas en CI/CD. Cuando la deducción se atasca, una búsqueda con ramificación estocástica y una cabeza de detección de conflictos completan el trabajo; y si ninguna rama llega a una solución verificada, el sistema <strong>se abstiene</strong> en lugar de responder.</p>
-<p>Los resultados que justifican prestarle atención:</p>
+<p>Los resultados que justifican prestarle atención (cifras de la v2 del artículo, noviembre de 2026):</p>
 <table>
-<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">Sudoku-Extreme<br/>(soundness / acierto %)</th><th scope="col">Coste de entrenamiento</th></tr></thead>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">Sudoku-Extreme<br/>acierto % (erróneas %)</th><th scope="col">Coste de entrenamiento</th></tr></thead>
 <tbody>
-<tr><td>Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro (zero-shot)</td><td>hasta ~1,6 billones</td><td>0.0 / 0.0</td><td>—</td></tr>
-<tr><td>TRM (recurrente pequeño, referencia previa)</td><td>5M</td><td>87.4 / 87.4</td><td>36 h (4× L40S)</td></tr>
-<tr><td><strong>LDT</strong></td><td><strong>800K</strong></td><td><strong>100 / 100</strong></td><td><strong>15 min (1× B200)</strong></td></tr>
+<tr><td>Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro, abril de 2026 (zero-shot, 200 puzzles)</td><td>no publicados</td><td>0,0</td><td>—</td></tr>
+<tr><td>Claude Opus 5.5, GPT-6 Astra, GPT-6.1 Sol, octubre de 2026 (50 puzzles, razonamiento alto)</td><td>no publicados</td><td>54 / 68 / 44</td><td>inferencia: 0,19-1,42 USD por puzzle</td></tr>
+<tr><td>TRM (recurrente pequeño, checkpoint publicado)</td><td>5M</td><td>79,5 (20,5)</td><td>4,7 h de B200, estimadas</td></tr>
+<tr><td><strong>LDT</strong></td><td><strong>800K</strong></td><td><strong>99,988 (0,0003)</strong></td><td><strong>13 min (1× B200)</strong></td></tr>
 </tbody>
 </table>
-<p>En la variante hexagonal Snowflake Sudoku, 100/100 con 4 minutos de entrenamiento; en Maze-Hard (laberintos 30×30), 99,9% con un modelo de 1,8M de parámetros. Los tres LLM frontera puntúan 0% en los tres benchmarks. Tres lecturas conectan este resultado con el resto del manual:</p>
+<p>Con 10.000 rondas de búsqueda, LDT llega al 99,999%. En la variante hexagonal Snowflake Sudoku, 100,00% con 0,00% erróneas tras entrenar con 1.000 puzzles en menos de una hora; en Maze-Hard (laberintos 30×30), 99,8% con un modelo de 1,8M de parámetros (K = 512; 99,0% con K = 1). Los LLM de abril de 2026 puntuaron 0% en los tres benchmarks; los de octubre de 2026 resuelven entre el 44 y el 68% de Sudoku-Extreme, el 96-100% de Snowflake y el 12-26% de Maze-Hard (apéndice J, muestras de 50 puzzles). Tres lecturas conectan este resultado con el resto del manual:</p>
 <table>
 <thead><tr><th scope="col">Lectura</th><th scope="col">Qué añade</th><th scope="col">Conecta con</th></tr></thead>
 <tbody>
@@ -84,10 +85,10 @@
 <div class="warning">
 <strong>⚠️ Lo que este resultado no dice — léelo antes de citarlo</strong>
 <ul>
-<li><strong>"Soundness empírico" es el término exacto de los autores, y está elegido con precisión:</strong> es soundness <em>medido</em> sobre el benchmark, no demostrado formalmente. En Sudoku, ninguna ejecución devolvió jamás una solución errónea a lo largo de 3 seeds — eso es evidencia fuerte, no garantía matemática.</li>
-<li><strong>En Maze-Hard el sistema no fue sound:</strong> los pocos fallos (1–7 de 1.000) emitieron caminos válidos pero subóptimos en lugar de abstenerse. La soundness resultó ser propiedad del trío arquitectura + dominio + entrenamiento, no de la arquitectura sola.</li>
+<li><strong>"Soundness empírico" es el término exacto de los autores, y está elegido con precisión:</strong> es soundness <em>medido</em> sobre el benchmark, no demostrado formalmente. En Sudoku, 4 respuestas erróneas en 1,27 M de evaluaciones sobre 3 seeds — evidencia fuerte, no garantía matemática.</li>
+<li><strong>En Maze-Hard el sistema no fue sound:</strong> hubo un 0,2% de respuestas erróneas con K = 512 y un 0,9% con K = 1 (Tabla 3). La soundness resultó ser propiedad del trío arquitectura + dominio + entrenamiento, no de la arquitectura sola.</li>
 <li><strong>El dominio es estrecho por diseño:</strong> reglas fijas y conocidas de antemano. En ARC-AGI, donde cada tarea trae sus propias reglas y hay que inferirlas de ejemplos, un port ingenuo se estanca en ~36% y la detección de conflictos se vuelve inservible — los propios autores lo documentan como limitación.</li>
-<li><strong>La lectura correcta para tu escalera de decisión (9.9):</strong> esto no es una alternativa a los LLM. Es la demostración de que ciertos problemas —los que tienen estructura lógica formalizable— nunca fueron problemas de LLM: un modelo de 800K parámetros y 15 minutos de entrenamiento resuelve al 100% lo que los modelos frontera resuelven al 0%. La pregunta de 9.10.4 ("¿podría un experto del dominio escribir el verificador?") sigue siendo el filtro.</li>
+<li><strong>La lectura correcta para tu escalera de decisión (9.9):</strong> esto no es una alternativa a los LLM. Es la demostración de que ciertos problemas —los que tienen estructura lógica formalizable— nunca fueron problemas de LLM: un modelo de 800K parámetros y 13 minutos de entrenamiento resuelve el 99,99% de Sudoku-Extreme, donde los modelos frontera de abril de 2026 resolvían el 0% y los de octubre de 2026 resuelven entre el 44 y el 68%, a 0,19-1,42 USD por puzzle. La pregunta de 9.10.4 ("¿podría un experto del dominio escribir el verificador?") sigue siendo el filtro.</li>
 </ul>
 </div>
 <!-- Glosario -->
