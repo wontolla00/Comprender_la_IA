@@ -13,7 +13,7 @@
 <div class="pipe-step"><span class="pi">✅</span><div class="pl">Output</div></div>
 </div>
 <h3>Tool use: capacidad del modelo vs. arquitectura del sistema</h3>
-<p>Una distinción que el 80% de los proyectos no hace desde el principio y que genera deuda técnica: <strong>tool use como capacidad del modelo</strong> (function calling nativo de la API) y <strong>tool use como arquitectura del sistema</strong> (cómo el sistema gestiona el routing, la validación y los fallos) son dos problemas distintos con soluciones distintas.</p>
+<p>Una distinción que muchos proyectos no hacen desde el principio y que genera deuda técnica: <strong>tool use como capacidad del modelo</strong> (function calling nativo de la API) y <strong>tool use como arquitectura del sistema</strong> (cómo el sistema gestiona el routing, la validación y los fallos) son dos problemas distintos con soluciones distintas.</p>
 <table>
 <thead><tr><th scope="col">Dimensión</th><th scope="col">Tool use como capacidad del modelo</th><th scope="col">Tool use como arquitectura del sistema</th></tr></thead>
 <tbody>
@@ -24,7 +24,7 @@
 </table>
 <div class="callout">
 <strong>💡 Routing de herramientas: el LLM elige, el código valida</strong>
-    En un sistema con 3-5 herramientas, el LLM generalmente elige correctamente. Con 10+ herramientas, el routing se degrada. Para sistemas grandes: (1) agrupar herramientas en categorías y usar un router de primer nivel; (2) incluir en la descripción de cada herramienta cuándo NO usarla; (3) añadir few-shot examples de routing correcto en el system prompt. Ejemplo de descripción robusta: <code>"buscar_producto(id): devuelve ficha del producto por ID exacto. Usar SOLO cuando el usuario proporcione un ID concreto. Para búsquedas por nombre, usar buscar_por_nombre()."</code>
+    Como regla de práctica del autor, sin medición: con 3-5 herramientas el LLM suele elegir bien, y a partir de unas diez el routing tiende a degradarse; el umbral depende del modelo y de lo distintas que sean las descripciones. Para sistemas grandes: (1) agrupar herramientas en categorías y usar un router de primer nivel; (2) incluir en la descripción de cada herramienta cuándo NO usarla; (3) añadir few-shot examples de routing correcto en el system prompt. Ejemplo de descripción robusta: <code>"buscar_producto(id): devuelve ficha del producto por ID exacto. Usar SOLO cuando el usuario proporcione un ID concreto. Para búsquedas por nombre, usar buscar_por_nombre()."</code>
 </div>
 <div class="warning">
 <strong>⚠️ Seguridad en herramientas: el checklist mínimo no negociable</strong>
