@@ -19,3 +19,12 @@ Observación: esta versión de DSPy tiene un motor de LM distinto al que asumí;
 
 ## Intento 2 (18/12/2026 11:13, resultado negativo)
 Con `api_key="ollama"` el error pasó a `404 page not found (ollama, HTTP 404)` en `lm15/providers/openai_chat.py`. Hipótesis (no verificada): el motor pide la ruta de chat sobre la base `http://localhost:11434` sin `/v1`; Ollama expone su API compatible con OpenAI en `/v1/chat/completions`. Cambio: base por defecto `http://localhost:11434/v1`. Pendiente de reintento.
+
+## Intento 3 (18/12/2026 11:15) — medición lograda
+Con base `http://localhost:11434/v1`: ejecución completa en 99,8 s. Datos: `taller/datos_evaluacion/medicion_coste_ejercicio_8_9.json`.
+- Modelo local qwen2.5:14b, DSPy 3.5.0; dataset sintético de 20 hechos (15/5), contextos de una frase.
+- 14 llamadas (5 baseline + 4 compile + 5 eval optimizado); tokens modelo local 14.377 entrada / 463 salida; recuento aproximado o200k 12.292 / 415.
+- Exactitud (coincidencia exacta): baseline 0 %, optimizado 60 % (5 ejemplos de test; no es una conclusión sobre DSPy, la métrica exacta es muy dura y n=5).
+- Coste estimado con gpt-4o-mini a 0,15 / 0,60 USD por millón (entrada/salida; tarifa vista en agregadores con fecha 09/12/2026; la página oficial no mostró el precio en el extracto): ≈ 0,0021 USD.
+Límites: contextos cortos y respuestas cortas; con un golden dataset real (contextos RAG de cientos de tokens) la entrada sería mayor; solo el ejercicio 1 llama a un LLM; recuento de tokens aproximado.
+Incidencias: intento 1 `api_key` vacío; intento 2 404 por falta de `/v1` (ver arriba).

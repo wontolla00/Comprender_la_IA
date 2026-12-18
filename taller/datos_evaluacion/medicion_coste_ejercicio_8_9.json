@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-12-18T11:15:51",
+  "modelo_local": "qwen2.5:14b",
+  "dspy": "3.5.0",
+  "dataset": "20 hechos sintéticos (15 train / 5 test), respuestas cortas, métrica exacta",
+  "llamadas_totales": 14,
+  "tokens_modelo_local": {
+    "entrada": 14377,
+    "salida": 463
+  },
+  "tokens_o200k_aprox": {
+    "entrada": 12292,
+    "salida": 415
+  },
+  "exactitud_baseline_pct": 0.0,
+  "exactitud_optimizado_pct": 60.0,
+  "segundos": {
+    "baseline": 42.9,
+    "compile": 26.2,
+    "eval_opt": 30.7,
+    "total": 99.8
+  }
+}
