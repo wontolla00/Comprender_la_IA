@@ -37,3 +37,18 @@ No se ha editado nada. Los widgets JS no se ejecutaron. WebFetch devuelve resúm
 
 ## No verificado en esta pasada
 AlphaGeometry «componente neuronal solo: 0»; Sharma et al. (cita de sycophancy); Deliberative Alignment (año y alcance); BSPO; cifras de los ejercicios no ejecutados (checkpoint, ASR 14 %→71 % es un ejemplo inventado, ver A1).
+
+## Verificación de A5/B12 con el PDF v2 de arXiv:2605.08605 (aportado por David, 18/12/2026; 37 págs., NeurIPS 2026)
+Leído con pdftotext: tablas 1-3, apéndice J, limitaciones. Autores y afiliaciones: Davis (Amherst College), Haller y Alfarano (Axiom), Santolucito (Barnard College, Columbia). La afirmación del manual «Axiom, Amherst y Barnard» es correcta.
+| Afirmación del manual (§9.10.5) | Lo que dice el PDF v2 |
+|---|---|
+| LDT 800K: «100 / 100», entrenamiento «15 min (1× B200)» | Tabla 1: 4K pasos de entrenamiento = 99,988 % de acierto, 0,0003 % erróneas, 13 min en B200 (12,7 min en el apéndice). Con 10.000 rondas de búsqueda, 99,999 %. El 100 % exacto es de un portfolio de 15 modelos (12M parámetros en total, 3,2 h, acuerdo de 3). |
+| «Ninguna ejecución devolvió jamás una solución errónea a lo largo de 3 seeds» | El propio texto del artículo: 4 respuestas erróneas en 1,27 M evaluaciones sobre 3 seeds; el resto de no resueltos son abstenciones por timeout. Soundness empírica, no total. |
+| TRM «5M, 87,4 / 87,4, 36 h (4× L40S)» | El artículo evalúa el checkpoint publicado de TRM: 79,5 % de acierto (20,5 % erróneas), 4,7 h de B200 estimadas. El 87,4 % no aparece en el PDF; viene probablemente del artículo de TRM. |
+| «Los tres LLM frontera (Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro) puntúan 0 % en los tres benchmarks» | Cierto solo para abril de 2026 (200 puzzles por benchmark). La v2 añade octubre de 2026 (primeros 50 puzzles, razonamiento «high», ≤100.000 tokens de salida): Claude Opus 5.5 54 % / GPT-6 Astra 68 % / GPT-6.1 Sol 44 % en Sudoku-Extreme; Maze-Hard 26 % / 26 % / 12 %; Snowflake difícil 100 % / 100 % / 96 %. Coste medio por puzzle en Sudoku-Extreme: 1,02 / 1,42 / 0,19 USD. |
+| «un modelo de 800K… resuelve al 100 % lo que los modelos frontera resuelven al 0 %» | Ya no se sostiene con los modelos de octubre de 2026. Sigue en pie la comparación de coste (13 min de B200 frente a miles de tokens de razonamiento por puzzle) y la ventaja de LDT en acierto. |
+| «hasta ~1,6 billones» de parámetros | No aparece en el PDF. Sin fuente. |
+| Maze-Hard «99,9 % con 1,8M» | Tabla 3: 99,8 % (K = 512) y 99,0 % (K = 1), 9,1 h de B200 de entrenamiento. |
+| Snowflake «100/100 con 4 minutos» | Tabla 2: 100,00 / 0,00 en distribución (1K y 2K); el tiempo de 4 min no se comprobó en esta pasada. |
+| ARC-AGI «~36 %» | Correcto (limitaciones: port ingenuo ≈ 36 %, el conflict head se vuelve poco fiable). |
+Consecuencia: reescribir la tabla y las dos frases rotundas de 9.10.5, fechar la comparación («abril de 2026») y añadir los datos de octubre. Es una sección ★ (Propuesta del autor): requiere tu aprobación.
