@@ -35,3 +35,6 @@ Fragmentos 0261–0274 (mapa de complejidad, §11.1–11.5b, tabla de vulnerabil
 - Widgets (0265 selector de niveles, 0269 matriz): contenido en `37-crit-lv.js` y `38-critw72.js`, sin revisar.
 - Air Canada, DSA/AI Act (importes), NudeNet/Falconsai, Declared Age Range API, remisiones §14.5 y Cap. 16.
 - Búsquedas por resumen web; ningún PDF leído para este capítulo.
+
+## Aplicado (18/12/2026, commit wip 9f07755)
+A1–A10 aplicados en 0264, 0266, 0273, 0274. Pendientes de decisión del autor: A7 (scoring N2 vs crédito N3; moderación como ejemplo de Anexo III) y A11–A14, más C1–C3. Cifras de NHTSA, Robodebt y Arcom marcadas «no verificadas en el original» (solo vistas en prensa/resúmenes); SREN sin leer el texto legal.
