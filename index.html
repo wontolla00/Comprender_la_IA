@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v241</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v242</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v241 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v242 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20411,6 +20411,7 @@ const response = await openai.chat.completions.create({
 <tr><td><strong>Estabilidad</strong></td><td>El mismo prompt con temperatura baja produce respuestas consistentes</td><td>Ejecutar N veces (N≥20) la misma consulta a temperatura 0.2–0.3 y medir varianza de la respuesta</td></tr>
 </tbody>
 </table>
+<p>Las cifras de la tabla (coseno 0,85; 5–10 paráfrasis; N≥20; temperatura 0,2–0,3) son puntos de partida orientativos del autor, no estándares: calíbralas con tu golden dataset (<a href="#s84c">§8.4c</a>).</p>
 <p>En una medición propia con un agente que decide por umbral (<a href="#s43">§4.3</a>), reformular la misma pregunta movió el valor unas 17 veces más (en rango medio) que repetirla en otra sesión. Con un solo modelo y envíos sintéticos, pero basta para no tratar la robustez frente a la redacción como un detalle de estilo.</p>
 <h2 id="s84b" data-nivel="profundidad">8.4b Zero-shot prompting: alcance y límites reales</h2>
 <p>El zero-shot prompting es la forma más básica de instrucción: se pide al modelo que realice una tarea sin proporcionar ningún ejemplo previo. El modelo actúa exclusivamente sobre su conocimiento preentrenado.</p>
@@ -20653,7 +20654,7 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <table>
 <thead><tr><th scope="col">Situación</th><th scope="col">¿Usar DSPy?</th></tr></thead>
 <tbody>
-<tr><td>Tienes un golden dataset de calidad (≥20 ejemplos) y la métrica está definida</td><td>✅ Sí</td></tr>
+<tr><td>Tienes un golden dataset de calidad (del orden de decenas de ejemplos, orientativo) y la métrica está definida</td><td>✅ Sí</td></tr>
 <tr><td>El prompt manual es largo y frágil (cambia con pequeñas modificaciones)</td><td>✅ Sí</td></tr>
 <tr><td>El prompt se usará en producción con miles de consultas</td><td>✅ La inversión se amortiza</td></tr>
 <tr><td>Estás en fase de prototipo, sin golden dataset</td><td>❌ No merece la pena aún</td></tr>
@@ -20687,7 +20688,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--golden-dataset", required=True)
     parser.add_argument("--prompt-path", required=True)
-    parser.add_argument("--min-exactitud", type=float, default=0.85)
+    parser.add_argument("--min-exactitud", type=float, default=0.85)  # orientativo; calíbralo con tu golden dataset
     args = parser.parse_args()
 
     lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
@@ -20725,7 +20726,7 @@ jobs:
           python evaluate_prompt.py             --golden-dataset tests/golden_prompts.json             --prompt-path prompts/rag_v2.json             --min-exactitud 0.85</pre>
 <div class="callout">
 <strong>💡 Regla de oro: canary deployments de prompts</strong>
-    Antes de desplegar un nuevo prompt al 100% del tráfico, despliégalo al 1–5% durante 24 horas y mide faithfulness, latencia y feedback de usuarios. Si las métricas no empeoran, aumenta el porcentaje gradualmente. El mismo principio que usas para desplegar código nuevo.
+    Antes de desplegar un nuevo prompt al 100% del tráfico, despliégalo al 1–5% durante 24 horas (porcentaje y duración orientativos: dependen del tráfico y de cuántas consultas necesitas para detectar una caída) y mide faithfulness, latencia y feedback de usuarios. Si las métricas no empeoran, aumenta el porcentaje gradualmente. El mismo principio que usas para desplegar código nuevo.
   </div>
 <h2 id="cap87">8.7 Gestión de prompts en producción</h2>
 <h3>Herramientas de gestión</h3>
@@ -21018,13 +21019,14 @@ def test_estabilidad(respuestas_multiples):
     return mas_frecuente / len(normalizadas), contador
 
 # En producción: ejecuta la misma consulta 20-30 veces con temp=0.3
+# (repeticiones, temperatura y umbral 0,80 son orientativos; calíbralos con tu golden dataset)
 respuestas_simuladas = ["Dos años."] * 17 + ["24 meses."] * 2 + ["Dos años desde la entrega."] * 1
 estabilidad, dist = test_estabilidad(respuestas_simuladas)
 print(f"Estabilidad: {estabilidad:.0%} ({dict(dist)})")
 print("✅ Estable" if estabilidad &gt;= 0.80 else "⚠️ Inestable — normaliza el formato de salida")
 
 # ── EJERCICIO 4: CI/CD — rechazo automático de prompt degradado ───
-def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):
+def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):  # 0.05: orientativo; calíbralo con tu golden dataset
     degradacion = score_actual - score_nuevo
     if degradacion &gt; umbral_degradacion:
         print(f"❌ PR rechazado: el nuevo prompt degrada la exactitud en {degradacion:.1%}")

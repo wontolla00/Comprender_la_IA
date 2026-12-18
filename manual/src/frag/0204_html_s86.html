@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--golden-dataset", required=True)
     parser.add_argument("--prompt-path", required=True)
-    parser.add_argument("--min-exactitud", type=float, default=0.85)
+    parser.add_argument("--min-exactitud", type=float, default=0.85)  # orientativo; calíbralo con tu golden dataset
     args = parser.parse_args()
 
     lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
@@ -56,5 +56,5 @@ jobs:
           python evaluate_prompt.py             --golden-dataset tests/golden_prompts.json             --prompt-path prompts/rag_v2.json             --min-exactitud 0.85</pre>
 <div class="callout">
 <strong>💡 Regla de oro: canary deployments de prompts</strong>
-    Antes de desplegar un nuevo prompt al 100% del tráfico, despliégalo al 1–5% durante 24 horas y mide faithfulness, latencia y feedback de usuarios. Si las métricas no empeoran, aumenta el porcentaje gradualmente. El mismo principio que usas para desplegar código nuevo.
+    Antes de desplegar un nuevo prompt al 100% del tráfico, despliégalo al 1–5% durante 24 horas (porcentaje y duración orientativos: dependen del tráfico y de cuántas consultas necesitas para detectar una caída) y mide faithfulness, latencia y feedback de usuarios. Si las métricas no empeoran, aumenta el porcentaje gradualmente. El mismo principio que usas para desplegar código nuevo.
   </div>

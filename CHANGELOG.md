@@ -2,6 +2,14 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v242 (18/12/2026) — Cap. 8: cifras orientativas en 8.4, 8.5, 8.6 y 8.9 (B9, parcial)
+
+- §8.4: frase bajo la tabla de métricas (coseno 0,85; 5–10 paráfrasis; N≥20; temperatura 0,2–0,3 = puntos de partida orientativos).
+- §8.5: «≥20 ejemplos» → «del orden de decenas de ejemplos, orientativo».
+- §8.6: canary 1–5 % / 24 h marcado como orientativo; comentario en `--min-exactitud 0.85`.
+- §8.9: comentarios de orientativo en la estabilidad (0,80; 20-30 repeticiones; temp 0,3) y en `umbral_degradacion=0.05`.
+- Pendiente: el coste «<$1 con gpt-4o-mini» de §8.9 se retira o sustituye cuando se mida (`taller/medir_coste_ejercicio_8_9.py`).
+
 ## v241 (18/12/2026) — Cap. 8, §8.5: ProgramOfThought eliminado en DSPy 3.5 (B8)
 
 - `dspy.ReAct` se mantiene (DSPy 3.5, dic. 2026). `dspy.ProgramOfThought` se retira de la frase: obsoleto en 3.4 y eliminado en 3.5 según la página oficial de `dspy.RLM`, que se cita como alternativa para programas que ejecutan código (Zhang, Kraska y Khattab, 2025), sin equivalencia exacta.

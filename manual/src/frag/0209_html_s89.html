@@ -83,13 +83,14 @@ def test_estabilidad(respuestas_multiples):
     return mas_frecuente / len(normalizadas), contador
 
 # En producción: ejecuta la misma consulta 20-30 veces con temp=0.3
+# (repeticiones, temperatura y umbral 0,80 son orientativos; calíbralos con tu golden dataset)
 respuestas_simuladas = ["Dos años."] * 17 + ["24 meses."] * 2 + ["Dos años desde la entrega."] * 1
 estabilidad, dist = test_estabilidad(respuestas_simuladas)
 print(f"Estabilidad: {estabilidad:.0%} ({dict(dist)})")
 print("✅ Estable" if estabilidad &gt;= 0.80 else "⚠️ Inestable — normaliza el formato de salida")
 
 # ── EJERCICIO 4: CI/CD — rechazo automático de prompt degradado ───
-def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):
+def evaluar_cambio_prompt(score_actual, score_nuevo, umbral_degradacion=0.05):  # 0.05: orientativo; calíbralo con tu golden dataset
     degradacion = score_actual - score_nuevo
     if degradacion &gt; umbral_degradacion:
         print(f"❌ PR rechazado: el nuevo prompt degrada la exactitud en {degradacion:.1%}")

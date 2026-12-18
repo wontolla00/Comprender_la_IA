@@ -102,7 +102,7 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <table>
 <thead><tr><th scope="col">Situación</th><th scope="col">¿Usar DSPy?</th></tr></thead>
 <tbody>
-<tr><td>Tienes un golden dataset de calidad (≥20 ejemplos) y la métrica está definida</td><td>✅ Sí</td></tr>
+<tr><td>Tienes un golden dataset de calidad (del orden de decenas de ejemplos, orientativo) y la métrica está definida</td><td>✅ Sí</td></tr>
 <tr><td>El prompt manual es largo y frágil (cambia con pequeñas modificaciones)</td><td>✅ Sí</td></tr>
 <tr><td>El prompt se usará en producción con miles de consultas</td><td>✅ La inversión se amortiza</td></tr>
 <tr><td>Estás en fase de prototipo, sin golden dataset</td><td>❌ No merece la pena aún</td></tr>
