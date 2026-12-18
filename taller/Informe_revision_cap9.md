@@ -52,3 +52,7 @@ Leído con pdftotext: tablas 1-3, apéndice J, limitaciones. Autores y afiliacio
 | Snowflake «100/100 con 4 minutos» | Tabla 2: 100,00 / 0,00 en distribución (1K y 2K); el tiempo de 4 min no se comprobó en esta pasada. |
 | ARC-AGI «~36 %» | Correcto (limitaciones: port ingenuo ≈ 36 %, el conflict head se vuelve poco fiable). |
 Consecuencia: reescribir la tabla y las dos frases rotundas de 9.10.5, fechar la comparación («abril de 2026») y añadir los datos de octubre. Es una sección ★ (Propuesta del autor): requiere tu aprobación.
+
+## A1 aplicado (wip, 18/12/2026) — ABJ
+Hallazgo: arXiv:2407.16205 tiene dos identidades. Versión AAAI 2025 «Figure it Out: Analyzing-based Jailbreak Attack on LLMs» (ABJ; GPT-4-turbo-0409 94,8 %, Claude-3-haiku 62,3 %, Llama-3-8B 36,7 %; sin GPT-4o ni modelos de razonamiento). Versión actual v7 (24/08/2026) «Reasoning as a Weapon: ReDPJ» (82,1 % GPT-4o-2024-11-20, 85,1 % Llama-3-8B, 88,2 % DeepSeek-V3; no menciona ABJ). El manual mezclaba nombre de una y cifra de otra, y añadía «contenido en reasoning tokens» sin fuente. No se leyó el cuerpo de la v7 (solo resumen).
+Cambio en 0218: título, párrafo, fila de tabla, recuadro (hipótesis) y pregunta 1 del checkpoint. Pendiente (pasada final): misma atribución en 0266, 0279, 0291, 0310, 0389, 0398, 0431 y volatil/ciberseguridad-casos/0390.

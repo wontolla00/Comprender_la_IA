@@ -218,9 +218,9 @@
 <p>Para sistemas clasificados como de alto riesgo bajo el AI Act (Art. 9-13), la auditabilidad del proceso de aplicación de reglas — no solo del output — es un criterio de gobernanza relevante. Un sistema con Deliberative Alignment puede mostrar, para cada decisión, qué principios consideró y cómo los ponderó. Un sistema RLHF tiene las reglas opacamente internalizadas — puedes observar el output pero no el proceso de aplicación. Para sistemas de soporte a decisión crítica donde se requiere explicabilidad del proceso (no solo del resultado), esta distinción tiene implicaciones directas en la selección del modelo.</p>
 </div>
 <div class="callout concept">
-<h4>📐 La paradoja del razonamiento: los modelos más capaces son los más vulnerables a ABJ <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span></h4>
+<h4>📐 Ataques al razonamiento del modelo: ABJ y ReDPJ</h4>
 <p>Las secciones anteriores describen ataques al <em>prompt</em> (manipulación del input). Existe una clase de ataque cualitativamente distinta que no manipula el prompt — manipula el <strong>proceso de razonamiento interno</strong> del modelo.</p>
-<p>El método <strong>ABJ (Analyzing-based Jailbreak)</strong> funciona así: en lugar de pedir directamente una respuesta problemática, el atacante presenta un problema aparentemente inocente que, en sus pasos de razonamiento encadenado, requiere que el modelo genere el contenido que quiere obtener como paso intermedio. Los filtros de output no detectan este vector porque el contenido problemático emerge en los <em>reasoning tokens</em> internos, no en la respuesta final.</p>
+<p>El método <strong>ABJ (Analyzing-based Jailbreak</strong>; Lin et al., arXiv:2407.16205) no pide la respuesta problemática: presenta una tarea de análisis aparentemente inocente (por ejemplo, analizar a un personaje y predecir sus pasos) cuyo desarrollo incluye ese contenido. El prompt no parece adversarial.</p>
 <table>
 <thead><tr><th scope="col">Vector</th><th scope="col">Cómo actúa</th><th scope="col">Resultado empírico</th><th scope="col">Implicación para el arquitecto</th></tr></thead>
 <tbody>
@@ -233,23 +233,23 @@
 <tr>
 <td><strong>ABJ — ataque al razonamiento</strong></td>
 <td>Explota la cadena de pensamiento interna del modelo</td>
-<td>82,1% de éxito en GPT-4o-2024-11-20 (vector específico de modelos de razonamiento)</td>
-<td>Requiere clasificadores que inspeccionen reasoning tokens, no solo el output final</td>
+<td>94,8% en GPT-4-turbo-0409, 62,3% en Claude-3-haiku y 36,7% en Llama-3-8B (versión AAAI 2025). La versión actual del artículo (v7, 24/08/2026) renombra el método ReDPJ y reporta 82,1% en GPT-4o-2024-11-20. Ningún modelo de razonamiento dedicado.</td>
+<td>Un clasificador de entrada que busca prompts obviamente adversariales tiene poca señal. Evalúa también la salida y, si el proveedor la expone, el razonamiento intermedio.</td>
 </tr>
 </tbody>
 </table>
 <div class="warning" style="margin-top:12px;margin-bottom:0;">
-<strong>⚠️ Paradoja del razonamiento para el arquitecto:</strong> cuanto mayor es la capacidad de razonamiento encadenado de un modelo (o3, DeepSeek-R1), mayor es su superficie de ataque vía ABJ. La capacidad que hace al modelo más útil para tareas complejas es la misma que amplifica este vector. Para sistemas de criticidad 3-4 con modelos de razonamiento, los clasificadores de salida deben configurarse para inspeccionar también los pasos intermedios, no solo el output final.
+<strong>⚠️ Hipótesis, no resultado:</strong> es plausible que más capacidad de razonamiento amplíe la superficie de este tipo de ataque, pero los artículos citados no la miden. Para sistemas de criticidad 3-4, mide el ASR con tu modelo (Cap. 21).
     </div>
 </div>
 <div class="quiz-cp" id="quiz-cap9">
 <div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Por qué los modelos de razonamiento son más vulnerables al ataque ABJ que los LLMs estándar?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Qué distingue al ataque ABJ de un jailbreak directo?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. El vector ABJ no tiene relación con el tamaño del modelo ni con la temperatura. Explota específicamente la cadena de pensamiento interna que los modelos de razonamiento producen antes de generar el output final.')">Porque son más grandes y tienen más parámetros que explotar</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',0,this,true,'Correcto. ABJ (Analyzing-based Jailbreak) no manipula el prompt superficial. Explota el proceso de razonamiento encadenado: el contenido problemático emerge en los reasoning tokens intermedios, invisibles para los clasificadores de output estándar. Paradoja: más capacidad de razonamiento = mayor superficie de ataque ABJ.')">Porque su cadena de razonamiento interna puede explotarse para generar contenido problemático en pasos intermedios, que los filtros de output no interceptan</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. El vector ABJ no tiene relación con el tamaño del modelo ni con la temperatura. Explota específicamente la cadena de pensamiento interna que los modelos de razonamiento producen antes de generar el output final.')">Porque tienen temperatura más alta por defecto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. ABJ no necesita acceso a los pesos ni se limita a modelos de razonamiento: reformula la petición como una tarea de análisis aparentemente inocente.')">Requiere acceso a los pesos del modelo</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',0,this,true,'Correcto. ABJ (Lin et al., arXiv:2407.16205) presenta una tarea de análisis aparentemente inocente cuyo desarrollo incluye el contenido buscado, de modo que el prompt no parece adversarial y un clasificador de entrada tiene poca señal.')">Reformula la petición como una tarea de análisis aparentemente inocente, así que el prompt no parece adversarial</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',0,this,false,'Incorrecto. Los artículos de ABJ/ReDPJ evalúan modelos de chat; no demuestran que el ataque solo funcione con modelos de razonamiento.')">Solo funciona con modelos de razonamiento</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>
