@@ -29,7 +29,7 @@
 <td><strong>Nivel 2</strong> — Workflow</td>
 <td>Varios pasos conocidos de antemano. El flujo no depende de resultados intermedios.</td>
 <td>Generar informe (extraer → redactar → revisar tono), clasificador que deriva a prompts especializados, moderación en dos fases</td>
-<td>~3–5× una llamada simple, pero <strong>predecible</strong>. Pasos fijos: el coste total es estimable antes de ejecutar.</td>
+<td>Del orden de una llamada por paso (p. ej. 3-5 pasos ≈ 3-5 llamadas simples), pero <strong>predecible</strong>. Pasos fijos: el coste total es estimable antes de ejecutar.</td>
 </tr>
 <tr>
 <td><strong>Nivel 3</strong> — Agente</td>
@@ -56,9 +56,8 @@
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
 &lt;title&gt;Árbol de decisión — La Escalera de la IA&lt;/title&gt;
 &lt;style&gt;
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap');
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; color: #e8e8f0; }
+  body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 100vh; padding: 20px; color: #e8e8f0; }
   .widget-container { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
   .widget-header { background: linear-gradient(135deg, rgba(233,69,96,0.3) 0%, rgba(162,155,254,0.1) 100%); padding: 22px 30px; border-bottom: 1px solid rgba(255,255,255,0.08); }
   .widget-header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; background: linear-gradient(135deg, #fff 0%, #ff6b8a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -70,15 +69,15 @@
   .progress-step.completed { background: #00b894; }
   .question-card { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; margin-bottom: 16px; animation: slideIn 0.4s ease; }
   @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-  .question-number { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #e94560; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .question-number { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 11px; color: #e94560; font-weight: 600; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
   .question-text { font-size: 16px; font-weight: 600; margin-bottom: 16px; line-height: 1.5; color: #fff; }
   .question-hint { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 16px; padding: 10px 14px; background: rgba(233,69,96,0.08); border-left: 3px solid #e94560; border-radius: 0 8px 8px 0; line-height: 1.5; }
   .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .option-btn { padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s; text-align: left; font-family: 'Inter', sans-serif; line-height: 1.4; }
+  .option-btn { padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s; text-align: left; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.4; }
   .option-btn:hover { background: rgba(233,69,96,0.15); border-color: #e94560; transform: translateY(-2px); }
   .option-btn.selected { background: rgba(233,69,96,0.2); border-color: #e94560; box-shadow: 0 4px 12px rgba(233,69,96,0.2); }
   .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-  .btn { padding: 11px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: 'Inter', sans-serif; border: none; }
+  .btn { padding: 11px 22px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; border: none; }
   .btn-primary { background: linear-gradient(135deg, #e94560 0%, #ff6b8a 100%); color: #fff; }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(233,69,96,0.4); }
   .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #fff; }
@@ -86,7 +85,7 @@
   .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
   .result-card { background: linear-gradient(135deg, rgba(0,184,148,0.15) 0%, rgba(0,206,201,0.05) 100%); border: 1px solid rgba(0,184,148,0.3); border-radius: 16px; padding: 26px; margin-top: 16px; animation: slideIn 0.5s ease; }
   .result-level { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-  .level-badge { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+  .level-badge { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; flex-shrink: 0; }
   .level-0 { background: linear-gradient(135deg, #00b894, #55efc4); color: #000; }
   .level-1 { background: linear-gradient(135deg, #0984e3, #74b9ff); color: #fff; }
   .level-2 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; }
@@ -96,7 +95,7 @@
   .result-description { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 20px; }
   .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
   .metric-box { background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px; text-align: center; }
-  .metric-value { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #55efc4; margin-bottom: 3px; }
+  .metric-value { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 700; color: #55efc4; margin-bottom: 3px; }
   .metric-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
   .examples-title { font-size: 12px; font-weight: 600; color: #55efc4; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
   .example-item { padding: 10px 14px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 6px; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.8); border-left: 3px solid rgba(0,184,148,0.5); }
@@ -206,7 +205,7 @@ function showResult() {
   }
   container.innerHTML = '';
   const levelClass = 'level-' + level;
-  resultContainer.innerHTML = `&lt;div class=&quot;result-card&quot;&gt;&lt;div class=&quot;result-level&quot;&gt;&lt;div class=&quot;level-badge ${levelClass}&quot;&gt;${level}&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;result-title&quot;&gt;${levelName}&lt;/div&gt;&lt;div class=&quot;result-subtitle&quot;&gt;Nivel recomendado para tu caso&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;result-description&quot;&gt;${levelDesc}&lt;/div&gt;&lt;div class=&quot;metrics-grid&quot;&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${cost}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Coste/consulta&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${latency}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Latencia típica&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${risk}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Riesgo&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;examples-title&quot;&gt;Ejemplos de uso&lt;/div&gt;${examples.map(ex =&gt; `&lt;div class=&quot;example-item&quot;&gt;${ex}&lt;/div&gt;`).join('')}&lt;div class=&quot;warning-box&quot;&gt;&lt;strong&gt;💡 Consideración clave:&lt;/strong&gt; ${warning}&lt;/div&gt;&lt;/div&gt;`;
+  resultContainer.innerHTML = `&lt;div class=&quot;result-card&quot;&gt;&lt;div class=&quot;result-level&quot;&gt;&lt;div class=&quot;level-badge ${levelClass}&quot;&gt;${level}&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;result-title&quot;&gt;${levelName}&lt;/div&gt;&lt;div class=&quot;result-subtitle&quot;&gt;Nivel recomendado para tu caso&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;result-description&quot;&gt;${levelDesc}&lt;/div&gt;&lt;div class=&quot;metrics-grid&quot;&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${cost}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Coste/consulta (ilustrativo, sin medir)&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${latency}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Latencia (ilustrativa)&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;metric-box&quot;&gt;&lt;div class=&quot;metric-value&quot;&gt;${risk}&lt;/div&gt;&lt;div class=&quot;metric-label&quot;&gt;Riesgo (juicio del autor)&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;opacity:.7;margin:-4px 0 12px;&quot;&gt;Cifras ilustrativas: dependen del modelo, de los tokens y del contexto. Mide las tuyas.&lt;/div&gt;&lt;div class=&quot;examples-title&quot;&gt;Ejemplos de uso&lt;/div&gt;${examples.map(ex =&gt; `&lt;div class=&quot;example-item&quot;&gt;${ex}&lt;/div&gt;`).join('')}&lt;div class=&quot;warning-box&quot;&gt;&lt;strong&gt;💡 Consideración clave:&lt;/strong&gt; ${warning}&lt;/div&gt;&lt;/div&gt;`;
   for (let i = 1; i &lt;= 4; i++) { document.getElementById(`prog-${i}`).classList.add('completed'); document.getElementById(`prog-${i}`).classList.remove('active'); }
   document.getElementById('btn-next').disabled = true;
   document.getElementById('btn-back').disabled = false;

@@ -90,3 +90,6 @@ Fuentes: BSPO, Dai et al., ICLR 2025, arXiv:2503.18130 (copias de arXiv e ICLR; 
 
 ## B7 aplicado (wip, 18/12/2026)
 0221 (9.8): «Beneficios documentados» → «Beneficios esperables (hipótesis a medir)»; razonamiento visible → «visible o resumido, según el proveedor» (§9.4); alucinaciones «posible… mídela»; RAFT con anotador: «tiende a… la hipótesis es…»; «o3» → ejemplo DeepSeek-R1; agentic RAG «más importante en adopción» → «con más atención en 2025 (sin cifra de adopción medida)». Sin fuentes nuevas: se retiran afirmaciones, no se añaden.
+
+## B8 y B9 aplicados (wip, 18/12/2026) — 9.9 ★ aprobado por David
+0226: eliminado @import de Google Fonts (petición externa) con pila de fuentes del sistema; etiquetas de la tarjeta «(ilustrativo, sin medir)», «(ilustrativa)», «(juicio del autor)» y línea al pie «Cifras ilustrativas… Mide las tuyas»; valores sin cambios; Nivel 2 «3-5× una llamada» → una llamada por paso (3-5 pasos ≈ 3-5 llamadas). 0219 (9.7): relación entrada/salida dependiente del proveedor (ejemplo gpt-4o-mini 0,15/0,60 USD por millón, 4×, tarifas dic. 2026 de agregadores del 09/12/2026) y frase sobre prompt caching (§8.8) que atenúa el término N². Pendiente de probar visualmente el widget en el navegador antes de la versión.
