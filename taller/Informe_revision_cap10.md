@@ -67,3 +67,6 @@ Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tr
 - Actualizados: `orden.txt` (tras 0248), índice general `0004`, `53-indice-tematico.js`, `0430` (solo etiqueta; la tabla no está ordenada por capítulo, la fila 6 se queda), `0287` (§12.4c), `duraciones.json` (clave y cap10).
 - Sin residuos de `s88b`/`8.8b` en `manual/src`. Histórico de README y CLAUDE.md intacto.
 - Pendiente en v246: CHANGELOG/registro; vigilar `menciones_movidas` y `test_volatil` (EDITADOS) por el movimiento.
+
+### C4 APLICADO (18/12/2026): #112 en §9.7 (`0219`)
+- Párrafo nuevo tras la «Regla de presupuesto»: Panigrahy et al., arXiv:2605.22883 v3 (24/11/2026): 11.621 objetivos, 8 modelos, 3 plataformas; cada fallo ≈ energía de un intento completo; 6 de 14 clasificaciones cambian al ordenar por EpSG. Fuente leída por resumen de WebFetch (ficha arXiv), no texto completo. No usado: rango OOI 0,04×–51,21×.
