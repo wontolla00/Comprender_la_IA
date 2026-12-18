@@ -64,7 +64,7 @@ def texto_salidas(entrada):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--modelo", required=True, help="nombre en Ollama, p. ej. qwen2.5:7b")
-    ap.add_argument("--base", default="http://localhost:11434")
+    ap.add_argument("--base", default="http://localhost:11434/v1", help="endpoint compatible con OpenAI de Ollama (termina en /v1)")
     ap.add_argument("--precio-entrada", type=float, default=None, help="USD por millón de tokens de entrada (tarifa vigente que tú consultes)")
     ap.add_argument("--precio-salida", type=float, default=None, help="USD por millón de tokens de salida")
     a = ap.parse_args()

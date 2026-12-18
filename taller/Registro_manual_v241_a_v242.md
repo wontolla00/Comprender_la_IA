@@ -16,3 +16,6 @@ Script: `taller/medir_coste_ejercicio_8_9.py` (Ollama + DSPy; cuenta llamadas, t
 falló con `LMNotConfiguredError: empty credential under 'ollama'`. Causa: el script pasaba `api_key=""`; esta versión de DSPy rechaza la credencial vacía y no usa variable de entorno de respaldo. Error mío al escribir el script sin poder probarlo.
 Corrección: `api_key="ollama"` (valor ficticio; Ollama no autentica). Pendiente de reintento.
 Observación: esta versión de DSPy tiene un motor de LM distinto al que asumí; `lm.history` y `usage` podrían diferir.
+
+## Intento 2 (18/12/2026 11:13, resultado negativo)
+Con `api_key="ollama"` el error pasó a `404 page not found (ollama, HTTP 404)` en `lm15/providers/openai_chat.py`. Hipótesis (no verificada): el motor pide la ruta de chat sobre la base `http://localhost:11434` sin `/v1`; Ollama expone su API compatible con OpenAI en `/v1/chat/completions`. Cambio: base por defecto `http://localhost:11434/v1`. Pendiente de reintento.
