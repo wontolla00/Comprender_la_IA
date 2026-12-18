@@ -1,0 +1,39 @@
+# Informe de revisión — Cap. 9 «Modelos de razonamiento nativo» (18/12/2026)
+Alcance leído: 0210–0227 (núcleo), volatil/modelos (caja de caducidad, 9.1 ARC-AGI-3 ★, 9.5, 9.7b), 9.6/9.6b (en 0218), 9.8 (0221/0223/0225), 9.9 (con el widget del árbol de decisión), 9.10 ★ y 9.10.5.
+No se ha editado nada. Los widgets JS no se ejecutaron. WebFetch devuelve resúmenes de modelo, no el texto íntegro.
+
+## A. Errores o contradicciones comprobadas
+| # | Dónde | Hallazgo | Propuesta |
+|---|---|---|---|
+| A1 | 9.6 «paradoja del razonamiento» + checkpoint 1 | «82,1 % en GPT-4o-2024-11-20 (vector específico de modelos de razonamiento)». arXiv:2407.16205 = «Reasoning as a Weapon: Adaptive Dual-Path Jailbreak Attack» (ReDPJ): 82,1 % GPT-4o-2024-11-20, 85,1 % Llama-3-8B-Instruct, 88,2 % DeepSeek-V3. Ningún modelo de razonamiento. La página no menciona «ABJ». | Quitar «específico de modelos de razonamiento» y la conclusión «más capaces = más vulnerables (o3, R1)» o presentarla como hipótesis; citar la fuente real; quitar la etiqueta «★ nuevo» (voz de proceso). Cambiar la pregunta 1 del checkpoint. |
+| A2 | 9.6 Deliberative Alignment (tabla y recuadro AI Act) | Dice «razonamiento visible y auditable» para o1/o3, pero 9.1 dice que en o1/o3 la cadena no es visible. Contradicción interna con consecuencia de gobernanza (Art. 9-13). | Cualificar: auditable solo si el proveedor expone el razonamiento; dato de proveedor y fecha. |
+| A3 | 9.8, tabla de selección, última fila | «reduce coste un 60-80 % vs. modelo gigante» sin fuente, en la misma sección que dice «Desconfía de rangos limpios sin autor ni metodología». | Quitar la cifra o marcarla sin medir. |
+| A4 | 9.6 DeepSeek-R1 (cuadro y tabla) | «GRPO… sin prerrequisito de SFT previo» y «cold start» en la vía 1: mezcla R1-Zero (RL puro) con R1 (con datos de arranque). Mi comprobación de la página de arXiv no lo resolvió; falta el PDF. | Verificar con el PDF antes de tocar. |
+| A5 | 9.10.5 LDT (arXiv:2605.08605, v2 de 05/11/2026) | La v2 resume 99,999 % en 422.786 puzzles Sudoku-Extreme, 4 errores en 1,27 M evaluaciones, y 99,8 % en Maze-Hard (1,8 M). El manual dice 100/100, «ninguna ejecución devolvió una solución errónea (3 seeds)» y 99,9 %. Autores en el manual: «Axiom, Amherst y Barnard» (no comprobado). 15 min en una B200, TRM 87,4 % y LLM 0 %: no aparecen en la página de resumen. Misma situación que Chakrabarti (v1 frente a v2). | Pedir el PDF v2 a David; actualizar cifras y la frase de soundness. |
+| A6 | 9.4 y 9.6 | «Claude con extended thinking muestra el proceso». La documentación actual de Anthropic muestra bloques de pensamiento resumidos en su ejemplo; no hay página que lo generalice a todos los modelos. | Decir «resumido o completo, según el modelo». |
+| A7 | 9.3, tabla | «o1/o3 no exponen el parámetro de temperatura»: sin fecha; el documento de Azure (15/12/2026) dice que temperature y top_p sí se admiten en GPT-6. | Fechar y cualificar (misma línea que §8.5). |
+
+## B. Afirmaciones sin fuente o demasiado fuertes
+| # | Dónde | Hallazgo | Propuesta |
+|---|---|---|---|
+| B1 | 9.6, «Moderación a nivel de token» | «soft penalties en logits, temperature rescaling dinámico, repetition penalty sobre patrones restringidos» como mecanismos activos de modelos comerciales, con consejo de diagnóstico. Sin fuente; no encuentro respaldo. Riesgo alto de ser falso. | Retirar o presentar como hipótesis del autor con aviso. Decisión tuya. |
+| B2 | 9.6 | «La innovación central de o1 fue reemplazar el juicio humano por RLVR»: OpenAI no ha publicado el método de o1 en ese detalle. | «según las descripciones públicas…» o atribuir solo a lo publicado (Tülu 3 para el término RLVR; DeepSeek-R1). |
+| B3 | 9.6 | R1: «primera demostración pública y reproducible», «razón por la que son superiores» (momento aha), «la cadena es visible porque forma parte integral». Causalidad y primacía sin fuente. | Suavizar. |
+| B4 | 9.6 | Todo el bloque RLHF → «GPT-4o, Claude 3.5 Sonnet, Llama 3 producto directo de este proceso»; BSPO, Bayesian RM, Iterated RLHF «2025-2026» sin referencias. Gao et al. (arXiv:2210.10760) ya está en 9.7b. | Citar Gao et al. para la sobreoptimización y dar fuente a BSPO o quitarla. |
+| B5 | 9.6 | «500-1.000 ejemplos» para SFT con trazas, «SFT sin trazas destruye el razonamiento», «4-6 ejemplos de oro, >85 %». | Marcar orientativo (el 4-6/85 % ya lo es en §8.4c). |
+| B6 | 9.2, 9.8 | «3-10×» sin fuente (en 9.2 es «orientativo»; en 9.8 y en el caso Meridian, no). Latencias 1-3 s y 10-30 s. | Marcar orientativo en los tres sitios. |
+| B7 | 9.8 | «Beneficios documentados» (RAG + razonamiento) sin fuente; «RAFT con anotador de razonamiento generaliza mejor»; «agentic RAG, la variante más importante en adopción real en 2025». | Quitar «documentados»; marcar hipótesis; quitar el superlativo o fecharlo. |
+| B8 | 9.9, widget del árbol de decisión | Costes («~0,001-0,01 €» … «~0,20-1,00 €»), latencias y niveles de riesgo inventados, sin etiqueta. Importa Google Fonts por @import dentro del iframe (petición externa). | Marcarlos «ilustrativos, no medidos» o quitar; quitar la dependencia externa. |
+| B9 | 9.9 | «x3–x5 más caros por token» y «~3–5× una llamada simple»; el crecimiento N² ignora el prompt caching (§8.8). | Orientativo + una frase sobre caching. |
+| B10 | 9.1, caja y 9.5 (volátil) | Modelos y tabla de recomendación ya históricos (o1, o3-mini, Gemini 2.0 Flash Thinking, Claude 3.7, GPT-4o, Claude 3.5). La caja de caducidad lo avisa, pero la tabla 9.5 sigue siendo una «guía». | Como en B13 del Cap. 8: categorías y ejemplos fechados. |
+| B11 | 9.1 ARC-AGI-3 ★ (#73 del apéndice) | OpenAI (29/07/2026): GPT-5.6 Sol de 13,3 % a 38,3 % con dos ajustes de arnés. La tabla es de marzo. Es sección ★. | Una frase tras la tabla (texto sugerido en el juicio del apéndice) o fechar la tabla como histórica. Tu decisión. |
+| B12 | 9.10.5 | Nombres de modelo («Claude Opus 4.6, GPT-5.4, DeepSeek V4-Pro»; «~1,6 billones») sin verificar; DeepSeek-V4 sigue pendiente. | Verificar contra el PDF del LDT. |
+| B13 | 9.7b, 9.10 | Bien sustentadas en general. No revisé cada cifra contra su paper en esta pasada. | Pasada de verificación aparte si lo quieres. |
+
+## C. Estructura
+- C1: 9.6 (≈ 5.000 palabras, la mayoría del capítulo) mezcla entrenamiento, gobernanza (CAI, Deliberative, ABJ), fine-tuning, KL y checkpoint en una sola sección «Avanzado · Opcional». Candidata a dividir (9.6, 9.6c…) en el bloque de reestructuraciones.
+- C2: 9.10.3 ya enlaza el patrón sándwich del Cap. 12 como ★; coherente con el glosario.
+- C3: la tabla de 9.3 y la de §8.5 repiten la regla «CoT contraproducente»; ver redacción de §8.5 (B6 del Cap. 8) para uniformar.
+
+## No verificado en esta pasada
+AlphaGeometry «componente neuronal solo: 0»; Sharma et al. (cita de sycophancy); Deliberative Alignment (año y alcance); BSPO; cifras de los ejercicios no ejecutados (checkpoint, ASR 14 %→71 % es un ejemplo inventado, ver A1).
