@@ -110,7 +110,7 @@
 <p>Fine-tunar un modelo de razonamiento nativo no es equivalente a fine-tunar un LLM estándar. La diferencia crítica está en los datos de entrenamiento, no en las herramientas (que son las mismas: Hugging Face, PEFT, TRL, LoRA/QLoRA).</p>
 <div class="warning">
 <strong>⚠️ El error de diseño frecuente: SFT sin trazas de razonamiento</strong>
-    Hacer un SFT (Supervised Fine-Tuning) con solo pares input→output final (sin incluir el proceso de pensamiento) puede degradar la capacidad de razonamiento del modelo. El modelo aprende a dar respuestas directas, pero pierde los pesos que activan su lógica analítica profunda. El SFT no destruye el razonamiento — el SFT sin trazas de razonamiento sí lo hace.
+    Hacer un SFT (Supervised Fine-Tuning) con solo pares input→output final (sin incluir el proceso de pensamiento) puede degradar la capacidad de razonamiento del modelo, que tiende a dar respuestas directas sin pasar por el proceso de pensamiento. Es un riesgo que conviene medir (razonamiento antes y después, sobre tu golden dataset), no una regla segura. Si los datos incluyen el proceso de pensamiento, el entrenamiento es coherente con el formato en el que el modelo razona.
   </div>
 <table>
 <thead>
@@ -121,7 +121,7 @@
 <td><strong>Vía 1: SFT con trazas de razonamiento</strong></td>
 <td>Dataset que incluye el "pensamiento" ideal en cada ejemplo (no solo el output final). Formato: <code>&lt;think&gt;razonamiento paso a paso&lt;/think&gt; → respuesta final</code></td>
 <td>Media</td>
-<td>Primera fase de alineación al dominio (equivalente al "cold start" de DeepSeek-R1). Efectivo cuando se puede curar manualmente 500-1.000 ejemplos con razonamiento explícito.</td>
+<td>Primera fase de alineación al dominio (equivalente al "cold start" de DeepSeek-R1). Se suele plantear con un orden de 500-1.000 ejemplos con razonamiento explícito (heurística del autor, no medida).</td>
 </tr>
 <tr>
 <td><strong>Vía 2: Domain Adaptation continuo</strong></td>
@@ -139,7 +139,7 @@
 </table>
 <div class="callout">
 <strong>💡 La recomendación práctica para la mayoría de proyectos</strong>
-    Antes de cualquier fine-tuning, explotar al máximo el few-shot avanzado (sección 8.4c). Los modelos de razonamiento absorben reglas complejas del dominio a través de ejemplos con notable eficacia. Si 4-6 ejemplos de oro + system prompt detallado alcanzan &gt;85% de precisión en el golden dataset, el fine-tuning añade complejidad sin beneficio proporcional. El fine-tuning solo se justifica cuando el few-shot ya ha alcanzado su techo medido.
+    Antes de cualquier fine-tuning, explotar al máximo el few-shot avanzado (sección 8.4c). Los modelos de razonamiento absorben reglas complejas del dominio a través de ejemplos con notable eficacia. Si unos pocos ejemplos de oro (orientativamente 4-6) + system prompt detallado alcanzan una precisión suficiente en el golden dataset (el umbral del 85% de <a href="#s84c">§8.4c</a> es una heurística del autor), el fine-tuning añade complejidad sin beneficio proporcional. El fine-tuning solo se justifica cuando el few-shot ya ha alcanzado su techo medido.
   </div>
 <h3>La dinámica KL y el punto de sobreoptimización: por qué más entrenamiento no siempre es mejor</h3>
 <p>Hay un mecanismo de fine-tuning que afecta a todos los paradigmas anteriores (RLHF, DPO, RLAIF, RLVR) y que los equipos suelen descubrir en producción en lugar de anticiparlo en el diseño. Se llama <strong>sobreoptimización por divergencia KL</strong>, y es la causa técnica detrás de una familia de comportamientos problemáticos que son frecuentes y mal diagnosticados.</p>

@@ -81,3 +81,6 @@ B2: RLVR atribuido a Tülu 3 (arXiv:2411.15124, 22/11/2024; resumen: «a novel m
 
 ## B4 aplicado (wip, 18/12/2026)
 Fuentes: BSPO, Dai et al., ICLR 2025, arXiv:2503.18130 (copias de arXiv e ICLR; teorema de mejora monótona en el resumen); Bayesian Reward Models for LLM Alignment, arXiv:2402.13210 (Laplace sobre LoRA; evaluado en best-of-N; autores NO obtenidos en la búsqueda, citado solo por ID); Wolf, Kirk, Musolesi, arXiv:2505.18126 (v2 29/09/2025: «sigue siendo incierto si resuelve o pospone», mejoras se estabilizan tras ~3 iteraciones); Gao et al. arXiv:2210.10760 (ya en 9.7b). Cambios en 0218: título 2024-2025, tres filas, referencia a Gao, y atribución «GPT-4o/Claude 3.5/Llama 3 producto directo de RLHF» suavizada (no verificada por modelo).
+
+## B5 aplicado (wip, 18/12/2026)
+0218: «SFT sin trazas» (retirado el mecanismo «pierde los pesos que activan su lógica analítica profunda» y la frase absoluta; ahora riesgo a medir), «500-1.000 ejemplos» y «4-6 ejemplos / >85 %» marcados como heurística del autor (como §8.4c). Sin estudio encontrado que cuantifique la degradación por SFT sin trazas.
