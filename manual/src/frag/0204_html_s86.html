@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--min-exactitud", type=float, default=0.85)  # orientativo; calíbralo con tu golden dataset
     args = parser.parse_args()
 
-    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)
+    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
     dspy.configure(lm=lm)
 
     dataset = cargar_golden_dataset(args.golden_dataset)

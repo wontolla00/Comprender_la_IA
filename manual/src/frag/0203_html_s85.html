@@ -8,7 +8,7 @@ from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
 # 1. Configurar el LM
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)
+lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # 2. Definir la firma: declara qué entra y qué sale

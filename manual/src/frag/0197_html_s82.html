@@ -31,7 +31,7 @@ Análisis por condición:
 1.</pre>
 <div class="warning">
 <strong>⚠️ Chain-of-Thought contraproducente en modelos de razonamiento</strong>
-    Modelos como o1, o3 (OpenAI) o Gemini 2.0 Flash Thinking ya realizan razonamiento interno antes de responder. Añadir "piensa paso a paso" puede ser contraproducente: duplica el trabajo y a veces empeora el resultado. Ver Capítulo 9 para las reglas específicas de cada tipo de modelo.
+    Los modelos de razonamiento (por ejemplo o1, o3, GPT-5/6 o Gemini Thinking; nombres de dic. 2026, que cambian rápido) ya realizan razonamiento interno antes de responder. Añadir "piensa paso a paso" puede ser contraproducente: duplica el trabajo y a veces empeora el resultado. Ver Capítulo 9 para las reglas específicas de cada tipo de modelo.
   </div>
 <h3>Structured output: JSON que cumple tu esquema</h3>
 <p>Cuando necesitas que el output sea parseable por código, no confíes en que el modelo produzca JSON correctamente por instrucción. Usa el modo de salida estructurada de la API:</p>

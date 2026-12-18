@@ -17,3 +17,11 @@ Fuentes (consultadas 17-18/12/2026, WebFetch = resumen de modelo, no texto ínte
 - mlflow.org/docs/latest/ml/model-registry/: sigue mencionando etapas Staging/Production, pero se centra en alias (champion) y etiquetas; no menciona «Archived» ni Projects.
 Deliberadamente NO incluido (no verificado en páginas abiertas): quién creó MLflow y cuándo, Linux Foundation, «etapas obsoletas», sintaxis @alias, monitorización/deriva nativa, versión que introdujo el Prompt Registry.
 Origen del cambio: cuatro definiciones de otros asistentes pegadas por David se contrastaron; ninguna se usó como fuente (una describía el MLflow antiguo; otras mezclaban datos no verificados).
+
+## B13 (aprobado 18/12/2026, puntos 1-4) — nombres de modelo fechados
+- §8.2 (0197): «Modelos como o1, o3 (OpenAI) o Gemini 2.0 Flash Thinking» → «Los modelos de razonamiento (por ejemplo o1, o3, GPT-5/6 o Gemini Thinking; nombres de dic. 2026, que cambian rápido)».
+- §8.4b (0200): «con o1, o3 o DeepSeek-R1» → «con modelos como o1, o3, GPT-5/6 o DeepSeek-R1 (nombres de dic. 2026)».
+- §8.8 (0207): aviso de compresión sin nombres de modelo.
+- §8.5, §8.6, §8.9 (0203, 0204, 0209): comentario «ejemplo fechado (dic. 2026): usa el modelo que tengas» tras `dspy.LM('openai/gpt-4o-mini' …)`.
+- Sin tocar: `gpt-4o` en §8.2 (ya «ejemplo fechado») y «Llama 3» en la tabla de §8.4d (sección ★).
+- Límite: no se ha verificado qué modelos de OpenAI están hoy retirados; «GPT-5/6» se toma de la lista ya aprobada en §8.5 y de fuentes vistas (documento de Azure del 15/12/2026).
