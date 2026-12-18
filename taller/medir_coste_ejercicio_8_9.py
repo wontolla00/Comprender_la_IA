@@ -69,7 +69,7 @@ def main():
     ap.add_argument("--precio-salida", type=float, default=None, help="USD por millón de tokens de salida")
     a = ap.parse_args()
 
-    lm = dspy.LM(f"ollama_chat/{a.modelo}", api_base=a.base, api_key="", max_tokens=200, cache=False)
+    lm = dspy.LM(f"ollama_chat/{a.modelo}", api_base=a.base, api_key="ollama", max_tokens=200, cache=False)  # Ollama no usa clave; DSPy reciente rechaza la cadena vacía
     dspy.configure(lm=lm)
 
     dataset = [dspy.Example(contexto=c, pregunta=q, respuesta=r).with_inputs("contexto", "pregunta") for c, q, r in HECHOS]
