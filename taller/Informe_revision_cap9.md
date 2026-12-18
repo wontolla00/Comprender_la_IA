@@ -93,3 +93,6 @@ Fuentes: BSPO, Dai et al., ICLR 2025, arXiv:2503.18130 (copias de arXiv e ICLR; 
 
 ## B8 y B9 aplicados (wip, 18/12/2026) — 9.9 ★ aprobado por David
 0226: eliminado @import de Google Fonts (petición externa) con pila de fuentes del sistema; etiquetas de la tarjeta «(ilustrativo, sin medir)», «(ilustrativa)», «(juicio del autor)» y línea al pie «Cifras ilustrativas… Mide las tuyas»; valores sin cambios; Nivel 2 «3-5× una llamada» → una llamada por paso (3-5 pasos ≈ 3-5 llamadas). 0219 (9.7): relación entrada/salida dependiente del proveedor (ejemplo gpt-4o-mini 0,15/0,60 USD por millón, 4×, tarifas dic. 2026 de agregadores del 09/12/2026) y frase sobre prompt caching (§8.8) que atenúa el término N². Pendiente de probar visualmente el widget en el navegador antes de la versión.
+
+## B10 aplicado (wip, 18/12/2026)
+volatil/modelos/0215 (9.5): modelos nombrados sustituidos por categorías (estándar rápido, estándar pequeño, de razonamiento) con línea de ejemplos fechados dic. 2026 (Claude Haiku/Sonnet/Opus 5.5 de la información de producto; GPT-6 Astra y GPT-6.1 Sol del apéndice J del LDT; DeepSeek-R1). 0211 (9.1): frase tras la tabla que la marca como referencia histórica 2024-2025. No consultadas fichas oficiales de OpenAI.
