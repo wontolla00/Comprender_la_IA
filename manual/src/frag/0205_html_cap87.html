@@ -5,9 +5,10 @@
 <tbody>
 <tr><td><strong>LangSmith</strong></td><td>Trazabilidad + evaluación + versionado de prompts</td><td>Comercial (freemium)</td></tr>
 <tr><td><strong>PromptLayer</strong></td><td>Versionado de prompts, comparativas A/B, logs</td><td>Comercial</td></tr>
-<tr><td><strong>MLflow (plugin)</strong></td><td>Versionado básico de prompts como artefactos</td><td>Open source</td></tr>
+<tr><td><strong>MLflow (Prompt Registry)</strong></td><td>Versionado de prompts: versiones inmutables con comparación entre ellas y alias (p. ej. <code>production</code>) para cambiar qué versión usa una aplicación sin tocar código</td><td>Open source</td></tr>
 </tbody>
 </table>
+<p>MLflow se describe en su documentación (consultada el 18/12/2026) como plataforma open source de ingeniería de IA para agentes, LLMs y modelos de ML. Para LLMs y agentes ofrece observabilidad, evaluaciones, gestión de prompts (el Prompt Registry) y un AI Gateway para gestionar costes y acceso a modelos; para ML clásico, seguimiento de experimentos, registro de modelos y despliegue. Fuentes: mlflow.org/faq y mlflow.org/docs/latest/genai/prompt-registry.</p>
 <h3>Buenas prácticas</h3>
 <ul>
 <li><strong>El prompt es un artefacto versionado:</strong> guarda el hash del prompt junto a cada respuesta en los logs. Sin el hash, no puedes reproducir el comportamiento pasado.</li>

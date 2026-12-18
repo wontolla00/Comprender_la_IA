@@ -7,3 +7,13 @@ Estos cambios están en `manual/src/frag/` pero NO en `index.html` ni en `archiv
 - §8.3 (0198): «Máximo 5-7 instrucciones claras» → «Orientativamente, 5-7 instrucciones claras como máximo (heurística del autor, no medida)».
 - Sin tocar: «20 instrucciones contradictorias diluyen las importantes» (sin fuente; candidato a B13).
 Al versionar: añadir EDITADOS en tests/test_volatil.py si falla «texto de v189 perdido», regenerar baseline, CHANGELOG y README.
+
+## B12 (aprobado 18/12/2026: «aplica la definición más rigurosa y documentada») — §8.7, 0205_html_cap87
+- Fila «MLflow (plugin) / versionado básico como artefactos» → «MLflow (Prompt Registry)»: versiones inmutables con comparación y alias (p. ej. production).
+- Nota bajo la tabla con la descripción oficial, fechada y con fuentes.
+Fuentes (consultadas 17-18/12/2026, WebFetch = resumen de modelo, no texto íntegro):
+- mlflow.org/docs/latest/genai/prompt-registry/: nombre «Prompt Registry»; versiones inmutables con diff; alias mutables (production); pestaña Prompts; parte del propio MLflow (no dice «plugin»). No indica desde qué versión existe.
+- mlflow.org/faq: «largest open source AI engineering platform for agents, LLMs, and ML models»; LLMs y agentes: observabilidad, evaluaciones, Prompt Registry, AI Gateway «for managing costs and model access»; ML: tracking, evaluación de modelos, registro, despliegue.
+- mlflow.org/docs/latest/ml/model-registry/: sigue mencionando etapas Staging/Production, pero se centra en alias (champion) y etiquetas; no menciona «Archived» ni Projects.
+Deliberadamente NO incluido (no verificado en páginas abiertas): quién creó MLflow y cuándo, Linux Foundation, «etapas obsoletas», sintaxis @alias, monitorización/deriva nativa, versión que introdujo el Prompt Registry.
+Origen del cambio: cuatro definiciones de otros asistentes pegadas por David se contrastaron; ninguna se usó como fuente (una describía el MLflow antiguo; otras mezclaban datos no verificados).
