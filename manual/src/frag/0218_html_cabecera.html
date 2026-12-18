@@ -201,21 +201,21 @@
 </tbody>
 </table>
 <h3>Deliberative Alignment: cuando el modelo razona sobre las reglas antes de responder</h3>
-<p>Los paradigmas anteriores (RLHF, CAI, RLVR) internan los valores en los pesos del modelo durante el entrenamiento. En 2024-2025, OpenAI introdujo en la familia o1/o3 un enfoque cualitativamente diferente: <strong>Deliberative Alignment</strong>.</p>
-<p>En lugar de que el modelo tenga las reglas de comportamiento internalizadas en sus pesos, el modelo recibe la especificación de comportamiento — las reglas, los principios, los límites — como parte del contexto en tiempo de inferencia, y razona explícitamente sobre qué reglas aplican antes de generar la respuesta. Es la diferencia entre un empleado que ha internalizado la política de la empresa (RLHF/CAI) y un empleado que consulta el manual de políticas antes de cada decisión relevante (Deliberative Alignment).</p>
+<p>Los paradigmas anteriores (RLHF, CAI, RLVR) fijan los valores en los pesos durante el entrenamiento. En diciembre de 2024 OpenAI publicó (Guan et al., arXiv:2412.16339) un enfoque distinto, aplicado a sus modelos de la serie o: <strong>Deliberative Alignment</strong>.</p>
+<p>El modelo se entrena para conocer el texto de la especificación de seguridad y, antes de responder, recordarlo y razonar sobre él en su cadena de pensamiento: identifica qué reglas aplican y redacta una respuesta conforme. Los autores descartan poner todas las políticas en el contexto de cada petición por su coste de latencia: la especificación se aprende, no se inyecta al desplegar. Frente a CAI, que usa la constitución solo para generar etiquetas de entrenamiento, aquí el modelo razona sobre el texto durante la inferencia. Es la diferencia entre quien ha asimilado una política sin poder citarla (RLHF/CAI) y quien la ha estudiado y la repasa antes de cada decisión relevante (Deliberative Alignment).</p>
 <table>
 <thead><tr><th scope="col">Propiedad</th><th scope="col">RLHF / DPO / CAI</th><th scope="col">Deliberative Alignment</th></tr></thead>
 <tbody>
-<tr><td>¿Dónde viven las reglas?</td><td>Internalizadas en los pesos del modelo durante el entrenamiento</td><td>En el contexto de inferencia; el modelo las razona en tiempo real</td></tr>
-<tr><td>Transparencia del proceso</td><td>Opaco — no se puede ver cómo el modelo aplica las reglas</td><td>Alta — el razonamiento sobre las reglas es visible y auditable</td></tr>
-<tr><td>Actualización sin reentrenamiento</td><td>No — cambiar las reglas requiere reentrenar</td><td>Sí — modificar la especificación actualiza el comportamiento inmediatamente</td></tr>
+<tr><td>¿Dónde viven las reglas?</td><td>En los pesos; el modelo no razona sobre su texto al responder</td><td>En los pesos, aprendidas como texto; el modelo las recupera y razona sobre ellas en su cadena de pensamiento</td></tr>
+<tr><td>Transparencia del proceso</td><td>Opaco — no se puede ver cómo el modelo aplica las reglas</td><td>Depende de quién tenga acceso a la cadena. En o1/o3 el proveedor no la expone en bruto al usuario (<a href="#s91">§9.1</a>)</td></tr>
+<tr><td>Actualización sin reentrenamiento</td><td>No — cambiar las reglas requiere reentrenar</td><td>No — la especificación se aprende en el entrenamiento</td></tr>
 <tr><td>Latencia</td><td>Sin sobrecoste</td><td>Mayor — el reasoning sobre las reglas consume tiempo y tokens adicionales</td></tr>
-<tr><td>Implicación para AI Act (alto riesgo)</td><td>Difícil de auditar el proceso de aplicación de reglas</td><td>Proceso de aplicación de reglas auditable en el razonamiento visible</td></tr>
+<tr><td>Implicación para AI Act (alto riesgo)</td><td>Difícil de auditar el proceso de aplicación de reglas</td><td>La auditabilidad depende de qué razonamiento exponga el proveedor y a quién. Verifícalo en sus términos</td></tr>
 </tbody>
 </table>
 <div class="callout">
 <strong>💡 Deliberative Alignment y gobernanza de sistemas de alto riesgo</strong>
-<p>Para sistemas clasificados como de alto riesgo bajo el AI Act (Art. 9-13), la auditabilidad del proceso de aplicación de reglas — no solo del output — es un criterio de gobernanza relevante. Un sistema con Deliberative Alignment puede mostrar, para cada decisión, qué principios consideró y cómo los ponderó. Un sistema RLHF tiene las reglas opacamente internalizadas — puedes observar el output pero no el proceso de aplicación. Para sistemas de soporte a decisión crítica donde se requiere explicabilidad del proceso (no solo del resultado), esta distinción tiene implicaciones directas en la selección del modelo.</p>
+<p>Para sistemas clasificados como de alto riesgo bajo el AI Act (Art. 9-13), la auditabilidad del proceso de aplicación de reglas — no solo del output — es un criterio de gobernanza relevante. Deliberative Alignment genera un razonamiento sobre reglas que puede examinar quien tenga acceso a la cadena. OpenAI lo usa así en su investigación, pero quien despliega por API normalmente no la ve. Reduce conductas encubiertas sin eliminarlas (o3: 13 % → 0,4 %, arXiv:2509.15541). La auditabilidad es una propiedad del acceso, no del método: pregunta al proveedor qué expone, a quién y con qué garantías. Un sistema RLHF tiene las reglas opacamente internalizadas — puedes observar el output pero no el proceso de aplicación. Para sistemas de soporte a decisión crítica donde se requiere explicabilidad del proceso (no solo del resultado), esta distinción tiene implicaciones directas en la selección del modelo.</p>
 </div>
 <div class="callout concept">
 <h4>📐 Ataques al razonamiento del modelo: ABJ y ReDPJ</h4>
