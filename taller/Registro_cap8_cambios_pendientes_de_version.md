@@ -25,3 +25,8 @@ Origen del cambio: cuatro definiciones de otros asistentes pegadas por David se 
 - §8.5, §8.6, §8.9 (0203, 0204, 0209): comentario «ejemplo fechado (dic. 2026): usa el modelo que tengas» tras `dspy.LM('openai/gpt-4o-mini' …)`.
 - Sin tocar: `gpt-4o` en §8.2 (ya «ejemplo fechado») y «Llama 3» en la tabla de §8.4d (sección ★).
 - Límite: no se ha verificado qué modelos de OpenAI están hoy retirados; «GPT-5/6» se toma de la lista ya aprobada en §8.5 y de fuentes vistas (documento de Azure del 15/12/2026).
+
+## C1 (aprobado 18/12/2026) — §8.4c (0201)
+Apertura de §8.4c sustituida por «Este apartado amplía el few-shot de §8.2 a dominios con lenguaje específico. Funciona como un interruptor de sesgo: …». Se elimina la definición duplicada y la afirmación sin fuente «mayor retorno por inversión para dominios con lenguaje específico». Hallazgo: el informe decía que §8.4b también repetía el few-shot; no es así (es zero-shot).
+Aplazados a la revisión del Cap. 10: C2 (colocación de §8.4d, ★) y C3 (mover §8.8b, ★, al Cap. 10; referencias a revisar: índice general 0004, 0287 s124c, índice de conceptos del autor 0430, 53-indice-tematico.js, orden.txt).
+Cap. 8 revisado: A1-A12, B1-B13 y C1 aplicados; versión pendiente (v245, tras Cap. 10).

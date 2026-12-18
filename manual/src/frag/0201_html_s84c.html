@@ -1,5 +1,5 @@
 <h2 id="s84c" data-nivel="profundidad">8.4c Few-shot como técnica de calibración cultural y de dominio</h2>
-<p>El few-shot prompting proporciona unos pocos ejemplos (2-5 como punto de partida; ver §8.2) del par (input → output esperado) dentro del prompt. Es la técnica con mayor retorno por inversión para dominios con lenguaje específico, porque opera como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
+<p>Este apartado amplía el few-shot de <a href="#s82">§8.2</a> a dominios con lenguaje específico. Funciona como un <strong>interruptor de sesgo</strong>: redirige el prior estadístico del modelo desde el corpus general hacia los patrones del dominio real.</p>
 <h3>Por qué los modelos aprenden por analogía, no solo por definición</h3>
 <p>Aunque el system prompt puede <em>definir</em> teóricamente los criterios, los modelos de lenguaje tienen mucha mayor dificultad para aplicar definiciones abstractas que para replicar patrones concretos. Esta asimetría tiene consecuencias prácticas importantes:</p>
 <div class="comparativa">
