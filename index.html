@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v243</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v244</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v243 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v244 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20541,7 +20541,7 @@ Mensaje: {{mensaje}}
 </tbody>
 </table>
 <h3>El error operativo más frecuente</h3>
-<p>La fricción de tener que acceder al entorno seguro para ajustar el prompt de producción lleva a los equipos a "testar rápidamente" una variación en un chat externo (ChatGPT, Gemini, Claude.ai). Este reflejo es la brecha más común. El sistema prompt de producción con criterios reales ha salido de la infraestructura, ha sido procesado por un tercero, y puede haber quedado en los logs de entrenamiento del proveedor.</p>
+<p>La fricción de tener que acceder al entorno seguro para ajustar el prompt de producción lleva a los equipos a "testar rápidamente" una variación en un chat externo (ChatGPT, Gemini, Claude.ai). Este reflejo es la brecha más común. El sistema prompt de producción con criterios reales ha salido de la infraestructura, ha sido procesado por un tercero, y puede quedar retenido o, según el servicio, el plan y la configuración, usarse para mejorar los modelos del proveedor. En los servicios de consumo suele poder desactivarse; los planes empresariales y de API suelen excluirlo por defecto. Verifícalo en los términos vigentes de tu proveedor: cambian con el tiempo.</p>
 <div class="nota">
 <strong>💡 Implementación práctica para evitar este error</strong>
     La solución no es prohibir el testing — es crear un entorno de staging seguro que permita iterar sin salir de la infraestructura. Un repositorio Git privado con dos ramas es suficiente para la mayoría de proyectos: una rama <code>prompt-design</code> con ejemplos ficticios (iterable con herramientas externas), y una rama protegida <code>prompt-production</code> solo accesible desde el entorno de producción. La regla de una frase: <em>"si el prompt contiene criterios que, conocidos por un actor malicioso, le permitirían eludir la moderación — ese prompt no sale de la infraestructura segura"</em>.

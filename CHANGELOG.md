@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v244 (18/12/2026) — Cap. 8, §8.4d (★ Concepto del autor, aprobado): uso de datos por el proveedor (B10)
+
+- «puede haber quedado en los logs de entrenamiento del proveedor» → retención y posible uso para mejorar modelos «según el servicio, el plan y la configuración»; en consumo suele poder desactivarse, en planes empresariales y API suele excluirse por defecto; verificar en los términos vigentes. Sin cifras ni nombres de proveedor.
+
 ## v243 (18/12/2026) — Cap. 8, §8.9: coste del ejercicio medido (B9, cierre)
 
 - «<$1 con gpt-4o-mini» (sin medir) → medición del autor: ejercicio 1, 14 llamadas, ~12.700 tokens, ≈0,002 USD a 0,15/0,60 USD por millón (tarifa de dic. 2026), con la salvedad de que con contextos RAG reales será mayor. Datos en `taller/datos_evaluacion/medicion_coste_ejercicio_8_9.json`.

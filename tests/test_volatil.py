@@ -86,6 +86,7 @@ EDITADOS = EDITADOS + ('Cuando el prefijo del prompt (instrucciones de sistema +
 EDITADOS = EDITADOS + ('Estas técnicas pueden combinarse con DSPy: DSPy proporciona módulos (dspy.ReAct, dspy.Prog',)  # v241
 EDITADOS = EDITADOS + ('Tienes un golden dataset de calidad (≥20 ejemplos) y la métrica está definida',)  # v242
 EDITADOS = EDITADOS + ('Coste estimado por ejecución completa:',)  # v243
+EDITADOS = EDITADOS + ('La fricción de tener que acceder al entorno seguro para ajustar el prompt de producción ll',)  # v244
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
