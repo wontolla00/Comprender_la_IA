@@ -38,3 +38,6 @@ Fragmentos 0261–0274 (mapa de complejidad, §11.1–11.5b, tabla de vulnerabil
 
 ## Aplicado (18/12/2026, commit wip 9f07755)
 A1–A10 aplicados en 0264, 0266, 0273, 0274. Pendientes de decisión del autor: A7 (scoring N2 vs crédito N3; moderación como ejemplo de Anexo III) y A11–A14, más C1–C3. Cifras de NHTSA, Robodebt y Arcom marcadas «no verificadas en el original» (solo vistas en prensa/resúmenes); SREN sin leer el texto legal.
+
+## Aplicado (2): contradicciones
+Propuestas 1-7 y 9: nivel 4 en el mapa 0261; golden dataset N1 >=20, N2 >=50 + adversarial (se retira el 200+); circuit breaker N2 recomendado; objetivo 0262; 80% -> la mayoria; scoring comercial en N2; Anexo III/DSA en N3; frase de ordenes de magnitud en 0274; heuristica del autor en 0271. Pendiente: traslado de 11.5b (decidir en Cap. 12).

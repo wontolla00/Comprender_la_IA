@@ -1,6 +1,7 @@
 <h2 id="s115b" data-nivel="profundidad">11.5b Arquitectura de moderación de contenido: el pipeline en cascada</h2>
 <p>La moderación de contenido a escala es uno de los casos de uso de IA más comunes en producción y uno de los peor diseñados. El error más frecuente es asumir que la respuesta es siempre un LLM — cuando la mayoría de tareas de moderación son tareas de <strong>clasificación</strong>, no de generación, y existen herramientas específicas más adecuadas.</p>
 <h3>La distinción fundamental: clasificación vs comprensión contextual</h3>
+<p>Las latencias, los multiplicadores de coste (50×–200×) y los umbrales de esta sección son órdenes de magnitud del autor, no mediciones.</p>
 <table>
 <thead>
 <tr><th scope="col">Tipo de tarea</th><th scope="col">Herramienta correcta</th><th scope="col">Ejemplo</th><th scope="col">Latencia</th></tr>

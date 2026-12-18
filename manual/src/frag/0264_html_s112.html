@@ -27,7 +27,7 @@
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📋 Requisitos mínimos</div>
 <div style="display:flex;flex-direction:column;gap:4px;">
 <div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Supervisión estadística</div>
-<div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Golden dataset básico (50+ casos)</div>
+<div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Golden dataset básico (≥20 casos)</div>
 <div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Logging de errores</div>
 <div style="background:rgba(255,255,255,.08);border-radius:4px;padding:5px 8px;">Botón de feedback usuario</div>
 </div>
@@ -42,14 +42,14 @@
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:.78rem;">
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">💰 Nivel 2 — Económico</div>
 <p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Errores con impacto económico directo. Reversibles pero con coste real. Mayor superficie de fraude.</p>
-<div style="background:rgba(251,191,36,.15);border-radius:5px;padding:7px 10px;"><strong>Ejemplos:</strong> scoring de riesgo, optimización de precios, recomendaciones financieras, gestión de inventario automatizada</div>
+<div style="background:rgba(251,191,36,.15);border-radius:5px;padding:7px 10px;"><strong>Ejemplos:</strong> scoring comercial (leads, precios), optimización de precios, recomendaciones financieras, gestión de inventario automatizada</div>
 </div>
 <div><div style="color:#fbbf24;font-weight:700;margin-bottom:6px;">📋 Requisitos mínimos</div>
 <div style="display:flex;flex-direction:column;gap:4px;">
 <div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">HOTL (Human On The Loop)</div>
-<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Golden dataset robusto (200+ casos)</div>
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Golden dataset robusto (≥50 casos + evaluación adversarial)</div>
 <div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Patrón sándwich completo</div>
-<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Circuit breaker configurado</div>
+<div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Circuit breaker (recomendado)</div>
 <div style="background:rgba(251,191,36,.1);border-radius:4px;padding:5px 8px;">Audit trail de decisiones</div>
 </div>
 </div>
@@ -75,7 +75,7 @@
 </div>
 </div>
 <div><div style="color:#86efac;font-weight:700;margin-bottom:6px;">📜 AI Act</div>
-<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Alto riesgo (Anexo III). Evaluación de conformidad antes del deployment. Registro en base de datos UE.</p>
+<p style="color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:6px;">Normalmente alto riesgo (Anexo III) cuando afecta a empleo, crédito o servicios esenciales; la moderación de contenido se rige sobre todo por el DSA. Evaluación de conformidad antes del deployment. Registro en base de datos UE.</p>
 <div style="background:rgba(219,39,119,.15);border-radius:5px;padding:7px 10px;font-size:.75rem;"><strong>HITL requerido:</strong> Sí, en todas las decisiones que afecten individualmente</div>
 </div>
 </div>
