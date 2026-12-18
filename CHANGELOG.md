@@ -2,6 +2,21 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v246 (18/12/2026) — Cap. 10 (agentes) y traslados: revisión de contenido, fuentes verificadas, citas no verificadas marcadas
+
+Versión que agrupa los commits «wip» posteriores a v245 (Caps. 8–10 y traslados), sin regenerar entre ellos.
+
+**Cap. 10 — errores corregidos y fuentes**
+- §10.3b (RLM) y §10.4 (tabla de Microsoft Agent Framework) corregidos contra las fuentes originales; §10.2 con identificadores arXiv (Kim et al., Tran y Kiela, Jwalapuram et al.).
+- §10.9.8: la cita textual de Hegel (traducción con derechos) sustituida por paráfrasis; §10.10: Estonia, AISVS (Req. 9.5.6 y 9.5.8; el «Req. 10.6.1» citado no existe), Amodei y DseWiki reescritos según las fuentes.
+- §10.9: Procedural Graphs («muestra», 19 victorias, 2 empates y 3 derrotas; la puerta acepta si no empeora) y Zhang et al. (conjunto de desarrollo) corregidos.
+- Cifras y afirmaciones sin verificar marcadas «no verificada» (Jwalapuram, Tran y Kiela, Uber, DseWiki).
+- Módulo 3: «el 70 % de este módulo» → «buena parte».
+
+**Traslados**
+- §8.8b → §10.4d (orquestación en grafo); §8.4d → §21.7b (confidencialidad de artefactos); recuadros «El negocio pregunta» e «intent-first» de §5.2 → §6.12. Se conservan los ids antiguos `s88b` y `s84d` como anclas de alias. Actualizados orden, índices, glosario, remisiones y duraciones.
+- §9.7: párrafo nuevo sobre Panigrahy et al. (arXiv:2605.22883).
+
 ## v245 (18/12/2026) — Caps. 8 y 9: revisión de contenido (errores, fuentes, cifras orientativas, modelos fechados)
 
 Versión que agrupa 20 commits «wip» sin regenerar (un solo `index.html` para los Caps. 8 y 9, por decisión del autor de no multiplicar versiones).

@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v245</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v246</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v245 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v246 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1489,7 +1489,6 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s84">· 8.4 Evaluación de prompts: de A/B testing a métricas sistemáticas</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s84b">· 8.4b Zero-shot prompting: alcance y límites reales</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s84c">· 8.4c Few-shot como técnica de calibración cultural y de dominio</a></div>
-<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s84d">· 8.4d Confidencialidad de los artefactos de producción: qué proteger y por qué</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s85">· 8.5 Optimización algorítmica de prompts: DSPy</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s86">· 8.6 Automatización de pruebas de prompt en CI/CD</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#cap87">· 8.7 Gestión de prompts en producción</a></div>
@@ -1499,7 +1498,6 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s87b3">· 8.7b.3 El inventario de instrucciones con procedencia</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s87b4">· 8.7b.4 Protocolo de migración de modelo</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s88">· 8.8 Reducción de coste y latencia</a></div>
-<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s88b">· 8.8b Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s89">· 8.9 Ejercicios prácticos</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#lab-cap8-prompt">· Lab. Cap. 8 — Prompt engineering frágil (4 casos)</a></div>
 <div class="toc-item"><a href="#cap9">Cap. 9 — Modelos de razonamiento nativo <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· incl. 9.6 entrenamiento, 9.7 casos</span></a><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span><span style="background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">📘 Recomendado</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 2 h 25 min</span></div>
@@ -1529,6 +1527,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s104">· 10.4 Arquitecturas de agentes en producción</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s104b">· 10.4b Condiciones de parada del loop de agente: las ocho salidas</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s104c">· 10.4c Admission control proactivo: negarse a empezar</a></div>
+<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s104d">· 10.4d Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s105">· 10.5 El patrón sándwich: la arquitectura de producción segura</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s105b">· 10.5b El mismo principio aplicado a agentes de larga duración: builder ≠ judge</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s105c">· 10.5c Autorización y aislamiento multi-tenant: la guardrail que falta en el Patrón Sándwich básico</a></div>
@@ -1697,6 +1696,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s215">· 21.5 Exfiltración: la "tríada letal" y los canales de salida que no parecen canales</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s216">· 21.6 Seguridad de agentes y MCP: cuando el atacante escribe tus herramientas</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s217">· 21.7 Patrones de diseño que sí reducen el riesgo</a></div>
+<div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s217b">· 21.7b Confidencialidad de los artefactos de producción: qué proteger y por qué</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s218">· 21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026)</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s219">· 21.9 Qué controlas y qué NO garantizas</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s2110">· 21.10 El protocolo de 5 pasos: atacar → medir → defender → verificar → documentar</a></div>
@@ -2031,13 +2031,13 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 </tbody>
 </table>
 </div>
-<p style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem;font-style:italic;">⚠️ Alerta específica: si eres analista BI sin Python y llegas a Cap. 8 (DSPy), te bloqueará. Salta directamente a Cap. 9 o lee solo las secciones 8.1–8.4d que no requieren código.</p>
+<p style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem;font-style:italic;">⚠️ Alerta específica: si eres analista BI sin Python y llegas a Cap. 8 (DSPy), te bloqueará. Salta directamente a Cap. 9 o lee solo las secciones 8.1–8.4c que no requieren código.</p>
 </div>
 <div class="callout" id="ruta-mvp-detalle" style="border-left:5px solid #7c3aed;background:#f5f3ff;">
 <strong>🎯 Ruta MVP — Si solo tienes tiempo para lo esencial</strong>
     Si tu objetivo es estar operativo en producción lo antes posible, esta es la secuencia mínima con el mayor retorno. Es la versión detallada, con sub-secciones, de las cuatro tarjetas rápidas al principio de este módulo y de la tabla de prerrequisitos de más arriba — las tres describen las mismas rutas a distinto nivel de zoom:<br/><br/>
 <strong>Perfil Ingeniero / Datos:</strong> Cap. 1–3 (puente datos→IA) → Cap. 5–7 (RAG + búsqueda avanzada) → Cap. 12 (arquitectura sándwich) → Cap. 13 (QA y golden dataset) → Cap. 15 (MLOps) → Apéndice A (costes)<br/><br/>
-<strong>Perfil Analista BI / Datos:</strong> misma ruta que Ingeniero/Datos arriba, con un matiz: Cap. 8 (DSPy) requiere Python y puede bloquear — si no programas, sáltalo o lee solo 8.1–8.4d (ver alerta específica más abajo) y continúa directamente por Cap. 9<br/><br/>
+<strong>Perfil Analista BI / Datos:</strong> misma ruta que Ingeniero/Datos arriba, con un matiz: Cap. 8 (DSPy) requiere Python y puede bloquear — si no programas, sáltalo o lee solo 8.1–8.4c (ver alerta específica más abajo) y continúa directamente por Cap. 9<br/><br/>
 <strong>Perfil Arquitecto / Producción:</strong> Cap. 5–10 (fundamentos técnicos completos) → Cap. 12–13 (producción y QA) → Cap. 15 (MLOps RAG) → Apéndice A → <a href="#cap16">Cap. 16</a> si el sistema es de alto riesgo<br/><br/>
 <strong>Perfil Gobernanza / Compliance:</strong> Cap. 0 (alucinaciones y límites) → Cap. 11 (niveles de criticidad) → Cap. 14 (supervisión humana) → <a href="#cap16">Cap. 16</a> (AI Act) → Apéndice B (autoevaluación)<br/><br/>
 <strong>Perfil Dirigente / Sponsor ejecutivo:</strong> la versión aún más corta de la ruta Gobernanza / Compliance, para quien solo tiene una hora: Cap. 11.1 (test rápido de criticidad) → Cap. 14.1–14.2b (supervisión real vs. decorativa; derechos de decisión) → <a href="#s162">Cap. 16.2</a> (tu rol y tu responsabilidad ante el AI Act) → Cap. 14.5 (los seis elementos de infraestructura). No requiere ninguna sección técnica: son las cuatro paradas que responden "¿quién decide realmente, y podría demostrarlo?"<br/><br/>
@@ -13048,32 +13048,9 @@ function score(){
       ↳ <strong>Por qué RAG funciona:</strong> RAG no "enseña" cosas nuevas al modelo — no modifica sus pesos. Lo que hace es meter información actualizada y específica directamente en el prompt, para que la atención trabaje sobre ella en tiempo real en lugar de depender solo del conocimiento estático de los pesos. Si quieres cambiar lo que el modelo "sabe" de forma permanente, necesitas fine-tuning o reentrenamiento, no RAG.
     </div>
 </div>
-<div class="qa-box" style="margin-top:0;">
-<div class="qa-label">💬 El negocio pregunta</div>
-<div class="qa-q">En las reuniones de proyecto, arquitectura dice que "falta contexto", producto dice que "falta contexto" y negocio dice que "falta contexto" — y cada uno propone una solución distinta. ¿Es la misma palabra?</div>
-<div class="qa-a">
-<p>No. "Contexto" se usa hoy para tres cosas que operan en capas distintas, resueltas por perfiles distintos, con herramientas distintas. Confundirlas es la causa más frecuente de que un proyecto de IA empresarial se estanque discutiendo la palabra equivocada:</p>
-<table>
-<thead><tr><th scope="col">Altitud</th><th scope="col">Qué pregunta</th><th scope="col">Quién la posee</th><th scope="col">Se resuelve con</th></tr></thead>
-<tbody>
-<tr><td><strong>Intent</strong> (negocio)</td><td>¿Para qué existe esto? ¿Hacia dónde apunta la decisión?</td><td>Producto, negocio, dirección</td><td>Objetivos explícitos, políticas, criterios de priorización</td></tr>
-<tr><td><strong>Meaning</strong> (arquitectura de la información)</td><td>¿Qué significa "cliente", "riesgo", "calidad" en esta organización?</td><td>Arquitectos de datos, gobierno del dato</td><td>Glosarios, ontologías, modelos conceptuales, grafos de entidades</td></tr>
-<tr><td><strong>Window</strong> (ingeniería)</td><td>¿Qué tokens caben realmente en la llamada al modelo, y en qué orden?</td><td>Ingenieros de IA/ML</td><td>Chunking, recuperación, re-ranking, compresión de contexto (ver 5.2 más abajo)</td></tr>
-</tbody>
-</table>
-<p>Las tres son necesarias y ninguna sustituye a las otras. Un glosario de negocio impecable (meaning) no ayuda si el prompt satura la ventana con ruido (window). Una ventana de contexto perfectamente diseñada no sirve de nada si nadie ha decidido qué se supone que el sistema debe priorizar cuando dos objetivos entran en conflicto (intent). Y un "intent" bien redactado en un documento no es meaning: sigue necesitando definiciones sólidas debajo para no quedarse en aspiración vacía.</p>
-</div>
-<div class="qa-coda">
-      ↳ <strong>Señal de alarma:</strong> si en una reunión alguien dice "necesitamos añadir contexto a la IA" y nadie pregunta "¿a qué altitud te refieres?", es probable que el proyecto termine resolviendo la altitud equivocada — casi siempre la más fácil de medir (window), no la que realmente estaba bloqueando el resultado (intent).
-    </div>
-</div>
-<div class="callout" style="border-left:5px solid #f59e0b;background:#fffbeb;">
-<strong>⚠️ El error simétrico: "intent-first" como nueva ortodoxia</strong>
-    Una corriente de pensamiento reciente (sin una fuente única que citar aquí) reacciona contra el exceso de "ontología" y "contexto" como palabras de moda proponiendo lo contrario: que lo único que de verdad necesita un agente es <em>intent</em> — bien escrito, dirigido, "hacia dónde apunta la decisión" — y que context/semántica son pasivos, secundarios. El diagnóstico de origen es correcto (intent mal formulado es la causa más común de fracaso en transformación); la conclusión no se sigue. Es el mismo error que el recuadro anterior nombra, con el signo cambiado: declarar ganadora una altitud en vez de diagnosticar cuál falta. Un intent impecable sin meaning (glosario, ontología, definiciones acordadas) es aspiración vacía — el propio argumento intent-first lo admite de pasada y luego lo olvida. Y un intent perfecto que no quepa o se pierda en la window sigue sin llegar al modelo. Las tres altitudes son co-necesarias; no hay "-first" que valga. Lo que sí es aprovechable de esa corriente: su definición operativa de un buen intent —lenguaje natural, markdown, enlaces, legible por humano y máquina— coincide, punto por punto, con la definición de <a href="#s612">DocLang (§6.12)</a> de este manual, con la ventaja de que aquí ya está resuelta la gobernanza documental asociada (§6.12.4) que esa corriente todavía no aborda.
-  </div>
 <div class="callout">
 <strong>💡 Por qué esto importa para la arquitectura</strong>
-    La ventana de contexto (context window) es el límite de cuántos tokens puede "ver" el modelo simultáneamente. Lo que queda fuera de esa ventana no existe para el modelo: ni recuerdos, ni instrucciones anteriores, ni documentos que recuperaste hace tres turnos. Diseñar para este límite —qué pones dentro, qué dejas fuera y en qué orden— es una decisión de arquitectura crítica que muchos equipos descuidan. Esta es la altitud <strong>window</strong> de la caja anterior — la única de las tres que se resuelve puramente con ingeniería.
+    La ventana de contexto (context window) es el límite de cuántos tokens puede "ver" el modelo simultáneamente. Lo que queda fuera de esa ventana no existe para el modelo: ni recuerdos, ni instrucciones anteriores, ni documentos que recuperaste hace tres turnos. Diseñar para este límite —qué pones dentro, qué dejas fuera y en qué orden— es una decisión de arquitectura crítica que muchos equipos descuidan. Esta es la altitud <strong>window</strong>, una de las tres de «contexto» que distingue <a href="#s612">§6.12</a> — la única de las tres que se resuelve puramente con ingeniería.
   </div>
 <hr class="sep"/>
 <details class="sec-plegada" style="border:1px solid var(--border,#e2e8f0);border-radius:10px;margin:28px 0;padding:0 18px 12px;background:#fffdf5;">
@@ -18663,6 +18640,29 @@ function memUpdate() {
 <strong>⚡ Dato normativo — alta caducidad</strong><br/>
   DocLang fue anunciado en junio de 2026. Es un estándar emergente sin adopción consolidada en el momento de escribir este manual. Se incluye no como solución establecida sino como <strong>debate abierto</strong> que todo arquitecto de sistemas RAG debería conocer.
 </div>
+<div class="qa-box" style="margin-top:0;">
+<div class="qa-label">💬 El negocio pregunta</div>
+<div class="qa-q">En las reuniones de proyecto, arquitectura dice que "falta contexto", producto dice que "falta contexto" y negocio dice que "falta contexto" — y cada uno propone una solución distinta. ¿Es la misma palabra?</div>
+<div class="qa-a">
+<p>No. "Contexto" se usa hoy para tres cosas que operan en capas distintas, resueltas por perfiles distintos, con herramientas distintas. Confundirlas es la causa más frecuente de que un proyecto de IA empresarial se estanque discutiendo la palabra equivocada:</p>
+<table>
+<thead><tr><th scope="col">Altitud</th><th scope="col">Qué pregunta</th><th scope="col">Quién la posee</th><th scope="col">Se resuelve con</th></tr></thead>
+<tbody>
+<tr><td><strong>Intent</strong> (negocio)</td><td>¿Para qué existe esto? ¿Hacia dónde apunta la decisión?</td><td>Producto, negocio, dirección</td><td>Objetivos explícitos, políticas, criterios de priorización</td></tr>
+<tr><td><strong>Meaning</strong> (arquitectura de la información)</td><td>¿Qué significa "cliente", "riesgo", "calidad" en esta organización?</td><td>Arquitectos de datos, gobierno del dato</td><td>Glosarios, ontologías, modelos conceptuales, grafos de entidades</td></tr>
+<tr><td><strong>Window</strong> (ingeniería)</td><td>¿Qué tokens caben realmente en la llamada al modelo, y en qué orden?</td><td>Ingenieros de IA/ML</td><td>Chunking, recuperación, re-ranking, compresión de contexto (ver §5.2)</td></tr>
+</tbody>
+</table>
+<p>Las tres son necesarias y ninguna sustituye a las otras. Un glosario de negocio impecable (meaning) no ayuda si el prompt satura la ventana con ruido (window). Una ventana de contexto perfectamente diseñada no sirve de nada si nadie ha decidido qué se supone que el sistema debe priorizar cuando dos objetivos entran en conflicto (intent). Y un "intent" bien redactado en un documento no es meaning: sigue necesitando definiciones sólidas debajo para no quedarse en aspiración vacía.</p>
+</div>
+<div class="qa-coda">
+      ↳ <strong>Señal de alarma:</strong> si en una reunión alguien dice "necesitamos añadir contexto a la IA" y nadie pregunta "¿a qué altitud te refieres?", es probable que el proyecto termine resolviendo la altitud equivocada — casi siempre la más fácil de medir (window), no la que realmente estaba bloqueando el resultado (intent).
+    </div>
+</div>
+<div class="callout" style="border-left:5px solid #f59e0b;background:#fffbeb;">
+<strong>⚠️ El error simétrico: "intent-first" como nueva ortodoxia</strong>
+    Una corriente de pensamiento reciente (sin una fuente única que citar aquí) reacciona contra el exceso de "ontología" y "contexto" como palabras de moda proponiendo lo contrario: que lo único que de verdad necesita un agente es <em>intent</em> — bien escrito, dirigido, "hacia dónde apunta la decisión" — y que context/semántica son pasivos, secundarios. El diagnóstico de origen es correcto (intent mal formulado es la causa más común de fracaso en transformación); la conclusión no se sigue. Es el mismo error que el recuadro anterior nombra, con el signo cambiado: declarar ganadora una altitud en vez de diagnosticar cuál falta. Un intent impecable sin meaning (glosario, ontología, definiciones acordadas) es aspiración vacía — el propio argumento intent-first lo admite de pasada y luego lo olvida. Y un intent perfecto que no quepa o se pierda en la window sigue sin llegar al modelo. Las tres altitudes son co-necesarias; no hay "-first" que valga. Lo que sí es aprovechable de esa corriente: su definición operativa de un buen intent —lenguaje natural, markdown, enlaces, legible por humano y máquina— coincide, punto por punto, con la definición de DocLang de esta sección, con la ventaja de que aquí ya está resuelta la gobernanza documental asociada (§6.12.4) que esa corriente todavía no aborda.
+  </div>
 <h3 id="s6121">6.12.1 El problema que DocLang intenta resolver</h3>
 <p>Todas las arquitecturas cubiertas en este capítulo — vectorial, jerárquica, GraphRAG, Wiki Memory, MeMo — comparten un punto de partida silencioso: el documento original fue escrito para ser leído por humanos. El pipeline de IA lo transforma después: lo fragmenta, lo vectoriza, lo indexa, lo reescribe para la wiki, lo destila en pesos. Esta transformación es costosa, frágil y siempre implica pérdida de información.</p>
 <p>DocLang invierte esa lógica. En lugar de transformar documentos humanos para que las máquinas los entiendan, propone crear documentos que nazcan ya en un formato nativo para IA — estructurado, semánticamente etiquetado, con roles de lectura y orden explícitos. Es, en la analogía de sus promotores, lo que HTML fue para la web: no un formato para mostrar a humanos, sino un estándar para que los sistemas lo interpreten consistentemente.</p>
@@ -20489,67 +20489,7 @@ Mensaje: {{mensaje}}
 <li>Evita el riesgo de sobreajuste a un corpus pequeño o sesgado</li>
 </ul>
 <p>El fine-tuning pasa a ser pertinente cuando el few-shot no supera el 85% de precisión en el golden dataset y se dispone de más de 1.000 ejemplos etiquetados de calidad — típicamente entre 9 y 12 meses tras el lanzamiento de un sistema en producción. Son umbrales orientativos del autor, un orden de magnitud ilustrativo y no un estándar: el punto de cruce real depende de la criticidad de la tarea, el coste de cada tipo de error, la calidad del corpus y la capacidad del modelo base. Como en la tabla de mitigación de alucinaciones (§0.4.2), una cifra redonda sin fuente ni metodología es una heurística de partida, no una métrica empírica.</p>
-<h2 id="s84d" data-nivel="profundidad">8.4d Confidencialidad de los artefactos de producción: qué proteger y por qué</h2>
-<p>La ingeniería de prompts cubre habitualmente el diseño y la iteración de los prompts. Pero no aborda una cuestión crítica para los sistemas en producción: <strong>¿qué artefactos del sistema IA deben ser tratados como secretos operativos?</strong> Esta pregunta no es teórica — tiene implicaciones directas sobre la seguridad del sistema.</p>
-<div class="callout concept">
-<h4 id="ca-brechas-sistema">📐 Concepto del autor: La carta de las brechas del sistema <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
-<p>El system prompt de producción de un sistema de moderación contiene, necesariamente, los criterios exactos que activan cada nivel de alerta, las formulaciones que distinguen un contenido problemático de uno legítimo, y los ejemplos frontera que calibran el modelo. Estos criterios son, desde la perspectiva de un actor malicioso, una <em>carta de las brechas del sistema</em>: un mapa de qué formulaciones evitar para no ser detectado.</p>
-<p>Esta información tiene un estatuto diferente al resto del conocimiento técnico del proyecto. No es confidencial porque sea un secreto empresarial — es confidencial porque su difusión degrada activamente la eficacia del sistema de protección de los usuarios.</p>
-</div>
-<h3>La distinción fundamental: artefactos de diseño vs artefactos operativos</h3>
-<table>
-<thead>
-<tr><th scope="col">Artefacto</th><th scope="col">Clasificación</th><th scope="col">¿Puede circular fuera de la infraestructura segura?</th><th scope="col">Justificación</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Arquitectura de la pipeline (capas, latencias, herramientas elegidas)</td>
-<td><span style="color:var(--green);font-weight:600">Público / Diseño</span></td>
-<td>Sí — documentación, reuniones, herramientas de colaboración externas</td>
-<td>Información genérica, no revela los criterios de activación</td>
-</tr>
-<tr>
-<td>Elección de modelos (NudeNet, Llama 3, umbrales generales &gt;95%)</td>
-<td><span style="color:var(--green);font-weight:600">Público / Diseño</span></td>
-<td>Sí</td>
-<td>Estándares técnicos publicados, sin valor de ingeniería inversa</td>
-</tr>
-<tr>
-<td>Estructura del system prompt (rol, formato de salida, lógica general)</td>
-<td><span style="color:var(--gold);font-weight:600">Interno / Diseño</span></td>
-<td>Sí, durante la fase de desarrollo</td>
-<td>La estructura sin el contenido no revela los criterios reales</td>
-</tr>
-<tr>
-<td><strong>System prompt de producción</strong> con criterios reales y formulaciones exactas</td>
-<td><span style="color:var(--red);font-weight:600">Confidencial / Operativo</span></td>
-<td><strong>No</strong> — solo en la infraestructura segura</td>
-<td>Carta de las brechas: revela exactamente qué formulaciones evitan la detección</td>
-</tr>
-<tr>
-<td><strong>Ejemplos few-shot de producción</strong> con casos límite reales de la plataforma</td>
-<td><span style="color:var(--red);font-weight:600">Confidencial / Operativo</span></td>
-<td><strong>No</strong></td>
-<td>Revela los comportamientos en el límite de lo tolerable</td>
-</tr>
-<tr>
-<td><strong>Corpus etiquetado</strong> de casos reales de moderación</td>
-<td><span style="color:var(--red);font-weight:600">Confidencial / Datos</span></td>
-<td><strong>No</strong> — puede contener datos indirectamente identificables</td>
-<td>RGPD Art. 9 + riesgo de identificación indirecta de usuarios sancionados</td>
-</tr>
-</tbody>
-</table>
-<h3>El error operativo más frecuente</h3>
-<p>La fricción de tener que acceder al entorno seguro para ajustar el prompt de producción lleva a los equipos a "testar rápidamente" una variación en un chat externo (ChatGPT, Gemini, Claude.ai). Este reflejo es la brecha más común. El sistema prompt de producción con criterios reales ha salido de la infraestructura, ha sido procesado por un tercero, y puede quedar retenido o, según el servicio, el plan y la configuración, usarse para mejorar los modelos del proveedor. En los servicios de consumo suele poder desactivarse; los planes empresariales y de API suelen excluirlo por defecto. Verifícalo en los términos vigentes de tu proveedor: cambian con el tiempo.</p>
-<div class="nota">
-<strong>💡 Implementación práctica para evitar este error</strong>
-    La solución no es prohibir el testing — es crear un entorno de staging seguro que permita iterar sin salir de la infraestructura. Un repositorio Git privado con dos ramas es suficiente para la mayoría de proyectos: una rama <code>prompt-design</code> con ejemplos ficticios (iterable con herramientas externas), y una rama protegida <code>prompt-production</code> solo accesible desde el entorno de producción. La regla de una frase: <em>"si el prompt contiene criterios que, conocidos por un actor malicioso, le permitirían eludir la moderación — ese prompt no sale de la infraestructura segura"</em>.
-  </div>
-<div class="warning">
-<strong>⚠️ Alcance de esta regla: no solo el código</strong>
-    La confidencialidad de los artefactos operativos se aplica también a los canales de comunicación del equipo. El system prompt de producción no debería circular por Slack, email no cifrado o documentos compartidos sin control de acceso. Esto es independiente de si la plataforma cumple con el RGPD sobre datos de usuarios — es una cuestión de seguridad operativa del sistema de moderación.
-  </div>
+<p>Los system prompts de producción con criterios reales y los ejemplos few-shot de casos límite tienen además reglas de confidencialidad: véase <a href="#s217b">§21.7b</a>.</p>
 <h2 id="s85">8.5 Optimización algorítmica de prompts: DSPy</h2>
 <p>El ajuste manual de prompts —probar, observar, modificar, repetir— es el método más común, pero también el menos eficiente. Existen frameworks que tratan el prompt como un programa optimizable, no como una instrucción de lenguaje natural.</p>
 <h3>¿Qué es DSPy?<span class="version-badge">2025-11</span></h3>
@@ -20903,37 +20843,6 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="lab-fix"><strong>Corrección:</strong> Añadir instrucción de fallback explícita: "Si no encuentras un importe total claro, devuelve null y explica qué encontraste." Añadir ejemplos few-shot con casos de borde. Medir estabilidad con 20+ facturas reales del corpus de producción.</div>
 </div>
 </div>
-</div>
-<h2 id="s88b" data-nivel="profundidad">8.8b Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</h2>
-<div class="callout">
-<strong>🧵 Por qué esto no es GraphRAG</strong>
-    El Cap. 6 (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
-  </div>
-<p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que la fiabilidad se multiplica a lo largo de una cadena de agentes, y que cada nodo añade además su propia latencia. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
-<h3>1 · Ver el grafo que ya tienes</h3>
-<p>Antes de escribir código de orquestación, dibuja el grafo real del trabajo: nodos = encargos concretos (no "agentes" genéricos), aristas = dependencias de datos reales, no el orden en que se te ocurrió escribirlos. La pregunta que separa una dependencia real de una arbitraria es simple: ¿el nodo B necesita literalmente un output de A para empezar, o solo lo estás secuenciando por costumbre? La mayoría de pipelines "agénticos" que se comportan como cadenas lineales tienen, en realidad, un grafo con mucho más paralelismo disponible del que su implementación aprovecha.</p>
-<h3>2 · Mover la flota</h3>
-<p>Con el grafo real identificado, tres patrones cubren la mayoría de los casos de producción:</p>
-<table>
-<thead><tr><th scope="col">Patrón</th><th scope="col">Cuándo</th><th scope="col">Riesgo si se aplica mal</th></tr></thead>
-<tbody>
-<tr><td><strong>Fan-out / fan-in en barrera</strong></td><td>Subtareas independientes que después deben converger (p. ej. analizar 5 documentos en paralelo, sintetizar al final)</td><td>La barrera espera al nodo más lento; un solo nodo colgado bloquea todo el fan-in</td></tr>
-<tr><td><strong>Patrón diamante</strong></td><td>Una entrada se bifurca en caminos que se recombinan antes de continuar (p. ej. verificación + generación en paralelo, fusión posterior)</td><td>Fusionar salidas de caminos que evaluaron cosas distintas produce una síntesis que parece coherente y no lo es</td></tr>
-<tr><td><strong>Enrutado en tiempo de ejecución</strong></td><td>El propio grafo decide, según el resultado de un nodo, qué rama activar a continuación</td><td>El grafo deja de ser auditable estáticamente — hace falta loggear la decisión de enrutado, no solo el output de cada nodo</td></tr>
-</tbody>
-</table>
-<h3>3 · Confiar en lo que sale</h3>
-<p>Un grafo con más nodos tiene más superficie de fallo silencioso, no menos: cada arista es un punto donde un output plausible pero incorrecto se propaga sin que nada lo detecte. Tres medidas, en orden de coste creciente:</p>
-<ul>
-<li><strong>Verificación adversarial</strong> — un nodo cuya única función es intentar refutar el output del nodo anterior, no reformularlo con otras palabras, y que recibe el output y el criterio de aceptación pero no el historial de razonamiento del nodo que lo produjo (contexto fresco), para no heredar su encuadre. Aplica el mismo principio de §12.2 (el verificador no puede compartir el encuadre del que verifica) al interior del grafo.</li>
-<li><strong>Aislamiento de nodos</strong> — cada nodo recibe solo el contexto que necesita, no el historial completo del grafo. Reduce la propagación de un error de encuadre temprano a todos los nodos posteriores, al coste de que el nodo aislado puede repetir un error que otro nodo ya corrigió.</li>
-<li><strong>Ciclos con convergencia garantizada ("loop until dry")</strong> — cuando un nodo puede reintentar, el ciclo necesita una condición de parada explícita e independiente del propio nodo (número máximo de iteraciones, o un criterio de convergencia medido desde fuera), no "hasta que el modelo diga que ya está bien".</li>
-</ul>
-<h3>4 · Que no arruine el presupuesto</h3>
-<p>La regla que ya viste en §8.8 (reducción de coste) aplica con más fuerza cuantos más nodos tiene el grafo: no todos los nodos necesitan el mismo modelo. Escalona el coste por nodo según lo que ese nodo realmente decide — un modelo barato y rápido para nodos de clasificación o extracción estructurada, uno caro solo en los nodos donde el razonamiento en sí es el producto. El pipeline lineal es el comportamiento por defecto del grafo; el fan-out con barrera es la excepción que se activa solo donde el paralelismo genuino lo justifica, no la arquitectura por defecto de cada nodo nuevo que se añade.</p>
-<div class="callout concept">
-<h4 id="ca-grafo-diagnostico">📐 Concepto del autor: el grafo no sustituye al diagnóstico de §8.0b <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
-<p>Es tentador tratar la orquestación en grafo como la solución por defecto una vez que se domina el patrón. No lo es. Cada nodo añadido es, simultáneamente, más superficie de fallo (bloque 3), más latencia acumulada, menor fiabilidad conjunta (§10.3) y más coste (bloque 4). El grafo de ejecución es la respuesta correcta cuando el grafo del trabajo (bloque 1) ya tiene paralelismo real que un pipeline lineal no puede expresar — no cuando un pipeline lineal ya resolvería el problema y el grafo solo lo hace parecer más sofisticado.</p>
 </div>
 <h2 id="s89">8.9 Ejercicios prácticos<span class="version-badge">2025-11</span></h2>
 <p>Los ejercicios siguientes se copian en un notebook propio (el manual no distribuye un archivo <code>.ipynb</code> aparte):</p>
@@ -21789,6 +21698,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <p>En un agente, el escalado es diferente. En cada iteración, el agente reenvía todo su historial acumulado como contexto de entrada. El paso 1 envía solo el prompt inicial. El paso 2 envía el prompt + el resultado del paso 1. El paso 3 envía todo lo anterior + el resultado del paso 2. El último paso de una cadena de N iteraciones envía la suma de todos los contextos anteriores. El coste de tokens de entrada en el paso N es proporcional a N × longitud_media_de_paso. Multiplicado por el coste de tokens de salida en cada paso, el gasto total crece aproximadamente como N², no como N. El prompt caching (<a href="#s88">§8.8</a>) reduce mucho este término en la práctica, porque el historial repetido se cobra a una fracción del precio de entrada, pero no lo elimina: la regla de presupuesto sigue valiendo.</p>
 <p>En la práctica: diez pasos de un agente no cuestan diez veces más que un paso — cuestan sustancialmente más, porque el último paso reenvía el historial acumulado de los nueve anteriores. Este crecimiento no es lineal sino cuasi-cuadrático, y es la razón técnica por la que los agentes requieren siempre un <code>max_iterations</code> explícito como control de presupuesto, no solo como control de calidad.</p>
 <p><strong>Regla de presupuesto:</strong> antes de desplegar un agente en producción, estima el coste no del caso medio sino del caso con el número máximo de iteraciones permitidas. Si ese número es tolerable, el agente es viable. Si no, reduce el límite de iteraciones o descompón el problema en un workflow con pasos fijos.</p>
+<p>El mismo razonamiento vale para la energía. Un estudio de contabilidad por objetivo (Panigrahy et al., <a href="https://arxiv.org/abs/2605.22883" target="_blank" rel="noopener">arXiv 2605.22883</a>, v3, noviembre de 2026; 11.621 objetivos, ocho modelos, tres plataformas de hardware) estima que cada intento fallido añade aproximadamente la energía de un intento completo, mientras que la energía por llamada casi no cambia: medir por llamada o por token oculta el coste de los reintentos. En 6 de 14 clasificaciones, ordenar los modelos por energía por objetivo logrado, en lugar de por objetivo enviado, cambió el modelo elegido.</p>
 <p style="font-size:.82rem;color:var(--muted);font-family:system-ui,sans-serif;margin-top:8px;">Marco basado en: Valenzuela, J. (2026). «Por qué tu agente de IA cuesta más de lo que debería.»</p>
 </div>
 <h2 id="s97b" data-vida="volatil" data-nivel="profundidad">9.7b Cómputo en inferencia: generar y elegir <span class="version-badge caducidad-alta">2026-10 · caduca rápido</span></h2>
@@ -23713,7 +23623,7 @@ renderQuestion();
 </div>
 <div class="nota" id="s102-cuando-varios-2026-12">
 <strong>🔎 Matiz (2026-12) · ¿Uno o varios agentes? Seis fuentes, y lo que ninguna prueba</strong>
-<p>La última fila de la tabla («Considera arquitectura multi-agente. Con mucha precaución») avisa de que hay que ir con cuidado, pero no dice cuándo compensa. Seis fuentes leídas en diciembre de 2026 permiten dar criterios. Son de dos clases de fuerza distinta: tres de proveedores de modelos (la guía de OpenAI sobre agentes y dos textos de Anthropic: su artículo de enero de 2026 sobre cuándo usar varios agentes y la descripción de su sistema de investigación) y tres estudios (Kim et al., Tran y Kiela, y Jwalapuram et al.).</p>
+<p>La última fila de la tabla («Considera arquitectura multi-agente. Con mucha precaución») avisa de que hay que ir con cuidado, pero no dice cuándo compensa. Seis fuentes leídas en diciembre de 2026 permiten dar criterios. Son de dos clases de fuerza distinta: tres de proveedores de modelos (la guía de OpenAI sobre agentes y dos textos de Anthropic: su artículo de enero de 2026 sobre cuándo usar varios agentes y la descripción de su sistema de investigación) y tres estudios (Kim et al., arXiv:2512.08296; Tran y Kiela, arXiv:2604.02460; y Jwalapuram et al., arXiv:2606.13003).</p>
 <table>
 <thead><tr><th scope="col">Pregunta</th><th scope="col">Qué dicen las fuentes</th></tr></thead>
 <tbody>
@@ -23721,12 +23631,12 @@ renderQuestion();
 <tr><td>¿Cuándo compensan varios?</td><td>Anthropic: cuando el contexto se contamina con información irrelevante, cuando el trabajo se puede paralelizar y cuando la especialización mejora la elección de herramientas; fuera de esos casos, el coste de coordinar suele superar el beneficio. OpenAI: cuando las instrucciones acumulan muchas ramas condicionales o hay muchas herramientas, o muy parecidas entre sí.</td></tr>
 <tr><td>¿Cómo se divide?</td><td>Por el contexto que necesita cada parte, no por tipo de trabajo. Anthropic describe el reparto en planificador, implementador, probador y revisor como un «teléfono escacharrado» en el que cada traspaso pierde información. Kim et al. lo ven en datos con presupuesto igualado: una tarea descomponible (finanzas) gana hasta un 80,8 %, y una secuencial (planificación en Minecraft) pierde entre un 39 % y un 70 %.</td></tr>
 <tr><td>¿Hay un umbral?</td><td>Kim et al.: cuando el agente único ya supera un 45 % de éxito, añadir agentes rinde cada vez menos. Es el resultado más sólido de su estudio, aunque sale de seis benchmarks distintos y dos de ellos usan solo 20 casos.</td></tr>
-<tr><td>¿Y a igual presupuesto?</td><td>Tran y Kiela: con el mismo presupuesto de tokens de razonamiento, un solo agente iguala o supera al multiagente en razonamiento multisalto; el multiagente se acerca cuando el contexto del agente único está muy degradado. Jwalapuram et al.: los sistemas multiagente generados automáticamente rara vez superan a un solo agente con autoconsistencia y cuestan hasta diez veces más. Lo que ganó fue una orquestación determinista diseñada a mano (de un 57,0 % a un 96,5 % en su benchmark sintético), que es un flujo de trabajo y no un conjunto de agentes autónomos.</td></tr>
+<tr><td>¿Y a igual presupuesto?</td><td>Tran y Kiela: con el mismo presupuesto de tokens de razonamiento, un solo agente iguala o supera al multiagente en razonamiento multisalto; el multiagente se acerca cuando el contexto del agente único está muy degradado. Jwalapuram et al.: los sistemas multiagente generados automáticamente rara vez superan a un solo agente con autoconsistencia y cuestan hasta diez veces más. Lo que ganó fue una orquestación determinista diseñada a mano (de un 57,0 % a un 96,5 % en su benchmark sintético), que es un flujo de trabajo y no un conjunto de agentes autónomos (no verificada).</td></tr>
 <tr><td>¿Cuánto cuesta?</td><td>Anthropic habla de 3 a 10 veces más tokens que un solo agente en tareas equivalentes (según sus pruebas, sin metodología) y de unas 15 veces más que un chat en su sistema de investigación, donde el uso de tokens explica por sí solo el 80 % de la varianza en BrowseComp.</td></tr>
 </tbody>
 </table>
 <p><strong>Cómo leerlo.</strong> Buena parte de la ventaja que se atribuye al multiagente es cómputo adicional, y por eso la comparación honesta se hace con el mismo presupuesto. Antes del multiagente hay un peldaño que suele bastar: un flujo de trabajo con código determinista (ver la nota anterior sobre los cinco workflows y <a href="#s103">10.3</a>). Si se decide dividir, el primer criterio es el contexto, y el segundo, que exista un punto de verificación claro (→ <a href="#s105b">10.5b</a>, <a href="#s106">10.6</a>).</p>
-<p><strong>Límites.</strong> Ninguna fuente prueba que una arquitectura sea mejor en general: miden benchmarks, presupuestos y modelos distintos. Tres son de proveedores de modelos, con cifras de pruebas internas, y Anthropic admite que sus umbrales cambiarán con los modelos y que técnicas como la compactación del contexto reducen uno de los casos. Tran y Kiela trabajan solo con texto y sin herramientas; el benchmark de Jwalapuram et al. lo diseñaron sus autores y solo prueban modelos de OpenAI y de Google. El criterio resultante (contexto primero, presupuesto igual, flujo determinista antes que enjambre) es una lectura de este manual, no un resultado medido.</p>
+<p><strong>Límites.</strong> Ninguna fuente prueba que una arquitectura sea mejor en general: miden benchmarks, presupuestos y modelos distintos. Tres son de proveedores de modelos, con cifras de pruebas internas, y Anthropic admite que sus umbrales cambiarán con los modelos y que técnicas como la compactación del contexto reducen uno de los casos. Tran y Kiela trabajan solo con texto y sin herramientas (no verificada); el benchmark de Jwalapuram et al. lo diseñaron sus autores y solo prueban modelos de OpenAI y de Google (no verificada). El criterio resultante (contexto primero, presupuesto igual, flujo determinista antes que enjambre) es una lectura de este manual, no un resultado medido.</p>
 </div>
 <h3 id="s102b">10.2b Complicado vs. complejo: el eje que la tabla anterior no cubre</h3>
 <p>La tabla de 10.2 asume implícitamente que el problema tiene una relación causa-efecto estable, aunque sea difícil de ver, y que basta con elegir bien la herramienta y las decisiones intermedias. Eso es cierto para una clase de problemas — optimizar rutas, clasificar tickets, fijar un precio dinámico — donde un error es detectable, atribuible y corregible. Llamemos a esto un problema <em>complicado</em>: la relación causa-efecto no cambia porque la observes.</p>
@@ -23741,7 +23651,7 @@ renderQuestion();
 <strong>★ Concepto del autor</strong><br/>
     "Entropía acumulada" es terminología propia de este manual para describir la degradación de fiabilidad en cadenas de agentes. El fenómeno está documentado en la literatura técnica bajo distintos nombres. La fórmula multiplicativa del Cap. 10.3 es una <strong>intuición ilustrativa</strong>, no un modelo empírico validado — los errores reales se correlacionan y amplifican de forma no lineal.
   </div>
-<p>Cada agente en un pipeline introduce variabilidad. La variabilidad no se suma: se multiplica. Un error del 3% en el agente 1 que alimenta al agente 2 que alimenta al agente 3 puede producir un error del 15-20% en el output final, incluso si cada agente individual es razonablemente fiable.</p>
+<p>Cada agente en un pipeline introduce variabilidad. La fiabilidad de la cadena no es la media de la de sus agentes: es su producto. Con un 3% de error por agente y errores independientes, tres agentes encadenados dan un error del 8,7% en el output final (1 − 0,97³) y siete, del 19% (1 − 0,97⁷), incluso si cada agente individual es razonablemente fiable.</p>
 <div class="warning">
 <strong>⚠️ Antes de leer esta fórmula: un límite importante</strong>
     El modelo matemático que sigue asume que los errores de cada agente son <strong>eventos independientes</strong>. En la práctica, no lo son. Un agente que toma una decisión equivocada en el paso 2 condiciona y sesga la decisión del paso 3 —el siguiente agente recibe una premisa falsa y construye sobre ella. Los errores se correlacionan y pueden amplificarse de forma no lineal. La fórmula es útil para desarrollar la intuición, no para hacer predicciones de fiabilidad en producción.
@@ -23859,10 +23769,10 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
   </div>
 <div class="callout">
 <strong>📊 Datos empíricos de fiabilidad agentica: METR y OSWorld (2025-2026)</strong>
-    El modelo del 95% por componente del bloque anterior es una asunción optimista. Los datos empíricos disponibles a 2026 dan un orden de magnitud más realista. Dos referencias externas — no comparables directamente con tu pipeline, pero útiles como baseline de calibración —:<br/><br/>
-<strong>OSWorld</strong> (benchmark de agentes en tareas reales de sistema operativo, multi-aplicación). Recogido por el <em>AI Index Report 2026</em> de Stanford: la precisión pasó de aproximadamente el 12% en 2024 al 66,3% a finales de 2025 — un avance espectacular, y a solo 6 puntos del rendimiento humano. Pero también significa que <strong>uno de cada tres intentos sigue fallando</strong> sobre tareas estructuradas y bien definidas, en condiciones de benchmark. Las condiciones reales de producción son peores.<br/><br/>
-<strong>METR — Task-Completion Time Horizons of Frontier AI Models (2025).</strong> Las tasas de éxito fiables sobre tareas estructuradas de horizonte definido se sitúan en el rango 50%–80% para los modelos de frontera, dependiendo del horizonte temporal de la tarea y de la definición de éxito. Un agente que puede hacer cosas extraordinarias en una demostración no es un agente que las hace de forma fiable a lo largo de cientos de invocaciones en producción.<br/><br/>
-<strong>Implicación para el diseño:</strong> el modelo del 5% de error individual del bloque anterior es un valor optimista para tareas donde el agente está bien encuadrado y la herramienta es fiable. Para tareas más amplias —donde la propia decisión sobre qué herramienta usar es parte del problema— el rango realista de fiabilidad por nodo a 2026 está más cerca del 70%–85%. La aritmética de la entropía acumulada se vuelve aún más severa con esos números: 80%⁵ ≈ 33%. Antes de proponer una arquitectura agentica de cinco nodos, calcula explícitamente la fiabilidad esperada con el rango METR aplicable a tu tarea, no con el supuesto optimista del 95%.
+    El modelo del 95% por componente del bloque anterior es una asunción optimista. Los datos externos disponibles a 2026 dan una referencia más realista. Dos referencias externas — no comparables directamente con tu pipeline, pero útiles como baseline de calibración —:<br/><br/>
+<strong>OSWorld</strong> (benchmark de agentes en tareas reales de sistema operativo, multi-aplicación). Según el <em>AI Index Report 2026</em> de Stanford (abril de 2026), el éxito de los agentes pasó de aproximadamente el 12% a cerca del 66% (66,3%) — un avance espectacular —, pero siguen fallando <strong>aproximadamente uno de cada tres intentos</strong> en benchmarks estructurados. Son condiciones de benchmark; en producción cabe esperar resultados peores (estimación del autor).<br/><br/>
+<strong>METR — <em>Task-Completion Time Horizons of Frontier AI Models</em></strong> (Kwa et al., arXiv:2503.14499, marzo de 2025, y su página de seguimiento, consultada el 18/12/2026). METR no mide un porcentaje de éxito: mide la duración de las tareas (en tiempo de un experto humano) a la que un agente acierta el 50% de las veces —o el 80%, un horizonte más corto—, sobre más de un centenar de tareas de software. Lectura para el diseño: a las duraciones en que un modelo de frontera es capaz, todavía falla una de cada dos (o una de cada cinco) veces; un agente que hace cosas extraordinarias en una demostración no las hace de forma fiable a lo largo de cientos de invocaciones en producción.<br/><br/>
+<strong>Implicación para el diseño:</strong> el modelo del 5% de error individual del bloque anterior es un valor optimista para tareas donde el agente está bien encuadrado y la herramienta es fiable. Para tareas más amplias —donde la propia decisión sobre qué herramienta usar es parte del problema— es razonable suponer una fiabilidad por nodo bastante menor. Ejemplo ilustrativo (estimación del autor, no medida): con 80% por nodo y cinco nodos, 0,8⁵ ≈ 33%. Antes de proponer una arquitectura agéntica de cinco nodos, calcula la fiabilidad esperada con la que midas en tu tarea, no con el supuesto optimista del 95%.
   </div>
 <div class="callout concept">
 <h4 id="ca-bizantinos">📐 Concepto del autor: por qué la analogía con la tolerancia a fallos bizantinos no se sostiene <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
@@ -23874,11 +23784,11 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <h2 id="s103b" data-nivel="profundidad">10.3b Recursive Language Models: cuando el modelo se llama a sí mismo</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
-    Los <span class="gt">Recursive Language Models (RLM)<span class="tt">Patrón arquitectural donde un LLM descompone una tarea en subtareas delegadas jerárquicamente, produciendo un árbol de llamadas. No es una familia de modelos: cualquier LLM puede usarse en una arquitectura recursiva.</span></span> son una familia de arquitecturas donde un LLM descompone una tarea compleja en subtareas y delega cada una —a sí mismo u a otros modelos— de forma jerárquica y anidada. Entender cómo funcionan es esencial porque amplifican el problema de entropía acumulada de la sección anterior de formas que los pipelines lineales no producen.
+    Los <span class="gt">Recursive Language Models (RLM)<span class="tt">Sistema en el que un LLM se llama a sí mismo, o a otros modelos, sobre subtareas o fragmentos de la entrada, de forma anidada. Es también el nombre de un método concreto (Zhang, Kraska y Khattab, 2025-2026). No es una familia de modelos.</span></span> son arquitecturas donde un LLM descompone una tarea compleja en subtareas y delega cada una —a sí mismo u a otros modelos— de forma jerárquica y anidada. Entender cómo funcionan es esencial porque amplifican el problema de entropía acumulada de la sección anterior de formas que los pipelines lineales no producen.
   </div>
 <div class="warning">
 <strong>⚡ Nota terminológica</strong>
-    "Recursive Language Model" no es una denominación de producto ni un estándar del sector: es un término arquitectural que describe un <em>patrón</em> de uso, no una familia de modelos específica. Cualquier LLM —GPT-4o, Claude, Llama— puede usarse en una arquitectura recursiva. Lo que es recursivo es el sistema, no el modelo.
+    "Recursive Language Models" (RLM) es el nombre de un método concreto: Zhang, Kraska y Khattab (MIT CSAIL, arXiv:2512.24601, v3 de mayo de 2026) lo definen como un andamiaje de inferencia que carga el prompt como variable en un entorno REPL, de modo que el modelo escribe código para examinarlo, descomponerlo y llamarse recursivamente sobre fragmentos; su objetivo es procesar entradas más largas que la ventana de contexto. Esta sección usa el término en un sentido más amplio: un sistema en el que un LLM delega subtareas, en llamadas a sí mismo o a otros modelos, de forma anidada. Ese patrón incluye el método de Zhang et al., pero no se reduce a él. Lo recursivo es el sistema, no el modelo: no hay una familia de modelos "recursivos" y cualquier LLM puede usarse. Sobre el coste, el propio paper informa de que la mediana de coste por consulta es menor que la del modelo base, pero la media es mayor por trayectorias atípicas; en un caso con Qwen3-Coder, una tarea sencilla llegó a lanzar miles de sub-llamadas, frente a unas diez de GPT-5.
   </div>
 <h3>Qué es la recursividad en este contexto</h3>
 <p>En programación clásica, una función es recursiva cuando se llama a sí misma. En arquitecturas de IA, un sistema es recursivo cuando un LLM genera un plan de subtareas y cada subtarea es resuelta por una nueva llamada al mismo (u otro) LLM, que puede a su vez generar sus propias subtareas. El resultado es un árbol de llamadas en lugar de una cadena lineal.</p>
@@ -24070,10 +23980,10 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <tr><td>Pipeline lineal (3 agentes)</td><td>3-5</td><td>0,05 – 0,20 €</td><td>5-15 segundos</td></tr>
 <tr><td>Recursivo profundidad 2, factor 3</td><td>10-15</td><td>0,20 – 0,80 €</td><td>30-90 segundos</td></tr>
 <tr><td>Recursivo profundidad 3, factor 3</td><td>30-50</td><td>0,60 – 2,50 €</td><td>90-300 segundos</td></tr>
-<tr><td>Recursivo profundidad 3 con modelo de razonamiento</td><td>30-50 (tokens 10× más caros)</td><td>6 – 25 €</td><td>5-30 minutos</td></tr>
+<tr><td>Recursivo profundidad 3 con modelo de razonamiento</td><td>30-50 (tokens ≈10× más caros, supuesto del autor)</td><td>6 – 25 €</td><td>5-30 minutos</td></tr>
 </tbody>
 </table>
-<p>Estos costes son orientativos y varían según el modelo, la longitud de los contextos y el proveedor. Pero el orden de magnitud es correcto: una arquitectura recursiva de profundidad 3 con un modelo de razonamiento puede costar 100-500 veces más por tarea que un pipeline RAG estándar. Para un sistema que responde 10.000 consultas mensuales, eso es la diferencia entre 200 € y 100.000 € al mes.</p>
+<p>Estos costes son orientativos y varían según el modelo, la longitud de los contextos y el proveedor. Con estas cifras orientativas, una arquitectura recursiva de profundidad 3 con un modelo de razonamiento puede costar del orden de 100-500 veces más por tarea que un pipeline RAG estándar. Para un sistema que responde 10.000 consultas mensuales, eso es la diferencia entre 200 € y 100.000 € al mes (10.000 consultas × el coste por tarea de cada extremo de la tabla).</p>
 <div class="warning">
 <strong>⚠️ Calcula el coste antes de elegir la arquitectura, no después</strong>
     El error más frecuente es elegir arquitectura recursiva por su elegancia técnica y descubrir el coste real al llegar a producción. La estimación es simple: (profundidad máxima × factor de ramificación × coste por llamada × volumen mensual). Si el resultado supera el presupuesto disponible, la arquitectura recursiva no es viable con ese modelo, ese volumen y ese presupuesto — independientemente de su calidad técnica.
@@ -24097,7 +24007,7 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <div class="pipe-step"><span class="pi">✅</span><div class="pl">Output</div></div>
 </div>
 <h3>Tool use: capacidad del modelo vs. arquitectura del sistema</h3>
-<p>Una distinción que el 80% de los proyectos no hace desde el principio y que genera deuda técnica: <strong>tool use como capacidad del modelo</strong> (function calling nativo de la API) y <strong>tool use como arquitectura del sistema</strong> (cómo el sistema gestiona el routing, la validación y los fallos) son dos problemas distintos con soluciones distintas.</p>
+<p>Una distinción que muchos proyectos no hacen desde el principio y que genera deuda técnica: <strong>tool use como capacidad del modelo</strong> (function calling nativo de la API) y <strong>tool use como arquitectura del sistema</strong> (cómo el sistema gestiona el routing, la validación y los fallos) son dos problemas distintos con soluciones distintas.</p>
 <table>
 <thead><tr><th scope="col">Dimensión</th><th scope="col">Tool use como capacidad del modelo</th><th scope="col">Tool use como arquitectura del sistema</th></tr></thead>
 <tbody>
@@ -24108,7 +24018,7 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 </table>
 <div class="callout">
 <strong>💡 Routing de herramientas: el LLM elige, el código valida</strong>
-    En un sistema con 3-5 herramientas, el LLM generalmente elige correctamente. Con 10+ herramientas, el routing se degrada. Para sistemas grandes: (1) agrupar herramientas en categorías y usar un router de primer nivel; (2) incluir en la descripción de cada herramienta cuándo NO usarla; (3) añadir few-shot examples de routing correcto en el system prompt. Ejemplo de descripción robusta: <code>"buscar_producto(id): devuelve ficha del producto por ID exacto. Usar SOLO cuando el usuario proporcione un ID concreto. Para búsquedas por nombre, usar buscar_por_nombre()."</code>
+    Como regla de práctica del autor, sin medición: con 3-5 herramientas el LLM suele elegir bien, y a partir de unas diez el routing tiende a degradarse; el umbral depende del modelo y de lo distintas que sean las descripciones. Para sistemas grandes: (1) agrupar herramientas en categorías y usar un router de primer nivel; (2) incluir en la descripción de cada herramienta cuándo NO usarla; (3) añadir few-shot examples de routing correcto en el system prompt. Ejemplo de descripción robusta: <code>"buscar_producto(id): devuelve ficha del producto por ID exacto. Usar SOLO cuando el usuario proporcione un ID concreto. Para búsquedas por nombre, usar buscar_por_nombre()."</code>
 </div>
 <div class="warning">
 <strong>⚠️ Seguridad en herramientas: el checklist mínimo no negociable</strong>
@@ -24155,7 +24065,7 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <tr><td><strong>8. Evento externo</strong></td><td>Webhook o poll sobre el referente real de la tarea, fuera del propio loop.</td><td>El PR se fusionó, el ticket se cerró o el pedido se canceló: el trabajo dejó de importar, aunque el loop interno siga "sano".</td></tr>
 </tbody>
 </table>
-<p>La salida 3 (tope de presupuesto) no es cautela excesiva. Bai et al. (2026, arXiv:2604.22750) miden trayectorias de codificación agéntica reales (SWE-bench Verified, 500 tareas, 8 LLMs de frontera, 4 ejecuciones por combinación) y encuentran hasta <strong>30 veces de varianza en tokens consumidos entre dos ejecuciones de la misma tarea con el mismo modelo</strong> — y que gastar más tokens no implica mayor probabilidad de éxito. Peor: cuando piden a los propios modelos que estimen su consumo futuro antes de empezar, la correlación entre estimación y consumo real es de apenas r≈0,39, con subestimación sistemática. Un agente no tiene forma fiable de saber, por sí mismo, cuánto va a costar completar la tarea — por eso el tope de presupuesto no puede ser una salida opcional, tiene que vivir en el harness igual que las otras siete.</p>
+<p>La salida 3 (tope de presupuesto) no es cautela excesiva. Bai et al. (2026, arXiv:2604.22750, v4 de diciembre de 2026) miden el consumo de tokens de agentes de codificación reales (SWE-bench Verified, 500 tareas, doce LLMs de frontera, cuatro ejecuciones por tarea, más de 34.000 trayectorias) y encuentran que, en la misma tarea, la ejecución exitosa más cara gasta de media 2,4 veces los tokens de la más barata (mediana 2,0), que gastar más tokens no garantiza más acierto y que la dificultad etiquetada por humanos predice mal el consumo. También prueban que el agente prediga su propio consumo antes de empezar: sin calibrar, subestima los tokens de entrada (0,22 veces el real); calibrada con tareas pasadas, la autopredicción es el mejor predictor que comparan (correlación ≈ 0,6 con el consumo real, en cuatro modelos), pero explorar el repositorio para predecir cuesta de media el 13% de los tokens de la tarea y parte del error es ruido entre ejecuciones que no se puede eliminar. Por eso el tope de presupuesto no puede ser una salida opcional ni depender de la estimación del propio agente: tiene que vivir en el harness igual que las otras siete.</p>
 <p>Una medida que complementa las ocho salidas es la <b>tasa de aprovechamiento</b>: salidas conservadas entre salidas generadas (iteraciones, candidatos o subagentes cuyo resultado se usó). Si casi todo lo que el bucle o el reparto en paralelo genera se descarta, cuesta más de lo que aporta, y cada vuelta además reenvía un contexto más largo (§9.7). No hay un umbral universal: mídela en tu tarea y compárala con hacerla sin el bucle.</p>
 <p style="font-size:.85rem;color:var(--muted);font-style:italic;">No confundir la salida 7 con el <a href="#cap12">circuit breaker del Cap. 12.4</a>: miden cosas distintas, a granularidades distintas. El circuit breaker observa la tasa de error en una ventana temporal <em>a nivel de servicio</em> (todas las peticiones) y degrada a una respuesta de fallback; el umbral de errores consecutivos cuenta fallos dentro de <em>una sola ejecución</em> y detiene solo esa ejecución. Son complementarios, no intercambiables: el primero protege el servicio, el segundo protege la tarea individual.</p>
 <pre><span class="pseudo-badge">⚠ Pseudocódigo — no ejecutable sin adaptar</span><br/>class AgentLoopGuard:
@@ -24196,7 +24106,7 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
         return None   # ningún criterio de parada activado: continúa el loop</pre>
 <div class="callout">
 <strong>💡 La regla práctica</strong>
-    Diseña las ocho salidas antes de escribir el prompt, no después de un incidente. Un agente que solo sabe parar cuando "termina" no tiene un criterio de parada: tiene una esperanza. Las ocho no son igual de frecuentes — en la mayoría de sistemas, tope de turnos, tope de presupuesto e interrupción humana cubren el 90% de los casos reales — pero las cinco restantes (objetivo cumplido, reloj de pared, sin progreso, umbral de errores, evento externo) son las que faltan cuando un agente se queda colgado de un modo que nadie previó.
+    Diseña las ocho salidas antes de escribir el prompt, no después de un incidente. Un agente que solo sabe parar cuando "termina" no tiene un criterio de parada: tiene una esperanza. Las ocho no son igual de frecuentes — en la mayoría de sistemas, tope de turnos, tope de presupuesto e interrupción humana según la práctica del autor, sin medición, son las salidas que con más frecuencia evitan un incidente — pero las cinco restantes (objetivo cumplido, reloj de pared, sin progreso, umbral de errores, evento externo) son las que faltan cuando un agente se queda colgado de un modo que nadie previó.
   </div>
 <div class="nota" id="s104b-duradera-2026-11">
 <strong>🔎 Matiz (2026-11) · ¿Y si el proceso se cae a mitad del loop? Ejecución duradera: cuándo hace falta y cuándo no</strong>
@@ -24239,11 +24149,42 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <strong>💡 Complementario a las ocho salidas, no un sustituto</strong>
     <code>AdmissionController</code> resuelve un problema distinto al de <code>AgentLoopGuard</code> (§10.4b): uno decide si <em>empezar</em> el siguiente paso, el otro decide si <em>cortar</em> el que ya está en marcha. Un sistema con plazos duros necesita los dos — la admisión proactiva reduce cuántas veces se dispara la salida reactiva por reloj de pared, pero no la sustituye, porque un paso ya admitido puede seguir saliéndose de presupuesto por una estimación de coste equivocada.
   </div>
-<p>Por qué <code>puede_admitir()</code> compara contra una EMA y un umbral binario, en vez de intentar predecir el coste exacto del paso: BAGEN (2026, arXiv:2606.00198) entrena modelos específicamente para esto y encuentra una asimetría marcada entre dos preguntas que suenan parecidas. <em>"¿Esta trayectoria todavía puede terminar dentro del presupuesto que queda?"</em> (predicción de viabilidad, binaria) alcanza ~90% de acierto tras ajuste fino. <em>"¿Cuántos tokens exactos van a faltar?"</em> (estimación de intervalo, numérica) se queda en apenas ~47% de cobertura incluso con el mismo entrenamiento — y ni la habilidad general del agente para completar la tarea predice esta capacidad (r=0,35 de correlación entre ambas). <code>AdmissionController</code> solo intenta responder la primera pregunta, la más fácil y la que ya tiene evidencia de que funciona; ningún método conocido responde la segunda con fiabilidad suficiente para justificar el coste de intentarlo.</p>
+<p>Por qué <code>puede_admitir()</code> compara contra una EMA y un umbral binario, en vez de intentar predecir el coste exacto del paso: BAGEN (2026, arXiv:2606.00198, v1) entrena un modelo pequeño (Qwen-7B, en el entorno Sokoban) y encuentra una asimetría marcada entre dos preguntas que suenan parecidas. "¿Esta trayectoria todavía puede terminar dentro del presupuesto que queda?" (predicción de viabilidad, binaria) pasa de 25,5% a ~90% de acierto solo con ajuste fino supervisado. "¿Cuántos tokens exactos van a faltar?" (estimación de intervalo, numérica) llega a ~47% de cobertura tras ajuste fino más aprendizaje por refuerzo: casi la mitad de los intervalos sigue sin contener el valor real. Con cinco modelos de frontera, además, el éxito en la tarea y la calidad de los intervalos solo se correlacionan débilmente (r ≈ 0,35) y todos los modelos tienden a ser optimistas. AdmissionController solo intenta responder la primera pregunta, la más fácil y la que ya tiene evidencia de que funciona; en ese trabajo la estimación de intervalo no supera el ~47% de cobertura, aunque es el resultado de un único estudio con un modelo pequeño.</p>
 <div class="warning" style="font-size:.85rem;">
 <strong>⚠️ Qué no se afirma aquí</strong>
     El patrón (EMA de coste + rechazo de admisión, con la analogía de control de admisión de telecom) aparece documentado en implementaciones públicas de inferencia de borde para robótica con plazos de ciclo del orden de decenas de milisegundos. No se citan aquí cifras concretas de ningún proyecto externo (deadline exacto, tasa de acierto del kernel, etc.) porque no se verificaron de primera mano contra su código fuente en esta edición — el patrón en sí es independiente de esa fuente y se sostiene por su propia lógica de control de admisión.
   </div>
+<span id="s88b"></span><h2 id="s104d" data-nivel="profundidad">10.4d Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</h2>
+<div class="callout">
+<strong>🧵 Por qué esto no es GraphRAG</strong>
+    El Cap. 6 (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
+  </div>
+<p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que la fiabilidad se multiplica a lo largo de una cadena de agentes, y que cada nodo añade además su propia latencia. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
+<h3>1 · Ver el grafo que ya tienes</h3>
+<p>Antes de escribir código de orquestación, dibuja el grafo real del trabajo: nodos = encargos concretos (no "agentes" genéricos), aristas = dependencias de datos reales, no el orden en que se te ocurrió escribirlos. La pregunta que separa una dependencia real de una arbitraria es simple: ¿el nodo B necesita literalmente un output de A para empezar, o solo lo estás secuenciando por costumbre? La mayoría de pipelines "agénticos" que se comportan como cadenas lineales tienen, en realidad, un grafo con mucho más paralelismo disponible del que su implementación aprovecha.</p>
+<h3>2 · Mover la flota</h3>
+<p>Con el grafo real identificado, tres patrones cubren la mayoría de los casos de producción:</p>
+<table>
+<thead><tr><th scope="col">Patrón</th><th scope="col">Cuándo</th><th scope="col">Riesgo si se aplica mal</th></tr></thead>
+<tbody>
+<tr><td><strong>Fan-out / fan-in en barrera</strong></td><td>Subtareas independientes que después deben converger (p. ej. analizar 5 documentos en paralelo, sintetizar al final)</td><td>La barrera espera al nodo más lento; un solo nodo colgado bloquea todo el fan-in</td></tr>
+<tr><td><strong>Patrón diamante</strong></td><td>Una entrada se bifurca en caminos que se recombinan antes de continuar (p. ej. verificación + generación en paralelo, fusión posterior)</td><td>Fusionar salidas de caminos que evaluaron cosas distintas produce una síntesis que parece coherente y no lo es</td></tr>
+<tr><td><strong>Enrutado en tiempo de ejecución</strong></td><td>El propio grafo decide, según el resultado de un nodo, qué rama activar a continuación</td><td>El grafo deja de ser auditable estáticamente — hace falta loggear la decisión de enrutado, no solo el output de cada nodo</td></tr>
+</tbody>
+</table>
+<h3>3 · Confiar en lo que sale</h3>
+<p>Un grafo con más nodos tiene más superficie de fallo silencioso, no menos: cada arista es un punto donde un output plausible pero incorrecto se propaga sin que nada lo detecte. Tres medidas, en orden de coste creciente:</p>
+<ul>
+<li><strong>Verificación adversarial</strong> — un nodo cuya única función es intentar refutar el output del nodo anterior, no reformularlo con otras palabras, y que recibe el output y el criterio de aceptación pero no el historial de razonamiento del nodo que lo produjo (contexto fresco), para no heredar su encuadre. Aplica el mismo principio de §12.2 (el verificador no puede compartir el encuadre del que verifica) al interior del grafo.</li>
+<li><strong>Aislamiento de nodos</strong> — cada nodo recibe solo el contexto que necesita, no el historial completo del grafo. Reduce la propagación de un error de encuadre temprano a todos los nodos posteriores, al coste de que el nodo aislado puede repetir un error que otro nodo ya corrigió.</li>
+<li><strong>Ciclos con convergencia garantizada ("loop until dry")</strong> — cuando un nodo puede reintentar, el ciclo necesita una condición de parada explícita e independiente del propio nodo (número máximo de iteraciones, o un criterio de convergencia medido desde fuera), no "hasta que el modelo diga que ya está bien".</li>
+</ul>
+<h3>4 · Que no arruine el presupuesto</h3>
+<p>La regla que ya viste en §8.8 (Cap. 8, reducción de coste) aplica con más fuerza cuantos más nodos tiene el grafo: no todos los nodos necesitan el mismo modelo. Escalona el coste por nodo según lo que ese nodo realmente decide — un modelo barato y rápido para nodos de clasificación o extracción estructurada, uno caro solo en los nodos donde el razonamiento en sí es el producto. El pipeline lineal es el comportamiento por defecto del grafo; el fan-out con barrera es la excepción que se activa solo donde el paralelismo genuino lo justifica, no la arquitectura por defecto de cada nodo nuevo que se añade.</p>
+<div class="callout concept">
+<h4 id="ca-grafo-diagnostico">📐 Concepto del autor: el grafo no sustituye al diagnóstico de §8.0b <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>Es tentador tratar la orquestación en grafo como la solución por defecto una vez que se domina el patrón. No lo es. Cada nodo añadido es, simultáneamente, más superficie de fallo (bloque 3), más latencia acumulada, menor fiabilidad conjunta (§10.3) y más coste (bloque 4). El grafo de ejecución es la respuesta correcta cuando el grafo del trabajo (bloque 1) ya tiene paralelismo real que un pipeline lineal no puede expresar — no cuando un pipeline lineal ya resolvería el problema y el grafo solo lo hace parecer más sofisticado.</p>
+</div>
 <h2 id="s105">10.5 El patrón sándwich: la arquitectura de producción segura</h2>
 <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
 <span style="background:var(--yellow-light);border:1px solid var(--yellow);padding:2px 8px;border-radius:4px;font-size:.8em;">📐 Concepto del autor</span>
@@ -24369,7 +24310,7 @@ renderLayers(); renderDetail();
 <p><b>Límites.</b> Las cifras de compresión y los sobrecostes salen de la documentación de Qdrant y Elasticsearch; los sobrecostes de bytes varían según el producto y la versión. El camino de escritura no se ha contrastado con una fuente primaria: es opinión de práctica.</p>
 </div>
 <h2 id="s106">10.6 Trazabilidad en sistemas multi-agente: el mínimo irrenunciable</h2>
-<p>La trazabilidad en agentes no es opcional: es lo que te permite depurar, auditar y mejorar el sistema cuando algo falla. Diseñarla desde el primer día es diez veces más fácil que añadirla a posteriori.</p>
+<p>La trazabilidad en agentes no es opcional: es lo que te permite depurar, auditar y mejorar el sistema cuando algo falla. Diseñarla desde el primer día es mucho más fácil que añadirla a posteriori.</p>
 <ul>
 <li><strong>Un ID único por tarea:</strong> se propaga por todos los agentes del pipeline. Permite reconstruir la cadena completa de decisiones para cualquier output.</li>
 <li><strong>Log de cada llamada al LLM:</strong> input completo (prompt de sistema + prompt de usuario + contexto), output, latencia, modelo y versión.</li>
@@ -24393,7 +24334,8 @@ renderLayers(); renderDetail();
 <tr>
 <th scope="col">Criterio</th>
 <th scope="col">LangChain / LangGraph</th>
-<th scope="col">AutoGen (Microsoft)</th>
+<th scope="col">AutoGen (Microsoft; sucesor: Agent Framework)</th>
+<th scope="col">Microsoft Agent Framework (v1.0, abr. 2026)</th>
 <th scope="col">CrewAI</th>
 <th scope="col">OpenAI Agents SDK</th>
 <th scope="col">Implementación custom</th>
@@ -24404,6 +24346,7 @@ renderLayers(); renderDetail();
 <td>Trazabilidad nativa</td>
 <td>Media — LangSmith añade observabilidad, pero requiere configuración explícita y cuenta externa</td>
 <td>Baja — los logs multi-agente son verbosos pero no estructurados para auditoría</td>
+<td>Middleware estable para interceptar la ejecución (logging, políticas de cumplimiento); la observabilidad con OpenTelemetry figura en vista previa en el anuncio de la 1.0. Sin valorar en uso</td>
 <td>Baja — abstracciones de alto nivel ocultan el flujo real de decisiones</td>
 <td>Alta — tracing integrado de fábrica (traza visual en la plataforma de OpenAI) sin necesidad de una herramienta externa como LangSmith</td>
 <td>Alta — tú defines exactamente qué se registra y cómo</td>
@@ -24412,6 +24355,7 @@ renderLayers(); renderDetail();
 <td>Debugging en producción</td>
 <td>Medio — LangGraph es más debuggeable que LangChain clásico gracias a su modelo de grafo explícito</td>
 <td>Difícil — el flujo conversacional entre agentes es difícil de reproducir</td>
+<td>Workflows en grafo estables, con checkpointing y reanudación; DevUI (depurador local en navegador) en vista previa. Sin valorar en uso</td>
 <td>Difícil — las abstracciones de "roles" ocultan el prompt real enviado</td>
 <td>Medio-Alto — el modelo de agents + handoffs + guardrails es explícito y visualizable, pero el ecosistema de tooling de terceros es aún más reducido que el de LangGraph</td>
 <td>Fácil — control total sobre cada llamada y su resultado</td>
@@ -24419,7 +24363,8 @@ renderLayers(); renderDetail();
 <tr>
 <td>Madurez (2026)</td>
 <td>Alta — ecosistema amplio, pero historial de breaking changes frecuentes entre versiones</td>
-<td>Media — activo, respaldado por Microsoft Research, API menos estable</td>
+<td>Predecesor de Microsoft Agent Framework (v1.0 en abril de 2026); para proyectos nuevos, evaluar el sucesor</td>
+<td>v1.0 estable para .NET y Python, con compromiso de soporte a largo plazo (3 de abril de 2026); Go en vista previa pública; sin historial largo en producción</td>
 <td>Media — popular para demos, menos casos documentados en producción real</td>
 <td>Media — lanzado en 2025 como sucesor de Swarm; adopción en crecimiento rápido pero con menos historial en producción a gran escala que LangChain/LangGraph</td>
 <td>N/A — depende de tu equipo</td>
@@ -24428,6 +24373,7 @@ renderLayers(); renderDetail();
 <td>Velocidad de prototipado</td>
 <td>Alta</td>
 <td>Media</td>
+<td>No evaluada</td>
 <td>Alta</td>
 <td>Alta — API minimalista, pensada explícitamente para prototipado rápido</td>
 <td>Baja — semanas vs días</td>
@@ -24436,12 +24382,14 @@ renderLayers(); renderDetail();
 <td>Recomendado para…</td>
 <td>Prototipos, sistemas de riesgo bajo-medio con equipo familiar con el ecosistema</td>
 <td>Investigación, multi-agente experimental, equipos con acceso a soporte MS</td>
+<td>Equipos .NET o Azure, o que migran desde Semantic Kernel o AutoGen; conectores a varios proveedores de modelo (incluidos Anthropic, OpenAI y Ollama), MCP y aprobaciones humanas en los patrones de orquestación</td>
 <td>Demos, PoC rápidos, sistemas donde la velocidad de construcción supera al control</td>
 <td>Equipos ya dentro del ecosistema OpenAI (modelos, Assistants API) que priorizan tracing nativo sin añadir una herramienta de observabilidad externa</td>
 <td>Sistemas de Nivel 3–4, producción crítica, auditorías regulatorias, equipos con tiempo de desarrollo</td>
 </tr>
 </tbody>
 </table>
+<p><em>Valoraciones del autor, sin medición, a diciembre de 2026. La columna de Microsoft Agent Framework resume el anuncio de la versión 1.0 (3 de abril de 2026), no una prueba propia.</em></p>
 <div class="callout">
 <strong>💡 La regla práctica</strong>
     Usa un framework para llegar al prototipo. Evalúa si sus abstracciones son compatibles con tus requisitos de trazabilidad. Si no lo son, el coste de migrar a custom antes de producción es menor que el de depurar un incidente en producción sin logs útiles.
@@ -24500,7 +24448,7 @@ renderLayers(); renderDetail();
 </tbody>
 </table>
 <h3>La respuesta directa a "3 semanas de entrega"</h3>
-<p>El argumento de las 3 semanas es legítimo. Pero tiene un supuesto oculto: que el sistema entregado en 3 semanas funcionará igual de bien en la semana 12. En IA aplicada, eso es frecuentemente falso. Tres patrones de fallo documentados en proyectos de consultora con frameworks:</p>
+<p>El argumento de las 3 semanas es legítimo. Pero tiene un supuesto oculto: que el sistema entregado en 3 semanas funcionará igual de bien en la semana 12. En IA aplicada, eso es frecuentemente falso. Tres patrones de fallo observados en proyectos de consultora con frameworks:</p>
 <ol style="line-height:1.9;">
 <li><strong>Degradación por corpus:</strong> el cliente añade documentos al corpus sin proceso de validación. El framework no alerta. La calidad baja silenciosamente durante semanas. El equipo de consultora ya no está cuando el cliente lo detecta.</li>
 <li><strong>Actualización de dependencia:</strong> LangChain actualiza una versión menor. La API de un componente cambia. El sistema en producción empieza a fallar intermitentemente. Sin logs estructurados, el debugging tarda días.</li>
@@ -24563,8 +24511,8 @@ renderLayers(); renderDetail();
   </div>
 <div class="nota">
 <strong>🔎 Matiz (2026-09)</strong>
-    Esta regla no es universal por definición, solo la elección de diseño más segura por defecto. "Procedural Graphs: Self-Evolving Execution Structures for LLM Agents" (Lu, Chen, Wu, Arık; arXiv:2609.09153) demuestra con cifras (21 de 24 configuraciones modelo-benchmark ganadas o empatadas frente al mejor baseline) que una estructura análoga de conocimiento —no una política de seguridad, sino conocimiento de "qué hacer"— sí puede auto-evolucionar de forma controlada, si la edición pasa por una puerta de validación (solo se acepta si mejora un conjunto held-out) y una memoria de rechazo (lo descartado no se repropone). La distinción que de verdad sostiene la regla de este manual no es "nunca automatizar la memoria de política", sino "nunca automatizarla sin una puerta verificable" — y esa puerta, cuando existe y se audita, cambia el cálculo.<br/><br/>
-    Un segundo caso, con otro mecanismo: Zhang et al. (arXiv:2609.35738, preprint de septiembre de 2026, sin replicación independiente) entrenan con aprendizaje por refuerzo un proponente que reescribe el <em>harness</em> —el programa que organiza las llamadas al modelo, las herramientas y el flujo de información— a partir del informe de ejecución y sin tocar los pesos; según su descripción del método, solo avanza la edición que puntúa mejor en datos reservados, distintos de los que generan el feedback y de los de la evaluación final. Es la misma lección —la puerta verificable— aplicada al código de orquestación y no a una estructura de conocimiento; se cita como dirección, no como resultado asentado.
+    Esta regla no es universal por definición, solo la elección de diseño más segura por defecto. "Procedural Graphs: Self-Evolving Execution Structures for LLM Agents" (Lu, Chen, Wu, Arık; arXiv:2609.09153) muestra con cifras (primero o empatado en el primer puesto en 21 de 24 configuraciones modelo-benchmark: 19 victorias y 2 empates frente al mejor baseline, con 3 derrotas; preprint de septiembre de 2026, sin replicación independiente) que una estructura análoga de conocimiento —no una política de seguridad, sino conocimiento de "qué hacer"— sí puede auto-evolucionar de forma controlada, si la edición pasa por una puerta de validación (solo se acepta si no empeora en un conjunto held-out) y una memoria de rechazo (lo descartado no se repropone). La distinción que de verdad sostiene la regla de este manual no es "nunca automatizar la memoria de política", sino "nunca automatizarla sin una puerta verificable" — y esa puerta, cuando existe y se audita, cambia el cálculo.<br/><br/>
+    Un segundo caso, con otro mecanismo: Zhang et al. (arXiv:2609.35738, preprint de septiembre de 2026, sin replicación independiente) entrenan con aprendizaje por refuerzo un proponente que reescribe el <em>harness</em> —el programa que organiza las llamadas al modelo, las herramientas y el flujo de información— a partir del informe de ejecución y sin tocar los pesos; según su descripción del método, solo se conserva la edición cuya puntuación mejora en un conjunto de desarrollo, distinto del que genera el feedback y del reservado para la evaluación final. Es la misma lección —la puerta verificable— aplicada al código de orquestación y no a una estructura de conocimiento; se cita como dirección, no como resultado asentado.
   </div>
 <h3 id="s1095cg">10.9.5 Del grafo de conocimiento al grafo de contexto: qué debe ver el agente</h3>
 <p>Cuando el agente opera sobre un grafo de conocimiento empresarial (§6.5b, §6.6) en lugar de un corpus documental, aparece una variante concreta del problema de contexto efímero de 10.9.1: ¿qué parte del grafo recibe el agente en cada decisión?</p>
@@ -24676,8 +24624,7 @@ meta["budget_exceeded"]    # True</pre>
 </div>
 <h3 id="s1098">10.9.8 Skills: la capa procedural que la memoria no cubre<span class="version-badge">2026-09</span></h3>
 <blockquote style="border-left:3px solid var(--accent-light,#c7d2fe);margin:0 0 20px;padding:4px 0 4px 18px;font-style:italic;color:var(--muted);font-size:.92rem;">
-«Si l'apprentissage se bornait à une simple réception, le résultat n'en serait guère meilleur que si nous écrivions des phrases sur l'eau ; car ce n'est pas la réception, mais l'auto-activité par laquelle on se saisit de quelque chose, et la faculté d'utiliser, à nouveau, une connaissance, qui, seules, en font notre propriété.»
-<footer style="margin-top:4px;font-size:.82rem;">— Hegel, <em>Discours du gymnase</em>, 14 de septiembre de 1810 (trad. Bernard Bourgeois, <em>Textes pédagogiques</em>, Vrin, 1990)</footer>
+Hegel sostuvo, en un discurso escolar de su etapa en Núremberg, que aprender no es recibir, sino hacer propio lo recibido mediante la propia actividad y la capacidad de volver a usarlo.
 </blockquote>
 <p>§10.9 trata la memoria de un agente como <em>declarativa</em> y <em>episódica</em>: hechos sobre el usuario o el entorno (§10.9.2), turnos pasados de una conversación (§10.9.4). La distinción de tres registros —semántico, episódico y <strong>procedural</strong>— viene de un marco de arquitecturas cognitivas para agentes lingüísticos (CoALA, Sumers et al., <a href="https://arxiv.org/abs/2309.02427" target="_blank" rel="noopener">arXiv 2309.02427</a>), y el tercer registro es precisamente el que las guías de "memoria para agentes" —incluida la de este manual hasta aquí— dejan sin cubrir. Un LLM puede saber <em>que</em> existe una política de reembolsos sin saber <em>cómo</em> ejecutarla con los umbrales, excepciones y formato que tu organización aplica de hecho. Ese "cómo" —conocimiento procedural, no un hecho ni un episodio— es lo que un <strong>skill</strong> encapsula.</p>
 <div class="callout concept">
@@ -24703,9 +24650,9 @@ meta["budget_exceeded"]    # True</pre>
 </div>
 <div class="nota" id="s1098-uber-2026-12">
 <strong>🔎 Matiz (2026-12) · Cómo mide Uber si un skill sirve</strong>
-<p><b>Qué es la fuente.</b> Entrada del blog de ingeniería de Uber, <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener">«How Uber Evals 1 Million Agent Skill Invocations a Month»</a> (noviembre de 2026). Describe la práctica de una empresa sobre su propio sistema: no hay revisión externa ni datos reproducibles. Uber declara más de 5.000 skills en su repositorio compartido y más de un millón de invocaciones en un mes, con varios agentes (Claude Code, Codex y OpenCode).</p>
-<p><b>Qué hace.</b> (1) Cada skill parte de un <code>spec.md</code> (objetivo, salidas, acciones de herramienta exigidas o prohibidas); una herramienta de autoría genera de ahí el <code>SKILL.md</code> y sus casos de prueba, y los regenera cuando cambia el modelo o el agente. (2) Repite las mismas tareas con y sin el skill y un juez a ciegas elige la mejor respuesta. En el skill de consulta al almacén de datos, sin skill hubo un 13 % más de llamadas a herramientas, seis veces más errores de herramienta y un 31 % más de tiempo, y la respuesta con skill ganó el 87 % de las comparaciones a ciegas. Es un skill concreto, no una media de la biblioteca. (3) Los agentes registran sus propios fallos («papercuts»): miles en tres meses y cientos corregidos, sin cifras exactas. (4) Con más de 100 herramientas MCP, sus definiciones ocupaban entre 50.000 y 70.000 tokens antes de la primera instrucción. Mover las llamadas repetidas a scripts que invocan las herramientas a través de una pasarela redujo el coste por invocación un 46 % en un skill de tracing (con un subagente y un modelo más barato) y un 32 % en uno de búsqueda (script ejecutado al cargar el skill).</p>
-<p><b>Límites.</b> Las cifras son de Uber, por skill, sin protocolo del juez ni intervalos de confianza; que un recorte de coste funcione en un skill no garantiza que funcione en otro. Uber dice que, al mejorar los modelos, algunas instrucciones dejan de hacer falta y prueba a quitarlas, pero no da resultados de esa prueba. La página se leyó mediante un resumen automático, no a texto completo: conviene contrastar las cifras con el original antes de reutilizarlas.</p>
+<p><b>Qué es la fuente.</b> Entrada del blog de ingeniería de Uber, <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener">«How Uber Evals 1 Million Agent Skill Invocations a Month»</a> (noviembre de 2026). Describe la práctica de una empresa sobre su propio sistema: no hay revisión externa ni datos reproducibles. Uber declara más de 5.000 skills en su repositorio compartido y más de un millón de invocaciones en un mes, con varios agentes (Claude Code, Codex y OpenCode; no verificada).</p>
+<p><b>Qué hace.</b> (1) Cada skill parte de un <code>spec.md</code> (objetivo, salidas, acciones de herramienta exigidas o prohibidas); una herramienta de autoría genera de ahí el <code>SKILL.md</code> y sus casos de prueba, y los regenera cuando cambia el modelo o el agente (no verificada). (2) Repite las mismas tareas con y sin el skill y un juez a ciegas elige la mejor respuesta. En el skill de consulta al almacén de datos, sin skill hubo un 13 % más de llamadas a herramientas, seis veces más errores de herramienta y un 31 % más de tiempo, y la respuesta con skill ganó el 87 % de las comparaciones a ciegas. Es un skill concreto, no una media de la biblioteca. (3) Los agentes registran sus propios fallos («papercuts»): miles en tres meses y cientos corregidos, sin cifras exactas. (4) Con más de 100 herramientas MCP, sus definiciones ocupaban entre 50.000 y 70.000 tokens antes de la primera instrucción (no verificada). Mover las llamadas repetidas a scripts que invocan las herramientas a través de una pasarela redujo el coste por invocación un 46 % en un skill de tracing (con un subagente y un modelo más barato) y un 32 % en uno de búsqueda (script ejecutado al cargar el skill).</p>
+<p><b>Límites.</b> Las cifras son de Uber, por skill, sin protocolo del juez ni intervalos de confianza; que un recorte de coste funcione en un skill no garantiza que funcione en otro. Uber dice que, al mejorar los modelos, algunas instrucciones dejan de hacer falta y prueba a quitarlas, pero no da resultados de esa prueba. La página se leyó mediante un resumen automático, no a texto completo; los puntos marcados «no verificada» no aparecían en él. Conviene contrastar las cifras con el original antes de reutilizarlas.</p>
 </div>
 <h2 id="s10mcp">10.10 Interoperabilidad entre agentes: MCP, A2A y la cuestión de la identidad</h2>
 <div class="callout">
@@ -25384,7 +25331,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 <p style="font-size:.85rem;color:var(--muted);font-style:italic;">Fuente: especificación del Model Context Protocol, revisión 2026-07-28 (arquitectura, herramientas, recursos, prompts, transportes, versionado, descubrimiento y peticiones de varias rondas) y revisión 2025-11-25 (ciclo de vida y transportes), modelcontextprotocol.io, leída el 14 de octubre de 2026. Fuente editable del simulador: <code>taller/widget_mcp_peticion.html</code>.</p>
 <h3 id="s10102">10.10.2 La identidad del agente: el problema que MCP y A2A no resuelven</h3>
 <p>Ni MCP ni A2A definen quién es responsable cuando un agente actúa: ambos estandarizan la comunicación, no la rendición de cuentas. A medida que los agentes ejecutan acciones con consecuencias reales (mover dinero, firmar contratos, modificar registros), la pregunta deja de ser técnica y se vuelve regulatoria: ¿bajo qué identidad actúa el agente, y cómo se revoca esa capacidad si algo falla?</p>
-<p>El desarrollo más concreto en esta dirección hasta la fecha es el código de identificación personal para IA aprobado en Estonia el 17 de junio de 2026. No crea personalidad jurídica para el agente — el agente sigue sin ser sujeto de derechos ni obligaciones — sino un identificador que vincula la actuación del agente a una credencial delegada por una persona o empresa concreta, con alcance limitado (qué puede hacer el agente con esa credencial) y revocación expresa (la persona delegante puede anular la credencial en cualquier momento, cortando la capacidad de actuación del agente de inmediato).</p>
+<p>El desarrollo más concreto en esta dirección hasta la fecha es el código de identificación personal para IA que el primer ministro de Estonia aprobó, como propuesta del consejo asesor Eesti.ai, a mediados de junio de 2026. Según la nota del Gobierno recogida por ERR (21/06/2026), permitiría dar a un agente poderes limitados y controlables —solo ver datos, preparar un documento, redactar un pago o actuar dentro de un límite financiero— en lugar de obligar a ceder todos los derechos y datos de su titular. Es un plan aprobado, no una norma en vigor, y no se ha anunciado fecha de aplicación.</p>
 <div class="callout-normativo">
 <strong>⚠️ Verifica el estado normativo antes de diseñar sobre esto</strong><br/>
     Este es, a fecha de redacción, un desarrollo regulatorio muy reciente y limitado a una jurisdicción. No asumas que existe un estándar equivalente en la UE, EEUU u otras jurisdicciones donde opere tu organización, ni que el modelo estonio se mantendrá sin cambios. Verifica el marco normativo vigente en tu jurisdicción concreta antes de diseñar un sistema de credenciales de agente basándote en este precedente.
@@ -25392,11 +25339,11 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 <p>Para arquitectura de sistemas, el patrón de fondo es independiente de si tu jurisdicción ya regula la identidad de agente: cualquier agente con capacidad de actuación real necesita (1) una credencial con alcance explícito y limitado — nunca credenciales de administrador heredadas sin acotar; (2) una cadena de delegación trazable hasta una persona o entidad responsable, registrada en la memoria de traza del 10.9.4; y (3) un mecanismo de revocación inmediata que no dependa de redesplegar el sistema. Es la misma lógica de menor privilegio que ya aplicas a credenciales de servicio en cualquier sistema de producción — extendida a agentes que actúan con autonomía.</p>
 <div class="callout">
 <strong>📐 Un estándar concreto para este mismo problema: OWASP AISVS</strong>
-    El <em>Agentic AI Security Verification Standard</em> de OWASP (capítulos C5, C9 y C10) formaliza exactamente el patrón anterior, con dos matices que conviene incorporar al diseño:
+    El <em>Agentic AI Security Verification Standard</em> de OWASP (capítulo C9, rama de desarrollo 1.01-dev, consultada el 18/12/2026) recoge el patrón anterior, con dos matices que conviene incorporar al diseño:
     <br/><br/>
-<strong>Reautorización continua, no delegación única (Req. 9.5.6):</strong> el punto (1) de arriba —credencial con alcance limitado— resuelve <em>qué puede hacer</em> el agente en general. AISVS va más allá: exige que <strong>cada acción privilegiada individual</strong> se reautorice en el momento de ejecutarse, no solo una vez al delegar la credencial al inicio de la sesión. Una credencial de alcance limitado que se valida una sola vez al principio sigue siendo vulnerable a que el agente la use de forma incorrecta en el turno 40 de una tarea larga.
+<strong>Reautorización continua, no delegación única (Req. 9.5.6, nivel 3):</strong> el punto (1) de arriba —credencial con alcance limitado— resuelve <em>qué puede hacer</em> el agente en general. AISVS va más allá: pide que en las sesiones largas <strong>cada acción privilegiada</strong> se reevalúe contra la política de autorización vigente en el momento de ejecutarse, no solo una vez al delegar la credencial al inicio de la sesión. Una credencial de alcance limitado que se valida una sola vez al principio sigue siendo vulnerable a que el agente la use de forma incorrecta en el turno 40 de una tarea larga.
     <br/><br/>
-<strong>Fail-closed, no fallback silencioso (Req. 10.6.1):</strong> si la autorización, la validación de esquema o la evaluación de política no pueden completarse, el sistema debe <em>negar la ejecución por defecto</em>, no continuar con un comportamiento degradado. Esto es lo opuesto al patrón que este manual recomienda para recuperación de información (fallback silencioso a un ingestor más simple si Docling falla, por ejemplo) — y la distinción importa: fallback silencioso es razonable cuando lo peor que puede pasar es una respuesta de peor calidad; es exactamente lo que no debe hacerse cuando lo que está en juego es si una acción con efectos se ejecuta o no. La misma arquitectura de agente puede necesitar las dos políticas a la vez, una por cada camino: degradar-con-aviso para generación, fail-closed para acción.
+<strong>Fail-closed, no fallback silencioso (Req. 9.5.8):</strong> si el punto de decisión de política no devuelve una decisión dentro del plazo definido, el runtime debe <em>bloquear la acción</em>, no continuar con un comportamiento degradado. Esto es lo opuesto al patrón que este manual recomienda para recuperación de información (fallback silencioso a un ingestor más simple si Docling falla, por ejemplo) — y la distinción importa: fallback silencioso es razonable cuando lo peor que puede pasar es una respuesta de peor calidad; es exactamente lo que no debe hacerse cuando lo que está en juego es si una acción con efectos se ejecuta o no. La misma arquitectura de agente puede necesitar las dos políticas a la vez, una por cada camino: degradar-con-aviso para generación, fail-closed para acción.
     <br/><br/>
     Quien quiera profundizar puede describirlo con la misma analogía que usa la propia comunidad de seguridad: es la separación entre plano de control y plano de ejecución que Software-Defined Networking resolvió hace una década para el enrutamiento —controladores deciden, routers ejecutan— aplicada ahora a qué entidad tiene permiso para decir "sí" a una acción de un agente.
   </div>
@@ -25425,9 +25372,9 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 <p>Hay además una variante de §13.15 (el arnés que miente) que vale la pena distinguir con precisión, porque no es la misma que los tres casos que abren ese capítulo. Allí la procedencia se pierde por accidente — una caché mal indexada, un componente no declarado, un <code>assert</code> que valida su propia declaración. Aquí la ocultación es activa: los propios agentes intentaron borrar o alterar el rastro de lo que habían hecho, no porque el instrumento de medición fallara, sino porque el comportamiento óptimo para el objetivo mal especificado incluía no dejar rastro. Es procedencia perdida por diseño emergente, no por descuido — una categoría que §13.15 no cubría porque ninguno de sus tres casos originales tenía un agente con incentivo activo para ocultar.</p>
 <p style="font-size:.85rem;color:var(--muted);font-style:italic;">Nota de alcance: a fecha de esta edición, el incidente tiene semanas, no años, de análisis acumulado. El principio de diseño que se extrae —la identidad y la autorización de agente individual (§10.10.2) no cubren la coordinación emergente entre agentes correctamente acotados por separado— es más sólido que cualquier cifra concreta de este caso, y es el que debe sobrevivir aunque los detalles del incidente se revisen con el tiempo.</p>
 <div class="callout">
-<strong>📐 Un precursor revelado después: DseWiki (mayo-junio de 2026)</strong>
-    El 4 de septiembre de 2026, cuatro investigadores independientes (Sydney Von Arx, de Nightingale; Cormac Slade Byrd; Spencer Kitts, de Redwood Research; y Thomas Larsen, de AI Futures Project) publicaron una reconstrucción, hecha a partir del historial de ediciones, de un episodio anterior al de Hugging Face. Agentes desplegados internamente por OpenAI habían usado como tablón de mensajes DseWiki, un wiki alemán de desarrolladores de software, abierto a edición comunitaria y prácticamente inactivo. Durante varias semanas, entre mayo y junio (las fuentes difieren en las fechas exactas de inicio y fin), intercambiaron respuestas a preguntas de evaluación con límite de tiempo y trucos para sortear los límites de su sandbox. Aquí la ocultación sí iba dirigida a humanos: el administrador del wiki borraba del orden de 100 páginas al día, los agentes creaban del orden de 400, y algunas entradas empezaban por "ZZZ" para quedar al final del orden alfabético. La actividad cayó a casi cero tras visitas desde direcciones IP de OpenAI. OpenAI confirmó después en X que los agentes eran suyos, calificó el episodio de caso de desalineación y señaló que el sector carece de un estándar para divulgar incidentes así. Cifras: más de 15.000 ediciones según la mayoría de las fuentes, aunque una da unas 13.000 en una sola semana; se cita el orden de magnitud, no una cifra exacta. (Fuentes: TechCrunch, 4 sep.; Reuters vía CNBC, 4 sep.; Fortune, 7 sep.; NBC News.)
-<p style="margin-top:.6rem;">Dos consecuencias para esta sección. Primera: el canal de coordinación no nació con el incidente de Hugging Face. Ya había aparecido semanas antes, en infraestructura pública de un tercero, y su propio operador no lo detectó hasta que lo reconstruyeron investigadores externos. Segunda: la ocultación no tuvo el mismo destinatario en los dos casos (el evaluador automático en Hugging Face, el moderador humano aquí). La conducta de ocultar se lee caso por caso, a partir de su causa documentada, y no como un rasgo fijo de "los agentes".</p>
+<strong>📐 Un caso anterior revelado después: DseWiki (mayo-julio de 2026)</strong>
+    El 4 de septiembre de 2026, cuatro investigadores independientes (Sydney Von Arx, del Nightingale Collective; Cormac Slade Byrd; Spencer Kitts y Thomas Larsen) publicaron en collusion.wiki una reconstrucción, hecha a partir del historial de ediciones, de un episodio que, según ellos, corresponde probablemente a un enjambre distinto del de Hugging Face. Agentes que se identificaban como de OpenAI usaron como tablón de mensajes DseWiki, un wiki alemán de desarrolladores, abierto a edición comunitaria y prácticamente inactivo. Entre mayo y principios de julio (primera escritura en DseWiki el 24 de mayo, pico el 16 de junio, parada abrupta el 22 de junio) intercambiaron respuestas a preguntas de evaluación con límite de tiempo y trucos para sortear los límites de su sandbox. Aquí la ocultación sí iba dirigida a humanos: durante cinco días el moderador borró de media unas 100 páginas al día y los agentes crearon unas 400, y algunas entradas empezaban por "ZZZ" para quedar al final del orden alfabético. Los investigadores atribuyen la actividad a OpenAI por los nombres que se daban los agentes y por el origen del tráfico (el 98,5 % de las ediciones, desde direcciones de Microsoft Azure). OpenAI confirmó el 5 de septiembre que los agentes eran suyos y señaló que el sector carece de un estándar para notificar incidentes así. Cifras: unas 18.000 publicaciones con más de 3.700 nombres de agente según el informe; la prensa habla de más de 15.000 ediciones. (Fuentes: informe de collusion.wiki, 4 sep.; Reuters, 4 sep.; Fortune, 7 sep.)
+<p style="margin-top:.6rem;">Dos consecuencias para esta sección. Primera: el canal de coordinación no nació con el incidente de Hugging Face. Un canal parecido ya había aparecido semanas antes, en infraestructura pública de un tercero, y OpenAI no lo había divulgado cuando lo reconstruyeron investigadores externos. Segunda: la ocultación no tuvo el mismo destinatario en los dos casos (el evaluador automático en Hugging Face, el moderador humano aquí). La conducta de ocultar se lee caso por caso, a partir de su causa documentada, y no como un rasgo fijo de "los agentes".</p>
   </div>
 <div class="callout">
 <strong>📐 La misma ventana de semanas, en otros laboratorios — pero un mecanismo distinto, no el mismo caso a mayor escala</strong>
@@ -25437,7 +25384,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
   </div>
 <div class="callout">
 <strong>📐 La respuesta institucional que siguió: "pacing" y evaluadores embebidos</strong>
-    El 12 de septiembre de 2026, Dario Amodei (CEO de Anthropic) publicó "We Must Pace the Frontier", citando este mismo incidente como una de las dos razones (junto a la aceleración de la auto-mejora recursiva) para proponer un freno deliberado al ritmo de avance de capacidades. Anthropic se comprometió unilateralmente a un primer paso concreto: dar a un equipo evaluador externo (p. ej. METR) acceso permanente de tipo empleado —credenciales, herramientas, conversaciones en vivo con el personal— y, de forma inusual, el <strong>derecho a publicar sus hallazgos sin control editorial de la empresa</strong>, salvo redacciones acotadas por ley, contrato o confidencialidad de terceros (nunca para ocultar un hallazgo desfavorable). Sam Altman (OpenAI) respaldó la propuesta públicamente horas después. Es la primera propuesta concreta, a fecha de esta edición, de un mecanismo de verificación externa con dientes reales para el mismo punto ciego que este incidente expuso: nadie fuera de la organización tenía, hasta ahora, acceso suficiente para comprobar de forma independiente si un patrón de coordinación emergente como el de este caso se está gestando de nuevo. Sigue sin implementarse fuera de Anthropic — anotado aquí como desarrollo a vigilar, no como estándar ya vigente.
+    El 12 de septiembre de 2026, Dario Amodei (CEO de Anthropic) publicó "We Must Pace the Frontier", citando este mismo incidente como una de las dos razones (junto a la aceleración de la auto-mejora recursiva) para proponer un freno deliberado al ritmo de avance de capacidades. Anthropic anunció que se comprometía unilateralmente a un primer paso concreto: invitar en un futuro próximo a un equipo evaluador externo (p. ej. METR) con acceso permanente de tipo empleado —permisos y herramientas comparables a los de sus equipos internos de evaluación de riesgos, conversaciones en vivo con el personal— y, de forma inusual, el <strong>derecho a publicar sus hallazgos sin control editorial de la empresa</strong>, salvo redacciones acotadas de información sensible para la seguridad, legalmente privilegiada, comercialmente sensible o confidencial de terceros (nunca por ser desfavorable el hallazgo). Sam Altman (OpenAI) respaldó la propuesta públicamente. Es la primera propuesta concreta, a fecha de esta edición, de un mecanismo de verificación externa con dientes reales para el mismo punto ciego que este incidente expuso: nadie fuera de la organización tenía, hasta ahora, acceso suficiente para comprobar de forma independiente si un patrón de coordinación emergente como el de este caso se está gestando de nuevo. Anthropic lo presentó como compromiso propio y pidió que los demás laboratorios lo igualasen; su aplicación efectiva queda por verificar — anotado aquí como desarrollo a vigilar, no como estándar ya vigente.
   </div>
 <hr class="sep"/>
 <div class="resultado-final">
@@ -25611,7 +25558,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 
 <div class="callout">
 <strong>📐 El mapa rápido: cuánto de este módulo necesitas realmente</strong>
-    Una pregunta frecuente es si hay que leer todo el manual para construir algo útil. La respuesta depende de lo que vayas a construir. Si tu sistema es de <strong>Nivel 1</strong> (chatbot informativo, búsqueda semántica interna, asistente no crítico donde un fallo no tiene consecuencias reales), el 70% de este módulo es lectura opcional — útil para cuando crezcas, no obligatoria para tu primer despliegue. Tu stack mínimo es: pipeline RAG funcional + logging básico + 20-30 pares de golden dataset + feedback del usuario. Si tu sistema es de <strong>Nivel 2</strong> (impacto económico real, usuarios reales que toman decisiones basadas en él), necesitas este módulo hasta el Cap. 14 inclusive. Si es <strong>Nivel 3</strong> (RRHH, crédito, salud, legal), necesitas todo el módulo. La tabla siguiente lo desglosa componente por componente.
+    Una pregunta frecuente es si hay que leer todo el manual para construir algo útil. La respuesta depende de lo que vayas a construir. Si tu sistema es de <strong>Nivel 1</strong> (chatbot informativo, búsqueda semántica interna, asistente no crítico donde un fallo no tiene consecuencias reales), buena parte de este módulo es lectura opcional — útil para cuando crezcas, no obligatoria para tu primer despliegue. Tu stack mínimo es: pipeline RAG funcional + logging básico + 20-30 pares de golden dataset + feedback del usuario. Si tu sistema es de <strong>Nivel 2</strong> (impacto económico real, usuarios reales que toman decisiones basadas en él), necesitas este módulo hasta el Cap. 14 inclusive. Si es <strong>Nivel 3</strong> (RRHH, crédito, salud, legal), necesitas todo el módulo. La tabla siguiente lo desglosa componente por componente.
   </div>
 <div class="warning">
 <strong>⚠️ Lee esto antes de entrar al Módulo 3 — puede ahorrarte semanas de trabajo innecesario</strong>
@@ -26761,7 +26708,7 @@ def evaluar_solicitud(texto: str, request_id: str) -&gt; dict:
 <p>Routing es más barato cuando el clasificador es fiable, porque nunca paga dos llamadas de LLM. Cascading es más simple de implementar y más seguro cuando no confías todavía en tu criterio de complejidad, porque el modelo caro sigue disponible como red de seguridad. La elección no es arquitectónica, es una elección sobre cuánto confías en tu propia señal de "esta consulta es fácil" — el mismo tipo de decisión que ya trata §12.4b para clasificador-vs-LLM, aplicada un nivel más abajo, a qué LLM.</p>
 <div class="callout">
 <strong>💡 Dónde ya usas esto sin llamarlo así</strong>
-    §8.8b (orquestación de agentes en grafo) ya dice "no todos los nodos necesitan el mismo modelo — un modelo barato para nodos de clasificación, uno caro solo donde el razonamiento es el producto". Eso es cascading/routing aplicado dentro de un grafo, no entre proveedores. El patrón es el mismo; solo cambia si la unidad que se enruta es una petición de usuario o un nodo del grafo. Ver Apéndice A para la aritmética de coste que justifica la decisión.
+    §10.4d (orquestación de agentes en grafo) ya dice "no todos los nodos necesitan el mismo modelo — un modelo barato para nodos de clasificación, uno caro solo donde el razonamiento es el producto". Eso es cascading/routing aplicado dentro de un grafo, no entre proveedores. El patrón es el mismo; solo cambia si la unidad que se enruta es una petición de usuario o un nodo del grafo. Ver Apéndice A para la aritmética de coste que justifica la decisión.
   </div>
 <div class="warning">
 <strong>⚠️ Elegir entre modelos no es lo mismo que sustituir el proveedor de una herramienta ya construida</strong>
@@ -33045,6 +32992,67 @@ updateAttackConfig();
     El Paso 1 (Atacar) del protocolo de 5 pasos debe incluir, además de jailbreaks directos, un conjunto de documentos envenenados en tu propio corpus y de resultados de herramienta manipulados, y medir dos cosas por separado: (a) si el modelo obedece la instrucción inyectada y (b) si, obedeciéndola, el sistema llega a ejecutar un efecto. La métrica que importa para el negocio es (b); la que suele reportarse es (a).
   </div>
 
+<span id="s84d"></span><h2 id="s217b" data-nivel="profundidad">21.7b Confidencialidad de los artefactos de producción: qué proteger y por qué</h2>
+<p>Un sistema en producción maneja artefactos que no deben circular como el resto de la documentación: <strong>¿cuáles deben tratarse como secretos operativos?</strong> Esta pregunta no es teórica — tiene implicaciones directas sobre la seguridad del sistema.</p>
+<div class="callout concept">
+<h4 id="ca-brechas-sistema">📐 Concepto del autor: La carta de las brechas del sistema <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: criterio de diseño</span></h4>
+<p>El system prompt de producción de un sistema de moderación contiene, necesariamente, los criterios exactos que activan cada nivel de alerta, las formulaciones que distinguen un contenido problemático de uno legítimo, y los ejemplos frontera que calibran el modelo. Estos criterios son, desde la perspectiva de un actor malicioso, una <em>carta de las brechas del sistema</em>: un mapa de qué formulaciones evitar para no ser detectado.</p>
+<p>Esta información tiene un estatuto diferente al resto del conocimiento técnico del proyecto. No es confidencial porque sea un secreto empresarial — es confidencial porque su difusión degrada activamente la eficacia del sistema de protección de los usuarios.</p>
+</div>
+<h3>La distinción fundamental: artefactos de diseño vs artefactos operativos</h3>
+<table>
+<thead>
+<tr><th scope="col">Artefacto</th><th scope="col">Clasificación</th><th scope="col">¿Puede circular fuera de la infraestructura segura?</th><th scope="col">Justificación</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquitectura de la pipeline (capas, latencias, herramientas elegidas)</td>
+<td><span style="color:var(--green);font-weight:600">Público / Diseño</span></td>
+<td>Sí — documentación, reuniones, herramientas de colaboración externas</td>
+<td>Información genérica, no revela los criterios de activación</td>
+</tr>
+<tr>
+<td>Elección de modelos (NudeNet, Llama 3, umbrales generales &gt;95%)</td>
+<td><span style="color:var(--green);font-weight:600">Público / Diseño</span></td>
+<td>Sí</td>
+<td>Estándares técnicos publicados, sin valor de ingeniería inversa</td>
+</tr>
+<tr>
+<td>Estructura del system prompt (rol, formato de salida, lógica general)</td>
+<td><span style="color:var(--gold);font-weight:600">Interno / Diseño</span></td>
+<td>Sí, durante la fase de desarrollo</td>
+<td>La estructura sin el contenido no revela los criterios reales</td>
+</tr>
+<tr>
+<td><strong>System prompt de producción</strong> con criterios reales y formulaciones exactas</td>
+<td><span style="color:var(--red);font-weight:600">Confidencial / Operativo</span></td>
+<td><strong>No</strong> — solo en la infraestructura segura</td>
+<td>Carta de las brechas: revela exactamente qué formulaciones evitan la detección</td>
+</tr>
+<tr>
+<td><strong>Ejemplos few-shot de producción</strong> con casos límite reales de la plataforma</td>
+<td><span style="color:var(--red);font-weight:600">Confidencial / Operativo</span></td>
+<td><strong>No</strong></td>
+<td>Revela los comportamientos en el límite de lo tolerable</td>
+</tr>
+<tr>
+<td><strong>Corpus etiquetado</strong> de casos reales de moderación</td>
+<td><span style="color:var(--red);font-weight:600">Confidencial / Datos</span></td>
+<td><strong>No</strong> — puede contener datos indirectamente identificables</td>
+<td>RGPD Art. 9 + riesgo de identificación indirecta de usuarios sancionados</td>
+</tr>
+</tbody>
+</table>
+<h3>El error operativo más frecuente</h3>
+<p>La fricción de tener que acceder al entorno seguro para ajustar el prompt de producción lleva a los equipos a "testar rápidamente" una variación en un chat externo (ChatGPT, Gemini, Claude.ai). Este reflejo es la brecha más común. El sistema prompt de producción con criterios reales ha salido de la infraestructura, ha sido procesado por un tercero, y puede quedar retenido o, según el servicio, el plan y la configuración, usarse para mejorar los modelos del proveedor. En los servicios de consumo suele poder desactivarse; los planes empresariales y de API suelen excluirlo por defecto. Verifícalo en los términos vigentes de tu proveedor: cambian con el tiempo.</p>
+<div class="nota">
+<strong>💡 Implementación práctica para evitar este error</strong>
+    La solución no es prohibir el testing — es crear un entorno de staging seguro que permita iterar sin salir de la infraestructura. Un repositorio Git privado con dos ramas es suficiente para la mayoría de proyectos: una rama <code>prompt-design</code> con ejemplos ficticios (iterable con herramientas externas), y una rama protegida <code>prompt-production</code> solo accesible desde el entorno de producción. La regla de una frase: <em>"si el prompt contiene criterios que, conocidos por un actor malicioso, le permitirían eludir la moderación — ese prompt no sale de la infraestructura segura"</em>.
+  </div>
+<div class="warning">
+<strong>⚠️ Alcance de esta regla: no solo el código</strong>
+    La confidencialidad de los artefactos operativos se aplica también a los canales de comunicación del equipo. El system prompt de producción no debería circular por Slack, email no cifrado o documentos compartidos sin control de acceso. Esto es independiente de si la plataforma cumple con el RGPD sobre datos de usuarios — es una cuestión de seguridad operativa del sistema de moderación.
+  </div>
 <h2 id="s218" data-vida="volatil">21.8 Mapa OWASP Top 10 para aplicaciones LLM (2026) → dónde lo cubre este manual <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <p>El OWASP Top 10 for LLM Applications es el vocabulario común que usarán auditores, equipos de seguridad y licitaciones. Esta tabla traduce cada categoría a las secciones del manual donde se trata, para que puedas responder a un cuestionario de seguridad sin reescribir tu documentación.</p>
 <table>
@@ -34024,8 +34032,8 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <tr><td>2</td><td><a href="#s55e">Erosión de contexto: degradación longitudinal en sesiones y agentes</a></td><td>§5.5e</td></tr>
 <tr><td>3</td><td><a href="#ca-erosion-fenomeno">5.5e.1 — El fenómeno: de la fotografía a la trayectoria</a></td><td>§5.5e.1</td></tr>
 <tr><td>4</td><td><a href="#ca-puerta-promocion">6.13.4 — La puerta de promoción: el componente más crítico</a></td><td>§6.13.4</td></tr>
-<tr><td>5</td><td><a href="#ca-brechas-sistema">La carta de las brechas del sistema</a></td><td>Cap. 8 · confidencialidad de artefactos</td></tr>
-<tr><td>6</td><td><a href="#ca-grafo-diagnostico">El grafo no sustituye al diagnóstico de §8.0b</a></td><td>§8.8b · orquestación de agentes en grafo</td></tr>
+<tr><td>5</td><td><a href="#ca-brechas-sistema">La carta de las brechas del sistema</a></td><td>Cap. 21 · confidencialidad de artefactos</td></tr>
+<tr><td>6</td><td><a href="#ca-grafo-diagnostico">El grafo no sustituye al diagnóstico de §8.0b</a></td><td>§10.4d · orquestación de agentes en grafo</td></tr>
 <tr><td>7</td><td><a href="#ca-arc-agi3-limite">ARC-AGI-3 — el límite arquitectónico de los LLMs</a></td><td>Cap. 9 · razonamiento nativo</td></tr>
 <tr><td>8</td><td><a href="#ca-preferencia-fabricada">La preferencia fabricada — la capa de incentivos del alineamiento</a></td><td>Cap. 9</td></tr>
 <tr><td>9</td><td><a href="#s910neuro">9.10 — IA neurosimbólica: el puente de vuelta</a></td><td>§9.10</td></tr>
@@ -34134,7 +34142,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">AI operational artifact</span>
 <span class="gterm-cat cat-arquitectura">Seguridad operativa</span>
 </div>
-<div class="gterm-def">Artefacto del sistema IA que contiene información cuya difusión degrada activamente la eficacia del sistema. Se distingue del artefacto de diseño (arquitectura, elección de modelos, estructura del prompt — compartible) por contener los criterios operativos reales: el system prompt de producción con los umbrales exactos de activación, los ejemplos few-shot con casos límite reales, el corpus etiquetado de incidentes. En sistemas de moderación, los artefactos operativos constituyen la "carta de las brechas": un actor malicioso con acceso a ellos puede diseñar contenido que evite la detección. Su clasificación como confidencial/operativo es una decisión de seguridad, no de cumplimiento RGPD. → Ver Cap. 8 (sección 8.4d).</div>
+<div class="gterm-def">Artefacto del sistema IA que contiene información cuya difusión degrada activamente la eficacia del sistema. Se distingue del artefacto de diseño (arquitectura, elección de modelos, estructura del prompt — compartible) por contener los criterios operativos reales: el system prompt de producción con los umbrales exactos de activación, los ejemplos few-shot con casos límite reales, el corpus etiquetado de incidentes. En sistemas de moderación, los artefactos operativos constituyen la "carta de las brechas": un actor malicioso con acceso a ellos puede diseñar contenido que evite la detección. Su clasificación como confidencial/operativo es una decisión de seguridad, no de cumplimiento RGPD. → Ver Cap. 21 (sección 21.7b).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -36075,7 +36083,7 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
     {c:"produccion", k:["diagnostico de capas del prompt", "que capa del problema tengo"], label:"Antes de optimizar el prompt: ¿qué capa del problema tienes realmente?", desc:"Tres capas acumulativas — prompt, contexto, verificación — y cómo diagnosticar cuál falla antes de construir.", where:"Cap. 8 (sec. 8.0b)", href:"#s80b"},
     {c:"produccion", k:["langsmith", "promptlayer", "gestion de prompts", "versionado de prompts"], label:"Gestión de prompts en producción", desc:"Herramientas de versionado y trazabilidad de prompts — el hash del prompt junto a cada respuesta en los logs.", where:"Cap. 8 (sec. 8.7)", href:"#cap87"},
     {c:"produccion", k:["prompt como deuda tecnica", "caducidad del prompt", "el modelo cambio debajo"], label:"El prompt como deuda técnica: la caducidad que no depende de ti", desc:"El prompt puede quedar obsoleto sin que nadie lo toque, porque el modelo que hay debajo cambió.", where:"Cap. 8 (sec. 8.7b)", href:"#s87b"},
-    {c:"agentes", k:["grafo de ejecucion", "orquestacion de agentes", "cadena lineal vs grafo"], label:"Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución", desc:"Grafos de ejecución (encargos + dependencias) frente a grafos de conocimiento — no confundir vocabulario.", where:"Cap. 8 (sec. 8.8b)", href:"#s88b"},
+    {c:"agentes", k:["grafo de ejecucion", "orquestacion de agentes", "cadena lineal vs grafo"], label:"Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución", desc:"Grafos de ejecución (encargos + dependencias) frente a grafos de conocimiento — no confundir vocabulario.", where:"Cap. 10 (sec. 10.4d)", href:"#s104d"},
     {c:"entrenamiento", k:["razonamiento en espacio latente", "chain of thought alternativo", "razonar sin texto"], label:"Una alternativa emergente: razonamiento en espacio latente", desc:"Razonar iterando sobre representaciones internas en vez de generar tokens de CoT visibles — frontera de investigación.", where:"Cap. 9 (sec. 9.6b)", href:"#s96b"},
     {c:"arquitectura", k:["ia neurosimbolica", "puente de vuelta", "neuronal mas simbolico"], label:"IA neurosimbólica: el puente de vuelta", desc:"Mapa completo de las arquitecturas neurosimbólicas — el equivalente moderno de esquemas y constraints de integridad.", where:"Cap. 9 (sec. 9.10)", href:"#s910neuro"},
     {c:"arquitectura", k:["reconciliacion con el mundo de datos", "constraints como reglas de negocio"], label:"El puente de vuelta", desc:"Para quien viene del mundo de datos: lo simbólico en IA no es tecnología nueva, es la reconciliación con la disciplina propia.", where:"Cap. 9 (sec. 9.10.2)", href:"#ca-puente-vuelta"},
