@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v242** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v243** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v243** | Cap. 8, B9: coste del ejercicio de §8.9 sustituido por una medición del autor (≈0,002 USD) |
 | **v242** | Cap. 8, B9: cifras de 8.4, 8.5, 8.6 y 8.9 marcadas como orientativas (el coste del ejercicio queda pendiente de medir) |
 | **v241** | Cap. 8, §8.5: dspy.ProgramOfThought eliminado en DSPy 3.5; se cita dspy.RLM como alternativa |
 | **v240** | Cap. 8, §8.8: caching con descuentos fechados y coste de escritura; advertencia de compresión sin afirmación no respaldada |

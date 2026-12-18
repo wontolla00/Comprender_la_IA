@@ -85,6 +85,7 @@ EDITADOS = EDITADOS + ('Generated Knowledge Prompting:',)  # v239
 EDITADOS = EDITADOS + ('Cuando el prefijo del prompt (instrucciones de sistema + contexto estático) se repite en m',)  # v240
 EDITADOS = EDITADOS + ('Estas técnicas pueden combinarse con DSPy: DSPy proporciona módulos (dspy.ReAct, dspy.Prog',)  # v241
 EDITADOS = EDITADOS + ('Tienes un golden dataset de calidad (≥20 ejemplos) y la métrica está definida',)  # v242
+EDITADOS = EDITADOS + ('Coste estimado por ejecución completa:',)  # v243
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

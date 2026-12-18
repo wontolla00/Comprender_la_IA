@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v243 (18/12/2026) — Cap. 8, §8.9: coste del ejercicio medido (B9, cierre)
+
+- «<$1 con gpt-4o-mini» (sin medir) → medición del autor: ejercicio 1, 14 llamadas, ~12.700 tokens, ≈0,002 USD a 0,15/0,60 USD por millón (tarifa de dic. 2026), con la salvedad de que con contextos RAG reales será mayor. Datos en `taller/datos_evaluacion/medicion_coste_ejercicio_8_9.json`.
+
 ## v242 (18/12/2026) — Cap. 8: cifras orientativas en 8.4, 8.5, 8.6 y 8.9 (B9, parcial)
 
 - §8.4: frase bajo la tabla de métricas (coseno 0,85; 5–10 paráfrasis; N≥20; temperatura 0,2–0,3 = puntos de partida orientativos).

@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v242</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v243</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v242 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v243 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -20939,7 +20939,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="callout">
 <strong>📓 Ejercicios para un notebook propio</strong>
 <strong>Requisitos:</strong> <code>pip install dspy ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
-<strong>Coste estimado por ejecución completa:</strong> &lt;$1 con gpt-4o-mini.
+<strong>Coste:</strong> solo el ejercicio 1 llama a un modelo; en una medición del autor (18/12/2026, 20 ejemplos sintéticos de una frase, 14 llamadas) gastó unos 12.700 tokens, del orden de 0,002 USD a la tarifa de gpt-4o-mini de ese mes (0,15 y 0,60 USD por millón de tokens de entrada y salida). Con contextos RAG reales el coste será mayor: estímalo con tus propios tokens.
   </div>
 <pre># ── EJERCICIO 1: Optimización manual vs DSPy ──────────────────────
 # Dado un golden dataset de 20 preguntas sobre tu dominio,
