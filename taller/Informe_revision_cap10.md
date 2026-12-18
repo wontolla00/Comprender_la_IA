@@ -83,3 +83,4 @@ Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tr
 - Añadida una remisión de una línea al final de §8.4c (`0201`) hacia §21.7b.
 - Pendiente de decidir (no tocado): el primer párrafo de §21.7b abre con «La ingeniería de prompts cubre habitualmente…», que leído en Cap. 21 pierde su punto de apoyo.
 - Sin residuos de `s84d`/`8.4d` en `manual/src`.
+- C2 (apertura de §21.7b): «La ingeniería de prompts cubre habitualmente… Pero no aborda una cuestión crítica para los sistemas en producción: ¿qué artefactos del sistema IA deben ser tratados como secretos operativos?» → «Un sistema en producción maneja artefactos que no deben circular como el resto de la documentación: ¿cuáles deben tratarse como secretos operativos?» (frase conservada: «Esta pregunta no es teórica…»).
