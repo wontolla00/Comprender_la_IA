@@ -31,3 +31,6 @@ Secciones ★ (aprobación expresa): 10.2b (si procede), 10.3 «entropía acumul
 
 ## No verificado en esta pasada
 Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tran y Kiela, Jwalapuram et al. (57,0→96,5 %) de §10.2, aunque el propio texto los declara leídos en diciembre de 2026; AEPD (feb. 2026, 76 págs.); Uber (nov. 2026); cifras 21/24 de «Procedural Graphs» (arXiv:2609.09153) y arXiv:2609.35738; cálculo de KV-Cache del caso 2-4 (comprobado aritméticamente: 128 KB/token, 0,5 GB a 4K, 16 GB a 128K).
+
+## APLICADO (18/12/2026, wip, sin versión)
+- **A1** (`0241`): nota terminológica, tooltip y párrafo de §10.3b reescritos con el paper de Zhang, Kraska y Khattab (arXiv:2512.24601; PDF v3 de 11/05/2026 aportado por David, leído en texto, págs. 1–3 y 7). Añadida frase de coste (mediana menor, media mayor por colas; Qwen3-Coder miles de sub-llamadas frente a ~10 de GPT-5; Obs. 4 y apdx. E.3). No se cita ninguna cifra de resultados. v1 decía «dos órdenes de magnitud» y v3 «más de un orden»: no se usa.
