@@ -217,7 +217,6 @@
 0205_html_cap87.html
 0206_html_s87b.html
 0207_html_s88.html
-0208_html_s88b.html
 0209_html_s89.html
 0210_html_modelos-de-razonamiento-nativo.html
 0211_html_s91.html
@@ -258,6 +257,7 @@
 0246_html_s104.html
 0247_html_s104b.html
 0248_html_s104c.html
+0248a_html_s104d.html
 0249_html_s105.html
 0250_css20.css.html
 0251_html_cabecera.html

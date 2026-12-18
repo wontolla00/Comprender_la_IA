@@ -23,7 +23,7 @@
 <p>Routing es más barato cuando el clasificador es fiable, porque nunca paga dos llamadas de LLM. Cascading es más simple de implementar y más seguro cuando no confías todavía en tu criterio de complejidad, porque el modelo caro sigue disponible como red de seguridad. La elección no es arquitectónica, es una elección sobre cuánto confías en tu propia señal de "esta consulta es fácil" — el mismo tipo de decisión que ya trata §12.4b para clasificador-vs-LLM, aplicada un nivel más abajo, a qué LLM.</p>
 <div class="callout">
 <strong>💡 Dónde ya usas esto sin llamarlo así</strong>
-    §8.8b (orquestación de agentes en grafo) ya dice "no todos los nodos necesitan el mismo modelo — un modelo barato para nodos de clasificación, uno caro solo donde el razonamiento es el producto". Eso es cascading/routing aplicado dentro de un grafo, no entre proveedores. El patrón es el mismo; solo cambia si la unidad que se enruta es una petición de usuario o un nodo del grafo. Ver Apéndice A para la aritmética de coste que justifica la decisión.
+    §10.4d (orquestación de agentes en grafo) ya dice "no todos los nodos necesitan el mismo modelo — un modelo barato para nodos de clasificación, uno caro solo donde el razonamiento es el producto". Eso es cascading/routing aplicado dentro de un grafo, no entre proveedores. El patrón es el mismo; solo cambia si la unidad que se enruta es una petición de usuario o un nodo del grafo. Ver Apéndice A para la aritmética de coste que justifica la decisión.
   </div>
 <div class="warning">
 <strong>⚠️ Elegir entre modelos no es lo mismo que sustituir el proveedor de una herramienta ya construida</strong>
