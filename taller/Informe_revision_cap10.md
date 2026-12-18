@@ -76,3 +76,10 @@ Todo lo de B9; Kim et al. (arXiv:2512.08296: 1,0/4,4/7,8/17,2; 80,8 %; 45 %), Tr
 - Ajustes: «(ver 5.2 más abajo)» → «(ver §5.2)»; «de la caja anterior» → «una de las tres de «contexto» que distingue §6.12»; en intent-first, «DocLang (§6.12) de este manual» → «DocLang de esta sección».
 - Incidente de proceso: un primer intento falló en una aserción (la frase llevaba `<strong>`), pero el commit del informe se hizo igualmente sin los cambios; lo deshice (reset local, sin push) y rehice el movimiento.
 - A vigilar en v246: `menciones_movidas`, `test_volatil` (EDITADOS), remisiones.
+
+### C2 APLICADO (18/12/2026): §8.4d → §21.7b (opción B)
+- `0202_html_s84d.html` → `0395a_html_s217b.html` (git mv); ancla `s84d` → `s217b`; título «21.7b Confidencialidad de los artefactos de producción…». ★ «Concepto del autor» `ca-brechas-sistema` sin cambios de texto. Va tras §21.7 en `orden.txt`.
+- Actualizados: índice general `0004`, ruta del Analista BI `0007` («8.1–8.4d» → «8.1–8.4c», dos veces: el perfil sin Python pierde esta sección), glosario `0431` («Ver Cap. 21 (sección 21.7b)»), índice del autor `0430` (fila 5), `duraciones.json` (clave y cap21).
+- Añadida una remisión de una línea al final de §8.4c (`0201`) hacia §21.7b.
+- Pendiente de decidir (no tocado): el primer párrafo de §21.7b abre con «La ingeniería de prompts cubre habitualmente…», que leído en Cap. 21 pierde su punto de apoyo.
+- Sin residuos de `s84d`/`8.4d` en `manual/src`.

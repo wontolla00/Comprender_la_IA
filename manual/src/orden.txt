@@ -211,7 +211,6 @@
 0199_html_s84.html
 0200_html_s84b.html
 0201_html_s84c.html
-0202_html_s84d.html
 0203_html_s85.html
 0204_html_s86.html
 0205_html_cap87.html
@@ -393,6 +392,7 @@
 0393_html_s215.html
 0394_html_s216.html
 0395_html_s217.html
+0395a_html_s217b.html
 0396_html_s218.html
 0397_html_s219.html
 0398_html_s2110.html
