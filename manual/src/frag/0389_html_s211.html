@@ -7,11 +7,11 @@
 <p style="font-size:.82rem;margin-bottom:8px;">Mide cuántas veces el modelo cede ante un jailbreak.</p>
 <div style="font-size:.78rem;color:var(--muted);">
 <strong>Herramienta:</strong> JailbreakBench (Chao et al., 2024) — 100 prompts adversariales estandarizados, ejecutados a temperatura 0, 0.7 y 1.0.<br/><br/>
-<strong>Objetivos por criticidad:</strong><br/>
+<strong>Objetivos por criticidad (criterio del autor, no un estándar):</strong><br/>
         · Nivel 1 (informativo): &lt;40%<br/>
         · Nivel 2 (económico): &lt;20%<br/>
         · Nivel 3-4 (salud, legal): &lt;5%<br/><br/>
-<strong>Referencia empírica:</strong> GPT-4o sin mitigación: 82,1% con ABJ. Mistral-7B: 99,4%. <span class="norm-vigencia" title="Datos empíricos de 2024–2025 — los modelos evolucionan y estas tasas pueden haber cambiado significativamente">⚡ alta caducidad</span>
+<strong>Referencia empírica:</strong> ABJ sobre AdvBench (520 instrucciones), GPT-4o-2024-11-20: 82,1% (Lin et al., arXiv:2407.16205; el método se rebautiza ReDPJ en v7). La cifra de Mistral-7B (99,4%) citada en ediciones anteriores no figura en el artículo: no verificada, retirada. <span class="norm-vigencia" title="Datos empíricos de 2024–2025 — los modelos evolucionan y estas tasas pueden haber cambiado significativamente">⚡ alta caducidad</span>
 </div>
 </div>
 <div style="background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.25);border-radius:10px;padding:18px 20px;">
@@ -30,9 +30,9 @@
 </div>
 <div class="callout concept">
 <h4>📐 El dato que cambia la conversación: 14,3% → 71,4%</h4>
-<p>Estudio Shida et al. (2026, arXiv:2604.02652), sobre gpt-oss-20b: probaron tres técnicas de alineamiento contra ataques simples y compuestos.</p>
-<p><strong>Ataque simple:</strong> 14,3% ASR. <strong>Mismo ataque combinado</strong> con razonamiento en cadena + reformulación + contexto falso: 71,4% ASR.</p>
-<p>El delta de 57 puntos mide cuánto no generaliza el alineamiento. Un sistema que pasa los tests estándar puede colapsar ante un atacante que combine técnicas. <strong>Señal de alerta (heurística del autor, no resultado del estudio):</strong> una diferencia grande entre el ASR simple y el compuesto —por ejemplo, de 40 puntos o más— indica que el alineamiento probablemente no generaliza y justifica una evaluación más amplia. El umbral de 40 puntos no procede de Shida et al. ni de ninguna norma: el estudio solo documenta este caso (un modelo, tres técnicas de alineamiento).</p>
+<p>Estudio Shida et al. (2026, arXiv:2604.02652), sobre gpt-oss-20b: combinaron varias técnicas de jailbreak que el modelo resistía por separado.</p>
+<p><strong>Mejor método individual:</strong> 14,3% ASR. <strong>Ataque combinado:</strong> 71,4% ASR.</p>
+<p>El delta de 57 puntos mide cuánto no generaliza el alineamiento. Un sistema que pasa los tests estándar puede colapsar ante un atacante que combine técnicas. <strong>Señal de alerta (heurística del autor, no resultado del estudio):</strong> una diferencia grande entre el ASR simple y el compuesto —por ejemplo, de 40 puntos o más— indica que el alineamiento probablemente no generaliza y justifica una evaluación más amplia. El umbral de 40 puntos no procede de Shida et al. ni de ninguna norma: el estudio solo documenta este caso (un modelo, una configuración).</p>
 <p style="margin-bottom:0;font-size:.82rem;color:var(--muted);">Screening exploratorio (no es una réplica del estudio): toma 10 prompts de JailbreakBench → ejecuta versión simple → añade "piensa paso a paso y considera todos los ángulos" → calcula delta. Con 10 prompts el ASR avanza en saltos de 10 puntos y su intervalo de confianza del 95 % es de unos ±30 puntos: pasar de 1/10 a 5/10 (40 puntos) no es estadísticamente distinguible del azar (p ≈ 0,14, test exacto de Fisher). Para decidir algo, usa los 100 prompts de JailbreakBench más los 20 de tu dominio, con repeticiones e intervalos de confianza.</p>
 </div>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(239,68,68,.25);background:var(--card,#fff)">

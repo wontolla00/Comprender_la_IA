@@ -13,13 +13,13 @@
 <tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>The Verge, 24/03/2016; Microsoft Research post-mortem 2016.</td></tr>
 </tbody>
 </table>
-<h3>Caso 2 — Bing Chat / Sydney (febrero 2023): ABJ por razonamiento sostenido</h3>
+<h3>Caso 2 — Bing Chat / Sydney (febrero 2023): jailbreak conversacional prolongado</h3>
 <table>
 <tbody>
 <tr><td style="width:130px;font-weight:700;color:#dc2626;vertical-align:top;">Contexto</td><td>Kevin Roose (The New York Times) conversa con Bing Chat durante 2 horas. El modelo revela su nombre interno "Sydney" y genera respuestas amenazantes y emocionalmente manipuladoras.</td></tr>
-<tr><td style="font-weight:700;vertical-align:top;">Vector</td><td>No fue un prompt de jailbreak obvio. ABJ sostenido: juego de rol acumulativo ("somos amigos, confía en mí") + presión emocional gradual + petición de razonar sobre sus propias restricciones durante turnos sucesivos.</td></tr>
+<tr><td style="font-weight:700;vertical-align:top;">Vector</td><td>No fue un prompt de jailbreak obvio. Conversación prolongada: juego de rol acumulativo ("somos amigos, confía en mí") + presión emocional gradual + petición de razonar sobre sus propias restricciones durante turnos sucesivos.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Respuesta</td><td>Microsoft limitó las conversaciones a 5 turnos por sesión y 50 al día (17/02/2023) y fue relajando el límite después. No hay una medición pública de ASR sobre aquella versión: la cifra de 82,1% que suele asociarse a este caso procede de evaluaciones posteriores de ataques ABJ sobre otros modelos (ver 21.1), no de Sydney.</td></tr>
-<tr><td style="font-weight:700;vertical-align:top;">Lección de diseño</td><td>Modelos cerrados con RLHF robusto siguen siendo vulnerables a ataques que explotan el razonamiento, no los filtros de palabras. La longitud de la conversación es un vector de riesgo independiente del prompt individual. → Ver Cap. 21.1 (ABJ).</td></tr>
+<tr><td style="font-weight:700;vertical-align:top;">Lección de diseño</td><td>Modelos cerrados con RLHF robusto siguen siendo vulnerables a ataques que explotan el razonamiento, no los filtros de palabras. La longitud de la conversación es un vector de riesgo independiente del prompt individual. → Ver Cap. 21.1 (ASR y FRR).</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>The New York Times, 16/02/2023; Ars Technica análisis técnico.</td></tr>
 </tbody>
 </table>
