@@ -40,3 +40,6 @@ Alcance: fragmentos 0314–0324 (0316 es solo JS; 0317 es la tabla de paradigmas
 
 ## Decisiones pendientes del autor
 0319 es ★ Propuesta: toda edición ahí (A6, A7, A8, B, C2, C3) requiere «sí» explícito. 0318 contiene un «Concepto del autor» (Modo Oráculo/Sonda/Engagement): B y «★ nuevo» (nota de proceso) requieren «sí».
+
+## Aplicado el 19/12/2026 (aprobado por el autor)
+A1–A9 (salvo la errata «flagged.La», que era solo artefacto de lectura: el texto lleva <br>), B (marcas «umbral orientativo del autor», «no verificada»), C1, C2, C4 (14.x→14.6, 14.y→14.7; glosario 0431 actualizado), C5, C6 y C7 (art. 14(4)(b) en el recuadro de automation bias, 0318). C3 con la opción (a): bloque del trilema en 0319 rotulado «posición del autor, debate abierto» y conclusión rebajada; la filosofía de §13.12 se queda donde está. Nota de proceso «Promovido de propuesta del autor…» eliminada de 0319 y bloque «Regla operativa» duplicado fusionado. Pendiente: el bloque ★ nuevo de 0318 se quitó por ser nota de proceso.
