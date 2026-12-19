@@ -31,3 +31,6 @@ Verificado: Greshake et al. (arXiv:2302.12173, 23/02/2023; Bing Chat y completad
 Propuestas pendientes:
 - H1 (0389 y glosario 0431:382): JailbreakBench son 100 comportamientos alineados con las políticas de uso de OpenAI (Chao et al., arXiv:2404.01318); la página no dice que se clasifiquen por vector de ataque (directo, ABJ, multi-turn, multimodal), ni fija «temperatura 0, 0,7 y 1,0; tres repeticiones». Proponer: «100 comportamientos estandarizados» y presentar el protocolo de temperaturas como el recomendado por el autor. Pendiente de confirmar leyendo el PDF del artículo.
 - H2 (0402 §21.12): las referencias dicen «AISec '23» (Greshake) y «NeurIPS Datasets and Benchmarks» (AgentDojo); las páginas arXiv consultadas no nombran sede. Proponer marcar la sede como «no verificada» o confirmarla con las actas.
+
+## Aplicado H1 y H2 (19/12/2026)
+H1: 0389 y glosario 0431 → «100 comportamientos estandarizados» (alineados con las políticas de OpenAI); protocolo de temperaturas marcado como recomendación del autor; eliminada la clasificación por vector y las «tres repeticiones» como rasgo del benchmark. H2: sedes AISec '23 y NeurIPS D&B marcadas «no verificada» en §21.12.
