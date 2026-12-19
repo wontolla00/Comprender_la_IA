@@ -36,3 +36,6 @@ K1–K9 aplicados en 0404, 0406, 0410 (frag y volatil), 0411, 0412, 0413, 0414 y
 - Contexto adicional: Pref-GRPO (arXiv 2508.20751) trata el reward hacking en RL para texto→imagen con recompensas por preferencia por pares.
 ### L2 — Latencia del encoder visual (100–500 ms, §22.5.4)
 - No hay fuente que respalde un rango general de 100–500 ms. FastVLM (Vasu et al., Apple, CVPR 2025, arXiv 2412.13303) afirma que la latencia de codificación visual crece con la resolución y domina el tiempo hasta el primer token a alta resolución, pero no da milisegundos para ViT-L/14. Un estudio en un SoC móvil (arXiv 2606.27906, entrada 336×336, resumen de buscador) da para ViT-B/16 entre ~15 ms (NPU) y ~663 ms (CPU), y para el CLIP de Phi-3.5-V entre ~104 y ~2286 ms: el rango depende de encoder, resolución y hardware en más de un orden de magnitud.
+
+## Aplicado L1 y L2 (19/12/2026, tras «si»)
+0412: hallazgo de reward models atribuido a Huang et al. (arXiv 2607.11886, preprint) con la generalización retirada; benchmarks descritos como públicos (GenEval, TIIF-Bench, DPG-Bench, WISE); latencia del encoder redactada como dependiente de encoder, resolución y hardware (FastVLM, CVPR 2025).

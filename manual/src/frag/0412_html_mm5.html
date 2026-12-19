@@ -24,12 +24,12 @@
 </table>
 <div class="callout">
 <strong>⚡ Frontera de investigación — RL y reward models para generación de imagen</strong>
-    El mismo aparato de RLHF/DPO/GRPO que el Cap. 9 (sección 9.6) describe para el post-entrenamiento de LLMs de razonamiento se está extendiendo a la generación de imagen. En 2026 empiezan a aparecer reward models basados en MLLMs — que puntúan una imagen generada por cuánto permite "reconstruir" el prompt original — para post-entrenar mediante RL modelos de difusión y, sobre todo, modelos multimodales unificados (UMM, ver <a href="#s2242">22.4.2</a>), donde la propia rama de comprensión del modelo puede hacer de reward model para su propia rama de generación. El hallazgo que se repite en esta literatura naciente —que un reward model más grande no es automáticamente mejor, y que la alineación entre el reward y la política importa más que la escala del juez— es el mismo principio de cautela que el Cap. 13 (LLM-as-judge) y el Cap. 14 ya aplican a la supervisión de LLMs de texto.
+    El mismo aparato de RLHF/DPO/GRPO que el Cap. 9 (sección 9.6) describe para el post-entrenamiento de LLMs de razonamiento se está extendiendo a la generación de imagen. En 2026 empiezan a aparecer reward models basados en MLLMs — que puntúan una imagen generada por cuánto permite "reconstruir" el prompt original — para post-entrenar mediante RL modelos de difusión y, sobre todo, modelos multimodales unificados (UMM, ver <a href="#s2242">22.4.2</a>), donde la propia rama de comprensión del modelo puede hacer de reward model para su propia rama de generación. Un artículo reciente (Huang et al., arXiv 2607.11886, julio de 2026, preprint) encuentra que un reward model más grande no es siempre mejor y que la auto-recompensa puede igualar a reward models externos mucho mayores; la alineación entre el reward y la política parece pesar más que la escala del juez. Es el mismo principio de cautela que el Cap. 13 (LLM-as-judge) y el Cap. 14 ya aplican a la supervisión de LLMs de texto.
   </div>
 <div class="warning">
 <strong>⚠️ Por qué esto no es (todavía) una técnica de producción</strong>
 <ul>
-<li>El estado del arte a mitad de 2026 son preprints individuales sin revisión por pares, validados solo contra los benchmarks de sus propios autores (GenEval, TIIF-Bench, WISE).</li>
+<li>El estado del arte a mitad de 2026 son preprints individuales sin revisión por pares, evaluados en benchmarks públicos como GenEval, TIIF-Bench, DPG-Bench y WISE.</li>
 <li>Su variante más interesante (auto-recompensa) depende de modelos multimodales unificados (UMM); no aplica directamente a los modelos de difusión pura (SD, FLUX) que cubre este capítulo salvo con un reward model externo.</li>
 <li>Es post-entrenamiento por RL con infraestructura de decenas de GPUs — fuera del alcance de "producción" de este capítulo, que trata de integrar modelos ya entrenados, no de reentrenarlos.</li>
 </ul>
@@ -50,7 +50,7 @@
 <h4>Coste oculto</h4>
 <ul>
 <li>Almacenamiento y CDN de assets generados</li>
-<li>Latencia del encoder visual (100–500 ms por imagen)</li>
+<li>Latencia del encoder visual: depende del encoder, la resolución y el hardware; mídela (domina el tiempo hasta el primer token a alta resolución, según FastVLM, CVPR 2025)</li>
 <li>Moderación de contenido multimodal (safety filters)</li>
 <li>Re-procesamiento por fallos de coherencia cross-modal</li>
 <li>Licencias de contenido en datos de entrenamiento</li>
