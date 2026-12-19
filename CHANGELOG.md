@@ -2,6 +2,26 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v247 (19/12/2026) — Caps. 10–13: segunda pasada de fuentes y revisión de contenido, citas no verificadas marcadas
+
+Versión que agrupa los commits «wip» posteriores a v246 (Cap. 10 segunda pasada, Caps. 11, 12 y 13), sin regenerar entre ellos. Detalle en `taller/Informe_revision_cap11.md`, `…cap12.md`, `…cap13.md`.
+
+**Cap. 10 (segunda pasada)**
+- Fuentes de Tran y Kiela, Jwalapuram, Uber, Anthropic, OpenAI, Estonia y DseWiki contrastadas; lo no confirmado queda como «no verificada».
+
+**Cap. 11**
+- Hechos corregidos (edad Arcom, SREN, NHTSA, Robodebt, Arts. 43 y 50, ReDPJ, agentes arXiv:2507.06850), contradicciones internas y etiquetas de estimaciones.
+
+**Cap. 12**
+- Fuentes corregidas (Air Canada, Meta AI, ReDPJ), pseudocódigo, nueva §12.5b y fragmento 0290a; IBM de 0290 reducido a remisión a §13.14.7.
+
+**Cap. 13**
+- Correcciones de hechos (RAGAS, ROUGE-L → §3.7, JailbreakBench, Garak, Ganguli/Perez, Zhang, Rabanser, LangChain) y cifras de 0312 verificadas (0,9¹⁰ ≈ 35 %, subconjunto Genapp/IMS, fuente Microsoft).
+- Caso ancla etiquetado como ilustrativo; Laboratorio de red teaming movido tras §13.13 (fragmento 0310a, id `lab-redteaming`).
+- Origen de «red team» (simulaciones de la Guerra Fría, RAND, años 60) con matiz de fuentes.
+- §13.9 pasa a ★ Propuesta del autor (Índice de conceptos: 38 secciones).
+- Barrido de «LLM Salting» en 0275, 0279, 0389, 0398 y 0431.
+
 ## v246 (18/12/2026) — Cap. 10 (agentes) y traslados: revisión de contenido, fuentes verificadas, citas no verificadas marcadas
 
 Versión que agrupa los commits «wip» posteriores a v245 (Caps. 8–10 y traslados), sin regenerar entre ellos.
