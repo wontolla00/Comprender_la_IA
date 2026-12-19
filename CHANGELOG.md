@@ -2,6 +2,22 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v249 (19/12/2026) — Caps. 17–19: roles, plan de 6 meses y portfolio revisados
+
+Revisión de contenido y fuentes de los Caps. 17–19. Detalle en `taller/Informe_revision_cap17.md`, `Informe_revision_cap18.md` e `Informe_revision_cap19.md`.
+
+**Cap. 17 (roles)**
+- CAIRO presentado como rol propuesto (ISACA e ISSA, 2025), no como cargo existente; umbrales de tamaño de empresa, tiempos de brecha y afirmaciones de mercado marcados como criterio u observación del autor; «Urgente por AI Act» pasa a «Creciente»; comparación con el GDPR matizada.
+
+**Cap. 18 (plan de 6 meses)**
+- Navegador de semanas: referencias de capítulo corregidas (S2, S4, S11, S12, S17), modelos retirados sustituidos por la guía del Cap. 9.5, golden dataset coherente con el Mes 2.
+- §18.5: 54 horas (24 semanas × 2,25 h) en lugar de 35-40; Mes 5 remite a §4.4 y §14.5; Hugging Face como Inference Providers con créditos «no verificada»; recuadro de §18.1 sin repetición.
+
+**Cap. 19 (competencia real)**
+- Casos y valores marcados como ilustrativos; afirmaciones de mercado marcadas como observación del autor; pregunta de entrevista sobre modelos de razonamiento sin depender de modelos retirados.
+
+**Pruebas**: igual que v248; `menciones_movidas` mantiene el fallo preexistente de §2.4b.
+
 ## v248 (19/12/2026) — Caps. 14–16: revisión de contenido y de fuentes, AI Act contrastado con el texto oficial
 
 Segunda pasada de contenido y fuentes de los Caps. 14–16. Detalle por punto en `taller/Informe_revision_cap14.md`, `Informe_revision_cap15.md` e `Informe_revision_cap16.md`. Citas sin verificar marcadas «no verificada».
