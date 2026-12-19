@@ -13,7 +13,7 @@
 <thead><tr><th scope="col">Dimensión</th><th scope="col">Pregunta clave</th><th scope="col">Métrica principal</th><th scope="col">Herramienta</th></tr></thead>
 <tbody>
 <tr><td>Fidelidad</td><td>¿La respuesta se basa en los documentos fuente o inventa?</td><td>Faithfulness (RAGAS)</td><td>RAGAS, DeepEval</td></tr>
-<tr><td>Completitud</td><td>¿La respuesta cubre todos los aspectos relevantes?</td><td>Answer Recall (RAGAS)</td><td>RAGAS, golden dataset manual</td></tr>
+<tr><td>Completitud</td><td>¿La respuesta cubre todos los aspectos relevantes?</td><td>Factual Correctness en modo recall (RAGAS)</td><td>RAGAS, golden dataset manual</td></tr>
 <tr><td>Robustez</td><td>¿El sistema da respuestas equivalentes ante formulaciones diferentes?</td><td>Varianza semántica entre paráfrasis</td><td>Sentence transformers + similitud coseno</td></tr>
 <tr><td>Equidad</td><td>¿La calidad es consistente entre segmentos de usuarios?</td><td>Brecha de calidad entre grupos</td><td>Análisis segmentado sobre golden dataset estratificado</td></tr>
 </tbody>

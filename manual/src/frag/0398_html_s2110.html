@@ -37,7 +37,7 @@
 <div class="p5-content" id="p5-p2" style="display:none;">
 <div style="font-weight:700;font-size:.9rem;color:#60a5fa;margin-bottom:10px;">🛡 Paso 3 — Defender</div>
 <div style="display:flex;flex-direction:column;gap:7px;font-size:.78rem;">
-<div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>LLM Salting:</strong> rota el 10% de las representaciones de rechazo semanalmente. GCG: 100% → 2,75%.</div>
+<div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>LLM Salting:</strong> rota la dirección de rechazo de cada instancia (ajuste fino). GCG en modelos 7B: 100% → 2,75% (Sophos, CAMLIS 2025).</div>
 <div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>Gateway para agentes:</strong> proxy con lista blanca. Obligatorio si ASR agente &gt;10%.</div>
 <div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>OCR previo:</strong> para modelos multimodales, extraer y clasificar texto de imágenes antes de pasarlas.</div>
 <div style="background:rgba(37,99,235,.2);border-radius:6px;padding:8px 12px;"><strong>Clasificadores I/O:</strong> dos etapas — entrada (vector adversarial) y salida (filtración de información).</div>

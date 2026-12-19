@@ -320,6 +320,7 @@
 0308_html_s1311.html
 0309_html_s1312.html
 0310_html_s1313.html
+0310a_html_lab-redteaming.html
 0311_html_s1314.html
 0312_html_s1315.html
 0313_html_s1316.html

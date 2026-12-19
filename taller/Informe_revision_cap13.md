@@ -30,3 +30,8 @@ Sin re-verificar (fechadas en el texto): Anthropic 03/06/2026 (21 %→95 %), Rab
 - C3: §13.12 contiene ≈900 palabras de filosofía de la mente (antipatrón clínico-dramático; versión fuerte; J-space) ajenas al ground truth: candidatas a §14.2 (antropomorfismo) o a un apéndice. Decisión del autor (bloque ★).
 - C4: IBM duplicado: conservar §13.14.7 y sustituir el caso de 0290 por una línea que remita a él; la escala E0–E4 se queda en §12.6.
 - C5: Cap. 13 ≈19.000 palabras: candidato a dividir (13.1–13.10 QA operativo / 13.11–13.16 evaluación avanzada y epistemología). Decisión pendiente, junto con C20 (Cap. 6) y Cap. 5.
+
+## Aplicado el 19/12/2026 (commit local «wip Cap13: correcciones»; sin push ni versión)
+Puntos A1–A16 salvo los matices indicados; C1 (laboratorio RT movido tras §13.13 al nuevo fragmento 0310a), C2 (remisión a §11.5b en 13.3c) y C4 (caso IBM de 0290 abreviado, detalle en §13.14.7). El barrido de LLM Salting se extendió a 0275, 0279 (tabla, Q3 y retroalimentación), 0389 (descripción de capa), 0398 y glosario 0431.
+Pendiente de decisión del autor: C3 (filosofía de la mente de §13.12), C5 (dividir el capítulo), marca ★ de silence_rate/consensus_decay_rate (0306).
+No aplicado por falta de verificación: Ganguli et al. 2022 como sustituto de «Pegg» (de memoria), «Guerra Fría» como origen de red team (sin fuente), cifras fechadas de 0313 (Rabanser/Kapoor, Zhang, LangChain…).

@@ -28,7 +28,7 @@
 <p>Este reencuadre tiene tres consecuencias prácticas para el arquitecto:</p>
 <ol style="margin-bottom:0;">
 <li><strong>El Patrón Sándwich</strong> no existe para prevenir ataques — existe para multiplicar su coste estructural añadiendo capas que el atacante debe superar en secuencia.</li>
-<li><strong>El LLM Salting</strong> (→ ver Cap. 9.6) no elimina jailbreaks — hace que el mismo jailbreak no pueda reutilizarse gratis porque la superficie de rechazo cambia entre sesiones.</li>
+<li><strong>El LLM Salting</strong> (→ ver Cap. 9.6) no elimina jailbreaks — dificulta que un jailbreak precomputado contra otro despliegue se reutilice gratis, porque rota la dirección interna de rechazo de cada instancia del modelo (Sophos X-Ops, CAMLIS 2025; probado solo con ataques GCG en modelos de 7 000 M de parámetros).</li>
 <li><strong>La inversión en seguridad</strong> se calibra contra el coste estimado del ataque que se quiere encarecer, no contra la probabilidad abstracta de que "algo malo ocurra".</li>
 </ol>
 <p style="margin-bottom:0;margin-top:10px;font-size:.82rem;color:var(--muted);">Este principio procede de la seguridad clásica, que mide la robustez por el esfuerzo (factor de trabajo) que debe invertir el atacante; trabajos recientes lo aplican a los jailbreaks (p. ej. arXiv:2606.11409, 2026). Es la perspectiva que unifica todas las técnicas de este capítulo bajo un solo marco decisional.</p>

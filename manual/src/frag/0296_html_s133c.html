@@ -1,5 +1,5 @@
 <h2 id="s133c" data-nivel="profundidad">13.3c Dashboard de KPIs para sistemas de moderación en producción</h2>
-<p>Los sistemas de moderación IA en producción requieren un conjunto de métricas específico que va más allá de las métricas de evaluación offline (Faithfulness, Context Recall, Hit Rate). Las métricas offline miden si el sistema funciona bien en el golden dataset. Las métricas de producción miden si el sistema funciona bien en el problema real.</p>
+<p>Los sistemas de moderación IA en producción requieren un conjunto de métricas específico que va más allá de las métricas de evaluación offline (Faithfulness, Context Recall, Hit Rate). Las métricas offline miden si el sistema funciona bien en el golden dataset (la arquitectura de moderación en cascada está en <a href="#s115b">§11.5b</a>). Las métricas de producción miden si el sistema funciona bien en el problema real.</p>
 <div class="warning">
 <strong>⚠️ La métrica insuficiente más frecuente</strong>
     Monitorizar solo la "tasa de detección" o el "número de contenidos bloqueados" da una imagen falsa del sistema. Un sistema que bloquea todo tiene tasa de detección perfecta y destruye la comunidad. Un sistema que aprueba todo tiene tasa de falsos negativos perfecta y no protege a nadie. Las métricas útiles miden ambas dirección y la salud del sistema como un todo.
@@ -10,7 +10,7 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Retención del perfil más vulnerable a J30</strong></td>
+<td><strong>Retención del perfil más vulnerable a D30</strong></td>
 <td>Termómetro de salud global del sistema. El segmento de usuario con menor tolerancia a los fallos del sistema lo abandona silenciosamente.</td>
 <td>Caída &gt;10% en 2 semanas</td>
 <td>Auditoría completa: ¿falsos positivos que censuran su contenido? ¿Falsos negativos que permiten el acoso? ¿Fricción asimétrica en la UX?</td>
@@ -23,13 +23,13 @@
 </tr>
 <tr>
 <td><strong>Tasa de falsos negativos</strong></td>
-<td>% de contenido problemático no detectado (estimado desde los signalements de usuarios). Mide la cobertura real del sistema.</td>
-<td>&gt;2% de los casos signalados por usuarios</td>
+<td>% de contenido problemático no detectado (estimado desde los reportes de usuarios). Mide la cobertura real del sistema.</td>
+<td>&gt;2% de los casos reportados por usuarios</td>
 <td>Ajustar umbrales Capa 1, revisar ejemplos few-shot de comportamientos problemáticos</td>
 </tr>
 <tr>
 <td><strong>Volumen y tiempo de resolución de apelaciones</strong></td>
-<td>Carga sobre el equipo de moderación humano + eficiencia del proceso de contestación (Engagement 09).</td>
+<td>Carga sobre el equipo de moderación humano + eficiencia del proceso de contestación.</td>
 <td>&gt;10 apelaciones/día o tiempo medio &gt;48h</td>
 <td>Contratar moderador part-time, revisar los criterios que generan demasiados naranjas</td>
 </tr>

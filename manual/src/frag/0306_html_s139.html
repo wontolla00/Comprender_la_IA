@@ -24,7 +24,7 @@
 </div>
 <div class="callout">
 <strong>💡 Benchmark orientativo</strong>
-    No existe un valor "correcto" universal de silence rate. Lo que sí está documentado en los tres casos históricos de la sección 6.13.6 (ERP, EHR, Boeing) es que en los tres casos el silence rate era efectivamente 1.0 — el 100% de las decisiones críticas se tomaron sin registro de la deliberación que las rodeaba. Un objetivo razonable para sistemas de Nivel 2 es silence_rate &lt; 0.2 en decisiones de alto riesgo. Para Nivel 3, &lt; 0.05 y con revisión humana de los registros de deliberación antes del cierre del caso.
+    No existe un valor "correcto" universal de silence rate. Leídos con esta métrica, los tres casos históricos de la sección 6.13.6 (ERP, EHR, Boeing) habrían tenido un silence rate de 1.0 — el 100% de las decisiones críticas se tomaron sin registro de la deliberación que las rodeaba (lectura retrospectiva del autor, no un dato documentado en las fuentes de los casos). Como heurística del autor, sin validación empírica, un objetivo razonable para sistemas de Nivel 2 es silence_rate &lt; 0.2 en decisiones de alto riesgo. Para Nivel 3, &lt; 0.05 y con revisión humana de los registros de deliberación antes del cierre del caso.
   </div>
 <h3>Una métrica complementaria para pipelines multi-agente: consensus decay rate</h3>
 <p>Silence_rate detecta la incertidumbre que un sistema no registra dentro de <strong>una</strong> decisión. En un pipeline multi-agente (→ 10.3, 10.6) hace falta además medir algo distinto: cuánto tarda una cadena de agentes en detectar un error que entra en un punto intermedio, no en el origen.</p>
