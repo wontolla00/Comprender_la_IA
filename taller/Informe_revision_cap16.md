@@ -27,3 +27,15 @@ A13 Intro (01_cap16_intro): «Última verificación: junio 2026».
 
 ## No verificado
 Mensaje de error de Pinecone (Caso 3-3); plazos GPAI (modelos anteriores a 02/08/2025: hasta 02/08/2027; potestad sancionadora desde 02/08/2026) — conocimiento del reglamento, no contrastado aquí.
+
+## Verificaciones adicionales (19/12/2026, artificialintelligenceact.eu, resumen de página)
+- Art. 12: obliga a registrar eventos para identificar riesgos (art. 79(1)), vigilancia poscomercialización (art. 72) y vigilancia de la operación (art. 26(5)). Entradas solo en el apartado 3(c) (Anexo III 1(a), biometría); las salidas no se especifican. → A3 confirmado.
+- Art. 26(4): datos de entrada pertinentes y representativos solo «en la medida en que el deployer ejerza control». Art. 26(6): logs «al menos seis meses», salvo otra norma. Art. 26(9): usar la información del art. 13 para la AIPD. Correctos en el manual.
+- Art. 111(3): modelos GPAI anteriores a 02/08/2025 → 02/08/2027. Art. 111(4): art. 50(2), sistemas anteriores a 02/08/2026 → 02/12/2026.
+- Art. 113: art. 101 EXCLUIDO de la aplicación del 02/08/2025; se aplica desde 02/08/2026. → A14: §21.11 pone «Aplica desde 02/08/2025» con sanción del art. 101; las obligaciones sí, la sanción no.
+- Art. 99: 35 M€/7 % solo art. 5; 15 M€/3 % arts. 16, 22–26 (25(2) y (4)), 31, 33, 34 y 50; 7,5 M€/1 % información engañosa. Art. 101: 15 M€/3 % (GPAI).
+- Art. 73: 15 días general; 2 días (infracción generalizada); 10 días (muerte). §21.11 correcto («plazos más cortos»). «El deployer informa al proveedor»: no confirmado en la página del art. 73 (corresponde al art. 26(5), no leído).
+- Art. 5: identificación biométrica remota en tiempo real prohibida a autoridades policiales en espacios públicos, con tres excepciones; nuevas prohibiciones (ba) intimidad sin consentimiento y (bb) CSAM desde 02/12/2026 (art. 113(a)). → widget q1 demasiado amplio (A12).
+- Anexo III: sanidad NO es área general; solo 5(a) prestaciones públicas (incl. asistencia sanitaria), 5(c) seguros de vida y salud, 5(d) triaje de emergencias. Ámbitos omitidos en el widget: biometría, servicios esenciales, procesos democráticos. 5(b) = solvencia crediticia (el Caso 3-2 es correcto).
+- Art. 25(1)(a)–(c) y 25(4): el manual los describe bien; matiz: 25(4) no se aplica a herramientas de código abierto gratuitas (salvo modelos GPAI).
+- Pinecone: el mensaje «Vector dimension 1536 does not match the dimension of the index N» (HTTP 400, code 3) está documentado en foros de la comunidad; «Query vector dimension…» para consultas. Correcto como ejemplo.
