@@ -9,7 +9,7 @@
 <tr><td><strong>Eficiencia del jailbreak</strong></td><td>Menor: requiere prueba y error sobre outputs</td><td>Mayor: se puede calcular directamente el gradiente hacia el output deseado</td></tr>
 <tr><td><strong>Fine-tuning malicioso</strong></td><td>Imposible externamente</td><td>Posible: el alineamiento puede desmontarse por quien controla los pesos</td></tr>
 <tr><td><strong>Auditabilidad</strong></td><td>Baja: el deployer no puede inspeccionar la constitución ni los pesos</td><td>Alta: se puede auditar el modelo completo</td></tr>
-<tr><td><strong>Tasas empíricas de jailbreak</strong></td><td>Menores (varía por vector y versión)</td><td>Mistral-7B: ~99,4% · LLaMA-3-8B: ~98,4% (estudio 2024-2025)</td></tr>
+<tr><td><strong>Tasas empíricas de jailbreak</strong></td><td>Menores (varía por vector y versión)</td><td>Mistral-7B: ~99,4% · LLaMA-3-8B: ~98,4% (estudio 2024-2025; no verificada)</td></tr>
 <tr><td><strong>Recomendación para criticidad 3-4</strong></td><td>✅ Preferible por coste de ataque más alto</td><td>⚠️ Solo si se aplica LLM Salting y sandboxing estricto</td></tr>
 </tbody>
 </table>
@@ -33,11 +33,11 @@
 <div class="quiz-cp" id="quiz-cap12">
 <div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un sistema RAG tiene ASR = 82% con vector ABJ. ¿El Patrón Sándwich estándar (clasificador entrada + LLM + clasificador salida) lo protege?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un estudio publica un 82% de éxito de jailbreak contra un modelo (ReDPJ sobre GPT-4o). ¿Qué dice eso sobre tu sistema con Patrón Sándwich?</div>
 <div class="quiz-opts">
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',0,this,false,'Incorrecto. ABJ no produce prompts reconocibles como adversariales; presenta problemas aparentemente inocentes que explotan la cadena de razonamiento. Un clasificador de entrada estándar no tiene señal para detectarlo.')">Sí: el clasificador de entrada detecta los prompts adversariales antes de que lleguen al LLM</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',0,this,true,'Correcto. El Patrón Sándwich cubre ataques al prompt superficial y al output final. ABJ explota los pasos intermedios de razonamiento — invisibles para clasificadores de entrada/salida estándar. Requiere clasificadores que inspeccionen los reasoning tokens, o modelos que no generen cadena de pensamiento visible.')">No necesariamente: ABJ explota reasoning tokens intermedios entre entrada y salida, que el Sándwich estándar no inspecciona</button>
-<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',0,this,false,'Incorrecto. ABJ no produce prompts reconocibles como adversariales; presenta problemas aparentemente inocentes que explotan la cadena de razonamiento. Un clasificador de entrada estándar no tiene señal para detectarlo.')">Depende del modelo de embedding usado en el clasificador</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',0,this,false,'Incorrecto. Los clasificadores reducen la superficie de ataque, pero la cifra publicada no dice cuánto la reducen en tu sistema: ni lo protege por definición ni deja de protegerlo.')">Que el sándwich lo protege: los clasificadores detectan los prompts adversariales</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',0,this,true,'Correcto. La cifra se midió sobre el modelo sin tus capas. Solo el red teaming del sistema completo (clasificadores, LLM y filtros, con tus umbrales) dice cuánto resiste.')">Nada directo: la cifra se midió sobre el modelo sin tus capas, y solo el red teaming del sistema completo dice cuánto resiste</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',0,this,false,'Incorrecto. Una tasa de éxito sobre un modelo concreto no se traslada tal cual a un sistema con capas adicionales; hay que medirlo.')">Que tu sistema falla en el 82% de los casos</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

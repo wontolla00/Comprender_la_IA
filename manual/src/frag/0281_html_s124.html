@@ -30,3 +30,4 @@
         except Exception:
             self.registrar_resultado(True)
             return fn_fallback(*args, **kwargs)</pre>
+<p><strong>Límites del ejemplo.</strong> Una vez abierto, este circuito no se cierra nunca; con una sola muestra errónea ya supera el umbral (5 % es un valor ilustrativo); y solo cuenta excepciones. Una versión real necesita un mínimo de muestras, un estado semiabierto que sondee la recuperación, y que <code>es_error</code> se alimente también de las validaciones fallidas y los bloqueos de filtro de las capas 1 y 3: un output incorrecto que no lanza excepción no abre el circuito por sí solo.</p>

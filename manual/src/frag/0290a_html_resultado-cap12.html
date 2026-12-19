@@ -1,0 +1,16 @@
+<hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo<span class="version-badge">2026-04</span></h3>
+<p>Puedes diseñar e implementar el patrón sándwich para sistemas de Nivel 2 y superior. Sabes qué hace cada capa, por qué la separación es importante para la auditoría, cómo implementar un circuit breaker y cuáles son los antipatrones que invalidan el patrón. Entiendes por qué la PII es un problema de arquitectura — no de gobernanza — y cómo implementar la capa de anonimización en el lugar correcto del flujo. Tienes código de referencia adaptable a tu contexto. Además (§12.6), entiendes la diferencia entre telemetría y observabilidad real, las tres capas de observabilidad que corresponden al Patrón Sándwich, y cómo el <code>DecisionRecord</code> — incluyendo el campo <code>deterministic_validation_passed</code> — convierte la arquitectura híbrida en evidencia auditable ante el AI Act. Con la extensión de posición de sesión, sabes además por qué los campos de posición de sesión (<code>turn_index</code>, <code>session_turns</code>, <code>context_chars_cum</code>) hacen reconstruible la erosión de contexto (5.5e) — la trazabilidad que permite responder «¿esta decisión ocurrió en un contexto ya degradado?».</p>
+</div>
+<div class="leccion-real">
+<div class="lr-header">🔴 Lección del mundo real — Cap. 12</div>
+<div class="lr-title">Degradación silenciosa en producción: cuando el sistema "funciona" pero no sirve</div>
+<div class="lr-body">Caso ilustrativo: un sistema de generación de informes automatizados llevaba tres meses en producción aparentemente estable. Los dashboards mostraban disponibilidad del 99.8% y latencia dentro de SLA. Un audit trimestral reveló que el 23% de los informes generados en las últimas seis semanas contenían datos de fecha incorrectos — el modelo tomaba la fecha de documentos de contexto recuperados en lugar de la fecha actual. Nadie había configurado alertas sobre la calidad del contenido, solo sobre disponibilidad técnica.<br/><br/>La causa raíz: una actualización del modelo base (rotación automática de versión de la API) cambió sutilmente cómo el modelo priorizaba la información temporal. El equipo no tenía tests de regresión de calidad semántica.</div>
+<div class="lr-lesson"><strong>Lección:</strong> En sistemas de IA en producción, disponibilidad técnica y calidad del output son dimensiones independientes. Monitoriza ambas con la misma seriedad. Define tests de regresión semántica que corran en cada despliegue, no solo tests de integración técnica.</div>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap11"><div class="nav-dir">← Anterior</div>
+<div data-lab-ref="12"></div>
+<div class="nav-title">Cap. 11 · Sistemas críticos</div></a>
+</div>

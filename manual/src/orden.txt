@@ -299,6 +299,7 @@
 0288_html_s125.html
 0289_html_cap12x.html
 0290_html_s126.html
+0290a_html_resultado-cap12.html
 0291_html_validacion-y-qa-en-produccion.html
 0292_html_s131.html
 0293_html_cap132.html

@@ -51,7 +51,7 @@
 <span class="gterm-nombre">Anonimización pre-API</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Patrón arquitectural que aplica la anonimización de datos personales (PII) en el flujo de procesamiento <em>antes</em> de construir el array <code>messages[]</code> que se envía a la API del LLM externo. Es la forma de reducir lo que sale del perímetro del sistema, no de garantizarlo: técnicamente es <em>enmascarado</em> (sustituir lo detectado por marcadores), no anonimización en sentido RGPD. Contrasta con la anonimización post-API (que protege el log pero no impide que los datos salgan hacia el proveedor). → Ver Cap. 12 (Módulo 3), sección 12.x.</div>
+<div class="gterm-def">Patrón arquitectural que aplica la anonimización de datos personales (PII) en el flujo de procesamiento <em>antes</em> de construir el array <code>messages[]</code> que se envía a la API del LLM externo. Es la forma de reducir lo que sale del perímetro del sistema, no de garantizarlo: técnicamente es <em>enmascarado</em> (sustituir lo detectado por marcadores), no anonimización en sentido RGPD. Contrasta con la anonimización post-API (que protege el log pero no impide que los datos salgan hacia el proveedor). → Ver Cap. 12 (Módulo 3), sección 12.5b.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">

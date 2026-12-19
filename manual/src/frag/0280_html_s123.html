@@ -12,7 +12,7 @@
 <pre><span class="pseudo-badge">⚠ Pseudocódigo — no ejecutable sin adaptar</span><br/># ── Pseudocódigo conceptual ─────────────────────────────────────────────────
 # Las siguientes clases/objetos son dependencias de tu implementación:
 #   ValidationResult  → dataclass con campos: valid (bool), errores (list[str])
-#   Decision          → dataclass con campos: aprobado (bool), razon (str), score (float)
+#   Decision          → dataclass con campos: estado (str), regla (str), valor (float), umbral (float), importe_aprobado (float); método to_dict()
 #   logger            → logging.Logger estándar de Python o equivalente
 #   alertar_equipo()  → función de notificación (Slack, email, PagerDuty…)
 #   llm.call()        → wrapper sobre la API del LLM de tu elección
@@ -37,7 +37,9 @@ def validar_parametros(params: dict) -&gt; ValidationResult:
         errores.append("ingresos no encontrados en el texto")
     elif params.get("ingresos_anuales", 0) &lt;= 0:
         errores.append("ingresos anuales deben ser positivos")
-    if params.get("importe_solicitado", 0) &lt;= 0:
+    if params.get("deudas_actuales") is None:
+        errores.append("deudas no encontradas en el texto")
+    if (params.get("importe_solicitado") or 0) &lt;= 0:
         errores.append("importe solicitado inválido")
     if params.get("plazo_meses", 0) not in range(12, 361):
         errores.append("plazo fuera de rango permitido (12-360 meses)")
@@ -91,7 +93,7 @@ def evaluar_solicitud(texto: str, request_id: str) -&gt; dict:
             "params_extraidos": params}   # Trazabilidad completa</pre>
 <div class="callout">
 <strong>💡 Por qué este patrón es seguro aunque el LLM alucine</strong>
-    Si el LLM alucina en la Capa 1 (extrae un ingreso incorrecto), la Capa 2 puede detectarlo con validación de rango o tipo. Si el LLM alucina en la Capa 4 (explica la decisión incorrectamente), el daño está acotado: la decisión real ya fue tomada por código determinista y está en el log. La alucinación solo afecta a la comunicación, no a la decisión.
+    En la Capa 1, la validación solo detecta valores ausentes, de tipo erróneo o fuera de rango: un ingreso plausible pero equivocado la pasa, y para ese caso hacen falta controles adicionales (mostrar al solicitante los parámetros extraídos para su confirmación, o cruzarlos con un documento). En la Capa 4, el daño está acotado: la decisión real ya fue tomada por código determinista y está en el log. El riesgo restante es que la explicación contradiga la decisión, y un filtro post-output que compruebe que el texto contiene el resultado y las cifras de la Capa 3 lo acota.
   </div>
 <div class="callout" id="mtplantilla12" style="border-left-color:#d97706;">
 <strong>📋 Plantilla de decisión — Meridian Energy Group</strong>

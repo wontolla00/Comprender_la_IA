@@ -24,3 +24,6 @@ Vec2Text 92 % en 32 tokens (Morris et al., EMNLP 2023), OWASP LLM08:2025, CJEU C
 - C2: el «Resultado de este capítulo» y la «Lección del mundo real» están antes de §12.6 y el resultado ya habla de §12.6: moverlos al final del capítulo (fragmento nuevo 0290a, orden.txt).
 - C3: §12.6 es el 35 % del capítulo; candidato a trasladar la escala E0–E4 + caso IBM (≈700 palabras) a §13.14 (decidir al revisar Cap. 13).
 - C4: «Cardinalidad variable» (0286, ≈420 palabras) condensable a ≈190 sin perder fuentes.
+
+## Aplicado (19/12/2026)
+Puntos 1-12 y C1-C4: Air Canada (0273/0275/0276), Meta AI sustituido por factor de trabajo, Q1 del checkpoint reescrita (ReDPJ), pseudocodigo 12.3 y recuadro, limites del circuit breaker, estimaciones del autor etiquetadas, campo DecisionRecord, confianza verbalizada, erratas, Rastogi/Saravia v5, MATOS/Keystone/Perez/NLP-last marcados no verificados, 12.x -> 12.5b (glosario 0431 y 0436), Resultado y Leccion movidos a 0290a, Cardinalidad variable condensada (~420 -> ~230 palabras). Pendiente: E0-E4 + caso IBM (~700 palabras) a decidir en la revision del Cap. 13. test_fragmentos_equilibrados: 0 problemas.
