@@ -22,3 +22,6 @@ Verificación web a nivel de resumen. Estado: propuestas pendientes de aprobaci�
 - Romasanta, Thomas y Levina (HBR, marzo de 2026): ya marcado en el manual como contrastado solo con Fortune.
 - Rundell (The Guardian, 8/08/2026), Strömberg, Lei y Wu (CEPR DP 21577), Shaw y Nave (SSRN 6097646), Shen y Tamkin (arXiv 2601.20245), Parra-Moyano et al. (IMD / HBR, julio de 2025): ya con matices de fuente en el texto; no se han releído hoy.
 - §20.5 y §20.6: casos «auditados» y «conteo sin método» (agosto de 2026) son material propio del autor; no se pueden verificar externamente.
+
+## Aplicado (19/12/2026)
+F1, F2, F3 y F6 aplicadas en 0382, 0380 y 0378. F5: se marcan como «no verificada» las filas de historia clínica electrónica y Boeing en 0386 (la fila ERP ya lo estaba). F4 (definición de DocLang en el bloque ★ Debate abierto) pendiente de decisión expresa del autor. Sin regenerar index.html.
