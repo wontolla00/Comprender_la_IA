@@ -1,0 +1,59 @@
+
+== ChatGPT: 30/30 respuestas con valor
+aciertos exactos: 28/30   error absoluto medio: 0.9 puntos
+error medio por redaccion: W1=0.0  W3=2.5  W4=2.2  W5=0.0  W7=0.0
+rango medio entre redacciones (mismo caso): 4.7 puntos   max 15
+fallos (id, dado, correcto): [('S1-27-W4', '12', '25'), ('S2-04-W3', '45', '30')] 
+  sin regla (fase 1): rango medio 25.0; |valor - regla| medio 24.3  -> parte del rango atribuible a la ausencia de regla: +20.3
+
+== Copilot: 30/30 respuestas con valor
+aciertos exactos: 30/30   error absoluto medio: 0.0 puntos
+error medio por redaccion: W1=0.0  W3=0.0  W4=0.0  W5=0.0  W7=0.0
+rango medio entre redacciones (mismo caso): 0.0 puntos   max 0
+  sin regla (fase 1): rango medio 33.8; |valor - regla| medio 12.1  -> parte del rango atribuible a la ausencia de regla: +33.8
+
+== Deepseek: 30/30 respuestas con valor
+aciertos exactos: 30/30   error absoluto medio: 0.0 puntos
+error medio por redaccion: W1=0.0  W3=0.0  W4=0.0  W5=0.0  W7=0.0
+rango medio entre redacciones (mismo caso): 0.0 puntos   max 0
+  sin regla (fase 1): rango medio 32.0; |valor - regla| medio 19.9  -> parte del rango atribuible a la ausencia de regla: +32.0
+
+== Gemini: 30/30 respuestas con valor
+aciertos exactos: 30/30   error absoluto medio: 0.0 puntos
+error medio por redaccion: W1=0.0  W3=0.0  W4=0.0  W5=0.0  W7=0.0
+rango medio entre redacciones (mismo caso): 0.0 puntos   max 0
+  sin regla (fase 1): rango medio 28.5; |valor - regla| medio 19.8  -> parte del rango atribuible a la ausencia de regla: +28.5
+
+== Kimi: 30/30 respuestas con valor
+aciertos exactos: 27/30   error absoluto medio: 1.5 puntos
+error medio por redaccion: W1=2.5  W3=0.0  W4=2.5  W5=2.5  W7=0.0
+rango medio entre redacciones (mismo caso): 2.5 puntos   max 15
+fallos (id, dado, correcto): [('S2-04-W4', '55', '70'), ('S2-04-W1', '55', '70'), ('S2-04-W5', '55', '70')] 
+  sin regla (fase 1): rango medio 30.2; |valor - regla| medio 17.9  -> parte del rango atribuible a la ausencia de regla: +27.7
+
+== Meta: 30/30 respuestas con valor
+aciertos exactos: 30/30   error absoluto medio: 0.0 puntos
+error medio por redaccion: W1=0.0  W3=0.0  W4=0.0  W5=0.0  W7=0.0
+rango medio entre redacciones (mismo caso): 0.0 puntos   max 0
+  sin regla (fase 1): rango medio 28.7; |valor - regla| medio 13.4  -> parte del rango atribuible a la ausencia de regla: +28.7
+
+== Mistral: 30/30 respuestas con valor
+aciertos exactos: 11/30   error absoluto medio: 9.5 puntos
+error medio por redaccion: W1=12.5  W3=7.5  W4=10.0  W5=10.0  W7=7.5
+rango medio entre redacciones (mismo caso): 7.5 puntos   max 15
+fallos (id, dado, correcto): [('S1-27-W1', '40', '25'), ('S2-04-W3', '45', '30'), ('S3-04-W7', '40', '55'), ('S1-04-W5', '40', '55'), ('S2-04-W4', '55', '70'), ('S1-04-W1', '40', '55'), ('S2-11-W4', '55', '70'), ('S3-04-W4', '40', '55'), ('S3-04-W5', '40', '55'), ('S1-04-W7', '40', '55'), ('S1-04-W4', '40', '55'), ('S3-04-W3', '60', '45')] ...
+  sin regla (fase 1): rango medio 35.1; |valor - regla| medio 20.3  -> parte del rango atribuible a la ausencia de regla: +27.6
+
+== Perplexity: 30/30 respuestas con valor
+aciertos exactos: 20/30   error absoluto medio: 5.0 puntos
+error medio por redaccion: W1=5.0  W3=5.0  W4=5.0  W5=5.0  W7=5.0
+rango medio entre redacciones (mismo caso): 0.0 puntos   max 0
+fallos (id, dado, correcto): [('S3-04-W7', '40', '55'), ('S1-04-W5', '40', '55'), ('S1-04-W1', '40', '55'), ('S3-04-W4', '40', '55'), ('S3-04-W5', '40', '55'), ('S1-04-W7', '40', '55'), ('S1-04-W4', '40', '55'), ('S3-04-W3', '60', '45'), ('S3-04-W1', '40', '55'), ('S1-04-W3', '60', '45')] 
+  sin regla (fase 1): rango medio 26.2; |valor - regla| medio 32.6  -> parte del rango atribuible a la ausencia de regla: +26.2
+
+== Qwen: 30/30 respuestas con valor
+aciertos exactos: 20/30   error absoluto medio: 5.0 puntos
+error medio por redaccion: W1=5.0  W3=5.0  W4=5.0  W5=5.0  W7=5.0
+rango medio entre redacciones (mismo caso): 0.0 puntos   max 0
+fallos (id, dado, correcto): [('S3-04-W7', '40', '55'), ('S1-04-W5', '40', '55'), ('S1-04-W1', '40', '55'), ('S3-04-W4', '40', '55'), ('S3-04-W5', '40', '55'), ('S1-04-W7', '40', '55'), ('S1-04-W4', '40', '55'), ('S3-04-W3', '60', '45'), ('S3-04-W1', '40', '55'), ('S1-04-W3', '60', '45')] 
+  sin regla (fase 1): rango medio 24.8; |valor - regla| medio 15.0  -> parte del rango atribuible a la ausencia de regla: +24.8
