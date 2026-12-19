@@ -1,0 +1,24 @@
+# Informe de revisión · Cap. 20 «Consecuencias epistemológicas» y §20.x DocLang (0378–0386) — 19/12/2026
+
+Verificación web a nivel de resumen. Estado: propuestas pendientes de aprobación; nada aplicado. Los bloques «Concepto del autor», «★ Propuesta del autor» y «★ Debate abierto» no se tocan sin aprobación expresa.
+
+## Verificado
+- ARC-AGI-3: lanzado el 25/03/2026; el artículo (arXiv 2603.24621, v2 17/04/2026) afirma que los humanos resuelven el 100 % de los entornos y que los sistemas de frontera puntúan por debajo del 1 % (Gemini 3.1 Pro 0,37 %, GPT-5.4 0,26 %, Claude Opus 4.6 0,25 %). Es obra de la ARC Prize Foundation; Chollet es cofundador y diseñador.
+- Dahmani y Bohbot 2020 (Sci Rep 10:6310): existe; mayor uso de GPS se asocia a peor memoria espacial en navegación autoguiada y, en la muestra longitudinal, a un declive más acusado de la memoria espacial dependiente del hipocampo.
+- Klopfer / Shein (CACM, 2024): experimento de aula con Fortran, ChatGPT / Code Llama / Google; el grupo ChatGPT «no recordaba nada y todos fallaron», mitad del grupo de Code Llama aprobó, todo el grupo de Google aprobó. Coincide con el manual, incluida la cautela (anécdota de una entrevista).
+- Dell'Acqua et al.: 758 consultores de BCG; +12,2 % de subtareas, ~25 % más rápido; fuera de la frontera, −19 puntos porcentuales de acierto. Publicado en Organization Science (marzo de 2026, doi 10.1287/orsc.2025.21838).
+- DocLang: existe. El 9/06/2026 la LF AI & Data Foundation anunció el DocLang Specification Working Group, fundado por IBM, NVIDIA y Red Hat con ABBYY y HumanSignal como contribuyentes.
+- Remisiones internas: §6.3b, §7.3, §9.6 («La preferencia fabricada»), §13.10.2 y §14.2b existen.
+
+## Propuestas
+- F1 (0382, GPS): «menor activación del hipocampo (Dahmani & Bohbot, 2020)». El estudio es conductual (tareas de navegación virtual), sin neuroimagen. Proponer «peor memoria espacial en navegación sin ayuda, y un declive mayor en quienes más usaron GPS durante el seguimiento (memoria espacial que depende del hipocampo)». La frase «cuando el GPS falla, la desorientación es mayor en los habituales» es una paráfrasis sin fuente: sustituir por «navegación autoguiada sin GPS».
+- F2 (0382, Dell'Acqua): «un 19% menos» → «19 puntos porcentuales menos»; añadir la versión publicada (Organization Science, 2026) junto al documento de trabajo WP 24-013.
+- F3 (0380, ARC-AGI-3): «(Chollet, marzo 2026)» → «ARC Prize Foundation, marzo 2026»; «frente al 100 % de los evaluadores humanos» → «frente a un 100 % de entornos resueltos por humanos»; añadir «fecha de corte: marzo 2026; comprobar la tabla vigente». Esto afecta a un bloque «Concepto del autor»: solo la redacción factual, no la hipótesis.
+- F4 (0386, DocLang): la sección nunca dice qué es DocLang ni de dónde procede. Proponer una frase con fuente tras el primer párrafo: «DocLang es una especificación abierta de documento “nativo para IA”, impulsada desde junio de 2026 por un grupo de trabajo de la LF AI & Data (IBM, NVIDIA, Red Hat; ABBYY y HumanSignal contribuyen); aún está en desarrollo». Es un bloque «★ Debate abierto»: requiere aprobación expresa.
+- F5 (0386, tabla de «tres instancias documentadas»): solo la fila de Boeing 737 MAX lleva fuente (JATR, 2019); ERP y la tercera fila no la llevan, y «Cuando la FAA pidió el razonamiento, Boeing entregó requisitos» no está en el JATR tal como se cita. Proponer: marcar ERP y la tercera fila como «ilustración del autor» y citar el JATR solo para lo que contiene, o retirar la frase de la FAA («no verificada»). Pendiente: leer el JATR si se quiere mantener.
+- F6 (0378): «2 capítulos + glosario» y «glosario extendido de 60+ términos»: el Módulo 5 contiene un solo capítulo (20) y el glosario tiene 111 términos. Proponer «1 capítulo + glosario» y «111 términos».
+
+## Pendientes de fuente original (sin resolver)
+- Romasanta, Thomas y Levina (HBR, marzo de 2026): ya marcado en el manual como contrastado solo con Fortune.
+- Rundell (The Guardian, 8/08/2026), Strömberg, Lei y Wu (CEPR DP 21577), Shaw y Nave (SSRN 6097646), Shen y Tamkin (arXiv 2601.20245), Parra-Moyano et al. (IMD / HBR, julio de 2025): ya con matices de fuente en el texto; no se han releído hoy.
+- §20.5 y §20.6: casos «auditados» y «conteo sin método» (agosto de 2026) son material propio del autor; no se pueden verificar externamente.
