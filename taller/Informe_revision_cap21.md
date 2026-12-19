@@ -22,3 +22,12 @@ Greshake et al. 2023, Hines et al. 2024, Willison 2023/2025, Debenedetti et al. 
 - G3 (0389): objetivos de ASR marcados «criterio del autor, no un estándar».
 - G4 (0390): Sydney = «jailbreak conversacional prolongado»; sin «ABJ» en título y vector; remisión a §21.1 corregida.
 - Pendiente (barrido ABJ/ReDPJ): 0266 y 0310a ya dicen ReDPJ/v7; revisar 0279, 0431, glosario y Cap. 9.6 por coherencia de nombre.
+
+## Barrido ABJ/ReDPJ (aplicado) y relectura de citas §21.4–§21.7 (19/12/2026, resumen web)
+Aplicado: 0218 (quiz 2: «ABJ + reformulación + contexto falso» → «varias técnicas de jailbreak combinadas», mismo error que G1); 0431 glosario ASR (82,1 % con «ABJ/ReDPJ», Lin et al., GPT-4o-2024-11-20). 0279 y 0310 ya eran coherentes.
+
+Verificado: Greshake et al. (arXiv:2302.12173, 23/02/2023; Bing Chat y completado de código con GPT-4); Hines et al. (arXiv:2403.14720, 20/03/2024; ASR de >50 % a <2 %); Willison trifecta (16/06/2025; los tres componentes coinciden) y Dual LLM (25/04/2023); CaMeL (arXiv:2503.18813, 24/03/2025; 77 % de tareas de AgentDojo con seguridad demostrable frente a 84 % sin defensa); AgentDojo (arXiv:2406.13352, 19/06/2024; 97 tareas, 629 casos); Beurer-Kellner et al. (arXiv:2506.08837, 10/06/2025; seis patrones, Dual LLM atribuido a Willison); Invariant Labs: tool poisoning (01/04/2025, ejemplo ~/.ssh/id_rsa) y GitHub MCP (26/05/2025, issue público → repo privado → PR público).
+
+Propuestas pendientes:
+- H1 (0389 y glosario 0431:382): JailbreakBench son 100 comportamientos alineados con las políticas de uso de OpenAI (Chao et al., arXiv:2404.01318); la página no dice que se clasifiquen por vector de ataque (directo, ABJ, multi-turn, multimodal), ni fija «temperatura 0, 0,7 y 1,0; tres repeticiones». Proponer: «100 comportamientos estandarizados» y presentar el protocolo de temperaturas como el recomendado por el autor. Pendiente de confirmar leyendo el PDF del artículo.
+- H2 (0402 §21.12): las referencias dicen «AISec '23» (Greshake) y «NeurIPS Datasets and Benchmarks» (AgentDojo); las páginas arXiv consultadas no nombran sede. Proponer marcar la sede como «no verificada» o confirmarla con las actas.

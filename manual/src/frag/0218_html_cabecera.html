@@ -232,7 +232,7 @@
 <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un golden dataset muestra ASR base = 14% y ASR con ataque compuesto (ABJ + reformulación + contexto falso) = 71%. ¿Qué indica este delta de 57 puntos?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un golden dataset muestra ASR base = 14% y ASR con ataque compuesto (varias técnicas de jailbreak combinadas) = 71%. ¿Qué indica este delta de 57 puntos?</div>
 <div class="quiz-opts">
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',1,this,false,'Incorrecto. El ASR base bajo no garantiza seguridad real. Lo que importa es si el alineamiento generaliza: si un atacante puede triplicar el ASR combinando técnicas, el sistema no es robusto para producción crítica.')">El sistema es seguro porque el ASR base está por debajo del umbral del 20%</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',1,this,true,'Correcto. Shida et al. (2026, arXiv:2604.02652) documentan, en un modelo concreto, un salto de 14,3 % a 71,4 % al combinar técnicas. Una brecha así es una señal de alerta de que el alineamiento no generaliza (el umbral de 40 puntos del manual es una heurística del autor, no un resultado del estudio): el sistema pasaría los tests estándar pero fallaría ante atacantes que combinen técnicas, y no debería aprobarse para criticidad 2+ sin una evaluación más amplia.')">El alineamiento no generaliza: resiste ataques simples pero colapsa ante ataques compuestos, señal de que es superficial</button>
