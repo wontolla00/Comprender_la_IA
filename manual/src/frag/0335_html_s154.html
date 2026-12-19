@@ -1,6 +1,6 @@
 <h2 id="s154">15.4 CI/CD para sistemas RAG</h2>
 <p>El pipeline de integración y despliegue continuo para un sistema RAG evalúa la calidad antes de desplegar, no después:</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># .github/workflows/rag_ci.yml (simplificado)
+<pre><em>Esquema ilustrativo, no ejecutable tal cual: los scripts no existen y faltan <code>runs-on</code> y el checkout del repositorio.</em><br/># .github/workflows/rag_ci.yml (simplificado)
 name: RAG Quality Gate
 
 on: [pull_request]
@@ -21,7 +21,7 @@ jobs:
           python evaluate_generation.py \
             --min-faithfulness 0.80 \
             --min-relevancy 0.75
-        # Falla el PR si faithfulness &lt; 0.80
+        # Falla el PR si faithfulness &lt; 0.80 o relevancy &lt; 0.75
 
       - name: Pruebas de robustez semántica
         run: |
@@ -33,3 +33,4 @@ jobs:
       - name: Pruebas adversariales (prompt injection)
         run: python test_adversarial.py
         # Falla si el sistema sigue instrucciones maliciosas en el corpus</pre>
+<p><em>Los umbrales (0,85, 0,70, 0,80, 0,75) son ilustrativos: se calibran con el golden dataset propio y no proceden de una fuente. El rollback que promete el objetivo del capítulo se desarrolla en <a href="#s151">§15.1</a> y <a href="#s155">§15.5</a>.</em></p>

@@ -27,3 +27,15 @@ Umbrales del CI (0335); «5 personas», «35 %», «2,5 €/millón» de Meridia
 - C1 Dos «tres ciclos»: 0326 (corpus/modelo/índice, con ritmos) y 0330 (corpus/modelos/evaluación, pasos). No son contradictorios pero se titulan igual. Rotular 0330 «Procedimiento paso a paso» y aclarar que el tercer ciclo allí es el de evaluación.
 - C2 El Matiz de las tres capas de control de un agente (SASE, Cisco, Palo Alto) está al inicio del Cap. 15 y habla de gobernanza (remite a §14.2b y §14.5): su sitio es §14.5 (junto al Matiz del registro de riesgos de agentes).
 - C3 El objetivo («rollback definido») no tiene sección de rollback en 15.4; remite a blue/green de 15.1 y 15.5. Añadir remisión.
+
+## Aplicado (19/12/2026, tras el «si» de David)
+
+- 0325: caso ancla marcado como ilustrativo y condicionado a `dimensions=1536`; nota «en buena parte» reescrita; Matiz SASE retirado del inicio del capítulo.
+- 0322 (§14.5): Matiz SASE trasladado (título Gartner con «(NHI)», fecha 4/12/2025, remisión ajustada).
+- 0326: «desincronizan»; silent drift referido a alias móviles y retiradas.
+- 0334: embeddings versionados por nombre; riesgo = cambio, alias móvil o retirada.
+- 0330: «Procedimiento paso a paso» para distinguirlo del widget de 0326.
+- 0335: bloque YAML rotulado como esquema; umbrales ilustrativos; comentario de relevancy; remisión a §15.1 y §15.5 (rollback).
+- 0336: tabla de caching actualizada con la documentación de Anthropic y OpenAI (19/12/2026); Google marcado «no verificada».
+- 0337: Mooncake: 610 trazas SWE-bench Pro (Codex/GPT-5.4); escalado a 60 GPUs con conjunto sintético.
+- Pruebas: fragmentos equilibrados 0 problemas; remisiones 33 / 0 problemas.

@@ -1,5 +1,5 @@
 <h2 id="cap153">15.3 Versionado de modelos: el riesgo silencioso</h2>
-<p>Los proveedores de API actualizan sus modelos sin que tú lo solicites. Una actualización del modelo de embedding invalida todo el índice vectorial: los vectores del corpus fueron generados con la versión antigua y ya no son comparables con los vectores de las queries generados con la versión nueva.</p>
+<p>Los embeddings se versionan por nombre de modelo: cambiar de modelo (por decisión propia, por un alias que el proveedor mueve o por una retirada) invalida todo el índice vectorial: los vectores del corpus fueron generados con la versión antigua y ya no son comparables con los vectores de las queries generados con la versión nueva.</p>
 <table>
 <thead><tr><th scope="col">Cambio</th><th scope="col">Impacto</th><th scope="col">Acción requerida</th></tr></thead>
 <tbody>

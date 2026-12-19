@@ -30,7 +30,7 @@
 <div style="background:rgba(14,116,144,.3);border-radius:6px;padding:7px 10px;"><strong>Riesgo:</strong> corpus desactualizado silencioso — el sistema responde con información obsoleta sin señal de error</div>
 </div></div>
 <div><div style="font-weight:700;font-size:.82rem;color:#fbbf24;margin-bottom:8px;">⚠ Punto de sincronización con el índice</div>
-<p style="font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Cada actualización del corpus requiere re-indexado parcial o total. Si el corpus y el índice se desincronuzan, el retrieval recupera fragmentos de versiones distintas del mismo documento.</p>
+<p style="font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:8px;">Cada actualización del corpus requiere re-indexado parcial o total. Si el corpus y el índice se desincronizan, el retrieval recupera fragmentos de versiones distintas del mismo documento.</p>
 <div style="background:rgba(220,38,38,.2);border:1px solid rgba(220,38,38,.4);border-radius:6px;padding:8px 10px;font-size:.78rem;"><strong>Antipatrón:</strong> actualizar el corpus sin invalidar los embeddings anteriores del mismo documento.</div></div>
 </div>
 </div>
@@ -39,7 +39,7 @@
 <div><div style="font-weight:700;font-size:.88rem;color:#a78bfa;margin-bottom:8px;">🤖 Ciclo del Modelo — ritmo: meses</div>
 <div style="display:flex;flex-direction:column;gap:6px;font-size:.78rem;">
 <div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Disparadores:</strong> nueva versión del proveedor, degradación de calidad medida, cambio de dominio</div>
-<div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Riesgo principal:</strong> silent drift — el modelo del proveedor cambia sin aviso y el comportamiento en producción se degrada gradualmente</div>
+<div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Riesgo principal:</strong> silent drift — el proveedor mueve un alias o retira una versión y el comportamiento en producción se degrada gradualmente</div>
 <div style="background:rgba(124,58,237,.3);border-radius:6px;padding:7px 10px;"><strong>Protocolo mínimo:</strong> anclar la versión del modelo en el código, monitorizar calidad con el golden dataset tras cada deployment</div>
 </div></div>
 <div><div style="font-weight:700;font-size:.82rem;color:#fbbf24;margin-bottom:8px;">⚠ Punto de sincronización con el corpus</div>
