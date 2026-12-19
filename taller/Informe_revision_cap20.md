@@ -24,4 +24,4 @@ Verificación web a nivel de resumen. Estado: propuestas pendientes de aprobaci�
 - §20.5 y §20.6: casos «auditados» y «conteo sin método» (agosto de 2026) son material propio del autor; no se pueden verificar externamente.
 
 ## Aplicado (19/12/2026)
-F1, F2, F3 y F6 aplicadas en 0382, 0380 y 0378. F5: se marcan como «no verificada» las filas de historia clínica electrónica y Boeing en 0386 (la fila ERP ya lo estaba). F4 (definición de DocLang en el bloque ★ Debate abierto) pendiente de decisión expresa del autor. Sin regenerar index.html.
+F1, F2, F3 y F6 aplicadas en 0382, 0380 y 0378. F5: se marcan como «no verificada» las filas de historia clínica electrónica y Boeing en 0386 (la fila ERP ya lo estaba). F4 aplicada tras aprobación expresa del autor (18:07): frase con la fuente de la LF AI & Data en el primer párrafo de 0386. Sin regenerar index.html.
