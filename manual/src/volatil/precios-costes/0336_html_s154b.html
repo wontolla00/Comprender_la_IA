@@ -24,11 +24,11 @@
 <p>La implementación más sencilla: coloca el prompt de sistema y las instrucciones de grounding al inicio del prompt, antes de los fragmentos recuperados. Los proveedores detectan automáticamente el prefijo repetido (OpenAI) o permiten marcarlo explícitamente (Anthropic con <code>cache_control</code>). La regla de diseño es simple: <strong>lo que no cambia entre consultas va primero; lo que cambia (fragmentos, pregunta del usuario) va al final.</strong></p>
 <div class="warning">
 <strong>⚠️ La tabla de arriba solo cuenta la mitad de la economía</strong>
-<p>El "descuento en tokens cacheados" es el precio de <em>leer</em> de la caché. Escribir en ella —la primera vez que se procesa un prefijo, o cada vez que caduca y hay que regenerarlo— no es gratis: lleva una prima sobre el precio normal de entrada. Verificado contra la API de precios en vivo de OpenRouter (agosto 2026), y el hallazgo importante no es la cifra sino que <strong>el ratio lectura/escritura no es el mismo entre proveedores</strong> — no existe un multiplicador universal que se pueda asumir para calcular coste sin mirar el modelo concreto:</p>
+<p>El "descuento en tokens cacheados" es el precio de <em>leer</em> de la caché. Escribir en ella —la primera vez que se procesa un prefijo, o cada vez que caduca y hay que regenerarlo— no es gratis: lleva una prima sobre el precio normal de entrada. Verificado contra la API de precios de OpenRouter el 19/12/2026 (a nivel de resumen de la respuesta), y el hallazgo importante no es la cifra sino que <strong>el ratio lectura/escritura no es el mismo entre proveedores</strong> — no existe un multiplicador universal que se pueda asumir para calcular coste sin mirar el modelo concreto:</p>
 <table>
 <thead><tr><th scope="col">Modelo</th><th scope="col">Entrada normal (USD/1M tok)</th><th scope="col">Lectura de caché</th><th scope="col">Escritura de caché</th></tr></thead>
 <tbody>
-<tr><td>Claude Sonnet 5</td><td>$2.00</td><td>$0.20 (0.1×)</td><td>$2.50 (1.25×)</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td>$2.00</td><td>$0.10 (0.05×)</td><td>$2.50 (1.25×)</td></tr>
 <tr><td>Gemini 3.7 Flash</td><td>$0.75</td><td>$0.075 (0.1×)</td><td>$0.042 (0.056× — <strong>más barato que la entrada normal</strong>)</td></tr>
 </tbody>
 </table>

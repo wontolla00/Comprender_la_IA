@@ -39,3 +39,7 @@ Umbrales del CI (0335); «5 personas», «35 %», «2,5 €/millón» de Meridia
 - 0336: tabla de caching actualizada con la documentación de Anthropic y OpenAI (19/12/2026); Google marcado «no verificada».
 - 0337: Mooncake: 610 trazas SWE-bench Pro (Codex/GPT-5.4); escalado a 60 GPUs con conjunto sintético.
 - Pruebas: fragmentos equilibrados 0 problemas; remisiones 33 / 0 problemas.
+
+## Aplicado (2) — OpenRouter y calculadora TCO (19/12/2026)
+- API de OpenRouter (resumen de página): `google/gemini-3.7-flash` confirmado (0,75 / 0,075 / 0,0417 $ por M); `claude-sonnet-5` no existe, vigente `anthropic/claude-sonnet-5.5` (2,00 / 0,10 / 2,50 $). Tabla de 0336 corregida y fechada.
+- Calculadora de 0325: fórmula «30» → «30,42» (coherente con el código); nota de valores ilustrativos y precio único por token.
