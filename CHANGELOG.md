@@ -2,6 +2,25 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v248 (19/12/2026) — Caps. 14–16: revisión de contenido y de fuentes, AI Act contrastado con el texto oficial
+
+Segunda pasada de contenido y fuentes de los Caps. 14–16. Detalle por punto en `taller/Informe_revision_cap14.md`, `Informe_revision_cap15.md` e `Informe_revision_cap16.md`. Citas sin verificar marcadas «no verificada».
+
+**Cap. 14 (supervisión humana)**
+- Desenlace del caso Uber, fuentes de MIT CISR, Kroll y Fernandes corregidas; redacción del art. 14; encabezados de §14.6/§14.7; párrafo sobre el CSE francés.
+- Matiz SASE (Gartner, «NHI», 4/12/2025) trasladado a §14.5.
+
+**Cap. 15 (MLOps para RAG)**
+- Caso ancla marcado como ilustrativo y condicionado a `dimensions=1536`; embeddings versionados por nombre de modelo; esquema YAML etiquetado como ilustrativo.
+- Tabla de caching actualizada con la documentación de Anthropic y OpenAI (19/12/2026); Google «no verificada»; Sonnet 5.5 según OpenRouter; fórmula TCO con 30,42 días.
+- Matiz de Mooncake (610 trazas SWE-bench Pro; el escalado a 60 GPU usó datos sintéticos).
+
+**Cap. 16 (AI Act)**
+- Calendario contrastado con el Reglamento (UE) 2026/1744 y con el 2024/1689 (textos del DOUE): Anexo III desde 2/12/2027, prórroga del art. 50(2) hasta 2/12/2026, art. 101 aplicable desde 2/8/2026; escalones de sanciones (art. 99); pymes y pequeñas empresas de mediana capitalización; art. 27(4).
+- Marco internacional: orden ejecutiva de EE. UU. y Reino Unido; calendario del Data Act; «proxies» como práctica recomendada del autor; correcciones del widget del test.
+
+**Pruebas**: cifras, accesibilidad, remisiones, resultados de capítulo, cajas de caducidad, fragmentos equilibrados, completo (v189) y volátil OK; `menciones_movidas` mantiene el fallo preexistente de §2.4b.
+
 ## v247 (19/12/2026) — Caps. 10–13: segunda pasada de fuentes y revisión de contenido, citas no verificadas marcadas
 
 Versión que agrupa los commits «wip» posteriores a v246 (Cap. 10 segunda pasada, Caps. 11, 12 y 13), sin regenerar entre ellos. Detalle en `taller/Informe_revision_cap11.md`, `…cap12.md`, `…cap13.md`.

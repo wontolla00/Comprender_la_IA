@@ -13,7 +13,7 @@
 </tbody>
 </table>
 <h3>Cómo implementar la detección en el pipeline</h3>
-<p>La detección de proxies opera sobre los prompts de entrada — antes de que el LLM procese la consulta. El sistema aplica patrones de expresiones regulares sobre el texto del prompt, no sobre la respuesta del LLM (este apartado se centra en los proxies que llegan en los datos de entrada del usuario; la salida del LLM también puede inferirlos o reproducirlos, y se vigila con las métricas de §16.7).</p>
+<p>La detección de proxies opera sobre los prompts de entrada — antes de que el LLM procese la consulta. El sistema aplica patrones de expresiones regulares sobre el texto del prompt, no sobre la respuesta del LLM (este apartado se centra en los proxies que llegan en los datos de entrada del usuario; la salida del LLM también puede inferirlos o reproducirlos, y se vigila con las métricas de <a href="#s167">§16.7</a>).</p>
 <p>Cuando se detecta un proxy, el sistema no bloquea la consulta — registra el evento con la dimensión detectada y la severidad. El equipo de gobernanza revisa periódicamente estos eventos para determinar si el patrón es sistemático (señal de riesgo) o accidental (un usuario que menciona su baja por razones legítimas).</p>
 <div class="warning">
 <strong>⚠️ La detección de proxies es práctica recomendada del autor en sistemas de Nivel 3</strong>

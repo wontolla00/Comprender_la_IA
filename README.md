@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v247** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v248** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v248** | Caps. 14–16: revisión de contenido y de fuentes (Cap. 14 gobernanza humana, Cap. 15 MLOps para RAG con precios y caching actualizados, Cap. 16 AI Act contrastado con el Reglamento 2026/1744); marcas de «no verificada» y de posición del autor |
 | **v247** | Caps. 10–13: segunda pasada de fuentes (Cap. 10) y revisión de contenido de Caps. 11–13 (fuentes verificadas, ReDPJ, LLM Salting, laboratorio de red teaming, §13.9 ★); citas no verificadas marcadas |
 | **v246** | Caps. 8–10: revisión de contenido (agentes, memoria, fuentes verificadas); traslados §8.8b→§10.4d, §8.4d→§21.7b y recuadros de §5.2→§6.12 |
 | **v245** | Caps. 8 y 9: revisión de contenido (errores, fuentes, cifras orientativas, modelos fechados) |
