@@ -18,3 +18,6 @@ Método: cada referencia «Cap. X.Y» del navegador de semanas se comparó con l
 ## Texto
 - C1 (0363): el caso del ingeniero con 6 años es construido; marcarlo «caso ilustrativo».
 - C2 (0364): el recuadro «Una señal de alerta» repite casi literalmente el párrafo anterior (densidad). Proponer fusionarlos.
+
+## Aplicado (19/12/2026)
+B1–B7 en `46-p6m-weeks.js` (B1: S2 reorganizada en 1.2-1.3 / 1.4 / ejercicio 1.5); C1 en 0363 («Caso ilustrativo:»); C2 en 0364 (se elimina la frase repetida del recuadro). Sin regenerar index.html: se incorporará en la v249 (Caps. 17–19).
