@@ -3,7 +3,7 @@
 <p>Cuando combinamos múltiples modalidades en un pipeline, emerge un problema específico: la <strong>coherencia cross-modal</strong>. Los fragmentos de información de diferentes modalidades pueden ser incoherentes entre sí, y el modelo puede no detectar la contradicción.</p>
 <div class="warning">
 <strong>⚠️ Alucinación cross-modal</strong>
-    Los VLM pueden describir elementos de una imagen que no están presentes si el texto del prompt los sugiere, y pueden ignorar elementos visuales si no son mencionados en el prompt. Este sesgo de confirmación visual es más pronunciado en GPT-4V que en Gemini 1.5, pero ningún modelo está libre de él. En aplicaciones médicas, legales o financieras donde la imagen es evidencia, siempre valida las descripciones del modelo con un segundo paso de verificación.
+    Los VLM pueden describir elementos de una imagen que no están presentes si el texto del prompt los sugiere, y pueden ignorar elementos visuales si no son mencionados en el prompt. Este sesgo de confirmación visual se ha descrito en varios modelos; no hay una comparación fiable entre ellos y ninguno está libre de él. En aplicaciones médicas, legales o financieras donde la imagen es evidencia, siempre valida las descripciones del modelo con un segundo paso de verificación.
   </div>
 <h3 id="s2252">22.5.2 Patrones de integración multimodal</h3>
 <p>Existen tres patrones principales para integrar múltiples modalidades en un sistema de producción:</p>
@@ -40,7 +40,7 @@
 <div class="comp-lado" style="border-top:4px solid #7c3aed;">
 <h4>Coste visible</h4>
 <ul>
-<li>Tokens de imagen (GPT-4o: 765–1105 tok/imagen)</li>
+<li>Tokens de imagen (GPT-4o: 85 en low; 765–1105 en high, según tamaño)</li>
 <li>Llamadas a API TTS por caracter</li>
 <li>Minutos de transcripción (según la página de precios de OpenAI, 23/10/2026: gpt-4o-transcribe $0.006/min, gpt-transcribe $0.0045/min, gpt-4o-mini-transcribe $0.003/min; whisper-1 ya no figura en esa página)</li>
 <li>Tiempo de GPU para generación de imagen local</li>

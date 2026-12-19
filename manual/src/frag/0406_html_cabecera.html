@@ -6,7 +6,7 @@
   <h4>💰 Calculadora de tokens visuales (§22.1)</h4>
   <div class="fila">
     <label>Imágenes/día <input type="range" id="mm22N" min="100" max="10000" step="100" value="1000"><span id="mm22Nv">1000</span></label>
-    <label>Detalle <select id="mm22D"><option value="765">low (~765 tok)</option><option value="1105" selected>high (~1105 tok)</option></select></label>
+    <label>Detalle <select id="mm22D"><option value="85">low (85 tok)</option><option value="765">high, 1024×1024 (765 tok)</option><option value="1105" selected>high, 2048×4096 (1105 tok)</option></select></label>
   </div>
   <div class="res">
     <div>Tokens visuales/día<b id="mm22Tok">—</b></div>
@@ -14,5 +14,5 @@
     <div>Coste/mes<b id="mm22Mes">—</b></div>
     <div>Equivalente en texto por imagen<b id="mm22Eq">—</b></div>
   </div>
-  <p class="nota">Precio ilustrativo del manual ($5/M tokens de input), heredado de la era GPT-4o y <strong>no es el precio vigente</strong>: en octubre de 2026 los modelos de equilibrio de lista cuestan del orden de 2 USD/M de input (<a href="#a2-precios">Apéndice A.2</a>, con fuentes). Los ~765–1105 tokens por imagen son de GPT-4o; cada proveedor cuenta los tokens de imagen a su manera. El coste de una imagen es el de un artículo corto-medio en tokens, antes de sumar el texto de contexto. Verifica precio y recuento con tu proveedor antes de presupuestar.</p>
+  <p class="nota">Precio ilustrativo del manual ($5/M tokens de input), heredado de la era GPT-4o y <strong>no es el precio vigente</strong>: en octubre de 2026 los modelos de equilibrio de lista cuestan del orden de 2 USD/M de input (<a href="#a2-precios">Apéndice A.2</a>, con fuentes). Las cifras de 85 tokens (low) y 765–1105 (high, según tamaño) son las que OpenAI documenta para GPT-4o (85 fijos en low; 85 + 170 por cada tile de 512 px en high); cada proveedor cuenta los tokens de imagen a su manera. El coste de una imagen es el de un artículo corto-medio en tokens, antes de sumar el texto de contexto. Verifica precio y recuento con tu proveedor antes de presupuestar.</p>
 </div>

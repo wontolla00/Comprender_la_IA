@@ -5,7 +5,7 @@
 <li><strong>Forward diffusion</strong> (entrenamiento): añadir ruido gaussiano paso a paso a una imagen real hasta obtener ruido puro.</li>
 <li><strong>Reverse diffusion</strong> (inferencia): partiendo de ruido puro, predecir iterativamente el ruido añadido en cada paso y restar la predicción hasta recuperar una imagen limpia condicionada por un prompt de texto.</li>
 </ol>
-<p>El texto condiciona la generación a través de un encoder de texto (habitualmente CLIP o T5) cuyos embeddings se inyectan en la U-Net de denoising mediante cross-attention. <strong>Stable Diffusion</strong> optimizó esto operando la difusión en el <em>espacio latente</em> de un Variational Autoencoder (VAE), reduciendo la dimensionalidad 8× y haciendo viable la inferencia en GPUs de consumo.</p>
+<p>El texto condiciona la generación a través de un encoder de texto (habitualmente CLIP o T5) cuyos embeddings se inyectan en la U-Net de denoising mediante cross-attention. <strong>Stable Diffusion</strong> optimizó esto operando la difusión en el <em>espacio latente</em> de un Variational Autoencoder (VAE), reduciendo cada lado 8× (unas 48 veces menos valores) y haciendo viable la inferencia en GPUs de consumo.</p>
 <h3 id="s2242">22.4.2 El ecosistema Stable Diffusion</h3>
 <div class="nota"><strong>🔎 Matiz (2026-10) · el ecosistema ya no es solo Stable Diffusion</strong> Las cuatro primeras filas son la línea histórica; las cuatro últimas, modelos abiertos más recientes. Según una comparativa secundaria (Pinggy, actualizada en 2026), SD 3.5 Large (oct. 2024) sigue siendo la última versión abierta de Stable Diffusion, y FLUX 3 Image se ofrece solo por API, sin pesos abiertos. Las licencias cambian y varias son de uso no comercial o con umbral de ingresos: <strong>lee la licencia del modelo concreto antes de usarlo en un producto</strong>. Fuente secundaria; contrasta en la ficha del modelo.</div>
 <table>
@@ -45,7 +45,7 @@
 </div>
 <p>APIs cloud disponibles: Stability AI API, Replicate (FLUX.1, SDXL), Fal.ai, Modal.com. Para inferencia local en producción: <strong>ComfyUI</strong> (flujos de trabajo visual, API JSON), <strong>diffusers</strong> (Hugging Face, Python API programática), <strong>AUTOMATIC1111</strong> (interfaz web con API REST).</p>
 <div class="leccion-real">
-<div class="lr-header">🔴 Lección del mundo real</div>
+<div class="lr-header">🔴 Caso ilustrativo (compuesto, sin fuente pública)</div>
 <div class="lr-title">El coste oculto de la moderación de contenido en pipelines de imagen</div>
 <div class="lr-body">Un marketplace integró SDXL para generación de imágenes de producto. El safety filter rechazaba ~8% de las imágenes generadas (incluyendo ropa interior de catálogo legítima), y el equipo decidió desactivarlo para evitar fricción. Tres meses después, usuarios maliciosos explotaron el sistema para generar contenido inapropiado, resultando en una revisión de producto de urgencia y pérdida de acuerdo comercial con un distribuidor.</div>
 <div class="lr-lesson"><strong>Lección:</strong> El safety filter no es opcional en pipelines de generación de imagen expuestos a usuarios. Si genera falsos positivos excesivos, ajusta los umbrales o usa un clasificador especializado (NSFW detector de Falconsai, por ejemplo) — pero nunca lo elimines.</div>
