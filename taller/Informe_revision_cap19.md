@@ -22,3 +22,6 @@ Nota: en la revisión del Cap. 18 solo se habían leído 0363–0368; 0369 (plan
 - E4 (0374): valores 0.82 / 0.87 y el ejemplo del fallo con «varianza semántica»: marcar «valores ilustrativos».
 - E5 (0369, Mes 5): «muy pocos profesionales técnicos saben combinar…»: «según la observación del autor».
 - E6 (0369, Mes 2): golden dataset de «30-50 pares» frente a «20-30 pares» del widget (S3) y «30» en 0371: unificar (proponer «30-50 pares», con S3 como primera versión de 20-30).
+
+## Aplicado (19/12/2026)
+D1–D6 y E1–E6 aplicadas en 0369, 0370, 0371, 0372, 0373, 0374, 0375 y en `46-p6m-weeks.js` (S3: «primera versión» del golden dataset, 20-30 pares, ampliada a 30-50 en el Mes 2). D3 remite a §4.4 y §14.5. Sin regenerar index.html: entra en la v249.
