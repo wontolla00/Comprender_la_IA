@@ -15,3 +15,6 @@ Verificación a nivel de resumen (web). Estado: propuestas pendientes de aprobac
 - A5 (0360): «el perfil más escaso y mejor pagado» sin datos. Proponer «según la observación del autor, el más escaso» y retirar «mejor pagado».
 - A6 (0358): «Urgente por AI Act»: el Anexo III se aplaza a 2/12/2027 (Reg. 2026/1744); la alfabetización (art. 4 bis) y las prohibiciones ya aplican. Proponer «Creciente por el AI Act».
 - A7 (0358): «El AI Act es el GDPR de los modelos»: eslogan; matizar «comparable en lógica de cumplimiento, aunque con obligaciones distintas».
+
+## Aplicado (19/12/2026)
+A1–A7 aplicadas en 0356, 0358, 0359, 0360 y 0361 (A1 amplía el encabezado de la columna «Dónde existe hoy» para dejar claro que el resto es observación del autor).
