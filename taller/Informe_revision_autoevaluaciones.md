@@ -13,3 +13,6 @@ Lectura completa de las preguntas F y C y de sus respuestas y rúbricas; comprob
 
 ## Fuera de alcance, pendiente
 Índice de conceptos del autor (0430), glosario de 111 términos (0431), tabla de equivalencias (0432) y referencias rápidas (0433 en adelante).
+
+## Aplicado N1–N3 (20/12/2026, tras «aplica N1 y N2 y sustituye nuevo por propuesta del autor»)
+0426: rúbrica C1.3 remite a §20.2 con enlace. 0427: C2.3 y su rúbrica sin «o3-mini» (remisión al Cap. 9.5). 0429: la insignia «★ nuevo» de C4.4 pasa a «★ Propuesta del autor». Pruebas locales: fragmentos equilibrados 0 problemas; remisiones 33/0. Entra en v251.
