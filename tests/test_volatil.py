@@ -186,6 +186,7 @@ EDITADOS = EDITADOS + (
     'Estonia anunció en junio de 2026 que será el primer país en otorgar identidades ',
     '// uuid interno; "ee-agent:xxx" si Estonia',
 )  # v251
+EDITADOS = EDITADOS + ('La fuente. Strömberg, Lei y Wu, «The generative AI learning penalty: evidence ', 'Shaw y Nave, «Thinking—Fast, Slow, and Artificial» (Wharton; preprint, SSRN ', 'Shen y Tamkin, «How AI Impacts Skill Formation» (arXiv 2601.20245, 28 de enero',)  # v251 verificaciones
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

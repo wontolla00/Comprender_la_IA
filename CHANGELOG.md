@@ -28,6 +28,7 @@ Revisión de contenido y fuentes de los apéndices. Detalle en `taller/Informe_r
 
 **Verificaciones posteriores (20/12/2026)**
 - Hugging Face Inference Providers: sin créditos gratuitos desde el 7/10/2026 (0369). Precios: GPT-6.3 Astra (11/12/2026, mismo precio) y GPT-6.1 Terra en A.1/A.2; Gemini 3.5 Flash-Lite 0,30 / 2,50 verificado. Licencias de los modelos abiertos de §22.7 contrastadas con sus fichas. Referencias: autores de Late Chunking, forks de Kuzu, `langchain-classic`; retirada la cifra de latencia de BGE-Reranker en CPU y la de MTP (+39–67 %); recursos en español de C.5 sustituidos por los comprobados. Detalle en `taller/Informe_verificaciones_pendientes_v251.md`.
+- Cap. 20 y 21.8: cifras de Shen y Tamkin según la v3 del artículo (4,15 puntos sobre 27; 15,4 %), diseño de Romasanta precisado (15.000 ensayos solo con ChatGPT-5), fecha de la columna de VoxEU, Shaw y Nave con sus tres experimentos preregistrados, estudio de «10 minutos» identificado (arXiv 2604.04721) y matiz de OWASP actualizado. Detalle en `taller/Informe_fuentes_cap20_cap21_v251.md`.
 
 ## v250 (20/12/2026) — Caps. 20–22: adopción, ciberseguridad de LLM y sistemas multimodales revisados
 
