@@ -3,8 +3,8 @@
     var qdVals=[100,500,1000,5000,10000,50000,100000,500000,1000000];
     var tokVals=[500,1000,2000,4000,8000,16000,32000,64000];
     var outVals=[100,250,500,1000,2000,4000];
-    var mdlIn={frontier:2,mid:0.10,razon:10,local:0.8}; var mdlOut={frontier:10,mid:0.50,razon:50,local:0.8};
-    var mdlLabel={frontier:'Equilibrio ($2 in / $10 out por Mtok)',mid:'Volumen ($0.10 / $0.50)',razon:'Máxima capacidad ($10 / $50)',local:'Self-hosted (~$0.8/Mtok estimado)'};
+    var mdlIn={frontier:2,mid:0.10,razon:8,local:0.8}; var mdlOut={frontier:10,mid:0.50,razon:40,local:0.8};
+    var mdlLabel={frontier:'Equilibrio ($2 in / $10 out por Mtok)',mid:'Volumen ($0.10 / $0.50)',razon:'Máxima capacidad ($8 / $40)',local:'Self-hosted (~$0.8/Mtok estimado)'};
     var arcMult={rag:1,agente:8,ft:0.7,ctx:1};
     var arcLabel={rag:'RAG estándar (1×)',agente:'Agente 5 pasos (~8× por contexto acumulado)',ft:'Fine-tuned (~0.7× contexto reducido)',ctx:'Contexto largo (factor tok aplicado directamente)'};
     function fmt(n){

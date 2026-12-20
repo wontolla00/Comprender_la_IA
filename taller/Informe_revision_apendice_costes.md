@@ -20,3 +20,6 @@ Verificación web a nivel de resumen. Precios releídos el 20/12/2026 en las pá
 
 ## Nota fuera de alcance
 Cap. 9.5 y Cap. 9.1 (0211, 0227, 0215) nombran GPT-6 Astra y GPT-6.1 Sol como modelos evaluados en el artículo del LDT (septiembre-octubre de 2026): son referencias fechadas, no precios; no se propone cambio. Barrido opcional si se quiere citar GPT-6.2.
+
+## Aplicado M1–M8 (20/12/2026, tras «si»)
+0422: Fable/Mythos 5.2 a 8/40; gpt-6.2-astra 8/40 (caché 0,40, aviso sobre la etiqueta de versión); gpt-6.2-sol 2/10; Argon 4/20 desde el 1/12/2026 (fuentes secundarias); 3.8-flash con precio introductorio hasta el 31/12/2026; flash-lite «no verificada»; DeepSeek con horas punta y alias retirado; errata de la caché de Sol corregida; batch de OpenAI confirmado; fechas «releído el 20/12/2026». 0421: fecha del ejemplo. 0419 y 49-qd-slider.js: etiquetas y valores de la calculadora (razón 8/40) y nota de Opus 5.5 y Argon a 4/20. 0424: remisión a §5.7c. Pruebas locales: fragmentos equilibrados 0 problemas; remisiones 33/0. Entra en v251.

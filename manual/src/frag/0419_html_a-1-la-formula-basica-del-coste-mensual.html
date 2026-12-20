@@ -3,7 +3,7 @@
 <div style="background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
 <div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(16,185,129,.08),transparent 70%);pointer-events:none;"></div>
 <div style="font-weight:700;font-size:1rem;margin-bottom:4px;">💰 Calculadora de coste mensual — RAG / Agente / Fine-tuning</div>
-<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 20px;font-style:italic;">Ajusta los parámetros de tu sistema. Los costes son orientativos (2026); verifica precios actuales en el proveedor.</p>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 20px;font-style:italic;">Ajusta los parámetros de tu sistema. Los costes son orientativos (2026); verifica precios actuales en el proveedor. Opus 5.5 y Gemini 4 Argon cuestan $4 in / $20 out (<a href="#a2-precios">A.2</a>).</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
 <div style="display:flex;flex-direction:column;gap:14px;">
 <div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
@@ -18,9 +18,9 @@
 <div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
 <div style="font-size:.8rem;font-weight:700;color:#60a5fa;margin-bottom:10px;">② Modelo base</div>
 <div style="display:flex;flex-direction:column;gap:6px;">
-<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="frontier"/> <span>Equilibrio (Sonnet 5.5, GPT-6.1 Sol, Gemini 4 Argon) — $2 in / $10 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="frontier"/> <span>Equilibrio (Sonnet 5.5, GPT-6.2 Sol) — $2 in / $10 out por Mtok</span></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="mid"/> <span>Volumen (Haiku 5.5, GPT-6 Luna) — $0.10 in / $0.50 out por Mtok</span></label>
-<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.1, GPT-6 Astra) — $10 in / $50 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.2, GPT-6.2 Astra) — $8 in / $40 out por Mtok</span></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="local"/> <span>Open-weight self-hosted — ~$0.8/Mtok (estimación del autor, no verificada)</span></label>
 </div>
 </div>
