@@ -29,3 +29,16 @@ Aplicadas S1–S8 de `Informe_verificaciones_pendientes_v251.md`: 0369 (HF sin c
 Fuentes del Cap. 20 y OWASP: aplicadas T1-T4 y T6 (0380, 0382, 0396) y la frase del estudio de 10 minutos en 0382. v251 regenerada.
 
 Evaluaciones fechadas de 9.1/9.5: aplicadas U1-U3 (0211 y 0215 volátiles). v251 regenerada.
+
+Fechas del Cap. 13: aplicadas V1-V3 (0310 y 0312; el matiz de ganchos está en 0312, no en 0313). v251 regenerada.
+
+## Pendientes consolidados tras v251 (20/12/2026)
+- Cap. 13: el 21 % a 95 % de 0304 está confirmado por el blog del 3/06/2026; la deriva de ~95 % a ~65 % solo por citas de terceros (no vista en el texto del blog). Rabanser/Kapoor, Zhang, LangChain y Ziftci et al. confirmados a nivel de resumen. Sin verificar: Lab RT «99,4 % Mistral-7B» (marcada), Qwen3.6 MMLU (marcada), cifras propias y caso 4 de 0312, y la recomendación de Microsoft de no usar un gancho como única salvaguarda.
+- NumLeak (#94) en la fila «Contaminación del benchmark» de §13.2b: sin incorporar.
+- Cap. 10: residuos; Cap. 9: B13 y título de §9.1 (ARC-AGI-3); DeepSeek-V4 fecha e identificador.
+- 0475: cifras de FACTS Grounding (necesita captura o PDF de David); afiliaciones «Axiom, Amherst y Barnard» sin verificar.
+- Cap. 21: textos originales de las demás páginas volátiles de OWASP sin leer entrada por entrada.
+- Índice temático interactivo 0452 (widget) sin revisar; prueba visual del widget 9.9 pendiente.
+- Ejercicio 7.5 (RAGAS) sin ejecutar; C20 (dividir Cap. 6) y decisión de dividir el Cap. 5; decisión sobre mover §11.5b / tabla 0266.
+- CLAUDE.md: línea «Pendientes de veille abiertos» del Cap. 8 por actualizar.
+- v252 (archivar v251) y push de v251: no solicitados.
