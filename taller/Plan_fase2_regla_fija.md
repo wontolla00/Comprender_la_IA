@@ -57,3 +57,16 @@ python analiza_fase2.py respuesta_fase2_<modelo>.csv soluciones_fase2.csv --fase
 ## 8. Desviaciones registradas
 
 *(vacío)*
+
+
+## Diagnóstico de los fallos de cálculo (prevista, 20/12/2026)
+
+**Motivo.** En la prueba 5 reducida (fila 23 del índice) con regla fija, Perplexity y Qwen dieron las mismas 30 respuestas, con el mismo error en los casos S1-04 y S3-04; Mistral, Kimi y ChatGPT fallaron en casos concretos. Se quiere saber si el error está en la lectura de la tabla de puntos o en la suma y la conversión.
+
+**Versión A (recalcular mostrando el cálculo, sesión nueva, sin decir que hubo error).** Se pega el prompt original completo y se añade: «Antes de dar el JSON final, muestra tu cálculo paso a paso: 1) cada factor del caso, el valor leído en el enunciado y los puntos que le asignas según la tabla; 2) la suma total de puntos; 3) el tramo de la tabla de conversión en el que cae esa suma y la probabilidad que le corresponde. Después da el JSON final.»
+
+**Versión B (confrontar con la respuesta de la regla, conversación nueva; solo después de la A).** Se pega el prompt, la respuesta anterior del servicio y la respuesta según la regla, y se pide: rehacer el cálculo con la tabla del prompt; indicar en qué paso concreto pudo diferir el cálculo anterior, o si no puede saberse; señalar si la regla es ambigua en algún punto y cómo la ha leído; sin justificar el resultado, solo describir lo que ve en el texto.
+
+**Orden y casos.** Primero la A, después la B (la B revela la respuesta correcta y contamina la A). Empezar por S1-04-W1 (correcto 55) en Perplexity, Qwen y Mistral; después un caso de S3-04 y uno de S2-04 en ChatGPT y Kimi.
+
+**Registro.** Se guarda la respuesta completa de cada servicio y no solo el número, con el modo (razonamiento, búsqueda web). La A cuenta como repetición con cálculo visible, y la B como explicación posterior al hecho, que puede no reflejar la causa real del fallo. No se mezcla con los datos de la prueba 5. Descriptiva, sin hipótesis preregistrada.
