@@ -22,3 +22,6 @@ Trabajo de revisión de apéndices y referencias, sin cambios de estructura. Inf
 - Sin contrastar: «93 idiomas» de Jina, BGE en CPU, documentación en español de PropertyGraphIndex, traducciones de Hugging Face, comunidad LangChain, +39–67 % de MTP.
 - Contradicción abierta: créditos gratuitos de Hugging Face; nombre «GPT-6.2» frente a «gpt-6.3-astra» en un resumen de la página de precios de OpenAI.
 - Índice temático interactivo (0452): widget sin texto estático, no revisado.
+
+## Verificaciones posteriores (20/12/2026)
+Aplicadas S1–S8 de `Informe_verificaciones_pendientes_v251.md`: 0369 (HF sin créditos gratuitos), 0419/0422 (GPT-6.3 Astra, fila gpt-6.1-terra, Flash-Lite verificado, DeepSeek-flash = V4.1-Flash-1214), 0414 (licencias contrastadas), 0445 (autores Late Chunking, latencia BGE), 0446 (LadybugDB/RyuGraph), 0447 (langchain-classic), 0460 (MTP con fuente), 0449 (recursos en español). v251 regenerada con estos cambios.

@@ -16,3 +16,6 @@ Fecha: 20/12/2026. Solo lectura; propuestas S1–S12 a la espera de aprobación.
 - «Traducciones de papers» en el blog de Hugging Face; Discord de LangChain en español; The Batch en español. Hallado: documentación de Transformers en español; comunidad Somos NLP (apoyada por HF); encuentros de LangChain en español/portugués (#local-latam, Ciudad de México); Dot CSV (divulgación de IA, ~650–800 k suscriptores según fuentes de terceros) y midudev (programación).
 ## Fuera de este barrido
 Siguen abiertas las fuentes de Cap. 20 (Romasanta/HBR, Rundell, Strömberg, Shaw & Nave, Shen & Tamkin, IMD), las páginas volátiles de OWASP del Cap. 21, otras fechas del Cap. 13 y el barrido de «GPT-6 Astra / GPT-6.1 Sol» como evaluaciones fechadas en §9.1/§9.5 (que citan modelos concretos en una fecha, no precios).
+
+## Aplicado S1–S8 (20/12/2026, aprobado por el autor)
+Ver `Registro_manual_v250_a_v251.md`. Quedan «no verificadas» las cifras del Cap. 5 (0126, MTP +39–67 % de un caso concreto, no tocado).

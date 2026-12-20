@@ -31692,7 +31692,7 @@ validateArchitecture();
 <tbody>
 <tr><td><strong>Ollama (local)</strong></td><td>Gratis</td><td><code>ollama pull llama3.2</code> — funciona en un portátil moderno</td><td>Requiere 8–16 GB RAM; modelos más pequeños que los de API</td></tr>
 <tr><td><strong>Groq (free tier)</strong></td><td>Gratis hasta límite</td><td>Registra en <code>console.groq.com</code>; API compatible OpenAI</td><td>Límites de peticiones por minuto; modelos disponibles pueden cambiar</td></tr>
-<tr><td><strong>Hugging Face Inference Providers</strong></td><td>Créditos gratuitos limitados y sujetos a cambio (cuantía vigente no verificada)</td><td>Token de HF + <code>InferenceClient</code>; acceso a miles de modelos</td><td>Latencia variable; no todos los modelos están siempre activos</td></tr>
+<tr><td><strong>Hugging Face Inference Providers</strong></td><td>Sin créditos gratuitos para cuentas gratuitas desde el 7/10/2026: hay que comprar créditos o pasar a PRO (9 $/mes, con 2 $/mes de créditos incluidos; documentación oficial, 20/12/2026)</td><td>Token de HF + <code>InferenceClient</code>; acceso a miles de modelos</td><td>Latencia variable; no todos los modelos están siempre activos</td></tr>
 <tr><td><strong>OpenAI / Anthropic / Google</strong></td><td>De pago (pay-per-token)</td><td>API key; algunos proveedores han ofrecido crédito inicial gratuito (comprueba las condiciones vigentes en su página)</td><td>Coste que escala con el uso; requiere tarjeta</td></tr>
 </tbody>
 </table>
@@ -33627,7 +33627,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <tr><td>Gemma 4 (con visión)</td><td>Gemma 4 (2B a 31B)</td><td>propio</td><td>Apache 2.0 (según prensa especializada; confirma en la ficha oficial)</td><td>~8 GB (12B, Q4); ~14 GB (26B-A4B MoE)</td></tr>
 </tbody>
 </table>
-<div class="nota"><strong>🔎 Matiz (2026-10) · generaciones</strong> Las filas LLaVA-1.6, Qwen2-VL e InternVL2 son de 2024; una comparativa secundaria de Ollama (actualizada en septiembre de 2026) da como líderes en capacidad a Qwen3-VL y Gemma 4, y mantiene LLaVA como alternativa que funciona en todas las versiones. Esa misma fuente indica que Llama 3.2 Vision falla en Ollama ≥ 0.30 (error de arquitectura mllama, sin resolver en 0.33.2). Las cifras de VRAM son aproximadas (cuantización Q4, +1–3 GB por el encoder visual) y las licencias de las dos filas nuevas y las de LLaVA-1.6 Mistral-7B, Qwen2-VL-7B, InternVL2-8B y moondream2 no se han contrastado: <strong>consúltalas en la ficha oficial</strong>.</div>
+<div class="nota"><strong>🔎 Matiz (2026-10) · generaciones</strong> Las filas LLaVA-1.6, Qwen2-VL e InternVL2 son de 2024; una comparativa secundaria de Ollama (actualizada en septiembre de 2026) da como líderes en capacidad a Qwen3-VL y Gemma 4, y mantiene LLaVA como alternativa que funciona en todas las versiones. Esa misma fuente indica que Llama 3.2 Vision falla en Ollama ≥ 0.30 (error de arquitectura mllama, sin resolver en 0.33.2). Las cifras de VRAM son aproximadas (cuantización Q4, +1–3 GB por el encoder visual) y las licencias de LLaVA-1.6 Mistral-7B, Qwen2-VL-7B, InternVL2-8B y moondream2 se contrastaron con sus fichas en Hugging Face (diciembre de 2026); moondream2 es la generación previa, la ficha ya presenta Moondream 3 Preview. Las licencias de las dos filas nuevas no se han contrastado: <strong>consúltalas en la ficha oficial</strong>.</div>
 <div class="callout">
 <strong>💡 Ollama soporta modelos visuales</strong>
     Ollama permite ejecutar modelos con visión (por ejemplo <code>ollama pull llava:13b</code>; consulta la biblioteca de Ollama para las etiquetas vigentes de Qwen3-VL o Gemma 4) y usar la API JSON estándar con imágenes codificadas en base64. Integración directa con el pipeline LightRAG de este manual si quieres añadir análisis de imágenes a tu base de conocimiento.
@@ -33744,7 +33744,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="frontier"/> <span>Equilibrio (Sonnet 5.5, GPT-6.2 Sol) — $2 in / $10 out por Mtok</span></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="mid"/> <span>Volumen (Haiku 5.5, GPT-6 Luna) — $0.10 in / $0.50 out por Mtok</span></label>
-<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.2, GPT-6.2 Astra) — $8 in / $40 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.2, GPT-6.3 Astra) — $8 in / $40 out por Mtok</span></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="local"/> <span>Open-weight self-hosted — ~$0.8/Mtok (estimación del autor, no verificada)</span></label>
 </div>
 </div>
@@ -33870,14 +33870,15 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <tr><td>Claude Opus 5.5</td><td>Frontera</td><td>4</td><td>20</td><td>Caché 0,05×; Opus 4.1 y anteriores siguen listados a 15 / 75</td></tr>
 <tr><td>Claude Sonnet 5.5</td><td>Equilibrio</td><td>2</td><td>10</td><td>Caché 0,05×; Sonnet 4.6 sigue a 3 / 15</td></tr>
 <tr><td>Claude Haiku 5.5</td><td>Volumen</td><td>0,10</td><td>0,50</td><td>Para prompts ≤100k tokens; por encima, 0,50 / 2,50</td></tr>
-<tr><td>OpenAI gpt-6.2-astra</td><td>Máxima capacidad</td><td>8</td><td>40</td><td>Input en caché: 0,40. Sustituye a gpt-6-astra (10 / 50) desde el 17/11/2026; el resumen de la página oficial lo etiqueta «6.3»: contrasta la versión. Existen niveles «fast» y «ultrafast» más caros</td></tr>
+<tr><td>OpenAI gpt-6.3-astra</td><td>Máxima capacidad</td><td>8</td><td>40</td><td>Input en caché: 0,40. Lanzado el 11/12/2026 al mismo precio que gpt-6.2-astra (que sustituyó a gpt-6-astra, 10 / 50, el 17/11/2026). Existen niveles «fast» y «ultrafast» más caros</td></tr>
 <tr><td>OpenAI gpt-6.2-sol</td><td>Equilibrio</td><td>2</td><td>10</td><td>Input en caché: 0,10. Sustituye a gpt-6.1-sol al mismo precio (17/11/2026)</td></tr>
+<tr><td>OpenAI gpt-6.1-terra</td><td>Volumen</td><td>1</td><td>5</td><td>Input en caché: 0,05</td></tr>
 <tr><td>OpenAI gpt-6-luna</td><td>Volumen</td><td>0,10</td><td>0,50</td><td>Input en caché: 0,01</td></tr>
 <tr><td>Google gemini-4-argon</td><td>Frontera</td><td>4</td><td>20</td><td>Desde el 1/12/2026 (antes 2 / 10, precio introductorio); según fuentes secundarias que citan la documentación de Google. Caché: 0,20</td></tr>
 <tr><td>Google gemini-3.8-flash</td><td>Volumen</td><td>0,75</td><td>3,75</td><td>Precio introductorio hasta el 31/12/2026; anunciado: 1,50 / 7,50 desde el 1/1/2027</td></tr>
-<tr><td>Google gemini-3.5-flash-lite</td><td>Volumen</td><td>0,30</td><td>2,50</td><td>No verificada el 20/12/2026</td></tr>
+<tr><td>Google gemini-3.5-flash-lite</td><td>Volumen</td><td>0,30</td><td>2,50</td><td>Disponible desde el 21/07/2026; caché 0,03; contexto 1M. Su antecesor gemini-3.1-flash-lite cuesta 0,25 / 1,50</td></tr>
 <tr><td>DeepSeek V4-Pro</td><td>Open-weight vía API</td><td>1,32</td><td>3,96</td><td>Tarifa punta; valle (off-peak): la mitad (punta: 01:00–04:00 y 06:00–10:00 UTC, lunes a viernes); contexto 1M</td></tr>
-<tr><td>DeepSeek V4-Flash</td><td>Open-weight vía API</td><td>0,30</td><td>1,20</td><td>Tarifa valle: la mitad; contexto 1M. Nombre vigente: deepseek-flash (deepseek-v4-flash es un alias retirado)</td></tr>
+<tr><td>DeepSeek V4-Flash</td><td>Open-weight vía API</td><td>0,30</td><td>1,20</td><td>Tarifa valle: la mitad; contexto 1M. Nombre vigente: deepseek-flash, servido por V4.1-Flash-1214 (deepseek-v4-flash es un alias retirado)</td></tr>
 <tr><td>Embeddings y Llama alojado por terceros</td><td>—</td><td colspan="2">no verificado en esta edición</td><td>Consulta al proveedor; el coste de embeddings suele ser pequeño frente a la generación</td></tr>
 </tbody>
 </table>
@@ -35754,7 +35755,7 @@ window.addEventListener('scroll', () => {
 <thead><tr><th scope="col">Recurso</th><th scope="col">Qué aporta</th><th scope="col">Cuándo usarlo</th><th scope="col">Límite / advertencia</th></tr></thead>
 <tbody>
 <tr>
-<td><strong>Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</strong> (Günther, Mohr, Wang et al., 2024 — arXiv 2409.04701)</td>
+<td><strong>Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</strong> (Günther, Mohr, Williams et al., 2024 — arXiv 2409.04701)</td>
 <td>Contexto de documento completo en cada vector de fragmento, con un solo pase de embedding y sin llamadas a un LLM.</td>
 <td>Cuando el fragmento aislado pierde sentido (pronombres, términos definidos antes) y el prefixing sintético no cabe en presupuesto.</td>
 <td>Exige un embedder de contexto largo. Beneficio marginal en documentos cortos o de secciones independientes.</td>
@@ -35773,7 +35774,7 @@ window.addEventListener('scroll', () => {
 </tr>
 <tr>
 <td><strong>BGE-Reranker-v2-m3</strong> (BAAI, HuggingFace)</td>
-<td>Reranker multilingüe open-weight. Soporta español técnico. Corre en CPU en ~500 ms para 20 docs (cifra no verificada).</td>
+<td>Reranker multilingüe open-weight. Soporta español técnico. La latencia depende del hardware y del número de candidatos: mídela con tu corpus.</td>
 <td>Producción económica donde Cohere no es viable o donde hay requisitos de privacidad.</td>
 <td>Precisión ligeramente inferior a cross-encoders grandes. Calibrar umbrales con tu golden dataset.</td>
 </tr>
@@ -35797,7 +35798,7 @@ window.addEventListener('scroll', () => {
 </tr>
 <tr>
 <td><strong>Neo4j LLM Graph Builder / KuzuDB</strong></td>
-<td>Neo4j: grafo de producción con interfaz visual. KuzuDB: embebible sin servidor; proyecto archivado desde octubre de 2025 (versión final 0.11.3), con forks comunitarios como LadybugDB.</td>
+<td>Neo4j: grafo de producción con interfaz visual. KuzuDB: embebible sin servidor; proyecto archivado desde octubre de 2025 (versión final 0.11.3), con forks comunitarios como LadybugDB (licencia MIT, activo en 2026) y RyuGraph.</td>
 <td>Neo4j para producción con equipo dedicado. KuzuDB solo para POC con la versión fijada (para proyectos nuevos, evaluar los forks).</td>
 <td>Neo4j requiere expertise específico. KuzuDB es menos maduro para casos de alta concurrencia.</td>
 </tr>
@@ -35820,7 +35821,7 @@ window.addEventListener('scroll', () => {
 <td>Más lento que chunking por tamaño fijo. Coste de embedding durante indexación. Beneficio marginal si el corpus ya tiene estructura.</td>
 </tr>
 <tr>
-<td><strong>LangChain ContextualCompressionRetriever</strong> (documentación oficial)</td>
+<td><strong>LangChain ContextualCompressionRetriever</strong> (documentación oficial; en LangChain 1.0 vive en <code>langchain-classic</code>)</td>
 <td>Compresión contextual: filtra los chunks recuperados extrayendo solo las frases relevantes para la query. Reduce tokens y ruido.</td>
 <td>Cuando los chunks son grandes y solo una parte es relevante para cada query.</td>
 <td>Añade una llamada LLM en el path crítico de latencia. Coste adicional por query. No siempre mejora faithfulness si el LLM ya extrae bien del chunk completo.</td>
@@ -35871,7 +35872,7 @@ window.addEventListener('scroll', () => {
 </table>
 <div class="callout">
 <strong>💡 Recursos en español</strong>
-    La mayoría de los papers y documentación técnica están en inglés. Para comprensión en español: el blog oficial de Hugging Face publica traducciones de los papers más relevantes (no verificada); la comunidad de LangChain en español (Discord + forum) es activa (no verificada); y los canales de YouTube de Midudev y Dotcsv cubren implementaciones prácticas de las técnicas de este apéndice. Para noticias y análisis crítico, The Batch de deeplearning.ai (en inglés).
+    La mayoría de los papers y documentación técnica están en inglés. Para comprensión en español: la documentación de Transformers de Hugging Face está traducida al español y la comunidad Somos NLP trabaja en español; LangChain organiza encuentros de comunidad en español y portugués (#local-latam); y el canal de YouTube Dot CSV divulga IA en español. Para noticias y análisis crítico, The Batch de deeplearning.ai (en inglés).
   </div>
 </div>
 <script>
@@ -36458,7 +36459,7 @@ faithfulness = vec_coherence - 0.15
   </div>
 </div>
 
-<div class="callout"><strong>Un ejemplo de 2026 con nombre de flag</strong> — El fallback silencioso no es solo un patrón de tu código: viene de serie en las herramientas. La librería <code>transformers</code>, al cargar un checkpoint con cabeza MTP (predicción multi-token), descartaba los pesos <code>mtp.*</code> sin ningún aviso — estaban en la lista <code>_keys_to_ignore_on_load_unexpected</code>; después se añadió soporte opt-in (<code>use_mtp</code>) para DeepSeek-V3 y GLM-4 MoE, pero el patrón persiste en otros checkpoints. El modelo carga, genera, y responde correctamente; simplemente perdió una capacidad documentada (la decodificación especulativa y su +39–67% de velocidad, cifra no verificada) sin que ningún error lo delate. Es el fallback silencioso en estado puro: la ausencia de excepciones no informa de nada, porque la degradación fue diseñada para ser silenciosa. La única detección posible es externa — medir la velocidad o la tasa de aceptación y compararla con la esperada. Regla general: para cada capacidad de la que dependes, ten una medición que fallaría si la capacidad desapareciera; si toda tu monitorización es de errores, lo silencioso es invisible por construcción.</div>
+<div class="callout"><strong>Un ejemplo de 2026 con nombre de flag</strong> — El fallback silencioso no es solo un patrón de tu código: viene de serie en las herramientas. La librería <code>transformers</code>, al cargar un checkpoint con cabeza MTP (predicción multi-token), descartaba los pesos <code>mtp.*</code> sin ningún aviso — estaban en la lista <code>_keys_to_ignore_on_load_unexpected</code>; después se añadió soporte opt-in (<code>use_mtp</code>) para DeepSeek-V3 y GLM-4 MoE, pero el patrón persiste en otros checkpoints. El modelo carga, genera, y responde correctamente; simplemente perdió una capacidad documentada (la decodificación especulativa; el informe técnico de DeepSeek-V3 da 1,8× tokens/s con una aceptación del 85–90 % del segundo token) sin que ningún error lo delate. Es el fallback silencioso en estado puro: la ausencia de excepciones no informa de nada, porque la degradación fue diseñada para ser silenciosa. La única detección posible es externa — medir la velocidad o la tasa de aceptación y compararla con la esperada. Regla general: para cada capacidad de la que dependes, ten una medición que fallaría si la capacidad desapareciera; si toda tu monitorización es de errores, lo silencioso es invisible por construcción.</div>
 <script>
 (function(){
   function abrirDestino(){

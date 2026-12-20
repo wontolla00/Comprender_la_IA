@@ -3,7 +3,7 @@
 <thead><tr><th scope="col">Recurso</th><th scope="col">Qué aporta</th><th scope="col">Cuándo usarlo</th><th scope="col">Límite / advertencia</th></tr></thead>
 <tbody>
 <tr>
-<td><strong>Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</strong> (Günther, Mohr, Wang et al., 2024 — arXiv 2409.04701)</td>
+<td><strong>Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</strong> (Günther, Mohr, Williams et al., 2024 — arXiv 2409.04701)</td>
 <td>Contexto de documento completo en cada vector de fragmento, con un solo pase de embedding y sin llamadas a un LLM.</td>
 <td>Cuando el fragmento aislado pierde sentido (pronombres, términos definidos antes) y el prefixing sintético no cabe en presupuesto.</td>
 <td>Exige un embedder de contexto largo. Beneficio marginal en documentos cortos o de secciones independientes.</td>
@@ -22,7 +22,7 @@
 </tr>
 <tr>
 <td><strong>BGE-Reranker-v2-m3</strong> (BAAI, HuggingFace)</td>
-<td>Reranker multilingüe open-weight. Soporta español técnico. Corre en CPU en ~500 ms para 20 docs (cifra no verificada).</td>
+<td>Reranker multilingüe open-weight. Soporta español técnico. La latencia depende del hardware y del número de candidatos: mídela con tu corpus.</td>
 <td>Producción económica donde Cohere no es viable o donde hay requisitos de privacidad.</td>
 <td>Precisión ligeramente inferior a cross-encoders grandes. Calibrar umbrales con tu golden dataset.</td>
 </tr>
