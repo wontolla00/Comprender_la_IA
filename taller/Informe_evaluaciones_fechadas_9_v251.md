@@ -12,3 +12,6 @@ Fecha: 20/12/2026. Solo lectura; propuestas U1–U3 a la espera de aprobación. 
 
 ## No comprobado
 - FACTS Grounding (0475): la clasificación de Kaggle no devuelve tabla a la lectura automática (solo metadatos); 84,2 % (GPT-6.1 Terra), 62,4 % (Opus 5.5), 62,5 % (Sonnet 5.5), 57,0 % (Haiku 5.5) y 48,6 % (Gemini 3 Flash Preview) siguen como «copia consultada el 07/12/2026». Sin cambio.
+
+## Aplicado (20/12/2026, aprobado por el autor)
+U1-U3 en volatil/modelos/0211 y 0215. FACTS (0475) sin cambio.

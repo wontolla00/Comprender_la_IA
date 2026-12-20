@@ -27,3 +27,5 @@ Trabajo de revisión de apéndices y referencias, sin cambios de estructura. Inf
 Aplicadas S1–S8 de `Informe_verificaciones_pendientes_v251.md`: 0369 (HF sin créditos gratuitos), 0419/0422 (GPT-6.3 Astra, fila gpt-6.1-terra, Flash-Lite verificado, DeepSeek-flash = V4.1-Flash-1214), 0414 (licencias contrastadas), 0445 (autores Late Chunking, latencia BGE), 0446 (LadybugDB/RyuGraph), 0447 (langchain-classic), 0460 (MTP con fuente), 0449 (recursos en español). v251 regenerada con estos cambios.
 
 Fuentes del Cap. 20 y OWASP: aplicadas T1-T4 y T6 (0380, 0382, 0396) y la frase del estudio de 10 minutos en 0382. v251 regenerada.
+
+Evaluaciones fechadas de 9.1/9.5: aplicadas U1-U3 (0211 y 0215 volátiles). v251 regenerada.
