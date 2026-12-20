@@ -17,3 +17,9 @@ Estado: propuestas pendientes; nada aplicado. Verificación web a nivel de resum
 
 ## Fuera de alcance
 Tabla de equivalencias (0432) y referencias rápidas (0433 en adelante).
+
+## Aplicado O1–O6 (20/12/2026, tras «aplica O1, O3, O4, O5 y O6 … y añade las cinco secciones de O2»)
+- Índice: «30 secciones» corregido y recuento 38 → 43 en subtítulo y texto; filas 39–43 añadidas: §2.5.3, §10.3, §10.5, §12.6 y §13.13.5.
+- Corrección sobre mi propuesta O2: la marca «★ Propuesta del autor · concepto original» que parecía de §12.5b es la etiqueta del recuadro de §12.6 (Observabilidad en sistemas agentic), que queda partido entre los fragmentos 0289 y 0290; por eso la fila 42 enlaza a §12.6 y no a §12.5b. Para §13.13 el concepto marcado («Red teaming como resistencia a la regresión a la media») está en §13.13.5, y la fila enlaza ahí.
+- Glosario: ASR alineado con §21.1 (protocolo y objetivos «criterio del autor»); Context Window (1M, sin modelos antiguos); GRPO (DeepSeekMath, 2024); FRR, golden dataset, tasa de reformulación («criterio del autor») y re-ranking («orden de magnitud sin fuente»).
+- Pruebas locales: fragmentos equilibrados 0 problemas; remisiones 33/0; cifras OK. Los 43 enlaces se comprobarán en el test_completo de v251. Entra en v251.

@@ -73,7 +73,7 @@
 <span class="gterm-nombre">ASR — Attack Success Rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024) con 100 prompts adversariales estandarizados, ejecutados con temperatura 0, 0.7 y 1.0. Objetivos operativos: &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con el ataque ABJ/ReDPJ (Lin et al., arXiv:2407.16205; GPT-4o-2024-11-20). Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024; 100 comportamientos adversariales estandarizados); protocolo recomendado (criterio del autor): temperatura 0, 0,7 y 1,0. Objetivos orientativos (criterio del autor, no un estándar): &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con el ataque ABJ/ReDPJ (Lin et al., arXiv:2407.16205; GPT-4o-2024-11-20). Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
 </div>
 <!-- B -->
 <div id="g-b" style="scroll-margin-top:80px;"></div>
@@ -130,7 +130,7 @@
 <span class="gterm-en">Ventana de contexto</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Cantidad máxima de tokens que un LLM puede procesar en una sola llamada, incluyendo el prompt, el historial de conversación, los fragmentos RAG y la respuesta generada. Los modelos actuales tienen ventanas de 128K (GPT-4o), 200K (Claude 3.7) o 1M tokens (Gemini 1.5 Pro). La información fuera de la ventana no existe para el modelo. → Ver Cap. 5 (Módulo 2).</div>
+<div class="gterm-def">Cantidad máxima de tokens que un LLM puede procesar en una sola llamada, incluyendo el prompt, el historial de conversación, los fragmentos RAG y la respuesta generada. Los modelos actuales llegan a 1M de tokens (por ejemplo, Claude desde la versión 4.6, salvo Haiku 5.5, y DeepSeek V4); la ventana varía por modelo y se consulta en la documentación del proveedor. La información fuera de la ventana no existe para el modelo. → Ver Cap. 5 (Módulo 2).</div>
 </div>
 <div class="gterm" id="gt-cuantizacion-glos">
 <div class="gterm-header">
@@ -274,7 +274,7 @@
 <span class="gterm-nombre">FRR — False Refusal Rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>FRR = (rechazos legítimos / consultas benignas totales) × 100</code>. Mide cuántas veces el modelo rechaza una pregunta válida por exceso de cautela. Cómo medirlo: golden dataset benigno de 200 preguntas del dominio propio, ejecutado mensualmente. Objetivos: 5-15% según dominio (en banca, 12% es aceptable si evita fuga de datos; en educación, buscar &lt;5%). La tensión fundamental: no existe 0% ASR con 0% FRR. Cada mejora de seguridad mueve el punto en la curva. El trabajo del arquitecto es elegir dónde. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>FRR = (rechazos legítimos / consultas benignas totales) × 100</code>. Mide cuántas veces el modelo rechaza una pregunta válida por exceso de cautela. Cómo medirlo: golden dataset benigno de 200 preguntas del dominio propio, ejecutado mensualmente. Objetivos orientativos (criterio del autor): 5-15% según dominio (en banca, 12% es aceptable si evita fuga de datos; en educación, buscar &lt;5%). La tensión fundamental: no existe 0% ASR con 0% FRR. Cada mejora de seguridad mueve el punto en la curva. El trabajo del arquitecto es elegir dónde. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
 </div>
 <!-- G -->
 <div id="g-g" style="scroll-margin-top:80px;"></div>
@@ -284,7 +284,7 @@
 <span class="gterm-en">Dataset de referencia / Verdad terreno</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Colección de pares (pregunta, respuesta de referencia) construida y validada manualmente por expertos del dominio. Es la base de toda evaluación rigurosa de sistemas RAG. Un buen golden dataset incluye casos nominales (70%), casos límite (20%) y casos adversariales (10%), está estratificado por tipo de pregunta, y se actualiza regularmente con casos reales de producción. → Ver Cap. 3 (Módulo 1) y Cap. 13 (Módulo 3).</div>
+<div class="gterm-def">Colección de pares (pregunta, respuesta de referencia) construida y validada manualmente por expertos del dominio. Es la base de toda evaluación rigurosa de sistemas RAG. Un buen golden dataset incluye, como reparto orientativo (criterio del autor), casos nominales (70%), casos límite (20%) y casos adversariales (10%), está estratificado por tipo de pregunta, y se actualiza regularmente con casos reales de producción. → Ver Cap. 3 (Módulo 1) y Cap. 13 (Módulo 3).</div>
 </div>
 <div class="gterm" id="gt-gqa-glos">
 <div class="gterm-header">
@@ -314,7 +314,7 @@
 <span class="gterm-en">Group Relative Policy Optimization</span>
 <span class="gterm-cat cat-entrenamiento">Entrenamiento</span>
 </div>
-<div class="gterm-def"><em>Group Relative Policy Optimization.</em> Algoritmo de Reinforcement Learning introducido por DeepSeek (2025) para el entrenamiento de modelos de razonamiento. A diferencia del RLHF clásico (que compara outputs del modelo contra un modelo de recompensa separado), GRPO optimiza la política del modelo relativo al grupo de respuestas que él mismo genera: calcula la recompensa de cada respuesta en relación a las demás del grupo, produciendo gradientes de política más estables sin necesitar un modelo de recompensa separado. Es el algoritmo central detrás del entrenamiento de DeepSeek-R1. <em>Nota:</em> A veces referenciado incorrectamente como "Generalized Reward Optimization" — la denominación correcta es Group Relative Policy Optimization. → Ver Cap. 9 (sección 9.6).</div>
+<div class="gterm-def"><em>Group Relative Policy Optimization.</em> Algoritmo de Reinforcement Learning introducido por DeepSeek en DeepSeekMath (2024) y popularizado con DeepSeek-R1 (2025) para el entrenamiento de modelos de razonamiento. A diferencia del RLHF clásico (que compara outputs del modelo contra un modelo de recompensa separado), GRPO optimiza la política del modelo relativo al grupo de respuestas que él mismo genera: calcula la recompensa de cada respuesta en relación a las demás del grupo, produciendo gradientes de política más estables sin necesitar un modelo de recompensa separado. Es el algoritmo central detrás del entrenamiento de DeepSeek-R1. <em>Nota:</em> A veces referenciado incorrectamente como "Generalized Reward Optimization" — la denominación correcta es Group Relative Policy Optimization. → Ver Cap. 9 (sección 9.6).</div>
 </div>
 <!-- H -->
 <div id="g-h" style="scroll-margin-top:80px;"></div>
@@ -658,7 +658,7 @@
 <span class="gterm-nombre">Re-ranking</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval en 8–20% a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
+<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval (orden de magnitud sin fuente: 8–20%) a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -774,7 +774,7 @@
 <span class="gterm-en">Reformulation rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Proporción de turnos de conversación donde el usuario reformuló la misma pregunta dentro de la misma sesión, medida por similitud semántica entre prompts consecutivos. Proxy de 'la respuesta no fue útil' cuando no hay feedback explícito del usuario. Una tasa &gt;20% señala que el sistema falla sistemáticamente con un tipo de consulta. Complementa la evaluación offline con golden dataset con una señal de calidad en producción que no requiere anotación. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
+<div class="gterm-def">Proporción de turnos de conversación donde el usuario reformuló la misma pregunta dentro de la misma sesión, medida por similitud semántica entre prompts consecutivos. Proxy de 'la respuesta no fue útil' cuando no hay feedback explícito del usuario. Una tasa &gt;20% (umbral orientativo, criterio del autor) señala que el sistema falla sistemáticamente con un tipo de consulta. Complementa la evaluación offline con golden dataset con una señal de calidad en producción que no requiere anotación. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
