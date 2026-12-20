@@ -1,0 +1,22 @@
+# Informe de revisión · Guía de costes y latencia (A.1, A.2, A.2b, A.3; fragmentos 0418–0424) — 20/12/2026
+
+Verificación web a nivel de resumen. Precios releídos el 20/12/2026 en las páginas oficiales de Anthropic, DeepSeek, OpenAI y Google, más cobertura de prensa y trackers para los cambios posteriores al 23/10/2026. Estado: propuestas pendientes; nada aplicado.
+
+## Sin cambios (verificado)
+- A.1: «desde Claude 4.7, ~30 % más tokens» coincide con la documentación de conteo de tokens de Anthropic («approximately 30 percent more tokens»; el mismo tokenizador en Fable/Mythos 5 a 5.2). Aritmética del ejemplo comprobada (150 USD/mes; 0,045 USD/mes de embedding; 225 USD con Sonnet 4.6 a 3/15).
+- A.2, Anthropic: Opus 5.5 4/20, Sonnet 5.5 2/10, Haiku 5.5 0,10/0,50 (0,50/2,50 por encima de 100k), Opus 4.1 15/75, Sonnet 4.6 3/15, caché de lectura 0,05× (Opus 5.5 y Sonnet 5.5) y 0,025× (Fable), batch −50 %, residencia en EE. UU. ×1,1.
+- A.2, DeepSeek V4-Pro 1,32/3,96 (tarifa punta), mitad en valle.
+- A.2b (estimaciones del autor, «Concepto del autor», cita de Escudero 2026 sin contrastar) y A.3 (órdenes de magnitud del autor, ya marcados): sin cambios; la analogía con la ley de Amdahl (1967) es correcta.
+
+## Errores y propuestas
+- M1 (0422 y calculadora): la fila «Claude Fable 5.1 / Mythos 5.1, 10/50» está desfasada: la página de precios de Anthropic lista Fable 5.2 y Mythos 5.2 a 8/40 (lectura de caché 0,20). Proponer «Claude Fable 5.2 / Mythos 5.2 · 8 · 40 · Lectura de caché a 0,025× del input».
+- M2 (0422, Google): gemini-4-argon pasó de 2/10 a 4/20 el 1/12/2026 (la fila dice «Anunciado: 4/20 desde el 1/12/2026»: ya está vigente); caché de entrada 0,10 → 0,20. Fuentes: trackers y prensa; la página oficial de la API no mostró esta fila al releerla (resumen truncado), así que marcar «según fuentes secundarias que citan la documentación de Google». gemini-3.8-flash: 0,75/3,75 con precio introductorio hasta el 31/12/2026 (página de Vertex AI) y 1,50/7,50 desde el 1/1/2027 (prensa): la fila ya lo dice. gemini-3.5-flash-lite 0,30/2,50: no localizada hoy; marcar «no verificada».
+- M3 (0422, OpenAI): la página de precios no lista gpt-6-astra ni gpt-6.1-sol. OpenAI lanzó GPT-6.2 Astra y GPT-6.2 Sol el 17/11/2026 (gpt-6.2-astra 8/40, caché 0,40; gpt-6.2-sol 2/10, caché 0,10; Sol mantiene el precio de 6.1; Astra baja un 20 %). El resumen de la página oficial habla de «gpt-6.3-astra» con los mismos 8/40: la etiqueta de versión es dudosa, el precio no. Proponer filas «gpt-6.2-astra 10→8 / 50→40, caché 0,40» y «gpt-6.2-sol 2/10, caché 0,10»; mantener gpt-6-luna 0,10/0,50 (caché 0,01), comprobado. Batch −50 % confirmado en Luna, Sol y Astra; fast de Sol 6/30; el ultrafast tiene precio promocional hasta el 28/02/2027 y 6× el estándar después.
+- M4 (0422, DeepSeek): el nombre vigente de V4-Flash es deepseek-flash (deepseek-v4-flash es un alias retirado que se factura al mismo precio); precios 0,30/1,20 (punta) comprobados. Las horas punta son 01:00–04:00 y 06:00–10:00 UTC de lunes a viernes, salvo festivos chinos; el resto, valle (mitad). Proponer añadirlo a la nota.
+- M5 (0422, errata): el punto (3) de «Lo que esta tabla no captura» dice «0,1× en gpt-6.1-sol», pero la caché de Sol (0,10 sobre 2,00 de input) es 0,05×; es 0,1× en gpt-6-luna (0,01 sobre 0,10). Proponer «0,05× en Sonnet 5.5 y en GPT-6.2 Sol, 0,1× en gpt-6-luna». Y el batch de OpenAI deja de ser «según lo que se dedujo de la página»: confirmado.
+- M6 (calculadora 0419 + js49): «Equilibrio (Sonnet 5.5, GPT-6.1 Sol, Gemini 4 Argon) $2/$10» incluye a Argon, que ya cuesta 4/20; «Máxima capacidad (Fable 5.1, GPT-6 Astra) $10/$50» pasa a 8/40. Proponer etiquetas «Equilibrio (Sonnet 5.5, GPT-6.2 Sol)» y «Máxima capacidad (Fable 5.2, GPT-6.2 Astra) $8/$40», valores razon=8/40 en js49 y una nota «Opus 5.5 y Gemini 4 Argon cuestan 4/20 (A.2)».
+- M7 (A.1): «precio de lista, consultado el 23/10/2026» → «releído el 20/12/2026» para Anthropic.
+- M8 (A.3, remisión): «GGUF… Ver capítulo 15 para detalles» remite al capítulo equivocado: la cuantización y GGUF están en §5.7c (el Cap. 15 trata versionado, caché y costes). Proponer «Ver §5.7c» con enlace.
+
+## Nota fuera de alcance
+Cap. 9.5 y Cap. 9.1 (0211, 0227, 0215) nombran GPT-6 Astra y GPT-6.1 Sol como modelos evaluados en el artículo del LDT (septiembre-octubre de 2026): son referencias fechadas, no precios; no se propone cambio. Barrido opcional si se quiere citar GPT-6.2.
