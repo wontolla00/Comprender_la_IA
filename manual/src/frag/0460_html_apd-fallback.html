@@ -36,12 +36,12 @@ faithfulness = vec_coherence - 0.15
 <tr>
 <td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>faithfulness_drift</code></td>
 <td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;">|métrica_modelo − heurística_usada|</td>
-<td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;">Si &gt; 0.10 durante &gt;5% del tráfico → alerta + congelar despliegue</td>
+<td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;">Si &gt; 0.10 durante &gt;5% del tráfico → alerta + congelar despliegue (umbral orientativo, criterio del autor)</td>
 </tr>
 <tr style="background:rgba(0,0,0,.02);">
 <td style="padding:.5rem 1rem;font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>fallback_rate</code></td>
 <td style="padding:.5rem 1rem;font-size:.82rem;">interacciones con method="heuristic_*" / total</td>
-<td style="padding:.5rem 1rem;font-size:.82rem;">Si &gt; 0.03 (3%) → investigar disponibilidad del servicio de evaluación</td>
+<td style="padding:.5rem 1rem;font-size:.82rem;">Si &gt; 0.03 (3%) → investigar disponibilidad del servicio de evaluación (umbral orientativo, criterio del autor)</td>
 </tr>
 </table>
 </div>
@@ -50,7 +50,7 @@ faithfulness = vec_coherence - 0.15
 <span style="font-size:.87rem;">Las tres notas de este apéndice son instancias del mismo principio que el manual establece en Cap. 3 y formaliza en §12.6: <em>si no puedes distinguir lo medido de lo estimado, no tienes observabilidad — tienes la ilusión de observabilidad</em>. El <code>evidence_type: measured | estimated</code> del DecisionRecord no es un campo opcional. Es el campo que hace que el resto tenga sentido.</span>
 </div>
 <div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:1.1rem 1.4rem;margin:1.5rem 0;">
-<div style="font-weight:700;font-size:.88rem;margin-bottom:.7rem;color:var(--text);">📋 Checklist de implementación — antes de diciembre 2026</div>
+<div style="font-weight:700;font-size:.88rem;margin-bottom:.7rem;color:var(--text);">📋 Checklist de implementación</div>
 <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.85rem;">
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong><a href="#apd-reasoning">D.1</a></strong> — Todos los logs de modelos de razonamiento incluyen <code>tokens_thinking</code>, <code>reasoning_ratio</code> y <code>price_version</code></span></label>
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong><a href="#apd-reasoning">D.1</a></strong> — Alerta configurada para <code>reasoning_ratio &gt; baseline_modelo × 2.5</code></span></label>
@@ -66,4 +66,4 @@ faithfulness = vec_coherence - 0.15
   </div>
 </div>
 
-<div class="callout"><strong>Un ejemplo de 2026 con nombre de flag</strong> — El fallback silencioso no es solo un patrón de tu código: viene de serie en las herramientas. La librería <code>transformers</code>, al cargar un checkpoint con cabeza MTP (predicción multi-token), descarta los pesos <code>mtp.*</code> sin ningún aviso — están en la lista <code>_keys_to_ignore_on_load_unexpected</code>. El modelo carga, genera, y responde correctamente; simplemente perdió una capacidad documentada (la decodificación especulativa y su +39–67% de velocidad) sin que ningún error lo delate. Es el fallback silencioso en estado puro: la ausencia de excepciones no informa de nada, porque la degradación fue diseñada para ser silenciosa. La única detección posible es externa — medir la velocidad o la tasa de aceptación y compararla con la esperada. Regla general: para cada capacidad de la que dependes, ten una medición que fallaría si la capacidad desapareciera; si toda tu monitorización es de errores, lo silencioso es invisible por construcción.</div>
+<div class="callout"><strong>Un ejemplo de 2026 con nombre de flag</strong> — El fallback silencioso no es solo un patrón de tu código: viene de serie en las herramientas. La librería <code>transformers</code>, al cargar un checkpoint con cabeza MTP (predicción multi-token), descartaba los pesos <code>mtp.*</code> sin ningún aviso — estaban en la lista <code>_keys_to_ignore_on_load_unexpected</code>; después se añadió soporte opt-in (<code>use_mtp</code>) para DeepSeek-V3 y GLM-4 MoE, pero el patrón persiste en otros checkpoints. El modelo carga, genera, y responde correctamente; simplemente perdió una capacidad documentada (la decodificación especulativa y su +39–67% de velocidad, cifra no verificada) sin que ningún error lo delate. Es el fallback silencioso en estado puro: la ausencia de excepciones no informa de nada, porque la degradación fue diseñada para ser silenciosa. La única detección posible es externa — medir la velocidad o la tasa de aceptación y compararla con la esperada. Regla general: para cada capacidad de la que dependes, ten una medición que fallaría si la capacidad desapareciera; si toda tu monitorización es de errores, lo silencioso es invisible por construcción.</div>

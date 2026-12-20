@@ -9,3 +9,10 @@ Fecha: 20/12/2026. Solo lectura; propuestas R1–R6 a la espera de aprobación. 
 - «Práctica de facturación activa desde mayo 2026»; «tokens_thinking puede ser 5–30× tokens_out»; «un SLM con 32 pasos puede costar más que un 70B»; umbrales 0,10 / 5 % / 3 % / 2,5× / 0,7 / 0,05 (criterio del autor); «auditorías Q3 2026 (ia_cost_auditor)» (evidencia propia, no contrastable aquí).
 ## Fechas caducadas
 - «antes de diciembre 2026» (0457 subtítulo y checklist D.3) y el aviso de 0457 que describe el proceso de división del apéndice («no se han revisado»): nota de proceso en texto del lector.
+
+## Aplicado R1–R6 (20/12/2026, tras «si»)
+- D.1 (volatil/precios-costes 0458): razonamiento facturado como salida (fórmula sin price_thinking), sin fecha ni modelos obsoletos; 5–30×, caso del SLM y umbral 0,7 marcados como orientativos o sin fuente.
+- D.2 (volatil/herramientas 0459): Estonia como acuerdo de la junta Eesti.ai (17/06/2026) sin fecha de entrada en vigor; la caducidad pasa a ser parte del diseño que propone el apéndice; formato de agent_id «ilustrativo».
+- D.3 (0460): ejemplo MTP en pasado con soporte opt-in posterior; +39–67 % «no verificada»; umbrales 0,10/5 % y 3 % «orientativos, criterio del autor»; checklist sin «antes de diciembre 2026».
+- 0457: título «(revisado en diciembre de 2026)», subtítulo sin «antes de diciembre», nota de proceso retirada del texto del lector.
+- Pruebas locales: fragmentos 0 problemas; remisiones 33/0; cifras, accesibilidad y cajas de caducidad OK. Entra en v251.

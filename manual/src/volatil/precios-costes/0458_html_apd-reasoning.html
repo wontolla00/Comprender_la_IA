@@ -1,19 +1,19 @@
 <!-- ─── D.1 REASONING TOKENS ─── -->
 <h2 id="apd-reasoning" data-vida="volatil">D.1 Facturación de razonamiento: el coste que no aparece en tu presupuesto <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-left:4px solid #7c3aed;border-radius:0 8px 8px 0;padding:.8rem 1.2rem;margin-bottom:1rem;font-size:.82rem;color:var(--muted);">
-<strong>Estado epistémico:</strong> Práctica de facturación activa desde mayo 2026 en o3, DeepSeek-R1 y equivalentes. Estable para planificación presupuestaria. Puede cambiar en estructura de precios. → Conecta con Cap. 9 (PRMs, self-consistency).
+<strong>Estado epistémico:</strong> Los proveedores principales (OpenAI, Anthropic, Google) facturan los tokens de razonamiento como tokens de salida, a la tarifa de salida del modelo. Estable para planificación presupuestaria. Puede cambiar en estructura de precios. → Conecta con Cap. 9 (PRMs, self-consistency).
   </div>
 <p>En 2026, los modelos de razonamiento no cobran solo por tokens de entrada y salida. Cobran el <em>pensamiento</em>: los tokens internos generados durante el proceso de razonamiento antes de producir la respuesta. Este coste no aparece en la mayoría de dashboards legacy porque el campo no existía hace 12 meses.</p>
 <p>La estructura real de coste es:</p>
 <div style="background:#1e1b4b;color:#e2e8f0;border-radius:8px;padding:1rem 1.3rem;font-family:var(--ff-mono,monospace);font-size:.82rem;margin:1rem 0;">
     coste_real = tokens_in × price_in<br/>
-               + tokens_thinking × price_thinking<br/>
-               + tokens_out × price_out<br/><br/>
-<span style="color:#a5b4fc;">// donde tokens_thinking puede ser 5–30× tokens_out</span>
+               + (tokens_thinking + tokens_out) × price_out<br/>
+               // tokens_out = tokens visibles de la respuesta<br/><br/>
+<span style="color:#a5b4fc;">// el razonamiento no tiene precio propio; tokens_thinking puede ser varias veces tokens_out (orden de magnitud orientativo, sin fuente)</span>
 </div>
 <div class="callout" style="border-left:4px solid #dc2626;background:rgba(239,68,68,.06);">
 <strong>⚠️ Advertencia contraintuitiva</strong><br/>
-    Un SLM con 32 pasos de reflexión puede costar más que un modelo 70B sin razonamiento. Mide el <code>reasoning_ratio</code> antes de asumir que "el modelo pequeño es más barato".
+    Un SLM con 32 pasos de reflexión puede costar más que un modelo 70B sin razonamiento (caso ilustrativo, sin medición). Mide el <code>reasoning_ratio</code> antes de asumir que "el modelo pequeño es más barato".
   </div>
 <p><strong>Parche de log — añadir estos campos en cada interacción con modelos de razonamiento:</strong></p>
 <div style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:1rem 1.3rem;font-family:var(--ff-mono,monospace);font-size:.8rem;margin:1rem 0;overflow-x:auto;">
@@ -47,7 +47,7 @@
 <tr style="background:rgba(0,0,0,.02);">
 <td style="padding:.5rem 1rem;font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>thinking_cost_pct</code></td>
 <td style="padding:.5rem 1rem;font-size:.82rem;">cost_thinking / cost_total</td>
-<td style="padding:.5rem 1rem;font-size:.82rem;">&gt; 0.7</td>
+<td style="padding:.5rem 1rem;font-size:.82rem;">&gt; 0.7 (orientativo, criterio del autor)</td>
 <td style="padding:.5rem 1rem;font-size:.82rem;">El 70%+ del coste es razonamiento — revisar si la tarea lo justifica.</td>
 </tr>
 </table>
