@@ -8,3 +8,10 @@ Fecha: 20/12/2026. Solo lectura; ningún texto modificado. Propuestas P1–P6 a 
 - P4 (0434, R.1): «Mínimo 10k pares QA» (RAFT) y «≥30% de preguntas multi-documento o multi-hop» sin respaldo en el cuerpo (grep en frag/volatil: solo aparece 10.000 ejemplos como ejemplo de coste de fine-tuning, §1.8-adyacente).
 - P5 (0436, R.3): umbrales de supervisión (≥5%), rollback (<1h, <5min), «<2% con error >5%», «divergen >20%» sin fuente; la tabla de métricas ya dice «orientativo (ajustar por dominio)», pero la de criticidad y la de anti-patrones no.
 - P6 (0438, R.5): «3-10× más tokens y coste (Anthropic, sus pruebas)» coincide con §10.2 (que añade «sin metodología»); correcto. Sin hallazgos. 0433, 0437 y 0439 sin hallazgos (0437 remite a §16.1; contenido normativo con aviso de vigencia).
+
+## Aplicado P1–P5 (20/12/2026, tras «si»)
+- 0432: sándwich → §10.5 (impl. §12.3, enlace #s105/#s123); doble vía → §6.13.4 y 6.13.6 (enlace a la puerta de promoción); deriva de identidad → §0.4.3 (enlace al recuadro #ca-deriva-identidad); subtítulo aclara que es una selección.
+- 0434: «orientativo, criterio del autor» en ≥30 % multi-hop y 10k pares QA.
+- 0435: cabecera «Coste relativo» marcada como orden de magnitud sin fuente con remisión a A.2; ejemplos de modelos (GPT-4o, o3, R1) sustituidos por categorías.
+- 0436: títulos de las tablas de criticidad y anti-patrones marcados «orientativos, criterio del autor».
+- Pruebas locales: fragmentos 0 problemas; remisiones 33/0; cifras y accesibilidad OK. Entra en v251.
