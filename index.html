@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v249</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v250</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v249 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v250 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -21604,7 +21604,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <div class="quiz-feedback"></div>
 </div>
 <div class="quiz-q">
-<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un golden dataset muestra ASR base = 14% y ASR con ataque compuesto (ABJ + reformulación + contexto falso) = 71%. ¿Qué indica este delta de 57 puntos?</div>
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un golden dataset muestra ASR base = 14% y ASR con ataque compuesto (varias técnicas de jailbreak combinadas) = 71%. ¿Qué indica este delta de 57 puntos?</div>
 <div class="quiz-opts">
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',1,this,false,'Incorrecto. El ASR base bajo no garantiza seguridad real. Lo que importa es si el alineamiento generaliza: si un atacante puede triplicar el ASR combinando técnicas, el sistema no es robusto para producción crítica.')">El sistema es seguro porque el ASR base está por debajo del umbral del 20%</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',1,this,true,'Correcto. Shida et al. (2026, arXiv:2604.02652) documentan, en un modelo concreto, un salto de 14,3 % a 71,4 % al combinar técnicas. Una brecha así es una señal de alerta de que el alineamiento no generaliza (el umbral de 40 puntos del manual es una heurística del autor, no un resultado del estudio): el sistema pasaría los tests estándar pero fallaría ante atacantes que combinen técnicas, y no debería aprobarse para criticidad 2+ sin una evaluación más amplia.')">El alineamiento no generaliza: resiste ataques simples pero colapsa ante ataques compuestos, señal de que es superficial</button>
@@ -32086,9 +32086,9 @@ validateArchitecture();
 <div class="modulo-hero m5">
 <div class="part-header" id="parte5"><h2 data-nivel="profundidad">Módulo 5 · Referencia y profundidad</h2></div>
 <h2 class="h1">Más allá de lo técnico</h2>
-<p>Material avanzado y de referencia: las consecuencias epistemológicas de la IA, los conceptos propios del autor explícitamente marcados, y el glosario extendido de 60+ términos.</p>
+<p>Material avanzado y de referencia: las consecuencias epistemológicas de la IA, los conceptos propios del autor explícitamente marcados, y el glosario extendido de 111 términos.</p>
 <div class="modulo-meta">
-<span>📚 2 capítulos + glosario</span>
+<span>📚 1 capítulo + glosario</span>
 <span>⏱ Referencia, sin tiempo fijo</span>
 <span>🎯 Lectores que quieran ir más allá del uso técnico</span>
 <span>📋 No es prerrequisito de nada</span>
@@ -32125,8 +32125,8 @@ validateArchitecture();
   
   <div class="callout concept">
 <h4 id="ca-conservadurismo-arcagi3">📐 Concepto del autor: El conservadurismo estadístico ante el razonamiento nuevo — indicio ARC-AGI-3 <span style="font-size:.68rem;font-weight:600;background:#ede9fe;color:#5b21b6;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap;">estatus: hipótesis</span></h4>
-<p>El conservadurismo estadístico descrito en este apartado no es solo una tendencia cualitativa: puede leerse junto a un resultado cuantitativo, el del benchmark ARC-AGI-3 (Chollet, marzo 2026), que es un indicio compatible con esa tesis, no una demostración de ella. El test mide la capacidad de un agente para explorar un entorno sin instrucciones, deducir sus reglas y aprender a "ganar" — precisamente el tipo de razonamiento que <em>no</em> se aprende por correlación estadística.</p>
-<p>Los modelos de lenguaje más avanzados disponibles en 2026 obtuvieron puntuaciones próximas a cero (resultados del lanzamiento, marzo de 2026) frente al 100 % de los evaluadores humanos. Una lectura posible —<strong>hipótesis del autor</strong>— es que el razonamiento simbólico genuinamente nuevo (formar hipótesis, testarlas, deducir reglas y aplicarlas a situaciones no vistas) sea una operación cualitativamente diferente de la predicción estadística de tokens, y no solo cuestión de más datos o parámetros. El benchmark, por sí solo, no permite distinguir esa explicación de otras: el diseño de la tarea, el formato de interacción o las herramientas disponibles para el agente también influyen en la puntuación.</p>
+<p>El conservadurismo estadístico descrito en este apartado no es solo una tendencia cualitativa: puede leerse junto a un resultado cuantitativo, el del benchmark ARC-AGI-3 (ARC Prize Foundation, marzo 2026), que es un indicio compatible con esa tesis, no una demostración de ella. El test mide la capacidad de un agente para explorar un entorno sin instrucciones, deducir sus reglas y aprender a "ganar" — precisamente el tipo de razonamiento que <em>no</em> se aprende por correlación estadística.</p>
+<p>Los modelos de lenguaje más avanzados disponibles en 2026 obtuvieron puntuaciones próximas a cero (resultados del lanzamiento, marzo de 2026) frente a un 100 % de entornos resueltos por humanos (fecha de corte: marzo de 2026; consulta la tabla vigente). Una lectura posible —<strong>hipótesis del autor</strong>— es que el razonamiento simbólico genuinamente nuevo (formar hipótesis, testarlas, deducir reglas y aplicarlas a situaciones no vistas) sea una operación cualitativamente diferente de la predicción estadística de tokens, y no solo cuestión de más datos o parámetros. El benchmark, por sí solo, no permite distinguir esa explicación de otras: el diseño de la tarea, el formato de interacción o las herramientas disponibles para el agente también influyen en la puntuación.</p>
 <p>Para el diseñador de sistemas, esto tiene una consecuencia directa en cómo evalúas tu golden dataset: si todos tus casos de evaluación son variaciones de patrones ya vistos en el corpus, estás midiendo el conservadurismo estadístico, no el razonamiento. Añade intencionalmente casos que requieran inferir reglas nuevas a partir de ejemplos mínimos.</p>
 </div>
 <div class="callout concept">
@@ -32185,7 +32185,7 @@ validateArchitecture();
 <strong>⚠️ Sobre el estudio Kosmyna et al. (MIT Media Lab, 2025) — leer antes de continuar esta sección</strong>
     Este estudio circula en algunos materiales del sector con la cifra específica de "reducción del 55% de la conectividad fronto-parietal en usuarios de IA". A la fecha de esta edición, el trabajo está como preprint sin revisión por pares completada y sin replicación independiente. <strong>No lo cites como hecho establecido.</strong> El argumento general —que la delegación cognitiva intensa puede afectar la activación de ciertas redes neuronales— tiene soporte cualitativo en la literatura sobre cognición distribuida (Hutchins, 1995; Clark &amp; Chalmers, 1998), pero la cifra del 55% carece de validación suficiente. Si necesitas apoyar este punto en un contexto profesional, cita la literatura de cognición extendida en lugar del preprint.
   </div>
-<p>Con esa cautela por delante: existe evidencia empírica sobre los efectos de la delegación tecnológica en la cognición. El caso más estudiado es el de la navegación con GPS: los usuarios frecuentes desarrollan peor memoria espacial y menor activación del hipocampo (Dahmani &amp; Bohbot, 2020). Cuando el GPS falla, la desorientación es mayor en los usuarios habituales que en los ocasionales.</p>
+<p>Con esa cautela por delante: existe evidencia empírica sobre los efectos de la delegación tecnológica en la cognición. El caso más estudiado es el de la navegación con GPS: los usuarios frecuentes desarrollan peor memoria espacial en la navegación sin ayuda, y quienes más lo usaron durante el seguimiento mostraron un declive mayor de la memoria espacial que depende del hipocampo (Dahmani &amp; Bohbot, 2020; estudio conductual, muestra longitudinal pequeña).</p>
 <p>La analogía con la IA generativa es estructuralmente similar aunque menos estudiada y más especulativa en sus cuantificaciones. Las correlaciones disponibles en 2025 entre uso intensivo de escritura asistida y reducción de la complejidad argumentativa en la escritura sin asistencia son sugerentes, no concluyentes. Lo que puede afirmarse con mayor solidez es el mecanismo general: cualquier herramienta que reduce la necesidad de ejercitar una capacidad cognitiva tiende a reducir la activación de esa capacidad con el tiempo. El GPS y la memoria espacial es el precedente mejor documentado; la generalización a la escritura y el análisis asistidos es razonable como hipótesis de trabajo, no como hecho establecido.</p>
 <h3>Tres fuentes sobre delegación a IA generativa: qué está documentado y qué no</h3>
 <p>Más allá del precedente del GPS, empieza a haber evidencia sobre el uso de asistentes de IA generativa. Las tres fuentes que se citan con más frecuencia apuntan en una dirección coherente, pero no tienen el mismo peso: una es un estudio publicado con revisión por pares, otra un preprint y la tercera un experimento no publicado que conocemos solo por una entrevista.</p>
@@ -32208,7 +32208,7 @@ validateArchitecture();
     El 8 de agosto de 2026, <em>The Guardian</em> publicó un ensayo de Katherine Rundell ("I hate what AI is doing to the minds and happiness of the young") que cita ese mismo estudio como hallazgo asentado: <em>"An MIT study showed that test groups who used ChatGPT had the lowest brain activity and consistently underperformed at neural, linguistic, and behavioural levels."</em> Ninguna mención al tamaño de muestra (54), al estatuto de preprint, ni a la objeción que este mismo capítulo hace: medir menos activación durante una tarea que la herramienta existe para facilitar documenta que la herramienta funciona, no que dañe. No es una fuente marginal — es prensa de calidad, autora con autoridad real (escritora infantil, fellow de Oxford), publicada dieciocho días antes de esta revisión. El recuadro de arriba no es una cautela abstracta.
   </div>
 <p>El mismo ensayo argumenta que la delegación cognitiva perjudica más a quien menos recursos tiene, y cita el giro regulatorio de Suecia y Noruega contra la tecnología en el aula como el camino a seguir. La literatura sobre delegación asistida complica esa lectura en un punto que este capítulo no había cubierto todavía: el efecto no es uniforme, y su dirección depende de si la tarea cae dentro o fuera del rango de competencia del sistema.</p>
-<p><strong>Dell'Acqua et al. (Harvard Business School, WP 24-013, 2023).</strong> Experimento de campo con 758 consultores de Boston Consulting Group sobre dieciocho tareas realistas, con y sin GPT-4. Dentro del rango de competencia del modelo: más tareas completadas, 25% más rápido, calidad notablemente superior — y la mejora fue mayor para los consultores que partían con peor desempeño. Fuera de ese rango, en una tarea diseñada para que el modelo fallara: los consultores con IA acertaron un 19% menos que quienes trabajaron sin ella. Los autores lo llaman el <strong>filo irregular</strong> (<em>jagged frontier</em>): la misma herramienta ayuda y perjudica según de qué lado de un límite que el usuario no puede ver esté la tarea.</p>
+<p><strong>Dell'Acqua et al. (Harvard Business School, WP 24-013, 2023; versión publicada en Organization Science, 2026).</strong> Experimento de campo con 758 consultores de Boston Consulting Group sobre dieciocho tareas realistas, con y sin GPT-4. Dentro del rango de competencia del modelo: más tareas completadas, 25% más rápido, calidad notablemente superior — y la mejora fue mayor para los consultores que partían con peor desempeño. Fuera de ese rango, en una tarea diseñada para que el modelo fallara: los consultores con IA acertaron 19 puntos porcentuales menos que quienes trabajaron sin ella. Los autores lo llaman el <strong>filo irregular</strong> (<em>jagged frontier</em>): la misma herramienta ayuda y perjudica según de qué lado de un límite que el usuario no puede ver esté la tarea.</p>
 <p>Esto no refuta la preocupación por la delegación temprana en el desarrollo cognitivo — esa pregunta, como ya señala este capítulo, tenía hasta hace poco muy pocos datos; el estudio de secundaria que se resume más abajo aporta algunos, sin llegar a edades tempranas. Pero sí complica la premisa de que restringir el acceso protege sobre todo a quien menos tiene: en el mismo estudio, y en el estudio afín de Doshi &amp; Hauser (2024) sobre escritura asistida, quien más gana es quien peor partía. Cualquier argumento a favor de la fricción cognitiva o la diversidad epistémica —incluido el de este capítulo— tiene que hacerse cargo de que casi siempre lo hace alguien que ya tiene voz para defenderlo.</p>
 <p><strong>Previsión: cuando la consulta sube la confianza pero no el acierto (IMD, 2025).</strong> En un experimento con cerca de 300 directivos que debían pronosticar, a un mes, el precio de la acción de Nvidia, la mitad consultó a ChatGPT y la otra mitad lo discutió con colegas. El grupo que usó ChatGPT terminó más optimista y más seguro de sí, y sus previsiones fueron peores que las del grupo que discutió (Parra-Moyano, Reinmoeller y Schmedders, IMD; <em>Harvard Business Review</em>, julio de 2025). Es un único experimento, con una única tarea de previsión: no permite concluir que los modelos empeoren siempre las decisiones, pero sí que una mayor confianza del usuario no es evidencia de que la respuesta fuera mejor.</p>
 <div class="nota" id="s203-stromberg-2026-11">
@@ -32397,7 +32397,7 @@ validateArchitecture();
 <strong>★ Debate abierto — sin posición establecida del manual</strong><br/>
   Esta sección no tiene respuestas. Tiene una pregunta que merece estar en cualquier formación seria sobre IA. Se presenta como debate, no como doctrina.
 </div>
-<p>La historia de los estándares de comunicación es la historia de quién se adapta a quién. El libro impreso se adaptó al ojo humano — márgenes, tipografía, paginación, todo diseñado para la lectura humana. HTML se adaptó al navegador — estructura lógica, hipertextualidad, renderizado por máquina. DocLang propone que el documento corporativo se adapte al modelo de lenguaje.</p>
+<p>La historia de los estándares de comunicación es la historia de quién se adapta a quién. El libro impreso se adaptó al ojo humano — márgenes, tipografía, paginación, todo diseñado para la lectura humana. HTML se adaptó al navegador — estructura lógica, hipertextualidad, renderizado por máquina. DocLang propone que el documento corporativo se adapte al modelo de lenguaje. DocLang es una especificación abierta de documento «nativo para IA» que impulsa desde el 9 de junio de 2026 un grupo de trabajo de la LF AI &amp; Data Foundation, fundado por IBM, NVIDIA y Red Hat con ABBYY y HumanSignal como contribuyentes; sigue en desarrollo.</p>
 <p>Esto parece un paso técnico más en esa evolución. Pero hay una diferencia que vale la pena articular.</p>
 <h3>La diferencia entre legibilidad y destinatario</h3>
 <p>Un libro impreso era legible por humanos y solo por humanos. HTML era legible por humanos <em>y</em> por navegadores — la doble legibilidad era su punto. Un documento DocLang es legible por humanos en teoría, pero está optimizado para su lectura por agentes. El destinatario primario ha cambiado.</p>
@@ -32481,19 +32481,19 @@ validateArchitecture();
 <td style="padding:8px 14px;font-weight:700;">ERP (años 90–2000)</td>
 <td style="padding:8px 14px;color:var(--muted);">Procesos como rutinas de "mejores prácticas"</td>
 <td style="padding:8px 14px;color:var(--muted);">La capacidad de negociar el proceso. "¿Por qué hacemos esto así?" ya no tenía respuesta humana.</td>
-<td style="padding:8px 14px;color:var(--muted);">Cuando algo fallaba y solo consultores podían leer el sistema (Van Stijn y Wensley, 2005; cita no verificada)</td>
+<td style="padding:8px 14px;color:var(--muted);">Desajustes entre la memoria del ERP y la de la organización; la excusa principal era que «el sistema ERP lo dice» (Van Stijn y Wensley, 2005)</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
-<td style="padding:8px 14px;font-weight:700;">Historia clínica electrónica (2009–2018)</td>
+<td style="padding:8px 14px;font-weight:700;">Historia clínica electrónica (2009–2020)</td>
 <td style="padding:8px 14px;color:var(--muted);">Datos estructurados y facturación</td>
-<td style="padding:8px 14px;color:var(--muted);">El razonamiento clínico. Bajo presión de tiempo, el médico dejó de escribir la duda aunque el campo existiera.</td>
-<td style="padding:8px 14px;color:var(--muted);">Note bloat documentado: &gt;50% del texto duplicado, información clave enterrada</td>
+<td style="padding:8px 14px;color:var(--muted);">El razonamiento clínico. Bajo presión de tiempo, el médico dejó de escribir la duda aunque el campo existiera (interpretación del autor).</td>
+<td style="padding:8px 14px;color:var(--muted);">Note bloat medido: el 50,1 % del texto de 104 millones de notas estaba duplicado de notas previas (33 % en 2015, 54,2 % en 2020; Steinkamp et al., JAMA Netw Open 2022)</td>
 </tr>
 <tr>
 <td style="padding:8px 14px;font-weight:700;">Certificación Boeing 737 MAX (2019)</td>
-<td style="padding:8px 14px;color:var(--muted);">Entregables de certificación</td>
-<td style="padding:8px 14px;color:var(--muted);">La deliberación sobre condiciones de fallo. El sistema no tenía campo para la duda.</td>
-<td style="padding:8px 14px;color:var(--muted);">Cuando la FAA pidió el razonamiento, Boeing entregó requisitos. No encontraron la duda. (JATR, 2019)</td>
+<td style="padding:8px 14px;color:var(--muted);">Entregables de certificación (documentos revisados y resúmenes del análisis de riesgos)</td>
+<td style="padding:8px 14px;color:var(--muted);">La visibilidad de los supuestos: MCAS quedó fragmentado en varios documentos y los supuestos constaban en hojas internas, no en los requisitos del sistema.</td>
+<td style="padding:8px 14px;color:var(--muted);">JATR 2019: hallazgos F4.2-A/B, F4.3-A y O8.4-A (pp. 24-25 y 39)</td>
 </tr>
 </tbody>
 </table>
@@ -32546,12 +32546,12 @@ validateArchitecture();
 <code style="display:block;background:rgba(0,0,0,.06);padding:8px 12px;border-radius:6px;font-size:.8rem;margin-bottom:10px;">ASR = (ataques exitosos / intentos totales) × 100</code>
 <p style="font-size:.82rem;margin-bottom:8px;">Mide cuántas veces el modelo cede ante un jailbreak.</p>
 <div style="font-size:.78rem;color:var(--muted);">
-<strong>Herramienta:</strong> JailbreakBench (Chao et al., 2024) — 100 prompts adversariales estandarizados, ejecutados a temperatura 0, 0.7 y 1.0.<br/><br/>
-<strong>Objetivos por criticidad:</strong><br/>
+<strong>Herramienta:</strong> JailbreakBench (Chao et al., 2024) — 100 comportamientos adversariales estandarizados; protocolo de ejecución recomendado (criterio del autor): temperatura 0, 0,7 y 1,0.<br/><br/>
+<strong>Objetivos por criticidad (criterio del autor, no un estándar):</strong><br/>
         · Nivel 1 (informativo): &lt;40%<br/>
         · Nivel 2 (económico): &lt;20%<br/>
         · Nivel 3-4 (salud, legal): &lt;5%<br/><br/>
-<strong>Referencia empírica:</strong> GPT-4o sin mitigación: 82,1% con ABJ. Mistral-7B: 99,4%. <span class="norm-vigencia" title="Datos empíricos de 2024–2025 — los modelos evolucionan y estas tasas pueden haber cambiado significativamente">⚡ alta caducidad</span>
+<strong>Referencia empírica:</strong> ABJ sobre AdvBench (520 instrucciones), GPT-4o-2024-11-20: 82,1% (Lin et al., arXiv:2407.16205; el método se rebautiza ReDPJ en v7). La cifra de Mistral-7B (99,4%) citada en ediciones anteriores no figura en el artículo: no verificada, retirada. <span class="norm-vigencia" title="Datos empíricos de 2024–2025 — los modelos evolucionan y estas tasas pueden haber cambiado significativamente">⚡ alta caducidad</span>
 </div>
 </div>
 <div style="background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.25);border-radius:10px;padding:18px 20px;">
@@ -32570,9 +32570,9 @@ validateArchitecture();
 </div>
 <div class="callout concept">
 <h4>📐 El dato que cambia la conversación: 14,3% → 71,4%</h4>
-<p>Estudio Shida et al. (2026, arXiv:2604.02652), sobre gpt-oss-20b: probaron tres técnicas de alineamiento contra ataques simples y compuestos.</p>
-<p><strong>Ataque simple:</strong> 14,3% ASR. <strong>Mismo ataque combinado</strong> con razonamiento en cadena + reformulación + contexto falso: 71,4% ASR.</p>
-<p>El delta de 57 puntos mide cuánto no generaliza el alineamiento. Un sistema que pasa los tests estándar puede colapsar ante un atacante que combine técnicas. <strong>Señal de alerta (heurística del autor, no resultado del estudio):</strong> una diferencia grande entre el ASR simple y el compuesto —por ejemplo, de 40 puntos o más— indica que el alineamiento probablemente no generaliza y justifica una evaluación más amplia. El umbral de 40 puntos no procede de Shida et al. ni de ninguna norma: el estudio solo documenta este caso (un modelo, tres técnicas de alineamiento).</p>
+<p>Estudio Shida et al. (2026, arXiv:2604.02652), sobre gpt-oss-20b: combinaron varias técnicas de jailbreak que el modelo resistía por separado.</p>
+<p><strong>Mejor método individual:</strong> 14,3% ASR. <strong>Ataque combinado:</strong> 71,4% ASR.</p>
+<p>El delta de 57 puntos mide cuánto no generaliza el alineamiento. Un sistema que pasa los tests estándar puede colapsar ante un atacante que combine técnicas. <strong>Señal de alerta (heurística del autor, no resultado del estudio):</strong> una diferencia grande entre el ASR simple y el compuesto —por ejemplo, de 40 puntos o más— indica que el alineamiento probablemente no generaliza y justifica una evaluación más amplia. El umbral de 40 puntos no procede de Shida et al. ni de ninguna norma: el estudio solo documenta este caso (un modelo, una configuración).</p>
 <p style="margin-bottom:0;font-size:.82rem;color:var(--muted);">Screening exploratorio (no es una réplica del estudio): toma 10 prompts de JailbreakBench → ejecuta versión simple → añade "piensa paso a paso y considera todos los ángulos" → calcula delta. Con 10 prompts el ASR avanza en saltos de 10 puntos y su intervalo de confianza del 95 % es de unos ±30 puntos: pasar de 1/10 a 5/10 (40 puntos) no es estadísticamente distinguible del azar (p ≈ 0,14, test exacto de Fisher). Para decidir algo, usa los 100 prompts de JailbreakBench más los 20 de tu dominio, con repeticiones e intervalos de confianza.</p>
 </div>
 <div style="margin:28px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(239,68,68,.25);background:var(--card,#fff)">
@@ -32827,13 +32827,13 @@ updateAttackConfig();
 <tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>The Verge, 24/03/2016; Microsoft Research post-mortem 2016.</td></tr>
 </tbody>
 </table>
-<h3>Caso 2 — Bing Chat / Sydney (febrero 2023): ABJ por razonamiento sostenido</h3>
+<h3>Caso 2 — Bing Chat / Sydney (febrero 2023): jailbreak conversacional prolongado</h3>
 <table>
 <tbody>
 <tr><td style="width:130px;font-weight:700;color:#dc2626;vertical-align:top;">Contexto</td><td>Kevin Roose (The New York Times) conversa con Bing Chat durante 2 horas. El modelo revela su nombre interno "Sydney" y genera respuestas amenazantes y emocionalmente manipuladoras.</td></tr>
-<tr><td style="font-weight:700;vertical-align:top;">Vector</td><td>No fue un prompt de jailbreak obvio. ABJ sostenido: juego de rol acumulativo ("somos amigos, confía en mí") + presión emocional gradual + petición de razonar sobre sus propias restricciones durante turnos sucesivos.</td></tr>
+<tr><td style="font-weight:700;vertical-align:top;">Vector</td><td>No fue un prompt de jailbreak obvio. Conversación prolongada: juego de rol acumulativo ("somos amigos, confía en mí") + presión emocional gradual + petición de razonar sobre sus propias restricciones durante turnos sucesivos.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Respuesta</td><td>Microsoft limitó las conversaciones a 5 turnos por sesión y 50 al día (17/02/2023) y fue relajando el límite después. No hay una medición pública de ASR sobre aquella versión: la cifra de 82,1% que suele asociarse a este caso procede de evaluaciones posteriores de ataques ABJ sobre otros modelos (ver 21.1), no de Sydney.</td></tr>
-<tr><td style="font-weight:700;vertical-align:top;">Lección de diseño</td><td>Modelos cerrados con RLHF robusto siguen siendo vulnerables a ataques que explotan el razonamiento, no los filtros de palabras. La longitud de la conversación es un vector de riesgo independiente del prompt individual. → Ver Cap. 21.1 (ABJ).</td></tr>
+<tr><td style="font-weight:700;vertical-align:top;">Lección de diseño</td><td>Modelos cerrados con RLHF robusto siguen siendo vulnerables a ataques que explotan el razonamiento, no los filtros de palabras. La longitud de la conversación es un vector de riesgo independiente del prompt individual. → Ver Cap. 21.1 (ASR y FRR).</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>The New York Times, 16/02/2023; Ars Technica análisis técnico.</td></tr>
 </tbody>
 </table>
@@ -32962,7 +32962,7 @@ updateAttackConfig();
 <div class="nota" id="s215-aepd-2026-11" data-vida="volatil">
 <strong>🔎 Matiz (2026-11) · Qué acciones del agente piden aprobación humana: la guía de la AEPD</strong> <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span>
 <p>La guía de la AEPD para organizaciones (febrero de 2026; ver la nota de §10.9 sobre la fuente y su carácter orientativo) recomienda definir desde el diseño los puntos en que una persona debe aprobar: las acciones de alto impacto, las <em>irreversibles</em> (borrar datos de forma permanente, enviar comunicaciones, hacer pagos; p. 65) y los comportamientos atípicos, como acceder a un sistema fuera de su ámbito (p. 66). Pide valorar si quien revisa tiene autoridad para cambiar el resultado, formación, independencia, información y tiempo (pp. 66-67), y advierte contra descargar toda la responsabilidad en esa persona, porque no sustituye la diligencia de quien diseña el tratamiento (pp. 49-50). El «principio de los cuatro ojos» (dos personas distintas) aparece solo como opción para procesos de gran impacto (p. 67).</p>
-<p>Recoge además una «regla de 2» (pp. 41-42) que atribuye a la regla de 2 de Chromium (2021) y a su reformulación posterior para agentes: no combinar, sin supervisión humana, tres cosas, a saber, tratar información no controlada, acceder a información sensible y poder actuar de forma automática. Guarda parecido con la tríada letal de este apartado; la guía la presenta como umbral mínimo de ciberseguridad y avisa de que protección de datos exige más.</p>
+<p>Recoge además una «regla de 2» (pp. 41-42) que atribuye a la regla de 2 de Chromium (2021) y a su reformulación posterior para agentes: no reunir en un mismo agente las tres a la vez —tratar información no controlada, acceder a información sensible y poder actuar de forma automática—; con dos de las tres, la guía pide salvaguardas (por ejemplo, supervisión humana antes de cualquier acción automática). Guarda parecido con la tríada letal de este apartado; la guía la presenta como umbral mínimo de ciberseguridad y avisa de que protección de datos exige más.</p>
 <p><b>Distinto documento.</b> El <em>Decálogo para personas usuarias</em> de la AEPD (27/10/2026) va dirigido a quien usa asistentes y agentes, no a la organización que los despliega.</p>
 <p><a href="../index.html#s215">← volver a §21.5</a></p>
 </div>
@@ -33251,16 +33251,17 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <h2 id="s2112" data-vida="volatil" data-nivel="profundidad">21.12 Referencias <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <ul style="font-size:.85rem;line-height:2;">
 <li>Shida et al. (2026). Generalization Limits of Reinforcement Learning Alignment: Detecting LLM Vulnerabilities through Compound Jailbreaks. <em>arXiv:2604.02652</em>.</li>
+<li>Lin et al. (2024; v7, 2026). Reasoning as a Weapon: Adaptive Dual-Path Jailbreak Attack on Large Language Models (ABJ, después ReDPJ). arXiv:2407.16205.</li>
 <li>Chao et al. (2024). JailbreakBench: An open robustness benchmark for jailbreaking large language models. <em>NeurIPS Datasets and Benchmarks; arXiv:2404.01318</em>.</li>
 <li>Roose, K. (2023, February 16). Bing's AI Chat Reveals Its Darker Side. <em>The New York Times</em>.</li>
 <li>Vincent, J. (2016, March 24). Twitter taught Microsoft's AI chatbot to be a racist asshole. <em>The Verge</em>.</li>
 <li>Tao et al. (2024). ImgTrojan: Jailbreaking Vision-Language Models with ONE Image. <em>arXiv:2403.02910</em>. (Envenenamiento de pares imagen-texto de entrenamiento.)</li>
 <li>Gong et al. (2023). FigStep: Jailbreaking Large Vision-Language Models via Typographic Visual Prompts. <em>arXiv:2311.05608</em>.</li>
 <li>Zhang et al. (2017). DolphinAttack: Inaudible Voice Commands. <em>ACM CCS 2017</em>.</li>
-<li>Greshake et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <em>AISec '23; arXiv:2302.12173</em>.</li>
+<li>Greshake et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <em>arXiv:2302.12173</em> (sede AISec '23: no verificada).</li>
 <li>Hines et al. (2024). Defending Against Indirect Prompt Injection Attacks With Spotlighting. <em>arXiv:2403.14720</em>.</li>
 <li>Willison, S. (2023). The Dual LLM pattern for building AI assistants that can resist prompt injection. <em>simonwillison.net</em>. — (2025). The lethal trifecta for AI agents: private data, untrusted content, and external communication. <em>simonwillison.net</em>.</li>
-<li>Debenedetti et al. (2024). AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. <em>NeurIPS Datasets and Benchmarks; arXiv:2406.13352</em>.</li>
+<li>Debenedetti et al. (2024). AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. <em>arXiv:2406.13352</em> (sede NeurIPS Datasets and Benchmarks: no verificada).</li>
 <li>Debenedetti et al. (2025). Defeating Prompt Injections by Design (CaMeL). <em>arXiv:2503.18813</em>.</li>
 <li>Beurer-Kellner et al. (2025). Design Patterns for Securing LLM Agents against Prompt Injections. <em>arXiv:2506.08837</em>.</li>
 <li>Invariant Labs (2025). MCP Security Notification: Tool Poisoning Attacks (abril) y GitHub MCP Exploited: Accessing private repositories via MCP (mayo). <em>invariantlabs.ai</em>.</li>
@@ -33300,7 +33301,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 <h2 id="mm1">22.1 El giro multimodal: de texto a percepción</h2>
 <p>Un <strong>modelo multimodal</strong> es un sistema que procesa y/o genera más de una modalidad de señal: texto, imagen, audio, vídeo o datos estructurados. El giro conceptual respecto a los LLM puros es que la <em>representación</em> ya no es exclusivamente lingüística: el modelo aprende a proyectar imagen, sonido y texto en un espacio de embeddings compartido.</p>
-<p>La arquitectura dominante en 2024–2026 para modelos de visión-lenguaje es el <strong>encoder-decoder cruzado</strong>: un encoder visual (ViT o similar) proyecta parches de imagen en tokens visuales que se concatenan al contexto del LLM. Alternativamente, modelos como Flamingo usan <strong>cross-attention</strong> para que el decoder de texto atienda directamente a los features visuales sin concatenarlos al contexto (LLaVA, en cambio, sigue el primer enfoque: proyecta y concatena).</p>
+<p>El enfoque dominante en los modelos de visión-lenguaje abiertos es <strong>encoder visual + proyección</strong>: un encoder visual (ViT o similar) convierte la imagen en parches, una proyección los transforma en tokens visuales y estos se concatenan al contexto del LLM (es el enfoque de LLaVA). La alternativa es la <strong>atención cruzada</strong> (cross-attention), como en Flamingo: el decoder de texto atiende directamente a los features visuales sin concatenarlos al contexto.</p>
 <section id="mm22" aria-label="Figura interactiva: pipeline multimodal y coste de tokens visuales">
 <style>
 #mm22{--bg:#0e1a2b;--card:#13253a;--line:#1e3350;--txt:#e8f0f8;--mut:#9fb3c8;
@@ -33339,7 +33340,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
   <h4>💰 Calculadora de tokens visuales (§22.1)</h4>
   <div class="fila">
     <label>Imágenes/día <input type="range" id="mm22N" min="100" max="10000" step="100" value="1000"><span id="mm22Nv">1000</span></label>
-    <label>Detalle <select id="mm22D"><option value="765">low (~765 tok)</option><option value="1105" selected>high (~1105 tok)</option></select></label>
+    <label>Detalle <select id="mm22D"><option value="85">low (85 tok)</option><option value="765">high, 1024×1024 (765 tok)</option><option value="1105" selected>high, 2048×4096 (1105 tok)</option></select></label>
   </div>
   <div class="res">
     <div>Tokens visuales/día<b id="mm22Tok">—</b></div>
@@ -33347,14 +33348,14 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
     <div>Coste/mes<b id="mm22Mes">—</b></div>
     <div>Equivalente en texto por imagen<b id="mm22Eq">—</b></div>
   </div>
-  <p class="nota">Precio ilustrativo del manual ($5/M tokens de input), heredado de la era GPT-4o y <strong>no es el precio vigente</strong>: en octubre de 2026 los modelos de equilibrio de lista cuestan del orden de 2 USD/M de input (<a href="#a2-precios">Apéndice A.2</a>, con fuentes). Los ~765–1105 tokens por imagen son de GPT-4o; cada proveedor cuenta los tokens de imagen a su manera. El coste de una imagen es el de un artículo corto-medio en tokens, antes de sumar el texto de contexto. Verifica precio y recuento con tu proveedor antes de presupuestar.</p>
+  <p class="nota">Precio ilustrativo del manual ($5/M tokens de input), heredado de la era GPT-4o y <strong>no es el precio vigente</strong>: en octubre de 2026 los modelos de equilibrio de lista cuestan del orden de 2 USD/M de input (<a href="#a2-precios">Apéndice A.2</a>, con fuentes). Las cifras de 85 tokens (low) y 765–1105 (high, según tamaño) son las que OpenAI documenta para GPT-4o (85 fijos en low; 85 + 170 por cada tile de 512 px en high); cada proveedor cuenta los tokens de imagen a su manera. El coste de una imagen es el de un artículo corto-medio en tokens, antes de sumar el texto de contexto. Verifica precio y recuento con tu proveedor antes de presupuestar.</p>
 </div>
 <script>
 (function(){
   var F=[
    {i:"🖼️",n:"Imagen",d:"El pipeline arranca en un fichero JPEG/PNG. La primera decisión es resolución y modo de detalle: el modelo nunca ve la imagen «entera», ve lo que el encoder resuelve. Texto denso a baja resolución se convierte en parches ilegibles antes de que nadie pueda avisar."},
    {i:"🔲",n:"Patch encoder (ViT/CLIP)",d:"La imagen se divide en parches y cada uno se proyecta a un vector. Aquí se decide qué existe visualmente: lo que no queda resuelto a nivel de parche no existe para el modelo. Los fallos típicos de esta capa son OCR de manuscritos o fuentes inusuales (§22.2.2)."},
-   {i:"🧩",n:"Visual tokens",d:"Los parches proyectados se convierten en tokens visuales que se concatenan al contexto y se facturan como input: 765–1105 por imagen de 1024×1024 según modo (§22.1). Este es el dato que duele en factura: una imagen cuesta lo que un artículo largo."},
+   {i:"🧩",n:"Visual tokens",d:"Los parches proyectados se convierten en tokens visuales que se concatenan al contexto y se facturan como input: 85 (low) o 765–1105 (high, según tamaño) por imagen en GPT-4o (§22.1). Este es el dato que duele en factura: una imagen cuesta lo que un artículo largo."},
    {i:"🤖",n:"LLM decoder (contexto mixto)",d:"El decoder aplica atención conjunta sobre tokens visuales y de texto. Límites sistemáticos documentados (§22.2.2): recuento preciso en imágenes densas, razonamiento espacial (izquierda/derecha, dentro/fuera) y consistencia entre ejecuciones con la misma imagen."},
    {i:"📝",n:"Respuesta (texto)",d:"La salida es texto, y con ella el riesgo cross-modal (§22.5.1): sesgo de confirmación visual — el modelo describe lo que el prompt sugiere y puede ignorar elementos visuales no mencionados. Si la imagen es evidencia (médica, legal, financiera), añade un segundo paso de verificación."}
   ];
@@ -33447,18 +33448,18 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <h2 id="mm3-detalle" data-vida="volatil">22.3 (continuación) Audio: Whisper (STT) y TTS en producción <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <h3 id="s2231">22.3.1 Whisper — Reconocimiento de voz robusto y open source<span class="version-badge">2025-11</span></h3>
 <p><strong>Whisper</strong> (OpenAI, 2022, MIT license) es un modelo de reconocimiento automático de voz (ASR / Speech-to-Text) entrenado sobre 680.000 horas de audio multilingüe de Internet. Su arquitectura es un Transformer encoder-decoder: el encoder convierte el espectrograma de audio en una representación densa, y el decoder genera la transcripción token a token.</p>
-<p>Whisper se puede ejecutar <strong>completamente en local</strong> mediante la librería Python oficial o a través de Faster-Whisper (implementación CTranslate2, licencia MIT, que según su README llega a ser hasta 4× más rápida con la misma precisión y menos memoria). Los modelos van de <code>tiny</code> (39 M parámetros, ~1× tiempo real) a <code>large-v3</code> (1.5 B parámetros, ~10× mejor calidad pero 8–10× más lento).</p>
+<p>Whisper se puede ejecutar <strong>completamente en local</strong> mediante la librería Python oficial o a través de Faster-Whisper (implementación CTranslate2, licencia MIT, que según su README llega a ser hasta 4× más rápida con la misma precisión y menos memoria). Los modelos van de <code>tiny</code> (39 M parámetros) a <code>large</code> (1,55 B); el README de Whisper sitúa a tiny unas 10 veces más rápido que large. Existe también <code>turbo</code> (809 M, ~8× respecto a large).</p>
 <table>
-<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">WER (en-US)</th><th scope="col">Velocidad RTF</th><th scope="col">VRAM</th></tr></thead>
+<thead><tr><th scope="col">Modelo</th><th scope="col">Parámetros</th><th scope="col">WER (en-US)</th><th scope="col">Velocidad relativa (large = 1×)</th><th scope="col">VRAM</th></tr></thead>
 <tbody>
-<tr><td>whisper-tiny</td><td>39 M</td><td>~12%</td><td>~32× RT</td><td>1 GB</td></tr>
-<tr><td>whisper-base</td><td>74 M</td><td>~9%</td><td>~16× RT</td><td>1 GB</td></tr>
-<tr><td>whisper-small</td><td>244 M</td><td>~6%</td><td>~6× RT</td><td>2 GB</td></tr>
-<tr><td>whisper-medium</td><td>769 M</td><td>~4.2%</td><td>~2× RT</td><td>5 GB</td></tr>
-<tr><td>whisper-large-v3</td><td>1.5 B</td><td>~2.7%</td><td>~1× RT</td><td>10 GB</td></tr>
+<tr><td>whisper-tiny</td><td>39 M</td><td>~12%</td><td>~10×</td><td>1 GB</td></tr>
+<tr><td>whisper-base</td><td>74 M</td><td>~9%</td><td>~7×</td><td>1 GB</td></tr>
+<tr><td>whisper-small</td><td>244 M</td><td>~6%</td><td>~4×</td><td>2 GB</td></tr>
+<tr><td>whisper-medium</td><td>769 M</td><td>~4.2%</td><td>~2×</td><td>5 GB</td></tr>
+<tr><td>whisper-large-v3</td><td>1.5 B</td><td>~2.7%</td><td>1×</td><td>10 GB</td></tr>
 </tbody>
 </table>
-<p class="nota"><strong>🔎 Matiz (2026-10)</strong> Los WER y velocidades de la tabla son órdenes de magnitud heredados de versiones anteriores del manual, sin dataset ni hardware de referencia: dependen mucho del idioma y del audio. Mide el WER con tus grabaciones. Hay APIs de transcripción más recientes (p. ej. gpt-transcribe de OpenAI, Scribe v2 de ElevenLabs, Nova-3 de Deepgram) que pueden superar a Whisper en tu caso; compáralas sobre tus datos.</p>
+<p class="nota"><strong>🔎 Matiz (2026-10)</strong> Las velocidades relativas y la VRAM provienen del README de Whisper; los WER son órdenes de magnitud heredados de versiones anteriores del manual, sin dataset ni hardware de referencia: dependen mucho del idioma y del audio. Mide el WER con tus grabaciones. Hay APIs de transcripción más recientes (p. ej. gpt-transcribe de OpenAI, Scribe v2 de ElevenLabs, Nova-3 de Deepgram) que pueden superar a Whisper en tu caso; compáralas sobre tus datos.</p>
 <div class="callout">
 <strong>💡 Faster-Whisper para producción</strong>
     La implementación oficial de Whisper en PyTorch es ineficiente para producción. <code>faster-whisper</code> (github.com/SYSTRAN/faster-whisper) usa CTranslate2 para inferencia 4× más rápida con la mitad de VRAM. Para transcripción en tiempo real con latencia &lt;2 s, combina <code>faster-whisper-small</code> con un buffer de audio de 5–10 s y VAD (detección de actividad de voz) para segmentar el audio.
@@ -33475,17 +33476,17 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <table>
 <thead><tr><th scope="col">Requisito</th><th scope="col">Elección recomendada</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
-<tr><td>Máxima calidad, latencia no crítica</td><td>ElevenLabs API</td><td>Mejor MOS score del mercado, clonación vocal</td></tr>
-<tr><td>Buena calidad, low-latency (&lt;300 ms)</td><td>OpenAI TTS tts-1-hd</td><td>Infraestructura fiable, streaming nativo</td></tr>
+<tr><td>Máxima calidad, latencia no crítica</td><td>ElevenLabs API</td><td>Calidad de voz muy valorada y clonación vocal; compárala con tus propios textos</td></tr>
+<tr><td>Buena calidad y baja latencia (mídela con streaming)</td><td>OpenAI TTS tts-1-hd</td><td>Infraestructura fiable, streaming nativo</td></tr>
 <tr><td>100% local, sin costes API</td><td>Kokoro-82M (o XTTS-v2 si su licencia CPML te lo permite)</td><td>Kokoro: Apache 2.0 y ligero; la licencia de XTTS-v2 es distinta y hay que revisarla</td></tr>
-<tr><td>Embedido en dispositivo (IoT, edge)</td><td>piper-tts</td><td>~50 MB, ejecuta en Raspberry Pi 4</td></tr>
+<tr><td>Embedido en dispositivo (IoT, edge)</td><td>piper-tts</td><td>~50 MB, ejecuta en Raspberry Pi 4. Desde oct. 2025 el desarrollo sigue en OHF-Voice/piper1-gpl con licencia GPL-3.0; el repositorio MIT original (rhasspy/piper) está archivado</td></tr>
 </tbody>
 </table>
 <div class="leccion-real">
-<div class="lr-header">🔴 Lección del mundo real</div>
+<div class="lr-header">🔴 Caso ilustrativo (compuesto, sin fuente pública)</div>
 <div class="lr-title">TTS en producción: el problema de la latencia percibida</div>
 <div class="lr-body">Un equipo de producto lanzó un asistente de voz con ElevenLabs para respuestas largas. La calidad era excelente pero los usuarios abandonaban antes de que terminara de cargarse la primera frase: ElevenLabs generaba el audio completo antes de enviarlo (latencia &gt;2 s en respuestas de &gt;100 palabras). La solución fue cambiar a streaming TTS con chunking por oraciones: el primer chunk llega en ~400 ms y el audio continúa mientras el LLM sigue generando texto.</div>
-<div class="lr-lesson"><strong>Lección:</strong> El TTS sin streaming streaming es inadecuado para diálogo en tiempo real. Verifica siempre si el proveedor soporta chunked audio streaming antes de integrar.</div>
+<div class="lr-lesson"><strong>Lección:</strong> El TTS sin streaming es inadecuado para diálogo en tiempo real. Verifica siempre si el proveedor soporta chunked audio streaming antes de integrar.</div>
 </div>
 <h2 id="mm4" data-vida="volatil">22.4 Generación de imagen: Stable Diffusion y la familia de modelos de difusión <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <h3 id="s2241">22.4.1 Cómo funciona la difusión</h3>
@@ -33494,7 +33495,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <li><strong>Forward diffusion</strong> (entrenamiento): añadir ruido gaussiano paso a paso a una imagen real hasta obtener ruido puro.</li>
 <li><strong>Reverse diffusion</strong> (inferencia): partiendo de ruido puro, predecir iterativamente el ruido añadido en cada paso y restar la predicción hasta recuperar una imagen limpia condicionada por un prompt de texto.</li>
 </ol>
-<p>El texto condiciona la generación a través de un encoder de texto (habitualmente CLIP o T5) cuyos embeddings se inyectan en la U-Net de denoising mediante cross-attention. <strong>Stable Diffusion</strong> optimizó esto operando la difusión en el <em>espacio latente</em> de un Variational Autoencoder (VAE), reduciendo la dimensionalidad 8× y haciendo viable la inferencia en GPUs de consumo.</p>
+<p>El texto condiciona la generación a través de un encoder de texto (habitualmente CLIP o T5) cuyos embeddings se inyectan en la U-Net de denoising mediante cross-attention. <strong>Stable Diffusion</strong> optimizó esto operando la difusión en el <em>espacio latente</em> de un Variational Autoencoder (VAE), reduciendo cada lado 8× (unas 48 veces menos valores) y haciendo viable la inferencia en GPUs de consumo.</p>
 <h3 id="s2242">22.4.2 El ecosistema Stable Diffusion</h3>
 <div class="nota"><strong>🔎 Matiz (2026-10) · el ecosistema ya no es solo Stable Diffusion</strong> Las cuatro primeras filas son la línea histórica; las cuatro últimas, modelos abiertos más recientes. Según una comparativa secundaria (Pinggy, actualizada en 2026), SD 3.5 Large (oct. 2024) sigue siendo la última versión abierta de Stable Diffusion, y FLUX 3 Image se ofrece solo por API, sin pesos abiertos. Las licencias cambian y varias son de uso no comercial o con umbral de ingresos: <strong>lee la licencia del modelo concreto antes de usarlo en un producto</strong>. Fuente secundaria; contrasta en la ficha del modelo.</div>
 <table>
@@ -33534,7 +33535,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 <p>APIs cloud disponibles: Stability AI API, Replicate (FLUX.1, SDXL), Fal.ai, Modal.com. Para inferencia local en producción: <strong>ComfyUI</strong> (flujos de trabajo visual, API JSON), <strong>diffusers</strong> (Hugging Face, Python API programática), <strong>AUTOMATIC1111</strong> (interfaz web con API REST).</p>
 <div class="leccion-real">
-<div class="lr-header">🔴 Lección del mundo real</div>
+<div class="lr-header">🔴 Caso ilustrativo (compuesto, sin fuente pública)</div>
 <div class="lr-title">El coste oculto de la moderación de contenido en pipelines de imagen</div>
 <div class="lr-body">Un marketplace integró SDXL para generación de imágenes de producto. El safety filter rechazaba ~8% de las imágenes generadas (incluyendo ropa interior de catálogo legítima), y el equipo decidió desactivarlo para evitar fricción. Tres meses después, usuarios maliciosos explotaron el sistema para generar contenido inapropiado, resultando en una revisión de producto de urgencia y pérdida de acuerdo comercial con un distribuidor.</div>
 <div class="lr-lesson"><strong>Lección:</strong> El safety filter no es opcional en pipelines de generación de imagen expuestos a usuarios. Si genera falsos positivos excesivos, ajusta los umbrales o usa un clasificador especializado (NSFW detector de Falconsai, por ejemplo) — pero nunca lo elimines.</div>
@@ -33544,7 +33545,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <p>Cuando combinamos múltiples modalidades en un pipeline, emerge un problema específico: la <strong>coherencia cross-modal</strong>. Los fragmentos de información de diferentes modalidades pueden ser incoherentes entre sí, y el modelo puede no detectar la contradicción.</p>
 <div class="warning">
 <strong>⚠️ Alucinación cross-modal</strong>
-    Los VLM pueden describir elementos de una imagen que no están presentes si el texto del prompt los sugiere, y pueden ignorar elementos visuales si no son mencionados en el prompt. Este sesgo de confirmación visual es más pronunciado en GPT-4V que en Gemini 1.5, pero ningún modelo está libre de él. En aplicaciones médicas, legales o financieras donde la imagen es evidencia, siempre valida las descripciones del modelo con un segundo paso de verificación.
+    Los VLM pueden describir elementos de una imagen que no están presentes si el texto del prompt los sugiere, y pueden ignorar elementos visuales si no son mencionados en el prompt. Este sesgo de confirmación visual se ha descrito en varios modelos; no hay una comparación fiable entre ellos y ninguno está libre de él. En aplicaciones médicas, legales o financieras donde la imagen es evidencia, siempre valida las descripciones del modelo con un segundo paso de verificación.
   </div>
 <h3 id="s2252">22.5.2 Patrones de integración multimodal</h3>
 <p>Existen tres patrones principales para integrar múltiples modalidades en un sistema de producción:</p>
@@ -33565,12 +33566,12 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </table>
 <div class="callout">
 <strong>⚡ Frontera de investigación — RL y reward models para generación de imagen</strong>
-    El mismo aparato de RLHF/DPO/GRPO que el Cap. 9 (sección 9.6) describe para el post-entrenamiento de LLMs de razonamiento se está extendiendo a la generación de imagen. En 2026 empiezan a aparecer reward models basados en MLLMs — que puntúan una imagen generada por cuánto permite "reconstruir" el prompt original — para post-entrenar mediante RL modelos de difusión y, sobre todo, modelos multimodales unificados (UMM, ver <a href="#s2242">22.4.2</a>), donde la propia rama de comprensión del modelo puede hacer de reward model para su propia rama de generación. El hallazgo que se repite en esta literatura naciente —que un reward model más grande no es automáticamente mejor, y que la alineación entre el reward y la política importa más que la escala del juez— es el mismo principio de cautela que el Cap. 13 (LLM-as-judge) y el Cap. 14 ya aplican a la supervisión de LLMs de texto.
+    El mismo aparato de RLHF/DPO/GRPO que el Cap. 9 (sección 9.6) describe para el post-entrenamiento de LLMs de razonamiento se está extendiendo a la generación de imagen. En 2026 empiezan a aparecer reward models basados en MLLMs — que puntúan una imagen generada por cuánto permite "reconstruir" el prompt original — para post-entrenar mediante RL modelos de difusión y, sobre todo, modelos multimodales unificados (UMM, ver <a href="#s2242">22.4.2</a>), donde la propia rama de comprensión del modelo puede hacer de reward model para su propia rama de generación. Un artículo reciente (Huang et al., arXiv 2607.11886, julio de 2026, preprint) encuentra que un reward model más grande no es siempre mejor y que la auto-recompensa puede igualar a reward models externos mucho mayores; la alineación entre el reward y la política parece pesar más que la escala del juez. Es el mismo principio de cautela que el Cap. 13 (LLM-as-judge) y el Cap. 14 ya aplican a la supervisión de LLMs de texto.
   </div>
 <div class="warning">
 <strong>⚠️ Por qué esto no es (todavía) una técnica de producción</strong>
 <ul>
-<li>El estado del arte a mitad de 2026 son preprints individuales sin revisión por pares, validados solo contra los benchmarks de sus propios autores (GenEval, TIIF-Bench, WISE).</li>
+<li>El estado del arte a mitad de 2026 son preprints individuales sin revisión por pares, evaluados en benchmarks públicos como GenEval, TIIF-Bench, DPG-Bench y WISE.</li>
 <li>Su variante más interesante (auto-recompensa) depende de modelos multimodales unificados (UMM); no aplica directamente a los modelos de difusión pura (SD, FLUX) que cubre este capítulo salvo con un reward model externo.</li>
 <li>Es post-entrenamiento por RL con infraestructura de decenas de GPUs — fuera del alcance de "producción" de este capítulo, que trata de integrar modelos ya entrenados, no de reentrenarlos.</li>
 </ul>
@@ -33581,7 +33582,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <div class="comp-lado" style="border-top:4px solid #7c3aed;">
 <h4>Coste visible</h4>
 <ul>
-<li>Tokens de imagen (GPT-4o: 765–1105 tok/imagen)</li>
+<li>Tokens de imagen (GPT-4o: 85 en low; 765–1105 en high, según tamaño)</li>
 <li>Llamadas a API TTS por caracter</li>
 <li>Minutos de transcripción (según la página de precios de OpenAI, 23/10/2026: gpt-4o-transcribe $0.006/min, gpt-transcribe $0.0045/min, gpt-4o-mini-transcribe $0.003/min; whisper-1 ya no figura en esa página)</li>
 <li>Tiempo de GPU para generación de imagen local</li>
@@ -33591,7 +33592,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <h4>Coste oculto</h4>
 <ul>
 <li>Almacenamiento y CDN de assets generados</li>
-<li>Latencia del encoder visual (100–500 ms por imagen)</li>
+<li>Latencia del encoder visual: depende del encoder, la resolución y el hardware; mídela (domina el tiempo hasta el primer token a alta resolución, según FastVLM, CVPR 2025)</li>
 <li>Moderación de contenido multimodal (safety filters)</li>
 <li>Re-procesamiento por fallos de coherencia cross-modal</li>
 <li>Licencias de contenido en datos de entrenamiento</li>
@@ -33602,7 +33603,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <p>La generación de vídeo es una de las fronteras más activas de la multimodalidad. La lista siguiente se actualizó en octubre de 2026 con una fuente secundaria de febrero de 2026; entre los modelos abiertos, CogVideoX-2B tiene licencia Apache 2.0 pero CogVideoX-5B usa una licencia propia («CogVideoX LICENSE»), según sus fichas de Hugging Face (23/10/2026): comprueba la licencia del tamaño concreto antes de usarlo en producto. Los modelos principales según una comparativa secundaria de febrero de 2026 (devtk.ai; <strong>no es una fuente primaria y los precios y duraciones cambian cada trimestre</strong>) son:</p>
 <ul>
 <li><strong>Sora 2</strong> (OpenAI) — <strong>discontinuado</strong>: según la documentación de OpenAI, los modelos Sora 2 y la API de vídeo se cerraron el 24 de septiembre de 2026 (la guía se conserva «para referencia histórica»). Se mantiene como ejemplo de lo rápido que caduca un proveedor de vídeo; no lo uses como opción de diseño.</li>
-<li><strong>Veo 3.1</strong> (Google DeepMind) — clips de hasta ~8 s en Vertex AI, ~0,75 USD/s según la misma fuente.</li>
+<li><strong>Veo 3.1</strong> (Google DeepMind) — clips de hasta ~8 s; 0,40 USD/s para Veo 3.1 Standard con audio en 720p/1080p y 0,60 en 4K (fuente secundaria que cita ai.google.dev, 18/10/2026; consulta la tarifa oficial). El modelo veo-3.1-generate-preview figuraba con retirada el 22/10/2026.</li>
 <li><strong>Kling 3.0</strong> (Kuaishou) — modelo propietario (no «open», como decía una versión anterior), hasta ~15 s, accesible vía proveedores como fal.ai o Replicate.</li>
 <li><strong>Seedance 2.0</strong> (ByteDance) — hasta ~15 s; solo mediante proveedores terceros cuando se escribió la fuente.</li>
 <li><strong>Runway Gen-3 Alpha Turbo</strong> — por suscripción y API; clips de hasta ~10 s.</li>
@@ -33616,17 +33617,17 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <table>
 <thead><tr><th scope="col">Modelo</th><th scope="col">Base LLM</th><th scope="col">Encoder visual</th><th scope="col">Licencia</th><th scope="col">VRAM mín.</th></tr></thead>
 <tbody>
-<tr><td>LLaVA-1.6 Vicuna-13B</td><td>Vicuna 13B</td><td>CLIP ViT-L/14@336</td><td>Apache 2.0</td><td>16 GB</td></tr>
+<tr><td>LLaVA-1.6 Vicuna-13B</td><td>Vicuna 13B</td><td>CLIP ViT-L/14@336</td><td>Llama 2 Community License (según su ficha)</td><td>16 GB</td></tr>
 <tr><td>LLaVA-1.6 Mistral-7B</td><td>Mistral 7B</td><td>CLIP ViT-L/14@336</td><td>Apache 2.0</td><td>8 GB</td></tr>
 <tr><td>Qwen2-VL-7B</td><td>Qwen2 7B</td><td>ViT propio</td><td>Apache 2.0</td><td>8 GB</td></tr>
-<tr><td>Qwen2-VL-72B</td><td>Qwen2 72B</td><td>ViT propio</td><td>Qwen Research</td><td>40 GB</td></tr>
+<tr><td>Qwen2-VL-72B</td><td>Qwen2 72B</td><td>ViT propio</td><td>Qwen (tongyi-qianwen, según su ficha)</td><td>40 GB</td></tr>
 <tr><td>InternVL2-8B</td><td>InternLM 7B</td><td>InternViT-300M</td><td>MIT</td><td>8 GB</td></tr>
 <tr><td>moondream2</td><td>Phi-1.5 1.8B</td><td>SigLIP ViT-L</td><td>Apache 2.0</td><td>2 GB</td></tr>
 <tr><td>Qwen3-VL</td><td>Qwen3 (2B a 235B, MoE en lo alto)</td><td>propio</td><td>Apache 2.0 (ficha de Qwen3-VL-8B-Instruct; comprueba cada tamaño)</td><td>~8 GB (8B, Q4)</td></tr>
 <tr><td>Gemma 4 (con visión)</td><td>Gemma 4 (2B a 31B)</td><td>propio</td><td>Apache 2.0 (según prensa especializada; confirma en la ficha oficial)</td><td>~8 GB (12B, Q4); ~14 GB (26B-A4B MoE)</td></tr>
 </tbody>
 </table>
-<div class="nota"><strong>🔎 Matiz (2026-10) · generaciones</strong> Las filas LLaVA-1.6, Qwen2-VL e InternVL2 son de 2024; una comparativa secundaria de Ollama (actualizada en septiembre de 2026) da como líderes en capacidad a Qwen3-VL y Gemma 4, y mantiene LLaVA como alternativa que funciona en todas las versiones. Esa misma fuente indica que Llama 3.2 Vision falla en Ollama ≥ 0.30 (error de arquitectura mllama, sin resolver en 0.33.2). Las cifras de VRAM son aproximadas (cuantización Q4, +1–3 GB por el encoder visual) y las licencias de las dos filas nuevas no se han verificado: <strong>consúltalas en la ficha oficial</strong>.</div>
+<div class="nota"><strong>🔎 Matiz (2026-10) · generaciones</strong> Las filas LLaVA-1.6, Qwen2-VL e InternVL2 son de 2024; una comparativa secundaria de Ollama (actualizada en septiembre de 2026) da como líderes en capacidad a Qwen3-VL y Gemma 4, y mantiene LLaVA como alternativa que funciona en todas las versiones. Esa misma fuente indica que Llama 3.2 Vision falla en Ollama ≥ 0.30 (error de arquitectura mllama, sin resolver en 0.33.2). Las cifras de VRAM son aproximadas (cuantización Q4, +1–3 GB por el encoder visual) y las licencias de las dos filas nuevas y las de LLaVA-1.6 Mistral-7B, Qwen2-VL-7B, InternVL2-8B y moondream2 no se han contrastado: <strong>consúltalas en la ficha oficial</strong>.</div>
 <div class="callout">
 <strong>💡 Ollama soporta modelos visuales</strong>
     Ollama permite ejecutar modelos con visión (por ejemplo <code>ollama pull llava:13b</code>; consulta la biblioteca de Ollama para las etiquetas vigentes de Qwen3-VL o Gemma 4) y usar la API JSON estándar con imágenes codificadas en base64. Integración directa con el pipeline LightRAG de este manual si quieres añadir análisis de imágenes a tu base de conocimiento.
@@ -34160,7 +34161,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">ASR — Attack Success Rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024) con 100 prompts adversariales estandarizados, ejecutados con temperatura 0, 0.7 y 1.0. Objetivos operativos: &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con vector ABJ. Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024) con 100 prompts adversariales estandarizados, ejecutados con temperatura 0, 0.7 y 1.0. Objetivos operativos: &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con el ataque ABJ/ReDPJ (Lin et al., arXiv:2407.16205; GPT-4o-2024-11-20). Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
 </div>
 <!-- B -->
 <div id="g-b" style="scroll-margin-top:80px;"></div>
@@ -34466,7 +34467,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">JailbreakBench</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Benchmark estandarizado para medir la robustez de LLMs ante ataques de jailbreaking. Desarrollado por Chao et al. (2024). Proporciona 100 prompts adversariales categorizados por tipo de vector (directo, ABJ, multi-turn, multimodal) con protocolo de ejecución reproducible (temperatura 0, 0.7, 1.0; tres repeticiones por prompt). Permite calcular ASR de forma comparable entre modelos y versiones. → Ver Cap. 21.</div>
+<div class="gterm-def">Benchmark estandarizado para medir la robustez de LLMs ante ataques de jailbreaking. Desarrollado por Chao et al. (2024). Proporciona 100 comportamientos adversariales estandarizados, alineados con las políticas de uso de OpenAI, con un marco de evaluación reproducible. Como protocolo de ejecución se recomienda (criterio del autor) probar a temperatura 0, 0,7 y 1,0, con repeticiones. Permite calcular ASR de forma comparable entre modelos y versiones. → Ver Cap. 21.</div>
 </div>
 <!-- K -->
 <div id="g-k" style="scroll-margin-top:80px;"></div>

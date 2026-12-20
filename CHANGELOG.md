@@ -2,6 +2,23 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v250 (20/12/2026) — Caps. 20–22: adopción, ciberseguridad de LLM y sistemas multimodales revisados
+
+Revisión de contenido y fuentes de los Caps. 20–22. Detalle en `taller/Informe_revision_cap20.md`, `Informe_revision_cap21.md` e `Informe_revision_cap22.md`. Citas sin verificar marcadas «no verificada».
+
+**Cap. 20 (casos de adopción)**
+- Frase de DocLang reescrita con aprobación del autor; tabla de tres instancias reescrita a partir del informe JATR, JAMA 2022 y Van Stijn y Wensley.
+
+**Cap. 21 (ciberseguridad de LLM)**
+- Recuadro de Shida et al. (técnicas combinadas: 14,3 % → 71,4 %, un modelo y una configuración); referencia ABJ/ReDPJ (Lin et al., arXiv:2407.16205; GPT-4o-2024-11-20, 82,1 %) en §21.1, test y glosario; la cifra de Mistral-7B se retira por no verificada.
+- Objetivos de ASR marcados «criterio del autor»; JailbreakBench descrito como 100 comportamientos estandarizados y protocolo de temperatura marcado como recomendación del autor; caso Sydney como jailbreak conversacional prolongado.
+- Sedes de Greshake (AISec '23) y AgentDojo marcadas «no verificada»; regla de 2 de la AEPD reformulada según la guía (pp. 41–42); paginación de la guía comprobada leyendo el PDF completo.
+
+**Cap. 22 (sistemas multimodales)**
+- Arquitectura de los VLM (proyección y concatenación frente a atención cruzada); tokens de imagen de GPT-4o: 85 en low y 765–1105 en high (calculadora, widget y §22.5); tabla de Whisper con velocidades relativas del README; Piper (GPL-3.0 desde octubre de 2025); casos ilustrativos marcados como tales; licencias de LLaVA-1.6 y Qwen2-VL-72B; precio de Veo 3.1 (fuente secundaria); reward models con fuente (arXiv 2607.11886) y latencia del encoder sin cifra no respaldada.
+
+**Pruebas**: igual que v249; `menciones_movidas` mantiene el fallo preexistente de §2.4b.
+
 ## v249 (19/12/2026) — Caps. 17–19: roles, plan de 6 meses y portfolio revisados
 
 Revisión de contenido y fuentes de los Caps. 17–19. Detalle en `taller/Informe_revision_cap17.md`, `Informe_revision_cap18.md` e `Informe_revision_cap19.md`.
