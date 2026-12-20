@@ -1,0 +1,24 @@
+# Registro de cambios del manual: v250 → v251 (20/12/2026)
+
+Trabajo de revisión de apéndices y referencias, sin cambios de estructura. Informes de cada bloque en `taller/Informe_revision_*.md`; cada propuesta se aplicó solo tras aprobación del autor.
+
+## Bloques revisados y commits
+- Guía de costes A.1–A.3 (0418–0424): informe `2a96358`, aplicado M1–M8 `da1d8da`. Precios de lista releídos el 20/12/2026; filas obsoletas (Fable 5.1, Argon 2/10) corregidas; «0,1× en gpt-6.1-sol» era 0,05×; remisión de A.3 a §5.7c.
+- Autoevaluaciones (0425–0429): informe `9e8eb59`, aplicado N1–N3 `dba3936`. La rúbrica C1.3 citaba un recuadro inexistente; ahora enlaza a §20.2.
+- Índice de conceptos y glosario (0430–0431): informe `fbb2a21`, aplicado O1–O6 `e9f16f4`. El índice decía «30 secciones» y listaba 38; ahora 43. Corrección propia: la marca atribuida a §12.5b es de §12.6.
+- Equivalencias y referencias rápidas (0432–0439): informe `6b51bc4`, aplicado P1–P5 `ea37249`. Tres remisiones erróneas.
+- Referencias técnicas (0444–0449): informe `962bf57`, aplicado Q1–Q7 `1c383c1`. KuzuDB archivado; Jina Reranker v3 con licencia CC-BY-NC-4.0; ColBERTv2 NAACL 2022.
+- Apéndice D (0456–0460): informe `d2068ae`, aplicado R1–R6 `68c71ce`. Razonamiento facturado como salida; Estonia es un acuerdo sin fecha.
+
+## Pruebas (resultado)
+- test_cifras, test_accesibilidad (695 th con scope), test_remisiones (33/0), test_resultados_capitulo (0), test_cajas_caducidad (0), test_fragmentos_equilibrados (0): OK.
+- test_completo contra v189: 1087 ids, 0 problemas.
+- menciones_movidas: 1 fallo preexistente (§2.4b), sin cambios.
+- test_volatil: falló al principio por 23 textos de v189 reescritos a propósito (guía de costes y apéndices); añadidos al EDITADOS (# v251, prefijos de 80 caracteres); OK con 6460 textos.
+- test_reensamblado: la baseline cambió por las ediciones; regenerada.
+
+## Pendiente (no incluido)
+- Verificaciones a nivel de resumen (WebSearch/WebFetch): precios de Google y DeepSeek, KuzuDB/LadybugDB (un mantenedor en un foro), Jina (18 idiomas), D.1 (fuentes secundarias).
+- Sin contrastar: «93 idiomas» de Jina, BGE en CPU, documentación en español de PropertyGraphIndex, traducciones de Hugging Face, comunidad LangChain, +39–67 % de MTP.
+- Contradicción abierta: créditos gratuitos de Hugging Face; nombre «GPT-6.2» frente a «gpt-6.3-astra» en un resumen de la página de precios de OpenAI.
+- Índice temático interactivo (0452): widget sin texto estático, no revisado.

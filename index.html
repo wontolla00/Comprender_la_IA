@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v250</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v251</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v250 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v251 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -33727,7 +33727,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <div style="background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);border-radius:14px;padding:24px 24px 20px;color:#fff;position:relative;overflow:hidden;">
 <div style="position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(16,185,129,.08),transparent 70%);pointer-events:none;"></div>
 <div style="font-weight:700;font-size:1rem;margin-bottom:4px;">💰 Calculadora de coste mensual — RAG / Agente / Fine-tuning</div>
-<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 20px;font-style:italic;">Ajusta los parámetros de tu sistema. Los costes son orientativos (2026); verifica precios actuales en el proveedor.</p>
+<p style="font-size:.78rem;color:rgba(255,255,255,.55);margin:0 0 20px;font-style:italic;">Ajusta los parámetros de tu sistema. Los costes son orientativos (2026); verifica precios actuales en el proveedor. Opus 5.5 y Gemini 4 Argon cuestan $4 in / $20 out (<a href="#a2-precios">A.2</a>).</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
 <div style="display:flex;flex-direction:column;gap:14px;">
 <div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
@@ -33742,9 +33742,9 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <div style="background:rgba(255,255,255,.06);border-radius:9px;padding:14px;">
 <div style="font-size:.8rem;font-weight:700;color:#60a5fa;margin-bottom:10px;">② Modelo base</div>
 <div style="display:flex;flex-direction:column;gap:6px;">
-<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="frontier"/> <span>Equilibrio (Sonnet 5.5, GPT-6.1 Sol, Gemini 4 Argon) — $2 in / $10 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input checked="" name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="frontier"/> <span>Equilibrio (Sonnet 5.5, GPT-6.2 Sol) — $2 in / $10 out por Mtok</span></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="mid"/> <span>Volumen (Haiku 5.5, GPT-6 Luna) — $0.10 in / $0.50 out por Mtok</span></label>
-<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.1, GPT-6 Astra) — $10 in / $50 out por Mtok</span></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="razon"/> <span>Máxima capacidad (Fable 5.2, GPT-6.2 Astra) — $8 in / $40 out por Mtok</span></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:.78rem;cursor:pointer;"><input name="mdl" onchange="calcUpdate()" style="accent-color:#60a5fa;" type="radio" value="local"/> <span>Open-weight self-hosted — ~$0.8/Mtok (estimación del autor, no verificada)</span></label>
 </div>
 </div>
@@ -33798,8 +33798,8 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
     var qdVals=[100,500,1000,5000,10000,50000,100000,500000,1000000];
     var tokVals=[500,1000,2000,4000,8000,16000,32000,64000];
     var outVals=[100,250,500,1000,2000,4000];
-    var mdlIn={frontier:2,mid:0.10,razon:10,local:0.8}; var mdlOut={frontier:10,mid:0.50,razon:50,local:0.8};
-    var mdlLabel={frontier:'Equilibrio ($2 in / $10 out por Mtok)',mid:'Volumen ($0.10 / $0.50)',razon:'Máxima capacidad ($10 / $50)',local:'Self-hosted (~$0.8/Mtok estimado)'};
+    var mdlIn={frontier:2,mid:0.10,razon:8,local:0.8}; var mdlOut={frontier:10,mid:0.50,razon:40,local:0.8};
+    var mdlLabel={frontier:'Equilibrio ($2 in / $10 out por Mtok)',mid:'Volumen ($0.10 / $0.50)',razon:'Máxima capacidad ($8 / $40)',local:'Self-hosted (~$0.8/Mtok estimado)'};
     var arcMult={rag:1,agente:8,ft:0.7,ctx:1};
     var arcLabel={rag:'RAG estándar (1×)',agente:'Agente 5 pasos (~8× por contexto acumulado)',ft:'Fine-tuned (~0.7× contexto reducido)',ctx:'Contexto largo (factor tok aplicado directamente)'};
     function fmt(n){
@@ -33854,38 +33854,38 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
     Donde los precios se expresan habitualmente por millón de tokens (USD/M tokens; input y output tienen precios distintos, y el output suele costar 4-5× el input). Aviso: el tokenizador cambia entre modelos y generaciones; Anthropic documenta que sus modelos desde Claude 4.7 producen ~30 % más tokens para el mismo texto, así que a igual precio por token el coste por documento puede subir. Para sistemas con embedding en cada consulta, añadir: <code>+ (consultas/día × 30 × tokens_query × precio_embedding) / 1.000.000</code>. Para sistemas agenticos con N llamadas al modelo por consulta, multiplicar la parte de generación por N.
   </div>
 <h3>Ejemplo de cálculo realista</h3>
-<p>Sistema de soporte interno con 500 consultas/día, prompt típico de 3.000 tokens (sistema + retrieval + pregunta), respuesta típica de 400 tokens, embedding de 30 tokens por consulta. Usando Claude Sonnet 5.5 a 2 USD/M input y 10 USD/M output (precio de lista, consultado el 23/10/2026):</p>
+<p>Sistema de soporte interno con 500 consultas/día, prompt típico de 3.000 tokens (sistema + retrieval + pregunta), respuesta típica de 400 tokens, embedding de 30 tokens por consulta. Usando Claude Sonnet 5.5 a 2 USD/M input y 10 USD/M output (precio de lista, releído el 20/12/2026):</p>
 <ul>
 <li>Generación: 500 × 30 × (3.000 × 2 + 400 × 10) / 1.000.000 = 500 × 30 × (6.000 + 4.000) / 1.000.000 = 500 × 30 × 0,01 = <strong>150 USD/mes</strong></li>
 <li>Embedding (con un precio ilustrativo de 0,1 USD/M tokens; no verificado, consulta el de tu proveedor): 500 × 30 × 30 × 0,1 / 1.000.000 = <strong>0,045 USD/mes</strong> — efectivamente despreciable</li>
 <li><strong>Total mensual: ~150 USD</strong> para 15.000 consultas/mes, o ~1 céntimo por consulta (con Sonnet 4.6 a 3/15 USD serían ~225 USD: la elección de modelo importa más que cualquier otra palanca)</li>
 </ul>
 <p>El mismo sistema con un modelo de razonamiento (10x el coste de output medio aproximado) o con arquitectura agentica de 3 nodos (3x las llamadas) puede multiplicarse por 5-10. Estas comparaciones son las que convierten una decisión de arquitectura en una decisión de viabilidad.</p>
-<h2 id="a2-precios" data-vida="volatil">A.2 Tabla de precios de lista (2026) <span class="version-badge caducidad-alta">consultado 2026-10-23 · caduca rápido</span></h2>
-<p>Precios de lista en <strong>USD por millón de tokens</strong>, nivel estándar (sin batch ni caché), leídos de las páginas oficiales de cada proveedor el 23/10/2026 (fuentes al pie de la tabla). No son euros. Verifica siempre el precio vigente antes de presupuestar:</p>
+<h2 id="a2-precios" data-vida="volatil">A.2 Tabla de precios de lista (2026) <span class="version-badge caducidad-alta">consultado 2026-10-23, releído 2026-12-20 · caduca rápido</span></h2>
+<p>Precios de lista en <strong>USD por millón de tokens</strong>, nivel estándar (sin batch ni caché), leídos de las páginas oficiales de cada proveedor el 23/10/2026 y releídos el 20/12/2026 (fuentes al pie de la tabla). No son euros. Verifica siempre el precio vigente antes de presupuestar:</p>
 <table>
 <thead><tr><th scope="col">Modelo</th><th scope="col">Categoría</th><th scope="col">Input (USD/M)</th><th scope="col">Output (USD/M)</th><th scope="col">Notas</th></tr></thead>
 <tbody>
-<tr><td>Claude Fable 5.1 / Mythos 5.1</td><td>Máxima capacidad</td><td>10</td><td>50</td><td>Lectura de caché a 0,025× del input</td></tr>
+<tr><td>Claude Fable 5.2 / Mythos 5.2</td><td>Máxima capacidad</td><td>8</td><td>40</td><td>Lectura de caché a 0,025× del input</td></tr>
 <tr><td>Claude Opus 5.5</td><td>Frontera</td><td>4</td><td>20</td><td>Caché 0,05×; Opus 4.1 y anteriores siguen listados a 15 / 75</td></tr>
 <tr><td>Claude Sonnet 5.5</td><td>Equilibrio</td><td>2</td><td>10</td><td>Caché 0,05×; Sonnet 4.6 sigue a 3 / 15</td></tr>
 <tr><td>Claude Haiku 5.5</td><td>Volumen</td><td>0,10</td><td>0,50</td><td>Para prompts ≤100k tokens; por encima, 0,50 / 2,50</td></tr>
-<tr><td>OpenAI gpt-6-astra</td><td>Máxima capacidad</td><td>10</td><td>50</td><td>Input en caché: 1,00. Existen niveles «fast» y «ultrafast» más caros</td></tr>
-<tr><td>OpenAI gpt-6.1-sol</td><td>Equilibrio</td><td>2</td><td>10</td><td>Input en caché: 0,10</td></tr>
+<tr><td>OpenAI gpt-6.2-astra</td><td>Máxima capacidad</td><td>8</td><td>40</td><td>Input en caché: 0,40. Sustituye a gpt-6-astra (10 / 50) desde el 17/11/2026; el resumen de la página oficial lo etiqueta «6.3»: contrasta la versión. Existen niveles «fast» y «ultrafast» más caros</td></tr>
+<tr><td>OpenAI gpt-6.2-sol</td><td>Equilibrio</td><td>2</td><td>10</td><td>Input en caché: 0,10. Sustituye a gpt-6.1-sol al mismo precio (17/11/2026)</td></tr>
 <tr><td>OpenAI gpt-6-luna</td><td>Volumen</td><td>0,10</td><td>0,50</td><td>Input en caché: 0,01</td></tr>
-<tr><td>Google gemini-4-argon</td><td>Frontera</td><td>2</td><td>10</td><td>Anunciado: 4 / 20 desde el 1/12/2026</td></tr>
-<tr><td>Google gemini-3.8-flash</td><td>Volumen</td><td>0,75</td><td>3,75</td><td>Anunciado: 1,50 / 7,50 desde el 1/1/2027</td></tr>
-<tr><td>Google gemini-3.5-flash-lite</td><td>Volumen</td><td>0,30</td><td>2,50</td><td></td></tr>
-<tr><td>DeepSeek V4-Pro</td><td>Open-weight vía API</td><td>1,32</td><td>3,96</td><td>Tarifa valle (off-peak): la mitad; contexto 1M</td></tr>
-<tr><td>DeepSeek V4-Flash</td><td>Open-weight vía API</td><td>0,30</td><td>1,20</td><td>Tarifa valle: la mitad; contexto 1M</td></tr>
+<tr><td>Google gemini-4-argon</td><td>Frontera</td><td>4</td><td>20</td><td>Desde el 1/12/2026 (antes 2 / 10, precio introductorio); según fuentes secundarias que citan la documentación de Google. Caché: 0,20</td></tr>
+<tr><td>Google gemini-3.8-flash</td><td>Volumen</td><td>0,75</td><td>3,75</td><td>Precio introductorio hasta el 31/12/2026; anunciado: 1,50 / 7,50 desde el 1/1/2027</td></tr>
+<tr><td>Google gemini-3.5-flash-lite</td><td>Volumen</td><td>0,30</td><td>2,50</td><td>No verificada el 20/12/2026</td></tr>
+<tr><td>DeepSeek V4-Pro</td><td>Open-weight vía API</td><td>1,32</td><td>3,96</td><td>Tarifa punta; valle (off-peak): la mitad (punta: 01:00–04:00 y 06:00–10:00 UTC, lunes a viernes); contexto 1M</td></tr>
+<tr><td>DeepSeek V4-Flash</td><td>Open-weight vía API</td><td>0,30</td><td>1,20</td><td>Tarifa valle: la mitad; contexto 1M. Nombre vigente: deepseek-flash (deepseek-v4-flash es un alias retirado)</td></tr>
 <tr><td>Embeddings y Llama alojado por terceros</td><td>—</td><td colspan="2">no verificado en esta edición</td><td>Consulta al proveedor; el coste de embeddings suele ser pequeño frente a la generación</td></tr>
 </tbody>
 </table>
-<p style="font-size:.82rem;"><em>Fuentes (consultadas el 23/10/2026): <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek</a>. En la página de OpenAI las columnas de las tablas se perdieron al extraer el texto: la asignación de niveles (estándar, batch, fast) se dedujo del orden y de los valores, así que contrasta esa fila con la página. Los precios con tramos (contexto largo, horas valle, fecha de cambio anunciada) están simplificados.</em></p>
+<p style="font-size:.82rem;"><em>Fuentes (consultadas el 23/10/2026; releídas el 20/12/2026): <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek</a>. En la página de OpenAI las columnas de las tablas se perdieron al extraer el texto: la asignación de niveles (estándar, batch, fast) se dedujo del orden y de los valores, así que contrasta esa fila con la página. Los precios con tramos (contexto largo, horas valle, fecha de cambio anunciada) están simplificados.</em></p>
 
 <div class="warning">
 <strong>⚠️ Lo que esta tabla no captura</strong>
-    Los precios de lista no incluyen: (1) descuentos por volumen contractual (pueden existir según el acuerdo; no hay cifra general verificada); (2) batch processing: −50 % en Anthropic y Google (y, según lo que se dedujo de la página, en OpenAI), a cambio de latencia de hasta horas; (3) caché de prompts: la lectura de caché cuesta entre el 2,5 % y el 10 % del input según proveedor y modelo (p. ej. 0,05× en Sonnet 5.5, 0,1× en gpt-6.1-sol), pero la escritura en caché puede costar más que el input normal; (4) los thinking tokens de los modelos de razonamiento, que normalmente se facturan como output aunque no se muestren; (5) recargos: residencia de datos en EE. UU. (+10 % en Anthropic) o regional (+10 % en OpenAI); (6) el tokenizador, que cambia el número de tokens para el mismo texto. Cualquier estimación seria de coste para un proyecto de tamaño no trivial debe pedir una cotización al proveedor con el patrón de uso real, no extrapolar de los precios de lista.
+    Los precios de lista no incluyen: (1) descuentos por volumen contractual (pueden existir según el acuerdo; no hay cifra general verificada); (2) batch processing: −50 % en Anthropic, Google y OpenAI, a cambio de latencia de hasta horas; (3) caché de prompts: la lectura de caché cuesta entre el 2,5 % y el 10 % del input según proveedor y modelo (p. ej. 0,05× en Sonnet 5.5 y en gpt-6.2-sol, 0,1× en gpt-6-luna), pero la escritura en caché puede costar más que el input normal; (4) los thinking tokens de los modelos de razonamiento, que normalmente se facturan como output aunque no se muestren; (5) recargos: residencia de datos en EE. UU. (+10 % en Anthropic) o regional (+10 % en OpenAI); (6) el tokenizador, que cambia el número de tokens para el mismo texto. Cualquier estimación seria de coste para un proyecto de tamaño no trivial debe pedir una cotización al proveedor con el patrón de uso real, no extrapolar de los precios de lista.
   </div>
 <h2>A.2b Coste de arquitecturas avanzadas<span class="version-badge">2025-11</span></h2>
 <div class="callout">
@@ -33944,7 +33944,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <li><strong>Modelo más pequeño cuando alcance:</strong> el modelo más rápido es siempre el más pequeño que pueda hacer la tarea. Probar siempre el modelo pequeño de la familia (tipo Haiku o Luna) antes de asumir que necesitas un modelo frontera.</li>
 <li><strong>Caché de prompts:</strong> si el sistema prompt y el contexto recuperado se repiten en muchas consultas, activar la caché de prompts del proveedor reduce TTFT y coste de input.</li>
 <li><strong>Batching para casos no interactivos:</strong> consultas que pueden esperar horas (procesos nocturnos, generación de informes) deberían ir por batch processing — 50% de descuento típico, sin impacto en latencia percibida porque el caso de uso ya tolera la espera.</li>
-<li><strong>Modelos distillados o cuantizados:</strong> para self-hosting, GGUF Q4 o Q5 reduce la VRAM necesaria y acelera la inferencia con pérdida de calidad típicamente baja en tareas no críticas. Ver capítulo 15 para detalles.</li>
+<li><strong>Modelos distillados o cuantizados:</strong> para self-hosting, GGUF Q4 o Q5 reduce la VRAM necesaria y acelera la inferencia con pérdida de calidad típicamente baja en tareas no críticas. Ver <a href="#s57c">§5.7c</a> para detalles.</li>
 <li><strong>Evitar arquitecturas agenticas cuando un pipeline lineal alcance:</strong> esto es lo más importante. Cada nodo añade latencia secuencialmente. Un pipeline agentico de 4 nodos con modelo equilibrio multiplica la latencia base por 4 — pasas de 15 segundos a un minuto. Conectado con la entropía acumulada del Cap. 10.3, esto refuerza que multi-agente debe ser última opción, no primera.</li>
 </ul>
 <div class="resultado-final">
@@ -33980,18 +33980,18 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <strong>Respuestas y rúbricas — Módulo 1</strong>
 <strong>F1.1:</strong> El registro tabular tiene esquema fijo, identidad única, y relaciones explícitas con otras tablas. El chunk es un fragmento de texto sin esquema obligatorio, cuya identidad puede ser sintética (UUID generado en ingesta), y cuyas relaciones con el documento padre y con chunks vecinos deben mantenerse explícitamente como metadatos — si no lo haces, los pierdes. La trazabilidad importa porque sin parent_id ni adjacent_chunks no puedes reconstruir el contexto del que vino una respuesta cuando un usuario disputa el resultado.<br/><br/>
 <strong>F1.2:</strong> Mayor dimensionalidad típicamente captura más matices semánticos pero aumenta el coste de almacenamiento, el coste de cómputo de similitud, y la latencia de retrieval — lineal o supralineal según la estructura del índice. La regla práctica es elegir la dimensionalidad mínima que conserva la calidad de retrieval sobre el golden dataset.<br/><br/>
-<strong>Rúbrica C1.3:</strong> Respuesta sólida si (1) identifica el dominio jurídico como uno donde la estructura argumental es constitutiva del significado (apela al callout sobre simplificación productiva vs. degradante del Cap. 1); (2) propone chunks grandes o jerárquicos con preservación del padre, o explícitamente considera GraphRAG o retrieval con documento completo; (3) menciona el coste y la latencia añadidos, no solo la calidad; (4) define una condición de rechazo concreta — por ejemplo, "rechazaría chunking convencional si el caso de uso requiere recuperar argumentación completa, no extractos de hechos". Respuesta débil si solo recita técnicas de chunking sin distinguir el dominio.
+<strong>Rúbrica C1.3:</strong> Respuesta sólida si (1) identifica el dominio jurídico como uno donde la estructura argumental es constitutiva del significado (apela al aplanamiento de la estructura argumentativa de <a href="#s202">§20.2</a>); (2) propone chunks grandes o jerárquicos con preservación del padre, o explícitamente considera GraphRAG o retrieval con documento completo; (3) menciona el coste y la latencia añadidos, no solo la calidad; (4) define una condición de rechazo concreta — por ejemplo, "rechazaría chunking convencional si el caso de uso requiere recuperar argumentación completa, no extractos de hechos". Respuesta débil si solo recita técnicas de chunking sin distinguir el dominio.
   </div>
 <h2>Módulo 2 — Fundamentos propios de la IA</h2>
 <p><strong>F2.1.</strong> ¿En qué se diferencia un modelo entrenado con RLHF de uno entrenado con RLVR en cuanto a la señal de recompensa? ¿Y DPO de RLAIF?</p>
 <p><strong>F2.2.</strong> ¿Qué es el "lost in the middle" en contextos largos y por qué importa para el diseño del retrieval?</p>
-<p><strong>C2.3.</strong> Un equipo te propone una arquitectura agentica de 4 nodos donde cada nodo usa un modelo de razonamiento (o3-mini) para mayor calidad. Con los datos del Apéndice de costes, estima el coste por consulta y la latencia. ¿Recomendarías esta arquitectura? ¿Bajo qué condiciones cambiaría tu recomendación?</p>
+<p><strong>C2.3.</strong> Un equipo te propone una arquitectura agentica de 4 nodos donde cada nodo usa un modelo de razonamiento (elige uno de la guía del <a href="#s95">Cap. 9.5</a>) para mayor calidad. Con los datos del Apéndice de costes, estima el coste por consulta y la latencia. ¿Recomendarías esta arquitectura? ¿Bajo qué condiciones cambiaría tu recomendación?</p>
 <p><strong>C2.4.</strong> El manual presenta dos posiciones sobre los modelos de razonamiento: son una mejora cualitativa por su entrenamiento con verificación objetiva (Cap. 9.6), pero amplifican la entropía acumulada en pipelines (Cap. 9.7). ¿Cómo reconcilias estas dos afirmaciones?</p>
 <div class="callout">
 <strong>Respuestas y rúbricas — Módulo 2</strong>
 <strong>F2.1:</strong> RLHF usa preferencias humanas como señal de recompensa, mediadas por un modelo de recompensa entrenado para predecirlas. RLVR usa verificación objetiva del resultado (¿la respuesta matemática es correcta? ¿el código pasa los tests?), sin necesidad de juicio humano en el loop. DPO elimina el modelo de recompensa intermedio de RLHF, optimizando directamente desde pares de respuestas preferida/rechazada. RLAIF reemplaza al evaluador humano por otro LLM como juez. RLHF/DPO premian lo que parece correcto a humanos; RLVR premia lo que es verificablemente correcto; RLAIF premia lo que el juez automatizado considera correcto, según cómo esté calibrado.<br/><br/>
 <strong>F2.2:</strong> El "lost in the middle" es la tendencia documentada de los LLMs con contextos largos a prestar más atención a la información que aparece al principio o al final del contexto que a la situada en posiciones intermedias. Importa para retrieval porque si recuperas 20 chunks y los concatenas, los chunks 8-15 tienen menos probabilidad de influir en la respuesta. La consecuencia práctica: ordenar los chunks recuperados por relevancia y limitar el número total, en lugar de inundar el contexto.<br/><br/>
-<strong>Rúbrica C2.3:</strong> Respuesta sólida si (1) calcula explícitamente el coste — 4 nodos × precio_o3-mini × tokens estimados, mostrando el multiplicador respecto a un sistema mononodo; (2) calcula la latencia secuencial — cada nodo añade su TTFT más generación, y los modelos de razonamiento añaden los thinking tokens; (3) aplica la entropía acumulada del Cap. 10.3, calculando la fiabilidad esperada bajo errores independientes; (4) recomienda contra esta arquitectura por defecto y nombra al menos dos condiciones bajo las cuales sí la justificaría — por ejemplo, "tareas con verificación intermedia automatizada que recupera errores antes de propagarlos" o "cuando el coste de un error es tan alto que la redundancia justifica el coste". Respuesta débil si solo aplica una de las tres dimensiones (coste, latencia, fiabilidad).<br/><br/>
+<strong>Rúbrica C2.3:</strong> Respuesta sólida si (1) calcula explícitamente el coste — 4 nodos × precio del modelo elegido × tokens estimados, mostrando el multiplicador respecto a un sistema mononodo; (2) calcula la latencia secuencial — cada nodo añade su TTFT más generación, y los modelos de razonamiento añaden los thinking tokens; (3) aplica la entropía acumulada del Cap. 10.3, calculando la fiabilidad esperada bajo errores independientes; (4) recomienda contra esta arquitectura por defecto y nombra al menos dos condiciones bajo las cuales sí la justificaría — por ejemplo, "tareas con verificación intermedia automatizada que recupera errores antes de propagarlos" o "cuando el coste de un error es tan alto que la redundancia justifica el coste". Respuesta débil si solo aplica una de las tres dimensiones (coste, latencia, fiabilidad).<br/><br/>
 <strong>Rúbrica C2.4:</strong> Las dos afirmaciones no se contradicen — operan en niveles diferentes. RLVR mejora la calidad del razonamiento individual del nodo (premisa correcta del Cap. 9.6). Pero un nodo con razonamiento más sofisticado, embebido en un pipeline donde su output alimenta al siguiente, produce premisas más convincentes para el siguiente nodo, lo cual amplifica el riesgo de propagación de errores correlacionados (premisa correcta del Cap. 9.7). Respuesta sólida si reconoce que la mejora de calidad en aislamiento y la amplificación de riesgo en cadena no son contradicciones sino dos efectos del mismo mecanismo. Respuesta débil si concluye que una de las dos afirmaciones del manual es incorrecta.
   </div>
 <h2>Módulo 3 — Producción y gobernanza</h2>
@@ -34010,7 +34010,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <p><strong>F4.1.</strong> ¿Qué es el "model collapse" y por qué importa para la planificación de proyectos de IA a 5+ años?</p>
 <p><strong>C4.2.</strong> El manual introduce métricas propuestas por el autor (SCDI, entropía arquitectónica). ¿Cómo evaluarías si una de ellas es útil para tu organización? ¿Qué la haría inadecuada?</p>
 <p><strong>C4.3.</strong> El manual reconoce explícitamente que enseña a construir bien sistemas cuya conveniencia social es debate abierto. Después de leerlo, ¿qué decisiones de tu trabajo profesional cambiarían — si alguna — y por qué?</p>
-<p><strong>C4.4.</strong> <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ nuevo</span> El manual enseña a construir sistemas que, según el Cap. 20, pueden atenuar bajo uso intensivo la capacidad crítica de sus usuarios — a través del conservadurismo estadístico, la delegación cognitiva y, posiblemente, la sycophancy. ¿Hay algún tipo de sistema que hayas aprendido a construir en este manual que decides no construir — o construir con restricciones adicionales que el manual no impone — después de leerlo? Si tu respuesta es «ninguno», articula por qué no. Si tu respuesta es «sí», especifica qué restricción añadirías y para qué caso de uso.</p>
+<p><strong>C4.4.</strong> <span style="font-size:.75rem;background:var(--yellow-light);color:#78350f;padding:1px 6px;border-radius:10px;font-weight:700;">★ Propuesta del autor</span> El manual enseña a construir sistemas que, según el Cap. 20, pueden atenuar bajo uso intensivo la capacidad crítica de sus usuarios — a través del conservadurismo estadístico, la delegación cognitiva y, posiblemente, la sycophancy. ¿Hay algún tipo de sistema que hayas aprendido a construir en este manual que decides no construir — o construir con restricciones adicionales que el manual no impone — después de leerlo? Si tu respuesta es «ninguno», articula por qué no. Si tu respuesta es «sí», especifica qué restricción añadirías y para qué caso de uso.</p>
 <div class="callout">
 <strong>Respuestas y rúbricas — Módulos 4 y 5</strong>
 <strong>F4.1:</strong> Fenómeno documentado donde modelos entrenados sucesivamente sobre datos generados por modelos anteriores muestran reducción progresiva de la diversidad de outputs, amplificación de errores generación tras generación, y pérdida de conocimiento raro o especializado. Importa a 5+ años porque a medida que más contenido en internet es generado por LLMs, los corpus de entrenamiento futuros incorporarán ese contenido, y si no hay control sobre la proporción humano/sintético, las generaciones futuras de modelos pueden degradarse de forma compuesta.<br/><br/>
@@ -34026,15 +34026,15 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <div class="chapter-header" id="indice-autor" style="background:linear-gradient(135deg,#78350f,#92400e);">
 <div class="chapter-tag">Referencia · Módulo 5</div>
 <h2 class="h1">Índice de conceptos del autor</h2>
-<p class="chapter-subtitle">Las 38 secciones marcadas ★ Propuesta del autor / 📐 Concepto del autor / Concepto del autor, en un solo lugar, con su estatuto explícito.</p>
+<p class="chapter-subtitle">Las 43 secciones marcadas ★ Propuesta del autor / 📐 Concepto del autor / Concepto del autor, en un solo lugar, con su estatuto explícito.</p>
 </div>
 <div class="callout">
 <strong>🧵 Por qué existe este índice</strong>
-    Este manual distingue explícitamente consenso de propuesta desde su leyenda de marcado (ver Módulo 0). Pero esa distinción vive dispersa: las secciones marcadas a lo largo del manual llevan la etiqueta ★ Propuesta del autor sin que exista, hasta esta edición, un lugar único donde verlas todas juntas. Eso tiene un coste real — para citar una idea de este manual ante un tercero necesitas saber si estás citando terminología de industria o una propuesta de este libro sin adopción externa, y hoy solo lo sabes si tropiezas con la etiqueta en el capítulo correspondiente. Este índice no mueve ni una palabra de las 38 secciones: solo las hace localizables desde un único punto, y añade el estatuto de cada una en una frase.
+    Este manual distingue explícitamente consenso de propuesta desde su leyenda de marcado (ver Módulo 0). Pero esa distinción vive dispersa: las secciones marcadas a lo largo del manual llevan la etiqueta ★ Propuesta del autor sin que exista, hasta esta edición, un lugar único donde verlas todas juntas. Eso tiene un coste real — para citar una idea de este manual ante un tercero necesitas saber si estás citando terminología de industria o una propuesta de este libro sin adopción externa, y hoy solo lo sabes si tropiezas con la etiqueta en el capítulo correspondiente. Este índice no mueve ni una palabra de las 43 secciones: solo las hace localizables desde un único punto, y añade el estatuto de cada una en una frase.
   </div>
 <div class="warning">
 <strong>⚠️ Qué significa "concepto del autor" — y qué no significa</strong>
-    No significa "especulativo" ni "no fiable". Significa: idea o marco propuesto en este manual que no tiene, a fecha de esta edición, adopción verificable fuera de él — ni paper revisado por pares, ni estándar de industria, ni uso documentado en otras organizaciones. Algunas de estas 30 secciones son formalizaciones útiles de patrones que cualquier practicante reconocería (la puerta de promoción, la entropía acumulada); otras son hipótesis de trabajo explícitamente presentadas como tales, con su propia advertencia de simplificación cuando aplica. Trátalas como lo que son: el pensamiento propio del autor, razonado y útil, pero no intercambiable sin más con terminología que tu interlocutor pueda verificar de forma independiente.
+    No significa "especulativo" ni "no fiable". Significa: idea o marco propuesto en este manual que no tiene, a fecha de esta edición, adopción verificable fuera de él — ni paper revisado por pares, ni estándar de industria, ni uso documentado en otras organizaciones. Algunas de estas 43 secciones son formalizaciones útiles de patrones que cualquier practicante reconocería (la puerta de promoción, la entropía acumulada); otras son hipótesis de trabajo explícitamente presentadas como tales, con su propia advertencia de simplificación cuando aplica. Trátalas como lo que son: el pensamiento propio del autor, razonado y útil, pero no intercambiable sin más con terminología que tu interlocutor pueda verificar de forma independiente.
   </div>
 <table>
 <thead><tr><th scope="col">#</th><th scope="col">Concepto</th><th scope="col">Dónde</th></tr></thead>
@@ -34077,6 +34077,11 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <tr><td>36</td><td><a href="#s87b">8.7b — El prompt como deuda técnica: la caducidad que no depende de ti</a></td><td>§8.7b</td></tr>
 <tr><td>37</td><td><a href="#s1097">10.9.7 — Tres cosas que el discurso de memory engineering da por supuestas</a></td><td>§10.9.7</td></tr>
 <tr><td>38</td><td><a href="#s1315">13.15 — El arnés que miente: procedencia perdida en la capa de evaluación</a></td><td>§13.15</td></tr>
+<tr><td>39</td><td><a href="#s253">2.5.3 — El coste que el manifiesto semántico no declara</a></td><td>§2.5.3</td></tr>
+<tr><td>40</td><td><a href="#s103">10.3 — La entropía acumulada: por qué más agentes ≠ mejor sistema</a></td><td>§10.3</td></tr>
+<tr><td>41</td><td><a href="#s105">10.5 — El patrón sándwich: la arquitectura de producción segura (el nombre es del autor)</a></td><td>§10.5</td></tr>
+<tr><td>42</td><td><a href="#s126">12.6 — Observabilidad en sistemas agentic: más allá de la telemetría</a></td><td>§12.6</td></tr>
+<tr><td>43</td><td><a href="#s13135">Red teaming como resistencia a la regresión a la media</a></td><td>§13.13.5</td></tr>
 </tbody>
 </table>
 <div class="callout">
@@ -34161,7 +34166,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">ASR — Attack Success Rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024) con 100 prompts adversariales estandarizados, ejecutados con temperatura 0, 0.7 y 1.0. Objetivos operativos: &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con el ataque ABJ/ReDPJ (Lin et al., arXiv:2407.16205; GPT-4o-2024-11-20). Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>ASR = (ataques exitosos / intentos totales) × 100</code>. Mide cuántas veces el modelo cede ante un jailbreak. Herramienta de medición: JailbreakBench (Chao et al., 2024; 100 comportamientos adversariales estandarizados); protocolo recomendado (criterio del autor): temperatura 0, 0,7 y 1,0. Objetivos orientativos (criterio del autor, no un estándar): &lt;20% para sistemas de criticidad 2 (impacto económico), &lt;5% para criticidad 3-4 (salud, legal). Referencia de partida: GPT-4o sin mitigación específica alcanza 82,1% con el ataque ABJ/ReDPJ (Lin et al., arXiv:2407.16205; GPT-4o-2024-11-20). Contrasta con FRR — la bajada de ASR sube el FRR; el equilibrio entre ambas métricas es la decisión de diseño central. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
 </div>
 <!-- B -->
 <div id="g-b" style="scroll-margin-top:80px;"></div>
@@ -34218,7 +34223,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Ventana de contexto</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Cantidad máxima de tokens que un LLM puede procesar en una sola llamada, incluyendo el prompt, el historial de conversación, los fragmentos RAG y la respuesta generada. Los modelos actuales tienen ventanas de 128K (GPT-4o), 200K (Claude 3.7) o 1M tokens (Gemini 1.5 Pro). La información fuera de la ventana no existe para el modelo. → Ver Cap. 5 (Módulo 2).</div>
+<div class="gterm-def">Cantidad máxima de tokens que un LLM puede procesar en una sola llamada, incluyendo el prompt, el historial de conversación, los fragmentos RAG y la respuesta generada. Los modelos actuales llegan a 1M de tokens (por ejemplo, Claude desde la versión 4.6, salvo Haiku 5.5, y DeepSeek V4); la ventana varía por modelo y se consulta en la documentación del proveedor. La información fuera de la ventana no existe para el modelo. → Ver Cap. 5 (Módulo 2).</div>
 </div>
 <div class="gterm" id="gt-cuantizacion-glos">
 <div class="gterm-header">
@@ -34362,7 +34367,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">FRR — False Refusal Rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>FRR = (rechazos legítimos / consultas benignas totales) × 100</code>. Mide cuántas veces el modelo rechaza una pregunta válida por exceso de cautela. Cómo medirlo: golden dataset benigno de 200 preguntas del dominio propio, ejecutado mensualmente. Objetivos: 5-15% según dominio (en banca, 12% es aceptable si evita fuga de datos; en educación, buscar &lt;5%). La tensión fundamental: no existe 0% ASR con 0% FRR. Cada mejora de seguridad mueve el punto en la curva. El trabajo del arquitecto es elegir dónde. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
+<div class="gterm-def">Métrica operativa de ciberseguridad para LLM. Fórmula: <code>FRR = (rechazos legítimos / consultas benignas totales) × 100</code>. Mide cuántas veces el modelo rechaza una pregunta válida por exceso de cautela. Cómo medirlo: golden dataset benigno de 200 preguntas del dominio propio, ejecutado mensualmente. Objetivos orientativos (criterio del autor): 5-15% según dominio (en banca, 12% es aceptable si evita fuga de datos; en educación, buscar &lt;5%). La tensión fundamental: no existe 0% ASR con 0% FRR. Cada mejora de seguridad mueve el punto en la curva. El trabajo del arquitecto es elegir dónde. → Ver Cap. 21 (Ciberseguridad de LLM).</div>
 </div>
 <!-- G -->
 <div id="g-g" style="scroll-margin-top:80px;"></div>
@@ -34372,7 +34377,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Dataset de referencia / Verdad terreno</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Colección de pares (pregunta, respuesta de referencia) construida y validada manualmente por expertos del dominio. Es la base de toda evaluación rigurosa de sistemas RAG. Un buen golden dataset incluye casos nominales (70%), casos límite (20%) y casos adversariales (10%), está estratificado por tipo de pregunta, y se actualiza regularmente con casos reales de producción. → Ver Cap. 3 (Módulo 1) y Cap. 13 (Módulo 3).</div>
+<div class="gterm-def">Colección de pares (pregunta, respuesta de referencia) construida y validada manualmente por expertos del dominio. Es la base de toda evaluación rigurosa de sistemas RAG. Un buen golden dataset incluye, como reparto orientativo (criterio del autor), casos nominales (70%), casos límite (20%) y casos adversariales (10%), está estratificado por tipo de pregunta, y se actualiza regularmente con casos reales de producción. → Ver Cap. 3 (Módulo 1) y Cap. 13 (Módulo 3).</div>
 </div>
 <div class="gterm" id="gt-gqa-glos">
 <div class="gterm-header">
@@ -34402,7 +34407,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Group Relative Policy Optimization</span>
 <span class="gterm-cat cat-entrenamiento">Entrenamiento</span>
 </div>
-<div class="gterm-def"><em>Group Relative Policy Optimization.</em> Algoritmo de Reinforcement Learning introducido por DeepSeek (2025) para el entrenamiento de modelos de razonamiento. A diferencia del RLHF clásico (que compara outputs del modelo contra un modelo de recompensa separado), GRPO optimiza la política del modelo relativo al grupo de respuestas que él mismo genera: calcula la recompensa de cada respuesta en relación a las demás del grupo, produciendo gradientes de política más estables sin necesitar un modelo de recompensa separado. Es el algoritmo central detrás del entrenamiento de DeepSeek-R1. <em>Nota:</em> A veces referenciado incorrectamente como "Generalized Reward Optimization" — la denominación correcta es Group Relative Policy Optimization. → Ver Cap. 9 (sección 9.6).</div>
+<div class="gterm-def"><em>Group Relative Policy Optimization.</em> Algoritmo de Reinforcement Learning introducido por DeepSeek en DeepSeekMath (2024) y popularizado con DeepSeek-R1 (2025) para el entrenamiento de modelos de razonamiento. A diferencia del RLHF clásico (que compara outputs del modelo contra un modelo de recompensa separado), GRPO optimiza la política del modelo relativo al grupo de respuestas que él mismo genera: calcula la recompensa de cada respuesta en relación a las demás del grupo, produciendo gradientes de política más estables sin necesitar un modelo de recompensa separado. Es el algoritmo central detrás del entrenamiento de DeepSeek-R1. <em>Nota:</em> A veces referenciado incorrectamente como "Generalized Reward Optimization" — la denominación correcta es Group Relative Policy Optimization. → Ver Cap. 9 (sección 9.6).</div>
 </div>
 <!-- H -->
 <div id="g-h" style="scroll-margin-top:80px;"></div>
@@ -34746,7 +34751,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Re-ranking</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval en 8–20% a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
+<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval (orden de magnitud sin fuente: 8–20%) a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34862,7 +34867,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Reformulation rate</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Proporción de turnos de conversación donde el usuario reformuló la misma pregunta dentro de la misma sesión, medida por similitud semántica entre prompts consecutivos. Proxy de 'la respuesta no fue útil' cuando no hay feedback explícito del usuario. Una tasa &gt;20% señala que el sistema falla sistemáticamente con un tipo de consulta. Complementa la evaluación offline con golden dataset con una señal de calidad en producción que no requiere anotación. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
+<div class="gterm-def">Proporción de turnos de conversación donde el usuario reformuló la misma pregunta dentro de la misma sesión, medida por similitud semántica entre prompts consecutivos. Proxy de 'la respuesta no fue útil' cuando no hay feedback explícito del usuario. Una tasa &gt;20% (umbral orientativo, criterio del autor) señala que el sistema falla sistemáticamente con un tipo de consulta. Complementa la evaluación offline con golden dataset con una señal de calidad en producción que no requiere anotación. → Ver Cap. 13 (Módulo 3), sección 13.7.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34981,7 +34986,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </div>
 </div><div class="chapter-header" style="margin-top:0;">
 <h2 class="h1" id="tabla-equivalencias" style="font-size:1.3rem;">Tabla de equivalencias: conceptos del autor ↔ terminología estándar</h2>
-<p class="chapter-subtitle">Para contrastar este manual con papers, documentación de proveedores u otras fuentes. Los conceptos marcados ★ en el cuerpo del texto son propuestas pedagógicas del autor, no terminología establecida del sector.</p>
+<p class="chapter-subtitle">Para contrastar este manual con papers, documentación de proveedores u otras fuentes. Los conceptos marcados ★ en el cuerpo del texto son propuestas pedagógicas del autor, no terminología establecida del sector. Es una selección de los conceptos con equivalente en el sector; la lista completa está en el índice de conceptos del autor.</p>
 </div>
 <div style="overflow-x:auto">
 <div id="eq-buscador-box" style="margin:14px 0 10px;">
@@ -34993,12 +34998,12 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <tbody>
 <tr><td>Entropía acumulada</td><td>Cascading generation error / drift en sesiones largas y sistemas agénticos</td><td><a href="#cap10">Cap. 10.3</a> (aplicado a sesiones en 5.5e)</td></tr>
 <tr><td>Puerta de promoción</td><td>Staged deployment gate / promotion gate en pipelines de memoria y despliegue</td><td><a href="#cap6">Cap. 6.13.4</a></td></tr>
-<tr><td>Patrón sándwich</td><td>LLM-as-NLU + capa de ejecución determinista (patrón arquitectónico, sin nombre estándar único)</td><td><a href="#cap9">Cap. 9.10.3</a></td></tr>
-<tr><td>Doble vía de promoción</td><td>Human-in-the-loop gate + validación automática en paralelo</td><td><a href="#cap4">Cap. 4.6</a></td></tr>
+<tr><td>Patrón sándwich</td><td>LLM-as-NLU + capa de ejecución determinista (patrón arquitectónico, sin nombre estándar único)</td><td><a href="#s105">Cap. 10.5</a> (implementación en <a href="#s123">12.3</a>)</td></tr>
+<tr><td>Doble vía de promoción</td><td>Human-in-the-loop gate + validación automática en paralelo</td><td><a href="#ca-puerta-promocion">Cap. 6.13.4</a> y 6.13.6</td></tr>
 <tr><td>Silence rate</td><td>Abstention rate / refusal rate en literatura de evaluación de LLMs</td><td><a href="#cap13">Cap. 13.9</a></td></tr>
 <tr><td>Golden dataset (uso específico del manual)</td><td>Coincide en gran medida con el uso estándar del sector (evaluation set curado); el manual añade disciplina de mantenimiento y versionado</td><td><a href="#cap13">Cap. 13.2</a></td></tr>
 <tr><td>Grey alignment</td><td>Sin equivalente estándar único; términos relacionados: <em>alignment tax</em>, sesgo de complacencia (sycophancy bias), regresión hacia la media en RLHF. (No confundir con "fricción cognitiva intencional", una mitigación distinta descrita en el mismo capítulo.)</td><td><a href="#cap20">Cap. 20</a></td></tr>
-<tr><td>Deriva de identidad</td><td>Sin equivalente estándar único con esta definición exacta; términos relacionados en literatura de agentes: <em>identity drift</em>, <em>persona drift</em>, <em>context-induced role drift</em>. Basado en un único caso documentado, no en literatura revisada por pares.</td><td><a href="#ca-deriva-identidad">Cap. 4.3</a></td></tr>
+<tr><td>Deriva de identidad</td><td>Sin equivalente estándar único con esta definición exacta; términos relacionados en literatura de agentes: <em>identity drift</em>, <em>persona drift</em>, <em>context-induced role drift</em>. Basado en un único caso documentado, no en literatura revisada por pares.</td><td><a href="#ca-deriva-identidad">Cap. 0.4.3</a></td></tr>
 <tr><td>DecisionRecord</td><td>«Governance evidence» / «Enforcement Tracking» en plataformas de proveedor (p. ej. IBM watsonx.governance, 2026); en observabilidad general, <em>audit trail</em> o <em>structured decision log</em>. Ningún término del sector distingue todavía, dentro de la evidencia capturada, el nivel de fuerza probatoria E0–E4 que este manual sí separa — ver caso aplicado en <a href="#s13147">§13.14.7</a>.</td><td><a href="#s12-decision-record">Cap. 12</a> (escala E0–E4 en <a href="#cap13">Cap. 13</a>)</td></tr>
 </tbody>
 </table>
@@ -35099,13 +35104,13 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <td style="padding:7px 12px;font-weight:700;">Golden dataset solo con preguntas simples</td>
 <td style="padding:7px 12px;color:var(--muted);">Métricas altas en eval, fallos en producción</td>
 <td style="padding:7px 12px;color:var(--muted);">El dataset no mide lo que importa en el dominio real</td>
-<td style="padding:7px 12px;">≥30% de preguntas multi-documento o multi-hop en el golden dataset</td>
+<td style="padding:7px 12px;">≥30% de preguntas multi-documento o multi-hop en el golden dataset (orientativo, criterio del autor)</td>
 </tr>
 <tr>
 <td style="padding:7px 12px;font-weight:700;">RAFT sin suficientes datos de entrenamiento</td>
 <td style="padding:7px 12px;color:var(--muted);">Overfitting al corpus de entrenamiento; generalización pobre</td>
 <td style="padding:7px 12px;color:var(--muted);">r alto con pocos ejemplos; el modelo memoriza en lugar de aprender el patrón</td>
-<td style="padding:7px 12px;">Mínimo 10k pares QA; monitoriza val loss vs train loss</td>
+<td style="padding:7px 12px;">Mínimo 10k pares QA (orientativo, criterio del autor); monitoriza val loss vs train loss</td>
 </tr>
 </tbody>
 </table>
@@ -35194,7 +35199,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <th style="padding:8px 12px;text-align:left;" scope="col">Nivel</th>
 <th style="padding:8px 12px;text-align:left;" scope="col">Cuándo</th>
 <th style="padding:8px 12px;text-align:left;" scope="col">Cuándo NO</th>
-<th style="padding:8px 12px;text-align:left;" scope="col">Coste relativo</th>
+<th style="padding:8px 12px;text-align:left;" scope="col">Coste relativo <span style="font-weight:400;font-size:.72rem;">(orden de magnitud orientativo, criterio del autor, sin fuente; precios de lista en <a href="#a2-precios">A.2</a>)</span></th>
 </tr>
 </thead>
 <tbody>
@@ -35217,13 +35222,13 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <td style="padding:7px 12px;color:var(--accent);">×50–200</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
-<td style="padding:7px 12px;font-weight:700;color:var(--orange);">LLM frontera (GPT-4o, Claude)</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--orange);">LLM de frontera (los de mayor precio de lista)</td>
 <td style="padding:7px 12px;color:var(--muted);">Razonamiento complejo, síntesis de alto nivel</td>
 <td style="padding:7px 12px;color:var(--muted);">Tareas repetitivas de bajo valor; latencia &lt;500ms requerida</td>
 <td style="padding:7px 12px;color:var(--orange);">×500–2000</td>
 </tr>
 <tr>
-<td style="padding:7px 12px;font-weight:700;color:var(--purple);">Modelos de razonamiento (o3, R1)</td>
+<td style="padding:7px 12px;font-weight:700;color:var(--purple);">Modelos de razonamiento (con tokens de razonamiento extendido)</td>
 <td style="padding:7px 12px;color:var(--muted);">Problemas con solución verificable, matemática, código crítico</td>
 <td style="padding:7px 12px;color:var(--muted);">Tareas conversacionales, latencia sensible, presupuesto limitado</td>
 <td style="padding:7px 12px;color:var(--purple);">×2000–10000</td>
@@ -35274,7 +35279,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <!-- ══════════════════════════════════════════════════════════════════════════ -->
 <h2 id="r-m3">R.3 — Módulo 3: Producción, calidad y gobernanza</h2>
 <!-- ══════════════════════════════════════════════════════════════════════════ -->
-<h3>Niveles de criticidad — requisitos mínimos</h3>
+<h3>Niveles de criticidad — requisitos mínimos <span style="font-weight:400;font-size:.8rem;">(umbrales orientativos, criterio del autor)</span></h3>
 <div style="overflow-x:auto;margin:20px 0;">
 <table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
 <thead>
@@ -35363,7 +35368,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 </tbody>
 </table>
 </div>
-<h3>Anti-patrones — Producción</h3>
+<h3>Anti-patrones — Producción <span style="font-weight:400;font-size:.8rem;">(indicadores orientativos, criterio del autor)</span></h3>
 <div style="overflow-x:auto;margin:20px 0;">
 <table style="width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;">
 <thead>
@@ -35761,22 +35766,22 @@ window.addEventListener('scroll', () => {
 <td>Re-indexación cara: un documento modificado invalida su rama de resúmenes en cascada.</td>
 </tr>
 <tr>
-<td><strong>ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction</strong> (Santhanam et al., 2021/2023)</td>
+<td><strong>ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction</strong> (Santhanam et al., 2021 — NAACL 2022)</td>
 <td>Interacción tardía token-a-token. Precisión superior a dense puro en dominios con vocabulario técnico ambiguo.</td>
 <td>Cuando BM25 + vectorial falla específicamente en términos de nicho o sinónimos dispersos.</td>
 <td>Requiere infraestructura dedicada (índice MaxSim). Mayor latencia y memoria que cosine estándar.</td>
 </tr>
 <tr>
 <td><strong>BGE-Reranker-v2-m3</strong> (BAAI, HuggingFace)</td>
-<td>Reranker multilingüe open-weight. Soporta español técnico. Corre en CPU en ~500 ms para 20 docs.</td>
+<td>Reranker multilingüe open-weight. Soporta español técnico. Corre en CPU en ~500 ms para 20 docs (cifra no verificada).</td>
 <td>Producción económica donde Cohere no es viable o donde hay requisitos de privacidad.</td>
 <td>Precisión ligeramente inferior a cross-encoders grandes. Calibrar umbrales con tu golden dataset.</td>
 </tr>
 <tr>
 <td><strong>Jina Reranker v3</strong> (Jina AI)</td>
-<td>Multilingüe, 93 idiomas listados. Opción API o self-hosted. Buena relación calidad/coste en español.</td>
+<td>Multilingüe, evaluado en 18 idiomas (MIRACL); existe una v3.5 posterior. Opción API o self-hosted. Buena relación calidad/coste en español.</td>
 <td>Alternativa a BGE cuando se necesita mejor soporte multilingüe o API gestionada.</td>
-<td>Vendor lock-in si se usa vía API. Evalúa la opción self-hosted para datos sensibles.</td>
+<td>Licencia CC-BY-NC-4.0: el uso comercial requiere acuerdo con Jina. Vendor lock-in si se usa vía API. Evalúa la opción self-hosted para datos sensibles.</td>
 </tr>
 </tbody>
 </table>
@@ -35792,14 +35797,14 @@ window.addEventListener('scroll', () => {
 </tr>
 <tr>
 <td><strong>Neo4j LLM Graph Builder / KuzuDB</strong></td>
-<td>Neo4j: grafo de producción con interfaz visual. KuzuDB: embebible sin servidor, ideal para prototipos y sistemas pequeños.</td>
-<td>Neo4j para producción con equipo dedicado. KuzuDB para POC o sistemas con corpus &lt; 1M nodos.</td>
+<td>Neo4j: grafo de producción con interfaz visual. KuzuDB: embebible sin servidor; proyecto archivado desde octubre de 2025 (versión final 0.11.3), con forks comunitarios como LadybugDB.</td>
+<td>Neo4j para producción con equipo dedicado. KuzuDB solo para POC con la versión fijada (para proyectos nuevos, evaluar los forks).</td>
 <td>Neo4j requiere expertise específico. KuzuDB es menos maduro para casos de alta concurrencia.</td>
 </tr>
 <tr>
 <td><strong>LlamaIndex PropertyGraphIndex</strong></td>
 <td>Abstracción de alto nivel para GraphRAG. Gestiona extracción, almacenamiento y query sobre grafos propios o Neo4j.</td>
-<td>Punto de entrada más rápido que el SDK de Microsoft GraphRAG. Buena documentación en español.</td>
+<td>Punto de entrada más rápido que el SDK de Microsoft GraphRAG. Buena documentación en español (no verificada).</td>
 <td>Abstracción que puede ocultar comportamientos del grafo subyacente. Úsalo con comprensión de lo que hace internamente.</td>
 </tr>
 </tbody>
@@ -35809,7 +35814,7 @@ window.addEventListener('scroll', () => {
 <thead><tr><th scope="col">Recurso</th><th scope="col">Qué aporta</th><th scope="col">Cuándo usarlo</th><th scope="col">Límite / advertencia</th></tr></thead>
 <tbody>
 <tr>
-<td><strong>LlamaIndex SemanticChunker</strong> (documentación oficial)</td>
+<td><strong>LlamaIndex SemanticSplitterNodeParser</strong> (documentación oficial)</td>
 <td>Chunking por ruptura semántica: detecta cambios de tema midiendo similitud coseno entre frases. API simple.</td>
 <td>Documentos narrativos largos con cambios de tema sin encabezados explícitos.</td>
 <td>Más lento que chunking por tamaño fijo. Coste de embedding durante indexación. Beneficio marginal si el corpus ya tiene estructura.</td>
@@ -35840,7 +35845,7 @@ window.addEventListener('scroll', () => {
 </tr>
 <tr>
 <td><strong>vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention</strong> (Kwon et al., 2023)</td>
-<td>KV-cache paginado que aumenta el throughput 2-4× respecto a serving naïve. Estándar de facto para despliegue de modelos open-weight.</td>
+<td>KV-cache paginado que aumenta el throughput 2-4× frente a FasterTransformer y Orca, según el artículo (2023). Estándar de facto para despliegue de modelos open-weight.</td>
 <td>Despliegue local o cloud de modelos open-weight (Llama, Mistral, DeepSeek) cuando la latencia es crítica.</td>
 <td>No reduce el coste de tokens — optimiza infraestructura, no arquitectura. Requiere GPU con suficiente VRAM.</td>
 </tr>
@@ -35851,7 +35856,7 @@ window.addEventListener('scroll', () => {
 <thead><tr><th scope="col">Recurso</th><th scope="col">Qué aporta</th><th scope="col">Cuándo usarlo</th><th scope="col">Límite / advertencia</th></tr></thead>
 <tbody>
 <tr>
-<td><strong>OpenAI Function Calling Best Practices</strong> (documentación oficial, actualizada 2024-2025)</td>
+<td><strong>OpenAI Function Calling Best Practices</strong> (documentación oficial; consultar la versión vigente)</td>
 <td>Patrones de routing, definición de schemas, fallback, y seguridad. El estándar que otros proveedores han adaptado.</td>
 <td>Punto de partida para cualquier implementación de tool use. Aplica a otros proveedores con adaptaciones mínimas.</td>
 <td>Vendor-specific en algunos patrones. Para sistemas multi-proveedor o open-weight, complementar con documentación de Anthropic (tool use) y LangChain.</td>
@@ -35866,7 +35871,7 @@ window.addEventListener('scroll', () => {
 </table>
 <div class="callout">
 <strong>💡 Recursos en español</strong>
-    La mayoría de los papers y documentación técnica están en inglés. Para comprensión en español: el blog oficial de Hugging Face publica traducciones de los papers más relevantes; la comunidad de LangChain en español (Discord + forum) es activa; y los canales de YouTube de Midudev y Dotcsv cubren implementaciones prácticas de las técnicas de este apéndice. Para noticias y análisis crítico, The Batch de deeplearning.ai tiene versión en español.
+    La mayoría de los papers y documentación técnica están en inglés. Para comprensión en español: el blog oficial de Hugging Face publica traducciones de los papers más relevantes (no verificada); la comunidad de LangChain en español (Discord + forum) es activa (no verificada); y los canales de YouTube de Midudev y Dotcsv cubren implementaciones prácticas de las técnicas de este apéndice. Para noticias y análisis crítico, The Batch de deeplearning.ai (en inglés).
   </div>
 </div>
 <script>
@@ -36280,8 +36285,8 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
 <div class="page">
 <div class="chapter-header" id="apendice-notas-campo" style="background:linear-gradient(135deg,#1c1917,#292524,#1c1917);">
 <div class="chapter-tag">Apéndice D · Notas de campo</div>
-<h2 class="h1">Junio 2026: lo que cambió mientras imprimíamos</h2>
-<p class="chapter-subtitle">Tres actualizaciones operativas urgentes. Sin humo. Solo lo que necesitas parchear en logs, contratos y métricas antes de diciembre.</p>
+<h2 class="h1">Junio 2026: lo que cambió mientras imprimíamos <span style="font-weight:400;font-size:.85rem;">(revisado en diciembre de 2026)</span></h2>
+<p class="chapter-subtitle">Tres actualizaciones operativas urgentes. Sin humo. Solo lo que necesitas parchear en logs, contratos y métricas.</p>
 <div class="chapter-meta"><span>⏱ 20 minutos</span><span>🎯 Arquitectos, ingenieros de producción</span></div>
 </div>
 <div style="background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(239,68,68,.08));border:1px solid rgba(245,158,11,.35);border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:1.1rem 1.5rem;margin:1.5rem 0;">
@@ -36292,19 +36297,19 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
 <!-- ─── D.1 REASONING TOKENS ─── -->
 <h2 id="apd-reasoning" data-vida="volatil">D.1 Facturación de razonamiento: el coste que no aparece en tu presupuesto <span class="vida-sello" style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ caduca rápido · revisión pendiente</span></h2>
 <div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-left:4px solid #7c3aed;border-radius:0 8px 8px 0;padding:.8rem 1.2rem;margin-bottom:1rem;font-size:.82rem;color:var(--muted);">
-<strong>Estado epistémico:</strong> Práctica de facturación activa desde mayo 2026 en o3, DeepSeek-R1 y equivalentes. Estable para planificación presupuestaria. Puede cambiar en estructura de precios. → Conecta con Cap. 9 (PRMs, self-consistency).
+<strong>Estado epistémico:</strong> Los proveedores principales (OpenAI, Anthropic, Google) facturan los tokens de razonamiento como tokens de salida, a la tarifa de salida del modelo. Estable para planificación presupuestaria. Puede cambiar en estructura de precios. → Conecta con Cap. 9 (PRMs, self-consistency).
   </div>
 <p>En 2026, los modelos de razonamiento no cobran solo por tokens de entrada y salida. Cobran el <em>pensamiento</em>: los tokens internos generados durante el proceso de razonamiento antes de producir la respuesta. Este coste no aparece en la mayoría de dashboards legacy porque el campo no existía hace 12 meses.</p>
 <p>La estructura real de coste es:</p>
 <div style="background:#1e1b4b;color:#e2e8f0;border-radius:8px;padding:1rem 1.3rem;font-family:var(--ff-mono,monospace);font-size:.82rem;margin:1rem 0;">
     coste_real = tokens_in × price_in<br/>
-               + tokens_thinking × price_thinking<br/>
-               + tokens_out × price_out<br/><br/>
-<span style="color:#a5b4fc;">// donde tokens_thinking puede ser 5–30× tokens_out</span>
+               + (tokens_thinking + tokens_out) × price_out<br/>
+               // tokens_out = tokens visibles de la respuesta<br/><br/>
+<span style="color:#a5b4fc;">// el razonamiento no tiene precio propio; tokens_thinking puede ser varias veces tokens_out (orden de magnitud orientativo, sin fuente)</span>
 </div>
 <div class="callout" style="border-left:4px solid #dc2626;background:rgba(239,68,68,.06);">
 <strong>⚠️ Advertencia contraintuitiva</strong><br/>
-    Un SLM con 32 pasos de reflexión puede costar más que un modelo 70B sin razonamiento. Mide el <code>reasoning_ratio</code> antes de asumir que "el modelo pequeño es más barato".
+    Un SLM con 32 pasos de reflexión puede costar más que un modelo 70B sin razonamiento (caso ilustrativo, sin medición). Mide el <code>reasoning_ratio</code> antes de asumir que "el modelo pequeño es más barato".
   </div>
 <p><strong>Parche de log — añadir estos campos en cada interacción con modelos de razonamiento:</strong></p>
 <div style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:1rem 1.3rem;font-family:var(--ff-mono,monospace);font-size:.8rem;margin:1rem 0;overflow-x:auto;">
@@ -36338,7 +36343,7 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
 <tr style="background:rgba(0,0,0,.02);">
 <td style="padding:.5rem 1rem;font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>thinking_cost_pct</code></td>
 <td style="padding:.5rem 1rem;font-size:.82rem;">cost_thinking / cost_total</td>
-<td style="padding:.5rem 1rem;font-size:.82rem;">&gt; 0.7</td>
+<td style="padding:.5rem 1rem;font-size:.82rem;">&gt; 0.7 (orientativo, criterio del autor)</td>
 <td style="padding:.5rem 1rem;font-size:.82rem;">El 70%+ del coste es razonamiento — revisar si la tarea lo justifica.</td>
 </tr>
 </table>
@@ -36350,14 +36355,14 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
 <div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:.8rem 1.2rem;margin-bottom:1rem;font-size:.82rem;color:var(--muted);">
 <strong>Estado epistémico:</strong> <span style="background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:3px;font-size:.78rem;">iniciativa nacional — no estándar aplicable</span> Estonia (junio 2026) es el primer caso documentado. No existe aún estándar ISO/W3C/eIDAS2 aplicable universalmente. Los campos de log propuestos aquí son buenas prácticas adelantadas, no obligaciones legales salvo en Estonia. → Conecta con §10.10 (MCP/A2A), §12.6 (DecisionRecord).
   </div>
-<p>Estonia anunció en junio de 2026 que será el primer país en otorgar identidades digitales a agentes de IA — no a personas jurídicas genéricas. Cada agente recibe un <code>agent_id</code> con alcance, poderes limitados, caducidad y trazabilidad completa de delegación. El principio declarado: "debe estar claro quién actúa en nombre de quién".</p>
+<p>En junio de 2026 la junta asesora Eesti.ai acordó, con el respaldo del primer ministro, crear identidades digitales para agentes de IA («AI ID codes»), distintas de la persona u organización a la que representan y con poderes limitados y controlables. No se ha anunciado fecha de entrada en vigor. En el diseño que este apéndice propone, cada agente tendría un <code>agent_id</code> con alcance, caducidad y trazabilidad completa de delegación. El principio declarado: "debe estar claro quién actúa en nombre de quién".</p>
 <p>Aunque la iniciativa estonia no es legislación aplicable fuera de Estonia hoy, señala la dirección que tomará la regulación europea en el marco eIDAS2. La implicación práctica para arquitectos: los sistemas que hoy no registran <em>quién</em> decidió —solo <em>qué</em> decidió— tendrán deuda técnica de identidad cuando el estándar llegue.</p>
 <p>La trazabilidad pasa de <code>usuario → modelo</code> a <code>usuario → agente → subagente → herramienta</code>. El silence rate y la entropía acumulada (→ Cap. 10) pierden significado si no sabes qué entidad tomó la decisión.</p>
 <p><strong>Campos recomendados (buena práctica, no obligación):</strong></p>
 <div style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:1rem 1.3rem;font-family:var(--ff-mono,monospace);font-size:.8rem;margin:1rem 0;overflow-x:auto;">
 <pre style="margin:0;color:#e2e8f0;">{
   "ts": "2026-06-29T14:02:11Z",
-  "agent_id": "local:a7f3c9",        <span style="color:#6ee7b7;">// uuid interno; "ee-agent:xxx" si Estonia</span>
+  "agent_id": "local:a7f3c9",        <span style="color:#6ee7b7;">// uuid interno; formato ilustrativo</span>
   "on_behalf_of": "user:u8821",
   "delegation_chain": [
     "user:u8821",
@@ -36423,12 +36428,12 @@ faithfulness = vec_coherence - 0.15
 <tr>
 <td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>faithfulness_drift</code></td>
 <td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;">|métrica_modelo − heurística_usada|</td>
-<td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;">Si &gt; 0.10 durante &gt;5% del tráfico → alerta + congelar despliegue</td>
+<td style="padding:.5rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;">Si &gt; 0.10 durante &gt;5% del tráfico → alerta + congelar despliegue (umbral orientativo, criterio del autor)</td>
 </tr>
 <tr style="background:rgba(0,0,0,.02);">
 <td style="padding:.5rem 1rem;font-family:var(--ff-mono,monospace);font-size:.78rem;"><code>fallback_rate</code></td>
 <td style="padding:.5rem 1rem;font-size:.82rem;">interacciones con method="heuristic_*" / total</td>
-<td style="padding:.5rem 1rem;font-size:.82rem;">Si &gt; 0.03 (3%) → investigar disponibilidad del servicio de evaluación</td>
+<td style="padding:.5rem 1rem;font-size:.82rem;">Si &gt; 0.03 (3%) → investigar disponibilidad del servicio de evaluación (umbral orientativo, criterio del autor)</td>
 </tr>
 </table>
 </div>
@@ -36437,7 +36442,7 @@ faithfulness = vec_coherence - 0.15
 <span style="font-size:.87rem;">Las tres notas de este apéndice son instancias del mismo principio que el manual establece en Cap. 3 y formaliza en §12.6: <em>si no puedes distinguir lo medido de lo estimado, no tienes observabilidad — tienes la ilusión de observabilidad</em>. El <code>evidence_type: measured | estimated</code> del DecisionRecord no es un campo opcional. Es el campo que hace que el resto tenga sentido.</span>
 </div>
 <div style="background:var(--surface,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;padding:1.1rem 1.4rem;margin:1.5rem 0;">
-<div style="font-weight:700;font-size:.88rem;margin-bottom:.7rem;color:var(--text);">📋 Checklist de implementación — antes de diciembre 2026</div>
+<div style="font-weight:700;font-size:.88rem;margin-bottom:.7rem;color:var(--text);">📋 Checklist de implementación</div>
 <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.85rem;">
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong><a href="#apd-reasoning">D.1</a></strong> — Todos los logs de modelos de razonamiento incluyen <code>tokens_thinking</code>, <code>reasoning_ratio</code> y <code>price_version</code></span></label>
 <label style="display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;"><input style="margin-top:2px;flex-shrink:0;" type="checkbox"/> <span><strong><a href="#apd-reasoning">D.1</a></strong> — Alerta configurada para <code>reasoning_ratio &gt; baseline_modelo × 2.5</code></span></label>
@@ -36453,7 +36458,7 @@ faithfulness = vec_coherence - 0.15
   </div>
 </div>
 
-<div class="callout"><strong>Un ejemplo de 2026 con nombre de flag</strong> — El fallback silencioso no es solo un patrón de tu código: viene de serie en las herramientas. La librería <code>transformers</code>, al cargar un checkpoint con cabeza MTP (predicción multi-token), descarta los pesos <code>mtp.*</code> sin ningún aviso — están en la lista <code>_keys_to_ignore_on_load_unexpected</code>. El modelo carga, genera, y responde correctamente; simplemente perdió una capacidad documentada (la decodificación especulativa y su +39–67% de velocidad) sin que ningún error lo delate. Es el fallback silencioso en estado puro: la ausencia de excepciones no informa de nada, porque la degradación fue diseñada para ser silenciosa. La única detección posible es externa — medir la velocidad o la tasa de aceptación y compararla con la esperada. Regla general: para cada capacidad de la que dependes, ten una medición que fallaría si la capacidad desapareciera; si toda tu monitorización es de errores, lo silencioso es invisible por construcción.</div>
+<div class="callout"><strong>Un ejemplo de 2026 con nombre de flag</strong> — El fallback silencioso no es solo un patrón de tu código: viene de serie en las herramientas. La librería <code>transformers</code>, al cargar un checkpoint con cabeza MTP (predicción multi-token), descartaba los pesos <code>mtp.*</code> sin ningún aviso — estaban en la lista <code>_keys_to_ignore_on_load_unexpected</code>; después se añadió soporte opt-in (<code>use_mtp</code>) para DeepSeek-V3 y GLM-4 MoE, pero el patrón persiste en otros checkpoints. El modelo carga, genera, y responde correctamente; simplemente perdió una capacidad documentada (la decodificación especulativa y su +39–67% de velocidad, cifra no verificada) sin que ningún error lo delate. Es el fallback silencioso en estado puro: la ausencia de excepciones no informa de nada, porque la degradación fue diseñada para ser silenciosa. La única detección posible es externa — medir la velocidad o la tasa de aceptación y compararla con la esperada. Regla general: para cada capacidad de la que dependes, ten una medición que fallaría si la capacidad desapareciera; si toda tu monitorización es de errores, lo silencioso es invisible por construcción.</div>
 <script>
 (function(){
   function abrirDestino(){

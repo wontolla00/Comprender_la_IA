@@ -2,6 +2,30 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v251 (20/12/2026) — Apéndices y referencias revisados: costes, autoevaluaciones, índice, glosario, referencias y notas de campo
+
+Revisión de contenido y fuentes de los apéndices. Detalle en `taller/Informe_revision_apendice_costes.md`, `Informe_revision_autoevaluaciones.md`, `Informe_revision_indice_glosario.md`, `Informe_revision_equivalencias_referencias.md`, `Informe_revision_referencias_tecnicas.md` e `Informe_revision_apendice_d.md`. Cifras sin fuente marcadas «orientativo, criterio del autor»; citas sin verificar marcadas «no verificada».
+
+**Guía de costes (A.1–A.3)**
+- Precios de lista releídos el 20/12/2026 (Fable 5.2, GPT-6.2 Astra y Sol, Gemini 4 Argon, DeepSeek con horas valle); calculadora A.1 con las nuevas razones 2/10 y 8/40; remisión de A.3 a §5.7c.
+
+**Autoevaluaciones de módulo**
+- Rúbrica C1.3 enlazada a §20.2; C2.3 independiente del modelo; etiqueta «★ Propuesta del autor».
+
+**Índice de conceptos y glosario**
+- Índice ampliado de 38 a 43 secciones (§2.5.3, §10.3, §10.5, §12.6, §13.13.5); ASR, Context Window, GRPO y cifras orientativas corregidos en el glosario.
+
+**Equivalencias y referencias rápidas (Apéndice R)**
+- Tres remisiones corregidas (patrón sándwich, doble vía de promoción, deriva de identidad); escalera de modelos sin ejemplos obsoletos; umbrales marcados como orientativos.
+
+**Referencias técnicas (Apéndice C)**
+- KuzuDB archivado (oct. 2025), licencia CC-BY-NC de Jina Reranker v3, ColBERTv2 (NAACL 2022), vLLM frente a FasterTransformer y Orca, SemanticSplitterNodeParser.
+
+**Notas de campo (Apéndice D)**
+- Razonamiento facturado como salida; Estonia como acuerdo sin fecha de entrada en vigor; ejemplo MTP con soporte posterior; fechas caducadas y nota de proceso retiradas.
+
+**Pruebas**: ver el registro `taller/Registro_manual_v250_a_v251.md`.
+
 ## v250 (20/12/2026) — Caps. 20–22: adopción, ciberseguridad de LLM y sistemas multimodales revisados
 
 Revisión de contenido y fuentes de los Caps. 20–22. Detalle en `taller/Informe_revision_cap20.md`, `Informe_revision_cap21.md` e `Informe_revision_cap22.md`. Citas sin verificar marcadas «no verificada».
