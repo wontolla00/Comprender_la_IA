@@ -9,3 +9,11 @@ Fecha: 20/12/2026. Solo lectura; propuestas Q1–Q7 a la espera de aprobación. 
 - LlamaIndex: la clase de chunking semántico se llama SemanticSplitterNodeParser (documentación oficial); SemanticChunker es la clase de LangChain (langchain_experimental).
 ## No verificado
 - BGE-Reranker-v2-m3 «~500 ms para 20 docs en CPU»; Late Chunking (autores, arXiv 2409.04701); PropertyGraphIndex; ContextualCompressionRetriever; «Buena documentación en español»; Hugging Face traduce papers; Midudev y Dotcsv; comunidad LangChain en español; The Batch «tiene versión en español» (la búsqueda no halló ninguna edición en español); «OpenAI Function Calling Best Practices, actualizada 2024-2025».
+
+## Aplicado Q1–Q7 (20/12/2026, tras «si»)
+- 0445: ColBERTv2 «2021 — NAACL 2022»; BGE «cifra no verificada»; Jina v3: 18 idiomas (MIRACL), v3.5, licencia CC-BY-NC-4.0.
+- 0446: KuzuDB archivado (oct. 2025, v0.11.3, forks como LadybugDB), solo POC con versión fijada; «no verificada» en la documentación en español de PropertyGraphIndex.
+- 0447: SemanticChunker → SemanticSplitterNodeParser (LlamaIndex).
+- 0448: vLLM «2-4× frente a FasterTransformer y Orca, según el artículo (2023)».
+- 0449: documentación de OpenAI sin año; traducciones de Hugging Face y comunidad LangChain «no verificada»; The Batch «(en inglés)» (no se halló edición en español).
+- Pruebas locales: fragmentos 0 problemas; remisiones 33/0; cifras OK. Entra en v251.
