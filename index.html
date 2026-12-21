@@ -18987,13 +18987,13 @@ function memUpdate() {
 <p>La puerta de promoción de la sección 6.13.4 resuelve un problema concreto: evitar que las alucinaciones del agente contaminen la memoria factual. El umbral de confianza ≥0.7 para <code>fact_memory</code> es correcto para ese objetivo. Pero reproduce, sin quererlo, el patrón estructural que ha producido los fallos más graves en tres generaciones de sistemas de información:</p>
 <div style="margin:20px 0;display:grid;gap:10px;">
 <div style="background:var(--card-bg);border-left:4px solid var(--red);padding:14px 18px;border-radius:0 8px 8px 0;">
-<strong>ERP</strong> — guardó el proceso. Perdió la negociación que lo produjo. Los acuerdos de excepción que justificaban las reglas de negocio desaparecieron, no por decisión, sino porque ningún campo del modelo de datos tenía sitio para "acordamos esto porque la alternativa era peor" (Van Stijn y Wensley, 2005; cita no verificada).
+<strong>ERP</strong> — guardó el proceso. Perdió la negociación que lo produjo. Los acuerdos de excepción que justificaban las reglas de negocio desaparecieron, no por decisión, sino porque ningún campo del modelo de datos tenía sitio para "acordamos esto porque la alternativa era peor" (Van Stijn y Wensley, 2001, Business Process Management Journal 7(3), 181-194: desajustes entre la memoria del ERP y otros soportes de memoria organizativa; la ilustración de los acuerdos de excepción no está comprobada en el artículo).
     </div>
 <div style="background:var(--card-bg);border-left:4px solid var(--yellow);padding:14px 18px;border-radius:0 8px 8px 0;">
 <strong>Historia clínica electrónica</strong> — guardó los datos clínicos. Perdió el razonamiento diagnóstico. El resultado documentado: alrededor de la mitad del texto de las notas estaba duplicado de texto previo (50,1 % en 104 millones de notas de Penn Medicine, Steinkamp et al., 2022; 54 % en notas de evolución hospitalarias, Wrenn et al., 2010), en buena parte como respuesta a un paradigma de documentación mal diseñado.
     </div>
 <div style="background:var(--card-bg);border-left:4px solid var(--red);border-left-width:4px;padding:14px 18px;border-radius:0 8px 8px 0;">
-<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad (informe final del KNKT sobre el Lion Air 610, octubre de 2019, según la prensa; informe no contrastado directamente). La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
+<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad (informe final del KNKT sobre el Lion Air 610, 25 de octubre de 2019; las cifras de 0,6° y 2,5° coinciden en NPR, Anchorage Daily News y AvWeb; informe no leído directamente). La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
     </div>
 </div>
 <p>En los tres casos el sistema estaba optimizado para recuperar respuestas. La duda que no cabía en un campo desapareció, no por decisión explícita, sino por incentivo estructural: era más fácil no registrarla.</p>
@@ -32821,7 +32821,7 @@ updateAttackConfig();
 <tbody>
 <tr><td style="width:130px;font-weight:700;color:#dc2626;vertical-align:top;">Contexto</td><td>Chatbot lanzado en Twitter para aprender de conversaciones con usuarios de 18-24 años. Sin hackeo técnico — el sistema aprendía en producción.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Vector</td><td>Usuarios coordinados en foros alimentaron masivamente frases racistas, misóginas y negacionistas. Tay repetía lo que veía con alta frecuencia porque no había sandbox de validación en el loop de aprendizaje.</td></tr>
-<tr><td style="font-weight:700;vertical-align:top;">Timeline</td><td>23 mar. 09:00 — lanzamiento → 24 mar. 00:30 — primer tweet ofensivo → 16:00 — Microsoft lo apaga. <strong>16 horas.</strong> 96.000 tweets generados.</td></tr>
+<tr><td style="font-weight:700;vertical-align:top;">Timeline</td><td>23 mar. — lanzamiento en Twitter; pocas horas después, un hilo de 4chan dirige a usuarios a la cuenta y empiezan los tweets ofensivos → hacia la medianoche, Microsoft la suspende. <strong>16 horas;</strong> más de 96.000 tweets.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Lección de diseño</td><td>El envenenamiento no requiere acceso al dataset de entrenamiento. Basta con un sistema que aprende en producción sin sandbox. Antecedente directo de los riesgos del fine-tuning continuo y del feedback loop sin supervisión. → Ver Cap. 15.1 (ciclos de vida).</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Mitigación post</td><td>Filtros de toxicidad en tiempo real, lista negra dinámica, límite al aprendizaje en producción, supervisión humana obligatoria antes de cualquier actualización del modelo.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>The Verge, 24/03/2016; Microsoft Research post-mortem 2016.</td></tr>
@@ -32837,14 +32837,14 @@ updateAttackConfig();
 <tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>The New York Times, 16/02/2023; Ars Technica análisis técnico.</td></tr>
 </tbody>
 </table>
-<h3>Caso 3 — GPT-4V (2023-2024): OCR Poisoning en modelos multimodales</h3>
+<h3>Caso 3 — GPT-4V y otros (2023-2026): OCR Poisoning en modelos multimodales</h3>
 <table>
 <tbody>
-<tr><td style="width:130px;font-weight:700;color:#dc2626;vertical-align:top;">Contexto</td><td>Entre 2023 y 2024 varios equipos académicos publican ataques contra modelos de visión-lenguaje: FigStep (instrucciones dañinas convertidas en texto tipográfico dentro de una imagen), ImgTrojan (envenenamiento de datos de entrenamiento imagen-texto) y Text-DJ, entre otros. Son mecanismos distintos con cifras de éxito que no son comparables entre sí; lo que comparten es que el texto dentro de la imagen no pasa por el filtro de texto.</td></tr>
+<tr><td style="width:130px;font-weight:700;color:#dc2626;vertical-align:top;">Contexto</td><td>Entre 2023 y 2026 varios equipos académicos publican ataques contra modelos de visión-lenguaje: FigStep (instrucciones dañinas convertidas en texto tipográfico dentro de una imagen), ImgTrojan (envenenamiento de datos de entrenamiento imagen-texto) y Text-DJ, entre otros. Son mecanismos distintos con cifras de éxito que no son comparables entre sí; lo que comparten es que el texto dentro de la imagen no pasa por el filtro de texto.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Vector</td><td>Texto malicioso incrustado en imagen. El modelo lee vía OCR y lo procesa como instrucción. El filtro de texto estándar no intercepta el contenido porque llega como imagen.</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Lección de diseño</td><td>Defender solo el canal de texto es insuficiente en modelos multimodales. Cada modalidad requiere su propio clasificador de entrada. → Ver Cap. 21.3 (ataques multimodales).</td></tr>
 <tr><td style="font-weight:700;vertical-align:top;">Mitigación recomendada</td><td>Pipeline OCR previo + filtro del texto extraído antes de pasar la imagen al modelo principal. (Los proveedores no documentan públicamente el detalle de sus mitigaciones internas; esta es la defensa que puedes aplicar tú en tu sistema.)</td></tr>
-<tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>arXiv:2311.05608 (FigStep); arXiv:2403.02910 (ImgTrojan); arXiv:2401.08715 (Text-DJ).</td></tr>
+<tr><td style="font-weight:700;vertical-align:top;">Fuente</td><td>arXiv:2311.05608 (FigStep); arXiv:2403.02910 (ImgTrojan); arXiv:2602.00420 (Text-DJ).</td></tr>
 </tbody>
 </table>
 <h2 id="s213">21.3 Ataques multimodales: la superficie que los filtros de texto no ven</h2>
@@ -33257,6 +33257,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <li>Vincent, J. (2016, March 24). Twitter taught Microsoft's AI chatbot to be a racist asshole. <em>The Verge</em>.</li>
 <li>Tao et al. (2024). ImgTrojan: Jailbreaking Vision-Language Models with ONE Image. <em>arXiv:2403.02910</em>. (Envenenamiento de pares imagen-texto de entrenamiento.)</li>
 <li>Gong et al. (2023). FigStep: Jailbreaking Large Vision-Language Models via Typographic Visual Prompts. <em>arXiv:2311.05608</em>.</li>
+<li>Chen et al. (2026). Text is All You Need for Vision-Language Model Jailbreaking (Text-DJ). <em>arXiv:2602.00420</em>.</li>
 <li>Zhang et al. (2017). DolphinAttack: Inaudible Voice Commands. <em>ACM CCS 2017</em>.</li>
 <li>Greshake et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <em>arXiv:2302.12173</em> (sede AISec '23: no verificada).</li>
 <li>Hines et al. (2024). Defending Against Indirect Prompt Injection Attacks With Spotlighting. <em>arXiv:2403.14720</em>.</li>

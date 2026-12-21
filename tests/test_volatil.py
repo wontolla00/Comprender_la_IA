@@ -188,6 +188,7 @@ EDITADOS = EDITADOS + (
 )  # v251
 EDITADOS = EDITADOS + ('La fuente. Strömberg, Lei y Wu, «The generative AI learning penalty: evidence ', 'Shaw y Nave, «Thinking—Fast, Slow, and Artificial» (Wharton; preprint, SSRN ', 'Shen y Tamkin, «How AI Impacts Skill Formation» (arXiv 2601.20245, 28 de enero',)  # v251 verificaciones
 EDITADOS = EDITADOS + ('Razonamiento lógico, coste razonable vs. o3 completo', 'Resultados publicados en el lanzamiento (marzo de 2026). Son una fotografía fec',)  # v251 evaluaciones 9
+EDITADOS = EDITADOS + ('23 mar. 09:00 — lanzamiento → 24 mar. 00:30 — primer tweet ofensivo → 16', 'Caso 3 — GPT-4V (2023-2024): OCR Poisoning en modelos multimodales', 'Entre 2023 y 2024 varios equipos académicos publican ataques contra modelos de ', 'arXiv:2311.05608 (FigStep); arXiv:2403.02910 (ImgTrojan); arXiv:2401.08715 (Text',)  # v252 citas
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

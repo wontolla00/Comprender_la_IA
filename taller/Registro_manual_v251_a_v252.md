@@ -11,3 +11,4 @@ Pruebas: test_cifras, test_accesibilidad, test_remisiones (33/0), test_resultado
 
 Pendientes: véase la sección «Pendientes consolidados» de `Registro_manual_v250_a_v251.md` (NumLeak ya hecho).
 - `Informe_pendientes_13_deepseek_v252.md` (X1-X2): blog de Anthropic en 0304 y ganchos de Microsoft en 0312 aplicados; DeepSeek-V4 sin cambios (el prefijo 2606 del ID frente al envío del 26/04/2026 queda como anomalía no resuelta).
+- `Informe_citas_cap6_cap21_v252.md` (Y1-Y4): Van Stijn y Wensley (2001), MCAS, Text-DJ (identificador erróneo en la v251 y anteriores) y cronología de Tay aplicados en 0181, 0390 y 0402; afiliaciones del LDT, Sydney, EchoLeak, informe de OpenAI y Morris II sin cambios. Pendiente: informe del KNKT leído en primario y ejemplo de Slack con GPT-5.5.
