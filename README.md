@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v253** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v254** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v254** | Rutas de lectura del Módulo 0: el Cap. 21 se añade como complemento condicional a las rutas Ingeniero, Arquitecto y Gobernanza. |
 | **v253** | Revisión del material preliminar y de los Caps. 0–1: LoRA (cifras y memoria de GPU), late chunking (embedders válidos), atribución y proporción 80/20 de RAFT, umbrales de temperatura, casos ilustrativos rotulados y erratas. |
 | **v252** | Verificación de fuentes y cifras fechadas: precios y modelos de los apéndices (GPT-6.3 Astra, Hugging Face sin créditos gratuitos), Shen y Tamkin con las cifras de la v3, tabla ARC-AGI-3 con la clasificación actual, role confusion y Adversa AI en el Cap. 13, ganchos con versiones mínimas y NumLeak en §13.2b. |
 | **v251** | Revisión de apéndices y referencias: guía de costes (precios de lista releídos el 20/12/2026, calculadora y remisión a §5.7c), autoevaluaciones de módulo, índice de conceptos del autor (43 secciones) y glosario, tabla de equivalencias, referencias rápidas, referencias técnicas (KuzuDB archivado, licencia de Jina, ColBERTv2, vLLM) y Apéndice D (facturación de razonamiento, Estonia, MTP); cifras sin fuente marcadas «orientativo, criterio del autor» o «no verificada» |

@@ -2,6 +2,12 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v254 (21/12/2026) — Cap. 21 en las rutas de lectura
+
+Las tarjetas de ruta de la portada y la ruta MVP de «Antes de empezar» (0003, 0007) añaden el Cap. 21 (ciberseguridad) como complemento condicional («si tu sistema recupera contenido externo o usa herramientas») en las rutas Ingeniero, Arquitecto y Gobernanza. Las horas y semanas de cada ruta no cambian: el Cap. 21 no se cuenta en ellas. Detalle en `taller/Registro_manual_v253_a_v254.md`.
+
+**Pruebas:** las del procedimiento habitual (ver el registro).
+
 ## v253 (21/12/2026) — Revisión del material preliminar y de los Caps. 0–1
 
 Primera revisión documentada de la portada, el índice, las guías de lectura y los Caps. 0 y 1. Detalle en `taller/Informe_revision_cap0_cap1_preliminar.md` y `taller/Registro_manual_v252_a_v253.md`.
