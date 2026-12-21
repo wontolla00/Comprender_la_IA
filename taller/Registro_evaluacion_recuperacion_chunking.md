@@ -682,3 +682,5 @@ Mismo modelo, prompt, semilla, 300 tokens, `NUM_PARALLEL=1`, Ollama 0.40.13 (ya 
 Prevista, sin datos todavía. Las dos versiones del prompt (A: recalcular mostrando el cálculo; B: confrontar con la respuesta de la regla) y el orden de uso están en `Plan_fase2_regla_fija.md`. Cuando haya respuestas se registran aquí, con la respuesta completa de cada servicio.
 
 **Cierre (21/12/2026).** Diagnóstico cerrado por ahora; se repetirá hacia el 21/01/2027 (véase `Plan_fase2_regla_fija.md`).
+
+**Prueba con Ollama (21/12/2026).** Plan preregistrado en `Plan_prueba_ollama_regla_fija.md` y scripts listos (`test_regla.py`, `analiza_regla.py`, `ejecutar_regla.bat`); el análisis y el ejecutor se probaron con respuestas simuladas, sin Ollama. Aún sin datos.
