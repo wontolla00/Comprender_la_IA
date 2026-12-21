@@ -8,6 +8,8 @@ Aplica D1 del informe `Informe_revision_cap0_cap1_preliminar.md`.
 
 - D3: 0011 «~5 horas» → `~{{H_M1_COMPLETO}} horas` (cifra del build: 5,8 h → 6; coincide con el índice 0004). 0006: «33 secciones… 32.000 palabras» → «38… 40.000» (medido sobre `duraciones.json` y el orden del núcleo: 38 fragmentos plegados con texto, 39.558 palabras). Son fragmentos, no secciones contadas a mano; la cifra seguirá cambiando con el manual, de ahí el «unas».
 
+- Checkpoint Cap. 1, pregunta 1 (0046): `onclick` reparado. El texto original estaba intacto en v53–v58 (`\"grounding falso\"`, que ya rompía el atributo en ellas); se restaura con «grounding falso». Comprobado con jsdom que ningún `onclick` del manual tiene sintaxis inválida.
+
 ## Pruebas
 cifras, accesibilidad, remisiones (33/0), resultados_capitulo, cajas_caducidad, fragmentos_equilibrados, volatil, test_completo (1087 ids / 0 problemas): OK. menciones_movidas: 1 preexistente (§2.4b). Baseline regenerado.
 
