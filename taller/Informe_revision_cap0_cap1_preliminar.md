@@ -53,3 +53,21 @@ Chrome no abre `file://` y el servidor local de la máquina de trabajo no es alc
 ## F. D4 cerrado: «billones» (21/12/2026)
 
 El repositorio contiene solo la versión en español (no hay versiones EN/FR del manual en él). «Billón» aparece en 0022, 0102, 0123, 0128, 0216, el índice temático y dos fragmentos volátiles de modelos (BitNet, Phi-3). Todos los usos son coherentes con la acepción española (10¹²): 1,4 billones de tokens (Chinchilla), más de 15 billones (Llama 3), 4 billones (BitNet), 3,3 billones (Phi-3). Los miles de millones se escriben «mil millones» o «70.000 millones». Sin errores. Riesgo residual: un lector acostumbrado al inglés puede leer «billion» (10⁹). Mejora opcional, no aplicada: una nota breve en la primera aparición (0022) del tipo «billones = 10¹², trillions en inglés». Si existe una versión EN/FR del manual fuera de este repositorio, conviene traducir «billones» por «trillions»/«mille milliards» según el caso.
+
+## G. Cierre de verificaciones pendientes (21/12/2026)
+
+**G1. FACTS Grounding (0475), con capturas de David de la página de Kaggle (21/12/2026).**
+- La página dice «Updated 13 décembre 2026» (el manual decía 14/11/2026) y lista 32 modelos (el manual decía 24).
+- Puntuación: del 20,1 % (gpt-oss-120b) al 84,2 % (GPT-6.1 Terra, ±1,7). El manual daba el 48,6 % (Gemini 3 Flash Preview) como mínimo: ese modelo está en el puesto 31 (la cifra queda parcialmente tapada por un globo en la captura; privada 48,5 y pública 48,7), pero hay un modelo por debajo.
+- Claude: Sonnet 5.5 62,5 % (puesto 21), Opus 5.5 62,4 % (22), Haiku 5.5 57,0 % (26): coinciden con el manual.
+- Método (texto de la página): ejemplos con instrucción de sistema, petición del usuario y documento de contexto (máximo 32k tokens); respuesta larga; evaluada por un conjunto de modelos juez automáticos; 1.719 ejemplos (860 públicos y 859 privados); el resultado de la tabla cubre ambos conjuntos; la puntuación va con intervalo (±1,7 a ±2,4). Existe la v2, que mejora los jueces de la v1.
+- Propuesta de texto de la fila: «Clasificación actualizada el 13/12/2026, con 32 modelos (capturas del 21/12/2026). La puntuación de Grounding va del 20,1 % (gpt-oss-120b) al 84,2 % (GPT-6.1 Terra). Claude Opus 5.5 marca 62,4 %, Sonnet 5.5 62,5 % y Haiku 5.5 57,0 %. Con el mismo modelo, las otras tres dimensiones dan resultados muy distintos.» Y en «Qué mide»: «…puntuadas por un conjunto de modelos evaluadores (1.719 ejemplos, la mitad públicos y la mitad privados; documentos de hasta 32k tokens)». En «Límites»: quitar «no se leyó en la página cómo se calcula la puntuación»; sustituir por «se leyó en capturas de la página el 21/12/2026».
+
+**G2. Contextual Retrieval (Anthropic, 19/09/2024).** Confirmado en el blog: top-20; fallo de recuperación 5,7 % → 3,7 % (−35 %) con embeddings contextuales; → 2,9 % (−49 %) con BM25 contextual; → 1,9 % (−67 %) con reranking (partiendo de los 150 mejores). Coinciden 0039 y 0047; la cuenta «≈2 puntos» es exacta (5,7 → 3,7).
+
+**G3. Sander et al. (arXiv 2402.14904v2, NeurIPS 2024), con el PDF de David.**
+- Confirmado: «open-weight… p-value < 10⁻⁵ … when as little as 5 % of training text is watermarked». Afiliaciones: Meta FAIR, École polytechnique, Inria Rennes.
+- Corrección en 0058: el manual dice que para el caso API «no hay cifra publicada». El paper sí lo mide (modelo cerrado): con supervisión directa (el detector conoce los prompts de entrenamiento), p < 10⁻¹⁰ con solo el 1 % de datos marcados; sin supervisión «es menos potente y exige una proporción mayor de datos marcados» para llegar a p < 10⁻⁵ (cifra solo en la Fig. 5). 
+- Corrección: el paper usa dos familias de marca (Kirchenbauer et al., lista verde; Aaronson y Kirchner, muestreo), no solo «tipo green-list».
+
+**G4. BitNet (0125 y §0.4.4).** El manual dice que «el entrenado más grande [con esa técnica] es de 2,4 mil millones». Falcon-Edge (TII, 15/05/2025) publica Falcon-E-1B y Falcon-E-3B, preentrenados con la arquitectura BitNet (ternarios de forma nativa): 3.000 millones > 2.400 millones. Bonsai 8B no cuenta (compresión posterior de un modelo ya entrenado). No he encontrado ninguno mayor, pero no puedo descartarlo. Propuesta: «el mayor entrenado de forma nativa con esta técnica que he podido comprobar es de 3.000 millones de parámetros (Falcon-E-3B, de TII); el de Microsoft, BitNet b1.58 2B4T, tiene 2,4 mil millones».
