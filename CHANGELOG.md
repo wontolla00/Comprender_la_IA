@@ -2,6 +2,22 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v253 (21/12/2026) — Revisión del material preliminar y de los Caps. 0–1
+
+Primera revisión documentada de la portada, el índice, las guías de lectura y los Caps. 0 y 1. Detalle en `taller/Informe_revision_cap0_cap1_preliminar.md` y `taller/Registro_manual_v252_a_v253.md`.
+
+**Cap. 1 (LoRA y RAFT)**
+- §1.6b: «7.000 millones de celdas» (decía 4.000), «unas 400 matrices» (decía ~280) y la memoria de LoRA precisada (8 GB solo con el modelo base cuantizado a 4 bits).
+- §1.4: el late chunking exige un embedder que devuelva vectores por token (Jina v3, nomic-embed-v1.5); se retiran Voyage 3 y Cohere Embed v4 y la cifra de «órdenes de magnitud».
+- §1.7, §1.8 y glosario: RAFT atribuido a UC Berkeley; el paper (§4.4) destaca P = 80 %, con óptimo variable (40, 60, 100 %); el 80/20 del manual se rotula ilustrativo.
+
+**Cap. 0, portada e índice**
+- §0.3.3: umbral de «temperatura alta» alineado con la tabla (≈0.8–1.0).
+- Caso de la portada y lección del Cap. 0 rotulados como ilustrativos, sin fuente publicada; errata «alucinoar».
+- Índice: «más de 440 entradas» (decía 443; hay 447) e insignias de fecha 2026-12. Intro del Módulo 1: «Cinco capítulos». Primer objetivo del Cap. 0 sin verbo duplicado.
+
+**Pruebas:** las del procedimiento habitual (ver el registro).
+
 ## v252 (21/12/2026) — Verificación de fuentes y cifras fechadas tras v251
 
 Contraste de cifras, fechas y fuentes de los apéndices y de los Caps. 9, 13, 20 y 21. Detalle en `taller/Informe_verificaciones_pendientes_v251.md`, `Informe_fuentes_cap20_cap21_v251.md`, `Informe_evaluaciones_fechadas_9_v251.md`, `Informe_fechas_cap13_v251.md` e `Informe_numleak_13_2b_v251.md`.

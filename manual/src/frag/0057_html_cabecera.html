@@ -15,7 +15,7 @@
 </table>
 <div class="callout">
 <strong>💡 RAFT: una opción válida para corpus estáticos, no una estrategia universal</strong>
-    RAFT (Retrieval-Augmented Fine-Tuning, Zhang et al., UC Berkeley / Microsoft, 2024) combina RAG y fine-tuning: el modelo se entrena específicamente sobre pares (pregunta, corpus con fragmentos relevantes <em>y</em> distractores, respuesta correcta). El resultado es un modelo que sabe ignorar el ruido que el retrieval trae inevitablemente, y citar correctamente las fuentes.<br/><br/>
+    RAFT (Retrieval-Augmented Fine-Tuning, Zhang et al., UC Berkeley, 2024) combina RAG y fine-tuning: el modelo se entrena específicamente sobre pares (pregunta, corpus con fragmentos relevantes <em>y</em> distractores, respuesta correcta). El resultado es un modelo que sabe ignorar el ruido que el retrieval trae inevitablemente, y citar correctamente las fuentes.<br/><br/>
 <strong>Cuándo tiene sentido considerar RAFT:</strong> corpus de dominio muy estable (manuales técnicos fijos, normativas consolidadas, bases de conocimiento corporativo sin actualizaciones frecuentes) donde RAG estándar produce errores sistemáticos por terminología específica y el equipo tiene capacidad real de ejecutar y mantener un pipeline de fine-tuning. La adopción industrial de RAFT en 2025 sigue siendo limitada — la complejidad operativa y el coste de mantenimiento son barreras reales. No sirve para conocimiento dinámico y no sustituye un retrieval deficiente.
   </div>
 <div class="warning">

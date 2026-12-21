@@ -17,7 +17,7 @@
 <span class="gterm-nombre">RAFT (Retrieval Augmented Fine-Tuning)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Técnica de fine-tuning supervisado (Zhang et al., 2024) que entrena el modelo con datos estructurados como (Q, D*, D₁...Dₖ, A*): pregunta, documento oráculo, documentos distractor y respuesta razonada con chain-of-thought. El 80% de los ejemplos incluye el documento correcto (D*); el 20% no, forzando memorización. Diferencia clave con RAG: RAFT modifica los pesos del modelo; RAG no. → Ver sección 1.8 y Cap. 5.</div>
+<div class="gterm-def">Técnica de fine-tuning supervisado (Zhang et al., 2024) que entrena el modelo con datos estructurados como (Q, D*, D₁...Dₖ, A*): pregunta, documento oráculo, documentos distractor y respuesta razonada con chain-of-thought. En el ejemplo de este manual, el 80% de los ejemplos incluye el documento correcto (D*) y el 20% no (proporción ilustrativa, ver §1.8), para que el modelo no dependa de tenerlo siempre en el contexto. Diferencia clave con RAG: RAFT modifica los pesos del modelo; RAG no. → Ver sección 1.8 y Cap. 5.</div>
 </div>
 <div class="gterm" id="gt-rango">
 <div class="gterm-header">
@@ -963,7 +963,7 @@
       &lt;/div&gt;
       
       &lt;div class=&quot;info-box&quot;&gt;
-        &lt;strong&gt;📐 La proporción clave:&lt;/strong&gt; 80% de los ejemplos incluyen D* (el modelo ve el documento correcto junto a distractores y aprende a seleccionar). 20% sin D* (solo distractores) — el modelo tiene que responder desde lo que ya sabe, evitando que se vuelva dependiente de tener siempre el documento correcto en contexto.
+        &lt;strong&gt;📐 La proporción clave (ilustrativa, ver §1.8):&lt;/strong&gt; 80% de los ejemplos incluyen D* (el modelo ve el documento correcto junto a distractores y aprende a seleccionar). 20% sin D* (solo distractores) — el modelo tiene que responder desde lo que ya sabe, evitando que se vuelva dependiente de tener siempre el documento correcto en contexto.
       &lt;/div&gt;
       
       &lt;div class=&quot;info-box success&quot; style=&quot;margin-top:16px;&quot;&gt;
