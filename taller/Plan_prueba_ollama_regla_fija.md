@@ -40,4 +40,4 @@ Los lanza el autor en su Windows (`ejecutar_regla.bat piloto`, después `ejecuta
 Solo W1 (no mide si el efecto del cálculo a la vista depende de la redacción); 90 casos de 3 escenarios sintéticos; tres modelos pequeños o medianos, distintos de los de los chats; el prompt C cambia además de «mostrar el cálculo» el formato de salida (texto libre frente a JSON forzado), de modo que la diferencia es de la combinación; una sola regla (tablas aditivas) y una sola formulación del bloque C; la exactitud con T = 0 es una sola sesión.
 
 ## 9. Desviaciones
-(ninguna todavía)
+- 21/12/2026: el primer intento del piloto (qwen2.5:7b, S1, 10 casos) devolvió HTTP 404 en las 20 peticiones y el resumen del modelo no tenía digest: el servidor de Ollama no listaba `qwen2.5:7b`. No hay datos, no afecta al diseño. Cambio operativo: `test_regla.py` aborta de inmediato si el modelo no figura en `/api/tags`. El fichero de ese intento se conserva fuera del análisis.

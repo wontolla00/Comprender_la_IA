@@ -82,6 +82,9 @@ def main():
     else:
         from test_redaccion import post, meta
         version, digest = meta(a.modelo)
+        if digest is None:     # añadido el 21/12/2026 tras el piloto fallido (404): el modelo no figura en /api/tags
+            raise SystemExit(f"ABORTO: el modelo {a.modelo} no figura en el servidor de Ollama (/api/tags). "
+                             f"Ejecuta «ollama list» y comprueba el nombre exacto o que el servidor es el mismo de siempre.")
     et = "" if a.temperatura == 0 else f"_T{str(a.temperatura).replace('.', '')}"
     out = a.salida or f"resultados_regla{et}_{a.modelo.replace(':', '_')}{'_piloto' if a.piloto else ''}.jsonl"
     inv = datetime.datetime.now().strftime("%Y%m%d-%H%M")

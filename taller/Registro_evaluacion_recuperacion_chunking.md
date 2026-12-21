@@ -684,3 +684,5 @@ Prevista, sin datos todavía. Las dos versiones del prompt (A: recalcular mostra
 **Cierre (21/12/2026).** Diagnóstico cerrado por ahora; se repetirá hacia el 21/01/2027 (véase `Plan_fase2_regla_fija.md`).
 
 **Prueba con Ollama (21/12/2026).** Plan preregistrado en `Plan_prueba_ollama_regla_fija.md` y scripts listos (`test_regla.py`, `analiza_regla.py`, `ejecutar_regla.bat`); el análisis y el ejecutor se probaron con respuestas simuladas, sin Ollama. Aún sin datos.
+
+**Piloto con Ollama, primer intento (21/12/2026 14:00): fallido, sin datos.** `ejecutar_regla.bat piloto` con `qwen2.5:7b`: 20 peticiones, las 20 con HTTP 404 y sin digest del modelo; el servidor lanzado por el `.bat` no listaba el modelo. Causa por confirmar con `ollama list`. Fichero: `redaccion/resultados_regla_T07_qwen2.5_7b_piloto.jsonl` (sin valor útil).
