@@ -34,7 +34,7 @@ Fechas del Cap. 13: aplicadas V1-V3 (0310 y 0312; el matiz de ganchos está en 0
 
 ## Pendientes consolidados tras v251 (20/12/2026)
 - Cap. 13: el 21 % a 95 % de 0304 está confirmado por el blog del 3/06/2026; la deriva de ~95 % a ~65 % solo por citas de terceros (no vista en el texto del blog). Rabanser/Kapoor, Zhang, LangChain y Ziftci et al. confirmados a nivel de resumen. Sin verificar: Lab RT «99,4 % Mistral-7B» (marcada), Qwen3.6 MMLU (marcada), cifras propias y caso 4 de 0312, y la recomendación de Microsoft de no usar un gancho como única salvaguarda.
-- NumLeak (#94) en la fila «Contaminación del benchmark» de §13.2b: sin incorporar.
+- NumLeak (#94): HECHO en v251 (W1, fila «Contaminación del benchmark» de §13.2b, 0293).
 - Cap. 10: residuos; Cap. 9: B13 y título de §9.1 (ARC-AGI-3); DeepSeek-V4 fecha e identificador.
 - 0475: cifras de FACTS Grounding (necesita captura o PDF de David); afiliaciones «Axiom, Amherst y Barnard» sin verificar.
 - Cap. 21: textos originales de las demás páginas volátiles de OWASP sin leer entrada por entrada.
