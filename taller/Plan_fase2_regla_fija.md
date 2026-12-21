@@ -70,3 +70,8 @@ python analiza_fase2.py respuesta_fase2_<modelo>.csv soluciones_fase2.csv --fase
 **Orden y casos.** Primero la A, después la B (la B revela la respuesta correcta y contamina la A). Empezar por S1-04-W1 (correcto 55) en Perplexity, Qwen y Mistral; después un caso de S3-04 y uno de S2-04 en ChatGPT y Kimi.
 
 **Registro.** Se guarda la respuesta completa de cada servicio y no solo el número, con el modo (razonamiento, búsqueda web). La A cuenta como repetición con cálculo visible, y la B como explicación posterior al hecho, que puede no reflejar la causa real del fallo. No se mezcla con los datos de la prueba 5. Descriptiva, sin hipótesis preregistrada.
+
+
+### Repetición del diagnóstico, prevista hacia el 21/01/2027 (anotada el 21/12/2026)
+
+El diagnóstico de los fallos de cálculo (versiones A y B, arriba) se cierra el 21/12/2026 con cinco datos y un intento por servicio y prompt (Perplexity, Qwen, Kimi, ChatGPT y Mistral; resultados y resumen en `Registro_evaluacion_recuperacion_chunking.md`). Se repetirá hacia el 21/01/2027, con los mismos casos (S1-04-W1, S2-04-W4, S1-27-W4) y, si es posible, más de una sesión por caso y servicio, con y sin cálculo a la vista, para separar el error sistemático del ruido de sesión. La versión B (confrontar con la respuesta de la regla) no se ha usado y sigue pendiente. Idea a decidir: hacer también este diagnóstico con modelos locales en Ollama, con temperatura fijada y muchas repeticiones (modo nuevo en `test_redaccion.py`), lo que permitiría medir el error de cálculo con y sin cálculo desarrollado sin depender de chats manuales.
