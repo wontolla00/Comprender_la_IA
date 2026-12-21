@@ -12,6 +12,8 @@ Aplica D1 del informe `Informe_revision_cap0_cap1_preliminar.md`.
 
 - Checkpoint §6.11 (0175, `quiz-611`): faltaba `<div class="quiz-feedback">` tras cada `quiz-opts` (3 preguntas); `quizAnswer` fallaba con «Cannot set properties of null (setting 'className')». Añadidos. Barrido jsdom de los 30 capítulos (415 elementos interactivos): sin otros errores; los quizzes de los demás capítulos tienen su recuadro.
 
+- G1 0475 (FACTS: fecha 13/12/2026, 32 modelos, rango 20,1–84,2 %, método y límites), G3 0058 (Sander: caso API medido, dos familias de marca), G4 0031 y volatil/modelos/0125 (BitNet: Falcon-E 1B/3B de TII). Detalle en el apartado G del informe.
+
 ## Pruebas
 cifras, accesibilidad, remisiones (33/0), resultados_capitulo, cajas_caducidad, fragmentos_equilibrados, volatil, test_completo (1087 ids / 0 problemas): OK. menciones_movidas: 1 preexistente (§2.4b). Baseline regenerado.
 
