@@ -10,3 +10,4 @@ La v251 archivada (`archivo/Comprender_la_IA_2026_v251.html`) es la preparada el
 Pruebas: test_cifras, test_accesibilidad, test_remisiones (33/0), test_resultados_capitulo (0), test_cajas_caducidad (0), test_fragmentos_equilibrados (0), test_volatil (6460 textos), test_reensamblado (línea base regenerada), test_completo (1087 ids, 0 problemas). menciones_movidas: 1 fallo previo (§2.4b), sin cambio.
 
 Pendientes: véase la sección «Pendientes consolidados» de `Registro_manual_v250_a_v251.md` (NumLeak ya hecho).
+- `Informe_pendientes_13_deepseek_v252.md` (X1-X2): blog de Anthropic en 0304 y ganchos de Microsoft en 0312 aplicados; DeepSeek-V4 sin cambios (el prefijo 2606 del ID frente al envío del 26/04/2026 queda como anomalía no resuelta).
