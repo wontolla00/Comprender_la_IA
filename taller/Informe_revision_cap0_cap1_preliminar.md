@@ -41,3 +41,11 @@ Alcance: fragmentos 0003–0012 (portada, índice, guías de lectura, intro del 
 - 0475: cifras de Vectara, HalluHard, RIKER, AA-Omniscience, FACTS Grounding, Context Rot, FaithBench (FACTS necesita captura o PDF).
 - 0058: Sander et al. (5 % / p<10⁻⁵) y afiliaciones; 0.4.4: BitNet (arXiv 2410.16144, «el mayor entrenado es de 2,4 mil millones»; no hallé uno mayor, pero no lo he podido cerrar).
 - Widgets de Cap. 0–1 (simulador de tokens, atención, softmax, temperatura, pipeline, chunking, calculadora LoRA): sin prueba en navegador.
+
+## E. Prueba de widgets de los Caps. 0–1 (21/12/2026, jsdom headless)
+
+Chrome no abre `file://` y el servidor local de la máquina de trabajo no es alcanzable desde el navegador, así que la prueba se hizo con jsdom (Node 22): carga de `index.html` y 89 elementos interactivos entre `#cap0` y `#cap2` (clics, entradas de texto, selects, rangos), buscando excepciones. Limitaciones: jsdom no dibuja (canvas) ni mide layout; no sustituye la prueba visual.
+
+- **Error real (preexistente desde v189): Checkpoint del Cap. 1, pregunta 1 (0046).** Los tres botones tienen el `onclick` roto: el texto de la explicación contiene `\"` dentro de un atributo con comillas dobles. El HTML se parte y cada clic lanza «SyntaxError: Invalid or unexpected token», sin retroalimentación. Preguntas 2 y 3 funcionan. Es el único `onclick` con sintaxis inválida de todo el manual (comprobado con `new Function` sobre todos).
+- Widgets que usan canvas (modo atención causal/bidireccional): fallan solo porque jsdom no implementa `getContext`; no es un fallo del manual.
+- El resto de widgets (tokenizador, softmax, temperatura/top-k/top-p, pipeline, selector de chunking, calculadora LoRA, selector de arquitectura, niveles de alucinación): sin excepciones al interactuar.
