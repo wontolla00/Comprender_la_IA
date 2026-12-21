@@ -96,6 +96,7 @@
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',0,this,true,'Correcto. En RAG vectorial, un error de recuperación afecta a una query y desaparece. En Wiki Memory, un error de compilación queda fijado en la página y afecta a todas las queries futuras sobre ese concepto, sin dejar rastro de su origen. Es cualitativamente diferente.')">En RAG vectorial el error es puntual (una query); en Wiki Memory es estructural y se propaga a todas las queries futuras sobre ese concepto</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',0,this,false,'No. Wiki Memory no elimina alucinaciones — puede internalizarlas si el LLM compilador las produce durante la compilación.')">Wiki Memory elimina las alucinaciones porque compila solo hechos verificados</button>
 </div>
+<div class="quiz-feedback"></div>
 </div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">2</span>Un equipo quiere usar MeMo para responder preguntas sobre políticas regulatorias que se actualizan mensualmente. ¿Cuál es el problema principal?</div>
@@ -104,6 +105,7 @@
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',1,this,false,'El coste de inferencia de MeMo es en realidad fijo e independiente del tamaño del corpus — es una de sus ventajas.')">El coste de inferencia de MeMo es demasiado alto para corpus regulatorios</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',1,this,true,'Correcto. MeMo requiere reentrenar el MEMORY model cuando el corpus cambia. Con actualizaciones mensuales, eso implica un ciclo de fine-tuning cada mes. El model merging como alternativa conlleva una pérdida de 11–19 puntos de exactitud en NarrativeQA. Para corpus dinámicos, RAG vectorial o Wiki Memory son más adecuados.')">Cada actualización mensual requiere reentrenar el MEMORY model, y el model merging conlleva una pérdida de 11–19 puntos de exactitud</button>
 </div>
+<div class="quiz-feedback"></div>
 </div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">3</span>¿En qué situación específica tiene más sentido adoptar MeMo en lugar de RAG vectorial?</div>
@@ -112,6 +114,7 @@
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',2,this,false,'Si la trazabilidad exacta es un requisito (auditoría, legal), MeMo es un bloqueador: responde desde pesos, no devuelve snippets exactos.')">Sistema de compliance donde cada respuesta debe citar el artículo exacto de la regulación</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',2,this,true,'Correcto. Este es el perfil ideal de MeMo: corpus estable, preguntas de síntesis que cruzan muchos documentos, sin requisito de cita exacta. En NarrativeQA, con el mismo Executive (Gemini-3-Flash), el paper da 53,58 frente a 23,21 de HippoRAG2, que es exactamente este tipo de tarea.')">Análisis de un corpus de 200 informes de investigación estables, donde las preguntas requieren conectar información dispersa en múltiples informes</button>
 </div>
+<div class="quiz-feedback"></div>
 </div>
 </div>
 <!-- Glossary terms -->

@@ -10,8 +10,12 @@ Aplica D1 del informe `Informe_revision_cap0_cap1_preliminar.md`.
 
 - Checkpoint Cap. 1, pregunta 1 (0046): `onclick` reparado. El texto original estaba intacto en v53–v58 (`\"grounding falso\"`, que ya rompía el atributo en ellas); se restaura con «grounding falso». Comprobado con jsdom que ningún `onclick` del manual tiene sintaxis inválida.
 
+- Checkpoint §6.11 (0175, `quiz-611`): faltaba `<div class="quiz-feedback">` tras cada `quiz-opts` (3 preguntas); `quizAnswer` fallaba con «Cannot set properties of null (setting 'className')». Añadidos. Barrido jsdom de los 30 capítulos (415 elementos interactivos): sin otros errores; los quizzes de los demás capítulos tienen su recuadro.
+
 ## Pruebas
 cifras, accesibilidad, remisiones (33/0), resultados_capitulo, cajas_caducidad, fragmentos_equilibrados, volatil, test_completo (1087 ids / 0 problemas): OK. menciones_movidas: 1 preexistente (§2.4b). Baseline regenerado.
 
 ## Pendiente
 D3 (medir «~5 horas» del Módulo 1 y «33 secciones / 32.000 palabras» de 0006), D4 («billones» en EN/FR), 0475 (FACTS), widgets sin prueba en navegador. Push pendiente (lo lanza David).
+
+Herramienta nueva: `tests/herramientas/barrido_widgets_jsdom.js` (barrido de widgets sin navegador; requiere `npm i jsdom` fuera del repo). No sustituye la prueba visual.
