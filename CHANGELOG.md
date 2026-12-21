@@ -2,6 +2,21 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v252 (21/12/2026) — Verificación de fuentes y cifras fechadas tras v251
+
+Contraste de cifras, fechas y fuentes de los apéndices y de los Caps. 9, 13, 20 y 21. Detalle en `taller/Informe_verificaciones_pendientes_v251.md`, `Informe_fuentes_cap20_cap21_v251.md`, `Informe_evaluaciones_fechadas_9_v251.md`, `Informe_fechas_cap13_v251.md` e `Informe_numleak_13_2b_v251.md`.
+
+**Verificaciones**
+- Hugging Face Inference Providers: sin créditos gratuitos desde el 7/10/2026 (0369). Precios: GPT-6.3 Astra (11/12/2026, mismo precio) y GPT-6.1 Terra en A.1/A.2; Gemini 3.5 Flash-Lite 0,30 / 2,50 verificado. Licencias de los modelos abiertos de §22.7 contrastadas con sus fichas. Referencias: autores de Late Chunking, forks de Kuzu, `langchain-classic`; retirada la cifra de latencia de BGE-Reranker en CPU y la de MTP (+39–67 %); recursos en español de C.5 sustituidos por los comprobados. Detalle en `taller/Informe_verificaciones_pendientes_v251.md`.
+- Cap. 20 y 21.8: cifras de Shen y Tamkin según la v3 del artículo (4,15 puntos sobre 27; 15,4 %), diseño de Romasanta precisado (15.000 ensayos solo con ChatGPT-5), fecha de la columna de VoxEU, Shaw y Nave con sus tres experimentos preregistrados, estudio de «10 minutos» identificado (arXiv 2604.04721) y matiz de OWASP actualizado. Detalle en `taller/Informe_fuentes_cap20_cap21_v251.md`.
+- §9.1 y §9.5: tabla de marzo de 2026 de ARC-AGI-3 con las cifras actuales de la clasificación (0,4 / 0,5 / 0,2 %), columna «provider adapter» y coste de 7.200 a 29.500 USD; nombres de modelo de diciembre en la guía de selección. Tabla del LDT (§9.10.5) contrastada con el Apéndice J sin cambios. Detalle en `taller/Informe_evaluaciones_fechadas_9_v251.md`.
+- §13.2b: NumLeak (Kotawala, arXiv 2605.30393) en la fila «Contaminación del benchmark». Informe `taller/Informe_numleak_13_2b_v251.md`.
+- Cap. 13: autoría y referencia del artículo de role confusion (Ye, Cui y Hadfield-Menell, arXiv 2603.12277), Adversa AI atribuido a su única fuente con cuatro detalles marcados «no verificada», y versiones mínimas de `onFailure: block` en los ganchos (0310 y 0312). Informe `taller/Informe_fechas_cap13_v251.md`.
+- Cap. 13 (0310 y 0312): autoría y referencia del artículo de role confusion (Ye, Cui y Hadfield-Menell, arXiv 2603.12277), Adversa AI atribuido a su única fuente con cuatro detalles marcados «no verificada», y versiones mínimas de `onFailure: block` en los ganchos.
+- §13.2b: NumLeak (Kotawala, arXiv 2605.30393) en la fila «Contaminación del benchmark».
+
+**Pruebas**: ver el registro `taller/Registro_manual_v251_a_v252.md`.
+
 ## v251 (20/12/2026) — Apéndices y referencias revisados: costes, autoevaluaciones, índice, glosario, referencias y notas de campo
 
 Revisión de contenido y fuentes de los apéndices. Detalle en `taller/Informe_revision_apendice_costes.md`, `Informe_revision_autoevaluaciones.md`, `Informe_revision_indice_glosario.md`, `Informe_revision_equivalencias_referencias.md`, `Informe_revision_referencias_tecnicas.md` e `Informe_revision_apendice_d.md`. Cifras sin fuente marcadas «orientativo, criterio del autor»; citas sin verificar marcadas «no verificada».
@@ -25,13 +40,6 @@ Revisión de contenido y fuentes de los apéndices. Detalle en `taller/Informe_r
 - Razonamiento facturado como salida; Estonia como acuerdo sin fecha de entrada en vigor; ejemplo MTP con soporte posterior; fechas caducadas y nota de proceso retiradas.
 
 **Pruebas**: ver el registro `taller/Registro_manual_v250_a_v251.md`.
-
-**Verificaciones posteriores (20/12/2026)**
-- Hugging Face Inference Providers: sin créditos gratuitos desde el 7/10/2026 (0369). Precios: GPT-6.3 Astra (11/12/2026, mismo precio) y GPT-6.1 Terra en A.1/A.2; Gemini 3.5 Flash-Lite 0,30 / 2,50 verificado. Licencias de los modelos abiertos de §22.7 contrastadas con sus fichas. Referencias: autores de Late Chunking, forks de Kuzu, `langchain-classic`; retirada la cifra de latencia de BGE-Reranker en CPU y la de MTP (+39–67 %); recursos en español de C.5 sustituidos por los comprobados. Detalle en `taller/Informe_verificaciones_pendientes_v251.md`.
-- Cap. 20 y 21.8: cifras de Shen y Tamkin según la v3 del artículo (4,15 puntos sobre 27; 15,4 %), diseño de Romasanta precisado (15.000 ensayos solo con ChatGPT-5), fecha de la columna de VoxEU, Shaw y Nave con sus tres experimentos preregistrados, estudio de «10 minutos» identificado (arXiv 2604.04721) y matiz de OWASP actualizado. Detalle en `taller/Informe_fuentes_cap20_cap21_v251.md`.
-- §9.1 y §9.5: tabla de marzo de 2026 de ARC-AGI-3 con las cifras actuales de la clasificación (0,4 / 0,5 / 0,2 %), columna «provider adapter» y coste de 7.200 a 29.500 USD; nombres de modelo de diciembre en la guía de selección. Tabla del LDT (§9.10.5) contrastada con el Apéndice J sin cambios. Detalle en `taller/Informe_evaluaciones_fechadas_9_v251.md`.
-- §13.2b: NumLeak (Kotawala, arXiv 2605.30393) en la fila «Contaminación del benchmark». Informe `taller/Informe_numleak_13_2b_v251.md`.
-- Cap. 13: autoría y referencia del artículo de role confusion (Ye, Cui y Hadfield-Menell, arXiv 2603.12277), Adversa AI atribuido a su única fuente con cuatro detalles marcados «no verificada», y versiones mínimas de `onFailure: block` en los ganchos (0310 y 0312). Informe `taller/Informe_fechas_cap13_v251.md`.
 
 ## v250 (20/12/2026) — Caps. 20–22: adopción, ciberseguridad de LLM y sistemas multimodales revisados
 

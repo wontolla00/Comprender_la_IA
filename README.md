@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v251** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v252** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v252** | Verificación de fuentes y cifras fechadas: precios y modelos de los apéndices (GPT-6.3 Astra, Hugging Face sin créditos gratuitos), Shen y Tamkin con las cifras de la v3, tabla ARC-AGI-3 con la clasificación actual, role confusion y Adversa AI en el Cap. 13, ganchos con versiones mínimas y NumLeak en §13.2b. |
 | **v251** | Revisión de apéndices y referencias: guía de costes (precios de lista releídos el 20/12/2026, calculadora y remisión a §5.7c), autoevaluaciones de módulo, índice de conceptos del autor (43 secciones) y glosario, tabla de equivalencias, referencias rápidas, referencias técnicas (KuzuDB archivado, licencia de Jina, ColBERTv2, vLLM) y Apéndice D (facturación de razonamiento, Estonia, MTP); cifras sin fuente marcadas «orientativo, criterio del autor» o «no verificada» |
 | **v250** | Caps. 20–22: revisión de fuentes y cifras (casos de adopción de IA, ciberseguridad de LLM con ABJ/ReDPJ, JailbreakBench y regla de 2 de la AEPD, y sistemas multimodales con tokens de imagen, Whisper, licencias y precios de vídeo); citas sin verificar marcadas «no verificada» |
 | **v249** | Caps. 17–19: revisión de roles (CAIRO como rol propuesto, estimaciones marcadas del autor), plan de 6 meses (referencias del navegador de semanas, horas, modelos retirados) y portfolio; casos marcados como ilustrativos |
