@@ -8,9 +8,9 @@ Para cada caso (90: 3 escenarios x 30) y redacción W1 se lanzan dos condiciones
      antes del JSON final (texto libre, hasta 900 tokens; se guarda la respuesta completa)
 La respuesta correcta es única (regla fija, fase2_reglas.py). Cada petición añade una línea a un .jsonl.
 
-Uso:  python test_regla.py --modelo qwen3:8b --sesiones 3 --temperatura 0.7 --dia R1
-      python test_regla.py --modelo qwen3:8b --sesiones 1 --temperatura 0 --dia R1
-      python test_regla.py --modelo qwen3:8b --piloto            (S1, 10 casos, 1 sesión: mide velocidad y fallos)
+Uso:  python test_regla.py --modelo qwen2.5:7b --sesiones 3 --temperatura 0.7 --dia R1
+      python test_regla.py --modelo qwen2.5:7b --sesiones 1 --temperatura 0 --dia R1
+      python test_regla.py --modelo qwen2.5:7b --piloto            (S1, 10 casos, 1 sesión: mide velocidad y fallos)
       python test_regla.py --modelo sim --simular --sesiones 2 --salida prueba.jsonl   (sin Ollama, para probar el análisis)
 """
 import argparse, datetime, hashlib, json, random, re, sys, time

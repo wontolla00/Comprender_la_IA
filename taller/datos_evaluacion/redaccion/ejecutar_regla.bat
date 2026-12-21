@@ -1,6 +1,6 @@
 @echo off
 rem Lanzador de la prueba Ollama con regla fija (plan: taller\Plan_prueba_ollama_regla_fija.md).
-rem Uso:  ejecutar_regla.bat piloto     (qwen3:8b, S1, 10 casos, 1 sesion: mide velocidad y fallos de formato)
+rem Uso:  ejecutar_regla.bat piloto     (qwen2.5:7b, S1, 10 casos, 1 sesion: mide velocidad y fallos de formato)
 rem       ejecutar_regla.bat completo   (3 modelos: 3 sesiones a T=0,7 y 1 sesion a T=0 cada uno; resultados_regla_*.jsonl)
 rem Reinicia Ollama con OLLAMA_NUM_PARALLEL=1 y deja el progreso en logs\regla.log
 setlocal
@@ -35,14 +35,14 @@ goto espera
 curl -s http://localhost:11434/api/version >> logs\regla.log
 echo.>> logs\regla.log
 if /i "%MODO%"=="piloto" (
-  python test_regla.py --modelo qwen3:8b --piloto --sesiones 1 --temperatura 0.7 --dia R0 >> logs\regla.log 2>&1
+  python test_regla.py --modelo qwen2.5:7b --piloto --sesiones 1 --temperatura 0.7 --dia R0 >> logs\regla.log 2>&1
   echo [%date% %time%] FIN piloto >> logs\regla.log
   echo FIN piloto. Mira logs\regla.log y pasame el resultado.
   pause
   exit /b 0
 )
 call :corre llama3.1:8b
-call :corre qwen3:8b
+call :corre qwen2.5:7b
 call :corre qwen2.5:14b
 echo [%date% %time%] FIN regla completo >> logs\regla.log
 echo FIN. Cierra la ventana de ollama-serve si no vas a usar mas Ollama hoy.

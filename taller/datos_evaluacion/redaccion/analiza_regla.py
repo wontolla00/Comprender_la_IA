@@ -7,7 +7,7 @@ APOYADA si el IC 95 % del agregado es > 0 y el IC de al menos 2 de los 3 modelos
 import json, sys, random, statistics as st
 from collections import defaultdict
 
-PRINCIPALES = ["llama3.1:8b", "qwen3:8b", "qwen2.5:14b"]
+PRINCIPALES = ["llama3.1:8b", "qwen2.5:7b", "qwen2.5:14b"]
 fich = [x for x in sys.argv[1:] if not x.startswith("--")]
 R = []
 for fn in fich:
