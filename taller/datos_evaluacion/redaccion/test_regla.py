@@ -8,9 +8,9 @@ Para cada caso (90: 3 escenarios x 30) y redacción W1 se lanzan dos condiciones
      antes del JSON final (texto libre, hasta 900 tokens; se guarda la respuesta completa)
 La respuesta correcta es única (regla fija, fase2_reglas.py). Cada petición añade una línea a un .jsonl.
 
-Uso:  python test_regla.py --modelo qwen2.5:7b --sesiones 3 --temperatura 0.7 --dia R1
-      python test_regla.py --modelo qwen2.5:7b --sesiones 1 --temperatura 0 --dia R1
-      python test_regla.py --modelo qwen2.5:7b --piloto            (S1, 10 casos, 1 sesión: mide velocidad y fallos)
+Uso:  python test_regla.py --modelo qwen3:8b --sesiones 3 --temperatura 0.7 --dia R1
+      python test_regla.py --modelo qwen3:8b --sesiones 1 --temperatura 0 --dia R1
+      python test_regla.py --modelo qwen3:8b --piloto            (S1, 10 casos, 1 sesión: mide velocidad y fallos)
       python test_regla.py --modelo sim --simular --sesiones 2 --salida prueba.jsonl   (sin Ollama, para probar el análisis)
 """
 import argparse, datetime, hashlib, json, random, re, sys, time
@@ -111,6 +111,8 @@ def main():
                         "options": {"temperature": a.temperatura, "seed": semilla, "num_predict": 900 if t["cond"] == "C" else 60}}
                 if t["cond"] == "D":
                     body["format"] = "json"
+                if a.modelo.lower().startswith("qwen3"):
+                    body["think"] = False     # qwen3 razona por defecto; se desactiva para que D (respuesta directa) y C (cálculo a la vista) sigan siendo condiciones distintas
                 rec = {"ts": datetime.datetime.now().isoformat(timespec="seconds"), "dia": a.dia, "sesion": ses,
                        "ollama": version, "digest": digest, "modelo": a.modelo, "temperatura": a.temperatura, "seed": semilla,
                        "escenario": t["esc"], "caso": t["caso"], "cond": t["cond"], "puntos": t["puntos"], "limite": t["limite"],
@@ -121,6 +123,8 @@ def main():
                     r = simula(body, rng, t["correcta"]) if a.simular else post("/api/generate", body)
                     rec["seg"] = round(time.time() - t1, 2)
                     rec["respuesta"] = r.get("response")
+                    if r.get("thinking"):
+                        rec["thinking_len"] = len(r["thinking"])     # si llegara razonamiento a pesar de think=False, queda constancia
                     rec["tokens"] = r.get("eval_count")
                     rec["valor"] = valor(r.get("response"))
                 except Exception as e:
