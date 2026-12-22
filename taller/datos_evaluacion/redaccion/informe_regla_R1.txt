@@ -1,0 +1,50 @@
+2160 peticiones · modelos: ['llama3.1:8b', 'qwen2.5:14b', 'qwen2.5:7b'] · temperaturas: [0.0, 0.7]
+
+== llama3.1:8b · T=0.0 · 1 sesiones
+  D: exactitud  20.0 % (18/90) · sin valor 0 · error medio 30.6 · 3.9 s/petición
+     suma en límite de tramo  17.1 % (7/41) · fuera de límite  22.4 % (11/49)
+  C: exactitud  33.3 % (30/90) · sin valor 16 · error medio 13.1 · 9.7 s/petición
+     suma en límite de tramo  34.1 % (14/41) · fuera de límite  32.7 % (16/49)
+
+== llama3.1:8b · T=0.7 · 3 sesiones
+  D: exactitud  20.7 % (56/270) · sin valor 0 · error medio 28.8 · 2.4 s/petición
+     suma en límite de tramo  18.7 % (23/123) · fuera de límite  22.4 % (33/147)
+  C: exactitud  33.0 % (89/270) · sin valor 74 · error medio 11.8 · 8.5 s/petición
+     suma en límite de tramo  41.5 % (51/123) · fuera de límite  25.9 % (38/147)
+  D: casos con la misma respuesta en todas las sesiones 28/90
+  C: casos con la misma respuesta en todas las sesiones 10/90
+
+== qwen2.5:14b · T=0.0 · 1 sesiones
+  D: exactitud  25.6 % (23/90) · sin valor 0 · error medio 17.5 · 5.5 s/petición
+     suma en límite de tramo  12.2 % (5/41) · fuera de límite  36.7 % (18/49)
+  C: exactitud  58.9 % (53/90) · sin valor 0 · error medio 5.7 · 78.3 s/petición
+     suma en límite de tramo  36.6 % (15/41) · fuera de límite  77.6 % (38/49)
+
+== qwen2.5:14b · T=0.7 · 3 sesiones
+  D: exactitud  26.3 % (71/270) · sin valor 0 · error medio 17.5 · 4.2 s/petición
+     suma en límite de tramo  15.4 % (19/123) · fuera de límite  35.4 % (52/147)
+  C: exactitud  58.1 % (157/270) · sin valor 0 · error medio 6.1 · 71.4 s/petición
+     suma en límite de tramo  43.9 % (54/123) · fuera de límite  70.1 % (103/147)
+  D: casos con la misma respuesta en todas las sesiones 42/90
+  C: casos con la misma respuesta en todas las sesiones 51/90
+
+== qwen2.5:7b · T=0.0 · 1 sesiones
+  D: exactitud  14.4 % (13/90) · sin valor 1 · error medio 27.1 · 290.2 s/petición
+     suma en límite de tramo   2.4 % (1/41) · fuera de límite  24.5 % (12/49)
+  C: exactitud  43.3 % (39/90) · sin valor 1 · error medio 9.7 · 8.5 s/petición
+     suma en límite de tramo  36.6 % (15/41) · fuera de límite  49.0 % (24/49)
+
+== qwen2.5:7b · T=0.7 · 3 sesiones
+  D: exactitud  15.9 % (43/270) · sin valor 0 · error medio 26.6 · 2.4 s/petición
+     suma en límite de tramo   4.9 % (6/123) · fuera de límite  25.2 % (37/147)
+  C: exactitud  43.3 % (117/270) · sin valor 0 · error medio 9.3 · 9.0 s/petición
+     suma en límite de tramo  31.7 % (39/123) · fuera de límite  53.1 % (78/147)
+  D: casos con la misma respuesta en todas las sesiones 62/90
+  C: casos con la misma respuesta en todas las sesiones 32/90
+
+== H1: exactitud(C) - exactitud(D), T=0,7, por caso (bootstrap por caso, 2000 remuestreos)
+  llama3.1:8b: +12.2 puntos  IC95 [+3.7, +20.4]  (90 casos)
+  qwen2.5:7b: +27.4 puntos  IC95 [+17.4, +36.7]  (90 casos)
+  qwen2.5:14b: +31.9 puntos  IC95 [+21.1, +42.6]  (90 casos)
+  AGREGADO: +23.8 puntos  IC95 [+17.5, +29.9]  · modelos con IC > 0: 3/3
+  H1: APOYADA

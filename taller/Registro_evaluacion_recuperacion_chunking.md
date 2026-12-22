@@ -688,3 +688,25 @@ Prevista, sin datos todavía. Las dos versiones del prompt (A: recalcular mostra
 **Piloto con Ollama, primer intento (21/12/2026 14:00): fallido, sin datos.** `ejecutar_regla.bat piloto` con `qwen2.5:7b`: 20 peticiones, las 20 con HTTP 404 y sin digest del modelo; el servidor lanzado por el `.bat` no listaba el modelo. Causa por confirmar con `ollama list`. Fichero: `redaccion/resultados_regla_T07_qwen2.5_7b_piloto.jsonl` (sin valor útil).
 
 **Piloto con Ollama, segundo intento (21/12/2026 14:10–14:12): correcto.** `qwen2.5:7b` descargado de nuevo, ID `845dbda0ea48` (el de las tandas D1–D3). Escenario S1, 10 casos × D y C, 1 sesión a T = 0,7: 20 peticiones, **0 sin valor** (el formato y el análisis del JSON final funcionan en C). Tiempo: unos 3 s por petición en D (9 tokens) y unos 9 s en C (365 tokens de media); la sesión de 20 peticiones duró 1 min 49 s. Datos del piloto (descriptivos, fuera del análisis de H1; 10 casos, un intento): D 3/10 aciertos, C 7/10. Los 3 fallos de C: S1-04 (suma 8, bien sumada, pero «total menor que 8 = 40»: el mismo error de límite de tramo que se vio en los chats), S1-10 (da 7 puntos donde la regla da 11) y S1-02 (da 3 donde da 4). El fichero `redaccion/resultados_regla_T07_qwen2.5_7b_piloto.jsonl` contiene también las 20 líneas del intento fallido del 14:00 (404, sin valor); se excluye del análisis por su nombre (`--sinpiloto`).
+
+
+## Prueba con Ollama, regla fija: resultados (21–22/12/2026)
+
+Plan: `Plan_prueba_ollama_regla_fija.md`. Datos: `redaccion/resultados_regla*.jsonl` (sin el piloto); informe: `redaccion/informe_regla_R1.txt`. 2 160 peticiones: 90 casos × 2 condiciones (D respuesta directa, C cálculo a la vista) × 4 sesiones (3 a T = 0,7 y 1 a T = 0) × 3 modelos. IDs: llama3.1:8b `46e0c10c039e`, qwen2.5:7b `845dbda0ea48`, qwen2.5:14b `7cdf5a0187d5`.
+
+**H1 (confirmatoria): APOYADA.** Exactitud C − D a T = 0,7: llama3.1:8b +12,2 puntos [IC95 +3,7; +20,4], qwen2.5:7b +27,4 [+17,4; +36,7], qwen2.5:14b +31,9 [+21,1; +42,6]; agregado +23,8 [+17,9; +30,2]; 3 de 3 modelos con IC > 0.
+
+**Exactitud a T = 0,7 (D → C):** llama3.1:8b 20,7 % → 33,0 %; qwen2.5:7b 15,9 % → 43,3 %; qwen2.5:14b 26,3 % → 58,1 %. A T = 0: 20,0 → 33,3; 14,4 → 43,3; 25,6 → 58,9. Error absoluto medio (puntos, sobre respuestas con valor) a T = 0,7: 28,8 → 11,8; 26,6 → 9,3; 17,5 → 6,1.
+
+**H2 (exploratoria): apoyada solo en parte.** En D la exactitud es menor con la suma en un límite de tramo en los tres modelos (T = 0,7: 18,7 frente a 22,4 %; 4,9 frente a 25,2 %; 15,4 frente a 35,4 %). En C la diferencia no se reduce de forma general (llama se invierte, 41,5 frente a 25,9; qwen 7b 31,7 frente a 53,1; qwen 14b 43,9 frente a 70,1).
+
+**H3 (exploratoria): no apoyada.** Casos con la misma respuesta en las 3 sesiones (D → C): llama 28 → 10; qwen 7b 62 → 32; qwen 14b 42 → 51 (de 90).
+
+**H4 (exploratoria): pendiente** (lectura manual de los fallos en C).
+
+**Resultados negativos e incidencias.**
+- llama3.1:8b deja sin valor 90 de sus 360 respuestas en C (74 a T = 0,7 y 16 a T = 0): casi ninguna por longitud (1 de 90 en 900 tokens); revisada una muestra, concluye en prosa sin el JSON final pedido. Según el plan cuentan como fallo. Una lectura más laxa solo podría subir la exactitud de C en ese modelo, de modo que el signo de H1 no depende de ello.
+- qwen2.5:7b, T = 0: el equipo se suspendió durante la sesión (una petición registra 25 608 s) y hubo 2 errores; las 2 cuentan como fallo. El tiempo medio de D en esa celda (290 s) es un artefacto.
+- Incluso con cálculo a la vista la exactitud máxima es 58,9 %: mostrar el cálculo mejora pero no hace fiable la aplicación de la regla en estos modelos.
+
+**Límites.** Los del plan (§8): solo W1; C cambia además el formato de salida (texto libre frente a JSON forzado); tres modelos locales; T = 0 con una sola sesión.
