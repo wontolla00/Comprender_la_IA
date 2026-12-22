@@ -10,6 +10,7 @@
   ],
   "2": [
    "cap5",
+   "cap5b",
    "cap6",
    "cap7",
    "cap8",
@@ -52,8 +53,12 @@
    "min": 50
   },
   "cap5": {
-   "palabras_v189": 21074,
-   "min": 80
+   "palabras_v189": 9029,
+   "min": 34
+  },
+  "cap5b": {
+   "palabras_v189": 12045,
+   "min": 46
   },
   "cap6": {
    "palabras_v189": 22000,
@@ -556,31 +561,31 @@
    0
   ],
   "0123_html_s57.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0124_html_s57b.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0125_html_s57c.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0126_html_s57d.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0127_html_s57e.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0128_html_s57f.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0129_html_s57g.html": [
-   "cap5",
+   "cap5b",
    0
   ],
   "0130_html_busqueda-vectorial-avanzada.html": [
@@ -1748,7 +1753,7 @@
    0
   ],
   "0129_s57g_modelos.html": [
-   "cap5",
+   "cap5b",
    1
   ],
   "0215_s95_modelos.html": [
@@ -1810,6 +1815,10 @@
   "0479_html_s15-ejercicio-rag.html": [
    "cap1",
    0
+  ],
+  "0122b_html_cap5b.html": [
+   "cap5b",
+   0
   ]
  },
  "ritmo_ppm": 100,
@@ -1824,6 +1833,7 @@
     2,
     3,
     5,
+    "5b",
     6,
     7,
     12,
@@ -1848,6 +1858,7 @@
   "ARQ": {
    "caps": [
     5,
+    "5b",
     6,
     7,
     8,

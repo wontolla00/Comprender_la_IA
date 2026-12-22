@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v254** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v255** (diciembre 2026)
 
 ---
 
@@ -141,6 +141,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v255** | El Cap. 5 se divide en 5A (cómo funciona el modelo, §5.0–5.6) y 5B (entrenar, comprimir y servir, §5.7–5.7g) sin renumerar secciones. |
 | **v254** | Rutas de lectura del Módulo 0: el Cap. 21 se añade como complemento condicional a las rutas Ingeniero, Arquitecto y Gobernanza; cifras de lectura medidas (Módulo 1 ≈ 6 h; 38 secciones plegadas ≈ 40.000 palabras). |
 | **v253** | Revisión del material preliminar y de los Caps. 0–1: LoRA (cifras y memoria de GPU), late chunking (embedders válidos), atribución y proporción 80/20 de RAFT, umbrales de temperatura, casos ilustrativos rotulados y erratas. |
 | **v252** | Verificación de fuentes y cifras fechadas: precios y modelos de los apéndices (GPT-6.3 Astra, Hugging Face sin créditos gratuitos), Shen y Tamkin con las cifras de la v3, tabla ARC-AGI-3 con la clasificación actual, role confusion y Adversa AI en el Cap. 13, ganchos con versiones mínimas y NumLeak en §13.2b. |

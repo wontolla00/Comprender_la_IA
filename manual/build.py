@@ -148,7 +148,7 @@ if dur:
     for mod, d in cifras["modulos"].items():
         rep["H_M%s_COMPLETO" % mod] = _fmt_h(d["completo"]); rep["H_M%s_NUCLEO" % mod] = _fmt_h(d["nucleo"]); rep["H_M%s_MODO" % mod] = _fmt_h(d["modo_nucleo"])
     for r_, v_ in dur.get("rutas", {}).items():   # rutas de lectura del Módulo 0: horas de lectura y semanas a 1,5–3 h/semana
-        m_ = sum(cifras["capitulos"]["cap%d" % i]["completo"] for i in v_["caps"]) + sum(dur["apendices"][x] / dur["ritmo_ppm"] for x in v_["apendices"])
+        m_ = sum(cifras["capitulos"]["cap%s" % i]["completo"] for i in v_["caps"]) + sum(dur["apendices"][x] / dur["ritmo_ppm"] for x in v_["apendices"])
         rep["H_RUTA_" + r_] = _fmt_h(m_); rep["S_RUTA_" + r_] = "%d–%d" % (int(m_ / 60 / 3 + .5), int(m_ / 60 / 1.5 + .5))
     _h14 = sum(d["completo"] for d in cifras["modulos"].values()) / 60   # horas de los Módulos 1–4 → meses a 1,5–3 h/semana; íntegro = + 4–8 semanas de Módulos 5 y 6 (texto de «Gestión del tiempo»)
     rep["MESES_M14"] = "%d–%d" % (int(_h14 / 3 / 4.345 + .5), int(_h14 / 1.5 / 4.345 + .5)); rep["MESES_TOTAL"] = "%d–%d" % (int(_h14 / 3 / 4.345 + 4 / 4.345 + .5), int(_h14 / 1.5 / 4.345 + 8 / 4.345 + .5))
@@ -180,7 +180,7 @@ def toc_etiquetas(txt):
         elif tiene and not hay: rest = BADGE + rest
         elif hay and not tiene: print("AVISO: badge manual sin sello en #%s (en caducidad-pendiente.json)" % i)
         return m.group(1) + rest
-    return re.sub(r'(<div class="toc-item"[^>]*><a href="#((?:cap\d+|apendice-[\w-]+))">.*?</a>)(.*?)(?=</div>)', f, txt, flags=re.S)
+    return re.sub(r'(<div class="toc-item"[^>]*><a href="#((?:cap\d+b?|apendice-[\w-]+))">.*?</a>)(.*?)(?=</div>)', f, txt, flags=re.S)
 nuc_txt = toc_etiquetas(nuc_txt); datos = nuc_txt.encode("utf-8")
 ids_nucleo = set(ID_RE.findall(nuc_txt))
 if completo:

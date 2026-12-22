@@ -194,6 +194,10 @@ EDITADOS = EDITADOS + ('Clasificación actualizada el 14/11/2026, con 24 modelos
 EDITADOS = EDITADOS + ('Mistral: 99,4% · LLaMA-3: 98,4%',)  # fuentes-jailbreak-22-12
 EDITADOS = EDITADOS + ('Una caché semántica indexaba por el texto de la consulta y por nada más: ni top_',)  # cotejo-hyperrag-22-12
 EDITADOS = EDITADOS + ('El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sist',)  # v254 ejercicio 7.5
+EDITADOS = EDITADOS + ('· fine-tuning, LoRA, MoE, GQA, YaRN, cuantización',)  # v255 division cap5
+EDITADOS = EDITADOS + ('Este capítulo (Cap. 5) abre el capó:',)  # v255 division cap5
+EDITADOS = EDITADOS + ('5.0 Qué es un tensor · 5.1 Distribución estadística · 5.2 Atención · 5.3 Generac',)  # v255 division cap5
+EDITADOS = EDITADOS + ('Tienes un modelo mental correcto de cómo funciona un LLM: no es una base de dato',)  # v255 division cap5
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

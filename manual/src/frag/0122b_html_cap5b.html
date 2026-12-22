@@ -1,0 +1,36 @@
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Tienes un modelo mental correcto de cómo funciona un LLM: no es una base de datos, es una función estadística que genera token a token. Entiendes por qué la temperatura importa, por qué la ventana de contexto tiene límites reales, y por qué temperatura 0 no garantiza corrección. Cuando un colega diga "el modelo no sabe esto", podrás distinguir si es un problema de knowledge cutoff, de ventana de contexto o de distribución estadística del entrenamiento.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap5b"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 5B · Entrenar, comprimir y servir un modelo</div></a>
+</div>
+<!-- ═══ CAP 5B ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Ya sabes qué hace el modelo al responder. El Cap. 5B entra en cómo se ajusta, cómo se hace caber en tu hardware y cómo se sirve.</span></div>
+<div class="chapter-header c5" id="cap5b">
+<div class="chapter-tag">Capítulo 5B · Módulo 2</div>
+<h2 class="h1">Entrenar, comprimir y servir un modelo</h2>
+<p class="chapter-subtitle">Ajuste fino, MoE, cuantización, inferencia, hardware y leyes de escalado.</p>
+<div class="chapter-meta"><span>⏱ ≈ {{T_CAP5B}} de lectura</span><span>🎯 Ingenieros y arquitectos</span><span>📋 Prerrequisito: Cap. 5A</span></div>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Comparar</strong> — Compararás fine-tuning vs RAG vs prompt engineering para un caso dado.</p>
+<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Comparar</span><span>SFT, LoRA y QLoRA y seleccionar la técnica de ajuste apropiada para un caso de uso dado.</span></li>
+</ul>
+</div>
+<div class="callout" id="mapa-cap5b" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>El núcleo es 5.7; los otros dos bloques dependen de si integras un modelo o lo operas tú.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Núcleo — lee esto</td><td style="padding:8px 12px;"><a href="#s57">5.7 Fine-tuning</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Decidir qué modelo usar</td><td style="padding:8px 12px;"><a href="#s57b">5.7b MoE</a> · <a href="#s57c">5.7c Cuantización y destilación</a> · <a href="#s57f">5.7f Leyes de escalado</a> <span style="color:var(--muted);font-size:.8rem;">— lo que necesita quien integra vía API o RAG: cuantización sí/no, MoE sí/no, qué tamaño.</span></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Servir modelos propios (infraestructura)</td><td style="padding:8px 12px;"><a href="#s57d">5.7d FlashAttention, inf. especulativa y continuous batching</a> · <a href="#s57e">5.7e Hardware</a> · <a href="#s57g">5.7g Cómo se sirve un MoE (expert parallelism)</a> <span style="color:var(--muted);font-size:.8rem;">— 💡 Avanzado. Solo si tu equipo opera la inferencia (vLLM, TGI, GPUs propias). Si consumes un modelo por API, sáltalas sin perder nada que el resto del manual dé por sabido.</span></td></tr>
+</tbody>
+</table>
+</div>

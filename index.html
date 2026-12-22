@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v254</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v255</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v254 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v255 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -1367,8 +1367,8 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s47b">· 4.7b Procedencia declarada: cuándo la semántica se paga sola</a><span class="badge-propuesta">★ Propuesta del autor</span></div>
 </div>
 <div class="toc-part">
-<div class="toc-part-title">Módulo 2 · Fundamentos propios de la IA <span style="font-weight:400;font-size:.8rem;color:var(--muted);">~16 h completo · ~14,5 h núcleo · Ingeniero / Arquitecto</span></div>
-<div class="toc-item"><a href="#cap5">Cap. 5 — Cómo funciona un LLM por dentro <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· fine-tuning, LoRA, MoE, GQA, YaRN, cuantización</span></a><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 3 h 30 min</span></div>
+<div class="toc-part-title">Módulo 2 · Fundamentos propios de la IA <span style="font-weight:400;font-size:.8rem;color:var(--muted);">~16 h completo · ~15 h núcleo · Ingeniero / Arquitecto</span></div>
+<div class="toc-item"><a href="#cap5">Cap. 5A — Cómo funciona un LLM por dentro <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· atención, muestreo, contexto, GQA, YaRN</span></a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 1 h 30 min</span></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s50">· 5.0 Prerrequisito: qué es un tensor</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;" title="Puedes saltarla si ya conoces NumPy/PyTorch">📘 Saltable si ya lo sabes</span></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s501">· 5.0.1 Las propiedades que ya usas sin nombrarlas</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s51">· 5.1 Cómo "conoce" el modelo: distribución estadística y representaciones internas</a></div>
@@ -1399,6 +1399,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s55e3">· 5.5e.3 Cómo medirla: el índice de erosión</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s55e4">· 5.5e.4 Mitigaciones y su alcance real</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s56">· 5.6 Knowledge cutoff: lo que el modelo no puede saber</a></div>
+<div class="toc-item"><a href="#cap5b">Cap. 5B — Entrenar, comprimir y servir un modelo <span style="font-size:0.78em;color:#64748b;font-weight:normal;">· fine-tuning, LoRA, MoE, cuantización, inferencia</span></a><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 2 h</span></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s57">· 5.7 Fine-tuning: cómo un modelo inmenso aprende de pocos ejemplos</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s571">· 5.7.1 El preentrenamiento como mapa universal del lenguaje</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s572">· 5.7.2 Por qué funcionan pocos datos: tres mecanismos</a></div>
@@ -1975,7 +1976,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <tr style="border-bottom:1px solid var(--border,#e2e8f0);">
 <td style="padding:.65rem 1rem;font-weight:600;color:var(--text);">🛠️ Ingeniero de datos</td>
 <td style="padding:.65rem 1rem;color:var(--text-muted);">
-<a href="#cap5" style="color:var(--accent);">5</a>,
+<a href="#cap5" style="color:var(--accent);">5A</a>, <a href="#cap5b" style="color:var(--accent);">5B</a>,
             <a href="#cap6" style="color:var(--accent);">6</a>,
             <a href="#cap7" style="color:var(--accent);">7</a>,
             <a href="#cap12" style="color:var(--accent);">12</a>,
@@ -2008,7 +2009,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <tr style="border-bottom:1px solid var(--border,#e2e8f0);background:var(--hover-bg,#f8fafc);">
 <td style="padding:.65rem 1rem;font-weight:600;color:var(--text);">🏗️ Arquitecto / Producción</td>
 <td style="padding:.65rem 1rem;color:var(--text-muted);">
-<a href="#cap5" style="color:var(--accent);">5</a>,
+<a href="#cap5" style="color:var(--accent);">5A</a>, <a href="#cap5b" style="color:var(--accent);">5B</a>,
             <a href="#cap8" style="color:var(--accent);">8</a>,
             <a href="#cap9" style="color:var(--accent);">9</a>,
             <a href="#cap12" style="color:var(--accent);">12</a>,
@@ -11885,7 +11886,7 @@ renderLevels(); renderPool(); showDetail(levels[0]);
 <a class="nav-cap" href="#cap3"><div class="nav-dir">← Anterior</div>
 <div data-lab-ref="4"></div>
 <div class="nav-title">Cap. 3 · De la calidad del dato a la evaluación probabilística</div></a>
-<a class="nav-cap" href="#cap5"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 5 · Cómo funciona un LLM por dentro</div></a>
+<a class="nav-cap" href="#cap5"><div class="nav-dir">Siguiente →</div><div class="nav-title">Cap. 5A · Cómo funciona un LLM por dentro</div></a>
 </div>
 <div class="entregable" id="entregable-mod1">
 <div class="entregable-header">📄 Entregable del Módulo 1</div>
@@ -12158,27 +12159,27 @@ function score(){
 " style="width:100%;height:900px;border:none;display:block;" title="Autoevaluación de nivel antes del Módulo 2"></iframe>
 </div>
 <div class="chapter-header c5" id="cap5">
-<div class="chapter-tag">Capítulo 5 · Módulo 2</div>
+<div class="chapter-tag">Capítulo 5A · Módulo 2</div>
 <h2 class="h1">Cómo funciona un LLM por dentro</h2>
 <p class="chapter-subtitle">Sin matemáticas innecesarias. Con la precisión suficiente para tomar decisiones de arquitectura correctas.</p>
-<div class="chapter-meta"><span>⏱ ≈ 3 h 30 min de lectura</span><span>🎯 Todos los perfiles</span><span>📋 Prerrequisito: Módulo 1</span></div>
+<div class="chapter-meta"><span>⏱ ≈ 1 h 30 min de lectura</span><span>🎯 Todos los perfiles</span><span>📋 Prerrequisito: Módulo 1</span></div>
 <div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-left:4px solid #6366F1;padding:1.1rem 1.4rem;margin:1.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#6366F1;margin-bottom:.5rem">// qué cubre este capítulo — y qué no</div>
 <div style="font-size:.9rem;color:var(--text);line-height:1.75">
-<strong>Este capítulo (Cap. 5) abre el capó:</strong> mecanismo de atención Q/K/V, cómo se forman los pesos durante el entrenamiento, fine-tuning y LoRA. Es el <em>cómo funciona por dentro.</em><br/><br/>
+<strong>Este capítulo (Cap. 5A) abre el capó:</strong> distribución aprendida, mecanismo de atención Q/K/V, generación, muestreo y límites del contexto. El entrenamiento, el ajuste fino y el servicio del modelo van en el <a href="#cap5b">Cap. 5B</a>. Es el <em>cómo funciona por dentro.</em><br/><br/>
 <strong>Cap. 0</strong> cubría el nivel conductual: cómo el LLM predice, por qué no es determinista, por qué alucina, qué consecuencias tiene para tus decisiones de ingeniería. Si no lo leíste, hazlo primero — este capítulo asume ese modelo mental.<br/><br/>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
 <div style="background:rgba(99,102,241,.08);border-radius:6px;padding:10px 14px;">
 <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 0 · Nivel conductual</div>
 <div style="font-size:.8rem;line-height:1.6;">Qué hace el LLM · Por qué alucina · No-determinismo · Consecuencias para RAG</div>
 </div>
-<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5A</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
 <div style="background:rgba(99,102,241,.08);border-radius:6px;padding:10px 14px;">
-<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 5 · Nivel mecanístico</div>
-<div style="font-size:.8rem;line-height:1.6;">Cómo funciona la atención · Pesos y entrenamiento · Fine-tuning / LoRA · Decisiones de arquitectura profundas</div>
+<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 5A · Nivel mecanístico</div>
+<div style="font-size:.8rem;line-height:1.6;">Cómo funciona la atención · Generación y muestreo · Contexto largo y sus límites</div>
 </div>
 </div>
-<div style="margin-top:10px;font-size:.82rem;color:var(--muted);">Si Cap. 0 te resultó obvio por experiencia previa, Cap. 5 es donde encontrarás contenido nuevo. Si Cap. 0 fue denso, lee la sección 5.1 antes de continuar.</div>
+<div style="margin-top:10px;font-size:.82rem;color:var(--muted);">Si Cap. 0 te resultó obvio por experiencia previa, Cap. 5A es donde encontrarás contenido nuevo. Si Cap. 0 fue denso, lee la sección 5.1 antes de continuar.</div>
 </div>
 </div>
 </div>
@@ -12188,25 +12189,21 @@ function score(){
   </div>
 <div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
-<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Comparar</strong> — Compararás fine-tuning vs RAG vs prompt engineering para un caso dado.</p>
-</div>
 <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
 <li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Describir</span><span>el mecanismo de atención y explicar por qué la longitud del contexto afecta al rendimiento y al coste.</span></li>
-<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Comparar</span><span>SFT, LoRA y QLoRA y seleccionar la técnica de ajuste apropiada para un caso de uso dado.</span></li>
 <li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Evaluar</span><span>si un comportamiento de un LLM es un problema de arquitectura (pesos) o de uso (prompt/contexto).</span></li>
 </ul>
+</div>
 <div class="expands">🔄 <strong>Ampliando Cap. 0:</strong> en el Capítulo 0 viste que los LLMs predicen el siguiente token. Esta sección entra en el mecanismo de atención que hace posible esa predicción — no es contenido nuevo, es la profundización que el Cap. 0 prometía.</div>
 <div class="callout" id="mapa-cap5" style="border-left-color:#0369a1;">
 <strong>🗺 Mapa de este capítulo</strong>
-<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo tiene un núcleo y cuatro bloques de profundidad. El núcleo (5.0-5.7) basta para la mayoría de los lectores; el resto es consulta puntual.</em></p>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo tiene un núcleo y dos bloques de profundidad. El núcleo (5.0-5.6) basta para la mayoría de los lectores; el resto es consulta puntual.</em></p>
 </div>
 <div style="overflow-x:auto;margin:14px 0 28px;">
 <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
 <tbody>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Núcleo — lee esto</td><td style="padding:8px 12px;"><a href="#s50">5.0 Qué es un tensor</a> · <a href="#s51">5.1 Distribución estadística</a> · <a href="#s52">5.2 Atención</a> · <a href="#s53">5.3 Generación token a token</a> · <a href="#cap54">5.4 Temperatura y muestreo</a> · <a href="#s55">5.5 Ventana de contexto</a> · <a href="#s56">5.6 Knowledge cutoff</a> · <a href="#s57">5.7 Fine-tuning</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Núcleo — lee esto</td><td style="padding:8px 12px;"><a href="#s50">5.0 Qué es un tensor</a> · <a href="#s51">5.1 Distribución estadística</a> · <a href="#s52">5.2 Atención</a> · <a href="#s53">5.3 Generación token a token</a> · <a href="#cap54">5.4 Temperatura y muestreo</a> · <a href="#s55">5.5 Ventana de contexto</a> · <a href="#s56">5.6 Knowledge cutoff</a></td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Contexto largo en profundidad</td><td style="padding:8px 12px;"><a href="#cap55b">5.5b Lost in the middle</a> · <a href="#s55c">5.5c Atención híbrida</a> · <a href="#s55d">5.5d RoPE y YaRN</a> · <a href="#s55e">5.5e Erosión de contexto ★</a></td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Decidir qué modelo usar</td><td style="padding:8px 12px;"><a href="#s57b">5.7b MoE</a> · <a href="#s57c">5.7c Cuantización y destilación</a> · <a href="#s57f">5.7f Leyes de escalado</a> <span style="color:var(--muted);font-size:.8rem;">— lo que necesita quien integra vía API o RAG: cuantización sí/no, MoE sí/no, qué tamaño.</span></td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Servir modelos propios (infraestructura)</td><td style="padding:8px 12px;"><a href="#s57d">5.7d FlashAttention, inf. especulativa y continuous batching</a> · <a href="#s57e">5.7e Hardware</a> · <a href="#s57g">5.7g Cómo se sirve un MoE (expert parallelism)</a> <span style="color:var(--muted);font-size:.8rem;">— 💡 Avanzado. Solo si tu equipo opera la inferencia (vLLM, TGI, GPUs propias). Si consumes un modelo por API, sáltalas sin perder nada que el resto del manual dé por sabido.</span></td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Referencia avanzada (plegada)</td><td style="padding:8px 12px;"><a href="#s52b">5.2b Taxonomía de mecanismos de atención</a></td></tr>
 </tbody>
 </table>
@@ -14666,6 +14663,42 @@ function attnTab(tab) {
 </ul>
 <p>Solución: RAG para conocimiento que cambia; instrucción explícita de la fecha actual en el prompt de sistema para tareas que dependen del tiempo.</p>
 <hr class="sep"/>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Tienes un modelo mental correcto de cómo funciona un LLM: no es una base de datos, es una función estadística que genera token a token. Entiendes por qué la temperatura importa, por qué la ventana de contexto tiene límites reales, y por qué temperatura 0 no garantiza corrección. Cuando un colega diga "el modelo no sabe esto", podrás distinguir si es un problema de knowledge cutoff, de ventana de contexto o de distribución estadística del entrenamiento.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap5b"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 5B · Entrenar, comprimir y servir un modelo</div></a>
+</div>
+<!-- ═══ CAP 5B ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Ya sabes qué hace el modelo al responder. El Cap. 5B entra en cómo se ajusta, cómo se hace caber en tu hardware y cómo se sirve.</span></div>
+<div class="chapter-header c5" id="cap5b">
+<div class="chapter-tag">Capítulo 5B · Módulo 2</div>
+<h2 class="h1">Entrenar, comprimir y servir un modelo</h2>
+<p class="chapter-subtitle">Ajuste fino, MoE, cuantización, inferencia, hardware y leyes de escalado.</p>
+<div class="chapter-meta"><span>⏱ ≈ 2 h de lectura</span><span>🎯 Ingenieros y arquitectos</span><span>📋 Prerrequisito: Cap. 5A</span></div>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Comparar</strong> — Compararás fine-tuning vs RAG vs prompt engineering para un caso dado.</p>
+<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
+<li style="font-size:.9rem;color:var(--text);display:flex;gap:.6rem;"><span style="color:var(--green,#16a34a);font-weight:700;flex-shrink:0">Comparar</span><span>SFT, LoRA y QLoRA y seleccionar la técnica de ajuste apropiada para un caso de uso dado.</span></li>
+</ul>
+</div>
+<div class="callout" id="mapa-cap5b" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>El núcleo es 5.7; los otros dos bloques dependen de si integras un modelo o lo operas tú.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Núcleo — lee esto</td><td style="padding:8px 12px;"><a href="#s57">5.7 Fine-tuning</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Decidir qué modelo usar</td><td style="padding:8px 12px;"><a href="#s57b">5.7b MoE</a> · <a href="#s57c">5.7c Cuantización y destilación</a> · <a href="#s57f">5.7f Leyes de escalado</a> <span style="color:var(--muted);font-size:.8rem;">— lo que necesita quien integra vía API o RAG: cuantización sí/no, MoE sí/no, qué tamaño.</span></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Servir modelos propios (infraestructura)</td><td style="padding:8px 12px;"><a href="#s57d">5.7d FlashAttention, inf. especulativa y continuous batching</a> · <a href="#s57e">5.7e Hardware</a> · <a href="#s57g">5.7g Cómo se sirve un MoE (expert parallelism)</a> <span style="color:var(--muted);font-size:.8rem;">— 💡 Avanzado. Solo si tu equipo opera la inferencia (vLLM, TGI, GPUs propias). Si consumes un modelo por API, sáltalas sin perder nada que el resto del manual dé por sabido.</span></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="s57">5.7 Fine-tuning: cómo un modelo inmenso aprende de pocos ejemplos</h2>
 <p>El fine-tuning es una de las ideas más contraintuitivas de los LLMs: un modelo entrenado con billones de tokens puede especializarse con unos cientos de ejemplos. Si intentaras entrenar desde cero con esos mismos cientos de ejemplos, el modelo no aprendería nada útil. La diferencia está en el punto de partida.</p>
 <div class="callout">
@@ -16000,7 +16033,7 @@ syncInputs();
 </div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo<span class="version-badge">2026-07</span></h3>
-<p>Tienes un modelo mental correcto de cómo funciona un LLM: no es una base de datos, es una función estadística que genera token a token. Entiendes por qué la temperatura importa, por qué la ventana de contexto tiene límites reales, y por qué temperatura 0 no garantiza corrección. Cuando un colega diga "el modelo no sabe esto", podrás distinguir si es un problema de knowledge cutoff, de ventana de contexto o de distribución estadística del entrenamiento. Y sabes cuándo el fine-tuning tiene sentido frente a RAG, cómo funciona LoRA y por qué unos cientos de ejemplos pueden especializar un modelo de miles de millones de parámetros sin destruir su conocimiento general.</p>
+<p>Sabes cuándo el fine-tuning tiene sentido frente a RAG, cómo funciona LoRA y por qué unos cientos de ejemplos pueden especializar un modelo de miles de millones de parámetros sin destruir su conocimiento general.</p>
 </div>
 <div class="nav-caps">
 <a class="nav-cap" href="#cap6"><div class="nav-dir">→ Siguiente</div>
@@ -19282,9 +19315,9 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 </pre>
 <p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
 <div class="nav-caps">
-<a class="nav-cap" href="#cap5"><div class="nav-dir">← Anterior</div>
+<a class="nav-cap" href="#cap5b"><div class="nav-dir">← Anterior</div>
 <div data-lab-ref="6"></div>
-<div class="nav-title">Cap. 5 · Cómo funciona un LLM</div></a>
+<div class="nav-title">Cap. 5B · Entrenar, comprimir y servir</div></a>
 </div>
 
 </section>
