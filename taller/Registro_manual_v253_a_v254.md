@@ -37,3 +37,11 @@ Herramienta nueva: `tests/herramientas/barrido_widgets_jsdom.js` (barrido de wid
 | 0294 | Se añade respaldo del efecto; el caso Qwen3.6 sigue «no verificada» | arXiv 2609.31360, ap. A.3 |
 
 Sin resolver: cifras de Adversa (40 % en 20 intentos, Sonnet 4.5); modelos concretos del ataque ICML (gpt-oss-20b, GPT-5); caso Qwen3.6 0,85 → 0,38.
+
+## Segunda tanda del 22/12/2026 (posterior al push b9253ae)
+
+- 0310, Adversa: 40 %/20 intentos atribuido vía The New Stack (no figura en el artículo actual de Adversa); «reproducido una vez» → «el 19/08/2026 todavía podían reproducirlo»; CVE-2026-149028; datos exfiltrados confirmados en el artículo de Adversa (leído entero). Se retira «según la prensa, fallos por descifrado» (solo fuentes secundarias).
+- 0310, Claude Sonnet 4.5: retirado. Solo lo afirmaba un blog secundario; el artículo de Adversa no menciona a Claude.
+- 0310, ICML: enlace a arXiv 2603.12277 y autores completos.
+- 0294, arnés: fuente localizada (model card de barozp en Hugging Face); se elimina «la mitad de la tabla quedaba invalidada».
+- Sigue «no verificada»: Gemini «cinco de cinco» (marzo de 2026) y «sabotaje de sistemas de navegación».
