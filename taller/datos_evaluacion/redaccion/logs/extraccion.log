@@ -1,0 +1,15 @@
+[22/12/2026 20:43:49,49] inicio extraccion piloto 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.7 · redacciones W1,W2 · 20 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_7b_piloto.jsonl
+  R0-20261222-2044-W1W2-s1: 20/20 · con datos 20 · sin datos 0 · 1.1 min · quedan ~0.0 min
+sesión R0-20261222-2044-W1W2-s1: 20 con datos, 0 sin datos, 1.1 min
+Guardado: resultados_extraccion_T07_qwen2.5_7b_piloto.jsonl
+[22/12/2026 20:44:37,61] FIN piloto 
+[22/12/2026 20:48:18,46] inicio extraccion completo 
+[22/12/2026 20:48:36,31] llama3.1:8b W1 T=0.7 x3 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · temperatura 0.7 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_llama3.1_8b.jsonl
+  R1-20261222-2048-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.2 min
+  R1-20261222-2048-W1-s1: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261222-2048-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.5 min · quedan ~0.0 min
+sesión R1-20261222-2048-W1-s1: 90 con datos, 0 sin datos, 4.5 min
+  R1-20261222-2048-W1-s2: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.1 min
+  R1-20261222-2048-W1-s2: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min

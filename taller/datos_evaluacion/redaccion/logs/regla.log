@@ -1,0 +1,14 @@
+[21/12/2026 13:59:20,19] inicio regla piloto 
+{"version":"0.40.13"}
+Ollama 0.40.13 · qwen2.5:7b · digest None · temperatura 0.7 · 20 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_regla_T07_qwen2.5_7b_piloto.jsonl
+  R0-20261221-1400-s1: 20/20 · con valor 0 · sin valor 20 · 0.7 min · quedan ~0.0 min
+sesión R0-20261221-1400-s1: 0 con valor, 20 sin valor, 0.7 min
+Guardado: resultados_regla_T07_qwen2.5_7b_piloto.jsonl
+[21/12/2026 14:00:22,72] FIN piloto 
+[21/12/2026 14:10:08,91] inicio regla piloto 
+{"version":"0.40.13"}
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.7 · 20 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_regla_T07_qwen2.5_7b_piloto.jsonl
+  R0-20261221-1410-s1: 20/20 · con valor 20 · sin valor 0 · 2.0 min · quedan ~0.0 min
+sesión R0-20261221-1410-s1: 20 con valor, 0 sin valor, 2.0 min
+Guardado: resultados_regla_T07_qwen2.5_7b_piloto.jsonl
+[21/12/2026 14:10:25,35] FIN piloto 
