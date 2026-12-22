@@ -65,3 +65,8 @@ Comprobado en la página del estudio en arcom.fr (impresión en PDF aportada por
 - Fechas de próxima revisión: 22/03/2027 (modelos, precios, herramientas) y 22/06/2027 (AI Act, multimodales, casos de ciberseguridad).
 - Cajas de §5.2: ya movidas a §6.12 el 18/12 (commit 4441ba2). La recomendación de moverlas partía de un informe desfasado.
 - Widgets (Chrome sin ventana sobre index.html, sin red): botones, deslizadores y selectores de los 19 iframes sin errores de script; canvas de atención y calculadora de costes responden. Tres widgets dependen de cdn.tailwindcss.com y sin red se ven sin estilo.
+
+## Ejercicio 7.5 con modelo real (22/12/2026, noche)
+
+Ejecutado por David en Windows: `python taller\ejercicio_7_5_ragas.py` (ragas 0.4.4, llama3.1 y nomic-embed-text en Ollama). Faithfulness 0,33; Answer Relevancy 0,72; Context Recall 1,00; Context Precision 1,00. Una sola ejecución, sin puntuaciones por caso.
+Mal resultado a conservar: Context Recall 1,00 aunque la referencia del primer caso menciona una prórroga de dos meses que el fragmento recuperado no contiene. El juez es demasiado generoso ahí.

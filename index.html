@@ -20179,7 +20179,7 @@ for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
 <hr class="sep"/>
 <h2>7.5 Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
 <p>El siguiente bloque implementa un diagnóstico completo sobre un sistema RAG, con las cuatro métricas principales de RAGAS y un informe accionable automático. Usa la API de colecciones de RAGAS 0.4 (<code>user_input</code>, <code>response</code>, <code>retrieved_contexts</code>, <code>reference</code>) y un modelo local servido por Ollama, así que no necesita clave ni envía los datos fuera. Requiere <code>pip install "ragas==0.4.4" openai</code> y los dos modelos que indica el primer comentario. Las puntuaciones dependen del modelo que actúe como juez: compara ejecuciones hechas con el mismo.</p>
-<pre><span class="exec-badge">Sintaxis probada con ragas 0.4.4 contra un servidor simulado · sin ejecutar con un modelo real</span><br/># pip install "ragas==0.4.4" openai
+<pre><span class="exec-badge">Ejecutado el 22/12/2026 con ragas 0.4.4 y llama3.1 en Ollama</span><br/># pip install "ragas==0.4.4" openai
 # ollama pull llama3.1  &amp;&amp;  ollama pull nomic-embed-text
 import asyncio
 import os
@@ -20273,6 +20273,7 @@ if resultado["answer_relevancy"] &lt; 0.7:
 if all(v &gt;= 0.8 for v in resultado.values()):
     print("✅  Todas las métricas superan 0.8. Sistema en buen estado.")
 </pre>
+<p><strong>Cómo leer el resultado.</strong> En la ejecución del 22/12/2026 salió Faithfulness 0,33, Answer Relevancy 0,72, Context Recall 1,00 y Context Precision 1,00. La fidelidad baja tiene una causa visible en los datos: los fragmentos están recortados y no dicen todo lo que las respuestas afirman (la prórroga de dos meses, por ejemplo, no aparece). Pero esa misma prórroga está en la respuesta de referencia, así que un Context Recall de 1,00 es demasiado generoso: el juez se ha contradicho. Antes de actuar sobre una métrica, revisa caso por caso algunas de sus valoraciones. Es una sola ejecución con un modelo local pequeño; con otro juez las cifras cambiarán.</p>
 <div class="nav-caps">
 <a class="nav-cap" href="#cap6"><div class="nav-dir">← Anterior</div>
 <div data-lab-ref="7"></div>
