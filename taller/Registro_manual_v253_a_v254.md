@@ -21,3 +21,14 @@ cifras, accesibilidad, remisiones (33/0), resultados_capitulo, cajas_caducidad, 
 D3 (medir «~5 horas» del Módulo 1 y «33 secciones / 32.000 palabras» de 0006), D4 («billones» en EN/FR), 0475 (FACTS), widgets sin prueba en navegador. Push pendiente (lo lanza David).
 
 Herramienta nueva: `tests/herramientas/barrido_widgets_jsdom.js` (barrido de widgets sin navegador; requiere `npm i jsdom` fuera del repo). No sustituye la prueba visual.
+
+## Cierre del 22/12/2026: verificaciones de fuentes
+
+| Fragmento | Cambio | Fuente |
+|---|---|---|
+| 0273 | «Cifras de la prensa» sustituido por el dato del cierre EA22002; se añaden 14 muertes y el ámbito (211 choques frontales) | https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf |
+| 0274 | Estudio de Arcom: «octubre» → «septiembre de 2025» (cifras aún de prensa) | prensa (25/09/2025) |
+| 0175 | «Investigadores de la FAA… no encontraron la duda» → panel JATR (F2.7-A, O8.4-A) y «Lectura del autor» | https://www.flighttestsafety.org/images/JATR_Report_to_FAA_Oct_2019.pdf |
+| volátil ciberseguridad-casos | Enlace al informe de OpenAI | openai.com/safety-alignment/misalignment-reports/ |
+
+Sin resolver: cifras de Adversa (40 % en 20 intentos, Sonnet 4.5); modelos concretos del ataque ICML (gpt-oss-20b, GPT-5); caso Qwen3.6 0,85 → 0,38; cifras de jailbreak 99,4 % / 98,4 % (sin fuente, propuesta de sustitución pendiente de decisión); escala de multas SREN (pendiente de Légifrance).
