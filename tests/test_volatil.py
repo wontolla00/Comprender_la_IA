@@ -192,6 +192,7 @@ EDITADOS = EDITADOS + ('23 mar. 09:00 — lanzamiento → 24 mar. 00:30 — prim
 EDITADOS = EDITADOS + ('1.4 El chunking: el particionado que más importa2025-11', 'Cuatro capítulos que traducen lo que ya sabes al mundo de la IA. No empiezas de', 'Esto es lo que ocurrió en un sistema RAG real de una empresa de logística, dos', 'Idea 1 — Un modelo es una hoja de cálculo de 4.000 millones de celdas', 'RAFT (Retrieval-Augmented Fine-Tuning, Zhang et al., UC Berkeley / Microsoft, 20', 'exige un embedder de contexto largo (Jina v3, Voyage 3, Cohere Embed v4, nomic-e', 'resuelve la ambigüedad del fragmento aislado (pronombres, términos definidos a', '▸ Desplegar el índice completo — 443 entradas, todos los capítulos y subse',)  # v253 cap0-1
 EDITADOS = EDITADOS + ('Clasificación actualizada el 14/11/2026, con 24 modelos (copia consultada el 07', 'Límites. Dos de los rankings (Vectara, Artificial Analysis) los mantienen empre', 'Respuestas largas que deben ceñirse a un documento dado, puntuadas por modelos ',)  # v254 verificaciones
 EDITADOS = EDITADOS + ('Mistral: 99,4% · LLaMA-3: 98,4%',)  # fuentes-jailbreak-22-12
+EDITADOS = EDITADOS + ('Una caché semántica indexaba por el texto de la consulta y por nada más: ni top_',)  # cotejo-hyperrag-22-12
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

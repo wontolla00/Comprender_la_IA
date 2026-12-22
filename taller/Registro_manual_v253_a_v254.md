@@ -45,3 +45,15 @@ Sin resolver: cifras de Adversa (40 % en 20 intentos, Sonnet 4.5); modelos concr
 - 0310, ICML: enlace a arXiv 2603.12277 y autores completos.
 - 0294, arnés: fuente localizada (model card de barozp en Hugging Face); se elimina «la mitad de la tabla quedaba invalidada».
 - Sigue «no verificada»: Gemini «cinco de cinco» (marzo de 2026) y «sabotaje de sistemas de navegación».
+
+## §13.15 cotejado con HyperRAG (22/12/2026, solo lectura)
+
+Fuentes: `HyperRAG/eval/answer_eval_parcial.jsonl` (recalculado caso a caso), `docs/ESTADO_evaluacion_2026-08-11b.md` (R2b, R3, C1a), `docs/ARRANQUE.md`.
+
+- Comprobado: 21/38 → 35/38 a k=20 (55,3 → 92,1 %), rescata 15 y rompe 1; 21 llamadas a k=20; mayor efecto del laboratorio. Sustituye al «no verificable» de `Informe_revision_cap13.md`.
+- Corregido: «los tres invalidaron tandas» (el de la caché se detectó antes); «dos de ellos… después de arreglados» (solo documentado para el compresor); «de minutos a decenas de horas» (1,6 h → 31,7 h); «×5» (k=20: 5 → 0; k=5: 5 → 1).
+- Añadido: el coste es del modo `llm`; R4, modo `sentence`: 36/38 a k=20, −7,9 puntos a k=5.
+
+## Arcom (22/12/2026)
+
+Comprobado en la página del estudio en arcom.fr (impresión en PDF aportada por David, pp. 2 y 7): publicado el 25/09/2025; 2.000 menores de 11–17 años; 44 % empezó a usar al menos una red social antes de los 13; 62 % declara haber mentido sobre su edad al inscribirse en una plataforma (el manual decía «en redes sociales»). No se ha leído el informe cuantitativo completo.
