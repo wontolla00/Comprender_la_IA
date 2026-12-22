@@ -31,4 +31,9 @@ Herramienta nueva: `tests/herramientas/barrido_widgets_jsdom.js` (barrido de wid
 | 0175 | «Investigadores de la FAA… no encontraron la duda» → panel JATR (F2.7-A, O8.4-A) y «Lectura del autor» | https://www.flighttestsafety.org/images/JATR_Report_to_FAA_Oct_2019.pdf |
 | volátil ciberseguridad-casos | Enlace al informe de OpenAI | openai.com/safety-alignment/misalignment-reports/ |
 
-Sin resolver: cifras de Adversa (40 % en 20 intentos, Sonnet 4.5); modelos concretos del ataque ICML (gpt-oss-20b, GPT-5); caso Qwen3.6 0,85 → 0,38; cifras de jailbreak 99,4 % / 98,4 % (sin fuente, propuesta de sustitución pendiente de decisión); escala de multas SREN (pendiente de Légifrance).
+| 0181 | «informe no leído directamente» → §1.17.7.9, pp. 153-154 (PDF aportado por David) | KNKT.18.10.35.04 |
+| 0266, 0279, 0310, 0310a | 99,4 % / 98,4 % sustituidas | arXiv 2403.12171 (tabla 2); arXiv 2410.10150 (tabla 1) |
+| 0274 | Multas SREN | Légifrance, art. 10-1 LCEN |
+| 0294 | Se añade respaldo del efecto; el caso Qwen3.6 sigue «no verificada» | arXiv 2609.31360, ap. A.3 |
+
+Sin resolver: cifras de Adversa (40 % en 20 intentos, Sonnet 4.5); modelos concretos del ataque ICML (gpt-oss-20b, GPT-5); caso Qwen3.6 0,85 → 0,38.

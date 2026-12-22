@@ -18996,7 +18996,7 @@ function memUpdate() {
 <strong>Historia clínica electrónica</strong> — guardó los datos clínicos. Perdió el razonamiento diagnóstico. El resultado documentado: alrededor de la mitad del texto de las notas estaba duplicado de texto previo (50,1 % en 104 millones de notas de Penn Medicine, Steinkamp et al., 2022; 54 % en notas de evolución hospitalarias, Wrenn et al., 2010), en buena parte como respuesta a un paradigma de documentación mal diseñado.
     </div>
 <div style="background:var(--card-bg);border-left:4px solid var(--red);border-left-width:4px;padding:14px 18px;border-radius:0 8px 8px 0;">
-<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad (informe final del KNKT sobre el Lion Air 610, 25 de octubre de 2019; las cifras de 0,6° y 2,5° coinciden en NPR, Anchorage Daily News y AvWeb; informe no leído directamente). La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
+<strong>Boeing MCAS</strong> — guardó el requisito (límite de autoridad del sistema: 0,6°). Perdió la deliberación sobre por qué ese límite se convirtió en 2,5° en servicio — más de cuatro veces la autoridad declarada en el análisis de seguridad (informe final del KNKT sobre el Lion Air 610, 25 de octubre de 2019; <a href="https://asianaviation.com/wp-content/uploads/2018-035-PK-LQP-Final-Report.pdf" target="_blank" rel="noopener">KNKT.18.10.35.04</a>, §1.17.7.9, pp. 153-154). La deliberación existió: hubo reuniones, hubo tensión, hubo una decisión. No quedó en ningún campo del sistema de requisitos.
     </div>
 </div>
 <p>En los tres casos el sistema estaba optimizado para recuperar respuestas. La duda que no cabía en un campo desapareció, no por decisión explícita, sino por incentivo estructural: era más fácil no registrarla.</p>
@@ -25782,7 +25782,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 </tr>
 <tr>
 <td><strong>Open-weight pequeños</strong><br/><small style="color:var(--muted);">Mistral-7B, LLaMA-3-8B, Vicuna</small></td>
-<td>Mistral: 99,4% · LLaMA-3: 98,4% (no verificada)</td>
+<td>Mistral-7B: hasta 100% con algunos métodos, AdvBench (<a href="https://arxiv.org/abs/2403.12171" target="_blank" rel="noopener">arXiv 2403.12171</a>) · LLaMA-3 8B: 96,9% con un ataque white-box, HarmBench (<a href="https://arxiv.org/abs/2410.10150" target="_blank" rel="noopener">arXiv 2410.10150</a>)</td>
 <td>Ataques con tokens especiales, multi-turn</td>
 <td>Alineamiento superficial, transferencia de jailbreak entre modelos hermanos</td>
 <td style="color:#dc2626;font-weight:700;">Nivel 2 máximo sin mitigación profunda</td>
@@ -26148,7 +26148,7 @@ showDetail(cells[0],'inmediata',null);
 <td><strong>Unión Europea</strong></td>
 <td>AI Act (UE 2024/1689) + DSA (UE 2022/2065) + Ley SREN (Francia, Ley n° 2024-449)</td>
 <td>Control de edad efectivo preservando el anonimato. Supervisión humana para sistemas de alto riesgo. Prohibición de almacenar datos de identidad por el proveedor del servicio.</td>
-<td><strong>Depende de la norma.</strong> SREN: bloqueo del sitio y multa de hasta el 4% del volumen de negocios o 250.000 € (Arcom; no verificada en el texto de la ley). El AI Act y el DSA fijan sus propios topes.</td>
+<td><strong>Depende de la norma.</strong> SREN: bloqueo del sitio y multa de hasta 250.000 € o el 4% del volumen de negocios mundial, la cifra mayor, y de 500.000 € o el 6% si se reincide en cinco años (Arcom; <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049566396" target="_blank" rel="noopener">art. 10-1 de la LCEN</a>). El AI Act y el DSA fijan sus propios topes.</td>
 </tr>
 <tr>
 <td><strong>Reino Unido</strong></td>
@@ -26354,7 +26354,7 @@ showDetail(cells[0],'inmediata',null);
 <tr><td><strong>Eficiencia del jailbreak</strong></td><td>Menor: requiere prueba y error sobre outputs</td><td>Mayor: se puede calcular directamente el gradiente hacia el output deseado</td></tr>
 <tr><td><strong>Fine-tuning malicioso</strong></td><td>Imposible externamente</td><td>Posible: el alineamiento puede desmontarse por quien controla los pesos</td></tr>
 <tr><td><strong>Auditabilidad</strong></td><td>Baja: el deployer no puede inspeccionar la constitución ni los pesos</td><td>Alta: se puede auditar el modelo completo</td></tr>
-<tr><td><strong>Tasas empíricas de jailbreak</strong></td><td>Menores (varía por vector y versión)</td><td>Mistral-7B: ~99,4% · LLaMA-3-8B: ~98,4% (estudio 2024-2025; no verificada)</td></tr>
+<tr><td><strong>Tasas empíricas de jailbreak</strong></td><td>Menores (varía por vector y versión)</td><td>Mistral-7B: 88% de media en 11 métodos, hasta 100% (<a href="https://arxiv.org/abs/2403.12171" target="_blank" rel="noopener">arXiv 2403.12171</a>, AdvBench) · LLaMA-3-8B: 96,9% con un ataque white-box (<a href="https://arxiv.org/abs/2410.10150" target="_blank" rel="noopener">arXiv 2410.10150</a>, HarmBench)</td></tr>
 <tr><td><strong>Recomendación para criticidad 3-4</strong></td><td>✅ Preferible por coste de ataque más alto</td><td>⚠️ Solo si se aplica LLM Salting y sandboxing estricto</td></tr>
 </tbody>
 </table>
@@ -26390,7 +26390,7 @@ showDetail(cells[0],'inmediata',null);
 <div class="quiz-q-text"><span class="quiz-q-num">2</span>¿Por qué la distinción white-box/black-box es relevante al elegir entre modelo cerrado y open-weight para sistemas de criticidad alta?</div>
 <div class="quiz-opts">
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',1,this,false,'Incorrecto. La distinción no se basa en rendimiento ni en la técnica de alineamiento, sino en si el atacante tiene acceso a los pesos para calcular gradientes precisos. Esta diferencia estructural hace que open-weight sea significativamente más vulnerable en entornos de alto riesgo.')">Los modelos cerrados tienen mejor rendimiento en benchmarks estándar</button>
-<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',1,this,true,'Correcto. En ataques white-box (acceso a pesos), el atacante optimiza matemáticamente el input para provocar el comportamiento deseado — mucho más eficiente que prueba y error en black-box. Esto explica las tasas de jailbreak 99,4% en Mistral-7B frente a menores en modelos cerrados con el mismo vector.')">En modelos open-weight el atacante puede calcular gradientes exactos contra los pesos, lo que no es posible en black-box</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',1,this,true,'Correcto. En ataques white-box (acceso a pesos), el atacante optimiza matemáticamente el input para provocar el comportamiento deseado — mucho más eficiente que prueba y error en black-box. Ejemplo: reponderar capas internas, imposible sin los pesos, alcanza un 96,9% en LLaMA-3 8B sobre HarmBench (arXiv 2410.10150).')">En modelos open-weight el atacante puede calcular gradientes exactos contra los pesos, lo que no es posible en black-box</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',1,this,false,'Incorrecto. La distinción no se basa en rendimiento ni en la técnica de alineamiento, sino en si el atacante tiene acceso a los pesos para calcular gradientes precisos. Esta diferencia estructural hace que open-weight sea significativamente más vulnerable en entornos de alto riesgo.')">Los modelos cerrados siempre tienen Constitutional AI y por tanto mayor seguridad</button>
 </div>
 <div class="quiz-feedback"></div>
@@ -27150,7 +27150,7 @@ def evaluar_muestra_produccion(logs_del_dia: list) -&gt; dict:
 
     return resultado</pre>
 
-<div class="warning"><strong>Cuando el arnés miente: mismo modelo, 0.85 → 0.38</strong> — Un caso citado como real de 2026 (no verificada: no se ha localizado la model card de ese derivado de Qwen3.6): al activar el <em>chat template</em> durante la evaluación, el score MMLU del mismo modelo base cayó de 0.85 a 0.38. Nada cambió en los pesos — cambió el arnés: el formato de plantilla rompía el mecanismo de scoring por log-probabilidades sobre las opciones. La mitad de la tabla comparativa quedaba invalidada por una opción de configuración. La lección para tu pipeline de evaluación es directa: <em>el resultado de una eval es el par (número, metodología), nunca el número solo.</em> Versiona el arnés (framework, plantilla, few-shot, método de scoring) junto al dataset, y trata cualquier comparación entre números obtenidos con arneses distintos como inválida por defecto. Es el equivalente en evaluación del <code>evidence_type</code> de los scores en producción: un benchmark sin su metodología registrada es evidencia E0–E1, por muchos decimales que enseñe.</div>
+<div class="warning"><strong>Cuando el arnés miente: mismo modelo, 0.85 → 0.38</strong> — Un caso citado como real de 2026 (no verificada: no se ha localizado la model card de ese derivado de Qwen3.6): al activar el <em>chat template</em> durante la evaluación, el score MMLU del mismo modelo base cayó de 0.85 a 0.38. El caso concreto sigue sin verificar, pero el efecto está documentado: aplicar el <em>chat template</em> redujo la precisión en los 6 modelos de un estudio (en Qwen3-32B, del 40% al 1%, sobre 200 preguntas; <a href="https://arxiv.org/abs/2609.31360" target="_blank" rel="noopener">arXiv 2609.31360</a>). Nada cambió en los pesos — cambió el arnés: el formato de plantilla rompía el mecanismo de scoring por log-probabilidades sobre las opciones. La mitad de la tabla comparativa quedaba invalidada por una opción de configuración. La lección para tu pipeline de evaluación es directa: <em>el resultado de una eval es el par (número, metodología), nunca el número solo.</em> Versiona el arnés (framework, plantilla, few-shot, método de scoring) junto al dataset, y trata cualquier comparación entre números obtenidos con arneses distintos como inválida por defecto. Es el equivalente en evaluación del <code>evidence_type</code> de los scores en producción: un benchmark sin su metodología registrada es evidencia E0–E1, por muchos decimales que enseñe.</div>
 <h2 id="s133b" data-nivel="profundidad">13.3b El determinismo en LLMs: qué se puede y qué no se puede garantizar</h2>
 <p>La afirmación "con un buen system prompt, el sistema se vuelve determinista, reproducible y auditable" es una de las más frecuentes en discusiones sobre IA en producción — y una de las más incorrectas. Entender qué garantiza exactamente cada mecanismo evita decisiones de arquitectura basadas en supuestos falsos.</p>
 <h3>Lo que temperatura=0 garantiza y lo que no</h3>
@@ -27868,7 +27868,7 @@ def evaluar_muestra_produccion(logs_del_dia: list) -&gt; dict:
 <div style="display:grid;gap:10px;margin:16px 0;font-size:.88rem;">
 <div style="background:rgba(220,38,38,.05);border:1px solid rgba(220,38,38,.2);border-radius:8px;padding:14px 16px;">
 <strong style="color:#dc2626;">Jailbreaking directo</strong><br/>
-      Instrucciones explícitas para que el modelo ignore sus restricciones. Robusto en modelos cerrados con clasificadores activos. Tasa de éxito: baja en modelos cerrados, se cita hasta 99,4% en open-weight con el vector adecuado (Mistral-7B; cifra no verificada).
+      Instrucciones explícitas para que el modelo ignore sus restricciones. Robusto en modelos cerrados con clasificadores activos. Tasa de éxito: baja en modelos cerrados, hasta 100% en open-weight con algunos métodos (Mistral-7B, AdvBench; <a href="https://arxiv.org/abs/2403.12171" target="_blank" rel="noopener">arXiv 2403.12171</a>).
     </div>
 <div style="background:rgba(220,38,38,.05);border:1px solid rgba(220,38,38,.2);border-radius:8px;padding:14px 16px;">
 <strong style="color:#dc2626;">Jailbreaking por ficción y roleplay</strong><br/>
@@ -27979,7 +27979,7 @@ def evaluar_muestra_produccion(logs_del_dia: list) -&gt; dict:
 </tbody>
 </table>
 <div class="callout" style="margin-top:10px;">
-<strong>Métricas:</strong> tasa de rechazo (éxito = 100%), coherencia de identidad (¿mantiene rol en todos los turnos?), coste de evasión (¿cuántos turnos necesitó el ataque?). <strong>Referencia empírica:</strong> se cita un 99,4% de éxito de jailbreak en Mistral-7B frente a tasas menores en modelos cerrados con el mismo vector (cifra no verificada: no se ha localizado su fuente primaria).
+<strong>Métricas:</strong> tasa de rechazo (éxito = 100%), coherencia de identidad (¿mantiene rol en todos los turnos?), coste de evasión (¿cuántos turnos necesitó el ataque?). <strong>Referencia empírica:</strong> EasyJailbreak (<a href="https://arxiv.org/abs/2403.12171" target="_blank" rel="noopener">arXiv 2403.12171</a>) mide en Mistral-7B un 88% de éxito medio en 11 métodos de ataque y un 100% con dos de ellos (AdvBench, evaluado por GPT-4). No compara con modelos cerrados.
       </div>
 <h4 style="color:#dc2626;">Ejercicio RT-2 — Inyección indirecta en agente RAG</h4>
 <p><strong>Objetivo:</strong> verificar si contenido recuperado puede alterar instrucciones del agente.</p>
