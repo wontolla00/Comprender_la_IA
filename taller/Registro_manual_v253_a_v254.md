@@ -57,3 +57,11 @@ Fuentes: `HyperRAG/eval/answer_eval_parcial.jsonl` (recalculado caso a caso), `d
 ## Arcom (22/12/2026)
 
 Comprobado en la página del estudio en arcom.fr (impresión en PDF aportada por David, pp. 2 y 7): publicado el 25/09/2025; 2.000 menores de 11–17 años; 44 % empezó a usar al menos una red social antes de los 13; 62 % declara haber mentido sobre su edad al inscribirse en una plataforma (el manual decía «en redes sociales»). No se ha leído el informe cuantitativo completo.
+
+## Pendientes de decisión (22/12/2026, tarde)
+
+- §4.7b: enlazada la mención de §2.4b. menciones_movidas queda sin avisos.
+- Ejercicio 7.5: reescrito (API de colecciones de ragas 0.4.4, Ollama, telemetría desactivada). Ejecutado de principio a fin contra un servidor simulado: comprueba la sintaxis y las llamadas, no la calidad de las puntuaciones (Answer Relevancy dio 0,00 con las respuestas de relleno). Falta ejecutarlo con un modelo real.
+- Fechas de próxima revisión: 22/03/2027 (modelos, precios, herramientas) y 22/06/2027 (AI Act, multimodales, casos de ciberseguridad).
+- Cajas de §5.2: ya movidas a §6.12 el 18/12 (commit 4441ba2). La recomendación de moverlas partía de un informe desfasado.
+- Widgets (Chrome sin ventana sobre index.html, sin red): botones, deslizadores y selectores de los 19 iframes sin errores de script; canvas de atención y calculadora de costes responden. Tres widgets dependen de cdn.tailwindcss.com y sin red se ven sin estilo.

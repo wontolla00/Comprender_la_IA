@@ -1,47 +1,72 @@
 <h2>7.5 Ejercicio práctico: diagnóstico RAG con RAGAS</h2>
-<p>El siguiente bloque implementa un pipeline de diagnóstico completo sobre un sistema RAG. Incluye las cuatro métricas principales de RAGAS y un informe accionable automático. Requiere <code>pip install ragas langchain-openai datasets</code>. El código usa los nombres de columna y la función <code>evaluate</code> de versiones anteriores de RAGAS (<code>question</code>, <code>answer</code>, <code>contexts</code>, <code>ground_truth</code>); la documentación actual recomienda otra API, con <code>user_input</code>, <code>response</code>, <code>retrieved_contexts</code> y <code>reference</code>. Ajusta el código a la versión que tengas instalada.</p>
-<pre><span class="exec-badge">Sin ejecutar en esta edición · sigue la API de RAGAS anterior: comprueba tu versión</span><br/># pip install ragas langchain-openai datasets
-from ragas import evaluate
-from ragas.metrics import (
-    faithfulness,
-    answer_relevancy,
-    context_recall,
-    context_precision,
+<p>El siguiente bloque implementa un diagnóstico completo sobre un sistema RAG, con las cuatro métricas principales de RAGAS y un informe accionable automático. Usa la API de colecciones de RAGAS 0.4 (<code>user_input</code>, <code>response</code>, <code>retrieved_contexts</code>, <code>reference</code>) y un modelo local servido por Ollama, así que no necesita clave ni envía los datos fuera. Requiere <code>pip install "ragas==0.4.4" openai</code> y los dos modelos que indica el primer comentario. Las puntuaciones dependen del modelo que actúe como juez: compara ejecuciones hechas con el mismo.</p>
+<pre><span class="exec-badge">Sintaxis probada con ragas 0.4.4 contra un servidor simulado · sin ejecutar con un modelo real</span><br/># pip install "ragas==0.4.4" openai
+# ollama pull llama3.1  &amp;&amp;  ollama pull nomic-embed-text
+import asyncio
+import os
+
+os.environ["RAGAS_DO_NOT_TRACK"] = "true"  # sin telemetría; debe ir antes de importar ragas
+
+from openai import AsyncOpenAI
+from ragas.embeddings import OpenAIEmbeddings
+from ragas.llms import llm_factory
+from ragas.metrics.collections import (
+    AnswerRelevancy,
+    ContextPrecision,
+    ContextRecall,
+    Faithfulness,
 )
-from datasets import Dataset
 
-# Dataset de evaluación: preguntas, respuestas generadas y contextos recuperados
-# En producción, estos vienen de tu sistema RAG real.
-datos_eval = {
-    "question": [
-        "¿Cuál es el plazo del RGPD para responder a solicitudes de acceso?",
-        "¿Qué garantía legal tienen los productos en la UE?",
-        "¿Cuándo entra en vigor el AI Act?",
-    ],
-    "answer": [
-        "Según el RGPD, el plazo es de un mes, prorrogable dos meses en casos complejos.",
-        "La garantía legal mínima es de dos años desde la fecha de entrega.",
-        "El AI Act entró en vigor en agosto de 2024 con un periodo de transición escalonado.",
-    ],
-    "contexts": [
-        ["El artículo 12.3 del RGPD establece que el responsable responderá en el plazo de un mes..."],
-        ["La Directiva (UE) 2019/771 establece una garantía mínima de dos años..."],
-        ["El Reglamento (UE) 2024/1689 (AI Act) fue publicado en el DOUE el 12 de julio de 2024..."],
-    ],
-    "ground_truth": [
-        "Un mes, prorrogable dos meses adicionales previa notificación.",
-        "Dos años desde la entrega del producto.",
-        "Publicado julio 2024, en vigor agosto 2024, con fases de implementación hasta 2027.",
-    ],
-}
+# Ollama ofrece una API compatible con OpenAI: no hace falta clave ni salir de tu máquina.
+cliente = AsyncOpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+juez = llm_factory("llama3.1", provider="openai", client=cliente)
+embeddings = OpenAIEmbeddings(client=cliente, model="nomic-embed-text")
 
-dataset = Dataset.from_dict(datos_eval)
+# Dataset de evaluación: en producción, estas filas vienen de tu sistema RAG real.
+casos = [
+    {
+        "user_input": "¿Cuál es el plazo del RGPD para responder a solicitudes de acceso?",
+        "response": "Según el RGPD, el plazo es de un mes, prorrogable dos meses en casos complejos.",
+        "retrieved_contexts": ["El artículo 12.3 del RGPD establece que el responsable responderá en el plazo de un mes..."],
+        "reference": "Un mes, prorrogable dos meses adicionales previa notificación.",
+    },
+    {
+        "user_input": "¿Qué garantía legal tienen los productos en la UE?",
+        "response": "La garantía legal mínima es de dos años desde la fecha de entrega.",
+        "retrieved_contexts": ["La Directiva (UE) 2019/771 establece una garantía mínima de dos años..."],
+        "reference": "Dos años desde la entrega del producto.",
+    },
+    {
+        "user_input": "¿Cuándo entra en vigor el AI Act?",
+        "response": "El AI Act entró en vigor en agosto de 2024 con un periodo de transición escalonado.",
+        "retrieved_contexts": ["El Reglamento (UE) 2024/1689 (AI Act) fue publicado en el DOUE el 12 de julio de 2024..."],
+        "reference": "Publicado en julio de 2024, en vigor en agosto de 2024, con aplicación escalonada.",
+    },
+]
 
-# Evaluar con las 4 métricas clave
-resultado = evaluate(
-    dataset,
-    metrics=[faithfulness, answer_relevancy, context_recall, context_precision],
-)
+
+async def evaluar():
+    fidelidad = Faithfulness(llm=juez)
+    pertinencia = AnswerRelevancy(llm=juez, embeddings=embeddings)
+    cobertura = ContextRecall(llm=juez)
+    precision = ContextPrecision(llm=juez)
+    suma = {"faithfulness": 0.0, "answer_relevancy": 0.0, "context_recall": 0.0, "context_precision": 0.0}
+    for c in casos:
+        suma["faithfulness"] += (await fidelidad.ascore(
+            user_input=c["user_input"], response=c["response"],
+            retrieved_contexts=c["retrieved_contexts"])).value
+        suma["answer_relevancy"] += (await pertinencia.ascore(
+            user_input=c["user_input"], response=c["response"])).value
+        suma["context_recall"] += (await cobertura.ascore(
+            user_input=c["user_input"], retrieved_contexts=c["retrieved_contexts"],
+            reference=c["reference"])).value
+        suma["context_precision"] += (await precision.ascore(
+            user_input=c["user_input"], retrieved_contexts=c["retrieved_contexts"],
+            reference=c["reference"])).value
+    return {nombre: total / len(casos) for nombre, total in suma.items()}
+
+
+resultado = asyncio.run(evaluar())
 
 print("=== DIAGNÓSTICO RAG ===")
 print(f"Faithfulness (respuesta soportada por contexto): {resultado['faithfulness']:.2f}")
@@ -51,23 +76,22 @@ print(f"Context Precision (contexto recuperado es relevante): {resultado['contex
 
 # Diagnóstico accionable automático
 print("\n=== DIAGNÓSTICO ACCIONABLE ===")
-if resultado['faithfulness'] &lt; 0.7:
+if resultado["faithfulness"] &lt; 0.7:
     print("⚠️  Faithfulness bajo → el LLM está generando más allá del contexto.")
     print("   Acción: añade instrucción explícita de grounding ('responde SOLO con el contexto').")
     print("   Considera temperatura más baja (0.1–0.2) o patrón sándwich.")
-if resultado['context_recall'] &lt; 0.7:
+if resultado["context_recall"] &lt; 0.7:
     print("⚠️  Context Recall bajo → el retriever no recupera los fragmentos necesarios.")
     print("   Acción: revisa chunk_size y overlap. Prueba búsqueda híbrida (BM25 + semántica).")
     print("   Aumenta top_k de 3 a 5 o 7.")
-if resultado['context_precision'] &lt; 0.7:
+if resultado["context_precision"] &lt; 0.7:
     print("⚠️  Context Precision bajo → se recuperan fragmentos irrelevantes.")
     print("   Acción: añade filtrado por metadatos. Revisa el modelo de embedding.")
     print("   Considera reranking (Cohere Rerank, cross-encoder).")
-if resultado['answer_relevancy'] &lt; 0.7:
+if resultado["answer_relevancy"] &lt; 0.7:
     print("⚠️  Answer Relevancy bajo → respuestas que no responden la pregunta.")
     print("   Acción: revisa el prompt de sistema. Añade instrucción de foco ('responde directamente').")
-if all(v &gt;= 0.8 for v in [resultado['faithfulness'], resultado['answer_relevancy'],
-                            resultado['context_recall'], resultado['context_precision']]):
+if all(v &gt;= 0.8 for v in resultado.values()):
     print("✅  Todas las métricas superan 0.8. Sistema en buen estado.")
 </pre>
 <div class="nav-caps">

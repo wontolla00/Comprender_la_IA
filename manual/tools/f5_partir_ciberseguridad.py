@@ -29,7 +29,7 @@ orden = [n212] + orden + [n218, n2112]
 t = json.loads((d / "tema.json").read_text("utf-8"))
 t["titulo"] = "Ciberseguridad: casos documentados, matices fechados, mapa OWASP y referencias"
 t["prerrequisito"] = "Cap. 21 (21.2, 21.5, 21.8 y 21.12)"
-t["descripcion"] = "Casos reales, citas, guías y mapas con fecha que acompañan al Cap. 21 (casos documentados, la tríada letal, el mapa OWASP Top 10 para aplicaciones LLM y las referencias). Caducan antes que el resto del manual: cada bloque lleva su sello y la fecha de revisión se fija cuando alguien lo verifica."
+t["descripcion"] = "Casos reales, citas, guías y mapas con fecha que acompañan al Cap. 21 (casos documentados, la tríada letal, el mapa OWASP Top 10 para aplicaciones LLM y las referencias). Caducan antes que el resto del manual: cada bloque lleva su sello y la cabecera de la página indica la próxima revisión prevista."
 (d / "tema.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), "utf-8")
 json.dump(D, open(raiz / "src/duraciones.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(orden)
