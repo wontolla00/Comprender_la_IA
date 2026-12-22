@@ -10,5 +10,10 @@
 
 ## Pendiente
 
-- Checkpoint de comprensión para 5B (no existe).
 - Dividir Cap. 6 y Cap. 13; mover §11.5b y la tabla de jailbreaks.
+
+## Añadido (22/12/2026)
+
+- Checkpoint `quiz-cap5b` (texto mío, para revisar): respuestas basadas en §5.7.5, §5.7b y §5.7c.
+- Recuadro «qué cubre» del 5A sacado de la cabecera (texto oscuro sobre fondo azul).
+- Modo Núcleo: el checkpoint de 5A se ocultaba con la sección de profundización anterior; corregido en el script de modo de lectura.

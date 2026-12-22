@@ -12163,6 +12163,7 @@ function score(){
 <h2 class="h1">Cómo funciona un LLM por dentro</h2>
 <p class="chapter-subtitle">Sin matemáticas innecesarias. Con la precisión suficiente para tomar decisiones de arquitectura correctas.</p>
 <div class="chapter-meta"><span>⏱ ≈ 1 h 30 min de lectura</span><span>🎯 Todos los perfiles</span><span>📋 Prerrequisito: Módulo 1</span></div>
+</div>
 <div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-left:4px solid #6366F1;padding:1.1rem 1.4rem;margin:1.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#6366F1;margin-bottom:.5rem">// qué cubre este capítulo — y qué no</div>
 <div style="font-size:.9rem;color:var(--text);line-height:1.75">
@@ -12173,16 +12174,16 @@ function score(){
 <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 0 · Nivel conductual</div>
 <div style="font-size:.8rem;line-height:1.6;">Qué hace el LLM · Por qué alucina · No-determinismo · Consecuencias para RAG</div>
 </div>
-<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5A</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
 <div style="background:rgba(99,102,241,.08);border-radius:6px;padding:10px 14px;">
 <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 5A · Nivel mecanístico</div>
 <div style="font-size:.8rem;line-height:1.6;">Cómo funciona la atención · Generación y muestreo · Contexto largo y sus límites</div>
 </div>
 </div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5A</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
 <div style="margin-top:10px;font-size:.82rem;color:var(--muted);">Si Cap. 0 te resultó obvio por experiencia previa, Cap. 5A es donde encontrarás contenido nuevo. Si Cap. 0 fue denso, lee la sección 5.1 antes de continuar.</div>
 </div>
 </div>
-</div>
+
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
     No necesitas saber hacer backpropagation para trabajar bien con LLMs. Pero sí necesitas entender qué ocurre dentro para saber cuándo el modelo falla estructuralmente y cuándo el problema está en tu uso de él. Este capítulo te da esa intuición.
@@ -16030,6 +16031,37 @@ syncInputs();
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
 <div class="gterm-def">Los dos pasos que convierten decisiones de enrutado token-a-experto en cómputo real. Dispatch agrupa las asignaciones (token, experto, peso) por experto en matrices contiguas; combine devuelve cada resultado a su token de origen y suma las contribuciones ponderadas por el peso de enrutado. Ambos ocurren dentro de una GPU; con expert parallelism, dispatch y combine cruzan red entre GPUs. → Ver sección 5.7g.</div>
+</div>
+<div class="quiz-cp" id="quiz-cap5b">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu asistente responde sobre una normativa interna que cambia cada semana y debe citar el artículo en que se apoya. ¿Qué eliges primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',0,this,false,'Incorrecto. El ajuste fino fusiona el conocimiento en los pesos: no permite citar la fuente y queda desfasado hasta el siguiente reentrenamiento (§5.7.5).')">Ajuste fino con LoRA sobre la normativa, repetido cada trimestre</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',0,this,true,'Correcto. Si el dato cambia a menudo y hay que citar la fuente, la tabla de §5.7.5 apunta a RAG: basta actualizar los documentos, sin reentrenar.')">RAG sobre la normativa vigente, actualizando los documentos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',0,this,false,'Incorrecto. El ajuste fino fusiona el conocimiento en los pesos: no permite citar la fuente y queda desfasado hasta el siguiente reentrenamiento (§5.7.5).')">Ajuste fino completo, para que el modelo memorice cada artículo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un modelo MoE tiene 671B parámetros totales y unos 37B activos por token. Lo quieres servir cuantizado a 4 bits. ¿Qué memoria piden sus pesos?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',1,this,false,'Incorrecto. Los ~37B activos describen el cómputo por token, no la memoria: todos los expertos deben estar residentes, unos 335 GB a 4 bits (§5.7b).')">La de un modelo de 37B: solo se cargan los expertos activos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',1,this,false,'Incorrecto. Los ~37B activos describen el cómputo por token, no la memoria: todos los expertos deben estar residentes, unos 335 GB a 4 bits (§5.7b).')">La de un modelo de 8B: el router carga un experto cada vez</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',1,this,true,'Correcto. Los parámetros activos estiman el cómputo por token, pero todos los parámetros tienen que estar en memoria: a 4 bits, 671B son unos 335 GB solo en pesos (§5.7b).')">La de sus 671B: todos los expertos deben estar en memoria</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un modelo de 7B en Q4_K_M ocupa unos 4,1 GB, más de los 3,5 GB que salen al multiplicar 4 bits por parámetro. ¿Por qué?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',2,this,true,'Correcto. Q4_K_M reduce mucho los pesos, pero cada bloque guarda factores de escala que ocupan espacio: un 7B pesa unos 4,1 GB y no 3,5 GB (§5.7c).')">Porque guarda factores de escala por bloque para reconstruir los valores</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',2,this,false,'Incorrecto. La diferencia se debe a los metadatos: los factores de escala por bloque necesarios para reconstruir los valores (§5.7c).')">Porque el fichero incluye una copia de los pesos en precisión completa</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',2,this,false,'Incorrecto. La diferencia se debe a los metadatos: los factores de escala por bloque necesarios para reconstruir los valores (§5.7c).')">Porque la caché KV se almacena dentro del mismo fichero del modelo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
 </div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo<span class="version-badge">2026-07</span></h3>
@@ -36605,7 +36637,7 @@ faithfulness = vec_coherence - 0.15
 
   function crearBloque(h){
     var nodos = [], n = h.nextElementSibling;
-    while (n && !/^H[12]$/.test(n.tagName) && !n.classList.contains('chapter-header') && !n.classList.contains('resultado-final')){   // el «Resultado de este capítulo» cierra el bloque: no es profundización (F6)
+    while (n && !/^H[12]$/.test(n.tagName) && !n.classList.contains('chapter-header') && !n.classList.contains('resultado-final') && !n.classList.contains('quiz-cp')){   // el «Resultado de este capítulo» cierra el bloque: no es profundización (F6)
       nodos.push(n); n = n.nextElementSibling;
     }
     if (!nodos.length) return null;

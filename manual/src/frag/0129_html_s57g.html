@@ -1,4 +1,35 @@
 <p class="vida-enlace"><em>Material volátil: <a href="#s57g">§5.7g (cómo se sirve un modelo MoE)</a>, en volatil/modelos.</em></p>
+<div class="quiz-cp" id="quiz-cap5b">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu asistente responde sobre una normativa interna que cambia cada semana y debe citar el artículo en que se apoya. ¿Qué eliges primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',0,this,false,'Incorrecto. El ajuste fino fusiona el conocimiento en los pesos: no permite citar la fuente y queda desfasado hasta el siguiente reentrenamiento (§5.7.5).')">Ajuste fino con LoRA sobre la normativa, repetido cada trimestre</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',0,this,true,'Correcto. Si el dato cambia a menudo y hay que citar la fuente, la tabla de §5.7.5 apunta a RAG: basta actualizar los documentos, sin reentrenar.')">RAG sobre la normativa vigente, actualizando los documentos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',0,this,false,'Incorrecto. El ajuste fino fusiona el conocimiento en los pesos: no permite citar la fuente y queda desfasado hasta el siguiente reentrenamiento (§5.7.5).')">Ajuste fino completo, para que el modelo memorice cada artículo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un modelo MoE tiene 671B parámetros totales y unos 37B activos por token. Lo quieres servir cuantizado a 4 bits. ¿Qué memoria piden sus pesos?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',1,this,false,'Incorrecto. Los ~37B activos describen el cómputo por token, no la memoria: todos los expertos deben estar residentes, unos 335 GB a 4 bits (§5.7b).')">La de un modelo de 37B: solo se cargan los expertos activos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',1,this,false,'Incorrecto. Los ~37B activos describen el cómputo por token, no la memoria: todos los expertos deben estar residentes, unos 335 GB a 4 bits (§5.7b).')">La de un modelo de 8B: el router carga un experto cada vez</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',1,this,true,'Correcto. Los parámetros activos estiman el cómputo por token, pero todos los parámetros tienen que estar en memoria: a 4 bits, 671B son unos 335 GB solo en pesos (§5.7b).')">La de sus 671B: todos los expertos deben estar en memoria</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un modelo de 7B en Q4_K_M ocupa unos 4,1 GB, más de los 3,5 GB que salen al multiplicar 4 bits por parámetro. ¿Por qué?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',2,this,true,'Correcto. Q4_K_M reduce mucho los pesos, pero cada bloque guarda factores de escala que ocupan espacio: un 7B pesa unos 4,1 GB y no 3,5 GB (§5.7c).')">Porque guarda factores de escala por bloque para reconstruir los valores</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',2,this,false,'Incorrecto. La diferencia se debe a los metadatos: los factores de escala por bloque necesarios para reconstruir los valores (§5.7c).')">Porque el fichero incluye una copia de los pesos en precisión completa</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',2,this,false,'Incorrecto. La diferencia se debe a los metadatos: los factores de escala por bloque necesarios para reconstruir los valores (§5.7c).')">Porque la caché KV se almacena dentro del mismo fichero del modelo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo<span class="version-badge">2026-07</span></h3>
 <p>Sabes cuándo el fine-tuning tiene sentido frente a RAG, cómo funciona LoRA y por qué unos cientos de ejemplos pueden especializar un modelo de miles de millones de parámetros sin destruir su conocimiento general.</p>

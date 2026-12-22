@@ -1,6 +1,7 @@
 <h2 class="h1">Cómo funciona un LLM por dentro</h2>
 <p class="chapter-subtitle">Sin matemáticas innecesarias. Con la precisión suficiente para tomar decisiones de arquitectura correctas.</p>
 <div class="chapter-meta"><span>⏱ ≈ {{T_CAP5}} de lectura</span><span>🎯 Todos los perfiles</span><span>📋 Prerrequisito: Módulo 1</span></div>
+</div>
 <div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-left:4px solid #6366F1;padding:1.1rem 1.4rem;margin:1.5rem 0 2rem;border-radius:0 6px 6px 0;">
 <div style="font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#6366F1;margin-bottom:.5rem">// qué cubre este capítulo — y qué no</div>
 <div style="font-size:.9rem;color:var(--text);line-height:1.75">
@@ -11,16 +12,16 @@
 <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 0 · Nivel conductual</div>
 <div style="font-size:.8rem;line-height:1.6;">Qué hace el LLM · Por qué alucina · No-determinismo · Consecuencias para RAG</div>
 </div>
-<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5A</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
 <div style="background:rgba(99,102,241,.08);border-radius:6px;padding:10px 14px;">
 <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Cap. 5A · Nivel mecanístico</div>
 <div style="font-size:.8rem;line-height:1.6;">Cómo funciona la atención · Generación y muestreo · Contexto largo y sus límites</div>
 </div>
 </div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 5A</span><dl><dt>Decisión que habilita:</dt><dd>Saber si un fallo del modelo es estructural (arquitectura, entrenamiento) o de uso (prompt, contexto, configuración).</dd><dt>Riesgo si se ignora:</dt><dd>Confundir un límite arquitectónico con un problema de prompt y perder días intentando "arreglar con texto" algo sin solución textual.</dd><dt>Qué hacer mañana:</dt><dd>Antes de escalar un incidente de modelo, clasifica si es fallo de atención/contexto o fallo de tu pipeline.</dd></dl></div>
 <div style="margin-top:10px;font-size:.82rem;color:var(--muted);">Si Cap. 0 te resultó obvio por experiencia previa, Cap. 5A es donde encontrarás contenido nuevo. Si Cap. 0 fue denso, lee la sección 5.1 antes de continuar.</div>
 </div>
 </div>
-</div>
+
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
     No necesitas saber hacer backpropagation para trabajar bien con LLMs. Pero sí necesitas entender qué ocurre dentro para saber cuándo el modelo falla estructuralmente y cuándo el problema está en tu uso de él. Este capítulo te da esa intuición.

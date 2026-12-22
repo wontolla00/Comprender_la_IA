@@ -4,7 +4,7 @@ Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", 
 
 ## v255 (22/12/2026) — El Cap. 5 se divide en 5A y 5B
 
-El Cap. 5 (unas 21.000 palabras) se parte en **5A, cómo funciona un LLM por dentro** (§5.0–5.6) y **5B, entrenar, comprimir y servir un modelo** (§5.7–5.7g). Las secciones conservan su número, así que las remisiones siguen valiendo. El 5A cierra con su propio «Resultado de este capítulo» (primera parte del anterior); el 5B abre con cabecera, objetivos y mapa (objetivos y filas movidos desde el mapa del 5). Actualizados índice, rutas de lectura, navegación y tiempos (≈ 1 h 30 min y ≈ 2 h). Ancla nueva `#cap5b`. El 5B no tiene checkpoint propio: el existente es de 5A. Detalle en `taller/Registro_manual_v254_a_v255.md`.
+El Cap. 5 (unas 21.000 palabras) se parte en **5A, cómo funciona un LLM por dentro** (§5.0–5.6) y **5B, entrenar, comprimir y servir un modelo** (§5.7–5.7g). Las secciones conservan su número, así que las remisiones siguen valiendo. El 5A cierra con su propio «Resultado de este capítulo» (primera parte del anterior); el 5B abre con cabecera, objetivos y mapa (objetivos y filas movidos desde el mapa del 5). Actualizados índice, rutas de lectura, navegación y tiempos (≈ 1 h 30 min y ≈ 2 h). Ancla nueva `#cap5b`. El 5B tiene su propio checkpoint de tres preguntas (§5.7.5, §5.7b, §5.7c). El recuadro «qué cubre» del 5A sale de la cabecera azul, donde no se leía. En modo Núcleo, los checkpoints ya no quedan ocultos dentro de una sección de profundización (le pasaba al de 5A). Detalle en `taller/Registro_manual_v254_a_v255.md`.
 
 ## v254 (21/12/2026) — Cap. 21 en las rutas de lectura y cifras de lectura medidas
 
