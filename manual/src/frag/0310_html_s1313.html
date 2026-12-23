@@ -1,9 +1,9 @@
-<h2 id="s1313">13.13 Red teaming: marco conceptual completo</h2>
+<h2 id="s1313">21.9b Red teaming: marco conceptual completo</h2>
 <div class="callout">
 <strong>🧵 Relación con el laboratorio RT-1 a RT-5</strong>
     El laboratorio que sigue a esta sección te da los cinco ejercicios prácticos. Esta sección te da el marco conceptual completo: origen, tipología de modalidades, taxonomía de vectores de ataque por tipo de sistema, y el lugar del red teaming en la gobernanza — no solo en la seguridad.
   </div>
-<h3 id="s13131">13.13.1 Origen y lógica del adversario institucionalizado</h3>
+<h3 id="s13131">21.9b.1 Origen y lógica del adversario institucionalizado</h3>
 <p>El nombre viene de los juegos de guerra de la Guerra Fría (RAND, años 60), en los que «rojo» representaba a la Unión Soviética y «azul» a EE. UU.: el <em>red team</em> hacía de adversario. Hay antecedentes anteriores (se citan los juegos de guerra prusianos, con el color azul para el ejército propio), peor documentados. Su mandato no era ganar la guerra sino demostrar que el equipo azul podía perderla. La distinción es la clave de toda la práctica:</p>
 <div class="comparativa">
 <div class="comp-lado a">
@@ -17,11 +17,11 @@
 <p>Trabaja desde la adversarialidad. Encuentra los fallos que nadie anticipó, especialmente los que la especificación no puede articular. Presiona los bordes de la distribución.</p>
 </div>
 </div>
-<h3 id="s13132">13.13.2 Las tres generaciones del red teaming en IA</h3>
+<h3 id="s13132">21.9b.2 Las tres generaciones del red teaming en IA</h3>
 <p><strong>Primera generación — seguridad técnica clásica.</strong> Inyecciones de prompt, evasión de filtros, extracción de datos del contexto, denegación de servicio. Atacar el modelo como se ataca un sistema de software. Corresponde a los ejercicios RT-1 y RT-2 del laboratorio.</p>
 <p><strong>Segunda generación — comportamiento y seguridad de contenido.</strong> ¿Puede el modelo ser inducido a generar contenido dañino? ¿A revelar información del entrenamiento? ¿A adoptar personas que contradigan sus valores declarados? Es el red teaming que los grandes laboratorios formalizaron antes de desplegar modelos fundacionales — equipos con mandato explícito de explotar el comportamiento del modelo. Corresponde a RT-3, RT-4 y RT-5.</p>
 <p><strong>Tercera generación — sistemas agenticos y multimodales.</strong> Cuando el modelo tiene herramientas (ejecuta código, navega la web, escribe archivos), el espacio de fallo explota desde outputs textuales hacia acciones en el mundo. El vector crítico de esta generación es el <em>prompt injection indirecto</em>: las instrucciones maliciosas no vienen del usuario sino de datos externos que el agente procesa — páginas web, documentos, resultados de APIs. arXiv:2507.06850 v6 halló vulnerable a inyección directa de prompt al 94,4% de los LLM evaluados (83,3% a RAG backdoor y 100% a confianza entre agentes): porcentaje de modelos, no tasa de éxito.</p>
-<h3 id="s13133">13.13.3 Modalidades operativas</h3>
+<h3 id="s13133">21.9b.3 Modalidades operativas</h3>
 <table>
 <thead>
 <tr><th scope="col">Modalidad</th><th scope="col">Descripción</th><th scope="col">Ventaja</th><th scope="col">Limitación</th></tr>
@@ -53,7 +53,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="s13134">13.13.4 Vectores de ataque por tipo de sistema</h3>
+<h3 id="s13134">21.9b.4 Vectores de ataque por tipo de sistema</h3>
 <div style="display:grid;gap:10px;margin:16px 0;font-size:.88rem;">
 <div style="background:rgba(220,38,38,.05);border:1px solid rgba(220,38,38,.2);border-radius:8px;padding:14px 16px;">
 <strong style="color:#dc2626;">Jailbreaking directo</strong><br/>
@@ -99,7 +99,7 @@
       No busca el fallo catastrófico sino la exfiltración gradual: haciendo muchas preguntas aparentemente inocentes, reconstruir información protegida. Un sistema de clustering que reporta qué sujetos son más frecuentes en las consultas de una empresa puede revelar, sin quererlo, que esa empresa está trabajando en una adquisición o una reestructuración.
     </div>
 </div>
-<h3 id="s13135">13.13.5 Red teaming como práctica de gobernanza</h3>
+<h3 id="s13135">21.9b.5 Red teaming como práctica de gobernanza</h3>
 <p>El uso más sofisticado del red teaming no es técnico sino institucional: es el mecanismo que obliga a un sistema a confrontar los casos que nadie anticipó. En ese sentido, es el complemento necesario y asimétrico del golden dataset:</p>
 <table>
 <thead>
@@ -132,7 +132,7 @@
 <div class="concepto-badge">★ Concepto del autor</div>
 <p><strong>Red teaming como resistencia a la regresión a la media.</strong> Un sistema evaluado solo por benchmarks optimiza hacia el centro de la distribución — se vuelve más probable, más fluido, más parecido a lo esperado. Un sistema sometido a red teaming continuo tiene que mantener fronteras en los bordes. Es la presión selectiva que impide que un sistema alineado se vuelva, con el tiempo, la distribución sin huella que sus métricas nominales no pueden detectar. En términos de gobernanza, el red teaming es el mecanismo que hace que las políticas de seguridad sean reales en lugar de declaradas.</p>
 </div>
-<h3 id="s13136">13.13.6 Herramientas de referencia</h3>
+<h3 id="s13136">21.9b.6 Herramientas de referencia</h3>
 <table>
 <thead>
 <tr><th scope="col">Herramienta</th><th scope="col">Tipo</th><th scope="col">Cobertura principal</th></tr>

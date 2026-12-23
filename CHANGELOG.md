@@ -8,6 +8,8 @@ El Cap. 5 (unas 21.000 palabras) se parte en **5A, cómo funciona un LLM por den
 
 **Cap. 6 (23/12).** Se parte en **6A, búsqueda vectorial avanzada** (§6.1–6.5 y el ejercicio §6.14), **6B, grafos e indexación estructural** (§6.5b–6.10b) y **6C, memoria y documentos** (§6.11–6.13), sin renumerar secciones. Checkpoints nuevos en 6A y 6B; el de §6.11 sigue en 6C. El recuadro de resultado, que estaba a mitad de §6.6, se reparte entre los tres capítulos. El ejercicio §6.14 pasa al final de 6A. En el índice, las secciones de 6A, 6B y 6C cuelgan de su capítulo, el Módulo 6 va detrás del 5, como en el texto, y apéndices, índice de autor y glosario quedan al final, en un bloque propio. Los apéndices pasan a ir en orden, en el texto y en el índice: A, B, C, D, R, índice de autor y glosario.
 
+**Cap. 13 (23/12).** Se parte en **13A, validación y QA en producción** (§13.1–13.10) y **13B, métricas, ground truth y fiabilidad** (§13.11, 13.12 y 13.14–13.16). El red teaming y su laboratorio pasan al Cap. 21 como **§21.9b** (antes §13.13); es la única sección que cambia de número y sus anclas no cambian. El pie del manual incluye el Módulo 6.
+
 
 ## v254 (21/12/2026) — Cap. 21 en las rutas de lectura y cifras de lectura medidas
 

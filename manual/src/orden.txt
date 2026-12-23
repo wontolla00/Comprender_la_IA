@@ -321,10 +321,9 @@
 0305_html_s138.html
 0306_html_s139.html
 0307_html_s13vibe.html
+0307b_html_cap13b.html
 0308_html_s1311.html
 0309_html_s1312.html
-0310_html_s1313.html
-0310a_html_lab-redteaming.html
 0311_html_s1314.html
 0312_html_s1315.html
 0313_html_s1316.html
@@ -401,6 +400,8 @@
 0395a_html_s217b.html
 0396_html_s218.html
 0397_html_s219.html
+0310_html_s1313.html
+0310a_html_lab-redteaming.html
 0398_html_s2110.html
 0401_html_s2111.html
 0399_js47.js.html

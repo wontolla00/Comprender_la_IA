@@ -22,7 +22,7 @@ No es una colección de tutoriales. Es un manual de **criterio**: cada capítulo
 | **Ingenieros y arquitectos de sistemas IA** | Fundamentos técnicos completos (Cap. 5–10), arquitectura de producción segura (Cap. 12), diagnóstico RAG (Cap. 7) |
 | **Directores de gobernanza y compliance** | Criticidad, supervisión humana, AI Act aplicado, infraestructura de gobernanza (Cap. 11, 14, 16) |
 | **Dirigentes y sponsors ejecutivos** | Ruta específica sin prerrequisito técnico: quién decide realmente y cómo demostrarlo (Cap. 11.1 → 14.1–14.2b → 16.2 → 14.5) |
-| **Profesionales de QA y validación** | Golden datasets, RAGAS y sus límites, taxonomía de errores, red teaming, crítica multi-modelo (Cap. 13) |
+| **Profesionales de QA y validación** | Golden datasets, RAGAS y sus límites, taxonomía de errores, crítica multi-modelo (Caps. 13A–13B), red teaming (Cap. 21) |
 | **Perfiles en transición (BI/datos → IA)** | Los capítulos 1–4 son puentes explícitos desde el mundo ETL/BI; el Cap. 18 ofrece un plan de transición de 6 meses |
 
 ---
@@ -54,7 +54,8 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 **Módulo 3 — Producción, calidad y gobernanza**
 - Cap. 11 · Sistemas críticos: clasificar antes de diseñar
 - Cap. 12 · Arquitectura híbrida en producción ★ (Patrón Sándwich, DecisionRecord, observabilidad agentic ★)
-- Cap. 13 · Validación y QA (RAGAS en profundidad ★, ground truth ★, red teaming, crítica multi-modelo ★)
+- Cap. 13A · Validación y QA en producción
+- Cap. 13B · Métricas, ground truth y fiabilidad (RAGAS en profundidad ★, ground truth ★, crítica multi-modelo ★)
 - Cap. 14 · Supervisión humana y gobernanza operativa (supervisión decorativa, sesgo de automatización, derechos de decisión ★)
 - Cap. 15 · MLOps para sistemas RAG
 - Cap. 16 · AI Act en la práctica (incl. Data Act)
@@ -143,7 +144,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
-| **v255** | El Cap. 5 se divide en 5A (cómo funciona el modelo, §5.0–5.6) y 5B (entrenar, comprimir y servir, §5.7–5.7g) sin renumerar secciones. El Cap. 6 se divide en 6A (recuperación), 6B (grafos e indexación) y 6C (memoria y documentos). |
+| **v255** | El Cap. 5 se divide en 5A (cómo funciona el modelo, §5.0–5.6) y 5B (entrenar, comprimir y servir, §5.7–5.7g) sin renumerar secciones. El Cap. 6 se divide en 6A (recuperación), 6B (grafos e indexación) y 6C (memoria y documentos). El Cap. 13 se divide en 13A y 13B, y el red teaming pasa al Cap. 21 (§21.9b). |
 | **v254** | Rutas de lectura del Módulo 0: el Cap. 21 se añade como complemento condicional a las rutas Ingeniero, Arquitecto y Gobernanza; cifras de lectura medidas (Módulo 1 ≈ 6 h; 38 secciones plegadas ≈ 40.000 palabras). |
 | **v253** | Revisión del material preliminar y de los Caps. 0–1: LoRA (cifras y memoria de GPU), late chunking (embedders válidos), atribución y proporción 80/20 de RAFT, umbrales de temperatura, casos ilustrativos rotulados y erratas. |
 | **v252** | Verificación de fuentes y cifras fechadas: precios y modelos de los apéndices (GPT-6.3 Astra, Hugging Face sin créditos gratuitos), Shen y Tamkin con las cifras de la v3, tabla ARC-AGI-3 con la clasificación actual, role confusion y Adversa AI en el Cap. 13, ganchos con versiones mínimas y NumLeak en §13.2b. |

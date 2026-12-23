@@ -23,6 +23,7 @@
    "cap11",
    "cap12",
    "cap13",
+   "cap13b",
    "cap14",
    "cap15",
    "cap16"
@@ -99,8 +100,12 @@
    "min": 60
   },
   "cap13": {
-   "palabras_v189": 22745,
-   "min": 60
+   "palabras_v189": 7569,
+   "min": 23
+  },
+  "cap13b": {
+   "palabras_v189": 12379,
+   "min": 37
   },
   "cap14": {
    "palabras_v189": 7193,
@@ -130,7 +135,7 @@
    "palabras_v189": 10396
   },
   "cap21": {
-   "palabras_v189": 7566
+   "palabras_v189": 10363
   },
   "cap22": {
    "palabras_v189": 5353,
@@ -1299,27 +1304,27 @@
    0
   ],
   "0308_html_s1311.html": [
-   "cap13",
+   "cap13b",
    1
   ],
   "0309_html_s1312.html": [
-   "cap13",
+   "cap13b",
    1
   ],
   "0310_html_s1313.html": [
-   "cap13",
+   "cap21",
    0
   ],
   "0311_html_s1314.html": [
-   "cap13",
+   "cap13b",
    1
   ],
   "0312_html_s1315.html": [
-   "cap13",
+   "cap13b",
    1
   ],
   "0313_html_s1316.html": [
-   "cap13",
+   "cap13b",
    1
   ],
   "0314_html_supervision-humana-y-gobernanza-operativ.html": [
@@ -1841,6 +1846,10 @@
   "0184b_html_fin6c.html": [
    "cap6c",
    0
+  ],
+  "0307b_html_cap13b.html": [
+   "cap13b",
+   0
   ]
  },
  "ritmo_ppm": 100,
@@ -1862,6 +1871,7 @@
     7,
     12,
     13,
+    "13b",
     15
    ],
    "apendices": [
@@ -1892,6 +1902,7 @@
     10,
     12,
     13,
+    "13b",
     15,
     16
    ],

@@ -10,7 +10,7 @@
 
 ## Pendiente
 
-- Dividir Cap. 13; mover §11.5b y la tabla de jailbreaks.
+- Mover §11.5b y la tabla de jailbreaks.
 
 ## Añadido (22/12/2026)
 
@@ -25,3 +25,9 @@
 - Resultado de 6A y 6B: reparto del texto anterior. Fila «GraphRAG» y «Memoria» del mapa de 6A: pasan a los mapas de 6B y 6C.
 - Índice temático y glosario: etiquetas «Cap. 6» actualizadas a 6A, 6B o 6C según la sección. Las menciones genéricas a «Cap. 6» en el resto del texto se dejan.
 - Duraciones: los 55 min declarados se reparten por palabras (12, 23, 20); el tiempo mostrado sale del ritmo de 100 palabras/min.
+
+## Cap. 13 → 13A / 13B y red teaming al Cap. 21 (23/12/2026)
+
+- §13.13 pasa a §21.9b (13.13.x → 21.9b.x), con su laboratorio, antes de §21.10. Anclas `#s1313…` sin cambios.
+- Texto mío, para revisar: resultado repartido entre 13A y 13B, objetivo y entradilla de 13B, puente y nota sobre el traslado.
+- Sin checkpoints nuevos: el Cap. 13 no tenía.
