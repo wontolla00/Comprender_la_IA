@@ -710,3 +710,26 @@ Plan: `Plan_prueba_ollama_regla_fija.md`. Datos: `redaccion/resultados_regla*.js
 - Incluso con cálculo a la vista la exactitud máxima es 58,9 %: mostrar el cálculo mejora pero no hace fiable la aplicación de la regla en estos modelos.
 
 **Límites.** Los del plan (§8): solo W1; C cambia además el formato de salida (texto libre frente a JSON forzado); tres modelos locales; T = 0 con una sola sesión.
+
+
+## Prueba con Ollama, extracción de datos y regla en código: resultados (22–23/12/2026)
+
+Plan: `Plan_prueba_ollama_extraccion.md`. Datos: `redaccion/resultados_extraccion*.jsonl`; informe de la tanda prevista: `redaccion/informe_extraccion_R1_tanda1.txt`. El modelo devuelve los 5 datos en JSON y el código aplica la regla. 90 casos, 3 modelos (mismos IDs que en la prueba de regla fija), W1 con 3 sesiones a T = 0,7 y 1 a T = 0, W2–W8 con 1 sesión a T = 0,7: 2 970 peticiones por tanda.
+
+**Piloto (22/12 20:44):** qwen2.5:7b, 10 casos, W1 y W2: 20/20 con datos y correctos.
+
+**H1 (confirmatoria): APOYADA.** Exactitud E − C, W1, T = 0,7: llama3.1:8b +67,0 puntos [IC95 +60,7; +73,0], qwen2.5:7b +56,7 [+48,9; +64,1], qwen2.5:14b +41,9 [+34,1; +50,0]; agregado +55,2 [+50,2; +59,9]; 3 de 3 modelos.
+
+**Exactitud:** E acierta el 100 % en todas las celdas (2 970/2 970), sin datos mal extraídos ni respuestas sin datos. C, en W1 a T = 0,7: 33,0 %, 43,3 % y 58,1 %. Decisión al umbral 50 errónea en W1 a T = 0,7: E 0 en los tres; C 40,0 %, 14,4 % y 7,8 %.
+
+**H2 (exploratoria): sin contenido.** No hubo ningún error en E que atribuir a la extracción o a otra causa.
+
+**H3 (exploratoria): apoyada.** La decisión al umbral 50 cambia según la redacción en 0 de 90 casos, en los tres modelos.
+
+**H4 (exploratoria): apoyada.** Misma respuesta en las 3 sesiones de W1 a T = 0,7: E 90/90 en los tres modelos; C 10 (llama), 32 (qwen 7b) y 51 (qwen 14b) de 90.
+
+**Repetición no planificada (23/12).** La prueba completa se lanzó una segunda vez: otras 2 970 peticiones, también 100 % correctas. El texto crudo de la respuesta es idéntico entre tandas en 829 de 990 (llama), 982 de 990 (qwen 7b) y 984 de 990 (qwen 14b), comparando caso, redacción, temperatura y número de sesión; las diferencias de texto no cambian ningún dato extraído.
+
+**Incidencias.** Sesión 1 de qwen2.5:14b a T = 0,7 en la primera tanda: 305,8 min (probable suspensión del equipo, sin confirmar).
+
+**Qué no demuestra.** Los textos dan los datos de forma explícita y el 100 % era lo esperado. No dice nada de texto libre, datos ausentes, contradictorios o distractores. C se midió en otra tanda y con otro formato de salida. Datos sintéticos, regla inventada, tres modelos locales.

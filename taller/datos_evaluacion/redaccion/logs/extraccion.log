@@ -13,3 +13,280 @@ Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da4
 sesión R1-20261222-2048-W1-s1: 90 con datos, 0 sin datos, 4.5 min
   R1-20261222-2048-W1-s2: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.1 min
   R1-20261222-2048-W1-s2: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261222-2048-W1-s2: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2048-W1-s2: 90 con datos, 0 sin datos, 4.4 min
+  R1-20261222-2048-W1-s3: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.1 min
+  R1-20261222-2048-W1-s3: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261222-2048-W1-s3: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2048-W1-s3: 90 con datos, 0 sin datos, 4.4 min
+Guardado: resultados_extraccion_T07_llama3.1_8b.jsonl
+[22/12/2026 21:02:14,47] llama3.1:8b W1 T=0 x1 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · temperatura 0.0 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_llama3.1_8b.jsonl
+  R1-20261222-2102-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.0 min
+  R1-20261222-2102-W1-s1: 60/90 · con datos 60 · sin datos 0 · 2.9 min · quedan ~1.5 min
+  R1-20261222-2102-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2102-W1-s1: 90 con datos, 0 sin datos, 4.4 min
+Guardado: resultados_extraccion_llama3.1_8b.jsonl
+[22/12/2026 21:06:45,11] llama3.1:8b W2-W8 T=0.7 x1 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · temperatura 0.7 · redacciones W2,W3,W4,W5,W6,W7,W8 · 630 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_llama3.1_8b.jsonl
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 30/630 · con datos 30 · sin datos 0 · 1.5 min · quedan ~29.9 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 60/630 · con datos 60 · sin datos 0 · 2.9 min · quedan ~27.7 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 90/630 · con datos 90 · sin datos 0 · 4.3 min · quedan ~26.0 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 120/630 · con datos 120 · sin datos 0 · 5.8 min · quedan ~24.5 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 150/630 · con datos 150 · sin datos 0 · 7.2 min · quedan ~22.9 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 180/630 · con datos 180 · sin datos 0 · 8.6 min · quedan ~21.5 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 210/630 · con datos 210 · sin datos 0 · 10.0 min · quedan ~20.0 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 240/630 · con datos 240 · sin datos 0 · 11.4 min · quedan ~18.6 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 270/630 · con datos 270 · sin datos 0 · 12.8 min · quedan ~17.1 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 300/630 · con datos 300 · sin datos 0 · 14.2 min · quedan ~15.7 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 330/630 · con datos 330 · sin datos 0 · 15.7 min · quedan ~14.2 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 360/630 · con datos 360 · sin datos 0 · 17.1 min · quedan ~12.8 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 390/630 · con datos 390 · sin datos 0 · 18.5 min · quedan ~11.4 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 420/630 · con datos 420 · sin datos 0 · 19.9 min · quedan ~10.0 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 450/630 · con datos 450 · sin datos 0 · 21.3 min · quedan ~8.5 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 480/630 · con datos 480 · sin datos 0 · 22.7 min · quedan ~7.1 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 510/630 · con datos 510 · sin datos 0 · 24.2 min · quedan ~5.7 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 540/630 · con datos 540 · sin datos 0 · 25.6 min · quedan ~4.3 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 570/630 · con datos 570 · sin datos 0 · 27.0 min · quedan ~2.8 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 600/630 · con datos 600 · sin datos 0 · 28.4 min · quedan ~1.4 min
+  R1-20261222-2106-W2W3W4W5W6W7W8-s1: 630/630 · con datos 630 · sin datos 0 · 29.8 min · quedan ~0.0 min
+sesión R1-20261222-2106-W2W3W4W5W6W7W8-s1: 630 con datos, 0 sin datos, 29.8 min
+Guardado: resultados_extraccion_T07_llama3.1_8b.jsonl
+[22/12/2026 21:36:43,07] qwen2.5:7b W1 T=0.7 x3 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.7 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_7b.jsonl
+  R1-20261222-2136-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.1 min
+  R1-20261222-2136-W1-s1: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261222-2136-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2136-W1-s1: 90 con datos, 0 sin datos, 4.4 min
+  R1-20261222-2136-W1-s2: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.0 min
+  R1-20261222-2136-W1-s2: 60/90 · con datos 60 · sin datos 0 · 2.9 min · quedan ~1.5 min
+  R1-20261222-2136-W1-s2: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2136-W1-s2: 90 con datos, 0 sin datos, 4.4 min
+  R1-20261222-2136-W1-s3: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.0 min
+  R1-20261222-2136-W1-s3: 60/90 · con datos 60 · sin datos 0 · 2.9 min · quedan ~1.5 min
+  R1-20261222-2136-W1-s3: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2136-W1-s3: 90 con datos, 0 sin datos, 4.4 min
+Guardado: resultados_extraccion_T07_qwen2.5_7b.jsonl
+[22/12/2026 21:50:15,73] qwen2.5:7b W1 T=0 x1 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.0 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_qwen2.5_7b.jsonl
+  R1-20261222-2150-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.0 min
+  R1-20261222-2150-W1-s1: 60/90 · con datos 60 · sin datos 0 · 2.9 min · quedan ~1.5 min
+  R1-20261222-2150-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261222-2150-W1-s1: 90 con datos, 0 sin datos, 4.4 min
+Guardado: resultados_extraccion_qwen2.5_7b.jsonl
+[22/12/2026 21:54:47,73] qwen2.5:7b W2-W8 T=0.7 x1 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.7 · redacciones W2,W3,W4,W5,W6,W7,W8 · 630 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_7b.jsonl
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 30/630 · con datos 30 · sin datos 0 · 1.5 min · quedan ~30.2 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 60/630 · con datos 60 · sin datos 0 · 2.9 min · quedan ~28.0 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 90/630 · con datos 90 · sin datos 0 · 4.4 min · quedan ~26.4 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 120/630 · con datos 120 · sin datos 0 · 5.8 min · quedan ~24.8 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 150/630 · con datos 150 · sin datos 0 · 7.3 min · quedan ~23.3 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 180/630 · con datos 180 · sin datos 0 · 8.7 min · quedan ~21.8 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 210/630 · con datos 210 · sin datos 0 · 10.1 min · quedan ~20.3 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 240/630 · con datos 240 · sin datos 0 · 11.6 min · quedan ~18.8 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 270/630 · con datos 270 · sin datos 0 · 13.0 min · quedan ~17.3 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 300/630 · con datos 300 · sin datos 0 · 14.5 min · quedan ~15.9 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 330/630 · con datos 330 · sin datos 0 · 15.9 min · quedan ~14.4 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 360/630 · con datos 360 · sin datos 0 · 17.3 min · quedan ~13.0 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 390/630 · con datos 390 · sin datos 0 · 18.8 min · quedan ~11.5 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 420/630 · con datos 420 · sin datos 0 · 20.2 min · quedan ~10.1 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 450/630 · con datos 450 · sin datos 0 · 21.6 min · quedan ~8.6 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 480/630 · con datos 480 · sin datos 0 · 23.1 min · quedan ~7.2 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 510/630 · con datos 510 · sin datos 0 · 24.5 min · quedan ~5.8 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 540/630 · con datos 540 · sin datos 0 · 25.9 min · quedan ~4.3 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 570/630 · con datos 570 · sin datos 0 · 27.4 min · quedan ~2.9 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 600/630 · con datos 600 · sin datos 0 · 28.8 min · quedan ~1.4 min
+  R1-20261222-2154-W2W3W4W5W6W7W8-s1: 630/630 · con datos 630 · sin datos 0 · 30.3 min · quedan ~0.0 min
+sesión R1-20261222-2154-W2W3W4W5W6W7W8-s1: 630 con datos, 0 sin datos, 30.3 min
+Guardado: resultados_extraccion_T07_qwen2.5_7b.jsonl
+[22/12/2026 22:25:13,37] qwen2.5:14b W1 T=0.7 x3 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · temperatura 0.7 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_14b.jsonl
+  R1-20261222-2225-W1-s1: 30/90 · con datos 30 · sin datos 0 · 4.6 min · quedan ~9.1 min
+  R1-20261222-2225-W1-s1: 60/90 · con datos 60 · sin datos 0 · 301.4 min · quedan ~150.7 min
+  R1-20261222-2225-W1-s1: 90/90 · con datos 90 · sin datos 0 · 305.8 min · quedan ~0.0 min
+sesión R1-20261222-2225-W1-s1: 90 con datos, 0 sin datos, 305.8 min
+  R1-20261222-2225-W1-s2: 30/90 · con datos 30 · sin datos 0 · 4.5 min · quedan ~9.0 min
+  R1-20261222-2225-W1-s2: 60/90 · con datos 60 · sin datos 0 · 8.8 min · quedan ~4.4 min
+  R1-20261222-2225-W1-s2: 90/90 · con datos 90 · sin datos 0 · 13.2 min · quedan ~0.0 min
+sesión R1-20261222-2225-W1-s2: 90 con datos, 0 sin datos, 13.2 min
+  R1-20261222-2225-W1-s3: 30/90 · con datos 30 · sin datos 0 · 4.5 min · quedan ~9.0 min
+  R1-20261222-2225-W1-s3: 60/90 · con datos 60 · sin datos 0 · 8.9 min · quedan ~4.4 min
+  R1-20261222-2225-W1-s3: 90/90 · con datos 90 · sin datos 0 · 13.2 min · quedan ~0.0 min
+sesión R1-20261222-2225-W1-s3: 90 con datos, 0 sin datos, 13.2 min
+Guardado: resultados_extraccion_T07_qwen2.5_14b.jsonl
+[23/12/2026  3:57:43,86] qwen2.5:14b W1 T=0 x1 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · temperatura 0.0 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_qwen2.5_14b.jsonl
+  R1-20261223-0357-W1-s1: 30/90 · con datos 30 · sin datos 0 · 4.5 min · quedan ~9.0 min
+  R1-20261223-0357-W1-s1: 60/90 · con datos 60 · sin datos 0 · 8.8 min · quedan ~4.4 min
+  R1-20261223-0357-W1-s1: 90/90 · con datos 90 · sin datos 0 · 13.2 min · quedan ~0.0 min
+sesión R1-20261223-0357-W1-s1: 90 con datos, 0 sin datos, 13.2 min
+Guardado: resultados_extraccion_qwen2.5_14b.jsonl
+[23/12/2026  4:11:05,13] qwen2.5:14b W2-W8 T=0.7 x1 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · temperatura 0.7 · redacciones W2,W3,W4,W5,W6,W7,W8 · 630 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_14b.jsonl
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 30/630 · con datos 30 · sin datos 0 · 4.5 min · quedan ~90.3 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 60/630 · con datos 60 · sin datos 0 · 8.8 min · quedan ~83.5 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 90/630 · con datos 90 · sin datos 0 · 13.2 min · quedan ~79.1 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 120/630 · con datos 120 · sin datos 0 · 17.5 min · quedan ~74.3 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 150/630 · con datos 150 · sin datos 0 · 21.8 min · quedan ~69.7 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 180/630 · con datos 180 · sin datos 0 · 26.1 min · quedan ~65.3 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 210/630 · con datos 210 · sin datos 0 · 30.5 min · quedan ~60.9 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 240/630 · con datos 240 · sin datos 0 · 34.8 min · quedan ~56.5 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 270/630 · con datos 270 · sin datos 0 · 39.1 min · quedan ~52.1 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 300/630 · con datos 300 · sin datos 0 · 43.4 min · quedan ~47.8 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 330/630 · con datos 330 · sin datos 0 · 47.7 min · quedan ~43.4 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 360/630 · con datos 360 · sin datos 0 · 52.1 min · quedan ~39.1 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 390/630 · con datos 390 · sin datos 0 · 56.4 min · quedan ~34.7 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 420/630 · con datos 420 · sin datos 0 · 60.7 min · quedan ~30.4 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 450/630 · con datos 450 · sin datos 0 · 65.0 min · quedan ~26.0 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 480/630 · con datos 480 · sin datos 0 · 69.4 min · quedan ~21.7 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 510/630 · con datos 510 · sin datos 0 · 73.7 min · quedan ~17.3 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 540/630 · con datos 540 · sin datos 0 · 78.0 min · quedan ~13.0 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 570/630 · con datos 570 · sin datos 0 · 82.4 min · quedan ~8.7 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 600/630 · con datos 600 · sin datos 0 · 86.7 min · quedan ~4.3 min
+  R1-20261223-0411-W2W3W4W5W6W7W8-s1: 630/630 · con datos 630 · sin datos 0 · 91.1 min · quedan ~0.0 min
+sesión R1-20261223-0411-W2W3W4W5W6W7W8-s1: 630 con datos, 0 sin datos, 91.1 min
+Guardado: resultados_extraccion_T07_qwen2.5_14b.jsonl
+[23/12/2026  5:42:23,00] FIN extraccion completo 
+[23/12/2026 12:20:54,53] inicio extraccion completo 
+[23/12/2026 12:21:56,27] llama3.1:8b W1 T=0.7 x3 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · temperatura 0.7 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_llama3.1_8b.jsonl
+  R1-20261223-1222-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.2 min
+  R1-20261223-1222-W1-s1: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1222-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.5 min · quedan ~0.0 min
+sesión R1-20261223-1222-W1-s1: 90 con datos, 0 sin datos, 4.5 min
+  R1-20261223-1222-W1-s2: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.1 min
+  R1-20261223-1222-W1-s2: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1222-W1-s2: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261223-1222-W1-s2: 90 con datos, 0 sin datos, 4.4 min
+  R1-20261223-1222-W1-s3: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.1 min
+  R1-20261223-1222-W1-s3: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1222-W1-s3: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261223-1222-W1-s3: 90 con datos, 0 sin datos, 4.4 min
+Guardado: resultados_extraccion_T07_llama3.1_8b.jsonl
+[23/12/2026 12:35:36,30] llama3.1:8b W1 T=0 x1 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · temperatura 0.0 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_llama3.1_8b.jsonl
+  R1-20261223-1235-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.2 min
+  R1-20261223-1235-W1-s1: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1235-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.5 min · quedan ~0.0 min
+sesión R1-20261223-1235-W1-s1: 90 con datos, 0 sin datos, 4.5 min
+Guardado: resultados_extraccion_llama3.1_8b.jsonl
+[23/12/2026 12:40:13,94] llama3.1:8b W2-W8 T=0.7 x1 
+Ollama 0.40.13 · llama3.1:8b · digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e · temperatura 0.7 · redacciones W2,W3,W4,W5,W6,W7,W8 · 630 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_llama3.1_8b.jsonl
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 30/630 · con datos 30 · sin datos 0 · 1.6 min · quedan ~31.0 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 60/630 · con datos 60 · sin datos 0 · 3.0 min · quedan ~28.5 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 90/630 · con datos 90 · sin datos 0 · 4.4 min · quedan ~26.7 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 120/630 · con datos 120 · sin datos 0 · 5.9 min · quedan ~25.0 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 150/630 · con datos 150 · sin datos 0 · 7.3 min · quedan ~23.5 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 180/630 · con datos 180 · sin datos 0 · 8.8 min · quedan ~21.9 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 210/630 · con datos 210 · sin datos 0 · 10.2 min · quedan ~20.4 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 240/630 · con datos 240 · sin datos 0 · 11.6 min · quedan ~18.9 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 270/630 · con datos 270 · sin datos 0 · 13.1 min · quedan ~17.4 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 300/630 · con datos 300 · sin datos 0 · 14.5 min · quedan ~15.9 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 330/630 · con datos 330 · sin datos 0 · 15.9 min · quedan ~14.5 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 360/630 · con datos 360 · sin datos 0 · 17.4 min · quedan ~13.0 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 390/630 · con datos 390 · sin datos 0 · 18.8 min · quedan ~11.6 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 420/630 · con datos 420 · sin datos 0 · 20.2 min · quedan ~10.1 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 450/630 · con datos 450 · sin datos 0 · 21.7 min · quedan ~8.7 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 480/630 · con datos 480 · sin datos 0 · 23.1 min · quedan ~7.2 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 510/630 · con datos 510 · sin datos 0 · 24.6 min · quedan ~5.8 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 540/630 · con datos 540 · sin datos 0 · 26.0 min · quedan ~4.3 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 570/630 · con datos 570 · sin datos 0 · 27.4 min · quedan ~2.9 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 600/630 · con datos 600 · sin datos 0 · 28.9 min · quedan ~1.4 min
+  R1-20261223-1240-W2W3W4W5W6W7W8-s1: 630/630 · con datos 630 · sin datos 0 · 30.3 min · quedan ~0.0 min
+sesión R1-20261223-1240-W2W3W4W5W6W7W8-s1: 630 con datos, 0 sin datos, 30.3 min
+Guardado: resultados_extraccion_T07_llama3.1_8b.jsonl
+[23/12/2026 13:10:42,58] qwen2.5:7b W1 T=0.7 x3 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.7 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_7b.jsonl
+  R1-20261223-1310-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.2 min
+  R1-20261223-1310-W1-s1: 60/90 · con datos 60 · sin datos 0 · 3.1 min · quedan ~1.5 min
+  R1-20261223-1310-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.5 min · quedan ~0.0 min
+sesión R1-20261223-1310-W1-s1: 90 con datos, 0 sin datos, 4.5 min
+  R1-20261223-1310-W1-s2: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.1 min
+  R1-20261223-1310-W1-s2: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1310-W1-s2: 90/90 · con datos 90 · sin datos 0 · 4.4 min · quedan ~0.0 min
+sesión R1-20261223-1310-W1-s2: 90 con datos, 0 sin datos, 4.4 min
+  R1-20261223-1310-W1-s3: 30/90 · con datos 30 · sin datos 0 · 1.5 min · quedan ~3.1 min
+  R1-20261223-1310-W1-s3: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1310-W1-s3: 90/90 · con datos 90 · sin datos 0 · 4.5 min · quedan ~0.0 min
+sesión R1-20261223-1310-W1-s3: 90 con datos, 0 sin datos, 4.5 min
+Guardado: resultados_extraccion_T07_qwen2.5_7b.jsonl
+[23/12/2026 13:24:24,03] qwen2.5:7b W1 T=0 x1 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.0 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_qwen2.5_7b.jsonl
+  R1-20261223-1324-W1-s1: 30/90 · con datos 30 · sin datos 0 · 1.6 min · quedan ~3.1 min
+  R1-20261223-1324-W1-s1: 60/90 · con datos 60 · sin datos 0 · 3.0 min · quedan ~1.5 min
+  R1-20261223-1324-W1-s1: 90/90 · con datos 90 · sin datos 0 · 4.5 min · quedan ~0.0 min
+sesión R1-20261223-1324-W1-s1: 90 con datos, 0 sin datos, 4.5 min
+Guardado: resultados_extraccion_qwen2.5_7b.jsonl
+[23/12/2026 13:29:03,40] qwen2.5:7b W2-W8 T=0.7 x1 
+Ollama 0.40.13 · qwen2.5:7b · digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e · temperatura 0.7 · redacciones W2,W3,W4,W5,W6,W7,W8 · 630 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_7b.jsonl
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 30/630 · con datos 30 · sin datos 0 · 1.6 min · quedan ~31.2 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 60/630 · con datos 60 · sin datos 0 · 3.0 min · quedan ~28.6 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 90/630 · con datos 90 · sin datos 0 · 4.5 min · quedan ~26.9 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 120/630 · con datos 120 · sin datos 0 · 6.0 min · quedan ~25.4 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 150/630 · con datos 150 · sin datos 0 · 7.5 min · quedan ~23.9 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 180/630 · con datos 180 · sin datos 0 · 9.0 min · quedan ~22.4 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 210/630 · con datos 210 · sin datos 0 · 10.4 min · quedan ~20.9 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 240/630 · con datos 240 · sin datos 0 · 11.9 min · quedan ~19.4 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 270/630 · con datos 270 · sin datos 0 · 13.4 min · quedan ~17.9 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 300/630 · con datos 300 · sin datos 0 · 14.9 min · quedan ~16.4 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 330/630 · con datos 330 · sin datos 0 · 16.4 min · quedan ~14.9 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 360/630 · con datos 360 · sin datos 0 · 17.9 min · quedan ~13.4 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 390/630 · con datos 390 · sin datos 0 · 19.4 min · quedan ~11.9 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 420/630 · con datos 420 · sin datos 0 · 20.9 min · quedan ~10.4 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 450/630 · con datos 450 · sin datos 0 · 22.4 min · quedan ~9.0 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 480/630 · con datos 480 · sin datos 0 · 23.9 min · quedan ~7.5 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 510/630 · con datos 510 · sin datos 0 · 25.3 min · quedan ~6.0 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 540/630 · con datos 540 · sin datos 0 · 26.8 min · quedan ~4.5 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 570/630 · con datos 570 · sin datos 0 · 28.3 min · quedan ~3.0 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 600/630 · con datos 600 · sin datos 0 · 29.7 min · quedan ~1.5 min
+  R1-20261223-1329-W2W3W4W5W6W7W8-s1: 630/630 · con datos 630 · sin datos 0 · 31.2 min · quedan ~0.0 min
+sesión R1-20261223-1329-W2W3W4W5W6W7W8-s1: 630 con datos, 0 sin datos, 31.2 min
+Guardado: resultados_extraccion_T07_qwen2.5_7b.jsonl
+[23/12/2026 14:00:22,41] qwen2.5:14b W1 T=0.7 x3 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · temperatura 0.7 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_14b.jsonl
+  R1-20261223-1400-W1-s1: 30/90 · con datos 30 · sin datos 0 · 4.6 min · quedan ~9.2 min
+  R1-20261223-1400-W1-s1: 60/90 · con datos 60 · sin datos 0 · 9.0 min · quedan ~4.5 min
+  R1-20261223-1400-W1-s1: 90/90 · con datos 90 · sin datos 0 · 13.4 min · quedan ~0.0 min
+sesión R1-20261223-1400-W1-s1: 90 con datos, 0 sin datos, 13.4 min
+  R1-20261223-1400-W1-s2: 30/90 · con datos 30 · sin datos 0 · 4.6 min · quedan ~9.1 min
+  R1-20261223-1400-W1-s2: 60/90 · con datos 60 · sin datos 0 · 9.0 min · quedan ~4.5 min
+  R1-20261223-1400-W1-s2: 90/90 · con datos 90 · sin datos 0 · 13.4 min · quedan ~0.0 min
+sesión R1-20261223-1400-W1-s2: 90 con datos, 0 sin datos, 13.4 min
+  R1-20261223-1400-W1-s3: 30/90 · con datos 30 · sin datos 0 · 4.6 min · quedan ~9.1 min
+  R1-20261223-1400-W1-s3: 60/90 · con datos 60 · sin datos 0 · 8.9 min · quedan ~4.5 min
+  R1-20261223-1400-W1-s3: 90/90 · con datos 90 · sin datos 0 · 13.3 min · quedan ~0.0 min
+sesión R1-20261223-1400-W1-s3: 90 con datos, 0 sin datos, 13.3 min
+Guardado: resultados_extraccion_T07_qwen2.5_14b.jsonl
+[23/12/2026 14:40:44,42] qwen2.5:14b W1 T=0 x1 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · temperatura 0.0 · redacciones W1 · 90 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_qwen2.5_14b.jsonl
+  R1-20261223-1440-W1-s1: 30/90 · con datos 30 · sin datos 0 · 4.6 min · quedan ~9.1 min
+  R1-20261223-1440-W1-s1: 60/90 · con datos 60 · sin datos 0 · 9.0 min · quedan ~4.5 min
+  R1-20261223-1440-W1-s1: 90/90 · con datos 90 · sin datos 0 · 13.3 min · quedan ~0.0 min
+sesión R1-20261223-1440-W1-s1: 90 con datos, 0 sin datos, 13.3 min
+Guardado: resultados_extraccion_qwen2.5_14b.jsonl
+[23/12/2026 14:54:13,25] qwen2.5:14b W2-W8 T=0.7 x1 
+Ollama 0.40.13 · qwen2.5:14b · digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6 · temperatura 0.7 · redacciones W2,W3,W4,W5,W6,W7,W8 · 630 peticiones por sesión · sha escenarios 5ba35855f6da -> resultados_extraccion_T07_qwen2.5_14b.jsonl
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 30/630 · con datos 30 · sin datos 0 · 4.6 min · quedan ~91.3 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 60/630 · con datos 60 · sin datos 0 · 9.0 min · quedan ~85.4 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 90/630 · con datos 90 · sin datos 0 · 13.4 min · quedan ~80.6 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 120/630 · con datos 120 · sin datos 0 · 17.8 min · quedan ~75.7 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 150/630 · con datos 150 · sin datos 0 · 22.2 min · quedan ~71.1 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 180/630 · con datos 180 · sin datos 0 · 26.6 min · quedan ~66.6 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 210/630 · con datos 210 · sin datos 0 · 31.0 min · quedan ~62.0 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 240/630 · con datos 240 · sin datos 0 · 35.4 min · quedan ~57.5 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 270/630 · con datos 270 · sin datos 0 · 39.7 min · quedan ~53.0 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 300/630 · con datos 300 · sin datos 0 · 44.2 min · quedan ~48.6 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 330/630 · con datos 330 · sin datos 0 · 48.5 min · quedan ~44.1 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 360/630 · con datos 360 · sin datos 0 · 52.9 min · quedan ~39.7 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 390/630 · con datos 390 · sin datos 0 · 57.3 min · quedan ~35.3 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 420/630 · con datos 420 · sin datos 0 · 61.7 min · quedan ~30.8 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 450/630 · con datos 450 · sin datos 0 · 66.0 min · quedan ~26.4 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 480/630 · con datos 480 · sin datos 0 · 70.4 min · quedan ~22.0 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 510/630 · con datos 510 · sin datos 0 · 74.8 min · quedan ~17.6 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 540/630 · con datos 540 · sin datos 0 · 79.1 min · quedan ~13.2 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 570/630 · con datos 570 · sin datos 0 · 83.5 min · quedan ~8.8 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 600/630 · con datos 600 · sin datos 0 · 87.8 min · quedan ~4.4 min
+  R1-20261223-1454-W2W3W4W5W6W7W8-s1: 630/630 · con datos 630 · sin datos 0 · 92.2 min · quedan ~0.0 min
+sesión R1-20261223-1454-W2W3W4W5W6W7W8-s1: 630 con datos, 0 sin datos, 92.2 min
+Guardado: resultados_extraccion_T07_qwen2.5_14b.jsonl
+[23/12/2026 16:26:38,39] FIN extraccion completo 

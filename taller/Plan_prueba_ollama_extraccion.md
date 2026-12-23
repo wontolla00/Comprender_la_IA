@@ -28,4 +28,5 @@ Los textos dan los datos de forma explícita, así que se espera una extracción
 `datos_evaluacion\redaccion\ejecutar_extraccion.bat piloto` (qwen2.5:7b, 10 casos, W1 y W2, 20 peticiones; solo comprueba que el JSON se lee) y después `ejecutar_extraccion.bat completo`, que deja el informe en `informe_extraccion_R1.txt`. El equipo no debe suspenderse.
 
 ## 7. Desviaciones
-(ninguna todavía)
+- **La prueba completa se ejecutó dos veces** (22/12 20:48 – 23/12 05:42 y 23/12 12:20 – 16:26), con el mismo lanzador, que añade líneas a los mismos ficheros. Hay 5 940 peticiones en vez de 2 970. El análisis previsto se hace sobre la **primera tanda** (`informe_extraccion_R1_tanda1.txt`); la segunda es una repetición completa no planificada. `informe_extraccion_R1.txt` suma las dos. Las tandas se distinguen por el identificador de sesión y los datos no se han modificado.
+- En la primera tanda, la sesión 1 de qwen2.5:14b a T = 0,7 duró 305,8 min en vez de unos 13 (probable suspensión del equipo, sin confirmar). No hubo errores ni respuestas sin datos; el tiempo medio de esa celda (73,8 s) no es representativo.
