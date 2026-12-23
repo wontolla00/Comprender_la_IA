@@ -1,6 +1,6 @@
 # Plan de prueba: extracción de datos en textos difíciles
 
-Borrador del 23/12/2026, pendiente de aprobación por el autor. Todavía no hay textos, scripts ni datos. Una vez aprobado y congelado (§9), solo cambia añadiendo entradas en §13.
+Aprobado por el autor el 23/12/2026. Textos y scripts escritos; pendiente de su revisión de la muestra y de congelar. No hay datos todavía. Una vez congelado (§9), solo cambia añadiendo entradas en §13.
 
 ## 1. Pregunta
 
@@ -65,6 +65,12 @@ Texto:
 ```
 
 En C y D la salida es más larga: `num_predict` 400 en C y 1500 en D. Una respuesta cortada se cuenta como fallo y se informa aparte.
+
+Precisiones fijadas al escribir los scripts, antes de congelar:
+- `num_predict` 200 en A, B y E; `num_ctx` 4096 en todas.
+- En C cada clave devuelve `{"valor": …, "cita": "…"}`.
+- D usa la misma regla escrita que la condición C anterior, el texto, la pregunta y el cálculo paso a paso; para abstenerse responde `{"probabilidad": null}` o `{"probabilidad": "contradictorio"}`.
+- Scripts en `taller/datos_evaluacion/redaccion`: `casos_dificiles.py`, `test_dificil.py`, `analiza_dificil.py`, `ejecutar_dificil.bat`. Probados con respuestas simuladas (perfectas y con fallos añadidos); ninguna petición real.
 
 ## 5. Qué hace el código con la respuesta
 
