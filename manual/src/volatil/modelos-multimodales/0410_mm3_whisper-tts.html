@@ -23,7 +23,7 @@
 <ul>
 <li><strong>VITS / VITS2</strong> — modelos end-to-end de texto a audio de baja latencia. Open source, muy eficientes.</li>
 <li><strong>YourTTS / Coqui TTS</strong> — clonación de voz con pocos segundos de muestra. Ojo con la licencia: la ficha de XTTS-v2 indica la «Coqui Public Model License», que no es una licencia de software libre estándar; revisa su texto antes de un uso comercial.</li>
-<li><strong>OpenAI TTS API</strong> — 2 modelos (tts-1/tts-1-hd): $15/M caracteres (tts-1) y $30/M (tts-1-hd) según las páginas de modelo de OpenAI (23/10/2026). ElevenLabs cobra $40/M caracteres (Flash/Turbo) y $80/M (Multilingual v2 y v3) según su página de precios de API (23/10/2026). Deepgram Aura-2 cuesta $30/M según su página de precios (23/12/2026). OpenAI ofrece además gpt-4o-mini-tts facturado por tokens.</li>
+<li><strong>OpenAI TTS API</strong> — <code>tts-1</code>, <code>tts-1-hd</code> y <code>gpt-4o-mini-tts</code> se apagan el 6 de enero de 2027 (<a href="https://developers.openai.com/api/docs/deprecations" style="color:inherit;text-decoration:underline;">retiradas de OpenAI</a>, consultada el 23/12/2026). El sustituto que indica OpenAI, <code>gpt-realtime-2.1-mini</code>, no funciona en <code>/v1/audio/speech</code>: hay que usar la Realtime API, revisar voz, formato de audio y retención de datos, y contar con que la voz generada puede no reproducir el texto palabra por palabra. Se cobra por tokens (20 USD por millón de tokens de audio de salida según la <a href="https://developers.openai.com/api/docs/pricing" style="color:inherit;text-decoration:underline;">página de precios</a>, 23/12/2026), así que no se compara directamente con las tarifas por carácter. ElevenLabs cobra $40/M caracteres (Flash/Turbo) y $80/M (Multilingual v2 y v3) según su página de precios de API (23/10/2026). Deepgram Aura-2 cuesta $30/M según su página de precios (23/12/2026).</li>
 <li><strong>ElevenLabs</strong> — calidad estado del arte, clonación vocal en segundos, latencia de streaming de orden de cientos de ms (cifra no verificada).</li>
 <li><strong>Kokoro-82M</strong> (2024, Apache 2.0 según su ficha de Hugging Face) — modelo TTS de pesos abiertos con 82 M parámetros, muy ligero; la ficha no da requisitos de CPU, mídelo en tu hardware.</li>
 </ul>
@@ -31,7 +31,7 @@
 <thead><tr><th scope="col">Requisito</th><th scope="col">Elección recomendada</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
 <tr><td>Máxima calidad, latencia no crítica</td><td>ElevenLabs API</td><td>Calidad de voz muy valorada y clonación vocal; compárala con tus propios textos</td></tr>
-<tr><td>Buena calidad y baja latencia (mídela con streaming)</td><td>OpenAI TTS tts-1-hd</td><td>Infraestructura fiable, streaming nativo</td></tr>
+<tr><td>Buena calidad y baja latencia (mídela con streaming)</td><td>OpenAI <code>gpt-realtime-2.1-mini</code> (Realtime API)</td><td>Pensado para voz en tiempo real; no lo elijas si necesitas que lea el texto exacto</td></tr>
 <tr><td>100% local, sin costes API</td><td>Kokoro-82M (o XTTS-v2 si su licencia CPML te lo permite)</td><td>Kokoro: Apache 2.0 y ligero; la licencia de XTTS-v2 es distinta y hay que revisarla</td></tr>
 <tr><td>Embedido en dispositivo (IoT, edge)</td><td>piper-tts</td><td>~50 MB, ejecuta en Raspberry Pi 4. Desde oct. 2025 el desarrollo sigue en OHF-Voice/piper1-gpl con licencia GPL-3.0; el repositorio MIT original (rhasspy/piper) está archivado</td></tr>
 </tbody>

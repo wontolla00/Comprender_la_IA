@@ -8,7 +8,7 @@ from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
 # 1. Configurar el LM
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
+lm = dspy.LM('openai/gpt-6-luna', max_tokens=300, reasoning_effort="none")  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # 2. Definir la firma: declara qué entra y qué sale
@@ -110,7 +110,7 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <tr><td>El LLM base no puede realizar la tarea (necesita fine-tuning)</td><td>❌ DSPy no lo solucionará</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85em;color:var(--muted);">Con modelos de razonamiento de OpenAI, <code>dspy.LM</code> lanza un error de configuración si se le pasa una <code>temperature</code> distinta de 1 o un <code>max_tokens</code> menor de 16.000 (como el 300 del ejemplo de arriba, si cambias a un modelo de razonamiento); sin pasar ninguno de los dos no se dispara. Fuente: código de <code>dspy.LM</code> (consultado el 17/12/2026), documentación de Azure OpenAI (15/12/2026) y guía de OpenAI para o1 (citada por VentureBeat, 12/09/2024).</p>
+<p style="font-size:.85em;color:var(--muted);">Con modelos de razonamiento de OpenAI, <code>dspy.LM</code> lanza un error de configuración si se le pasa una <code>temperature</code> distinta de 1 o un <code>max_tokens</code> menor de 16.000 (como el 300 del ejemplo de arriba, si cambias a un modelo de razonamiento); sin pasar ninguno de los dos no se dispara. Con DSPy 3.5.1 tampoco se dispara con <code>gpt-6-luna</code> (comprobado el 23/12/2026 contra un servidor simulado, sin llamar a OpenAI); <code>reasoning_effort="none"</code> evita que el razonamiento consuma el límite de tokens del ejemplo. Fuente: código de <code>dspy.LM</code> (consultado el 17/12/2026), documentación de Azure OpenAI (15/12/2026) y guía de OpenAI para o1 (citada por VentureBeat, 12/09/2024).</p>
 <h3>Otras arquitecturas de razonamiento automático</h3>
 <p><strong>Self-ask</strong> (Press et al., 2022, arXiv:2210.03350): el modelo se plantea y responde subpreguntas antes de contestar la pregunta inicial. Pensada para preguntas compuestas (multi-hop); la estructura permite conectar un buscador que responda las subpreguntas.</p>
 <p><strong>Reflexion</strong> (Shinn et al., 2023, arXiv:2303.11366): tras un intento, el agente convierte la señal de retroalimentación (numérica o en texto, externa o simulada) en una reflexión verbal y la guarda en memoria para el siguiente intento, sin actualizar los pesos del modelo.</p>

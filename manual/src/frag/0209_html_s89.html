@@ -3,7 +3,7 @@
 <div class="callout">
 <strong>📓 Ejercicios para un notebook propio</strong>
 <strong>Requisitos:</strong> <code>pip install dspy ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
-<strong>Coste:</strong> solo el ejercicio 1 llama a un modelo; en una medición del autor (18/12/2026, 20 ejemplos sintéticos de una frase, 14 llamadas) gastó unos 12.700 tokens, del orden de 0,002 USD a la tarifa de gpt-4o-mini de ese mes (0,15 y 0,60 USD por millón de tokens de entrada y salida). Con contextos RAG reales el coste será mayor: estímalo con tus propios tokens.
+<strong>Coste:</strong> solo el ejercicio 1 llama a un modelo; en una medición del autor (18/12/2026, 20 ejemplos sintéticos de una frase, 14 llamadas) gastó unos 12.700 tokens, del orden de 0,002 USD a la tarifa de gpt-4o-mini de ese mes (0,15 y 0,60 USD por millón de tokens de entrada y salida). Ese modelo se retira el 14/01/2027; el código usa ya <code>gpt-6-luna</code>, con el que no se ha medido. Con contextos RAG reales el coste será mayor: estímalo con tus propios tokens.
   </div>
 <pre># ── EJERCICIO 1: Optimización manual vs DSPy ──────────────────────
 # Dado un golden dataset de 20 preguntas sobre tu dominio,
@@ -14,7 +14,7 @@ import dspy, json
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
+lm = dspy.LM('openai/gpt-6-luna', max_tokens=200, reasoning_effort="none")  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # Carga tu golden dataset (mínimo 20 ejemplos)

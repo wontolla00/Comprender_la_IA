@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v255</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v256</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v255 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v256 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -8224,11 +8224,12 @@ Responde basándote exclusivamente en el contexto anterior."""
 
     # 3d. Generación
     respuesta = cliente_openai.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": prompt_sistema},
             {"role": "user", "content": prompt_usuario}
         ],
+        reasoning_effort="none",  # si razona, el modelo no admite temperature
         temperature=temperatura,
     )
 
@@ -8264,7 +8265,7 @@ def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
 
 detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
 </pre>
-<p style="font-size:.85em;color:var(--muted);">Probado por el autor el 08/12/2026 en Windows con Python 3.13 y un modelo local servido por Ollama: se cambió el cliente por <code>OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</code> y el nombre del modelo por el del modelo local, y las tres preguntas se respondieron correctamente a partir del contexto. Con la API de OpenAI (<code>gpt-4o-mini</code>) no se ha probado. Para ejecutarlo sin clave de API, usa esa misma sustitución.</p>
+<p style="font-size:.85em;color:var(--muted);">Probado por el autor el 08/12/2026 en Windows con Python 3.13 y un modelo local servido por Ollama: se cambió el cliente por <code>OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</code> y el nombre del modelo por el del modelo local, y las tres preguntas se respondieron correctamente a partir del contexto. Con la API de OpenAI no se ha probado, y el modelo del código (<code>gpt-6-luna</code>) es posterior a esa prueba. Para ejecutarlo sin clave de API, usa esa misma sustitución y quita la línea <code>reasoning_effort</code>, que no se ha probado con Ollama.</p>
 <div class="warning">
 <p><strong>⚠️ El umbral de distancia no se traslada de un caso a otro.</strong> En pruebas del autor (08/12/2026) con dos bancos sintéticos de preguntas (generados por dos LLM distintos; entre 200 y 290 preguntas con respuesta y unos 300 sin respuesta, en inglés, español y francés), las preguntas ajenas al tema del corpus (por ejemplo, «¿cuál es la capital de Australia?») quedaban claramente más lejos que las del corpus; pero las preguntas <em>cercanas al tema</em> que el corpus no responde no se separaban de forma fiable (AUC entre 0,60 y 0,79 en las medias por modelo y banco; cerca del azar, ≈ 0,5, con <code>all-MiniLM-L6-v2</code> al cruzar idiomas). Además, el valor óptimo cambiaba con el modelo y con el idioma. Con <code>all-MiniLM-L6-v2</code> y la distancia L2 de Chroma, el umbral 1,5 del ejemplo solo separa las preguntas ajenas en inglés: midiendo la distancia que devuelve Chroma al trozo más cercano (banco B, chromadb 1.5.9), el 90 % de las ajenas en inglés lo supera (media 1,69) y ninguna pregunta con respuesta; en español y en francés ninguna ajena lo supera (medias 1,06 y 1,13, frente a 0,74 y 0,79 de las preguntas con respuesta). Con el mismo corpus en los tres idiomas (los 23 documentos comunes) el resultado se mantiene: el 97 % de las ajenas en inglés supera 1,5 (media 1,74) y ninguna en español ni en francés; la diferencia entre idiomas no se debe al tamaño del corpus, pero no se ha explicado. Calibra el umbral con preguntas cubiertas y no cubiertas de tu propio corpus y no lo uses como única defensa contra las respuestas inventadas. Son datos sintéticos y un solo troceo: orientan, no demuestran.</p>
 </div>
@@ -18514,7 +18515,7 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
 </div>
 </div>
 <div style="padding:16px 20px;background:var(--teal-light);border:1px solid var(--teal);border-radius:10px;margin:20px 0;font-size:.85rem;">
-<strong>💡 Patrón de indexación asimétrica:</strong> Una estrategia avanzada es usar un <strong>modelo cloud (GPT-4o mini, Claude Haiku) solo para la fase de indexación</strong> de LightRAG — que ocurre una sola vez — y después usar un modelo local para todas las queries. El coste de indexación de un libro de 300 páginas con GPT-4o mini suele ser &lt;1$ (≈500 chunks × 400 tokens × $0.0006/1K tokens) <span class="norm-vigencia" title="Precio de lista a 2025–2026 — consulta la página de precios del proveedor antes de usar en estimaciones de producción">⚡ precio variable</span>. Esto elimina el cuello de botella de CPU sin comprometer la privacidad en producción (los datos ya están en el grafo local).
+<strong>💡 Patrón de indexación asimétrica:</strong> Una estrategia avanzada es usar un <strong>modelo cloud (GPT-6 Luna, Claude Haiku) solo para la fase de indexación</strong> de LightRAG — que ocurre una sola vez — y después usar un modelo local para todas las queries. El coste de indexación de un libro de 300 páginas con GPT-6 Luna suele ser &lt;1$ (≈500 chunks × 400 tokens de salida × 0,50 USD por millón ≈ 0,10 USD, más la entrada; cálculo sin medición) <span class="norm-vigencia" title="Precio de lista a 23/12/2026 — consulta la página de precios del proveedor antes de usar en estimaciones de producción">⚡ precio variable</span>. Esto elimina el cuello de botella de CPU sin comprometer la privacidad en producción (los datos ya están en el grafo local).
   </div>
 <h3 id="s610b">6.10b El resurgir deliberado de los embeddings estáticos</h3>
 <p>El Cap. 0 explica por qué los embeddings estáticos (word2vec, GloVe) se abandonaron: un vector fijo por palabra no distingue "voy al banco" de "me siento en el banco". Esa limitación no ha desaparecido. Lo que ha cambiado en 2026 es que, para un uso concreto, deja de ser descalificante: un embedding estático entrenado a gran escala específicamente para retrieval —no un word2vec genérico— puede servir de <strong>primera etapa barata</strong> dentro de un pipeline de dos fases, con un reranker o un encoder contextual resolviendo después la ambigüedad que la primera etapa no distingue.</p>
@@ -19999,7 +20000,7 @@ function memUpdate() {
 </table>
 <div class="callout">
 <strong>💡 El patrón de prefixing en práctica</strong>
-    La técnica de mayor impacto por coste es el prefixing con contexto sintético. El proceso: (1) indexar con modelo barato (GPT-4o-mini, Claude Haiku) para generar el prefijo de contexto; (2) almacenar el chunk como prefijo + contenido original; (3) el retriever busca sobre el texto enriquecido. Evidencia: el Contextual Retrieval de Anthropic (<a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">septiembre de 2024</a>) antepone a cada chunk un contexto de 50-100 tokens generado con Claude 3 Haiku. En su evaluación sobre el top-20 redujo los fallos de recuperación un 35 % con embeddings contextuales, un 49 % añadiendo BM25 contextual y un 67 % añadiendo además reranking (cifras de Anthropic sobre sus propios conjuntos de datos, sin reproducción independiente aquí; son reducciones relativas de la tasa de fallo, no puntos de recall — ver el matiz en §1.4). El coste de indexación depende del modelo, de la longitud de los documentos y de si se usa caché de prompt: calcúlalo con tus precios vigentes antes de lanzarlo sobre todo el corpus. <strong>Herramienta:</strong> es un paso propio del pipeline de indexación (un prompt por chunk, con el documento y el chunk); <code>ContextualCompressionRetriever</code> (LangChain) comprime resultados y <code>SemanticChunker</code> (LlamaIndex) decide los cortes: resuelven otros problemas.
+    La técnica de mayor impacto por coste es el prefixing con contexto sintético. El proceso: (1) indexar con modelo barato (GPT-6 Luna, Claude Haiku) para generar el prefijo de contexto; (2) almacenar el chunk como prefijo + contenido original; (3) el retriever busca sobre el texto enriquecido. Evidencia: el Contextual Retrieval de Anthropic (<a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">septiembre de 2024</a>) antepone a cada chunk un contexto de 50-100 tokens generado con Claude 3 Haiku. En su evaluación sobre el top-20 redujo los fallos de recuperación un 35 % con embeddings contextuales, un 49 % añadiendo BM25 contextual y un 67 % añadiendo además reranking (cifras de Anthropic sobre sus propios conjuntos de datos, sin reproducción independiente aquí; son reducciones relativas de la tasa de fallo, no puntos de recall — ver el matiz en §1.4). El coste de indexación depende del modelo, de la longitud de los documentos y de si se usa caché de prompt: calcúlalo con tus precios vigentes antes de lanzarlo sobre todo el corpus. <strong>Herramienta:</strong> es un paso propio del pipeline de indexación (un prompt por chunk, con el documento y el chunk); <code>ContextualCompressionRetriever</code> (LangChain) comprime resultados y <code>SemanticChunker</code> (LlamaIndex) decide los cortes: resuelven otros problemas.
   </div>
 <div class="warning">
 <strong>⚠️ Cuándo el chunking contextual no aporta</strong>
@@ -20920,7 +20921,7 @@ Análisis por condición:
 <p>Cuando necesitas que el output sea parseable por código, no confíes en que el modelo produzca JSON correctamente por instrucción. Usa el modo de salida estructurada de la API:</p>
 <pre>// OpenAI — Structured Outputs: la respuesta cumple el esquema que declaras
 const response = await openai.chat.completions.create({
-  model: "gpt-4o",  // ejemplo fechado: usa un modelo que admita Structured Outputs
+  model: "gpt-6-luna",  // ejemplo fechado: usa un modelo que admita Structured Outputs
   response_format: {
     type: "json_schema",
     json_schema: {
@@ -21079,7 +21080,7 @@ from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
 # 1. Configurar el LM
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=300)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
+lm = dspy.LM('openai/gpt-6-luna', max_tokens=300, reasoning_effort="none")  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # 2. Definir la firma: declara qué entra y qué sale
@@ -21181,7 +21182,7 @@ modelo_optimizado = optimizador.compile(RAGModule(), trainset=train_set)</pre>
 <tr><td>El LLM base no puede realizar la tarea (necesita fine-tuning)</td><td>❌ DSPy no lo solucionará</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85em;color:var(--muted);">Con modelos de razonamiento de OpenAI, <code>dspy.LM</code> lanza un error de configuración si se le pasa una <code>temperature</code> distinta de 1 o un <code>max_tokens</code> menor de 16.000 (como el 300 del ejemplo de arriba, si cambias a un modelo de razonamiento); sin pasar ninguno de los dos no se dispara. Fuente: código de <code>dspy.LM</code> (consultado el 17/12/2026), documentación de Azure OpenAI (15/12/2026) y guía de OpenAI para o1 (citada por VentureBeat, 12/09/2024).</p>
+<p style="font-size:.85em;color:var(--muted);">Con modelos de razonamiento de OpenAI, <code>dspy.LM</code> lanza un error de configuración si se le pasa una <code>temperature</code> distinta de 1 o un <code>max_tokens</code> menor de 16.000 (como el 300 del ejemplo de arriba, si cambias a un modelo de razonamiento); sin pasar ninguno de los dos no se dispara. Con DSPy 3.5.1 tampoco se dispara con <code>gpt-6-luna</code> (comprobado el 23/12/2026 contra un servidor simulado, sin llamar a OpenAI); <code>reasoning_effort="none"</code> evita que el razonamiento consuma el límite de tokens del ejemplo. Fuente: código de <code>dspy.LM</code> (consultado el 17/12/2026), documentación de Azure OpenAI (15/12/2026) y guía de OpenAI para o1 (citada por VentureBeat, 12/09/2024).</p>
 <h3>Otras arquitecturas de razonamiento automático</h3>
 <p><strong>Self-ask</strong> (Press et al., 2022, arXiv:2210.03350): el modelo se plantea y responde subpreguntas antes de contestar la pregunta inicial. Pensada para preguntas compuestas (multi-hop); la estructura permite conectar un buscador que responda las subpreguntas.</p>
 <p><strong>Reflexion</strong> (Shinn et al., 2023, arXiv:2303.11366): tras un intento, el agente convierte la señal de retroalimentación (numérica o en texto, externa o simulada) en una reflexión verbal y la guarda en memoria para el siguiente intento, sin actualizar los pesos del modelo.</p>
@@ -21210,7 +21211,7 @@ def main():
     parser.add_argument("--min-exactitud", type=float, default=0.85)  # orientativo; calíbralo con tu golden dataset
     args = parser.parse_args()
 
-    lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
+    lm = dspy.LM('openai/gpt-6-luna', max_tokens=200, reasoning_effort="none")  # ejemplo fechado (dic. 2026): usa el modelo que tengas
     dspy.configure(lm=lm)
 
     dataset = cargar_golden_dataset(args.golden_dataset)
@@ -21428,7 +21429,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <div class="callout">
 <strong>📓 Ejercicios para un notebook propio</strong>
 <strong>Requisitos:</strong> <code>pip install dspy ragas sentence-transformers datasets llmlingua</code> + API key de OpenAI o compatible.<br/>
-<strong>Coste:</strong> solo el ejercicio 1 llama a un modelo; en una medición del autor (18/12/2026, 20 ejemplos sintéticos de una frase, 14 llamadas) gastó unos 12.700 tokens, del orden de 0,002 USD a la tarifa de gpt-4o-mini de ese mes (0,15 y 0,60 USD por millón de tokens de entrada y salida). Con contextos RAG reales el coste será mayor: estímalo con tus propios tokens.
+<strong>Coste:</strong> solo el ejercicio 1 llama a un modelo; en una medición del autor (18/12/2026, 20 ejemplos sintéticos de una frase, 14 llamadas) gastó unos 12.700 tokens, del orden de 0,002 USD a la tarifa de gpt-4o-mini de ese mes (0,15 y 0,60 USD por millón de tokens de entrada y salida). Ese modelo se retira el 14/01/2027; el código usa ya <code>gpt-6-luna</code>, con el que no se ha medido. Con contextos RAG reales el coste será mayor: estímalo con tus propios tokens.
   </div>
 <pre># ── EJERCICIO 1: Optimización manual vs DSPy ──────────────────────
 # Dado un golden dataset de 20 preguntas sobre tu dominio,
@@ -21439,7 +21440,7 @@ import dspy, json
 from dspy.teleprompt import BootstrapFewShot
 from dspy.evaluate import Evaluate
 
-lm = dspy.LM('openai/gpt-4o-mini', max_tokens=200)  # ejemplo fechado (dic. 2026): usa el modelo que tengas
+lm = dspy.LM('openai/gpt-6-luna', max_tokens=200, reasoning_effort="none")  # ejemplo fechado (dic. 2026): usa el modelo que tengas
 dspy.configure(lm=lm)
 
 # Carga tu golden dataset (mínimo 20 ejemplos)
@@ -22340,7 +22341,7 @@ evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <div class="callout concept">
 <h4>📐 El coste cuasi-cuadrático de los agentes: por qué diez pasos no cuestan diez veces más</h4>
 <p>El mecanismo autoregresivo explicado en el Cap. 0 tiene una consecuencia de coste que se vuelve crítica en arquitecturas agenticas y que conviene formalizar antes de diseñar presupuestos.</p>
-<p>En una llamada única al LLM, el coste tiene dos componentes: tokens de entrada (procesados en paralelo, relativamente baratos) y tokens de salida (generados uno a uno, sin posibilidad de paralelización, típicamente varias veces más caros por token que los de entrada: la relación depende del proveedor y del modelo; p. ej. 4× en gpt-4o-mini, 0,15 y 0,60 USD por millón de tokens, tarifas de diciembre de 2026). En un workflow de N pasos fijos, el coste escala linealmente: puedes estimar el total antes de ejecutar porque conoces el número de pasos y el contexto aproximado de cada uno.</p>
+<p>En una llamada única al LLM, el coste tiene dos componentes: tokens de entrada (procesados en paralelo, relativamente baratos) y tokens de salida (generados uno a uno, sin posibilidad de paralelización, típicamente varias veces más caros por token que los de entrada: la relación depende del proveedor y del modelo; p. ej. 5× en gpt-6-luna, 0,10 y 0,50 USD por millón de tokens, tarifas de diciembre de 2026). En un workflow de N pasos fijos, el coste escala linealmente: puedes estimar el total antes de ejecutar porque conoces el número de pasos y el contexto aproximado de cada uno.</p>
 <p>En un agente, el escalado es diferente. En cada iteración, el agente reenvía todo su historial acumulado como contexto de entrada. El paso 1 envía solo el prompt inicial. El paso 2 envía el prompt + el resultado del paso 1. El paso 3 envía todo lo anterior + el resultado del paso 2. El último paso de una cadena de N iteraciones envía la suma de todos los contextos anteriores. El coste de tokens de entrada en el paso N es proporcional a N × longitud_media_de_paso. Multiplicado por el coste de tokens de salida en cada paso, el gasto total crece aproximadamente como N², no como N. El prompt caching (<a href="#s88">§8.8</a>) reduce mucho este término en la práctica, porque el historial repetido se cobra a una fracción del precio de entrada, pero no lo elimina: la regla de presupuesto sigue valiendo.</p>
 <p>En la práctica: diez pasos de un agente no cuestan diez veces más que un paso — cuestan sustancialmente más, porque el último paso reenvía el historial acumulado de los nueve anteriores. Este crecimiento no es lineal sino cuasi-cuadrático, y es la razón técnica por la que los agentes requieren siempre un <code>max_iterations</code> explícito como control de presupuesto, no solo como control de calidad.</p>
 <p><strong>Regla de presupuesto:</strong> antes de desplegar un agente en producción, estima el coste no del caso medio sino del caso con el número máximo de iteraciones permitidas. Si ese número es tolerable, el agente es viable. Si no, reduce el límite de iteraciones o descompón el problema en un workflow con pasos fijos.</p>
@@ -34570,7 +34571,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <ul>
 <li><strong>VITS / VITS2</strong> — modelos end-to-end de texto a audio de baja latencia. Open source, muy eficientes.</li>
 <li><strong>YourTTS / Coqui TTS</strong> — clonación de voz con pocos segundos de muestra. Ojo con la licencia: la ficha de XTTS-v2 indica la «Coqui Public Model License», que no es una licencia de software libre estándar; revisa su texto antes de un uso comercial.</li>
-<li><strong>OpenAI TTS API</strong> — 2 modelos (tts-1/tts-1-hd): $15/M caracteres (tts-1) y $30/M (tts-1-hd) según las páginas de modelo de OpenAI (23/10/2026). ElevenLabs cobra $40/M caracteres (Flash/Turbo) y $80/M (Multilingual v2 y v3) según su página de precios de API (23/10/2026). Deepgram Aura-2 cuesta $30/M según su página de precios (23/12/2026). OpenAI ofrece además gpt-4o-mini-tts facturado por tokens.</li>
+<li><strong>OpenAI TTS API</strong> — <code>tts-1</code>, <code>tts-1-hd</code> y <code>gpt-4o-mini-tts</code> se apagan el 6 de enero de 2027 (<a href="https://developers.openai.com/api/docs/deprecations" style="color:inherit;text-decoration:underline;">retiradas de OpenAI</a>, consultada el 23/12/2026). El sustituto que indica OpenAI, <code>gpt-realtime-2.1-mini</code>, no funciona en <code>/v1/audio/speech</code>: hay que usar la Realtime API, revisar voz, formato de audio y retención de datos, y contar con que la voz generada puede no reproducir el texto palabra por palabra. Se cobra por tokens (20 USD por millón de tokens de audio de salida según la <a href="https://developers.openai.com/api/docs/pricing" style="color:inherit;text-decoration:underline;">página de precios</a>, 23/12/2026), así que no se compara directamente con las tarifas por carácter. ElevenLabs cobra $40/M caracteres (Flash/Turbo) y $80/M (Multilingual v2 y v3) según su página de precios de API (23/10/2026). Deepgram Aura-2 cuesta $30/M según su página de precios (23/12/2026).</li>
 <li><strong>ElevenLabs</strong> — calidad estado del arte, clonación vocal en segundos, latencia de streaming de orden de cientos de ms (cifra no verificada).</li>
 <li><strong>Kokoro-82M</strong> (2024, Apache 2.0 según su ficha de Hugging Face) — modelo TTS de pesos abiertos con 82 M parámetros, muy ligero; la ficha no da requisitos de CPU, mídelo en tu hardware.</li>
 </ul>
@@ -34578,7 +34579,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <thead><tr><th scope="col">Requisito</th><th scope="col">Elección recomendada</th><th scope="col">Por qué</th></tr></thead>
 <tbody>
 <tr><td>Máxima calidad, latencia no crítica</td><td>ElevenLabs API</td><td>Calidad de voz muy valorada y clonación vocal; compárala con tus propios textos</td></tr>
-<tr><td>Buena calidad y baja latencia (mídela con streaming)</td><td>OpenAI TTS tts-1-hd</td><td>Infraestructura fiable, streaming nativo</td></tr>
+<tr><td>Buena calidad y baja latencia (mídela con streaming)</td><td>OpenAI <code>gpt-realtime-2.1-mini</code> (Realtime API)</td><td>Pensado para voz en tiempo real; no lo elijas si necesitas que lea el texto exacto</td></tr>
 <tr><td>100% local, sin costes API</td><td>Kokoro-82M (o XTTS-v2 si su licencia CPML te lo permite)</td><td>Kokoro: Apache 2.0 y ligero; la licencia de XTTS-v2 es distinta y hay que revisarla</td></tr>
 <tr><td>Embedido en dispositivo (IoT, edge)</td><td>piper-tts</td><td>~50 MB, ejecuta en Raspberry Pi 4. Desde oct. 2025 el desarrollo sigue en OHF-Voice/piper1-gpl con licencia GPL-3.0; el repositorio MIT original (rhasspy/piper) está archivado</td></tr>
 </tbody>
@@ -34684,8 +34685,8 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <h4>Coste visible</h4>
 <ul>
 <li>Tokens de imagen (GPT-4o: 85 en low; 765–1105 en high, según tamaño)</li>
-<li>Llamadas a API TTS por caracter</li>
-<li>Minutos de transcripción (según la página de precios de OpenAI, 23/10/2026: gpt-4o-transcribe $0.006/min, gpt-transcribe $0.0045/min, gpt-4o-mini-transcribe $0.003/min; whisper-1 ya no figura en esa página)</li>
+<li>Llamadas a API de voz (por carácter o por token de audio, según el proveedor)</li>
+<li>Minutos de transcripción (según la página de precios de OpenAI, 23/10/2026: gpt-transcribe $0.0045/min; según las <a href="https://developers.openai.com/api/docs/deprecations" style="color:inherit;text-decoration:underline;">retiradas de OpenAI</a>, consultadas el 23/12/2026, gpt-4o-transcribe, gpt-4o-mini-transcribe y whisper-1 se apagan el 26/02/2027)</li>
 <li>Tiempo de GPU para generación de imagen local</li>
 </ul>
 </div>
@@ -34743,7 +34744,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 
 2. Procesamiento por tipo de página
    ├── Página de texto → extracción directa + chunking semántico
-   ├── Página con imagen embebida → LLaVA/GPT-4o-mini describe la imagen
+   ├── Página con imagen embebida → LLaVA/GPT-6 Luna describe la imagen
    ├── Tabla escaneada → GPT-4o con prompt "extrae la tabla en Markdown"
    └── Diagrama / esquema → descripción VLM + metadatos estructurados
 

@@ -66,11 +66,12 @@ Responde basándote exclusivamente en el contexto anterior."""
 
     # 3d. Generación
     respuesta = cliente_openai.chat.completions.create(
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": prompt_sistema},
             {"role": "user", "content": prompt_usuario}
         ],
+        reasoning_effort="none",  # si razona, el modelo no admite temperature
         temperature=temperatura,
     )
 
@@ -106,7 +107,7 @@ def detectar_fuera_de_cobertura(pregunta, umbral_distancia=1.5):
 
 detectar_fuera_de_cobertura("¿Cuál es el salario mínimo interprofesional?")
 </pre>
-<p style="font-size:.85em;color:var(--muted);">Probado por el autor el 08/12/2026 en Windows con Python 3.13 y un modelo local servido por Ollama: se cambió el cliente por <code>OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</code> y el nombre del modelo por el del modelo local, y las tres preguntas se respondieron correctamente a partir del contexto. Con la API de OpenAI (<code>gpt-4o-mini</code>) no se ha probado. Para ejecutarlo sin clave de API, usa esa misma sustitución.</p>
+<p style="font-size:.85em;color:var(--muted);">Probado por el autor el 08/12/2026 en Windows con Python 3.13 y un modelo local servido por Ollama: se cambió el cliente por <code>OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")</code> y el nombre del modelo por el del modelo local, y las tres preguntas se respondieron correctamente a partir del contexto. Con la API de OpenAI no se ha probado, y el modelo del código (<code>gpt-6-luna</code>) es posterior a esa prueba. Para ejecutarlo sin clave de API, usa esa misma sustitución y quita la línea <code>reasoning_effort</code>, que no se ha probado con Ollama.</p>
 <div class="warning">
 <p><strong>⚠️ El umbral de distancia no se traslada de un caso a otro.</strong> En pruebas del autor (08/12/2026) con dos bancos sintéticos de preguntas (generados por dos LLM distintos; entre 200 y 290 preguntas con respuesta y unos 300 sin respuesta, en inglés, español y francés), las preguntas ajenas al tema del corpus (por ejemplo, «¿cuál es la capital de Australia?») quedaban claramente más lejos que las del corpus; pero las preguntas <em>cercanas al tema</em> que el corpus no responde no se separaban de forma fiable (AUC entre 0,60 y 0,79 en las medias por modelo y banco; cerca del azar, ≈ 0,5, con <code>all-MiniLM-L6-v2</code> al cruzar idiomas). Además, el valor óptimo cambiaba con el modelo y con el idioma. Con <code>all-MiniLM-L6-v2</code> y la distancia L2 de Chroma, el umbral 1,5 del ejemplo solo separa las preguntas ajenas en inglés: midiendo la distancia que devuelve Chroma al trozo más cercano (banco B, chromadb 1.5.9), el 90 % de las ajenas en inglés lo supera (media 1,69) y ninguna pregunta con respuesta; en español y en francés ninguna ajena lo supera (medias 1,06 y 1,13, frente a 0,74 y 0,79 de las preguntas con respuesta). Con el mismo corpus en los tres idiomas (los 23 documentos comunes) el resultado se mantiene: el 97 % de las ajenas en inglés supera 1,5 (media 1,74) y ninguna en español ni en francés; la diferencia entre idiomas no se debe al tamaño del corpus, pero no se ha explicado. Calibra el umbral con preguntas cubiertas y no cubiertas de tu propio corpus y no lo uses como única defensa contra las respuestas inventadas. Son datos sintéticos y un solo troceo: orientan, no demuestran.</p>
 </div>

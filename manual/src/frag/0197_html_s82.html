@@ -37,7 +37,7 @@ Análisis por condición:
 <p>Cuando necesitas que el output sea parseable por código, no confíes en que el modelo produzca JSON correctamente por instrucción. Usa el modo de salida estructurada de la API:</p>
 <pre>// OpenAI — Structured Outputs: la respuesta cumple el esquema que declaras
 const response = await openai.chat.completions.create({
-  model: "gpt-4o",  // ejemplo fechado: usa un modelo que admita Structured Outputs
+  model: "gpt-6-luna",  // ejemplo fechado: usa un modelo que admita Structured Outputs
   response_format: {
     type: "json_schema",
     json_schema: {

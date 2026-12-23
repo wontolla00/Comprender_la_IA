@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v256 (23/12/2026) — Retiradas de modelos de OpenAI de enero y febrero de 2027
+
+**Voz (§22.3).** `tts-1`, `tts-1-hd` y `gpt-4o-mini-tts` se apagan el 6/01/2027; se recomienda `gpt-realtime-2.1-mini` (Realtime API) con sus límites. **Transcripción (§22.5).** Se quitan los precios de `gpt-4o-transcribe` y `gpt-4o-mini-transcribe` (retirada el 26/02/2027). **Código y texto (§6.10, §7.2, §8.2, §8.5, §8.6, §8.9, §9.7, §22 y ejercicio 15).** `gpt-4o` y `gpt-4o-mini` (retirada el 14/01/2027) pasan a `gpt-6-luna`, con `reasoning_effort="none"` en los ejemplos con límite de tokens o temperatura. Fuentes: página de retiradas y de precios de OpenAI, consultadas el 23/12/2026. Detalle y lo no verificado en `taller/Registro_manual_v255_a_v256.md`.
+
 ## v255 (22–23/12/2026) — El Cap. 5 se divide en 5A y 5B, y el Cap. 6 en 6A, 6B y 6C
 
 El Cap. 5 (unas 21.000 palabras) se parte en **5A, cómo funciona un LLM por dentro** (§5.0–5.6) y **5B, entrenar, comprimir y servir un modelo** (§5.7–5.7g). Las secciones conservan su número, así que las remisiones siguen valiendo. El 5A cierra con su propio «Resultado de este capítulo» (primera parte del anterior); el 5B abre con cabecera, objetivos y mapa (objetivos y filas movidos desde el mapa del 5). Actualizados índice, rutas de lectura, navegación y tiempos (≈ 1 h 30 min y ≈ 2 h). Ancla nueva `#cap5b`. El 5B tiene su propio checkpoint de tres preguntas (§5.7.5, §5.7b, §5.7c). El recuadro «qué cubre» del 5A sale de la cabecera azul, donde no se leía. En modo Núcleo, los checkpoints ya no quedan ocultos dentro de una sección de profundización (le pasaba al de 5A). Detalle en `taller/Registro_manual_v254_a_v255.md`.
