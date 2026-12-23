@@ -43,7 +43,9 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 
 **Módulo 2 — Arquitectura técnica en profundidad**
 - Cap. 5 · Cómo funciona un LLM por dentro (fine-tuning, MoE, GQA, RoPE/YaRN, cuantización, erosión de contexto ★)
-- Cap. 6 · Búsqueda vectorial avanzada (GraphRAG, LightRAG, PageIndex, memoria compilada ★, DocLang ★)
+- Cap. 6A · Búsqueda vectorial avanzada
+- Cap. 6B · Grafos e indexación estructural (GraphRAG, LightRAG, PageIndex)
+- Cap. 6C · Memoria y documentos (memoria compilada ★, DocLang ★)
 - Cap. 7 · Diagnóstico y optimización RAG
 - Cap. 8 · Prompt engineering (DSPy, evaluación, CI/CD, orquestación en grafo)
 - Cap. 9 · Modelos de razonamiento nativo (incl. IA neurosimbólica ★)
@@ -141,7 +143,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
-| **v255** | El Cap. 5 se divide en 5A (cómo funciona el modelo, §5.0–5.6) y 5B (entrenar, comprimir y servir, §5.7–5.7g) sin renumerar secciones. |
+| **v255** | El Cap. 5 se divide en 5A (cómo funciona el modelo, §5.0–5.6) y 5B (entrenar, comprimir y servir, §5.7–5.7g) sin renumerar secciones. El Cap. 6 se divide en 6A (recuperación), 6B (grafos e indexación) y 6C (memoria y documentos). |
 | **v254** | Rutas de lectura del Módulo 0: el Cap. 21 se añade como complemento condicional a las rutas Ingeniero, Arquitecto y Gobernanza; cifras de lectura medidas (Módulo 1 ≈ 6 h; 38 secciones plegadas ≈ 40.000 palabras). |
 | **v253** | Revisión del material preliminar y de los Caps. 0–1: LoRA (cifras y memoria de GPU), late chunking (embedders válidos), atribución y proporción 80/20 de RAFT, umbrales de temperatura, casos ilustrativos rotulados y erratas. |
 | **v252** | Verificación de fuentes y cifras fechadas: precios y modelos de los apéndices (GPT-6.3 Astra, Hugging Face sin créditos gratuitos), Shen y Tamkin con las cifras de la v3, tabla ARC-AGI-3 con la clasificación actual, role confusion y Adversa AI en el Cap. 13, ganchos con versiones mínimas y NumLeak en §13.2b. |

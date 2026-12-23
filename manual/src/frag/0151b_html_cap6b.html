@@ -1,0 +1,65 @@
+<div class="quiz-cp" id="quiz-cap6">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu buscador semántico responde bien a preguntas conceptuales, pero falla cuando la consulta pide «art. 47.3 del RD 902/2020». ¿Qué cambias primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',0,this,false,'Incorrecto. El fallo está en la recuperación de un término exacto, y se corrige combinando búsqueda léxica y semántica (§6.2).')">Cambiar el LLM por uno con mayor ventana de contexto</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',0,this,true,'Correcto. Los términos exactos son el punto ciego de la búsqueda densa; la búsqueda híbrida los cubre (§6.1 y §6.2).')">Añadir BM25 y fusionar su ranking con el vectorial</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',0,this,false,'Incorrecto. El fallo está en la recuperación de un término exacto, y se corrige combinando búsqueda léxica y semántica (§6.2).')">Subir la temperatura para que explore otras respuestas</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>El fragmento correcto no está entre los 20 candidatos que devuelve la primera búsqueda. ¿Qué puede hacer el re-ranker?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',1,this,false,'Incorrecto. El re-ranking es una segunda etapa sobre los candidatos de la primera: no busca en el índice (§6.3).')">Recuperarlo del índice al puntuar con más profundidad</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',1,this,false,'Incorrecto. El re-ranking es una segunda etapa sobre los candidatos de la primera: no busca en el índice (§6.3).')">Reconstruirlo a partir de los candidatos más cercanos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',1,this,true,'Correcto. El re-ranker evalúa los candidatos ya recuperados; si falta el bueno, hay que mejorar la primera etapa (§6.3).')">Nada: solo reordena los candidatos que recibe</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Las respuestas del sistema RAG son malas y el Hit Rate@5 es 0,62. ¿Por dónde empiezas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',2,this,true,'Correcto. Por debajo de 0,80 (umbral orientativo) el LLM está respondiendo sobre documentos que no son los correctos (§6.5).')">Por el retrieval: el documento correcto no está llegando</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',2,this,false,'Incorrecto. Si el retrieval falla, el LLM no puede compensarlo: mide y corrige primero la recuperación (§6.5).')">Por el prompt: hay que pedir respuestas más cuidadosas</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',2,this,false,'Incorrecto. Si el retrieval falla, el LLM no puede compensarlo: mide y corrige primero la recuperación (§6.5).')">Por el modelo: uno más capaz compensará lo que falta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Puedes diseñar la estrategia de recuperación adecuada para cada tipo de consulta. Sabes cuándo usar búsqueda vectorial sola, cuándo añadir BM25 y cuándo incorporar re-ranking (y con qué herramienta según el presupuesto: Cohere, BGE, Jina). Y tienes las métricas concretas para saber si tu retrieval está funcionando antes de culpar al LLM.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap5b"><div class="nav-dir">← Anterior</div>
+<div class="nav-title">Cap. 5B · Entrenar, comprimir y servir</div></a>
+<a class="nav-cap" href="#cap6b"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 6B · Grafos e indexación estructural</div></a>
+</div>
+<!-- ═══ CAP 6B ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Ya sabes recuperar fragmentos y medir si son los correctos. El Cap. 6B trata lo que un fragmento suelto no conserva: las relaciones y la estructura del documento.</span></div>
+<div class="chapter-header c6" id="cap6b">
+<div class="chapter-tag">Capítulo 6B · Módulo 2</div>
+<h2 class="h1">Grafos e indexación estructural</h2>
+<p class="chapter-subtitle">De la resolución de entidades a GraphRAG, la indexación jerárquica y su viabilidad en local.</p>
+<div class="chapter-meta"><span>⏱ ≈ {{T_CAP6B}} de lectura</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 6A</span></div>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Decidir</strong> — Decidirás si un problema necesita grafo, índice jerárquico o basta con la recuperación del Cap. 6A, contando el coste de indexación.</p>
+</div>
+<div class="callout" id="mapa-cap6b" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>El punto de partida es 6.6; el resto depende de tu documento y de tu infraestructura.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">GraphRAG</td><td style="padding:8px 12px;"><a href="#s65b">6.5b Entidades/ontología/grafo</a> · <a href="#s66">6.6 GraphRAG</a> · <a href="#s66b">6.6b Límites del grafo plano</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Indexación y despliegue</td><td style="padding:8px 12px;"><a href="#s67">6.7 Indexación jerárquica</a> · <a href="#s68">6.8 LightRAG</a> · <a href="#s69">6.9 Arquitectura híbrida</a> · <a href="#s610">6.10 Viabilidad con modelos locales</a></td></tr>
+</tbody>
+</table>
+</div>

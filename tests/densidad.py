@@ -5,7 +5,7 @@ raiz = pathlib.Path(__file__).resolve().parents[1]
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 f = pathlib.Path(args[0]) if args else raiz / "index.html"
 t = f.read_text("utf-8"); t = re.sub(r"<(script|style)\b.*?</\1>", " ", t, flags=re.S)
-hs = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="chapter-header[^>]*id="(cap\d+b?)"', t)]
+hs = [(m.start(), m.group(1)) for m in re.finditer(r'<div class="chapter-header[^>]*id="(cap\d+[bc]?)"', t)]
 fin = re.search(r'<div class="chapter-header[^>]*id="apendice-', t); fin = fin.start() if fin else len(t)
 def silabas(w):   # aproximación para español: grupos vocálicos (diptongos cuentan 1)
     return max(1, len(re.findall(r"[aeiouáéíóúü]+", w.lower())))

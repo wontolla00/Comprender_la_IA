@@ -1,0 +1,62 @@
+<div class="quiz-cp" id="quiz-cap6b">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Cuál de estas consultas justifica mejor un GraphRAG?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',0,this,false,'Incorrecto. Es una recuperación directa: GraphRAG no compensa su coste de indexación en ese caso (§6.6).')">Cuál es el plazo de garantía que figura en el contrato marco</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',0,this,false,'Incorrecto. Es una recuperación directa: GraphRAG no compensa su coste de indexación en ese caso (§6.6).')">En qué página del manual aparece el código de error E-4012</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',0,this,true,'Correcto. Es una pregunta multi-hop: hay que encadenar relaciones entre entidades que los fragmentos sueltos no conservan (§6.6).')">Qué empresas financian a investigadores que trabajan en alineamiento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Trabajas con un reglamento largo y bien estructurado, y al trocearlo los fragmentos pierden a qué sección pertenecen. ¿Qué alternativa plantea el capítulo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',1,this,true,'Correcto. La indexación jerárquica aprovecha el índice de capítulos y secciones en lugar de crear fragmentos artificiales (§6.7).')">Usar la jerarquía del propio documento como índice</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',1,this,false,'Incorrecto. Eso agrava la pérdida de contexto; el capítulo propone indexar por la estructura del documento (§6.7).')">Reducir los fragmentos para que cada uno sea más preciso</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',1,this,false,'Incorrecto. Eso agrava la pérdida de contexto; el capítulo propone indexar por la estructura del documento (§6.7).')">Aumentar el top-K hasta incluir casi todo el reglamento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿Por qué LightRAG necesita muchas menos llamadas al LLM que GraphRAG al indexar?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',2,this,false,'Incorrecto. LightRAG mantiene la extracción y el grafo; lo que elimina es el resumen de comunidades (§6.8).')">Porque no extrae entidades de los fragmentos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',2,this,true,'Correcto. Sigue extrayendo entidades en cada fragmento, pero no genera los resúmenes de comunidades (§6.8).')">Porque prescinde del resumen de comunidades</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',2,this,false,'Incorrecto. LightRAG mantiene la extracción y el grafo; lo que elimina es el resumen de comunidades (§6.8).')">Porque sustituye el grafo por un índice léxico</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Sabes cuándo un problema requiere GraphRAG. Conoces el pipeline operativo — extracción, grafo, community detection, query híbrida — y los costes de cada paso para decidir antes de comprometer la arquitectura. Y sabes cuándo la estructura del documento puede servir de índice.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap6c"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 6C · Memoria y documentos</div></a>
+</div>
+<!-- ═══ CAP 6C ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Hasta aquí, el sistema busca en cada consulta. El Cap. 6C pregunta qué cambia cuando además tiene que conservar lo aprendido.</span></div>
+<div class="chapter-header c6" id="cap6c">
+<div class="chapter-tag">Capítulo 6C · Módulo 2</div>
+<h2 class="h1">Memoria y documentos</h2>
+<p class="chapter-subtitle">Memoria compilada, documentos escritos para máquina y sistemas de memoria.</p>
+<div class="chapter-meta"><span>⏱ ≈ {{T_CAP6C}} de lectura</span><span>🎯 Arquitectos, ingenieros</span><span>📋 Prerrequisito: Cap. 6A</span></div>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Distinguir</strong> — Distinguirás cuándo basta con recuperar y cuándo hace falta un sistema de memoria, y qué trazabilidad cedes en cada opción.</p>
+</div>
+<div class="callout" id="mapa-cap6c" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Las tres secciones pueden leerse por separado.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Memoria y estándares emergentes ★</td><td style="padding:8px 12px;"><a href="#s611">6.11 Memoria compilada</a> · <a href="#s612">6.12 DocLang</a> · <a href="#s613">6.13 Sistemas de memoria</a></td></tr>
+</tbody>
+</table>
+</div>

@@ -1,7 +1,7 @@
 <span id="s88b"></span><h2 id="s104d" data-nivel="profundidad">10.4d Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</h2>
 <div class="callout">
 <strong>🧵 Por qué esto no es GraphRAG</strong>
-    El Cap. 6 (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
+    El Cap. 6B (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
   </div>
 <p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que la fiabilidad se multiplica a lo largo de una cadena de agentes, y que cada nodo añade además su propia latencia. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
 <h3>1 · Ver el grafo que ya tienes</h3>

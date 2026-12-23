@@ -44,7 +44,7 @@
 <span class="gterm-en">Búsqueda aproximada de vecinos más próximos</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo que encuentra los vectores más similares a una query en un índice vectorial, sacrificando una pequeña cantidad de precisión a cambio de una velocidad significativamente mayor que la búsqueda exacta. Los algoritmos más usados en producción son HNSW (Hierarchical Navigable Small World) e IVF+PQ (Inverted File Index + Product Quantization). → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo que encuentra los vectores más similares a una query en un índice vectorial, sacrificando una pequeña cantidad de precisión a cambio de una velocidad significativamente mayor que la búsqueda exacta. Los algoritmos más usados en producción son HNSW (Hierarchical Navigable Small World) e IVF+PQ (Inverted File Index + Product Quantization). → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -82,7 +82,7 @@
 <span class="gterm-nombre">BM25</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de recuperación de información léxica basado en frecuencia de términos y longitud del documento. Funciona especialmente bien para términos exactos, nombres propios, códigos e IDs. En sistemas RAG de producción se combina con búsqueda semántica (búsqueda híbrida) para cubrir los puntos ciegos de cada enfoque. → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de recuperación de información léxica basado en frecuencia de términos y longitud del documento. Funciona especialmente bien para términos exactos, nombres propios, códigos e IDs. En sistemas RAG de producción se combina con búsqueda semántica (búsqueda híbrida) para cubrir los puntos ciegos de cada enfoque. → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -213,7 +213,7 @@
 <span class="gterm-nombre">Embedding</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Representación numérica de un texto (o imagen, código, etc.) como un vector en un espacio de alta dimensión (típicamente 768–3072 dimensiones). Textos semánticamente similares tienen embeddings cercanos en ese espacio. La calidad del modelo de embedding es el factor con mayor impacto en la calidad del retrieval en sistemas RAG. → Ver Cap. 2 (Módulo 1) y Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Representación numérica de un texto (o imagen, código, etc.) como un vector en un espacio de alta dimensión (típicamente 768–3072 dimensiones). Textos semánticamente similares tienen embeddings cercanos en ese espacio. La calidad del modelo de embedding es el factor con mayor impacto en la calidad del retrieval en sistemas RAG. → Ver Cap. 2 (Módulo 1) y Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -298,7 +298,7 @@
 <span class="gterm-nombre">GraphRAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura que combina búsqueda vectorial con un grafo de conocimiento para recuperar información preservando relaciones, jerarquías y causalidades que la búsqueda vectorial estándar no puede capturar. Útil cuando las preguntas requieren navegar relaciones (dependencias, pertenencia, secuencia) más que encontrar fragmentos similares. → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Arquitectura que combina búsqueda vectorial con un grafo de conocimiento para recuperar información preservando relaciones, jerarquías y causalidades que la búsqueda vectorial estándar no puede capturar. Útil cuando las preguntas requieren navegar relaciones (dependencias, pertenencia, secuencia) más que encontrar fragmentos similares. → Ver Cap. 6B (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -323,7 +323,7 @@
 <span class="gterm-nombre">Hit Rate@K</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica de evaluación del retrieval: proporción de preguntas del golden dataset para las que el fragmento correcto aparece entre los K primeros resultados recuperados. Umbral recomendado para producción: Hit Rate@5 &gt; 0.85. Si está por debajo, el problema está en el retrieval (embedding o chunking), no en el LLM. → Ver Cap. 6 (Módulo 2) y Cap. 13 (Módulo 3).</div>
+<div class="gterm-def">Métrica de evaluación del retrieval: proporción de preguntas del golden dataset para las que el fragmento correcto aparece entre los K primeros resultados recuperados. Umbral recomendado para producción: Hit Rate@5 &gt; 0.85. Si está por debajo, el problema está en el retrieval (embedding o chunking), no en el LLM. → Ver Cap. 6A (Módulo 2) y Cap. 13 (Módulo 3).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -338,7 +338,7 @@
 <span class="gterm-nombre">HNSW (Hierarchical Navigable Small World)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de indexación vectorial ANN que construye un grafo jerárquico de vecinos. Es el estándar de facto en producción para búsqueda vectorial por su combinación de alta velocidad y alta precisión. Implementado en todas las principales bases de datos vectoriales (Weaviate, Qdrant, pgvector). → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de indexación vectorial ANN que construye un grafo jerárquico de vecinos. Es el estándar de facto en producción para búsqueda vectorial por su combinación de alta velocidad y alta precisión. Implementado en todas las principales bases de datos vectoriales (Weaviate, Qdrant, pgvector). → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -362,7 +362,7 @@
 <span class="gterm-nombre">Indexación jerárquica</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Paradigma de indexación RAG en el que el índice de recuperación se construye a partir de la estructura jerárquica del propio documento (tabla de contenidos, capítulos, secciones, subsecciones), sin fragmentar el texto en chunks artificiales de tamaño fijo. Cada nodo del índice corresponde a una unidad semántica real definida por el autor del documento, con sus páginas delimitadas por el TOC original. El texto de cada página se cachea en disco asociado a su nodo. El retrieval combina scoring por títulos de sección y overlap de keywords con el texto de páginas, sin necesidad de modelo de embeddings. Ventaja principal frente al RAG vectorial: preserva el contexto jerárquico y permite recuperar unidades completas de sentido. Límite principal: sin similitud semántica. → Ver Cap. 6, sección 6.7.</div>
+<div class="gterm-def">Paradigma de indexación RAG en el que el índice de recuperación se construye a partir de la estructura jerárquica del propio documento (tabla de contenidos, capítulos, secciones, subsecciones), sin fragmentar el texto en chunks artificiales de tamaño fijo. Cada nodo del índice corresponde a una unidad semántica real definida por el autor del documento, con sus páginas delimitadas por el TOC original. El texto de cada página se cachea en disco asociado a su nodo. El retrieval combina scoring por títulos de sección y overlap de keywords con el texto de páginas, sin necesidad de modelo de embeddings. Ventaja principal frente al RAG vectorial: preserva el contexto jerárquico y permite recuperar unidades completas de sentido. Límite principal: sin similitud semántica. → Ver Cap. 6B, sección 6.7.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -398,7 +398,7 @@
 <span class="gterm-nombre">LightRAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (palabras clave de alto nivel sobre relaciones), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). En el paper gana entre el 61 y el 84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple y queda cerca del empate con GraphRAG (≈50–54 %). Para extracción de calidad conviene ≥32B parámetros (orientativo); con 14B el resultado es aceptable. → Ver Cap. 6, sección 6.8.</div>
+<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (palabras clave de alto nivel sobre relaciones), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). En el paper gana entre el 61 y el 84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple y queda cerca del empate con GraphRAG (≈50–54 %). Para extracción de calidad conviene ≥32B parámetros (orientativo); con 14B el resultado es aceptable. → Ver Cap. 6B, sección 6.8.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -473,7 +473,7 @@
 <span class="gterm-nombre">MMR (Maximal Marginal Relevance)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de selección de fragmentos para retrieval que maximiza simultáneamente la relevancia respecto a la query y la diversidad respecto a los fragmentos ya seleccionados. Controla el equilibrio con el parámetro λ ∈ [0,1]: λ=1 es relevancia pura, λ=0,5 es equilibrio relevancia/diversidad. Clave en corpus con documentos solapados y preguntas exploratorias. → Ver Cap. 6.3b (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de selección de fragmentos para retrieval que maximiza simultáneamente la relevancia respecto a la query y la diversidad respecto a los fragmentos ya seleccionados. Controla el equilibrio con el parámetro λ ∈ [0,1]: λ=1 es relevancia pura, λ=0,5 es equilibrio relevancia/diversidad. Clave en corpus con documentos solapados y preguntas exploratorias. → Ver Cap. 6A.3b (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -534,14 +534,14 @@
 <span class="gterm-nombre">Nodo semántico</span>
 <span class="gterm-cat cat-autor" style="font-weight:700;">★ Concepto del autor</span>
 </div>
-<div class="gterm-def">Unidad de recuperación que respeta la intención estructural del autor del documento. Su tamaño no es fijo: puede abarcar una página o veinte, dependiendo de la extensión de esa sección en el documento original. Se distingue del <em>chunk artificial</em> (partición de tamaño fijo impuesta sobre el texto sin respetar fronteras semánticas). Operativamente, un nodo semántico es un nodo del árbol jerárquico construido a partir del TOC del documento, con sus páginas delimitadas. → Ver Cap. 6, sección 6.7.2.</div>
+<div class="gterm-def">Unidad de recuperación que respeta la intención estructural del autor del documento. Su tamaño no es fijo: puede abarcar una página o veinte, dependiendo de la extensión de esa sección en el documento original. Se distingue del <em>chunk artificial</em> (partición de tamaño fijo impuesta sobre el texto sin respetar fronteras semánticas). Operativamente, un nodo semántico es un nodo del árbol jerárquico construido a partir del TOC del documento, con sus páginas delimitadas. → Ver Cap. 6B, sección 6.7.2.</div>
 </div>
 <div class="gterm" id="g-num-ctx">
 <div class="gterm-header">
 <span class="gterm-nombre">num_ctx (Ollama)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 4.096 con menos de 24 GiB de VRAM (mayor con más VRAM). Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (en un 7B con GQA, ≈0,5 GB de caché KV por cada 8K tokens; más en modelos sin GQA) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
+<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 4.096 con menos de 24 GiB de VRAM (mayor con más VRAM). Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (en un 7B con GQA, ≈0,5 GB de caché KV por cada 8K tokens; más en modelos sin GQA) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6B, sección <a href="#s610">6.10</a>.</div>
 </div>
 <!-- O -->
 <div id="g-o" style="scroll-margin-top:80px;"></div>
@@ -630,7 +630,7 @@
 <span class="gterm-en">Vectorless RAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Variante de RAG en la que el retrieval se realiza sin convertir el texto en vectores ni usar una base de datos vectorial. El retrieval se basa en señales no-vectoriales: overlap de tokens (keywords normalizados), scoring por títulos de sección, posición en la estructura jerárquica del documento. Ventajas: sin dependencia de modelo de embeddings, sin vector DB, funciona en hardware sin GPU, determinista. Límite principal: no captura similitud semántica — sinónimos o paráfrasis no producen matches. Arquitecturalmente compatible con indexación jerárquica y complementario a sistemas de embeddings añadidos como capa adicional. → Ver Cap. 6, sección 6.7.</div>
+<div class="gterm-def">Variante de RAG en la que el retrieval se realiza sin convertir el texto en vectores ni usar una base de datos vectorial. El retrieval se basa en señales no-vectoriales: overlap de tokens (keywords normalizados), scoring por títulos de sección, posición en la estructura jerárquica del documento. Ventajas: sin dependencia de modelo de embeddings, sin vector DB, funciona en hardware sin GPU, determinista. Límite principal: no captura similitud semántica — sinónimos o paráfrasis no producen matches. Arquitecturalmente compatible con indexación jerárquica y complementario a sistemas de embeddings añadidos como capa adicional. → Ver Cap. 6B, sección 6.7.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -658,14 +658,14 @@
 <span class="gterm-nombre">Re-ranking</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval (orden de magnitud sin fuente: 8–20%) a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
+<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval (orden de magnitud sin fuente: 8–20%) a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6A y 6.3b (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
 <span class="gterm-nombre">Reciprocal Rank Fusion (RRF)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de fusión de resultados de búsqueda que combina listas de rankings de múltiples sistemas (BM25 + vectorial) usando solo los rangos, sin necesidad de normalizar las puntuaciones. Robusto y simple, es el estándar en búsqueda híbrida. → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de fusión de resultados de búsqueda que combina listas de rankings de múltiples sistemas (BM25 + vectorial) usando solo los rangos, sin necesidad de normalizar las puntuaciones. Robusto y simple, es el estándar en búsqueda híbrida. → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm" id="gt-reflections-glos">
 <div class="gterm-header">
@@ -846,7 +846,7 @@
 <span class="gterm-en">Vector database</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Tipo de base de datos especializada en almacenar y consultar embeddings de forma eficiente. La operación principal es "encontrar los K vectores más similares a este vector de consulta". Las principales opciones son Pinecone (SaaS), Weaviate y Qdrant (open source auto-alojable) y pgvector (extensión de PostgreSQL). → Ver Cap. 1 (Módulo 1) y Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Tipo de base de datos especializada en almacenar y consultar embeddings de forma eficiente. La operación principal es "encontrar los K vectores más similares a este vector de consulta". Las principales opciones son Pinecone (SaaS), Weaviate y Qdrant (open source auto-alojable) y pgvector (extensión de PostgreSQL). → Ver Cap. 1 (Módulo 1) y Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">

@@ -12,6 +12,8 @@
    "cap5",
    "cap5b",
    "cap6",
+   "cap6b",
+   "cap6c",
    "cap7",
    "cap8",
    "cap9",
@@ -61,8 +63,16 @@
    "min": 46
   },
   "cap6": {
-   "palabras_v189": 22000,
-   "min": 55
+   "palabras_v189": 4713,
+   "min": 12
+  },
+  "cap6b": {
+   "palabras_v189": 9170,
+   "min": 23
+  },
+  "cap6c": {
+   "palabras_v189": 8117,
+   "min": 20
   },
   "cap7": {
    "palabras_v189": 6331,
@@ -677,99 +687,99 @@
    0
   ],
   "0152_html_s65b.html": [
-   "cap6",
+   "cap6b",
    1
   ],
   "0153_html_s66.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0154_js21.js.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0155_html_cabecera.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0156_css13.css.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0157_html_cabecera.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0158_js22.js.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0159_html_cabecera.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0160_html_s66b.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0161_html_s67.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0162_js23.js.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0163_html_cabecera.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0164_html_s68.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0165_html_s69.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0166_js24.js.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0167_html_cabecera.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0168_html_s610.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0169_js25.js.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0170_html_cabecera.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0171_html_s611.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0172_js26.js.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0173_html_cabecera.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0174_js27.js.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0175_html_cabecera.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0176_html_s6x.html": [
@@ -777,35 +787,35 @@
    0
   ],
   "0177_html_s613.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0178_css14.css.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0179_html_cabecera.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0180_js28.js.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0181_html_cabecera.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0182_css15.css.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0183_html_cabecera.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0184_js29.js.html": [
-   "cap6",
+   "cap6c",
    0
   ],
   "0185_html_cabecera.html": [
@@ -1769,7 +1779,7 @@
    1
   ],
   "0170_s610_modelos.html": [
-   "cap6",
+   "cap6b",
    0
   ],
   "0211_s91_arc_modelos.html": [
@@ -1819,6 +1829,18 @@
   "0122b_html_cap5b.html": [
    "cap5b",
    0
+  ],
+  "0151b_html_cap6b.html": [
+   "cap6b",
+   0
+  ],
+  "0170b_html_cap6c.html": [
+   "cap6c",
+   0
+  ],
+  "0184b_html_fin6c.html": [
+   "cap6c",
+   0
   ]
  },
  "ritmo_ppm": 100,
@@ -1835,6 +1857,8 @@
     5,
     "5b",
     6,
+    "6b",
+    "6c",
     7,
     12,
     13,
@@ -1860,6 +1884,8 @@
     5,
     "5b",
     6,
+    "6b",
+    "6c",
     7,
     8,
     9,

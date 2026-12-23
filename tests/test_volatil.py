@@ -198,6 +198,7 @@ EDITADOS = EDITADOS + ('· fine-tuning, LoRA, MoE, GQA, YaRN, cuantización',)  
 EDITADOS = EDITADOS + ('Este capítulo (Cap. 5) abre el capó:',)  # v255 division cap5
 EDITADOS = EDITADOS + ('5.0 Qué es un tensor · 5.1 Distribución estadística · 5.2 Atención · 5.3 Generac',)  # v255 division cap5
 EDITADOS = EDITADOS + ('Tienes un modelo mental correcto de cómo funciona un LLM: no es una base de dato',)  # v255 division cap5
+EDITADOS = EDITADOS + ('1 → 2 → 6 → 7', 'Cap. 6 — Búsqueda vectorial avanzada', 'Con la arquitectura interna clara, el Cap. 6 entra', 'Este capítulo funciona como tres bloques', 'GraphRAG e indexación estructural', '6.5b Entidades/ontología/grafo', 'Puedes diseñar la estrategia de recuperación adecuada',)  # v255: Cap. 6 partido en 6A/6B/6C
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

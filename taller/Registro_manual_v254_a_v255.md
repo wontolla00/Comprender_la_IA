@@ -10,10 +10,18 @@
 
 ## Pendiente
 
-- Dividir Cap. 6 y Cap. 13; mover §11.5b y la tabla de jailbreaks.
+- Dividir Cap. 13; mover §11.5b y la tabla de jailbreaks.
 
 ## Añadido (22/12/2026)
 
 - Checkpoint `quiz-cap5b` (texto mío, para revisar): respuestas basadas en §5.7.5, §5.7b y §5.7c.
 - Recuadro «qué cubre» del 5A sacado de la cabecera (texto oscuro sobre fondo azul).
 - Modo Núcleo: el checkpoint de 5A se ocultaba con la sección de profundización anterior; corregido en el script de modo de lectura.
+
+## Cap. 6 → 6A / 6B / 6C (23/12/2026)
+
+- Fragmentos nuevos: `0151b` (checkpoint y resultado de 6A, cabecera de 6B), `0170b` (checkpoint y resultado de 6B, cabecera de 6C), `0184b` (resultado de 6C). §6.14 pasa en `orden.txt` detrás de §6.5.
+- Texto mío, para revisar: checkpoints `quiz-cap6` y `quiz-cap6b`, objetivos y mapas de 6B y 6C, puentes de transición, resultado de 6C.
+- Resultado de 6A y 6B: reparto del texto anterior. Fila «GraphRAG» y «Memoria» del mapa de 6A: pasan a los mapas de 6B y 6C.
+- Índice temático y glosario: etiquetas «Cap. 6» actualizadas a 6A, 6B o 6C según la sección. Las menciones genéricas a «Cap. 6» en el resto del texto se dejan.
+- Duraciones: los 55 min declarados se reparten por palabras (12, 23, 20); el tiempo mostrado sale del ritmo de 100 palabras/min.

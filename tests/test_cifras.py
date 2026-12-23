@@ -26,7 +26,7 @@ toc = idx[idx.index('class="toc-item"'):]
 m = re.search(r'<a href="#cap16">.*?</div>', toc, re.S)
 if m and "Alta caducidad" in m.group(0): err.append("el TOC del Cap. 16 todavía muestra «Alta caducidad»")
 pend = set(json.loads((raiz / "manual/src/caducidad-pendiente.json").read_text("utf-8"))["conservar"])
-for i in re.findall(r'<div class="toc-item"[^>]*><a href="#((?:cap\d+b?|apendice-[\w-]+))">', toc):
+for i in re.findall(r'<div class="toc-item"[^>]*><a href="#((?:cap\d+[bc]?|apendice-[\w-]+))">', toc):
     reg = re.search(r'<div class="chapter-header[^>]*id="%s".*?(?=<div class="chapter-header|\Z)' % i, idx, re.S)
     if not reg: continue
     tiene = bool(re.search(r"caduca r[aá]pido", re.sub(r'<p class="vida-enlace">.*?</p>', "", reg.group(0), flags=re.S)))  # las remisiones no son sellos

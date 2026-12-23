@@ -163,6 +163,8 @@
 0149_js20.js.html
 0150_html_cabecera.html
 0151_html_s65.html
+0176_html_s614.html
+0151b_html_cap6b.html
 0152_html_s65b.html
 0153_html_s66.html
 0154_js21.js.html
@@ -181,6 +183,7 @@
 0167_html_cabecera.html
 0168_html_s610.html
 0170_html_cabecera.html
+0170b_html_cap6c.html
 0171_html_s611.html
 0172_js26.js.html
 0173_html_cabecera.html
@@ -194,7 +197,7 @@
 0182_css15.css.html
 0183_html_cabecera.html
 0184_js29.js.html
-0176_html_s614.html
+0184b_html_fin6c.html
 0185_html_cabecera.html
 0186_html_diagnostico-y-optimizacion-rag.html
 0187_html_s71.html

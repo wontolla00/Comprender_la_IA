@@ -154,7 +154,7 @@ if dur:
     rep["MESES_M14"] = "%d–%d" % (int(_h14 / 3 / 4.345 + .5), int(_h14 / 1.5 / 4.345 + .5)); rep["MESES_TOTAL"] = "%d–%d" % (int(_h14 / 3 / 4.345 + 4 / 4.345 + .5), int(_h14 / 1.5 / 4.345 + 8 / 4.345 + .5))
     rep["H_M14_COMPLETO"] = _fmt_h(sum(d["completo"] for d in cifras["modulos"].values()))
     for k, v in rep.items(): nuc_txt = nuc_txt.replace("{{" + k + "}}", v)
-    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+|H_M\d_\w+|H_M14_\w+|[HS]_RUTA_\w+|MESES_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
+    assert not re.search(r"\{\{(MIN_NUCLEO_\w+|T_CAP\d+[BC]?|H_M\d_\w+|H_M14_\w+|[HS]_RUTA_\w+|MESES_\w+)\}\}", nuc_txt), "quedan cifras sin resolver"
     for tema, v in temas.items():   # minutos del material volátil de cada tema, por el ritmo de cada capítulo de origen
         m_ = 0.0; sin = []
         for n, cont in v["frs"]:
@@ -180,7 +180,7 @@ def toc_etiquetas(txt):
         elif tiene and not hay: rest = BADGE + rest
         elif hay and not tiene: print("AVISO: badge manual sin sello en #%s (en caducidad-pendiente.json)" % i)
         return m.group(1) + rest
-    return re.sub(r'(<div class="toc-item"[^>]*><a href="#((?:cap\d+b?|apendice-[\w-]+))">.*?</a>)(.*?)(?=</div>)', f, txt, flags=re.S)
+    return re.sub(r'(<div class="toc-item"[^>]*><a href="#((?:cap\d+[bc]?|apendice-[\w-]+))">.*?</a>)(.*?)(?=</div>)', f, txt, flags=re.S)
 nuc_txt = toc_etiquetas(nuc_txt); datos = nuc_txt.encode("utf-8")
 ids_nucleo = set(ID_RE.findall(nuc_txt))
 if completo:

@@ -1423,7 +1423,9 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s57f1">· 5.7f.1 La corrección de Chinchilla</a></div>
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s57f2">· 5.7f.2 Por qué esto te importa aunque no entrenes modelos</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s57g">· 5.7g Cómo se sirve un modelo MoE: routing, expert parallelism y desequilibrio de carga</a><span style="background:#f3f4f6;color:#374151;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">💡 Avanzado</span></div>
-<div class="toc-item"><a href="#cap6">Cap. 6 — Búsqueda vectorial avanzada</a><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 3 h 40 min</span></div>
+<div class="toc-item"><a href="#cap6">Cap. 6A — Búsqueda vectorial avanzada</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 45 min</span></div>
+<div class="toc-item"><a href="#cap6b">Cap. 6B — Grafos e indexación estructural</a><span style="background:#fef9c3;color:#854d0e;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">⚡ Alta caducidad</span><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 1 h 30 min</span></div>
+<div class="toc-item"><a href="#cap6c">Cap. 6C — Memoria y documentos</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 80 min</span></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s61">· 6.1 El punto ciego de la búsqueda semántica</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s62">· 6.2 La búsqueda híbrida: BM25 + vectorial</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s63">· 6.3 Re-ranking: el paso que separa lo bueno de lo excelente</a></div>
@@ -1977,7 +1979,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <td style="padding:.65rem 1rem;font-weight:600;color:var(--text);">🛠️ Ingeniero de datos</td>
 <td style="padding:.65rem 1rem;color:var(--text-muted);">
 <a href="#cap5" style="color:var(--accent);">5A</a>, <a href="#cap5b" style="color:var(--accent);">5B</a>,
-            <a href="#cap6" style="color:var(--accent);">6</a>,
+            <a href="#cap6" style="color:var(--accent);">6A</a>, <a href="#cap6b" style="color:var(--accent);">6B</a>, <a href="#cap6c" style="color:var(--accent);">6C</a>,
             <a href="#cap7" style="color:var(--accent);">7</a>,
             <a href="#cap12" style="color:var(--accent);">12</a>,
             <a href="#cap15" style="color:var(--accent);">15</a>
@@ -2084,7 +2086,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <tbody>
 <tr style="border-bottom:1px solid var(--border);">
   <td style="padding:9px 12px;font-weight:700;">Construyendo un RAG desde cero</td>
-  <td style="padding:9px 12px;"><a href="#cap1">1</a> → <a href="#cap2">2</a> → <a href="#cap6">6</a> → <a href="#cap7">7</a> → <a href="#cap13">13</a> → <a href="#cap15">15</a> → <a href="#apendice-costes">Apéndice A</a></td>
+  <td style="padding:9px 12px;"><a href="#cap1">1</a> → <a href="#cap2">2</a> → <a href="#cap6">6A</a> → <a href="#cap6b">6B</a> → <a href="#cap6c">6C</a> → <a href="#cap7">7</a> → <a href="#cap13">13</a> → <a href="#cap15">15</a> → <a href="#apendice-costes">Apéndice A</a></td>
   <td style="padding:9px 12px;">Qué estrategia de chunking elegiste y por qué; cuál es tu <em>golden dataset</em>; qué coste mensual tiene el sistema a volumen previsto.</td>
 </tr>
 <tr style="border-bottom:1px solid var(--border);">
@@ -2125,7 +2127,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <tr><td>Calcular cuánto cuesta mi sistema RAG al mes</td><td><a href="#cap15">Cap. 15 — MLOps</a> (calculadora de TCO interactiva)</td></tr>
 <tr><td>Decidir si necesito uno, varios o ningún agente</td><td><a href="#cap10">Cap. 10 — Agentes IA</a></td></tr>
 <tr><td>Saber si mi sistema es "crítico" antes de diseñarlo</td><td><a href="#cap11">Cap. 11 — Sistemas críticos: clasificar antes de diseñar</a></td></tr>
-<tr><td>Elegir entre búsqueda densa, híbrida o con reranking</td><td><a href="#cap6">Cap. 6 — Búsqueda vectorial avanzada</a></td></tr>
+<tr><td>Elegir entre búsqueda densa, híbrida o con reranking</td><td><a href="#cap6">Cap. 6A — Búsqueda vectorial avanzada</a></td></tr>
 <tr><td>Entender por qué mis prompts dejaron de funcionar bien</td><td><a href="#cap8">Cap. 8 — Prompt engineering</a></td></tr>
 <tr><td>Montar un golden dataset y validación continua</td><td><a href="#cap13">Cap. 13 — Validación y QA en producción</a></td></tr>
 <tr><td>Justificar ante compliance el diseño de mi sistema</td><td><a href="#s161">AI Act en la práctica (material volátil, §16.1–16.7)</a>, <a href="#cap12">Cap. 12 — Arquitectura híbrida</a></td></tr>
@@ -16070,18 +16072,18 @@ syncInputs();
 <div class="nav-caps">
 <a class="nav-cap" href="#cap6"><div class="nav-dir">→ Siguiente</div>
 <div data-lab-ref="5"></div>
-<div class="nav-title">Cap. 6 · Búsqueda vectorial avanzada</div></a>
+<div class="nav-title">Cap. 6A · Búsqueda vectorial avanzada</div></a>
 </div>
 <!-- ═══ CAP 6 ═══ -->
-<div class="transition-bridge"><span class="tb-icon">↳</span><span>Con la arquitectura interna clara, el Cap. 6 entra en cómo se recupera la información que ese modelo va a consumir: la búsqueda vectorial.</span></div>
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Con la arquitectura interna clara, el Cap. 6A entra en cómo se recupera la información que ese modelo va a consumir: la búsqueda vectorial.</span></div>
 <div class="chapter-header c6" id="cap6">
-<div class="chapter-tag">Capítulo 6 · Módulo 2</div>
+<div class="chapter-tag">Capítulo 6A · Módulo 2</div>
 
 <h2 class="h1">Búsqueda vectorial avanzada</h2>
 <p class="chapter-subtitle">Por qué la búsqueda semántica sola no es suficiente, y cómo combinarla con lo mejor de la búsqueda clásica.</p>
-<div class="chapter-meta"><span>⏱ ≈ 3 h 40 min de lectura</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 2 del Módulo 1</span></div>
+<div class="chapter-meta"><span>⏱ ≈ 45 min de lectura</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 2 del Módulo 1</span></div>
 </div>
-<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 6</span><dl><dt>Decisión que habilita:</dt><dd>Elegir la estrategia de búsqueda (densa, híbrida, con re-ranking) según qué tipo de consulta domina tu caso de uso.</dd><dt>Riesgo si se ignora:</dt><dd>Desplegar solo búsqueda semántica y fallar sistemáticamente en nombres propios, códigos y términos exactos sin saber por qué.</dd><dt>Qué hacer mañana:</dt><dd>Audita tus últimas 20 consultas fallidas y clasifica cuántas son de tipo "término exacto" — eso decide si necesitas hybrid search.</dd></dl></div>
+<div class="exec-mode"><span class="exec-title">⚡ Modo ejecutivo — Cap. 6A</span><dl><dt>Decisión que habilita:</dt><dd>Elegir la estrategia de búsqueda (densa, híbrida, con re-ranking) según qué tipo de consulta domina tu caso de uso.</dd><dt>Riesgo si se ignora:</dt><dd>Desplegar solo búsqueda semántica y fallar sistemáticamente en nombres propios, códigos y términos exactos sin saber por qué.</dd><dt>Qué hacer mañana:</dt><dd>Audita tus últimas 20 consultas fallidas y clasifica cuántas son de tipo "término exacto" — eso decide si necesitas hybrid search.</dd></dl></div>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
     La búsqueda semántica tiene un punto ciego que sorprende a la mayoría: no es buena con términos exactos, nombres propios ni códigos. Este capítulo te enseña la arquitectura de búsqueda híbrida, un patrón frecuente en sistemas RAG en producción cuando conviven consultas conceptuales y de términos exactos, y cómo elegir la estrategia correcta para cada tipo de consulta.
@@ -16101,14 +16103,12 @@ syncInputs();
 </div>
 <div class="callout" id="mapa-cap6" style="border-left-color:#0369a1;">
 <strong>🗺 Mapa de este capítulo</strong>
-<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo funciona como tres bloques independientes. No necesitas leerlo entero ni en orden: elige el bloque que corresponde a tu problema.</em></p>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Este capítulo cubre la recuperación. El antiguo Cap. 6 se reparte en tres capítulos independientes: 6A (recuperación), <a href="#cap6b">6B</a> (grafos e indexación estructural) y <a href="#cap6c">6C</a> (memoria y documentos). Las secciones conservan su numeración.</em></p>
 </div>
 <div style="overflow-x:auto;margin:14px 0 28px;">
 <table style="width:100%;border-collapse:collapse;font-size:.85rem;">
 <tbody>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Retrieval — núcleo</td><td style="padding:8px 12px;"><a href="#s61">6.1 Punto ciego semántico</a> · <a href="#s62">6.2 Búsqueda híbrida</a> · <a href="#s63">6.3 Re-ranking</a> · <a href="#s63b">6.3b Diversidad (MMR)</a> · <a href="#s64">6.4 Índices ANN</a> · <a href="#s65">6.5 Métricas de retrieval</a></td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">GraphRAG e indexación estructural</td><td style="padding:8px 12px;"><a href="#s65b">6.5b Entidades/ontología/grafo</a> · <a href="#s66">6.6 GraphRAG</a> · <a href="#s67">6.7 Indexación jerárquica</a> · <a href="#s68">6.8 LightRAG</a> · <a href="#s69">6.9 Arquitectura híbrida</a> · <a href="#s610">6.10 Viabilidad con modelos locales</a></td></tr>
-<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Memoria y estándares emergentes ★</td><td style="padding:8px 12px;"><a href="#s611">6.11 Memoria compilada</a> · <a href="#s612">6.12 DocLang</a> · <a href="#s613">6.13 Sistemas de memoria</a></td></tr>
 <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Práctica</td><td style="padding:8px 12px;"><a href="#s614">6.14 Ejercicio: búsqueda híbrida</a></td></tr>
 </tbody>
 </table>
@@ -16642,6 +16642,143 @@ render();
     La misma construcción aparece en <em>Empty Shelves or Lost Keys? Recall Is the Bottleneck for Parametric Factuality</em> (Calderon et al., Google Research / Technion, ICML 2026), para un problema distinto: separar los hechos que un LLM <strong>no tiene</strong> —estantería vacía— de los que tiene y <strong>no consigue recuperar</strong> —llaves perdidas—. Su medida de codificación es la del techo: cebar al modelo con el contexto original y preguntar. Con 4 millones de respuestas y 13 modelos, la codificación en los modelos de frontera está <strong>saturada al 95-98%</strong> y lo que falla es el acceso. Las inversiones son opuestas: una estantería vacía se arregla con más datos o más modelo; unas llaves perdidas, con post-entrenamiento, prompting o razonamiento en inferencia. El techo del oráculo aplica esa separación al contexto en vez de a los pesos.<br/><br/><strong>Una advertencia aprendida de segunda mano:</strong> en el laboratorio que motivó esta sección, un hueco de 42 puntos entre el techo y el sistema parecía un fallo de acceso al contexto. No lo era: era un compresor LLM activo por defecto que no aparecía en ninguna etiqueta; apagado, el hueco quedó en 1-2 casos sobre 38. La medida de techo señaló que el problema no estaba en la recuperación, pero no dice qué hay en medio: antes de concluir que el modelo no sabe usar lo que recibe, enumera todo lo que toca el contexto entre el retrieval y la generación (§13.15). <strong>Matiz medido después:</strong> el coste no era de comprimir en general, sino de ese modo, que hacía la extracción con el mismo LLM que genera la respuesta; un cross-encoder que puntuaba y recortaba por frase comprimía más caracteres sin coste medible en la misma condición. La pregunta útil no es «¿comprimir cuesta?», sino «¿qué modo, y comparado con qué?».
   </div>
 <p style="font-size:.88rem;">Dos hallazgos adicionales del mismo paper, verificados directamente en la fuente y con implicación práctica más allá de la cifra de saturación: primero, reencuadran la «maldición de la reversión» (un modelo que responde «Oasis tocó primero en el Boardwalk» pero falla ante «¿quién tocó primero en el Boardwalk?») como fallo de <strong>acceso</strong>, no de conocimiento faltante — el hecho está codificado y es reconocible en formato de opción múltiple, solo falla al generarlo en la dirección inversa a como se aprendió. Segundo, el <em>razonamiento en tiempo de inferencia</em> («thinking») recupera una fracción sustancial de estos fallos de acceso, lo que sugiere que parte del techo del oráculo de un sistema puede subir sin tocar el modelo ni el corpus, simplemente dejando que el modelo razone antes de responder sobre el fragmento recuperado.</p>
+<span id="s6x"></span><h2 id="s614">6.14 Ejercicio práctico: búsqueda híbrida BM25 + semántica<span class="version-badge">2025-11</span></h2>
+<div class="callout">
+<strong>📓 Ejemplo ejecutable: 06 · búsqueda híbrida</strong>
+    Requiere: <code>pip install rank-bm25 sentence-transformers numpy</code><br/>
+    Coste: ejecutable en CPU (sin GPU). Tiempo estimado: 3–5 minutos en Colab gratuito.<br/>
+<span style="font-size:.78rem;color:var(--muted);">El código completo está en el bloque siguiente; cópialo en un notebook propio (no se distribuye un archivo .ipynb aparte).</span>
+</div>
+<p>La búsqueda híbrida combina recuperación léxica (BM25) y semántica (vectores). Es un patrón muy extendido en producción para cubrir los puntos ciegos de cada enfoque; no es obligatorio: si tu corpus y tus consultas son puramente conceptuales, o puramente de términos exactos, un solo método medido en tu golden dataset puede bastar. Decide con una evaluación, no por costumbre.</p>
+<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install rank-bm25 sentence-transformers numpy
+from rank_bm25 import BM25Okapi
+from sentence_transformers import SentenceTransformer, util
+import numpy as np
+
+# Corpus de ejemplo (en producción: tus documentos chunkeados)
+corpus = [
+    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
+    "La garantía legal mínima en la UE es de dos años desde la entrega.",
+    "El AI Act clasifica los sistemas IA en cuatro niveles de riesgo.",
+    "Los sistemas de alto riesgo requieren registro en la base de datos de la UE.",
+    "La temperatura controla la aleatoriedad de las respuestas del modelo.",
+    "BM25 es el algoritmo de recuperación léxica más usado en producción.",
+]
+
+# ── BM25 (léxico) ────────────────────────────────────────────────
+tokenized_corpus = [doc.lower().split() for doc in corpus]
+bm25 = BM25Okapi(tokenized_corpus)
+
+# ── Embedding semántico ──────────────────────────────────────────
+model = SentenceTransformer('all-MiniLM-L6-v2')
+corpus_embeddings = model.encode(corpus, convert_to_tensor=True)
+
+def busqueda_hibrida(query, k=3, alpha=0.5):
+    """
+    Búsqueda híbrida: combina BM25 y similitud semántica.
+    alpha: peso de la búsqueda semántica (0=solo BM25, 1=solo semántica)
+    """
+    # BM25 scores (normalizados a [0,1])
+    bm25_scores = bm25.get_scores(query.lower().split())
+    bm25_scores_norm = bm25_scores / (bm25_scores.max() + 1e-9)
+
+    # Semantic scores
+    query_embedding = model.encode(query, convert_to_tensor=True)
+    semantic_scores = util.cos_sim(query_embedding, corpus_embeddings)[0].numpy()
+
+    # Combinación lineal ponderada (alternativa: Reciprocal Rank Fusion, que no requiere normalizar scores; Cormack et al., 2009)
+    hybrid_scores = (1 - alpha) * bm25_scores_norm + alpha * semantic_scores
+
+    # Top-k resultados
+    top_indices = np.argsort(hybrid_scores)[::-1][:k]
+    return [(corpus[i], round(float(hybrid_scores[i]), 3)) for i in top_indices]
+
+# Prueba con diferentes queries
+queries = [
+    "plazo RGPD solicitud",          # Léxico: cabe esperar ventaja de BM25
+    "cuánto tiempo tengo de garantía",  # Semántico: cabe esperar ventaja del embedding
+    "riesgo reglamento IA",          # Híbrido: ambos aportan
+]
+
+for query in queries:
+    print(f"\nQuery: '{query}'")
+    resultados = busqueda_hibrida(query, k=2, alpha=0.5)
+    for doc, score in resultados:
+        print(f"  [{score:.3f}] {doc[:70]}...")
+
+# ── Comparar alpha values ────────────────────────────────────────
+print("\n=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
+for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
+    top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
+    print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
+</pre>
+<p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
+<div data-lab-ref="6"></div>
+<div class="quiz-cp" id="quiz-cap6">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu buscador semántico responde bien a preguntas conceptuales, pero falla cuando la consulta pide «art. 47.3 del RD 902/2020». ¿Qué cambias primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',0,this,false,'Incorrecto. El fallo está en la recuperación de un término exacto, y se corrige combinando búsqueda léxica y semántica (§6.2).')">Cambiar el LLM por uno con mayor ventana de contexto</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',0,this,true,'Correcto. Los términos exactos son el punto ciego de la búsqueda densa; la búsqueda híbrida los cubre (§6.1 y §6.2).')">Añadir BM25 y fusionar su ranking con el vectorial</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',0,this,false,'Incorrecto. El fallo está en la recuperación de un término exacto, y se corrige combinando búsqueda léxica y semántica (§6.2).')">Subir la temperatura para que explore otras respuestas</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>El fragmento correcto no está entre los 20 candidatos que devuelve la primera búsqueda. ¿Qué puede hacer el re-ranker?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',1,this,false,'Incorrecto. El re-ranking es una segunda etapa sobre los candidatos de la primera: no busca en el índice (§6.3).')">Recuperarlo del índice al puntuar con más profundidad</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',1,this,false,'Incorrecto. El re-ranking es una segunda etapa sobre los candidatos de la primera: no busca en el índice (§6.3).')">Reconstruirlo a partir de los candidatos más cercanos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',1,this,true,'Correcto. El re-ranker evalúa los candidatos ya recuperados; si falta el bueno, hay que mejorar la primera etapa (§6.3).')">Nada: solo reordena los candidatos que recibe</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Las respuestas del sistema RAG son malas y el Hit Rate@5 es 0,62. ¿Por dónde empiezas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',2,this,true,'Correcto. Por debajo de 0,80 (umbral orientativo) el LLM está respondiendo sobre documentos que no son los correctos (§6.5).')">Por el retrieval: el documento correcto no está llegando</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',2,this,false,'Incorrecto. Si el retrieval falla, el LLM no puede compensarlo: mide y corrige primero la recuperación (§6.5).')">Por el prompt: hay que pedir respuestas más cuidadosas</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',2,this,false,'Incorrecto. Si el retrieval falla, el LLM no puede compensarlo: mide y corrige primero la recuperación (§6.5).')">Por el modelo: uno más capaz compensará lo que falta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Puedes diseñar la estrategia de recuperación adecuada para cada tipo de consulta. Sabes cuándo usar búsqueda vectorial sola, cuándo añadir BM25 y cuándo incorporar re-ranking (y con qué herramienta según el presupuesto: Cohere, BGE, Jina). Y tienes las métricas concretas para saber si tu retrieval está funcionando antes de culpar al LLM.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap5b"><div class="nav-dir">← Anterior</div>
+<div class="nav-title">Cap. 5B · Entrenar, comprimir y servir</div></a>
+<a class="nav-cap" href="#cap6b"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 6B · Grafos e indexación estructural</div></a>
+</div>
+<!-- ═══ CAP 6B ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Ya sabes recuperar fragmentos y medir si son los correctos. El Cap. 6B trata lo que un fragmento suelto no conserva: las relaciones y la estructura del documento.</span></div>
+<div class="chapter-header c6" id="cap6b">
+<div class="chapter-tag">Capítulo 6B · Módulo 2</div>
+<h2 class="h1">Grafos e indexación estructural</h2>
+<p class="chapter-subtitle">De la resolución de entidades a GraphRAG, la indexación jerárquica y su viabilidad en local.</p>
+<div class="chapter-meta"><span>⏱ ≈ 1 h 30 min de lectura</span><span>🎯 Ingenieros de datos, arquitectos</span><span>📋 Prerrequisito: Cap. 6A</span></div>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Decidir</strong> — Decidirás si un problema necesita grafo, índice jerárquico o basta con la recuperación del Cap. 6A, contando el coste de indexación.</p>
+</div>
+<div class="callout" id="mapa-cap6b" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>El punto de partida es 6.6; el resto depende de tu documento y de tu infraestructura.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">GraphRAG</td><td style="padding:8px 12px;"><a href="#s65b">6.5b Entidades/ontología/grafo</a> · <a href="#s66">6.6 GraphRAG</a> · <a href="#s66b">6.6b Límites del grafo plano</a></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Indexación y despliegue</td><td style="padding:8px 12px;"><a href="#s67">6.7 Indexación jerárquica</a> · <a href="#s68">6.8 LightRAG</a> · <a href="#s69">6.9 Arquitectura híbrida</a> · <a href="#s610">6.10 Viabilidad con modelos locales</a></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="s65b" data-nivel="profundidad">6.5b Antes de GraphRAG: seis términos que se confunden — de la resolución de entidades al grafo de conocimiento</h2>
 <div class="callout">
 <strong>🧵 Por qué te importa esto</strong>
@@ -17128,11 +17265,6 @@ render();
 <li><strong>Resultado.</strong> Con el modelo de 7B, unos 57 puntos de F1 frente a 32 del RAG estándar y 46 de Search-R1, otro método de RAG con refuerzo. Los autores observan además que los métodos de GraphRAG que solo usan prompts suelen quedar por debajo del RAG estándar: el grafo por sí solo no basta, lo que lo aprovecha es el entrenamiento.</li>
 </ul>
 <p><strong>Límites.</strong> Son conjuntos públicos de preguntas sobre texto de Wikipedia, no corpus propios ni documentos de empresa. Con 128 casos de prueba por conjunto, y sin intervalos de confianza ni repeticiones con semillas en lo leído, las diferencias pequeñas no se pueden interpretar; el propio texto da dos valores distintos para el modelo de 7B (57,28 y 57,82). La evaluación de la generación se hace con rúbricas aplicadas por un LLM, y el grafo se construye con un modelo externo. Entrenar un agente es otro orden de compromiso que ajustar un pipeline: antes de plantearlo conviene comprobar, como en 8.0b, en qué capa falla el sistema y si un RAG estándar bien medido no basta, y recordar la advertencia de 6.6b sobre lo que un grafo colapsa.</p>
-</div>
-<hr class="sep"/>
-<div class="resultado-final">
-<h3>✅ Resultado de este capítulo</h3>
-<p>Puedes diseñar la estrategia de recuperación adecuada para cada tipo de consulta. Sabes cuándo usar búsqueda vectorial sola, cuándo añadir BM25, cuándo incorporar re-ranking (y con qué herramienta según el presupuesto: Cohere, BGE, Jina) y cuándo el problema requiere GraphRAG. Conoces el pipeline operativo completo de GraphRAG — extracción, grafo, community detection, query híbrida — y los costes reales de cada paso para tomar la decisión antes de comprometer la arquitectura. Y tienes las métricas concretas para saber si tu retrieval está funcionando antes de culpar al LLM.</p>
 </div>
 <hr class="sep"/>
 <h2 id="s66b">6.6b Lo que un grafo plano no puede representar — y qué hacer con eso <span class="badge-propuesta">★ Propuesta del autor</span></h2>
@@ -18124,6 +18256,68 @@ traversal.boundary_crossings   # 2  resultados alcanzados saliendo del documento
      Para insertar en Comprender_la_IA_v20.html después de la sección 6.10
      ═══════════════════════════════════════════════════════════════════════════ -->
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap6b">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Cuál de estas consultas justifica mejor un GraphRAG?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',0,this,false,'Incorrecto. Es una recuperación directa: GraphRAG no compensa su coste de indexación en ese caso (§6.6).')">Cuál es el plazo de garantía que figura en el contrato marco</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',0,this,false,'Incorrecto. Es una recuperación directa: GraphRAG no compensa su coste de indexación en ese caso (§6.6).')">En qué página del manual aparece el código de error E-4012</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',0,this,true,'Correcto. Es una pregunta multi-hop: hay que encadenar relaciones entre entidades que los fragmentos sueltos no conservan (§6.6).')">Qué empresas financian a investigadores que trabajan en alineamiento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Trabajas con un reglamento largo y bien estructurado, y al trocearlo los fragmentos pierden a qué sección pertenecen. ¿Qué alternativa plantea el capítulo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',1,this,true,'Correcto. La indexación jerárquica aprovecha el índice de capítulos y secciones en lugar de crear fragmentos artificiales (§6.7).')">Usar la jerarquía del propio documento como índice</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',1,this,false,'Incorrecto. Eso agrava la pérdida de contexto; el capítulo propone indexar por la estructura del documento (§6.7).')">Reducir los fragmentos para que cada uno sea más preciso</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',1,this,false,'Incorrecto. Eso agrava la pérdida de contexto; el capítulo propone indexar por la estructura del documento (§6.7).')">Aumentar el top-K hasta incluir casi todo el reglamento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>¿Por qué LightRAG necesita muchas menos llamadas al LLM que GraphRAG al indexar?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',2,this,false,'Incorrecto. LightRAG mantiene la extracción y el grafo; lo que elimina es el resumen de comunidades (§6.8).')">Porque no extrae entidades de los fragmentos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',2,this,true,'Correcto. Sigue extrayendo entidades en cada fragmento, pero no genera los resúmenes de comunidades (§6.8).')">Porque prescinde del resumen de comunidades</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',2,this,false,'Incorrecto. LightRAG mantiene la extracción y el grafo; lo que elimina es el resumen de comunidades (§6.8).')">Porque sustituye el grafo por un índice léxico</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
+<div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Sabes cuándo un problema requiere GraphRAG. Conoces el pipeline operativo — extracción, grafo, community detection, query híbrida — y los costes de cada paso para decidir antes de comprometer la arquitectura. Y sabes cuándo la estructura del documento puede servir de índice.</p>
+</div>
+<div class="nav-caps">
+<a class="nav-cap" href="#cap6c"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 6C · Memoria y documentos</div></a>
+</div>
+<!-- ═══ CAP 6C ═══ -->
+<div class="transition-bridge"><span class="tb-icon">↳</span><span>Hasta aquí, el sistema busca en cada consulta. El Cap. 6C pregunta qué cambia cuando además tiene que conservar lo aprendido.</span></div>
+<div class="chapter-header c6" id="cap6c">
+<div class="chapter-tag">Capítulo 6C · Módulo 2</div>
+<h2 class="h1">Memoria y documentos</h2>
+<p class="chapter-subtitle">Memoria compilada, documentos escritos para máquina y sistemas de memoria.</p>
+<div class="chapter-meta"><span>⏱ ≈ 80 min de lectura</span><span>🎯 Arquitectos, ingenieros</span><span>📋 Prerrequisito: Cap. 6A</span></div>
+</div>
+<div style="background:var(--accent-light,#f0fdf4);border:1px solid var(--green,#16a34a);border-left:4px solid var(--green,#16a34a);padding:1.1rem 1.5rem;margin:.5rem 0 2rem;border-radius:0 6px 6px 0;">
+<div style="font-family:var(--ff-mono,monospace);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green,#16a34a);margin-bottom:.6rem">// al terminar este capítulo, serás capaz de</div>
+<p style="margin:0;font-size:.92rem;color:var(--text)"><strong style="color:var(--green,#16a34a)">Distinguir</strong> — Distinguirás cuándo basta con recuperar y cuándo hace falta un sistema de memoria, y qué trazabilidad cedes en cada opción.</p>
+</div>
+<div class="callout" id="mapa-cap6c" style="border-left-color:#0369a1;">
+<strong>🗺 Mapa de este capítulo</strong>
+<p style="margin-top:6px;font-size:.85rem;color:var(--muted);"><em>Las tres secciones pueden leerse por separado.</em></p>
+</div>
+<div style="overflow-x:auto;margin:14px 0 28px;">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;">
+<tbody>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 12px;white-space:nowrap;font-weight:700;vertical-align:top;">Memoria y estándares emergentes ★</td><td style="padding:8px 12px;"><a href="#s611">6.11 Memoria compilada</a> · <a href="#s612">6.12 DocLang</a> · <a href="#s613">6.13 Sistemas de memoria</a></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="s611">6.11 Memoria compilada: de la búsqueda al conocimiento internalizado</h2>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
@@ -19275,81 +19469,15 @@ function memUpdate() {
   }
   reset();
 })();
-</script><span id="s6x"></span><h2 id="s614">6.14 Ejercicio práctico: búsqueda híbrida BM25 + semántica<span class="version-badge">2025-11</span></h2>
-<div class="callout">
-<strong>📓 Ejemplo ejecutable: 06 · búsqueda híbrida</strong>
-    Requiere: <code>pip install rank-bm25 sentence-transformers numpy</code><br/>
-    Coste: ejecutable en CPU (sin GPU). Tiempo estimado: 3–5 minutos en Colab gratuito.<br/>
-<span style="font-size:.78rem;color:var(--muted);">El código completo está en el bloque siguiente; cópialo en un notebook propio (no se distribuye un archivo .ipynb aparte).</span>
+</script><div class="resultado-final">
+<h3>✅ Resultado de este capítulo</h3>
+<p>Distingues recuperar fragmentos de mantener memoria. Sabes qué aporta y qué arriesga una memoria compilada, qué pretende un formato de documento escrito para máquina y por qué un sistema de memoria necesita una puerta de promoción.</p>
 </div>
-<p>La búsqueda híbrida combina recuperación léxica (BM25) y semántica (vectores). Es un patrón muy extendido en producción para cubrir los puntos ciegos de cada enfoque; no es obligatorio: si tu corpus y tus consultas son puramente conceptuales, o puramente de términos exactos, un solo método medido en tu golden dataset puede bastar. Decide con una evaluación, no por costumbre.</p>
-<pre><span class="exec-badge">✓ Ejecutable (requiere dependencias/API key)</span><br/># pip install rank-bm25 sentence-transformers numpy
-from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer, util
-import numpy as np
-
-# Corpus de ejemplo (en producción: tus documentos chunkeados)
-corpus = [
-    "El RGPD establece un plazo de un mes para responder a solicitudes de acceso.",
-    "La garantía legal mínima en la UE es de dos años desde la entrega.",
-    "El AI Act clasifica los sistemas IA en cuatro niveles de riesgo.",
-    "Los sistemas de alto riesgo requieren registro en la base de datos de la UE.",
-    "La temperatura controla la aleatoriedad de las respuestas del modelo.",
-    "BM25 es el algoritmo de recuperación léxica más usado en producción.",
-]
-
-# ── BM25 (léxico) ────────────────────────────────────────────────
-tokenized_corpus = [doc.lower().split() for doc in corpus]
-bm25 = BM25Okapi(tokenized_corpus)
-
-# ── Embedding semántico ──────────────────────────────────────────
-model = SentenceTransformer('all-MiniLM-L6-v2')
-corpus_embeddings = model.encode(corpus, convert_to_tensor=True)
-
-def busqueda_hibrida(query, k=3, alpha=0.5):
-    """
-    Búsqueda híbrida: combina BM25 y similitud semántica.
-    alpha: peso de la búsqueda semántica (0=solo BM25, 1=solo semántica)
-    """
-    # BM25 scores (normalizados a [0,1])
-    bm25_scores = bm25.get_scores(query.lower().split())
-    bm25_scores_norm = bm25_scores / (bm25_scores.max() + 1e-9)
-
-    # Semantic scores
-    query_embedding = model.encode(query, convert_to_tensor=True)
-    semantic_scores = util.cos_sim(query_embedding, corpus_embeddings)[0].numpy()
-
-    # Combinación lineal ponderada (alternativa: Reciprocal Rank Fusion, que no requiere normalizar scores; Cormack et al., 2009)
-    hybrid_scores = (1 - alpha) * bm25_scores_norm + alpha * semantic_scores
-
-    # Top-k resultados
-    top_indices = np.argsort(hybrid_scores)[::-1][:k]
-    return [(corpus[i], round(float(hybrid_scores[i]), 3)) for i in top_indices]
-
-# Prueba con diferentes queries
-queries = [
-    "plazo RGPD solicitud",          # Léxico: cabe esperar ventaja de BM25
-    "cuánto tiempo tengo de garantía",  # Semántico: cabe esperar ventaja del embedding
-    "riesgo reglamento IA",          # Híbrido: ambos aportan
-]
-
-for query in queries:
-    print(f"\nQuery: '{query}'")
-    resultados = busqueda_hibrida(query, k=2, alpha=0.5)
-    for doc, score in resultados:
-        print(f"  [{score:.3f}] {doc[:70]}...")
-
-# ── Comparar alpha values ────────────────────────────────────────
-print("\n=== Efecto del parámetro alpha en 'cuánto tiempo tengo de garantía' ===")
-for alpha in [0.0, 0.3, 0.5, 0.7, 1.0]:
-    top = busqueda_hibrida("cuánto tiempo tengo de garantía", k=1, alpha=alpha)
-    print(f"  alpha={alpha}: [{top[0][1]:.3f}] {top[0][0][:60]}...")
-</pre>
-<p style="font-size:.85em;color:var(--muted);">Este ejemplo usa <code>all-MiniLM-L6-v2</code> con consultas en español. En pruebas del autor (08/12/2026, bancos sintéticos) ese modelo acierta bastante menos en español que en inglés en la recuperación de fragmentos; si tu corpus no está en inglés, consulta el aviso de <a href="#s15">§1.5</a> antes de fiarte de los resultados. La medición es de recuperación de fragmentos: no se generaliza a otras tareas de similitud.</p>
 <div class="nav-caps">
-<a class="nav-cap" href="#cap5b"><div class="nav-dir">← Anterior</div>
-<div data-lab-ref="6"></div>
-<div class="nav-title">Cap. 5B · Entrenar, comprimir y servir</div></a>
+<a class="nav-cap" href="#cap6b"><div class="nav-dir">← Anterior</div>
+<div class="nav-title">Cap. 6B · Grafos e indexación estructural</div></a>
+<a class="nav-cap" href="#cap7"><div class="nav-dir">→ Siguiente</div>
+<div class="nav-title">Cap. 7 · Diagnóstico y optimización RAG</div></a>
 </div>
 
 </section>
@@ -20340,9 +20468,9 @@ if all(v &gt;= 0.8 for v in resultado.values()):
 </pre>
 <p><strong>Cómo leer el resultado.</strong> En la ejecución del 22/12/2026 salió Faithfulness 0,33, Answer Relevancy 0,72, Context Recall 1,00 y Context Precision 1,00. La fidelidad baja tiene una causa visible en los datos: los fragmentos están recortados y no dicen todo lo que las respuestas afirman (la prórroga de dos meses, por ejemplo, no aparece). Pero esa misma prórroga está en la respuesta de referencia, así que un Context Recall de 1,00 es demasiado generoso: el juez se ha contradicho. Antes de actuar sobre una métrica, revisa caso por caso algunas de sus valoraciones. Es una sola ejecución con un modelo local pequeño; con otro juez las cifras cambiarán.</p>
 <div class="nav-caps">
-<a class="nav-cap" href="#cap6"><div class="nav-dir">← Anterior</div>
+<a class="nav-cap" href="#cap6c"><div class="nav-dir">← Anterior</div>
 <div data-lab-ref="7"></div>
-<div class="nav-title">Cap. 6 · Búsqueda vectorial avanzada</div></a>
+<div class="nav-title">Cap. 6C · Memoria y documentos</div></a>
 </div>
 <!-- ═══ CAP 8 ═══ -->
 <!-- ═══ CAP 8 — AMPLIADO ═══ -->
@@ -20872,7 +21000,7 @@ prompt_comprimido = resultado['compressed_prompt']</pre>
 <p>El caching de prefijo de arriba solo ahorra cuando el prompt es <em>idéntico</em> al de una consulta anterior, carácter a carácter. El semantic caching resuelve un caso distinto: consultas <em>parecidas pero no iguales</em> — "¿cuál es la política de vacaciones?" y "¿cuántos días de vacaciones tengo?" — que un usuario de un sistema RAG formula de mil maneras sobre la misma pregunta de fondo. El mecanismo: se embebe la consulta entrante, se busca por similitud contra un índice de consultas ya respondidas, y si la distancia queda por debajo de un umbral, se devuelve la respuesta cacheada sin volver a llamar al LLM.</p>
 <div class="warning">
 <strong>⚠️ El umbral no es un detalle de implementación, es la decisión</strong>
-    Un umbral demasiado laxo devuelve la respuesta de una pregunta distinta que solo se parece en superficie — "¿cuántos días de vacaciones tengo?" y "¿puedo acumular vacaciones al año siguiente?" pueden quedar peligrosamente cerca en el espacio de embeddings sin ser la misma pregunta. Es el mismo riesgo de falso positivo por similitud coseno que ya trata el Cap. 6 para retrieval — aquí la consecuencia es peor, porque la respuesta cacheada se sirve sin que el LLM vuelva a mirar la pregunta real. No lo actives en dominios de alto riesgo (§11) sin medir la tasa de falsos positivos con un golden dataset de pares "parecidos pero distintos", no solo de pares idénticos.
+    Un umbral demasiado laxo devuelve la respuesta de una pregunta distinta que solo se parece en superficie — "¿cuántos días de vacaciones tengo?" y "¿puedo acumular vacaciones al año siguiente?" pueden quedar peligrosamente cerca en el espacio de embeddings sin ser la misma pregunta. Es el mismo riesgo de falso positivo por similitud coseno que ya trata el Cap. 6A para retrieval — aquí la consecuencia es peor, porque la respuesta cacheada se sirve sin que el LLM vuelva a mirar la pregunta real. No lo actives en dominios de alto riesgo (§11) sin medir la tasa de falsos positivos con un golden dataset de pares "parecidos pero distintos", no solo de pares idénticos.
   </div>
 <div class="callout concept">
 <strong>🔍 Caso real: HyperRAG</strong>
@@ -24250,7 +24378,7 @@ pEl.oninput=render; nEl.oninput=render; cEl.oninput=render; render();
 <span id="s88b"></span><h2 id="s104d" data-nivel="profundidad">10.4d Orquestación de agentes en grafo: de la cadena lineal al grafo de ejecución</h2>
 <div class="callout">
 <strong>🧵 Por qué esto no es GraphRAG</strong>
-    El Cap. 6 (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
+    El Cap. 6B (§6.6 y §6.8–<a href="#s610">§6.10</a>) trata grafos de <em>conocimiento</em>: nodos y aristas que representan entidades y relaciones dentro de un corpus. Esta sección trata grafos de <em>ejecución</em>: nodos que son encargos de trabajo y aristas que son dependencias reales entre ellos. Son estructuras distintas que comparten vocabulario por accidente histórico — no confundir un grafo que se consulta con un grafo que se ejecuta.
   </div>
 <p>§8.0b ya estableció que multi-agente es la última capa a considerar, no la primera, y §10.3 (entropía acumulada) ya advirtió que la fiabilidad se multiplica a lo largo de una cadena de agentes, y que cada nodo añade además su propia latencia. Esta sección asume que, para tu caso, esa decisión ya está tomada — el trabajo tiene subtareas genuinamente independientes o dependencias no lineales que un pipeline secuencial no puede expresar bien — y cubre cómo estructurar esa orquestación sin que se vuelva ingobernable. Cuatro bloques, en el orden en que conviene resolverlos.</p>
 <h3>1 · Ver el grafo que ya tienes</h3>
@@ -34232,7 +34360,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Búsqueda aproximada de vecinos más próximos</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo que encuentra los vectores más similares a una query en un índice vectorial, sacrificando una pequeña cantidad de precisión a cambio de una velocidad significativamente mayor que la búsqueda exacta. Los algoritmos más usados en producción son HNSW (Hierarchical Navigable Small World) e IVF+PQ (Inverted File Index + Product Quantization). → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo que encuentra los vectores más similares a una query en un índice vectorial, sacrificando una pequeña cantidad de precisión a cambio de una velocidad significativamente mayor que la búsqueda exacta. Los algoritmos más usados en producción son HNSW (Hierarchical Navigable Small World) e IVF+PQ (Inverted File Index + Product Quantization). → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34270,7 +34398,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">BM25</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de recuperación de información léxica basado en frecuencia de términos y longitud del documento. Funciona especialmente bien para términos exactos, nombres propios, códigos e IDs. En sistemas RAG de producción se combina con búsqueda semántica (búsqueda híbrida) para cubrir los puntos ciegos de cada enfoque. → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de recuperación de información léxica basado en frecuencia de términos y longitud del documento. Funciona especialmente bien para términos exactos, nombres propios, códigos e IDs. En sistemas RAG de producción se combina con búsqueda semántica (búsqueda híbrida) para cubrir los puntos ciegos de cada enfoque. → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34401,7 +34529,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Embedding</span>
 <span class="gterm-cat cat-fundamentos">Fundamentos</span>
 </div>
-<div class="gterm-def">Representación numérica de un texto (o imagen, código, etc.) como un vector en un espacio de alta dimensión (típicamente 768–3072 dimensiones). Textos semánticamente similares tienen embeddings cercanos en ese espacio. La calidad del modelo de embedding es el factor con mayor impacto en la calidad del retrieval en sistemas RAG. → Ver Cap. 2 (Módulo 1) y Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Representación numérica de un texto (o imagen, código, etc.) como un vector en un espacio de alta dimensión (típicamente 768–3072 dimensiones). Textos semánticamente similares tienen embeddings cercanos en ese espacio. La calidad del modelo de embedding es el factor con mayor impacto en la calidad del retrieval en sistemas RAG. → Ver Cap. 2 (Módulo 1) y Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34486,7 +34614,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">GraphRAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Arquitectura que combina búsqueda vectorial con un grafo de conocimiento para recuperar información preservando relaciones, jerarquías y causalidades que la búsqueda vectorial estándar no puede capturar. Útil cuando las preguntas requieren navegar relaciones (dependencias, pertenencia, secuencia) más que encontrar fragmentos similares. → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Arquitectura que combina búsqueda vectorial con un grafo de conocimiento para recuperar información preservando relaciones, jerarquías y causalidades que la búsqueda vectorial estándar no puede capturar. Útil cuando las preguntas requieren navegar relaciones (dependencias, pertenencia, secuencia) más que encontrar fragmentos similares. → Ver Cap. 6B (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34511,7 +34639,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Hit Rate@K</span>
 <span class="gterm-cat cat-calidad">Calidad</span>
 </div>
-<div class="gterm-def">Métrica de evaluación del retrieval: proporción de preguntas del golden dataset para las que el fragmento correcto aparece entre los K primeros resultados recuperados. Umbral recomendado para producción: Hit Rate@5 &gt; 0.85. Si está por debajo, el problema está en el retrieval (embedding o chunking), no en el LLM. → Ver Cap. 6 (Módulo 2) y Cap. 13 (Módulo 3).</div>
+<div class="gterm-def">Métrica de evaluación del retrieval: proporción de preguntas del golden dataset para las que el fragmento correcto aparece entre los K primeros resultados recuperados. Umbral recomendado para producción: Hit Rate@5 &gt; 0.85. Si está por debajo, el problema está en el retrieval (embedding o chunking), no en el LLM. → Ver Cap. 6A (Módulo 2) y Cap. 13 (Módulo 3).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34526,7 +34654,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">HNSW (Hierarchical Navigable Small World)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de indexación vectorial ANN que construye un grafo jerárquico de vecinos. Es el estándar de facto en producción para búsqueda vectorial por su combinación de alta velocidad y alta precisión. Implementado en todas las principales bases de datos vectoriales (Weaviate, Qdrant, pgvector). → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de indexación vectorial ANN que construye un grafo jerárquico de vecinos. Es el estándar de facto en producción para búsqueda vectorial por su combinación de alta velocidad y alta precisión. Implementado en todas las principales bases de datos vectoriales (Weaviate, Qdrant, pgvector). → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34550,7 +34678,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Indexación jerárquica</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Paradigma de indexación RAG en el que el índice de recuperación se construye a partir de la estructura jerárquica del propio documento (tabla de contenidos, capítulos, secciones, subsecciones), sin fragmentar el texto en chunks artificiales de tamaño fijo. Cada nodo del índice corresponde a una unidad semántica real definida por el autor del documento, con sus páginas delimitadas por el TOC original. El texto de cada página se cachea en disco asociado a su nodo. El retrieval combina scoring por títulos de sección y overlap de keywords con el texto de páginas, sin necesidad de modelo de embeddings. Ventaja principal frente al RAG vectorial: preserva el contexto jerárquico y permite recuperar unidades completas de sentido. Límite principal: sin similitud semántica. → Ver Cap. 6, sección 6.7.</div>
+<div class="gterm-def">Paradigma de indexación RAG en el que el índice de recuperación se construye a partir de la estructura jerárquica del propio documento (tabla de contenidos, capítulos, secciones, subsecciones), sin fragmentar el texto en chunks artificiales de tamaño fijo. Cada nodo del índice corresponde a una unidad semántica real definida por el autor del documento, con sus páginas delimitadas por el TOC original. El texto de cada página se cachea en disco asociado a su nodo. El retrieval combina scoring por títulos de sección y overlap de keywords con el texto de páginas, sin necesidad de modelo de embeddings. Ventaja principal frente al RAG vectorial: preserva el contexto jerárquico y permite recuperar unidades completas de sentido. Límite principal: sin similitud semántica. → Ver Cap. 6B, sección 6.7.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34586,7 +34714,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">LightRAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (palabras clave de alto nivel sobre relaciones), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). En el paper gana entre el 61 y el 84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple y queda cerca del empate con GraphRAG (≈50–54 %). Para extracción de calidad conviene ≥32B parámetros (orientativo); con 14B el resultado es aceptable. → Ver Cap. 6, sección 6.8.</div>
+<div class="gterm-def">Framework de recuperación basada en grafos de conocimiento (HKUDS, 2024-2025), diseñado como alternativa más ligera a GraphRAG estándar (Microsoft). Extrae entidades y relaciones de los chunks del documento mediante LLM, construye un grafo de conocimiento (NetworkX por defecto) y vectoriza entidades para búsqueda híbrida. Cinco modos de retrieval: <code>naive</code> (vectorial), <code>local</code> (vecinos del grafo), <code>global</code> (palabras clave de alto nivel sobre relaciones), <code>hybrid</code> (local + global) y <code>mix</code> (grafo + vectores + reranking). Menor coste de indexación que GraphRAG estándar (~30-150 LLM calls vs 100-500+). En el paper gana entre el 61 y el 84 % de las comparaciones de comprehensiveness frente a un RAG vectorial simple y queda cerca del empate con GraphRAG (≈50–54 %). Para extracción de calidad conviene ≥32B parámetros (orientativo); con 14B el resultado es aceptable. → Ver Cap. 6B, sección 6.8.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34661,7 +34789,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">MMR (Maximal Marginal Relevance)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de selección de fragmentos para retrieval que maximiza simultáneamente la relevancia respecto a la query y la diversidad respecto a los fragmentos ya seleccionados. Controla el equilibrio con el parámetro λ ∈ [0,1]: λ=1 es relevancia pura, λ=0,5 es equilibrio relevancia/diversidad. Clave en corpus con documentos solapados y preguntas exploratorias. → Ver Cap. 6.3b (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de selección de fragmentos para retrieval que maximiza simultáneamente la relevancia respecto a la query y la diversidad respecto a los fragmentos ya seleccionados. Controla el equilibrio con el parámetro λ ∈ [0,1]: λ=1 es relevancia pura, λ=0,5 es equilibrio relevancia/diversidad. Clave en corpus con documentos solapados y preguntas exploratorias. → Ver Cap. 6A.3b (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34722,14 +34850,14 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Nodo semántico</span>
 <span class="gterm-cat cat-autor" style="font-weight:700;">★ Concepto del autor</span>
 </div>
-<div class="gterm-def">Unidad de recuperación que respeta la intención estructural del autor del documento. Su tamaño no es fijo: puede abarcar una página o veinte, dependiendo de la extensión de esa sección en el documento original. Se distingue del <em>chunk artificial</em> (partición de tamaño fijo impuesta sobre el texto sin respetar fronteras semánticas). Operativamente, un nodo semántico es un nodo del árbol jerárquico construido a partir del TOC del documento, con sus páginas delimitadas. → Ver Cap. 6, sección 6.7.2.</div>
+<div class="gterm-def">Unidad de recuperación que respeta la intención estructural del autor del documento. Su tamaño no es fijo: puede abarcar una página o veinte, dependiendo de la extensión de esa sección en el documento original. Se distingue del <em>chunk artificial</em> (partición de tamaño fijo impuesta sobre el texto sin respetar fronteras semánticas). Operativamente, un nodo semántico es un nodo del árbol jerárquico construido a partir del TOC del documento, con sus páginas delimitadas. → Ver Cap. 6B, sección 6.7.2.</div>
 </div>
 <div class="gterm" id="g-num-ctx">
 <div class="gterm-header">
 <span class="gterm-nombre">num_ctx (Ollama)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 4.096 con menos de 24 GiB de VRAM (mayor con más VRAM). Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (en un 7B con GQA, ≈0,5 GB de caché KV por cada 8K tokens; más en modelos sin GQA) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6, sección <a href="#s610">6.10</a>.</div>
+<div class="gterm-def">Parámetro de Ollama que determina la longitud máxima de la ventana de contexto (en tokens). Valor por defecto: 4.096 con menos de 24 GiB de VRAM (mayor con más VRAM). Para LightRAG o GraphRAG se requiere mínimo 16.384 y se recomienda 32.768. Aumentar <code>num_ctx</code> incrementa el consumo de RAM (en un 7B con GQA, ≈0,5 GB de caché KV por cada 8K tokens; más en modelos sin GQA) y reduce la velocidad de generación. Se configura via <code>"options": {"num_ctx": 32768}</code> en la llamada a la API de Ollama. → Ver Cap. 6B, sección <a href="#s610">6.10</a>.</div>
 </div>
 <!-- O -->
 <div id="g-o" style="scroll-margin-top:80px;"></div>
@@ -34818,7 +34946,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Vectorless RAG</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Variante de RAG en la que el retrieval se realiza sin convertir el texto en vectores ni usar una base de datos vectorial. El retrieval se basa en señales no-vectoriales: overlap de tokens (keywords normalizados), scoring por títulos de sección, posición en la estructura jerárquica del documento. Ventajas: sin dependencia de modelo de embeddings, sin vector DB, funciona en hardware sin GPU, determinista. Límite principal: no captura similitud semántica — sinónimos o paráfrasis no producen matches. Arquitecturalmente compatible con indexación jerárquica y complementario a sistemas de embeddings añadidos como capa adicional. → Ver Cap. 6, sección 6.7.</div>
+<div class="gterm-def">Variante de RAG en la que el retrieval se realiza sin convertir el texto en vectores ni usar una base de datos vectorial. El retrieval se basa en señales no-vectoriales: overlap de tokens (keywords normalizados), scoring por títulos de sección, posición en la estructura jerárquica del documento. Ventajas: sin dependencia de modelo de embeddings, sin vector DB, funciona en hardware sin GPU, determinista. Límite principal: no captura similitud semántica — sinónimos o paráfrasis no producen matches. Arquitecturalmente compatible con indexación jerárquica y complementario a sistemas de embeddings añadidos como capa adicional. → Ver Cap. 6B, sección 6.7.</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -34846,14 +34974,14 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-nombre">Re-ranking</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval (orden de magnitud sin fuente: 8–20%) a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6 y 6.3b (Módulo 2).</div>
+<div class="gterm-def">Paso opcional tras el retrieval inicial que reordena los candidatos recuperados usando un modelo más preciso (cross-encoder o API de re-ranking como Cohere Rerank). Mejora la calidad del retrieval (orden de magnitud sin fuente: 8–20%) a costa de latencia y coste adicionales. Recomendado para sistemas de Nivel 2+ donde la calidad supera en importancia a la latencia. <strong>Dos dimensiones:</strong> re-ranking por <em>relevancia</em> (cross-encoders, Cohere, BGE, Jina) y re-ranking por <em>diversidad</em> (MMR), que evita que el top-K quede saturado de fragmentos redundantes. → Ver Cap. 6A y 6.3b (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
 <span class="gterm-nombre">Reciprocal Rank Fusion (RRF)</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Algoritmo de fusión de resultados de búsqueda que combina listas de rankings de múltiples sistemas (BM25 + vectorial) usando solo los rangos, sin necesidad de normalizar las puntuaciones. Robusto y simple, es el estándar en búsqueda híbrida. → Ver Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Algoritmo de fusión de resultados de búsqueda que combina listas de rankings de múltiples sistemas (BM25 + vectorial) usando solo los rangos, sin necesidad de normalizar las puntuaciones. Robusto y simple, es el estándar en búsqueda híbrida. → Ver Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm" id="gt-reflections-glos">
 <div class="gterm-header">
@@ -35034,7 +35162,7 @@ Son dos evaluaciones distintas. La AIPD (art. 35 RGPD) parte del tratamiento de 
 <span class="gterm-en">Vector database</span>
 <span class="gterm-cat cat-arquitectura">Arquitectura</span>
 </div>
-<div class="gterm-def">Tipo de base de datos especializada en almacenar y consultar embeddings de forma eficiente. La operación principal es "encontrar los K vectores más similares a este vector de consulta". Las principales opciones son Pinecone (SaaS), Weaviate y Qdrant (open source auto-alojable) y pgvector (extensión de PostgreSQL). → Ver Cap. 1 (Módulo 1) y Cap. 6 (Módulo 2).</div>
+<div class="gterm-def">Tipo de base de datos especializada en almacenar y consultar embeddings de forma eficiente. La operación principal es "encontrar los K vectores más similares a este vector de consulta". Las principales opciones son Pinecone (SaaS), Weaviate y Qdrant (open source auto-alojable) y pgvector (extensión de PostgreSQL). → Ver Cap. 1 (Módulo 1) y Cap. 6A (Módulo 2).</div>
 </div>
 <div class="gterm">
 <div class="gterm-header">
@@ -36085,10 +36213,10 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
     {c:"rag", k:["chunk","chunking","segmentación","fragmento"], label:"Chunking y estrategias de segmentación", desc:"Fixed, sliding window, semántico, recursivo. Tamaño de chunk y solapamiento.", where:"Cap. 1", href:"#cap1"},
     {c:"rag", k:["reranker","reranking","cross-encoder"], label:"Reranking y cross-encoders", desc:"Reordenación de candidatos recuperados para mejorar la precisión del contexto.", where:"Cap. 1 y Cap. 7", href:"#cap7"},
     {c:"rag", k:["raft","retrieval augmented fine-tuning"], label:"RAFT — Retrieval Augmented Fine-Tuning", desc:"Fine-tuning combinado con documentos de RAG para aprendizaje del dominio.", where:"Cap. 1 (sec. 1.6b)", href:"#s-puente-lora"},
-    {c:"rag", k:["lightrag","knowledge graph rag"], label:"LightRAG — Knowledge Graph RAG", desc:"Combina grafo de conocimiento + RAG vectorial. Consultas naive/local/global/hybrid.", where:"Cap. 6 (sec. 6.8)", href:"#s68"},
+    {c:"rag", k:["lightrag","knowledge graph rag"], label:"LightRAG — Knowledge Graph RAG", desc:"Combina grafo de conocimiento + RAG vectorial. Consultas naive/local/global/hybrid.", where:"Cap. 6B (sec. 6.8)", href:"#s68"},
     {c:"rag", k:["hallucination","alucinación","confabulation"], label:"Alucinación en RAG", desc:"Por qué el LLM puede alucinoar incluso con contexto correcto. Defensa en profundidad.", where:"Cap. 1 (Lección real) y Cap. 7", href:"#cap7"},
     {c:"rag", k:["diagnóstico rag","rag failure","fallo rag","recall","mrr"], label:"Diagnóstico y optimización RAG", desc:"Métricas: Recall@k, MRR, precisión por chunk. Depuración sistemática de fallos.", where:"Cap. 7", href:"#cap7"},
-    {c:"rag", k:["hybrid search","búsqueda híbrida","bm25","sparse","dense"], label:"Búsqueda híbrida (dense + sparse)", desc:"Combinar BM25 (keywords) con búsqueda vectorial densa para mayor cobertura.", where:"Cap. 6 y Cap. 7", href:"#cap6"},
+    {c:"rag", k:["hybrid search","búsqueda híbrida","bm25","sparse","dense"], label:"Búsqueda híbrida (dense + sparse)", desc:"Combinar BM25 (keywords) con búsqueda vectorial densa para mayor cobertura.", where:"Cap. 6A y Cap. 7", href:"#cap6"},
     // Arquitectura
     {c:"arquitectura", k:["moe","mixture of experts","expertos"], label:"Mixture of Experts (MoE)", desc:"Activación selectiva de subredes. Parámetros totales vs. activos, load balancing.", where:"Cap. 5 (sec. 5.7b)", href:"#s57b"},
     {c:"arquitectura", k:["gqa","grouped query attention","multi-query"], label:"GQA / MQA — atención agrupada", desc:"Reducción del KV-cache, mayor eficiencia en inferencia, calidad comparable.", where:"Cap. 5 (sec. 5.5c)", href:"#s55c"},
@@ -36099,7 +36227,7 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
     {c:"arquitectura", k:["goodput","tpot","time per output token","chunked prefill","kv cache fp8","cuantizacion cache kv","slo","objetivo de servicio"], label:"Goodput, TPOT, chunked prefill y caché KV cuantizada", desc:"Qué mide el goodput frente al rendimiento, en qué se parecen y se distinguen TPOT e ITL, qué hace el chunked prefill y qué cambia con una caché KV en FP8.", where:"Cap. 5 (sec. 5.7d)", href:"#s57d-matiz-2026-10"},
     {c:"arquitectura", k:["expert parallelism","dispatch combine","grouped gemm","moe en produccion","como se sirve un moe"], label:"Cómo se sirve un modelo MoE: routing, dispatch/combine y expert parallelism", desc:"Del router a las matrices, tensor/expert/data parallel, topología NVLink/InfiniBand, y qué optimizaciones cambian el resultado y cuáles no.", where:"Cap. 5 (sec. 5.7g)", href:"#s57g"},
     {c:"arquitectura", k:["desequilibrio de carga moe","load imbalance","expertos calientes","replicacion de expertos"], label:"Desequilibrio de carga en MoE: por qué la media no basta", desc:"Desequilibrio de experto vs. de petición, tail latency, y el coste de memoria de replicar un experto caliente.", where:"Cap. 5 (sec. 5.7g.5)", href:"#s57g"},
-    {c:"arquitectura", k:["vectorstore","vector store","pgvector","chroma","weaviate","qdrant"], label:"Bases de datos vectoriales", desc:"Pgvector, Chroma, Weaviate, Qdrant, Pinecone. Indexación HNSW, IVF.", where:"Cap. 6", href:"#cap6"},
+    {c:"arquitectura", k:["vectorstore","vector store","pgvector","chroma","weaviate","qdrant"], label:"Bases de datos vectoriales", desc:"Pgvector, Chroma, Weaviate, Qdrant, Pinecone. Indexación HNSW, IVF.", where:"Cap. 6A", href:"#cap6"},
     {c:"arquitectura", k:["agente","agent","agentic","multi-agent","orquestador"], label:"Agentes y sistemas multi-agente", desc:"Qué son los agentes, entropía acumulada, cuando NO usar agentes.", where:"Cap. 10", href:"#cap10"},
     {c:"arquitectura", k:["mlops","ci/cd ia","pipeline mlops","drift"], label:"MLOps para sistemas RAG", desc:"Versionado de modelos, drift detection, pipelines de re-entrenamiento.", where:"Cap. 15", href:"#cap15"},
     // Entrenamiento
@@ -36139,7 +36267,7 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
     {c:"agentes", k:["entropía acumulada","compound error","fiabilidad agente"], label:"Entropía acumulada en agentes", desc:"Por qué la fiabilidad se degrada multiplicativamente en cadenas de agentes.", where:"Cap. 10 (sec. 10.3)", href:"#cap10"},
     {c:"agentes", k:["escalera ia","nivel arquitectura","nivel 0 1 2 3"], label:"La Escalera de la IA — niveles de arquitectura", desc:"Nivel 0 (sin LLM) → Nivel 3 (agente). Cuándo cada nivel es apropiado.", where:"Cap. 9 (sec. 9.9)", href:"#cap9"},
     {c:"agentes", k:["herramienta","tool use","function calling","tools"], label:"Tool use / Function calling", desc:"Cómo los LLM llaman funciones externas. Formatos JSON, validación, seguridad.", where:"Cap. 10", href:"#cap10"},
-    {c:"agentes", k:["memory","memoria agente","agent memory","episodic"], label:"Memoria en sistemas agenticos", desc:"Memoria episódica, semántica, de trabajo. Persistencia entre sesiones.", where:"Cap. 10 y Cap. 6 (sec. 6.11)", href:"#s611"},
+    {c:"agentes", k:["memory","memoria agente","agent memory","episodic"], label:"Memoria en sistemas agenticos", desc:"Memoria episódica, semántica, de trabajo. Persistencia entre sesiones.", where:"Cap. 10 y Cap. 6C (sec. 6.11)", href:"#s611"},
     {c:"agentes", k:["mcp","model context protocol","a2a","agent2agent","interoperabilidad agentes"], label:"MCP y A2A — interoperabilidad entre agentes", desc:"MCP estandariza agente→herramienta, A2A estandariza agente→agente. Donados a Linux Foundation.", where:"Cap. 10 (sec. 10.10)", href:"#s10mcp"},
     {c:"agentes", k:["skill","skills","memoria procedural","coala","divulgación progresiva","progressive disclosure","skill shadowing"], label:"Skills: memoria procedural y divulgación progresiva", desc:"La capa de conocimiento procedural que la memoria episódica/semántica no cubre — anatomía, coste por divulgación progresiva, patologías de biblioteca grande.", where:"Cap. 10 (sec. 10.9.8)", href:"#s1098"},
     {c:"agentes", k:["identidad de agente","agent identity","estonia","delegación","revocación de credenciales"], label:"Identidad y credenciales delegadas de agente", desc:"Código de identificación para IA en Estonia: credencial delegada, alcance limitado, revocación — no personalidad jurídica.", where:"Cap. 10 (sec. 10.10.2)", href:"#s10mcp"},
@@ -36171,27 +36299,27 @@ document.addEventListener('DOMContentLoaded', renderLabRefs);
     {c:"entrenamiento", k:["fine-tuning", "como aprende de pocos ejemplos", "preentrenamiento como mapa"], label:"Fine-tuning: cómo un modelo inmenso aprende de pocos ejemplos", desc:"Por qué unos cientos de ejemplos bastan para especializar un modelo preentrenado con billones de tokens.", where:"Cap. 5 (sec. 5.7)", href:"#s57"},
     {c:"arquitectura", k:["cpu vs gpu vs lpu", "chip para ia", "hardware de inferencia"], label:"Arquitecturas de hardware: por qué el chip importa tanto como el modelo", desc:"Tabla comparativa CPU/GPU/LPU: el tradeoff entre mover datos y calcular, chip a chip.", where:"Cap. 5 (sec. 5.7e)", href:"#s57e"},
     {c:"entrenamiento", k:["leyes de escalado", "scaling laws", "kaplan", "chinchilla", "cuantos datos necesita el modelo"], label:"Leyes de escalado: cuántos datos necesita tu modelo", desc:"Kaplan et al. y la corrección de Chinchilla — cuánto invertir en parámetros vs. tokens de entrenamiento.", where:"Cap. 5 (sec. 5.7f)", href:"#s57f"},
-    {c:"rag", k:["busqueda semantica limite", "codigos exactos", "ids no semanticos"], label:"El punto ciego de la búsqueda semántica", desc:"Por qué un código de contrato o un ID de producto no se recupera bien con similitud vectorial pura.", where:"Cap. 6 (sec. 6.1)", href:"#s61"},
-    {c:"rag", k:["bm25", "busqueda hibrida", "vectorial mas lexica"], label:"La búsqueda híbrida: BM25 + vectorial", desc:"Caso Meridian: por qué combinar léxico y semántico resuelve lo que cada uno falla por separado.", where:"Cap. 6 (sec. 6.2)", href:"#s62"},
-    {c:"rag", k:["re-ranking", "cross-encoder", "bge-reranker"], label:"Re-ranking: el paso que separa lo bueno de lo excelente", desc:"Comparativa de enfoques de reranking y su ganancia típica de calidad tras el retrieval inicial.", where:"Cap. 6 (sec. 6.3)", href:"#s63"},
-    {c:"rag", k:["diversidad en retrieval", "mmr", "redundancia de fragmentos"], label:"Re-ranking con diversidad: cuando la relevancia no es suficiente", desc:"El problema de la periferia del corpus: por qué maximizar solo relevancia recupera fragmentos redundantes.", where:"Cap. 6 (sec. 6.3b)", href:"#s63b"},
-    {c:"rag", k:["hnsw", "ivf pq", "ann", "indices vectoriales", "busqueda aproximada"], label:"Índices ANN: la ingeniería detrás de la velocidad", desc:"HNSW, IVF+PQ, Flat, LSH — qué algoritmo de búsqueda aproximada conviene según escala y precisión requerida.", where:"Cap. 6 (sec. 6.4)", href:"#s64"},
-    {c:"evaluacion", k:["hit rate", "mrr", "recall", "ndcg", "metricas de retrieval"], label:"Métricas de evaluación del retrieval", desc:"Hit Rate@5, MRR, Recall@10, NDCG — qué mide cada una y sus umbrales orientativos en producción.", where:"Cap. 6 (sec. 6.5)", href:"#s65"},
-    {c:"evaluacion", k:["techo del oraculo", "oracle ceiling", "diagnostico de tres ramas"], label:"El techo del oráculo: la medida que decide si el retrieval es tu problema", desc:"Pasar solo el fragmento correcto, sin buscador: separa si el problema es del modelo o de la recuperación.", where:"Cap. 6 (sec. 6.5a)", href:"#s65a"},
-    {c:"rag", k:["resolucion de entidades", "taxonomia vs ontologia", "capa semantica", "grafo de conocimiento"], label:"Antes de GraphRAG: seis términos que se confunden", desc:"Resolución de entidades, taxonomía, ontología, capa semántica, mapeo semántico, grafo de conocimiento — seis capas de madurez distintas.", where:"Cap. 6 (sec. 6.5b)", href:"#s65b"},
-    {c:"rag", k:["resolucion de identidad en ingesta", "claims financieros", "resultado neto consolidado", "claimprint", "abstain"], label:"La misma resolución de identidad, pero en la ingesta, no en la consulta", desc:"Documentos no estructurados (PDFs financieros) con métricas adyacentes ambiguas — resolver identidad al extraer, con abstención cuando no se puede verificar.", where:"Cap. 6 (sec. 6.5b)", href:"#s65b"},
-    {c:"rag", k:["graphrag", "comunidades", "extraccion de entidades y relaciones"], label:"GraphRAG: cuando las relaciones importan más que los fragmentos", desc:"Pipeline operativo interactivo: extracción, grafo, communities, summaries, retrieval híbrido.", where:"Cap. 6 (sec. 6.6)", href:"#s66"},
-    {c:"rag", k:["limites de graphrag", "grafo de aristas binarias", "informacion que un grafo no puede representar"], label:"Lo que un grafo plano no puede representar — y qué hacer con eso", desc:"Dos límites demostrables del formalismo de grafo de aristas binarias, más allá de la falta de identidad de un vector.", where:"Cap. 6 (sec. 6.6b)", href:"#s66b"},
-    {c:"rag", k:["indexacion jerarquica", "toc como indice", "estructura del documento"], label:"Indexación jerárquica: cuando la estructura del documento es el índice", desc:"Tercer paradigma de indexación: la jerarquía del propio documento (capítulos, secciones) como índice de recuperación.", where:"Cap. 6 (sec. 6.7)", href:"#s67"},
-    {c:"rag", k:["raptor", "arbol de resumenes", "clustering recursivo"], label:"RAPTOR: el árbol de resúmenes entre el padre-hijo y el grafo", desc:"Sarthi et al. — árbol de abstracción recursiva para preguntas multi-hop sin el coste de extraer un grafo completo.", where:"Cap. 6 (sec. 6.7.4)", href:"#s674"},
-    {c:"rag", k:["pageindex", "lightrag", "arquitectura hibrida de tres capas"], label:"Arquitectura híbrida: PageIndex + LightRAG + embeddings", desc:"Diseño donde la query determina dinámicamente qué capa de indexación se activa.", where:"Cap. 6 (sec. 6.9)", href:"#s69"},
-    {c:"rag", k:["obsidian", "claude code", "grafo de conocimiento personal", "caso real graphrag"], label:"Caso real: grafo de conocimiento personal con Obsidian + Claude Code", desc:"Implementación completa de la arquitectura híbrida sobre PDFs dispersos, con herramientas locales.", where:"Cap. 6 (sec. 6.9.4)", href:"#s69-caso"},
-    {c:"rag", k:["graphrag local", "ollama num_ctx", "lightrag sin gpu"], label:"Viabilidad real de GraphRAG con modelos locales", desc:"Los números reales de indexación con Ollama sin GPU dedicada — la barrera del num_ctx por defecto.", where:"Cap. 6 (sec. 6.10)", href:"#s610"},
-    {c:"rag", k:["doclang", "documento escrito para la maquina", "estandar emergente 2026"], label:"DocLang: cuando el documento se escribe para la máquina", desc:"Estándar emergente (jun. 2026) sin adopción consolidada — debate abierto, no solución establecida.", where:"Cap. 6 (sec. 6.12)", href:"#s612"},
-    {c:"rag", k:["notebook busqueda hibrida", "ejercicio bm25", "rank-bm25"], label:"Ejercicio práctico: búsqueda híbrida BM25 + semántica", desc:"Notebook ejecutable en Colab gratuito: BM25 + embeddings combinados, sin GPU.", where:"Cap. 6 (sec. 6.x)", href:"#s6x"},
-    {c:"agentes", k:["de rag a memoria", "cuando retrieval no basta", "limite de rag"], label:"De RAG a sistemas de memoria: cuándo el retrieval no es suficiente", desc:"La frontera entre un sistema RAG sofisticado y un sistema de memoria persistente — RAG encuentra, no recuerda.", where:"Cap. 6 (sec. 6.13)", href:"#s613"},
-    {c:"agentes", k:["puerta de promocion", "memoria durable vs ruido efimero", "envenenamiento de memoria"], label:"La puerta de promoción: el componente más crítico", desc:"El mecanismo que decide qué observaciones se vuelven memoria durable — sin él, la memoria se autocontamina.", where:"Cap. 6 (sec. 6.13.4)", href:"#ca-puerta-promocion"},
-    {c:"agentes", k:["doble via de promocion", "deliberacion perdida", "boeing mcas"], label:"El límite de la puerta de promoción: la deliberación que no cabe en un campo", desc:"El sistema guardó la respuesta, perdió la deliberación — patrón documentado en ERP, historia clínica y el caso Boeing MCAS.", where:"Cap. 6 (sec. 6.13.6)", href:"#s6136"},
+    {c:"rag", k:["busqueda semantica limite", "codigos exactos", "ids no semanticos"], label:"El punto ciego de la búsqueda semántica", desc:"Por qué un código de contrato o un ID de producto no se recupera bien con similitud vectorial pura.", where:"Cap. 6A (sec. 6.1)", href:"#s61"},
+    {c:"rag", k:["bm25", "busqueda hibrida", "vectorial mas lexica"], label:"La búsqueda híbrida: BM25 + vectorial", desc:"Caso Meridian: por qué combinar léxico y semántico resuelve lo que cada uno falla por separado.", where:"Cap. 6A (sec. 6.2)", href:"#s62"},
+    {c:"rag", k:["re-ranking", "cross-encoder", "bge-reranker"], label:"Re-ranking: el paso que separa lo bueno de lo excelente", desc:"Comparativa de enfoques de reranking y su ganancia típica de calidad tras el retrieval inicial.", where:"Cap. 6A (sec. 6.3)", href:"#s63"},
+    {c:"rag", k:["diversidad en retrieval", "mmr", "redundancia de fragmentos"], label:"Re-ranking con diversidad: cuando la relevancia no es suficiente", desc:"El problema de la periferia del corpus: por qué maximizar solo relevancia recupera fragmentos redundantes.", where:"Cap. 6A (sec. 6.3b)", href:"#s63b"},
+    {c:"rag", k:["hnsw", "ivf pq", "ann", "indices vectoriales", "busqueda aproximada"], label:"Índices ANN: la ingeniería detrás de la velocidad", desc:"HNSW, IVF+PQ, Flat, LSH — qué algoritmo de búsqueda aproximada conviene según escala y precisión requerida.", where:"Cap. 6A (sec. 6.4)", href:"#s64"},
+    {c:"evaluacion", k:["hit rate", "mrr", "recall", "ndcg", "metricas de retrieval"], label:"Métricas de evaluación del retrieval", desc:"Hit Rate@5, MRR, Recall@10, NDCG — qué mide cada una y sus umbrales orientativos en producción.", where:"Cap. 6A (sec. 6.5)", href:"#s65"},
+    {c:"evaluacion", k:["techo del oraculo", "oracle ceiling", "diagnostico de tres ramas"], label:"El techo del oráculo: la medida que decide si el retrieval es tu problema", desc:"Pasar solo el fragmento correcto, sin buscador: separa si el problema es del modelo o de la recuperación.", where:"Cap. 6A (sec. 6.5a)", href:"#s65a"},
+    {c:"rag", k:["resolucion de entidades", "taxonomia vs ontologia", "capa semantica", "grafo de conocimiento"], label:"Antes de GraphRAG: seis términos que se confunden", desc:"Resolución de entidades, taxonomía, ontología, capa semántica, mapeo semántico, grafo de conocimiento — seis capas de madurez distintas.", where:"Cap. 6B (sec. 6.5b)", href:"#s65b"},
+    {c:"rag", k:["resolucion de identidad en ingesta", "claims financieros", "resultado neto consolidado", "claimprint", "abstain"], label:"La misma resolución de identidad, pero en la ingesta, no en la consulta", desc:"Documentos no estructurados (PDFs financieros) con métricas adyacentes ambiguas — resolver identidad al extraer, con abstención cuando no se puede verificar.", where:"Cap. 6B (sec. 6.5b)", href:"#s65b"},
+    {c:"rag", k:["graphrag", "comunidades", "extraccion de entidades y relaciones"], label:"GraphRAG: cuando las relaciones importan más que los fragmentos", desc:"Pipeline operativo interactivo: extracción, grafo, communities, summaries, retrieval híbrido.", where:"Cap. 6B (sec. 6.6)", href:"#s66"},
+    {c:"rag", k:["limites de graphrag", "grafo de aristas binarias", "informacion que un grafo no puede representar"], label:"Lo que un grafo plano no puede representar — y qué hacer con eso", desc:"Dos límites demostrables del formalismo de grafo de aristas binarias, más allá de la falta de identidad de un vector.", where:"Cap. 6B (sec. 6.6b)", href:"#s66b"},
+    {c:"rag", k:["indexacion jerarquica", "toc como indice", "estructura del documento"], label:"Indexación jerárquica: cuando la estructura del documento es el índice", desc:"Tercer paradigma de indexación: la jerarquía del propio documento (capítulos, secciones) como índice de recuperación.", where:"Cap. 6B (sec. 6.7)", href:"#s67"},
+    {c:"rag", k:["raptor", "arbol de resumenes", "clustering recursivo"], label:"RAPTOR: el árbol de resúmenes entre el padre-hijo y el grafo", desc:"Sarthi et al. — árbol de abstracción recursiva para preguntas multi-hop sin el coste de extraer un grafo completo.", where:"Cap. 6B (sec. 6.7.4)", href:"#s674"},
+    {c:"rag", k:["pageindex", "lightrag", "arquitectura hibrida de tres capas"], label:"Arquitectura híbrida: PageIndex + LightRAG + embeddings", desc:"Diseño donde la query determina dinámicamente qué capa de indexación se activa.", where:"Cap. 6B (sec. 6.9)", href:"#s69"},
+    {c:"rag", k:["obsidian", "claude code", "grafo de conocimiento personal", "caso real graphrag"], label:"Caso real: grafo de conocimiento personal con Obsidian + Claude Code", desc:"Implementación completa de la arquitectura híbrida sobre PDFs dispersos, con herramientas locales.", where:"Cap. 6B (sec. 6.9.4)", href:"#s69-caso"},
+    {c:"rag", k:["graphrag local", "ollama num_ctx", "lightrag sin gpu"], label:"Viabilidad real de GraphRAG con modelos locales", desc:"Los números reales de indexación con Ollama sin GPU dedicada — la barrera del num_ctx por defecto.", where:"Cap. 6B (sec. 6.10)", href:"#s610"},
+    {c:"rag", k:["doclang", "documento escrito para la maquina", "estandar emergente 2026"], label:"DocLang: cuando el documento se escribe para la máquina", desc:"Estándar emergente (jun. 2026) sin adopción consolidada — debate abierto, no solución establecida.", where:"Cap. 6C (sec. 6.12)", href:"#s612"},
+    {c:"rag", k:["notebook busqueda hibrida", "ejercicio bm25", "rank-bm25"], label:"Ejercicio práctico: búsqueda híbrida BM25 + semántica", desc:"Notebook ejecutable en Colab gratuito: BM25 + embeddings combinados, sin GPU.", where:"Cap. 6A (sec. 6.x)", href:"#s6x"},
+    {c:"agentes", k:["de rag a memoria", "cuando retrieval no basta", "limite de rag"], label:"De RAG a sistemas de memoria: cuándo el retrieval no es suficiente", desc:"La frontera entre un sistema RAG sofisticado y un sistema de memoria persistente — RAG encuentra, no recuerda.", where:"Cap. 6C (sec. 6.13)", href:"#s613"},
+    {c:"agentes", k:["puerta de promocion", "memoria durable vs ruido efimero", "envenenamiento de memoria"], label:"La puerta de promoción: el componente más crítico", desc:"El mecanismo que decide qué observaciones se vuelven memoria durable — sin él, la memoria se autocontamina.", where:"Cap. 6C (sec. 6.13.4)", href:"#ca-puerta-promocion"},
+    {c:"agentes", k:["doble via de promocion", "deliberacion perdida", "boeing mcas"], label:"El límite de la puerta de promoción: la deliberación que no cabe en un campo", desc:"El sistema guardó la respuesta, perdió la deliberación — patrón documentado en ERP, historia clínica y el caso Boeing MCAS.", where:"Cap. 6C (sec. 6.13.6)", href:"#s6136"},
     {c:"produccion", k:["diagnostico de capas del prompt", "que capa del problema tengo"], label:"Antes de optimizar el prompt: ¿qué capa del problema tienes realmente?", desc:"Tres capas acumulativas — prompt, contexto, verificación — y cómo diagnosticar cuál falla antes de construir.", where:"Cap. 8 (sec. 8.0b)", href:"#s80b"},
     {c:"produccion", k:["langsmith", "promptlayer", "gestion de prompts", "versionado de prompts"], label:"Gestión de prompts en producción", desc:"Herramientas de versionado y trazabilidad de prompts — el hash del prompt junto a cada respuesta en los logs.", where:"Cap. 8 (sec. 8.7)", href:"#cap87"},
     {c:"produccion", k:["prompt como deuda tecnica", "caducidad del prompt", "el modelo cambio debajo"], label:"El prompt como deuda técnica: la caducidad que no depende de ti", desc:"El prompt puede quedar obsoleto sin que nadie lo toque, porque el modelo que hay debajo cambió.", where:"Cap. 8 (sec. 8.7b)", href:"#s87b"},
