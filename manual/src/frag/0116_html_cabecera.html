@@ -64,7 +64,7 @@
     La lección operativa: una ventana de contexto grande permite al modelo <em>procesar</em> volúmenes extensos, pero no garantiza que <em>comprenda profundamente</em> ese volumen. Para tareas de razonamiento sobre el conjunto del input, la diferencia entre la longitud aceptada y la longitud realmente utilizable sigue siendo grande. Esto es independiente del fenómeno "lost in the middle" — los expertos humanos también tienen ese límite, pero los modelos no han cerrado significativamente la brecha pese a las mejoras en sus ventanas. Cuando la tarea requiere comprensión profunda y no solo recuperación, la arquitectura RAG con descomposición sigue produciendo resultados más fiables que un único pase sobre contexto largo.
   </div>
 <div class="quiz-cp" id="quiz-cap5">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>Temperatura = 0 vs. temperatura = 2 sobre la misma distribución de tokens. ¿Cuál es el efecto correcto?</div>
 <div class="quiz-opts">
@@ -89,6 +89,24 @@
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',2,this,true,'Correcto. La distinción determina dónde buscar la causa: una alucinación intrínseca señala un problema en la generación (el modelo ignoró el contexto correcto); una extrínseca señala un problema en el retrieval o en la base de conocimiento (el modelo generó sin apoyo).')">La intrínseca contradice el contexto proporcionado; la extrínseca introduce información no presente en el contexto</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',2,this,false,'Incorrecto. La distinción no depende del tamaño del modelo sino de la relación entre el output y el contexto proporcionado. Ambas pueden ser graves según el dominio y el uso.')">La intrínseca ocurre en modelos pequeños; la extrínseca en modelos grandes</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',2,this,false,'Incorrecto. La distinción no depende del tamaño del modelo sino de la relación entre el output y el contexto proporcionado. Ambas pueden ser graves según el dominio y el uso.')">La extrínseca es siempre más grave porque el modelo inventa fuentes</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>El modelo ha escrito al principio de su respuesta una afirmación falsa. ¿Qué suele pasar con el resto?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',3,this,true,'Correcto. Genera token a token y se compromete con lo ya escrito (§5.3).')">Se construye condicionado por ella y tiende a sostenerla</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',3,this,false,'Incorrecto. Genera token a token y se compromete con lo ya escrito (§5.3).')">Se corrige solo, porque genera la respuesta completa a la vez</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',3,this,false,'Incorrecto. Genera token a token y se compromete con lo ya escrito (§5.3).')">No le afecta, porque cada token se elige por separado</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Preguntas por un hecho posterior a la fecha de corte del modelo, sin darle fuentes. ¿Qué riesgo hay?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',4,this,false,'Incorrecto. No saber algo no le impide generar; tampoco conoce con precisión su propio corte (§5.6).')">Que devuelva un error indicando que el dato no existe</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5',4,this,true,'Correcto. No saber algo no le impide generar; tampoco conoce con precisión su propio corte (§5.6).')">Que invente una respuesta plausible y la dé con seguridad</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5',4,this,false,'Incorrecto. No saber algo no le impide generar; tampoco conoce con precisión su propio corte (§5.6).')">Ninguno, porque el modelo conoce con exactitud su fecha</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

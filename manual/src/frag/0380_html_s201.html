@@ -30,7 +30,7 @@
 <p><strong>Implicación para quien construye o despliega el sistema (→ ver también <a href="#cap16">Cap. 16</a>, AI Act Art. 9-13):</strong> cuando seleccionas un modelo para un sistema de soporte a decisión, documenta explícitamente qué sabes y qué no sabes sobre su proceso de alineamiento. Para sistemas de alto riesgo, la incapacidad de auditar el sesgo normativo es un riesgo de gobernanza que debe constar en la evaluación de riesgo, independientemente del cumplimiento formal de las métricas de rendimiento.</p>
 </div>
 <div class="quiz-cp" id="quiz-cap20">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>En una prueba informal del autor, cinco modelos distintos (RLHF, DPO, Constitutional AI, RLVR, open-weight) producen análisis de estructura muy parecida del mismo texto. ¿Cuál es la lectura más prudente?</div>
 <div class="quiz-opts">
@@ -55,6 +55,24 @@
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap20',2,this,false,'Incorrecto. El problema no es falta de información. Es que el RLHF optimiza para aprobación del evaluador, que prefiere el balance percibido sobre la precisión calibrada.')">El modelo no tiene suficiente información para determinar cuál posición es más sólida</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap20',2,this,true,'Correcto. El Grey Alignment es la incapacidad estructural del modelo para producir posiciones fuertes calibradas a la evidencia, porque esas posiciones reciben menor aprobación de evaluadores trabajando bajo presión. No es neutralidad intencional — es sesgo de optimización.')">Grey Alignment: el RLHF entrena para respuestas equilibradas que maximizan la aprobación, independientemente de la asimetría de la evidencia</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap20',2,this,false,'Incorrecto. Las instrucciones de neutralidad en el system prompt son superficiales. El Grey Alignment es un sesgo profundo de entrenamiento, no un comportamiento configurable.')">El modelo sigue sus instrucciones de ser neutral e imparcial</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Tu RAG recupera un argumento y su contrario como fragmentos igual de relevantes. ¿Qué riesgo señala el capítulo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap20',3,this,false,'Incorrecto. Tesis y antítesis tienen embeddings parecidos: el sistema no sabe que se contradicen (§20.2).')">Que la búsqueda vectorial detecte la contradicción y falle</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap20',3,this,true,'Correcto. Tesis y antítesis tienen embeddings parecidos: el sistema no sabe que se contradicen (§20.2).')">Que la respuesta los funda y borre la tensión entre ambos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap20',3,this,false,'Incorrecto. Tesis y antítesis tienen embeddings parecidos: el sistema no sabe que se contradicen (§20.2).')">Que el modelo elija siempre el más largo de los dos</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Un proveedor cita que la IA reduce un 55% la conectividad cerebral. ¿Qué haces con la cifra?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap20',4,this,false,'Incorrecto. El capítulo pide no citar ese dato como hecho: falta revisión por pares completada y replicación (§20.3).')">Citarla, porque procede de un laboratorio conocido</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap20',4,this,true,'Correcto. El capítulo pide no citar ese dato como hecho: falta revisión por pares completada y replicación (§20.3).')">No darla por establecida: es un preprint sin replicar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap20',4,this,false,'Incorrecto. El capítulo pide no citar ese dato como hecho: falta revisión por pares completada y replicación (§20.3).')">Redondearla al 50% para no parecer demasiado precisa</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

@@ -552,6 +552,55 @@
 </ol>
 <p style="margin-top:12px;"><strong>La regla práctica:</strong> si tu sistema RAG nunca devuelve una respuesta de baja confianza o un "no encontré información suficiente", no es porque funcione bien —es porque no tienes umbral de rechazo configurado.</p>
 </div>
+<div class="quiz-cp" id="quiz-cap7">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>El sistema de un banco responde con datos correctos, pero de un producto distinto del que pregunta el cliente. ¿Qué miras primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',0,this,false,'Incorrecto. Antes de culpar al modelo se localiza el eslabón: si lo recuperado es de otro producto, el fallo está en corpus o recuperación (§7.1).')">La temperatura del modelo, que está mezclando productos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap7',0,this,true,'Correcto. Antes de culpar al modelo se localiza el eslabón: si lo recuperado es de otro producto, el fallo está en corpus o recuperación (§7.1).')">Qué fragmentos se recuperaron y de qué producto procedían</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',0,this,false,'Incorrecto. Antes de culpar al modelo se localiza el eslabón: si lo recuperado es de otro producto, el fallo está en corpus o recuperación (§7.1).')">El tamaño del modelo, que no distingue productos parecidos</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Los fragmentos correctos están en el índice, pero no aparecen entre los recuperados. ¿Qué corrección es pertinente?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap7',1,this,true,'Correcto. Es un fallo de recuperación: se mide con Hit Rate y MRR y se corrige en la búsqueda, no en la generación (§7.1).')">Búsqueda híbrida BM25 más vectorial, con reordenación</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',1,this,false,'Incorrecto. Es un fallo de recuperación: se mide con Hit Rate y MRR y se corrige en la búsqueda, no en la generación (§7.1).')">Un prompt que exija responder solo con el contexto dado</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',1,this,false,'Incorrecto. Es un fallo de recuperación: se mide con Hit Rate y MRR y se corrige en la búsqueda, no en la generación (§7.1).')">Un modelo generador más grande, con más conocimiento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>El modelo recibe el contexto correcto, responde desde su memoria y cita los fragmentos. ¿Cómo lo detectas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',2,this,false,'Incorrecto. Es grounding falso: las citas no verifican nada. La fidelidad compara afirmaciones con fragmentos (§7.3).')">Comprobando que la respuesta incluya citas a los documentos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap7',2,this,true,'Correcto. Es grounding falso: las citas no verifican nada. La fidelidad compara afirmaciones con fragmentos (§7.3).')">Comprobando cada afirmación contra los fragmentos recuperados</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',2,this,false,'Incorrecto. Es grounding falso: las citas no verifican nada. La fidelidad compara afirmaciones con fragmentos (§7.3).')">Midiendo si la respuesta contesta a la pregunta del usuario</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>¿Qué relación mantienen los umbrales de fidelidad al adaptarlos a tu sistema?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',3,this,false,'Incorrecto. Bloquear una respuesta válida cuesta más que avisar, así que el bloqueo es el umbral más bajo y la alerta el más sensible (§7.4).')">Los tres deben ser iguales para que el criterio sea coherente</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',3,this,false,'Incorrecto. Bloquear una respuesta válida cuesta más que avisar, así que el bloqueo es el umbral más bajo y la alerta el más sensible (§7.4).')">El bloqueo debe ser el más alto, por ser el control más estricto</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap7',3,this,true,'Correcto. Bloquear una respuesta válida cuesta más que avisar, así que el bloqueo es el umbral más bajo y la alerta el más sensible (§7.4).')">Bloqueo ≤ promedio agregado ≤ alerta por interacción</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>El juez da Context Recall 1,00, pero un dato de la respuesta de referencia no está en ningún fragmento. ¿Qué haces?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap7',4,this,true,'Correcto. El juez también se equivoca, sobre todo un modelo local pequeño: se contrastan algunas valoraciones caso por caso (§7.5).')">Revisar casos a mano antes de actuar según la métrica</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',4,this,false,'Incorrecto. El juez también se equivoca, sobre todo un modelo local pequeño: se contrastan algunas valoraciones caso por caso (§7.5).')">Dar la recuperación por buena, porque la métrica es máxima</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap7',4,this,false,'Incorrecto. El juez también se equivoca, sobre todo un modelo local pequeño: se contrastan algunas valoraciones caso por caso (§7.5).')">Descartar la evaluación automática en todo el proyecto</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Cuando un sistema RAG falla, sabes exactamente dónde mirar primero y qué herramientas usar para diagnosticarlo en menos de 15 minutos. Tienes un menú de técnicas de optimización para cada capa del pipeline. Y sabes qué monitorizar en producción para detectar la degradación antes de que llegue al usuario.</p>

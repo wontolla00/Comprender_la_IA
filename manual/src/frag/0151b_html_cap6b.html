@@ -1,5 +1,5 @@
 <div class="quiz-cp" id="quiz-cap6">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu buscador semántico responde bien a preguntas conceptuales, pero falla cuando la consulta pide «art. 47.3 del RD 902/2020». ¿Qué cambias primero?</div>
 <div class="quiz-opts">
@@ -24,6 +24,24 @@
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',2,this,true,'Correcto. Por debajo de 0,80 (umbral orientativo) el LLM está respondiendo sobre documentos que no son los correctos (§6.5).')">Por el retrieval: el documento correcto no está llegando</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',2,this,false,'Incorrecto. Si el retrieval falla, el LLM no puede compensarlo: mide y corrige primero la recuperación (§6.5).')">Por el prompt: hay que pedir respuestas más cuidadosas</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',2,this,false,'Incorrecto. Si el retrieval falla, el LLM no puede compensarlo: mide y corrige primero la recuperación (§6.5).')">Por el modelo: uno más capaz compensará lo que falta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Tienes 40.000 documentos y necesitas los vecinos exactos para evaluar un índice aproximado. ¿Qué usas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',3,this,false,'Incorrecto. Por debajo de unos 100.000 la fuerza bruta es viable y sirve de referencia de calidad (§6.4).')">Un índice IVF con PQ, que comprime al máximo los vectores</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',3,this,true,'Correcto. Por debajo de unos 100.000 la fuerza bruta es viable y sirve de referencia de calidad (§6.4).')">Búsqueda exacta (Flat), viable con un corpus de ese tamaño</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',3,this,false,'Incorrecto. Por debajo de unos 100.000 la fuerza bruta es viable y sirve de referencia de calidad (§6.4).')">Un índice LSH, que da siempre los vecinos exactos</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Los cinco primeros fragmentos recuperados dicen casi lo mismo y falta una excepción importante. ¿Qué aplicas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',4,this,false,'Incorrecto. La relevancia individual no evita la redundancia; diversificar deja entrar fragmentos minoritarios (§6.3b).')">Un umbral de similitud más alto para la primera búsqueda</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6',4,this,false,'Incorrecto. La relevancia individual no evita la redundancia; diversificar deja entrar fragmentos minoritarios (§6.3b).')">Menos fragmentos, para que el modelo se centre en uno</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6',4,this,true,'Correcto. La relevancia individual no evita la redundancia; diversificar deja entrar fragmentos minoritarios (§6.3b).')">Un re-ranking que tenga en cuenta la diversidad</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

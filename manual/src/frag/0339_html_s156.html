@@ -1,5 +1,54 @@
 <p class="vida-enlace"><em>Material volátil: <a href="#s156">§15.6 (herramientas del ecosistema MLOps para IA)</a>, en volatil/herramientas.</em></p>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap15">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Cambias el modelo de embedding en producción. ¿Qué exige?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap15',0,this,true,'Correcto. Los vectores antiguos no son comparables con los de las consultas nuevas (§15.3 y §15.5).')">Reindexar todo el corpus, con índice dual si no puede parar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',0,this,false,'Incorrecto. Los vectores antiguos no son comparables con los de las consultas nuevas (§15.3 y §15.5).')">Reindexar solo los documentos que se añadan a partir de hoy</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',0,this,false,'Incorrecto. Los vectores antiguos no son comparables con los de las consultas nuevas (§15.3 y §15.5).')">Nada, si la dimensión de los vectores sigue siendo la misma</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Actualizas un documento y el asistente empieza a dar dos versiones de la misma norma. ¿Qué faltó?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap15',1,this,true,'Correcto. Añadir sin eliminar deja las dos versiones en el índice (§15.2).')">Borrar del índice los fragmentos de la versión anterior</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',1,this,false,'Incorrecto. Añadir sin eliminar deja las dos versiones en el índice (§15.2).')">Subir el número de fragmentos recuperados por consulta</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',1,this,false,'Incorrecto. Añadir sin eliminar deja las dos versiones en el índice (§15.2).')">Cambiar el LLM por uno que resuelva las contradicciones</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>El proveedor mueve el alias del modelo y la calidad baja poco a poco. ¿Cuál es el protocolo mínimo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',2,this,false,'Incorrecto. Es deriva silenciosa del modelo: versión anclada en el código y calidad vigilada (§15.1).')">Esperar a que los usuarios se quejen para revisar el prompt</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',2,this,false,'Incorrecto. Es deriva silenciosa del modelo: versión anclada en el código y calidad vigilada (§15.1).')">Reindexar el corpus cada noche para compensar el cambio</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap15',2,this,true,'Correcto. Es deriva silenciosa del modelo: versión anclada en el código y calidad vigilada (§15.1).')">Anclar la versión y medir con el golden dataset tras cambiarla</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Vas a validar un índice nuevo sin interrumpir el servicio y poder volver atrás al instante. ¿Qué estrategia usas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',3,this,false,'Incorrecto. El índice dual (blue-green) actualiza el secundario mientras el primario sirve (§15.5).')">Borrar el índice actual y construir el nuevo de madrugada</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap15',3,this,true,'Correcto. El índice dual (blue-green) actualiza el secundario mientras el primario sirve (§15.5).')">Dos índices en paralelo y cambiar el enrutado tras validar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',3,this,false,'Incorrecto. El índice dual (blue-green) actualiza el secundario mientras el primario sirve (§15.5).')">Mezclar vectores nuevos y antiguos en el mismo índice</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>En un prefix cache, el primer bloque del prompt cambia en cada llamada porque incluye la hora. ¿Qué ocurre?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',4,this,false,'Incorrecto. Cada bloque encadena el anterior: el primer fallo corta la reutilización. Cuesta dinero y latencia, no exactitud (§15.4c).')">Se reutiliza todo salvo el bloque que contiene la hora</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap15',4,this,true,'Correcto. Cada bloque encadena el anterior: el primer fallo corta la reutilización. Cuesta dinero y latencia, no exactitud (§15.4c).')">No se reutiliza nada de lo que viene detrás de ese bloque</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap15',4,this,false,'Incorrecto. Cada bloque encadena el anterior: el primer fallo corta la reutilización. Cuesta dinero y latencia, no exactitud (§15.4c).')">La respuesta sale mal porque usa un bloque equivocado</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Puedes diseñar el ciclo de vida completo de un sistema RAG en producción: pipeline de actualización del corpus, gestión del versionado de modelos, CI/CD con quality gates automatizados y estrategias de actualización del índice sin downtime. Tu experiencia en pipelines de datos es aquí tu ventaja más directa: este capítulo es, en gran parte, data engineering con dos pasos nuevos al final.</p>

@@ -18,6 +18,55 @@
     En Francia, la extensión no puede ser silenciosa: exige información individual previa a cada persona, consulta previa al comité social y económico (CSE) si la empresa tiene 50 o más personas (Código del trabajo, L2312-38 y L1222-4) y proporcionalidad (L1121-1). El consentimiento del empleado rara vez es una base jurídica válida por el desequilibrio de poder (WP29, Dictamen 2/2017). La política de privacidad debe especificar qué se captura (metadatos de uso + prompts con la PII enmascarada) y qué no (contenido de conversaciones personales fuera del horario laboral, si se detectan). El modo "solo metadatos" (sin captura de contenido) permite monitorizar coste y proveedor sin acceder al contenido de los prompts, lo que puede ser suficiente para los casos de uso de gobernanza básica con el menor impacto en privacidad del usuario.
   </div>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap14">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un analista aprueba cada decisión de crédito en tres segundos y casi nunca cambia ninguna. ¿Qué tienes?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',0,this,false,'Incorrecto. Sin tiempo ni contexto el revisor aprueba sin leer: la cobertura total no implica control (§14.2).')">Un control eficaz, porque un humano revisa el 100% de casos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',0,this,false,'Incorrecto. Sin tiempo ni contexto el revisor aprueba sin leer: la cobertura total no implica control (§14.2).')">Un sistema tan fiable que la revisión ya se puede quitar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap14',0,this,true,'Correcto. Sin tiempo ni contexto el revisor aprueba sin leer: la cobertura total no implica control (§14.2).')">Supervisión decorativa: existe en el papel pero no detecta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Tu sistema genera 200 alertas al día y 198 son falsas. ¿Qué haces primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',1,this,false,'Incorrecto. La fatiga de alertas enseña a ignorarlas; una alerta que siempre se ignora es ruido (§14.2).')">Exigir al operador que revise todas con la misma atención</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap14',1,this,true,'Correcto. La fatiga de alertas enseña a ignorarlas; una alerta que siempre se ignora es ruido (§14.2).')">Recalibrar los umbrales para reducir los falsos positivos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',1,this,false,'Incorrecto. La fatiga de alertas enseña a ignorarlas; una alerta que siempre se ignora es ruido (§14.2).')">Añadir más alertas para no dejar escapar ningún caso</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un sistema de moderación de volumen medio, con errores reversibles pero costosos, necesita velocidad. ¿Qué paradigma encaja?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap14',2,this,true,'Correcto. Es el caso de Nivel 2 descrito para human-on-the-loop: la IA actúa y un humano vigila y puede intervenir (§14.1).')">Supervisión sobre el flujo, con muestreo, alertas e intervención</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',2,this,false,'Incorrecto. Es el caso de Nivel 2 descrito para human-on-the-loop: la IA actúa y un humano vigila y puede intervenir (§14.1).')">Aprobación humana de cada respuesta antes de publicarla</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',2,this,false,'Incorrecto. Es el caso de Nivel 2 descrito para human-on-the-loop: la IA actúa y un humano vigila y puede intervenir (§14.1).')">Revisión de las métricas una vez al año, sin alertas ni muestras de casos</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Además de la propuesta del sistema, ¿qué necesita ver el revisor para poder decidir?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',3,this,false,'Incorrecto. La interfaz debe dar fuentes, confianza con su fiabilidad histórica, casos similares y opciones claras (§14.3).')">Solo una etiqueta de confianza alta, media o baja</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap14',3,this,true,'Correcto. La interfaz debe dar fuentes, confianza con su fiabilidad histórica, casos similares y opciones claras (§14.3).')">Las fuentes usadas y una confianza cuantificada y calibrada</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',3,this,false,'Incorrecto. La interfaz debe dar fuentes, confianza con su fiabilidad histórica, casos similares y opciones claras (§14.3).')">El número de tokens consumidos y la latencia de la respuesta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Tu equipo gobierna bien su sistema RAG, pero la plantilla pega datos de clientes en chats personales. ¿Qué falta?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',4,this,false,'Incorrecto. No puedes gobernar lo que no mides, y el perímetro real incluye la IA no declarada (§14.7).')">Un umbral de fidelidad más estricto en el sistema RAG</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap14',4,this,false,'Incorrecto. No puedes gobernar lo que no mides, y el perímetro real incluye la IA no declarada (§14.7).')">Más documentación técnica del sistema que habéis construido</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap14',4,this,true,'Correcto. No puedes gobernar lo que no mides, y el perímetro real incluye la IA no declarada (§14.7).')">Visibilidad sobre las herramientas de IA fuera del perímetro</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Puedes diseñar una supervisión humana real y no decorativa. Sabes construir un dashboard de compliance operacional con los cinco indicadores clave y sus umbrales de acción. Entiendes la diferencia entre score operacional y cumplimiento legal formal. Y has ampliado el concepto de "tu sistema de IA" al perímetro real — incluyendo el uso de herramientas externas por parte de los usuarios de tu organización — con una solución técnica concreta para hacerlo auditable.</p>

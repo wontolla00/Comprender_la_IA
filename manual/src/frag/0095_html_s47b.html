@@ -24,6 +24,55 @@
 <p>El 2 de agosto de 2026 —la fecha en que el Art. 50.2 del AI Act empieza a aplicarse a los sistemas nuevos; a los ya comercializados se les dio hasta el 2 de diciembre de 2026 (ver <a href="#s45-calendario">el calendario</a> y el <a href="#cap16">Cap. 16</a>)— es también la fecha que Anthropic eligió para delimitar el alcance de su marcado legible por máquina en Claude: los modelos lanzados a partir de esa fecha lo soportan desde el lanzamiento. Estado verificado el 11/12/2026 en la página de soporte de Anthropic «How Claude marks AI-generated content» (la página no indica fecha de publicación, solo «actualizado esta semana»): <strong>los modelos anteriores al corte ya se han adaptado</strong> (la lista actual incluye Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5, además de versiones anteriores), sin fechas publicadas para esa adaptación; en algunos de ellos la marca de texto puede no aparecer si se fijan <code>temperature</code>, <code>top_p</code> o <code>top_k</code> a valores no predeterminados. El marcado se aplica en todo el mundo. <strong>La detección no es una API pública</strong>: está en vista previa privada para organizaciones elegibles (reguladores, fuerzas de seguridad, medios, verificadores, investigadores, educación y sociedad civil de la UE) y empresas seleccionadas, y existe además una herramienta gratuita para comprobar las credenciales de contenido de archivos.</p>
 <p>Es el mismo patrón de las tres familias de mecanismos descritas arriba, con las fechas puestas: para ti, el texto marcado sigue sin poder comprobarse por tu cuenta, porque la detección de la marca de texto no es pública. Trátalo como el resto del contenido con sello de fecha de este capítulo: la mecánica (marca de agua débil en texto factual, C2PA frágil ante la limpieza de metadatos) es estable; la lista de modelos, el acceso a la detección y las condiciones concretas no lo son — verifica el estado actual antes de tomar una decisión de arquitectura sobre ello.</p>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap4">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un auditor pide reconstruir una respuesta de hace tres meses. Tienes la pregunta y la respuesta guardadas. ¿Qué falta?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap4',0,this,true,'Correcto. El linaje incluye cada eslabón: embedding, corpus, fragmentos, modelo y prompt. Sin registrarlos no se reconstruye (§4.1 y §4.2).')">Los fragmentos recuperados y las versiones de índice, modelos y prompt</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',0,this,false,'Incorrecto. El linaje incluye cada eslabón: embedding, corpus, fragmentos, modelo y prompt. Sin registrarlos no se reconstruye (§4.1 y §4.2).')">Nada: con el mismo texto de la pregunta el modelo vuelve a generar lo mismo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',0,this,false,'Incorrecto. El linaje incluye cada eslabón: embedding, corpus, fragmentos, modelo y prompt. Sin registrarlos no se reconstruye (§4.1 y §4.2).')">Solo la temperatura, que determina por completo la respuesta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>¿Por qué el capítulo recomienda registrar la salida aunque uses temperatura 0?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',1,this,false,'Incorrecto. El resultado puede depender del tamaño del lote del servidor, además de cambios de corpus y de modelo (§4.3).')">Porque a temperatura 0 el modelo no conserva nunca el texto que ha generado</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap4',1,this,true,'Correcto. El resultado puede depender del tamaño del lote del servidor, además de cambios de corpus y de modelo (§4.3).')">Porque el servicio no es determinista y quizá no puedas reproducirla</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',1,this,false,'Incorrecto. El resultado puede depender del tamaño del lote del servidor, además de cambios de corpus y de modelo (§4.3).')">Porque la norma prohíbe volver a ejecutar una consulta antigua</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Publicas con tu marca una aplicación construida sobre un modelo de propósito general que no has entrenado. ¿Qué papel tienes normalmente?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',2,this,false,'Incorrecto. Ponerla en servicio con tu nombre te convierte normalmente en proveedor del sistema (§4.5 y §16.2).')">Ninguno, porque las obligaciones son de quien entrenó el modelo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',2,this,false,'Incorrecto. Ponerla en servicio con tu nombre te convierte normalmente en proveedor del sistema (§4.5 y §16.2).')">Solo deployer, porque el modelo lo ha entrenado otra empresa</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap4',2,this,true,'Correcto. Ponerla en servicio con tu nombre te convierte normalmente en proveedor del sistema (§4.5 y §16.2).')">Proveedor del sistema, y también deployer si lo usas tú</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Entre resumir un documento y decidir un rechazo de crédito, ¿qué dos preguntas fijan el control necesario?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',3,this,false,'Incorrecto. Verificabilidad y reversibilidad miden cuánto control exige un caso, que no es lo mismo que su categoría legal (§4.6).')">Si el modelo es propio y si se ejecuta en tus servidores</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',3,this,false,'Incorrecto. Verificabilidad y reversibilidad miden cuánto control exige un caso, que no es lo mismo que su categoría legal (§4.6).')">Si la respuesta es larga y si el usuario la pidió expresamente</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap4',3,this,true,'Correcto. Verificabilidad y reversibilidad miden cuánto control exige un caso, que no es lo mismo que su categoría legal (§4.6).')">Si la salida se puede verificar y si la decisión es reversible</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Un modelo NLI no carga y el código calcula en su lugar una heurística que devuelve 0,61. ¿Qué debe cumplir el registro?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',4,this,false,'Incorrecto. Un número que no dice cómo se obtuvo es una afirmación, no una medida (§4.7b).')">Guardar solo el número, porque está en el rango esperado</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap4',4,this,true,'Correcto. Un número que no dice cómo se obtuvo es una afirmación, no una medida (§4.7b).')">Indicar junto al número con qué método se ha obtenido</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap4',4,this,false,'Incorrecto. Un número que no dice cómo se obtuvo es una afirmación, no una medida (§4.7b).')">Sustituir la cifra por cero para no detener el proceso</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
 <p>Puedes diseñar la arquitectura de trazabilidad de un sistema de IA: qué loggear, cómo, y por qué. Sabes por qué la reproducibilidad es más difícil que en datos y qué implicaciones tiene para el cumplimiento normativo. Puedes aplicar la matriz de verificabilidad/reversibilidad para determinar el nivel de control apropiado para cualquier caso de uso de IA en tu organización. Y sabes qué obligaciones del AI Act te afectan como proveedor o deployer de sistemas que usan modelos de terceros.</p>

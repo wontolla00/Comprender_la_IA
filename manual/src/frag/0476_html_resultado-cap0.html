@@ -1,3 +1,52 @@
+<div class="quiz-cp" id="quiz-cap0">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un colega dice que el modelo «guarda» los hechos como una base de datos y los consulta al responder. ¿Qué le corriges?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',0,this,false,'Incorrecto. Un modelo de lenguaje no es una base de datos ni un motor de búsqueda: produce la continuación probable, que no siempre es la verdadera (§0.1.1).')">Sí guarda registros, pero en formato de vectores en lugar de tablas</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap0',0,this,true,'Correcto. Un modelo de lenguaje no es una base de datos ni un motor de búsqueda: produce la continuación probable, que no siempre es la verdadera (§0.1.1).')">Predice texto estadísticamente: no consulta un registro de hechos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',0,this,false,'Incorrecto. Un modelo de lenguaje no es una base de datos ni un motor de búsqueda: produce la continuación probable, que no siempre es la verdadera (§0.1.1).')">Consulta una base interna, salvo cuando la temperatura es alta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Un sistema responde a temperatura 0 con una cifra falsa, idéntica cada vez. ¿Qué indica?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap0',1,this,true,'Correcto. La temperatura baja reduce la variación, no el error. Una alucinación estable se toma fácilmente por un dato (§0.4).')">Que repetir el resultado no lo verifica: el error se repite igual</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',1,this,false,'Incorrecto. La temperatura baja reduce la variación, no el error. Una alucinación estable se toma fácilmente por un dato (§0.4).')">Que la cifra es correcta, porque un error variaría entre ejecuciones</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',1,this,false,'Incorrecto. La temperatura baja reduce la variación, no el error. Una alucinación estable se toma fácilmente por un dato (§0.4).')">Que no es una alucinación, porque a temperatura 0 no existen</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Las alucinaciones son estructuralmente inevitables. ¿Qué se sigue para tu diseño?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',2,this,false,'Incorrecto. El capítulo separa tres niveles: son inevitables, se pueden contener y se gestionan según la criticidad (§0.4).')">No desplegar modelos de lenguaje en ningún proceso de negocio</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',2,this,false,'Incorrecto. El capítulo separa tres niveles: son inevitables, se pueden contener y se gestionan según la criticidad (§0.4).')">Esperar a una versión del modelo que ya no las produzca</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap0',2,this,true,'Correcto. El capítulo separa tres niveles: son inevitables, se pueden contener y se gestionan según la criticidad (§0.4).')">Contenerlas y gestionarlas según lo crítico que sea cada caso</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>El modelo desconoce un cambio normativo posterior a su fecha de corte y responde con la norma antigua. ¿Qué lo mitiga mejor?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap0',3,this,true,'Correcto. Es una laguna del corpus de entrenamiento: ni la temperatura ni una instrucción le dan lo que no vio. Hay que aportarle la fuente (§0.4.2).')">Darle el texto vigente como contexto recuperado (RAG con grounding)</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',3,this,false,'Incorrecto. Es una laguna del corpus de entrenamiento: ni la temperatura ni una instrucción le dan lo que no vio. Hay que aportarle la fuente (§0.4.2).')">Bajar la temperatura a 0 para que no improvise nada sobre la norma vigente</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',3,this,false,'Incorrecto. Es una laguna del corpus de entrenamiento: ni la temperatura ni una instrucción le dan lo que no vio. Hay que aportarle la fuente (§0.4.2).')">Pedirle en el prompt que solo use información actualizada</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>¿Por qué el mismo mensaje puede costar un número de tokens distinto según el idioma o las palabras que use?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',4,this,false,'Incorrecto. Los tokenizadores (BPE, WordPiece, SentencePiece) parten el texto en unidades que pueden ser palabras, subpalabras o signos (§0.2.2).')">Porque cada idioma usa una arquitectura Transformer distinta</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap0',4,this,true,'Correcto. Los tokenizadores (BPE, WordPiece, SentencePiece) parten el texto en unidades que pueden ser palabras, subpalabras o signos (§0.2.2).')">Porque el texto se trocea en subpalabras, no siempre en palabras</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap0',4,this,false,'Incorrecto. Los tokenizadores (BPE, WordPiece, SentencePiece) parten el texto en unidades que pueden ser palabras, subpalabras o signos (§0.2.2).')">Porque el modelo cobra por caracteres y no cuenta las palabras</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
 <p>Entiendes qué es un LLM desde dentro: predicción estadística, tokenización, no-determinismo y alucinaciones estructurales. Tienes el modelo mental para diagnosticar fallos en producción. Ahora puedes abordar el Capítulo 1 con base sólida.</p>

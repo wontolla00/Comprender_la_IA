@@ -1,5 +1,54 @@
 <p class="vida-enlace"><em>Material volátil: <a href="#mm10">§22.10 (Physical AI: cuando el modelo multimodal actúa en el mundo físico)</a>, en volatil/modelos-multimodales.</em></p>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap22">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Vas a enviar miles de imágenes al día a un modelo de visión. ¿Qué calculas antes de dar el caso por viable?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',0,this,false,'Incorrecto. Cada imagen se convierte en tokens y el detalle cambia mucho la cifra (§22.1 y §22.9).')">El coste del texto de la respuesta, que es el que domina la factura</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',0,this,false,'Incorrecto. Cada imagen se convierte en tokens y el detalle cambia mucho la cifra (§22.1 y §22.9).')">El tamaño en disco de las imágenes que se van a enviar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap22',0,this,true,'Correcto. Cada imagen se convierte en tokens y el detalle cambia mucho la cifra (§22.1 y §22.9).')">El coste en tokens visuales según volumen y nivel de detalle</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>El prompt menciona «la firma del documento» y el modelo la describe, aunque la página no tiene ninguna. ¿Qué ha pasado?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',1,this,false,'Incorrecto. Un VLM puede ver lo que el texto sugiere; cuando la imagen es prueba se verifica en un segundo paso (§22.5.1).')">Un fallo del OCR, que ha leído mal un borde de la página</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap22',1,this,true,'Correcto. Un VLM puede ver lo que el texto sugiere; cuando la imagen es prueba se verifica en un segundo paso (§22.5.1).')">Alucinación cross-modal inducida por el texto del prompt</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',1,this,false,'Incorrecto. Un VLM puede ver lo que el texto sugiere; cuando la imagen es prueba se verifica en un segundo paso (§22.5.1).')">Un error de temperatura que se corrige poniéndola a cero</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Tienes informes médicos escaneados con nombres. ¿Qué compruebas antes de mandarlos a una API externa?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',2,this,false,'Incorrecto. Es transmisión de datos personales a un tercero; puede obligar a usar un modelo local (§22.8 y §22.9).')">La resolución del escáner y el formato del fichero</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap22',2,this,true,'Correcto. Es transmisión de datos personales a un tercero; puede obligar a usar un modelo local (§22.8 y §22.9).')">El acuerdo de tratamiento de datos y si puede salir el dato</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',2,this,false,'Incorrecto. Es transmisión de datos personales a un tercero; puede obligar a usar un modelo local (§22.8 y §22.9).')">Que el modelo tenga activado el nivel de detalle más alto posible</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>¿Qué hace un modelo CLIP?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap22',3,this,true,'Correcto. Sirve para búsqueda y clasificación por similitud, pero no genera texto (§22.2.1).')">Sitúa imágenes y textos en un mismo espacio de embeddings</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',3,this,false,'Incorrecto. Sirve para búsqueda y clasificación por similitud, pero no genera texto (§22.2.1).')">Genera descripciones largas y detalladas a partir de cada imagen</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',3,this,false,'Incorrecto. Sirve para búsqueda y clasificación por similitud, pero no genera texto (§22.2.1).')">Crea imágenes eliminando ruido paso a paso</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>¿Qué añade un modelo visión-lenguaje-acción frente a uno de visión-lenguaje?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',4,this,false,'Incorrecto. Un VLA recibe imagen e instrucción y devuelve una secuencia de acciones, así que el error tiene efectos físicos (§22.10).')">Acepta vídeo en lugar de imágenes como única entrada</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap22',4,this,false,'Incorrecto. Un VLA recibe imagen e instrucción y devuelve una secuencia de acciones, así que el error tiene efectos físicos (§22.10).')">Responde en voz alta mediante síntesis de audio</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap22',4,this,true,'Correcto. Un VLA recibe imagen e instrucción y devuelve una secuencia de acciones, así que el error tiene efectos físicos (§22.10).')">Produce acciones motoras, no solo texto sobre lo que ve</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Entiendes cómo los modelos multimodales proyectan imagen, audio y texto en espacios de embeddings compartidos, y conoces las arquitecturas clave: <a href="#mm2">CLIP para embeddings visuales, GPT-4V/GPT-4o/Gemini para VLM en producción</a>, <a href="#s2231">Whisper para ASR open source</a>, <a href="#s2232">las familias TTS</a> y <a href="#mm4">la arquitectura de Stable Diffusion/FLUX</a>. Tienes un mapa de los patrones de integración (secuencial, parallel fan-out, nativo multimodal), sus trade-offs de latencia y calidad, y las métricas de evaluación específicas por modalidad. Conoces los costes visibles y ocultos de la multimodalidad, las implicaciones legales del procesamiento de imágenes con datos personales, y <a href="#mm7">los modelos open source que permiten ejecución local</a>. Por último, sabes cómo la misma arquitectura se extiende a la <a href="#mm10">acción física (VLA, action chunking)</a> y por qué esa extensión exige capas de seguridad que no existen en sistemas puramente textuales. El checklist de producción te da los criterios mínimos antes de desplegar cualquier sistema multimodal.</p>

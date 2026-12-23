@@ -1,6 +1,6 @@
 <p class="vida-enlace"><em>Material volátil: <a href="#s57g">§5.7g (cómo se sirve un modelo MoE)</a>, en volatil/modelos.</em></p>
 <div class="quiz-cp" id="quiz-cap5b">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu asistente responde sobre una normativa interna que cambia cada semana y debe citar el artículo en que se apoya. ¿Qué eliges primero?</div>
 <div class="quiz-opts">
@@ -25,6 +25,24 @@
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',2,this,true,'Correcto. Q4_K_M reduce mucho los pesos, pero cada bloque guarda factores de escala que ocupan espacio: un 7B pesa unos 4,1 GB y no 3,5 GB (§5.7c).')">Porque guarda factores de escala por bloque para reconstruir los valores</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',2,this,false,'Incorrecto. La diferencia se debe a los metadatos: los factores de escala por bloque necesarios para reconstruir los valores (§5.7c).')">Porque el fichero incluye una copia de los pesos en precisión completa</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',2,this,false,'Incorrecto. La diferencia se debe a los metadatos: los factores de escala por bloque necesarios para reconstruir los valores (§5.7c).')">Porque la caché KV se almacena dentro del mismo fichero del modelo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Quieres especializar un modelo con unos cientos de ejemplos. ¿Por qué funciona, si con ellos no podrías entrenarlo desde cero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',3,this,false,'Incorrecto. La diferencia está en el punto de partida: el ajuste orienta una capacidad que ya existe (§5.7).')">Porque memoriza los ejemplos y borra lo que sabía</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',3,this,false,'Incorrecto. La diferencia está en el punto de partida: el ajuste orienta una capacidad que ya existe (§5.7).')">Porque los ejemplos sustituyen a la mayoría de los pesos</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',3,this,true,'Correcto. La diferencia está en el punto de partida: el ajuste orienta una capacidad que ya existe (§5.7).')">Porque parte de lo aprendido en el preentrenamiento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Comparas un modelo denso y un MoE solo por sus parámetros totales. ¿Qué pasas por alto?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap5b',4,this,true,'Correcto. Total y activos miden cosas distintas: memoria y cómputo por token (§5.7b).')">Que el MoE activa solo una parte de ellos en cada token</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',4,this,false,'Incorrecto. Total y activos miden cosas distintas: memoria y cómputo por token (§5.7b).')">Que el MoE necesita memoria solo para los expertos activos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap5b',4,this,false,'Incorrecto. Total y activos miden cosas distintas: memoria y cómputo por token (§5.7b).')">Que el modelo denso activa menos parámetros en cada token</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

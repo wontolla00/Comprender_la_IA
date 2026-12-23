@@ -31,7 +31,7 @@
 </div>
 <p>La regla de oro: <strong>el LLM propone, el código determinista decide.</strong> El LLM nunca ejecuta acciones directamente sobre sistemas externos. Solo extrae parámetros y comunica decisiones que ya fueron tomadas por código auditable.</p>
 <div class="quiz-cp" id="quiz-cap12">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>Un estudio publica un 82% de éxito de jailbreak contra un modelo (ReDPJ sobre GPT-4o). ¿Qué dice eso sobre tu sistema con Patrón Sándwich?</div>
 <div class="quiz-opts">
@@ -56,6 +56,24 @@
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',2,this,false,'Incorrecto. LLM Salting no amplía la cobertura de detección. Su función es anti-reutilización: hace que un jailbreak precomputado contra otra instancia falle porque la representación interna de rechazo es distinta. Es una defensa específica contra ataques precomputados transferibles.')">Detecta más categorías de ataques</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',2,this,true,'Correcto. Los ataques GCG optimizan un input para una superficie de rechazo específica. LLM Salting rota esa superficie en cada instancia del modelo: el ataque precomputado contra otra instancia ya no apunta al lugar correcto. No detecta ataques nuevos. Sophos midió que el éxito de GCG baja del 100% (por construcción) al 2,75% en LLaMA-2-7B; solo GCG y solo modelos de 7 000 M de parámetros.')">Rota la dirección interna de rechazo de cada instancia del modelo, de modo que los jailbreaks precomputados contra otro despliegue dejan de transferirse</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',2,this,false,'Incorrecto. LLM Salting no amplía la cobertura de detección. Su función es anti-reutilización: hace que un jailbreak precomputado contra otra instancia falle porque la representación interna de rechazo es distinta. Es una defensa específica contra ataques precomputados transferibles.')">Reduce la latencia del sistema al simplificar las respuestas de rechazo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>El modelo devuelve un JSON que va directo al motor de reglas. ¿Qué antipatrón es y cómo se corrige?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',3,this,true,'Correcto. El modelo puede omitir campos, cambiar tipos o devolver nulos: se valida con un esquema (§12.5).')">JSON sin validar: comprobarlo con un esquema antes de usarlo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',3,this,false,'Incorrecto. El modelo puede omitir campos, cambiar tipos o devolver nulos: se valida con un esquema (§12.5).')">Motor de reglas lento: hay que cachear sus respuestas</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',3,this,false,'Incorrecto. El modelo puede omitir campos, cambiar tipos o devolver nulos: se valida con un esquema (§12.5).')">Ninguno, porque el formato JSON ya garantiza que el contenido es válido</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>La tasa de errores del LLM supera el umbral fijado. ¿Qué hace un circuit breaker?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',4,this,false,'Incorrecto. Corta el servicio del modelo y cae a una respuesta predefinida; para volver necesita además un estado de sondeo (§12.4).')">Reintenta sin límite hasta obtener una respuesta válida</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap12',4,this,true,'Correcto. Corta el servicio del modelo y cae a una respuesta predefinida; para volver necesita además un estado de sondeo (§12.4).')">Suspende el LLM y devuelve una respuesta conservadora</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap12',4,this,false,'Incorrecto. Corta el servicio del modelo y cae a una respuesta predefinida; para volver necesita además un estado de sondeo (§12.4).')">Sube la temperatura para que el modelo pruebe otra vía</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

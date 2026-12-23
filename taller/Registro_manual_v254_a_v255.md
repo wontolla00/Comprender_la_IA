@@ -31,3 +31,4 @@
 - §13.13 pasa a §21.9b (13.13.x → 21.9b.x), con su laboratorio, antes de §21.10. Anclas `#s1313…` sin cambios.
 - Texto mío, para revisar: resultado repartido entre 13A y 13B, objetivo y entradilla de 13B, puente y nota sobre el traslado.
 - Checkpoints nuevos (`quiz-cap13`, `quiz-cap13b`): cinco preguntas cada uno, texto mío, para revisar.
+- Checkpoints de cinco preguntas, texto mío, para revisar: nuevos en Cap. 0, 2, 3, 4, 7, 8, 10, 11, 14, 15, 16, 21 y 22 (65 preguntas); dos más en `quiz-cap1`, `cap5`, `cap5b`, `cap6`, `cap6b`, `611` (6C), `cap9`, `cap12` y `cap20` (18 preguntas). Quince distractores alargados para que la opción correcta no destaque por su longitud. `quiz-611` no tenía recuadro de resumen: añadido.

@@ -87,7 +87,7 @@
 <div class="quiz-cp-header">
 <span class="quiz-cp-icon">🧠</span>
 <span class="quiz-cp-title">Checkpoint de comprensión — Sección 6.11</span>
-<span class="quiz-cp-score" id="quiz-611-score">0/3 correctas</span>
+<span class="quiz-cp-score" id="quiz-611-score">0/5 correctas</span>
 </div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Cuál es la diferencia más importante entre un error de recuperación en RAG vectorial y un error de compilación en Wiki Memory?</div>
@@ -116,6 +116,25 @@
 </div>
 <div class="quiz-feedback"></div>
 </div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Tu corpus recibe muchas veces las mismas preguntas, pero el entorno exige citar la fuente exacta. ¿Qué precaución pide el capítulo con Wiki Memory?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',3,this,false,'Incorrecto. La wiki es una síntesis, no el fragmento original: se usa con cautela y con los documentos detrás (§6.11.2).')">Citar la página de la wiki como si fuera el documento</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',3,this,true,'Correcto. La wiki es una síntesis, no el fragmento original: se usa con cautela y con los documentos detrás (§6.11.2).')">Conservar los documentos originales como fuente de verdad</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',3,this,false,'Incorrecto. La wiki es una síntesis, no el fragmento original: se usa con cautela y con los documentos detrás (§6.11.2).')">Recompilar la wiki cada vez que llega una pregunta</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>El modelo que genera los pares de entrenamiento de MeMo se equivoca en algunos. ¿Qué pasa con esos errores?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-611',4,this,true,'Correcto. El MEMORY los aprende como hechos; la salvaguarda es auditar los datos antes de entrenar (§6.11.3).')">Quedan en los pesos del MEMORY y cuesta detectarlos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',4,this,false,'Incorrecto. El MEMORY los aprende como hechos; la salvaguarda es auditar los datos antes de entrenar (§6.11.3).')">Afectan a una sola respuesta y desaparecen después</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-611',4,this,false,'Incorrecto. El MEMORY los aprende como hechos; la salvaguarda es auditar los datos antes de entrenar (§6.11.3).')">Se ven al inspeccionar los parámetros del modelo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
 </div>
 <!-- Glossary terms -->
 <div class="gterm" id="gt-wikiMemory">

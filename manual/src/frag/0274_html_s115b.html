@@ -135,6 +135,55 @@
 </div>
 </div>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap11">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Un sistema puntúa candidatos para un puesto de trabajo. ¿En qué nivel lo clasificas en el marco del capítulo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',0,this,false,'Incorrecto. La selección de personal es el ejemplo de Nivel 3: impacto en derechos y riesgo de sesgo (§11.1 y §11.2).')">Nivel 2, porque el daño de un error es solo económico</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap11',0,this,true,'Correcto. La selección de personal es el ejemplo de Nivel 3: impacto en derechos y riesgo de sesgo (§11.1 y §11.2).')">Nivel 3, porque afecta a derechos y puede discriminar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',0,this,false,'Incorrecto. La selección de personal es el ejemplo de Nivel 3: impacto en derechos y riesgo de sesgo (§11.1 y §11.2).')">Nivel 1, porque una persona puede ignorar la nota</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>La misma herramienta con un 3% de sesgo pasa de 100 a 50.000 candidatos al mes. ¿Qué implica?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',1,this,false,'Incorrecto. Son 1.500 personas en lugar de 3: la escala convierte un sesgo marginal en discriminación sistémica (§11.4).')">Nada, porque la tasa de sesgo del modelo sigue siendo exactamente la misma</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',1,this,false,'Incorrecto. Son 1.500 personas en lugar de 3: la escala convierte un sesgo marginal en discriminación sistémica (§11.4).')">Baja el riesgo, porque el error se diluye en el volumen</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap11',1,this,true,'Correcto. Son 1.500 personas en lugar de 3: la escala convierte un sesgo marginal en discriminación sistémica (§11.4).')">La escala sube la criticidad y obliga a revisar la arquitectura</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un pliego exige «precisión superior al 98% porque lo dice el AI Act para este nivel». ¿Qué respondes?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',2,this,false,'Incorrecto. El AI Act no fija umbrales de precisión por estos niveles; el umbral se define y valida por caso de uso (§11.3).')">Que es correcto y que basta con demostrarlo una vez</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',2,this,false,'Incorrecto. El AI Act no fija umbrales de precisión por estos niveles; el umbral se define y valida por caso de uso (§11.3).')">Que el AI Act solo exige el 98% a los sistemas de Nivel 4</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap11',2,this,true,'Correcto. El AI Act no fija umbrales de precisión por estos niveles; el umbral se define y valida por caso de uso (§11.3).')">Que esas cifras son del marco del autor, no del Reglamento</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>El chatbot de una aerolínea inventa un reembolso y el cliente reclama. ¿Qué mostró el caso Air Canada?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',3,this,false,'Incorrecto. El tribunal ordenó pagar y rechazó que el chatbot fuera responsable por sí mismo (§11.5).')">Que el chatbot responde como una entidad separada</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap11',3,this,true,'Correcto. El tribunal ordenó pagar y rechazó que el chatbot fuera responsable por sí mismo (§11.5).')">Que la empresa responde de lo que dice su chatbot</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',3,this,false,'Incorrecto. El tribunal ordenó pagar y rechazó que el chatbot fuera responsable por sí mismo (§11.5).')">Que sin mala fe no hay responsabilidad de nadie</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Hay que detectar desnudez explícita en miles de imágenes por minuto. ¿Qué eliges?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap11',4,this,true,'Correcto. Es clasificación con categorías fijas; los modelos grandes se reservan para lo que exige comprender el contexto (§11.5b).')">Un clasificador especializado, más rápido y más barato</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',4,this,false,'Incorrecto. Es clasificación con categorías fijas; los modelos grandes se reservan para lo que exige comprender el contexto (§11.5b).')">Un modelo de razonamiento que analice cada imagen</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap11',4,this,false,'Incorrecto. Es clasificación con categorías fijas; los modelos grandes se reservan para lo que exige comprender el contexto (§11.5b).')">Un LLM multimodal que describa la imagen y la valore</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Puedes clasificar cualquier sistema de IA en su nivel de criticidad real, incluyendo el ajuste por escala. Conoces los requisitos mínimos de cada nivel y los casos reales que ilustran lo que ocurre cuando la clasificación falla. En tu próximo proyecto de IA, la primera conversación que liderarás no será sobre qué modelo usar: será sobre qué nivel de riesgo tiene el sistema y qué implica eso en la arquitectura.</p>

@@ -731,6 +731,55 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
     El 12 de septiembre de 2026, Dario Amodei (CEO de Anthropic) publicó "We Must Pace the Frontier", citando este mismo incidente como una de las dos razones (junto a la aceleración de la auto-mejora recursiva) para proponer un freno deliberado al ritmo de avance de capacidades. Anthropic anunció que se comprometía unilateralmente a un primer paso concreto: invitar en un futuro próximo a un equipo evaluador externo (p. ej. METR) con acceso permanente de tipo empleado —permisos y herramientas comparables a los de sus equipos internos de evaluación de riesgos, conversaciones en vivo con el personal— y, de forma inusual, el <strong>derecho a publicar sus hallazgos sin control editorial de la empresa</strong>, salvo redacciones acotadas de información sensible para la seguridad, legalmente privilegiada, comercialmente sensible o confidencial de terceros (nunca por ser desfavorable el hallazgo). Sam Altman (OpenAI) respaldó la propuesta públicamente. Es la primera propuesta concreta, a fecha de esta edición, de un mecanismo de verificación externa con dientes reales para el mismo punto ciego que este incidente expuso: nadie fuera de la organización tenía, hasta ahora, acceso suficiente para comprobar de forma independiente si un patrón de coordinación emergente como el de este caso se está gestando de nuevo. Anthropic lo presentó como compromiso propio y pidió que los demás laboratorios lo igualasen; su aplicación efectiva queda por verificar — anotado aquí como desarrollo a vigilar, no como estándar ya vigente.
   </div>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap10">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Una tarea se resuelve con una consulta SQL y una regla fija. El equipo propone un agente. ¿Qué recomiendas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',0,this,false,'Incorrecto. Se empieza por lo más simple que resuelva el problema y se añade un agente solo cuando eso haya demostrado no bastar (§10.2).')">Un agente simple, para que pueda ampliarse más adelante</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap10',0,this,true,'Correcto. Se empieza por lo más simple que resuelva el problema y se añade un agente solo cuando eso haya demostrado no bastar (§10.2).')">Usar la regla: se prueba, cuesta menos y no varía</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',0,this,false,'Incorrecto. Se empieza por lo más simple que resuelva el problema y se añade un agente solo cuando eso haya demostrado no bastar (§10.2).')">Varios agentes, con uno que revise la regla aplicada</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Encadenas siete pasos con un 3% de error cada uno, suponiendo errores independientes. ¿Qué error final esperas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',1,this,false,'Incorrecto. 1 − 0,97⁷ ≈ 0,19. Es un modelo simplificado: con errores correlacionados puede ser peor (§10.3).')">El 3%, porque la media del error de los siete pasos no cambia</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',1,this,false,'Incorrecto. 1 − 0,97⁷ ≈ 0,19. Es un modelo simplificado: con errores correlacionados puede ser peor (§10.3).')">El 21%, porque los errores de cada paso se suman</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap10',1,this,true,'Correcto. 1 − 0,97⁷ ≈ 0,19. Es un modelo simplificado: con errores correlacionados puede ser peor (§10.3).')">Alrededor del 19%, porque las fiabilidades se multiplican</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un agente busca sin parar porque su única condición es «hasta tener una respuesta completa». ¿Qué corrige el diseño?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap10',2,this,true,'Correcto. Ese criterio lo puede justificar el modelo indefinidamente: se necesitan salidas que vigilen fallos distintos (§10.4b).')">Varias condiciones de salida, como máximo de pasos y tiempo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',2,this,false,'Incorrecto. Ese criterio lo puede justificar el modelo indefinidamente: se necesitan salidas que vigilen fallos distintos (§10.4b).')">Un prompt que le pida decidir con más cuidado cuándo parar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',2,this,false,'Incorrecto. Ese criterio lo puede justificar el modelo indefinidamente: se necesitan salidas que vigilen fallos distintos (§10.4b).')">Un segundo agente que opine si la respuesta está completa</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>En el patrón sándwich, un cliente pide un 40% de descuento por antigüedad. ¿Quién decide si se aplica?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap10',3,this,true,'Correcto. El LLM interpreta y propone; el código valida y ejecuta (§10.5).')">El código determinista, con las reglas del negocio</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',3,this,false,'Incorrecto. El LLM interpreta y propone; el código valida y ejecuta (§10.5).')">El modelo, que valora el tono y la historia del cliente</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',3,this,false,'Incorrecto. El LLM interpreta y propone; el código valida y ejecuta (§10.5).')">El modelo, con un prompt que le prohíbe pasarse</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Un agente va a realizar pagos que no se pueden deshacer y lleva una semana desplegado. ¿Qué supervisión pides?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',4,this,false,'Incorrecto. Decisiones irreversibles y primeras semanas piden aprobación previa; supervisar desde fuera exige métricas ya demostradas (§10.7).')">Un humano que mire el panel cuando salte una alerta</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap10',4,this,false,'Incorrecto. Decisiones irreversibles y primeras semanas piden aprobación previa; supervisar desde fuera exige métricas ya demostradas (§10.7).')">Ninguna, si las pruebas previas salieron todas bien</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap10',4,this,true,'Correcto. Decisiones irreversibles y primeras semanas piden aprobación previa; supervisar desde fuera exige métricas ya demostradas (§10.7).')">Aprobación humana antes de cada acción relevante</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Tienes un framework para decidir cuándo un agente aporta valor real frente a una solución más simple. Entiendes la matemática de la entropía acumulada y por qué más agentes no es mejor por defecto — y por qué este es el riesgo principal, no secundario, de cualquier arquitectura agentica que sobreviva a producción. Conoces la diferencia cualitativa entre la entropía en pipelines lineales y en arquitecturas recursivas, y por qué la segunda es estructuralmente más severa. Conoces el patrón sándwich para producción segura, el mínimo irrenunciable de trazabilidad, y cómo diseñar la supervisión humana para que sea real y no decorativa. Tienes además el marco de decisión completo para elegir entre framework y custom según horizonte temporal y nivel de criticidad — con las condiciones de salida concretas que activan la migración. Si te queda una sola idea de este capítulo, que sea esta: la fiabilidad no se suma con los agentes, se multiplica a la baja.</p>

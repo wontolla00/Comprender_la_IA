@@ -104,6 +104,55 @@ score_nuevo   = 0.81  # cambio degradante
 evaluar_cambio_prompt(score_actual, score_nuevo)</pre>
 <p style="font-size:.85em;color:var(--muted);">Con las respuestas simuladas del ejercicio 2 (todas idénticas) la robustez sale 1,000 por construcción: el ejemplo solo muestra el mecanismo. El umbral 0,85 es orientativo y no está calibrado. <code>all-MiniLM-L6-v2</code> está pensado sobre todo para inglés y no se ha medido cómo puntúa la similitud entre respuestas en español (en las pruebas del autor del 08/12/2026, de recuperación de fragmentos con bancos sintéticos, las escalas de similitud diferían entre inglés y español). Calibra el umbral con paráfrasis y respuestas distintas de tu dominio.</p>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap8">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>El modelo necesita datos de tus documentos internos que no conoce. Llevas dos semanas reescribiendo el prompt. ¿Qué pasa?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',0,this,false,'Incorrecto. Antes de optimizar el prompt se diagnostica la capa: prompt, contexto o bucle de verificación (§8.0b).')">Falta una instrucción más firme sobre usar datos internos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',0,this,false,'Incorrecto. Antes de optimizar el prompt se diagnostica la capa: prompt, contexto o bucle de verificación (§8.0b).')">Hay que añadir cadena de razonamiento para que los deduzca</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap8',0,this,true,'Correcto. Antes de optimizar el prompt se diagnostica la capa: prompt, contexto o bucle de verificación (§8.0b).')">Es un problema de contexto: hay que aportarle la información</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Quieres que la salida tenga un tono y un formato muy concretos, y la descripción no basta. ¿Qué es más eficaz?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap8',1,this,true,'Correcto. Los ejemplos transmiten el patrón mejor que las descripciones; más instrucciones diluyen las importantes (§8.2 y §8.3).')">Incluir unos pocos pares de entrada y salida esperada</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',1,this,false,'Incorrecto. Los ejemplos transmiten el patrón mejor que las descripciones; más instrucciones diluyen las importantes (§8.2 y §8.3).')">Añadir quince instrucciones más que detallen cada matiz</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',1,this,false,'Incorrecto. Los ejemplos transmiten el patrón mejor que las descripciones; más instrucciones diluyen las importantes (§8.2 y §8.3).')">Escribir en mayúsculas las instrucciones más importantes</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Has mejorado un prompt y en tres pruebas a mano responde mejor. ¿Qué falta antes de desplegarlo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',2,this,false,'Incorrecto. Un cambio de prompt es un cambio de comportamiento: baseline, misma métrica, mismo conjunto, y despliegue gradual (§8.4 y §8.6).')">Nada, porque un prompt no es código y puede revertirse</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap8',2,this,true,'Correcto. Un cambio de prompt es un cambio de comportamiento: baseline, misma métrica, mismo conjunto, y despliegue gradual (§8.4 y §8.6).')">Compararlo con el anterior sobre el mismo golden dataset</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',2,this,false,'Incorrecto. Un cambio de prompt es un cambio de comportamiento: baseline, misma métrica, mismo conjunto, y despliegue gradual (§8.4 y §8.6).')">Probarlo tres veces más con las mismas preguntas</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Cambias a un modelo más capaz y un prompt que nadie ha tocado empieza a dar peores resultados. ¿Qué explica el capítulo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',3,this,false,'Incorrecto. El prompt envejece también cuando cambia el modelo: las instrucciones prescriptivas se revisan al cambiarlo (§8.7b).')">El prompt se ha corrompido al guardarse o copiarse en el repositorio</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',3,this,false,'Incorrecto. El prompt envejece también cuando cambia el modelo: las instrucciones prescriptivas se revisan al cambiarlo (§8.7b).')">Un modelo más capaz necesita más instrucciones que antes</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap8',3,this,true,'Correcto. El prompt envejece también cuando cambia el modelo: las instrucciones prescriptivas se revisan al cambiarlo (§8.7b).')">Instrucciones que compensaban al modelo anterior han caducado</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Un sistema repite en cada consulta las mismas instrucciones y el mismo contexto largo. ¿Qué reduce el coste sin cambiar el texto?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',4,this,false,'Incorrecto. Leer de la caché cuesta una fracción de la entrada normal, aunque en algunos proveedores escribirla cuesta más (§8.8).')">Subir la temperatura para que las respuestas sean cortas</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap8',4,this,false,'Incorrecto. Leer de la caché cuesta una fracción de la entrada normal, aunque en algunos proveedores escribirla cuesta más (§8.8).')">Repetir las instrucciones al final para fijarlas antes</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap8',4,this,true,'Correcto. Leer de la caché cuesta una fracción de la entrada normal, aunque en algunos proveedores escribirla cuesta más (§8.8).')">El caching del prefijo que ofrecen algunos proveedores</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Puedes escribir prompts sistemáticos y medibles. Conoces las técnicas de mayor impacto (few-shot, CoT, structured output). Sabes usar DSPy para optimizar prompts automáticamente cuando tienes un golden dataset. Puedes evaluar robustez, sensibilidad y estabilidad con métricas concretas. Entiendes cómo versionar, testear y desplegar prompts en producción con las mismas garantías que el código.</p>

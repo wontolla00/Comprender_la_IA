@@ -6,6 +6,55 @@
 <li><strong>Datos tabulares:</strong> Es el caso más difícil. Los modelos de texto no representan bien datos numéricos estructurados. Para tablas, considera enfoques híbridos: convierte las filas a texto descriptivo antes de embeddear, o usa modelos especializados para datos tabulares.</li>
 </ul>
 <hr class="sep"/>
+<div class="quiz-cp" id="quiz-cap2">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Cambias el modelo de embedding de las consultas, pero mantienes el índice construido con el anterior. ¿Qué ocurre?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',0,this,false,'Incorrecto. Un vector solo significa algo junto con quien lo produjo: indexación y consulta comparten modelo, prefijos y pooling (§2.4).')">Funciona igual si los dos modelos tienen la misma dimensión</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',0,this,false,'Incorrecto. Un vector solo significa algo junto con quien lo produjo: indexación y consulta comparten modelo, prefijos y pooling (§2.4).')">Funciona, con una pequeña pérdida que se corrige con el umbral</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap2',0,this,true,'Correcto. Un vector solo significa algo junto con quien lo produjo: indexación y consulta comparten modelo, prefijos y pooling (§2.4).')">La búsqueda deja de ser válida: hay que reindexar el corpus</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Usas multilingual-e5 sin los prefijos query: y passage:. ¿Cómo te enteras?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',1,this,false,'Incorrecto. Omitir los prefijos degrada la recuperación sin lanzar ningún error (§2.4).')">Por una excepción del modelo al generar el primer vector</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',1,this,false,'Incorrecto. Omitir los prefijos degrada la recuperación sin lanzar ningún error (§2.4).')">Porque los vectores salen con una dimensión distinta</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap2',1,this,true,'Correcto. Omitir los prefijos degrada la recuperación sin lanzar ningún error (§2.4).')">Midiendo la recuperación, porque no se produce ningún error</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>En las mediciones del capítulo, un modelo puntúa 0,82 entre «política de devoluciones» y «receta de paella». ¿Qué conclusión sacas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',2,this,false,'Incorrecto. Cada modelo reparte las similitudes en su propio rango: un valor alto en uno puede ser ruido (§2.3).')">Que ese modelo está roto y no se puede usar para recuperar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap2',2,this,true,'Correcto. Cada modelo reparte las similitudes en su propio rango: un valor alto en uno puede ser ruido (§2.3).')">Que el umbral se calibra por modelo, no se copia de otro</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',2,this,false,'Incorrecto. Cada modelo reparte las similitudes en su propio rango: un valor alto en uno puede ser ruido (§2.3).')">Que ambos textos tratan de temas estrechamente relacionados</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Tus usuarios preguntan «¿qué productos no admiten devolución?» y recuperas los que sí la admiten. ¿Qué límite explica esto?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap2',3,this,true,'Correcto. Una frase y su negación quedan más cerca de lo que querrías; no se resuelve solo cambiando de modelo (§2.6).')">La negación pesa poco en el vector y apenas cambia su posición</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',3,this,false,'Incorrecto. Una frase y su negación quedan más cerca de lo que querrías; no se resuelve solo cambiando de modelo (§2.6).')">La similitud coseno no admite textos escritos como pregunta</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',3,this,false,'Incorrecto. Una frase y su negación quedan más cerca de lo que querrías; no se resuelve solo cambiando de modelo (§2.6).')">Los embeddings solo representan sustantivos, no los verbos</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Truncas de 1024 a 256 dimensiones un embedding entrenado con Matryoshka. ¿Qué esperas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',4,this,false,'Incorrecto. Matryoshka entrena los prefijos para que sean embeddings válidos; se ahorra espacio a cambio de algo de recall (§2.4c).')">Vectores inservibles, porque truncar siempre exige reentrenar</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap2',4,this,true,'Correcto. Matryoshka entrena los prefijos para que sean embeddings válidos; se ahorra espacio a cambio de algo de recall (§2.4c).')">Cuatro veces menos almacenamiento, con cierta pérdida de recall</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap2',4,this,false,'Incorrecto. Matryoshka entrena los prefijos para que sean embeddings válidos; se ahorra espacio a cambio de algo de recall (§2.4c).')">La misma calidad exacta, porque las otras dimensiones sobran</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
 <p>Entiendes qué es un embedding geométricamente, sabes qué mide la similitud coseno y qué no mide, y puedes <a href="#s24b">elegir un modelo de embedding</a> para tu caso de uso con criterios técnicos reales. Cuando alguien proponga un modelo de embedding en una reunión de arquitectura, sabrás qué preguntas hacer: ¿cuál es su recall en vuestro corpus? ¿Soporta vuestro idioma? ¿Hay restricciones de privacidad que impidan usar una API externa?</p>

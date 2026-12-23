@@ -1,5 +1,5 @@
 <div class="quiz-cp" id="quiz-cap6b">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Cuál de estas consultas justifica mejor un GraphRAG?</div>
 <div class="quiz-opts">
@@ -24,6 +24,24 @@
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',2,this,false,'Incorrecto. LightRAG mantiene la extracción y el grafo; lo que elimina es el resumen de comunidades (§6.8).')">Porque no extrae entidades de los fragmentos</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',2,this,true,'Correcto. Sigue extrayendo entidades en cada fragmento, pero no genera los resúmenes de comunidades (§6.8).')">Porque prescinde del resumen de comunidades</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',2,this,false,'Incorrecto. LightRAG mantiene la extracción y el grafo; lo que elimina es el resumen de comunidades (§6.8).')">Porque sustituye el grafo por un índice léxico</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>En tus datos aparecen «SBI MF» y «SBI Mutual Fund» como entidades distintas. ¿Qué técnica necesitas antes de construir el grafo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',3,this,false,'Incorrecto. Sin unificar los nombres, las relaciones quedan repartidas entre nodos duplicados (§6.5b).')">Una taxonomía que clasifique los fondos por categoría</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',3,this,false,'Incorrecto. Sin unificar los nombres, las relaciones quedan repartidas entre nodos duplicados (§6.5b).')">Un índice jerárquico sobre los capítulos del documento</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',3,this,true,'Correcto. Sin unificar los nombres, las relaciones quedan repartidas entre nodos duplicados (§6.5b).')">Resolución de entidades con un identificador canónico</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Vas a indexar con LightRAG usando Ollama en una GPU de consumo. ¿Qué parámetro compruebas primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',4,this,false,'Incorrecto. Ollama usa por defecto 4.096 tokens con poca VRAM y LightRAG necesita al menos 32.768 para extraer con fiabilidad (§6.10.1).')">La temperatura, que por defecto impide extraer entidades</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap6b',4,this,false,'Incorrecto. Ollama usa por defecto 4.096 tokens con poca VRAM y LightRAG necesita al menos 32.768 para extraer con fiabilidad (§6.10.1).')">El tamaño del disco, que limita el número de relaciones del grafo</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap6b',4,this,true,'Correcto. Ollama usa por defecto 4.096 tokens con poca VRAM y LightRAG necesita al menos 32.768 para extraer con fiabilidad (§6.10.1).')">La ventana de contexto (num_ctx), demasiado corta por defecto</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

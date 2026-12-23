@@ -221,7 +221,7 @@
     </div>
 </div>
 <div class="quiz-cp" id="quiz-cap9">
-<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/3 correctas</span></div>
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
 <div class="quiz-q">
 <div class="quiz-q-text"><span class="quiz-q-num">1</span>¿Qué distingue al ataque ABJ de un jailbreak directo?</div>
 <div class="quiz-opts">
@@ -246,6 +246,24 @@
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',2,this,false,'Incorrecto. RLVR no requiere expertos humanos — su ventaja es exactamente la opuesta: reemplaza el juicio humano por verificación automática para dominios donde existe respuesta correcta objetiva.')">RLVR es más preciso porque usa preferencias de evaluadores expertos</button>
 <button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',2,this,true,'Correcto. RLHF depende de preferencias humanas que pueden ser inconsistentes o sesgadas. RLVR usa señales binarias verificables objetivamente (correcto/incorrecto) donde existe ground truth, como matemáticas, código y lógica formal. Esto produce modelos más fiables en esos dominios.')">RLVR usa recompensas objetivas automáticamente verificables, eliminando el sesgo y la inconsistencia del evaluador humano</button>
 <button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',2,this,false,'Incorrecto. RLVR no requiere expertos humanos — su ventaja es exactamente la opuesta: reemplaza el juicio humano por verificación automática para dominios donde existe respuesta correcta objetiva.')">RLVR solo funciona para código Python</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Usas un modelo de razonamiento y añades «piensa paso a paso» al prompt. ¿Qué dice el capítulo?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',3,this,false,'Incorrecto. Las reglas de prompting cambian: pedir externamente lo que ya hace duplica trabajo (§9.3).')">Que es la técnica que más mejora estos modelos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',3,this,false,'Incorrecto. Las reglas de prompting cambian: pedir externamente lo que ya hace duplica trabajo (§9.3).')">Que es obligatorio para que el modelo active su razonamiento</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',3,this,true,'Correcto. Las reglas de prompting cambian: pedir externamente lo que ya hace duplica trabajo (§9.3).')">Que sobra y puede empeorar: el modelo ya razona por dentro</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Tienes que extraer nombres y fechas de miles de documentos sencillos con poca latencia. ¿Qué eliges?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap9',4,this,true,'Correcto. Es una tarea simple donde importan coste y latencia; el razonamiento extendido no compensa (§9.2 y §9.5).')">Un modelo estándar rápido</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',4,this,false,'Incorrecto. Es una tarea simple donde importan coste y latencia; el razonamiento extendido no compensa (§9.2 y §9.5).')">Un modelo de razonamiento con esfuerzo alto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap9',4,this,false,'Incorrecto. Es una tarea simple donde importan coste y latencia; el razonamiento extendido no compensa (§9.2 y §9.5).')">Varios modelos de razonamiento que voten</button>
 </div>
 <div class="quiz-feedback"></div>
 </div>

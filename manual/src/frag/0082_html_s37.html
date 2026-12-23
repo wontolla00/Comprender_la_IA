@@ -26,6 +26,55 @@
 <p>La pregunta a responder antes de celebrar un 95%+ de concordancia es: ¿la referencia es un <strong>piso</strong> (reglas básicas que cualquier sistema decente debería superar) o un <strong>techo</strong> (juicio experto con información que el evaluador automático no tiene)? Si es un piso, imitarla al 96% no es un logro — es casi tan limitado como las reglas. Si es un techo, sí lo es. La métrica de concordancia no distingue entre ambos casos; solo la inspección cualitativa de los desacuerdos lo hace.</p>
 <p>Consecuencia práctica para tu pipeline de evaluación (→ 13.2, 13.3): si comparas arquitecturas de evaluador (heurística vs. LLM único vs. comité/debate multi-agente) contra una misma referencia, comprueba que todas reciben la <strong>misma señal de supervisión</strong>. Un evaluador calibrado directamente contra el oráculo y otro que genera consenso sin acceso a él no compiten en igualdad de condiciones — y el que pierde podría estar detectando justamente los casos donde el oráculo se equivoca, no los que peor evalúa.</p>
 </div>
+<div class="quiz-cp" id="quiz-cap3">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu sistema RAG acierta en general, pero falla sistemáticamente para los usuarios que escriben en otro idioma. ¿Qué dimensión evalúas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',0,this,false,'Incorrecto. Un promedio bueno puede ocultar un segmento mal atendido: la equidad se mide separando por segmentos (§3.2).')">Fidelidad, comprobando cada afirmación contra el contexto</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',0,this,false,'Incorrecto. Un promedio bueno puede ocultar un segmento mal atendido: la equidad se mide separando por segmentos (§3.2).')">Completitud, contando los aspectos que cubre cada respuesta</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap3',0,this,true,'Correcto. Un promedio bueno puede ocultar un segmento mal atendido: la equidad se mide separando por segmentos (§3.2).')">Equidad, comparando la calidad por segmentos de usuarios</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Una respuesta es totalmente fiel al documento recuperado, pero ese documento es una versión derogada. ¿Qué ha fallado?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap3',1,this,true,'Correcto. Fundamentado no es vigente. Se corrige con fuentes versionadas y marcas de obsoleto, no cambiando de modelo (§3.2).')">La vigencia de la fuente, que la fidelidad no mide</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',1,this,false,'Incorrecto. Fundamentado no es vigente. Se corrige con fuentes versionadas y marcas de obsoleto, no cambiando de modelo (§3.2).')">La generación, porque el modelo ha alucinado el contenido</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',1,this,false,'Incorrecto. Fundamentado no es vigente. Se corrige con fuentes versionadas y marcas de obsoleto, no cambiando de modelo (§3.2).')">La métrica de fidelidad, que debería haber puntuado cero</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Con un golden dataset de 50 preguntas, la versión B saca 4 puntos más que la A. ¿Qué concluyes?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap3',2,this,true,'Correcto. Con 50 preguntas se detectan fallos gruesos, no diferencias pequeñas (§3.3).')">Nada todavía: el margen de error ronda los 13 puntos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',2,this,false,'Incorrecto. Con 50 preguntas se detectan fallos gruesos, no diferencias pequeñas (§3.3).')">Que B es mejor, porque 50 pares validados por expertos bastan</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',2,this,false,'Incorrecto. Con 50 preguntas se detectan fallos gruesos, no diferencias pequeñas (§3.3).')">Que A es mejor, porque las diferencias pequeñas son regresiones</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>El Context Recall es bajo en tu golden dataset. ¿Dónde miras primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',3,this,false,'Incorrecto. Un recall bajo significa que lo necesario no llega al modelo: el problema está antes de la generación (§3.4 y §3.7).')">En el prompt del sistema, para que el modelo sea más prudente</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',3,this,false,'Incorrecto. Un recall bajo significa que lo necesario no llega al modelo: el problema está antes de la generación (§3.4 y §3.7).')">En la temperatura del modelo generador de las respuestas</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap3',3,this,true,'Correcto. Un recall bajo significa que lo necesario no llega al modelo: el problema está antes de la generación (§3.4 y §3.7).')">En la recuperación: el troceado y el modelo de embedding</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>El corpus contiene la versión actual y la antigua de un manual, sin metadatos de vigencia. ¿Qué es lo más probable?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',4,this,false,'Incorrecto. El modelo no sabe cuál está vigente si nadie se lo dice: la calidad del corpus es calidad de datos (§3.6).')">Que el modelo elija siempre la versión más reciente</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap3',4,this,true,'Correcto. El modelo no sabe cuál está vigente si nadie se lo dice: la calidad del corpus es calidad de datos (§3.6).')">Que recupere ambas y dé respuestas contradictorias</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap3',4,this,false,'Incorrecto. El modelo no sabe cuál está vigente si nadie se lo dice: la calidad del corpus es calidad de datos (§3.6).')">Que el sistema descarte las dos al detectar el duplicado</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo <span class="bloom-badge e">ESENCIAL</span></h3>
 <p>Puedes liderar la conversación de calidad en un proyecto de IA. Sabes qué medir (las cuatro dimensiones), con qué (golden dataset + métricas como RAGAS), cuándo actuar (umbrales sobre faithfulness, recall, equidad) y dónde el problema suele estar (el corpus, antes que el LLM). Tu experiencia en calidad del dato no es bagaje del pasado: es tu ventaja competitiva en este dominio.</p>

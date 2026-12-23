@@ -24,6 +24,55 @@
 <strong>💡 La diferencia entre datos directamente protegidos y proxies</strong>
     El RGPD protege datos de categorías especiales (Art. 9): origen racial, datos de salud, creencias religiosas, etc. Esos son los datos directamente protegidos. Los proxies son distintos: son datos ordinarios que en contexto pueden revelar esos datos protegidos. La pregunta legal relevante es: ¿puede este dato, en este contexto de uso, usarse para discriminar por razón de un atributo protegido? Si la respuesta es sí, es un proxy que debe gestionarse con la misma diligencia que el dato protegido original.
   </div>
+<div class="quiz-cp" id="quiz-cap16">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Tu empresa contrata una herramienta de preselección de CV hecha por un tercero y la usa tal cual. ¿Qué papel tiene?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap16',0,this,true,'Correcto. Usar bajo tu autoridad un sistema desarrollado por otro te convierte en deployer (art. 3.4 y §16.2).')">Deployer, con las obligaciones propias del uso</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',0,this,false,'Incorrecto. Usar bajo tu autoridad un sistema desarrollado por otro te convierte en deployer (art. 3.4 y §16.2).')">Proveedor, porque los datos de los candidatos son suyos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',0,this,false,'Incorrecto. Usar bajo tu autoridad un sistema desarrollado por otro te convierte en deployer (art. 3.4 y §16.2).')">Ninguno, porque todas las obligaciones son del fabricante</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Construyes una aplicación sobre la API de un modelo de propósito general. ¿Qué obligaciones heredas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',1,this,false,'Incorrecto. Las de los arts. 53–55 son del proveedor del modelo; las del sistema construido encima son tuyas (§16.4).')">Todas las del proveedor del modelo base, sin excepción</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',1,this,false,'Incorrecto. Las de los arts. 53–55 son del proveedor del modelo; las del sistema construido encima son tuyas (§16.4).')">Ninguna, porque el proveedor de la API responde por ti</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap16',1,this,true,'Correcto. Las de los arts. 53–55 son del proveedor del modelo; las del sistema construido encima son tuyas (§16.4).')">Las del sistema que construyes, no las del modelo</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Según el calendario del Digital Omnibus, ¿para cuándo deben cumplirse las obligaciones del Anexo III?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap16',2,this,true,'Correcto. El Reglamento 2026/1744 movió el plazo a esa fecha. Comprueba su vigencia antes de decidir (§16.3).')">Para el 2 de diciembre de 2027</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',2,this,false,'Incorrecto. El Reglamento 2026/1744 movió el plazo a esa fecha. Comprueba su vigencia antes de decidir (§16.3).')">Para el 2 de agosto de 2025</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',2,this,false,'Incorrecto. El Reglamento 2026/1744 movió el plazo a esa fecha. Comprueba su vigencia antes de decidir (§16.3).')">No tienen todavía una fecha fijada</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>Un sistema de RRHH no usa el género, pero sí «baja maternal» como criterio. ¿Qué riesgo hay?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',3,this,false,'Incorrecto. Una variable aparentemente neutra puede correlacionar con un atributo protegido (§16.x).')">Ninguno, porque el género no figura entre las variables</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap16',3,this,true,'Correcto. Una variable aparentemente neutra puede correlacionar con un atributo protegido (§16.x).')">Un proxy que discrimina indirectamente por género</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',3,this,false,'Incorrecto. Una variable aparentemente neutra puede correlacionar con un atributo protegido (§16.x).')">Solo de protección de datos, no de discriminación</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Calculas un ratio de impacto dispar de 0,7 y alguien dice que incumple el umbral del AI Act. ¿Qué corriges?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',4,this,false,'Incorrecto. El art. 10 exige examinar y mitigar sesgos sin fijar métrica; la regla convencional sigue siendo una señal que investigar (§16.7).')">El umbral del AI Act es en realidad del 0,9</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap16',4,this,false,'Incorrecto. El art. 10 exige examinar y mitigar sesgos sin fijar métrica; la regla convencional sigue siendo una señal que investigar (§16.7).')">El AI Act prohíbe calcular ese tipo de métrica</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap16',4,this,true,'Correcto. El art. 10 exige examinar y mitigar sesgos sin fijar métrica; la regla convencional sigue siendo una señal que investigar (§16.7).')">Los cuatro quintos son de EE. UU., no del AI Act</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="nav-caps">
 <a class="nav-cap" href="#cap15"><div class="nav-dir">← Anterior</div><div class="nav-title">Cap. 15 · MLOps para sistemas RAG</div></a>
 <a class="nav-cap" style="background:var(--accent-light);border-color:var(--accent);">
