@@ -19,4 +19,4 @@ Origen: revisión mensual de contenidos volátiles. David aprobó los puntos 1 (
 - La estimación de coste de indexación de §6.10 es un cálculo, no una medición.
 
 ## Pendiente
-- Puntos 3 a 15 de la revisión mensual, sin aplicar.
+- Puntos 3 a 12 y las dudas de la revisión mensual, sin aplicar: `taller/Revision_volatil_2026-12-23_pendientes.md`.
