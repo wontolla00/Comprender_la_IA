@@ -1,6 +1,6 @@
 # Verificación de pendientes (23/12/2026)
 
-Por búsqueda web y lectura resumida de páginas (WebFetch devuelve resúmenes, no el texto literal). Nada aplicado al manual.
+Por búsqueda web y lectura resumida de páginas (WebFetch devuelve resúmenes, no el texto literal). Aplicado después al manual el mismo día, con aprobación de David (sin cambio de versión, v255). «NLP-last» conserva su etiqueta.
 
 ## Errores encontrados
 1. **AlphaGeometry, «El componente neuronal solo: 0».** El 0 de la tabla 1 es de GPT-4 como modelo general, no del componente neuronal de AlphaGeometry, que no se midió solo. Motor simbólico solo (DD+AR): 14/30; DD+AR con GPT-4: 15; completo: 25. Fuente: Trinh et al., Nature 2024, copia en https://pmc.ncbi.nlm.nih.gov/articles/PMC10794143

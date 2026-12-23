@@ -7,10 +7,10 @@
 <tbody>
 <tr><td>Anthropic (Claude)</td><td>Lectura a 0,1× del precio de entrada (0,05× en Opus 5.5 y Sonnet 5.5); escritura a 1,25× (5 min) o 2× (1 h)</td><td>Prefijo mínimo de 512 tokens en los modelos 5.5; la caché se renueva con cada uso</td></tr>
 <tr><td>OpenAI (GPT-5.6 y posteriores)</td><td>Lectura a 0,1×; escritura a 1,25× (30 min) o 2,5× (12 h). Los modelos anteriores (GPT-4o…) no cobran escritura; su descuento (~50 %) no se ha reverificado</td><td>Prefijo mínimo de 1.024 tokens</td></tr>
-<tr><td>Google (Gemini)</td><td>~75 % (no verificada: la página de caching de Google consultada no indica descuento ni duración)</td><td>Caché explícita por API; Google ofrece además caché implícita desde Gemini 2.5 (no verificada aquí)</td></tr>
+<tr><td>Google (Gemini)</td><td>90 % en Gemini 2.5 y posteriores; 75 % en 2.0 y anteriores (documentación de Google Cloud; la tarifa de la Gemini API no se comprobó)</td><td>Caché implícita por defecto desde Gemini 2.5, sin coste de almacenamiento; la explícita sí cobra almacenamiento</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Fuente: documentación de caching de Anthropic y OpenAI, consultada el 19/12/2026. Los precios y las condiciones cambian: compruébalos antes de calcular el ROI.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Fuente: documentación de caching de Anthropic y OpenAI, consultada el 19/12/2026, y de <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview" target="_blank" rel="noopener">Google Cloud</a>, el 23/12/2026. Los precios y las condiciones cambian: compruébalos antes de calcular el ROI.</p>
 <div class="callout">
 <strong>💡 Cuándo el caching tiene impacto real</strong>
     El caching es efectivo cuando el prompt de sistema y las instrucciones de grounding son iguales en todas las consultas — lo que ocurre en prácticamente todos los sistemas RAG de producción. Si tu sistema prompt tiene 500 tokens y recibes 10.000 consultas al mes, el caching puede reducir el coste de esos tokens en un 50-90% según el proveedor.<br/><br/>

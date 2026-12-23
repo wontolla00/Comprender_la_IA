@@ -10,6 +10,8 @@ El Cap. 5 (unas 21.000 palabras) se parte en **5A, cómo funciona un LLM por den
 
 **Cap. 13 (23/12).** Se parte en **13A, validación y QA en producción** (§13.1–13.10) y **13B, métricas, ground truth y fiabilidad** (§13.11, 13.12 y 13.14–13.16). El red teaming y su laboratorio pasan al Cap. 21 como **§21.9b** (antes §13.13); es la única sección que cambia de número y sus anclas no cambian. El pie del manual incluye el Módulo 6. 13A y 13B tienen ahora un checkpoint de cinco preguntas cada uno. Todos los capítulos con checkpoint tienen ahora cinco preguntas: se crean en los Cap. 0, 2, 3, 4, 7, 8, 10, 11, 14, 15, 16, 21 y 22, y pasan de tres a cinco en los Cap. 1, 5A, 5B, 6A, 6B, 6C, 9, 12 y 20. Los Cap. 17–19 no llevan.
 
+**Correcciones tras verificar (23/12).** AlphaGeometry (§9.8): el 0 era de GPT-4; el motor simbólico solo resolvía 14/30. Suplantación de rol (§21.9b.4): el estudio sí usa prompt injection (CoT Forgery). Caché de Gemini (§15.4b): 90 % en 2.5 y posteriores. Se sustituyen etiquetas «no verificada» por su fuente (Gemini 5/5, sabotaje de navegación, AISec, NeurIPS, Robodebt) y se reescribe el origen de «verdad del suelo».
+
 
 ## v254 (21/12/2026) — Cap. 21 en las rutas de lectura y cifras de lectura medidas
 
