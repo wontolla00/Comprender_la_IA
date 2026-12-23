@@ -74,7 +74,7 @@ solo lo que supera el triaje; queda registrado en `Registro_manual_vNN.md`
 - [ ] **HR-RM-1 · HyperRAG (baja, NO lanzado, nada decidido):** volver más tarde a calcular MRR y DCG/nDCG. `eval/anchor_eval.py` ya mide Recall@k y guarda `rank_objetivo` por ancla; antes de nada, comprobar qué mide exactamente ese rango. Detalle en `HyperRAG/docs/HR4_conjunto_dificil.md` («Lo que queda sin hacer»). *Del autor.*
 
 **NUEVO 2026-11-27 (b) (entrada `2026-11-27 (b)`; EM-AB-1 hecho en código, CI-AB-1 abierto).**
-- [ ] **CI-AB-1 · manual, §13.9 (baja):** párrafo que distinga la *silence rate* de la tasa de abstención (leída en los dos sentidos) y recoja el diseño de la negativa (qué se buscó, documentos relevantes, canal humano). **SIN APLICAR** hasta que el autor lo pida.
+- [x] **CI-AB-1 · HECHO en v255 (23/12/2026, nota `s139-abstencion`) · manual, §13.9 (baja):** párrafo que distinga la *silence rate* de la tasa de abstención (leída en los dos sentidos) y recoja el diseño de la negativa (qué se buscó, documentos relevantes, canal humano). Aplicado a petición del autor.
 - [x] **EM-AB-1 · Empreinte y HyperRAG (media):** ventanas de lectura en `faithfulness`, emisor que envía lo que el modelo leyó, `invalid_citations` / `citation_support` / `abstention` experimentales, alertas con su nombre, umbral y modelo NLI configurables, script de calibración VA-1. **HECHO en código el 28/11/2026, SIN validar con datos reales.** Pendiente del autor: ejecutar la calibración, decidir umbral y modelo, recalcular con `--force`.
 
 **NUEVO 2026-11-27 (a) (entrada `2026-11-27 (a)`; CI-GR-1 hecho en v164).**

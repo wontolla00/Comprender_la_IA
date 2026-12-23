@@ -1,6 +1,6 @@
 # Revisión jurídica — AI Act en «Comprender la IA» (§16.2–16.4)
 
-Fecha: 23/10/2026 · Versión del manual: v129
+Fecha: 23/10/2026; filas 12 y 14 actualizadas el 23/12/2026 al texto vigente · Versión del manual: v255
 
 Se pide a un jurista que marque como correcta, matizable o incorrecta cada una de las 24 afirmaciones sobre el Reglamento (UE) 2024/1689 de la tabla, y que cite el artículo o la fuente que lo respalda.
 
@@ -34,9 +34,9 @@ Si el tiempo es limitado, las filas 1, 2, 6, 8, 11 y 22 son las de mayor riesgo 
 | 9 | 16.2 | Test rápido: desarrollo propio con marca propia → proveedor; uso profesional bajo tu autoridad → deployer; marca ajena, modificación sustancial o cambio de finalidad → proveedor. | arts. 3, 25 |  |  |
 | 10 | 16.3 | Diseño y conformidad (riesgos, documentación técnica, evaluación de conformidad, registro) corresponden al proveedor; uso (supervisión humana en la operación, logs, información a afectados) al deployer. | arts. 16, 26 |  |  |
 | 11 | 16.3 | Las obligaciones completas del Anexo III se aplican desde el 2/12/2027 según el Digital Omnibus (Reglamento 2026/1744); las del Anexo I, desde el 2/8/2028. | Reglamento 2026/1744 |  |  |
-| 12 | 16.3 | Los logs se conservan al menos 6 meses e incluyen inputs, outputs y metadatos de sistema. | arts. 12, 19, 26.6 |  |  |
+| 12 | 16.3 | Los registros se conservan al menos 6 meses (o lo que fije la legislación sectorial). El art. 12 fija qué registrar según la finalidad; el contenido mínimo detallado solo existe para los biométricos del Anexo III, 1(a). Conservar inputs, outputs y metadatos es recomendable, no una exigencia general. | arts. 12, 19, 26.6 |  |  |
 | 13 | 16.3 | Para la mayoría de sistemas de alto riesgo basta la autoevaluación de conformidad y el registro en la base de datos de la UE antes del despliegue. | arts. 43, 49, Anexo VI |  |  |
-| 14 | 16.3 | La alfabetización en IA es obligatoria desde febrero de 2025. | art. 4 |  |  |
+| 14 | 16.3 | Proveedores y deployers deben adoptar medidas que apoyen la alfabetización en IA de su personal (desde febrero de 2025; el Digital Omnibus lo reformuló y aclara que no exige garantizar un nivel concreto a ninguna persona). | art. 4; Reglamento 2026/1744 |  |  |
 | 15 | 16.3 | La documentación técnica incluye descripción del sistema, datos de entrenamiento (si aplica), arquitectura, capacidades y limitaciones, y métricas. | art. 11, Anexo IV |  |  |
 | 16 | 16.3 | El sistema de gestión de riesgos debe actualizarse durante toda la vida útil del sistema. | art. 9 |  |  |
 | 17 | 16.3 | La supervisión humana no basta con que exista: debe ser efectiva y estar documentada. | art. 14 |  |  |

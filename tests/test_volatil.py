@@ -202,6 +202,8 @@ EDITADOS = EDITADOS + ('1 → 2 → 6 → 7', 'Cap. 6 — Búsqueda vectorial av
 EDITADOS = EDITADOS + ('Material avanzado, análisis epistemológico', 'Cap. 20 + Glosario')  # v255: apéndices fuera del Módulo 5
 EDITADOS = EDITADOS + ('Referencia · Módulo 5',)  # v255: índice y glosario ya no cuelgan del Módulo 5
 EDITADOS = EDITADOS + ('Cap. 13 — Validación y QA en producción', '13.13 Red teaming', '13.13.', 'Tienes el framework completo de QA', '21.1–21.2, 21.4, 21.7, §13.13', 'Cap. 13 (QA y golden', 'Perfil Ingeniero / Datos', '→ Ver Cap. 21.4', '1 → 2 → 6', '§13.13', '11 → 12 → 13',)  # v255: Cap. 13 partido y red teaming a §21.9b
+# v255 (23/12/2026): licencias de Gemma 4 contrastadas con la model card oficial (CHANGELOG, «Pendientes menores»)
+EDITADOS = EDITADOS + ("Apache 2.0 (según prensa especializada; confirma en la ficha oficial)", "consúltalas en la ficha oficial", "La generación de vídeo es una de las fronteras más activas de la multimodalidad. La lista")
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

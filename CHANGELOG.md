@@ -12,6 +12,7 @@ El Cap. 5 (unas 21.000 palabras) se parte en **5A, cómo funciona un LLM por den
 
 **Correcciones tras verificar (23/12).** AlphaGeometry (§9.8): el 0 era de GPT-4; el motor simbólico solo resolvía 14/30. Suplantación de rol (§21.9b.4): el estudio sí usa prompt injection (CoT Forgery). Caché de Gemini (§15.4b): 90 % en 2.5 y posteriores. Se sustituyen etiquetas «no verificada» por su fuente (Gemini 5/5, sabotaje de navegación, AISec, NeurIPS, Robodebt) y se reescribe el origen de «verdad del suelo».
 
+Pendientes menores (23/12): nota en §13.9 que distingue *silence rate* y tasa de abstención (CI-AB-1, texto propio, para revisar). Apéndice A.2: gemini-4-carbon sustituye a gemini-4-argon (obsoleto), Claude Opus 5.6 y Sonnet 5.6 sustituyen a las filas 5.5 (precio según prensa; la copia consultada de la página oficial no los listaba), filas de OpenAI contrastadas con las columnas. Cap. 22: licencias de imagen contrastadas con sus fichas, Gemma 4 con la model card de Google, Deepgram Aura-2 con su página de precios, lista de vídeo rehecha con la tarifa y las obsolescencias de Google y el catálogo de Runway. La nota de BitNet (§5.7c) ya estaba hecha (v144 y v254). Dossier jurídico de §16.2–§16.4 puesto al día en dos filas; la revisión externa sigue pendiente. **Sin verificar:** que SD 3.5 Large sea el último abierto y FLUX 3 solo API, licencias de los demás tamaños de Qwen3-VL, precios de gemini-3.8-flash en la copia consultada (no aparecía), DeepSeek (no releído hoy).
 
 ## v254 (21/12/2026) — Cap. 21 en las rutas de lectura y cifras de lectura medidas
 
