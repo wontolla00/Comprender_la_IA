@@ -1554,7 +1554,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="toc-item" style="padding-left:1.8rem;font-size:.9em;color:var(--muted);"><a href="#s10104">· 10.10.4 Cuando el fallo de contención es colectivo, no individual</a></div>
 </div>
 <div class="toc-part">
-<div class="toc-part-title">Módulo 3 · Construir en producción <span style="font-weight:400;font-size:.8rem;color:var(--muted);">~9 h completo · ~7 h núcleo · Obligatorio Nivel 2+</span></div>
+<div class="toc-part-title">Módulo 3 · Construir en producción <span style="font-weight:400;font-size:.8rem;color:var(--muted);">~9 h completo · ~7,5 h núcleo · Obligatorio Nivel 2+</span></div>
 <div class="toc-item"><a href="#cap11">Cap. 11 — Sistemas críticos: clasificar antes de diseñar</a><span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:.72rem;margin-left:6px;">✅ Obligatorio</span> <span style="color:var(--muted);font-size:.75rem;">· ≈ 55 min</span></div><div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s111">· 11.1 El test rápido de criticidad</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s112">· 11.2 Los cuatro niveles de criticidad</a></div>
 <div class="toc-item" style="padding-left:1.2rem;font-size:.9em;color:var(--muted);"><a href="#s113">· 11.3 Requisitos mínimos por nivel</a></div>
@@ -1853,7 +1853,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
 <div class="modulo-tags">
 <span class="tag">Caps. 11–16</span>
 <span class="tag morado">Producción</span>
-<span class="tag">~9 h completo · ~7 h núcleo</span>
+<span class="tag">~9 h completo · ~7,5 h núcleo</span>
 </div>
 </div>
 </div>
@@ -25771,7 +25771,7 @@ window.addEventListener(&quot;resize&quot;,fit);fit();
 <p>Sistemas críticos, arquitecturas responsables, validación continua, MLOps y gobernanza. El módulo donde tu experiencia en datos es tu mayor ventaja.</p>
 <div class="modulo-meta">
 <span>📚 6 capítulos</span>
-<span>⏱ ~9 h completo · ~7 h núcleo · ~4,5 h en modo núcleo</span>
+<span>⏱ ~9 h completo · ~7,5 h núcleo · ~4,5 h en modo núcleo</span>
 <span>🎯 Ingenieros, arquitectos, QA, gobernanza</span>
 <span>📋 Prerrequisito: Módulos 1 y 2</span>
 </div>
@@ -27781,6 +27781,55 @@ def evaluar_muestra_produccion(logs_del_dia: list) -&gt; dict:
 <p>Hay además un eje de seguridad concreto que sí es medible con las herramientas de este capítulo, aunque este manual no tiene todavía una cifra propia que ofrecer sobre él. Circulan estudios de 2025-2026 que afirman una tasa de vulnerabilidades varias veces superior en código generado por IA sin revisión humana exhaustiva frente a código con revisión convencional — la misma familia de cifra "limpia y sin año" que §4.6 ya retiró del propio manual por no poder sostenerla. No se reproduce aquí ninguna cifra concreta por el mismo motivo: metodologías dispares entre estudios (qué cuenta como vulnerabilidad, sobre qué corpus de código, con qué herramienta de análisis) y ninguna con la trazabilidad que este manual exige para citar un número como medición. Lo verificable sin necesitar esa cifra: pasa el código generado por IA por el mismo SAST/linter de seguridad que el código humano, sin excepción — es una medida barata, no depende de resolver el debate académico, y es la misma disciplina que el capítulo ya recomienda por otras vías.</p>
 <h3 id="s13103">13.10.3 Cómo se conecta con el framework de este capítulo</h3>
 <p>La deuda de comprensión no se detecta con RAGAS ni con el golden dataset — esas herramientas evalúan el comportamiento del sistema en tiempo de ejecución, no la trazabilidad del proceso que lo construyó. Lo que sí se traslada directamente de este capítulo y del 10.9.4 es el principio de fondo: si una decisión —de arquitectura, de diseño de prompt, de código generado— no se puede explicar ni trazar hasta una revisión humana, es equivalente a una decisión sin registro de deliberación, con el mismo problema de fondo que silence_rate mide para decisiones de alto riesgo. Los controles prácticos que de verdad mitigan esto: code review humano obligatorio antes de merge a producción (no solo paso de tests automáticos), atribución explícita de qué porcentaje de un módulo es código generado sin revisión línea a línea, y un golden set de comportamiento que cubra explícitamente los módulos de mayor "deuda de comprensión" conocida — el mismo principio del golden dataset de este capítulo, aplicado al código en vez de a las respuestas del modelo.</p>
+<div class="quiz-cp" id="quiz-cap13">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>El equipo tiene 500 pares pregunta–respuesta generados por un LLM, casi todos casos normales, y los quiere usar como golden dataset. ¿Qué es mejor?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',0,this,false,'Incorrecto. Un conjunto pequeño y riguroso vale más que cientos de pares generados: respuestas validadas por expertos y casos límite (§13.2).')">Usar los 500 tal cual, porque con ese volumen los errores se compensan</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',0,this,true,'Correcto. Un conjunto pequeño y riguroso vale más que cientos de pares generados: respuestas validadas por expertos y casos límite (§13.2).')">Construir 20–50 pares validados por expertos, con un 30–40% de casos límite</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',0,this,false,'Incorrecto. Un conjunto pequeño y riguroso vale más que cientos de pares generados: respuestas validadas por expertos y casos límite (§13.2).')">Ampliar a 2.000 pares generados, para cubrir más formulaciones distintas</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Has ajustado el prompt y los umbrales del reranker mirando los resultados del golden dataset, y ahora quieres publicar su puntuación sobre ese mismo conjunto. ¿Qué problema hay?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',1,this,true,'Correcto. Decidir un prompt o un umbral con el conjunto de prueba es fuga de datos. Hace falta un conjunto de desarrollo para ajustar y otro que solo se mira al final (§13.2b).')">Hay contaminación entre desarrollo y prueba: la cifra saldrá optimista</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',1,this,false,'Incorrecto. Decidir un prompt o un umbral con el conjunto de prueba es fuga de datos. Hace falta un conjunto de desarrollo para ajustar y otro que solo se mira al final (§13.2b).')">Ninguno, porque los pesos del modelo no se han vuelto a entrenar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',1,this,false,'Incorrecto. Decidir un prompt o un umbral con el conjunto de prueba es fuga de datos. Hace falta un conjunto de desarrollo para ajustar y otro que solo se mira al final (§13.2b).')">Solo lo habría si las preguntas vinieran de usuarios reales</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un clasificador con temperatura 0 y semilla fija cambia de comportamiento sin que nadie haya tocado el código. ¿Qué compruebas primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',2,this,false,'Incorrecto. Temperatura 0 y semilla no protegen de una actualización silenciosa del modelo. La versión se fija en la llamada y el desvío se vigila con un corpus de referencia (§13.3b).')">Que la GPU no use aritmética FP16, que es la causa habitual</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',2,this,false,'Incorrecto. Temperatura 0 y semilla no protegen de una actualización silenciosa del modelo. La versión se fija en la llamada y el desvío se vigila con un corpus de referencia (§13.3b).')">Que el system prompt diga expresamente que debe ser determinista</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',2,this,true,'Correcto. Temperatura 0 y semilla no protegen de una actualización silenciosa del modelo. La versión se fija en la llamada y el desvío se vigila con un corpus de referencia (§13.3b).')">Que la versión del modelo esté fijada y el proveedor no la haya actualizado</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>A los dos días de un test A/B, la variante B va 3 puntos por delante con p<0,05, pero falta mucho para el tamaño de muestra previsto. ¿Qué haces?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',3,this,false,'Incorrecto. Parar en cuanto aparece p<0,05 (peeking) eleva los falsos positivos. El tamaño se fija antes y se respeta (§13.7).')">Detienes el test y despliegas B, porque la diferencia ya es significativa</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',3,this,true,'Correcto. Parar en cuanto aparece p<0,05 (peeking) eleva los falsos positivos. El tamaño se fija antes y se respeta (§13.7).')">Sigues hasta el tamaño de muestra fijado antes de empezar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',3,this,false,'Incorrecto. Parar en cuanto aparece p<0,05 (peeking) eleva los falsos positivos. El tamaño se fija antes y se respeta (§13.7).')">Cambias de métrica hasta encontrar una en la que B gane con más margen</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Tu asistente da siempre la misma respuesta inventada a las preguntas sobre un plazo legal. ¿Lo detectará el clustering de consistencia?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',4,this,false,'Incorrecto. El método detecta respuestas que se apartan de lo habitual, no errores consistentes. Para eso hace falta una referencia: golden dataset o la fuente (§13.8).')">Sí, porque toda alucinación queda lejos del centroide de su grupo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',4,this,false,'Incorrecto. El método detecta respuestas que se apartan de lo habitual, no errores consistentes. Para eso hace falta una referencia: golden dataset o la fuente (§13.8).')">Sí, porque el modelo de NLI verifica cada respuesta contra la norma</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',4,this,true,'Correcto. El método detecta respuestas que se apartan de lo habitual, no errores consistentes. Para eso hace falta una referencia: golden dataset o la fuente (§13.8).')">No: si el error se repite, el grupo es homogéneo y no hay outlier</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Tienes el sistema de calidad continua de un RAG en producción: golden dataset, pipeline de evaluación, clasificación de errores, pruebas adversariales, monitorización, evaluación online y A/B testing, detección de alucinaciones sin ground truth, silence rate y consensus decay rate como métricas de gobernanza, y los riesgos del código generado por IA sin revisión humana.</p>
@@ -28310,6 +28359,55 @@ Y una distinción que complementa la consistencia de arriba: <em>pass@k</em> es 
 <p>Cuando lees «el modelo X saca N % en un benchmark de agentes», esa cifra es el resultado conjunto de un modelo y del harness que lo envolvía (cómo se construye el contexto, qué herramientas ve, cómo se orquesta y se verifica), y el harness casi nunca se declara. Con el mismo modelo, cambiar solo el harness mueve la puntuación mucho. LangChain subió su agente de código de 52,8 a 66,5 en Terminal Bench 2.0 sin tocar el modelo (experimento del propio proveedor). Zhang y colaboradores (arXiv 2605.23950, mayo de 2026, artículo de posición) recogen otros casos: de 69,7 % a 77,0 % en Terminal-Bench 2 con el modelo fijo; hasta 15 puntos de variación solo por el andamiaje en SWE-bench Verified, según un monitor independiente; y, en SWE-bench Pro, Claude Opus 4.5 saca 45,9 % con un andamiaje estandarizado y 55,4 % con Claude Code. En su propio experimento (100 tareas, tres modelos), la varianza atribuible al harness fue unas 7,8 veces la del modelo (razón de varianzas agregada; 8,72 y 6,76 según la ejecución), con inversiones de ranking en seis de nueve comparaciones.</p>
 <p><strong>Qué hacer.</strong> (1) Al comparar modelos, exige que se declare el harness, o usa el mismo para todos. (2) Al evaluar tu sistema, mide modelo y harness juntos y no atribuyas a uno la mejora que viene del otro (ver <a href="#s80b">8.0b</a> para las tres capas). (3) Los autores proponen una «ficha de harness» de siete capas (ejecución, herramientas, contexto, planificación, observabilidad, verificación y gobierno) como lista de lo que hay que declarar. Es la misma familia de problemas que <a href="#s1315">13.15</a>, vista desde el sistema evaluado y no desde el arnés de evaluación.</p>
 <p><strong>Límites.</strong> La tesis del artículo se limita a tareas largas y a modelos de capacidad comparable; la evidencia de los <em>leaderboards</em> es observacional y no aísla qué componente del harness pesa; su experimento propio usa dos ejecuciones por celda y sus autores no lo dan por universal. Es un artículo de posición, no una medida independiente, y las cifras de LangChain las publica un proveedor. Los propios autores dicen que los modelos mejores siguen importando: esta nota no afirma que un modelo anterior con buen harness supere a uno puntero.</p>
+</div>
+<div class="quiz-cp" id="quiz-cap13b">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>Una extensión de navegador captura la pregunta del usuario y la respuesta de un chat, pero no el contexto recuperado. ¿Qué puedes medir?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',0,this,false,'Incorrecto. Sin el contexto solo hay dos vértices. Faithfulness y Context Precision lo necesitan; las métricas de díada son lo único que puede operar (§13.11.1).')">Faithfulness, comparando la respuesta con la pregunta del usuario</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13b',0,this,true,'Correcto. Sin el contexto solo hay dos vértices. Faithfulness y Context Precision lo necesitan; las métricas de díada son lo único que puede operar (§13.11.1).')">Métricas de díada, como la similitud entre pregunta y respuesta</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',0,this,false,'Incorrecto. Sin el contexto solo hay dos vértices. Faithfulness y Context Precision lo necesitan; las métricas de díada son lo único que puede operar (§13.11.1).')">Context Precision, porque no necesita una respuesta de referencia</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Dos anotadores etiquetan el mismo conjunto y su acuerdo es κ=0,4. El objetivo es que el juez automático alcance un 95% de precisión. ¿Qué haces primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13b',1,this,true,'Correcto. El acuerdo humano es el techo de la evaluación: con κ=0,4 la tarea no está bien definida y ninguna métrica puede ser más fiable que su referencia (§13.12.3).')">Revisar las guías de anotación hasta que los humanos coincidan más</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',1,this,false,'Incorrecto. El acuerdo humano es el techo de la evaluación: con κ=0,4 la tarea no está bien definida y ninguna métrica puede ser más fiable que su referencia (§13.12.3).')">Cambiar a un juez LLM más grande, que resolverá los desacuerdos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',1,this,false,'Incorrecto. El acuerdo humano es el techo de la evaluación: con κ=0,4 la tarea no está bien definida y ninguna métrica puede ser más fiable que su referencia (§13.12.3).')">Quedarte con las etiquetas del anotador con más antigüedad</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Pides a varios modelos que critiquen un informe largo y uno devuelve dictámenes detallados y muy seguros. ¿Qué compruebas antes de usarlos?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',2,this,false,'Incorrecto. Adjuntar no es ingerir, y una crítica confabulada se lee igual que una real. Se exige una prueba de lectura y citas ancladas, y se audita una muestra (§13.14).')">Que coincidan en el tono y la estructura con los de los demás modelos</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',2,this,false,'Incorrecto. Adjuntar no es ingerir, y una crítica confabulada se lee igual que una real. Se exige una prueba de lectura y citas ancladas, y se audita una muestra (§13.14).')">Que el informe figurara como adjunto en el prompt que recibió</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13b',2,this,true,'Correcto. Adjuntar no es ingerir, y una crítica confabulada se lee igual que una real. Se exige una prueba de lectura y citas ancladas, y se audita una muestra (§13.14).')">Que sus citas se puedan localizar en el texto original</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>El arnés pone compresor=False y un assert lo confirma, pero el compresor sigue funcionando. ¿Cómo debe ser el assert?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',3,this,false,'Incorrecto. El assert comprobaba la declaración, no la condición: el motor miraba el objeto ya construido. Hay que interrogar lo que se lee en la ruta caliente (§13.15).')">Debe repetirse al final de la tanda sobre la misma variable de configuración</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13b',3,this,true,'Correcto. El assert comprobaba la declaración, no la condición: el motor miraba el objeto ya construido. Hay que interrogar lo que se lee en la ruta caliente (§13.15).')">Debe consultar el atributo que el sistema lee al atender cada consulta</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',3,this,false,'Incorrecto. El assert comprobaba la declaración, no la condición: el motor miraba el objeto ya construido. Hay que interrogar lo que se lee en la ruta caliente (§13.15).')">Debe acompañarse de un test que busque esa línea en el código fuente</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Un agente acierta el 75% de los intentos. Suponiendo intentos independientes, ¿con qué probabilidad acierta las tres veces seguidas?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',4,this,false,'Incorrecto. pass^k mide que acierten todos los intentos: 0,75³ ≈ 0,42. pass@k, que acierte al menos uno, daría un 98% (§13.16).')">Con un 98%, porque basta con que acierte uno de los tres</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13b',4,this,false,'Incorrecto. pass^k mide que acierten todos los intentos: 0,75³ ≈ 0,42. pass@k, que acierte al menos uno, daría un 98% (§13.16).')">Con un 75%, porque la media no cambia al repetir</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13b',4,this,true,'Correcto. pass^k mide que acierten todos los intentos: 0,75³ ≈ 0,42. pass@k, que acierte al menos uno, daría un 98% (§13.16).')">Con un 42%, porque las probabilidades se multiplican</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
 </div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>

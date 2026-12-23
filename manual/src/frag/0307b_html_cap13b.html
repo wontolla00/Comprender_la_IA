@@ -1,3 +1,52 @@
+<div class="quiz-cp" id="quiz-cap13">
+<div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">1</span>El equipo tiene 500 pares pregunta–respuesta generados por un LLM, casi todos casos normales, y los quiere usar como golden dataset. ¿Qué es mejor?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',0,this,false,'Incorrecto. Un conjunto pequeño y riguroso vale más que cientos de pares generados: respuestas validadas por expertos y casos límite (§13.2).')">Usar los 500 tal cual, porque con ese volumen los errores se compensan</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',0,this,true,'Correcto. Un conjunto pequeño y riguroso vale más que cientos de pares generados: respuestas validadas por expertos y casos límite (§13.2).')">Construir 20–50 pares validados por expertos, con un 30–40% de casos límite</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',0,this,false,'Incorrecto. Un conjunto pequeño y riguroso vale más que cientos de pares generados: respuestas validadas por expertos y casos límite (§13.2).')">Ampliar a 2.000 pares generados, para cubrir más formulaciones distintas</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">2</span>Has ajustado el prompt y los umbrales del reranker mirando los resultados del golden dataset, y ahora quieres publicar su puntuación sobre ese mismo conjunto. ¿Qué problema hay?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',1,this,true,'Correcto. Decidir un prompt o un umbral con el conjunto de prueba es fuga de datos. Hace falta un conjunto de desarrollo para ajustar y otro que solo se mira al final (§13.2b).')">Hay contaminación entre desarrollo y prueba: la cifra saldrá optimista</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',1,this,false,'Incorrecto. Decidir un prompt o un umbral con el conjunto de prueba es fuga de datos. Hace falta un conjunto de desarrollo para ajustar y otro que solo se mira al final (§13.2b).')">Ninguno, porque los pesos del modelo no se han vuelto a entrenar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',1,this,false,'Incorrecto. Decidir un prompt o un umbral con el conjunto de prueba es fuga de datos. Hace falta un conjunto de desarrollo para ajustar y otro que solo se mira al final (§13.2b).')">Solo lo habría si las preguntas vinieran de usuarios reales</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">3</span>Un clasificador con temperatura 0 y semilla fija cambia de comportamiento sin que nadie haya tocado el código. ¿Qué compruebas primero?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',2,this,false,'Incorrecto. Temperatura 0 y semilla no protegen de una actualización silenciosa del modelo. La versión se fija en la llamada y el desvío se vigila con un corpus de referencia (§13.3b).')">Que la GPU no use aritmética FP16, que es la causa habitual</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',2,this,false,'Incorrecto. Temperatura 0 y semilla no protegen de una actualización silenciosa del modelo. La versión se fija en la llamada y el desvío se vigila con un corpus de referencia (§13.3b).')">Que el system prompt diga expresamente que debe ser determinista</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',2,this,true,'Correcto. Temperatura 0 y semilla no protegen de una actualización silenciosa del modelo. La versión se fija en la llamada y el desvío se vigila con un corpus de referencia (§13.3b).')">Que la versión del modelo esté fijada y el proveedor no la haya actualizado</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">4</span>A los dos días de un test A/B, la variante B va 3 puntos por delante con p<0,05, pero falta mucho para el tamaño de muestra previsto. ¿Qué haces?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',3,this,false,'Incorrecto. Parar en cuanto aparece p<0,05 (peeking) eleva los falsos positivos. El tamaño se fija antes y se respeta (§13.7).')">Detienes el test y despliegas B, porque la diferencia ya es significativa</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',3,this,true,'Correcto. Parar en cuanto aparece p<0,05 (peeking) eleva los falsos positivos. El tamaño se fija antes y se respeta (§13.7).')">Sigues hasta el tamaño de muestra fijado antes de empezar</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',3,this,false,'Incorrecto. Parar en cuanto aparece p<0,05 (peeking) eleva los falsos positivos. El tamaño se fija antes y se respeta (§13.7).')">Cambias de métrica hasta encontrar una en la que B gane con más margen</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-q">
+<div class="quiz-q-text"><span class="quiz-q-num">5</span>Tu asistente da siempre la misma respuesta inventada a las preguntas sobre un plazo legal. ¿Lo detectará el clustering de consistencia?</div>
+<div class="quiz-opts">
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',4,this,false,'Incorrecto. El método detecta respuestas que se apartan de lo habitual, no errores consistentes. Para eso hace falta una referencia: golden dataset o la fuente (§13.8).')">Sí, porque toda alucinación queda lejos del centroide de su grupo</button>
+<button class="quiz-opt" data-correct="false" onclick="quizAnswer('quiz-cap13',4,this,false,'Incorrecto. El método detecta respuestas que se apartan de lo habitual, no errores consistentes. Para eso hace falta una referencia: golden dataset o la fuente (§13.8).')">Sí, porque el modelo de NLI verifica cada respuesta contra la norma</button>
+<button class="quiz-opt" data-correct="true" onclick="quizAnswer('quiz-cap13',4,this,true,'Correcto. El método detecta respuestas que se apartan de lo habitual, no errores consistentes. Para eso hace falta una referencia: golden dataset o la fuente (§13.8).')">No: si el error se repite, el grupo es homogéneo y no hay outlier</button>
+</div>
+<div class="quiz-feedback"></div>
+</div>
+<div class="quiz-summary"></div>
+</div>
 <div class="resultado-final">
 <h3>✅ Resultado de este capítulo</h3>
 <p>Tienes el sistema de calidad continua de un RAG en producción: golden dataset, pipeline de evaluación, clasificación de errores, pruebas adversariales, monitorización, evaluación online y A/B testing, detección de alucinaciones sin ground truth, silence rate y consensus decay rate como métricas de gobernanza, y los riesgos del código generado por IA sin revisión humana.</p>
