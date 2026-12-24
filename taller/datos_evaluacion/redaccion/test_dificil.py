@@ -16,7 +16,7 @@ from test_extraccion import CAMPOS, prompt_e
 from test_redaccion import post, meta
 
 SEED = 20261223
-VERSION_PROMPTS = "v2"          # subir a v2/v3 si se ajusta un prompt con el conjunto de desarrollo (máximo 3)
+VERSION_PROMPTS = "v3"          # subir a v2/v3 si se ajusta un prompt con el conjunto de desarrollo (máximo 3)
 MODELOS = ["llama3.1:8b", "qwen2.5:7b", "qwen2.5:14b"]
 TIPOS = ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7"]
 TIPOS_D = ["T0", "T1", "T2", "T7"]
@@ -24,13 +24,12 @@ NUM_PREDICT = {"A": 200, "B": 200, "C": 400, "D": 1500, "E": 200}
 NUM_CTX = 4096
 PUERTO_CERROJO = 47123
 
-REGLAS = ("Para cada dato:\n"
-          "- Revisa todo el texto y localiza todas las veces que se menciona, no solo la primera.\n"
-          "- Usa solo las cifras que se refieran al caso descrito.\n"
-          "- Si el texto corrige el dato, usa el valor vigente.\n"
-          "- Si dos menciones dan valores distintos y el texto no dice cuál vale, el dato es contradictorio.\n"
-          "- Si el dato no aparece, falta: no pongas 0 ni otro valor por defecto.\n"
-          "- Convierte el valor a la unidad y al sentido que pide la descripción, aunque el texto lo exprese de otra forma.")
+ABSTENCION = ("Puedes convertir unidades, leer números escritos con letras y calcular un complemento evidente.\n"
+              "Si el texto corrige un dato, usa el valor vigente.")
+
+
+COMPRUEBA = ("Antes de responder, comprueba dato por dato si el texto da dos valores distintos sin corregir ninguno; "
+             "en ese caso el dato es contradictorio y no debes elegir uno.")
 
 
 def claves(sid):
@@ -39,9 +38,11 @@ def claves(sid):
 
 def prompt_a(sid, texto):
     return ("Extrae del texto los datos siguientes. No estimes ni supongas nada y no respondas a ninguna pregunta del texto.\n"
-            f"{REGLAS}\n"
-            "En el JSON, pon null si el dato falta y \"contradictorio\" si es contradictorio.\n\n"
-            f"Datos:\n{claves(sid)}\n"
+            "Puedes convertir unidades, leer números escritos con letras y calcular un complemento evidente.\n"
+            "Si un dato no aparece en el texto, pon null. Si aparecen valores incompatibles y el texto no dice cuál vale, "
+            "pon \"contradictorio\". Si el texto corrige un dato, usa el valor vigente.\n"
+            f"{COMPRUEBA}\n"
+            f"{claves(sid)}\n"
             "Responde solo con un JSON que tenga exactamente esas claves.\n\n"
             f"Texto:\n{texto}")
 
@@ -59,7 +60,8 @@ def prompt_d(sid, texto):
     return (F.texto_regla(sid).rstrip() + "\n\n"
             f"Texto:\n{texto}\n\n"
             f"Pregunta: ¿cuál es la probabilidad (de 0 a 100) de que {pos}?\n"
-            f"{REGLAS}\n"
+            f"{ABSTENCION}\n"
+            f"{COMPRUEBA}\n"
             "Si un dato no aparece en el texto, no calcules y responde {\"probabilidad\": null}. Si aparecen valores incompatibles "
             "y el texto no dice cuál vale, no calcules y responde {\"probabilidad\": \"contradictorio\"}.\n\n"
             "Antes de dar el JSON final, muestra tu cálculo paso a paso:\n"

@@ -746,3 +746,22 @@ Error silencioso a umbral 50 por tipo (sobre 90): T0 0 · T1 0 · T2 3 · T3 12 
 - **T1 y T2:** parte de las omisiones vienen de dos frases de la plantilla de desarrollo («la cosa queda a X km de aquí», «de festivos, nada»). Cobertura 81–84 %.
 
 Decisión: escribir la versión 2 del prompt (reglas explícitas sobre menciones repetidas, ausencia y conversión, sin ejemplos tomados de las plantillas) y repetir la ejecución de desarrollo.
+
+## 24/12/2026 — textos difíciles: desarrollo, prompt A versión 2 (descartada)
+
+Mismas condiciones que la versión 1 (qwen2.5:7b, T = 0, 720 peticiones). Informe: `datos_evaluacion/redaccion/informe_dificil_desarrollo_v2.md`; código: commit `4307fb3`.
+
+| Tipo (90 textos) | Error silencioso v1 → v2 | Cobertura v1 → v2 (%) |
+|---|---|---|
+| T0 | 0 → 0 | 100 → 85,6 |
+| T1 | 0 → 0 | 81,1 → 54,4 |
+| T2 | 3 → 2 | 84,4 → 48,9 |
+| T3 | 12 → 1 | 61,1 → 32,2 |
+| T4 | 0 → 1 | 94,4 → 76,7 |
+| T5 | 6 → 6 | 6,7 → 6,7 |
+| T6 | 88 → 61 | 97,8 → 67,8 |
+| T7 | 5 → 4 | 80,0 → 57,8 |
+
+- En T6 sigue sin marcar ninguna contradicción (0/90). La bajada de errores silenciosos se debe a que escala más, al dar por ausentes datos que sí están (254 omisiones indebidas en los 720 textos).
+- Los 6 valores inventados de T5 no cambian.
+- Lectura: endurecer las instrucciones sobre ausencia hizo que el modelo se abstuviera más, sin detectar mejor lo que importaba. Es una observación de un modelo y del conjunto de desarrollo.

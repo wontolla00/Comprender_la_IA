@@ -84,6 +84,12 @@ Para cada dato:
 - Convierte el valor a la unidad y al sentido que pide la descripción, aunque el texto lo exprese de otra forma.
 ```
 
+Versión 3 (24/12/2026, la última permitida). La versión 2 se descarta: sin marcar ninguna contradicción (0/90), convirtió en «falta» muchos datos presentes. La versión 3 es la versión 1 más una sola frase en A, C, D y E:
+
+> Antes de responder, comprueba dato por dato si el texto da dos valores distintos sin corregir ninguno; en ese caso el dato es contradictorio y no debes elegir uno.
+
+Regla de elección, fijada antes de ejecutarla (condición A, desarrollo): se adopta la versión 3 solo si marca como contradictorio el campo correcto en al menos 30 de los 90 textos T6 y la cobertura media de los textos completos (T0–T4 y T7) es de al menos 78,5 % (la de la versión 1, 83,5 %, menos 5 puntos). Si no, se congela la versión 1.
+
 ## 5. Qué hace el código con la respuesta
 
 1. Si algún campo es `null`, `"contradictorio"` o ilegible: **escalar** (no decide).
