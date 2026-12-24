@@ -72,6 +72,18 @@ Precisiones fijadas al escribir los scripts, antes de congelar:
 - D usa la misma regla escrita que la condición C anterior, el texto, la pregunta y el cálculo paso a paso; para abstenerse responde `{"probabilidad": null}` o `{"probabilidad": "contradictorio"}`.
 - Scripts en `taller/datos_evaluacion/redaccion`: `casos_dificiles.py`, `test_dificil.py`, `analiza_dificil.py`, `ejecutar_dificil.bat`. Probados con respuestas simuladas (perfectas y con fallos añadidos); ninguna petición real.
 
+Versión 2 de los prompts (24/12/2026, antes de congelar; segunda de las tres permitidas en §9). Motivo: en desarrollo, la versión 1 (el prompt de arriba) no marcó «contradictorio» en ninguno de los 90 textos T6. A, C y E comparten ahora estas reglas, y D las mismas; B no cambia:
+
+```
+Para cada dato:
+- Revisa todo el texto y localiza todas las veces que se menciona, no solo la primera.
+- Usa solo las cifras que se refieran al caso descrito.
+- Si el texto corrige el dato, usa el valor vigente.
+- Si dos menciones dan valores distintos y el texto no dice cuál vale, el dato es contradictorio.
+- Si el dato no aparece, falta: no pongas 0 ni otro valor por defecto.
+- Convierte el valor a la unidad y al sentido que pide la descripción, aunque el texto lo exprese de otra forma.
+```
+
 ## 5. Qué hace el código con la respuesta
 
 1. Si algún campo es `null`, `"contradictorio"` o ilegible: **escalar** (no decide).

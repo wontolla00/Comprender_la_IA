@@ -1,0 +1,20 @@
+[23/12/2026 20:42:30,44] inicio dificil desarrollo 
+modo desarrollo · 720 peticiones en total · prompts v1
+qwen2.5:7b · bloque 1/1: 720 pendientes de 720
+  qwen2.5:7b b1: 50/720 · 2.6 min · quedan en el bloque ~35 min
+  qwen2.5:7b b1: 100/720 · 5.0 min · quedan en el bloque ~31 min
+  qwen2.5:7b b1: 150/720 · 7.5 min · quedan en el bloque ~28 min
+  qwen2.5:7b b1: 200/720 · 9.9 min · quedan en el bloque ~26 min
+  qwen2.5:7b b1: 250/720 · 12.3 min · quedan en el bloque ~23 min
+  qwen2.5:7b b1: 300/720 · 14.7 min · quedan en el bloque ~21 min
+  qwen2.5:7b b1: 350/720 · 17.2 min · quedan en el bloque ~18 min
+  qwen2.5:7b b1: 400/720 · 19.6 min · quedan en el bloque ~16 min
+  qwen2.5:7b b1: 450/720 · 22.0 min · quedan en el bloque ~13 min
+  qwen2.5:7b b1: 500/720 · 24.4 min · quedan en el bloque ~11 min
+  qwen2.5:7b b1: 550/720 · 26.9 min · quedan en el bloque ~8 min
+  qwen2.5:7b b1: 600/720 · 29.3 min · quedan en el bloque ~6 min
+  qwen2.5:7b b1: 650/720 · 31.7 min · quedan en el bloque ~3 min
+  qwen2.5:7b b1: 700/720 · 34.2 min · quedan en el bloque ~1 min
+  qwen2.5:7b b1: 720/720 · 35.1 min · quedan en el bloque ~0 min
+FIN desarrollo: 720 peticiones en 35.3 min
+[23/12/2026 21:19:06,92] FIN desarrollo 

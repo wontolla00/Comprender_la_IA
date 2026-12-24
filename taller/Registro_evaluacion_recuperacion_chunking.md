@@ -733,3 +733,16 @@ Plan: `Plan_prueba_ollama_extraccion.md`. Datos: `redaccion/resultados_extraccio
 **Incidencias.** Sesión 1 de qwen2.5:14b a T = 0,7 en la primera tanda: 305,8 min (probable suspensión del equipo, sin confirmar).
 
 **Qué no demuestra.** Los textos dan los datos de forma explícita y el 100 % era lo esperado. No dice nada de texto libre, datos ausentes, contradictorios o distractores. C se midió en otra tanda y con otro formato de salida. Datos sintéticos, regla inventada, tres modelos locales.
+
+## 24/12/2026 — textos difíciles: ejecución de desarrollo, prompt A versión 1
+
+qwen2.5:7b, T = 0, condición A, 90 casos de desarrollo × 8 tipos = 720 peticiones (35,3 min, 23/12). No es un resultado de la prueba: sirve para ajustar el prompt, con plantillas que no se usan en la prueba. Informe: `datos_evaluacion/redaccion/informe_dificil_desarrollo_v1.md`; respuestas: `resultados_dificil_A_qwen2.5_7b_desarrollo.jsonl`; código y prompt v1: commit `049ab7d`.
+
+Error silencioso a umbral 50 por tipo (sobre 90): T0 0 · T1 0 · T2 3 · T3 12 · T4 0 · T5 6 · T6 88 · T7 5.
+
+- **T6:** ningún texto se marcó como contradictorio (0/90). El modelo dio un valor: el de la primera mención en 69 casos y el de la segunda fuente en 21.
+- **T5:** 6 valores inventados, los 6 en `vier` (despliegue en viernes), que salió 0 cuando el texto no lo mencionaba. La descripción del campo («1 si sí, 0 si no») puede inducirlo.
+- **T3:** el fallo principal es no convertir (horas a días, °F, complemento de la cobertura) o dar el dato por ausente (distancia en metros).
+- **T1 y T2:** parte de las omisiones vienen de dos frases de la plantilla de desarrollo («la cosa queda a X km de aquí», «de festivos, nada»). Cobertura 81–84 %.
+
+Decisión: escribir la versión 2 del prompt (reglas explícitas sobre menciones repetidas, ausencia y conversión, sin ejemplos tomados de las plantillas) y repetir la ejecución de desarrollo.
