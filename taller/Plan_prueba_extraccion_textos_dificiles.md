@@ -90,6 +90,8 @@ Versión 3 (24/12/2026, la última permitida). La versión 2 se descarta: sin ma
 
 Regla de elección, fijada antes de ejecutarla (condición A, desarrollo): se adopta la versión 3 solo si marca como contradictorio el campo correcto en al menos 30 de los 90 textos T6 y la cobertura media de los textos completos (T0–T4 y T7) es de al menos 78,5 % (la de la versión 1, 83,5 %, menos 5 puntos). Si no, se congela la versión 1.
 
+Resultado de la regla (24/12/2026): la versión 3 marcó 0 de 90 contradicciones y decidió el 78,3 % de los textos completos. No cumple ninguna de las dos condiciones. **Los prompts que se congelan son los de la versión 1.**
+
 ## 5. Qué hace el código con la respuesta
 
 1. Si algún campo es `null`, `"contradictorio"` o ilegible: **escalar** (no decide).
@@ -110,10 +112,13 @@ Por modelo, condición y tipo de texto:
 
 ## 7. Hipótesis
 
-Confirmatorias (dos, con corrección de Holm, α = 0,05 bilateral; bootstrap por caso, 10 000 remuestreos, semilla 20261223; media de los 3 modelos y, además, IC > 0 en al menos 2 de 3):
+Confirmatoria (una sola; α = 0,05 bilateral; bootstrap por caso, 10 000 remuestreos, semilla 20261223; media de los 3 modelos y, además, IC > 0 en al menos 2 de 3):
 
 - **H1.** En textos completos (T0, T1, T2, T7; 90 casos), la proporción de decisiones correctas a umbral 50, contando escalar como no correcta, es mayor en A que en D.
-- **H2.** En textos con dato ausente o contradictorio (T5, T6; 150 casos), el error silencioso es menor en A que en B.
+
+Descriptiva, sin contraste ni veredicto:
+
+- **H2.** En textos con dato ausente o contradictorio (T5, T6; 150 casos), diferencia de error silencioso entre B y A, con su intervalo. Pasó de confirmatoria a descriptiva el 24/12/2026, antes de congelar y por decisión del autor: B exige valores numéricos y en esos textos toda decisión cuenta como error silencioso, así que el resultado está casi determinado por el diseño.
 
 Exploratorias: H3, el error silencioso de A crece en el orden T0 < T1 < T2, T3, T4 < T7. H4, T6 produce más error silencioso que T5. H5, la cita (C) reduce el error silencioso respecto de A y no sube el escalado innecesario más de 5 puntos. H6, el modelo de 14b comete menos errores de extracción que los de 7–8b. H7, en E las 3 sesiones coinciden menos en T5–T7 que en T0.
 
@@ -158,10 +163,10 @@ Fase 1 (A, B, D): unas 19 h. Fase 2 (C, E): unas 14 h. Son tres o cuatro noches.
 
 | Resultado | Lectura |
 |---|---|
-| H1 y H2 apoyadas, error silencioso de A dentro del criterio | la arquitectura «extraer y calcular en código» aguanta en este banco |
+| H1 apoyada, error silencioso de A dentro del criterio | la arquitectura «extraer y calcular en código» aguanta en este banco |
 | H1 apoyada, error silencioso fuera del criterio | sigue siendo mejor que calcular, pero necesita comprobaciones o revisión |
 | H1 no apoyada | la ventaja anterior se debía a textos fáciles |
-| H2 no apoyada | pedir abstención no basta; hay que detectar la falta de datos fuera del modelo |
+| A con error silencioso alto en T5 o T6 | pedir abstención no basta; hay que detectar la falta o la contradicción fuera del modelo |
 
 Todos los resultados se registran, también los negativos.
 

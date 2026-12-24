@@ -16,7 +16,7 @@ from test_extraccion import CAMPOS, prompt_e
 from test_redaccion import post, meta
 
 SEED = 20261223
-VERSION_PROMPTS = "v3"          # subir a v2/v3 si se ajusta un prompt con el conjunto de desarrollo (máximo 3)
+VERSION_PROMPTS = "v1"          # subir a v2/v3 si se ajusta un prompt con el conjunto de desarrollo (máximo 3)
 MODELOS = ["llama3.1:8b", "qwen2.5:7b", "qwen2.5:14b"]
 TIPOS = ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7"]
 TIPOS_D = ["T0", "T1", "T2", "T7"]
@@ -28,10 +28,6 @@ ABSTENCION = ("Puedes convertir unidades, leer números escritos con letras y ca
               "Si el texto corrige un dato, usa el valor vigente.")
 
 
-COMPRUEBA = ("Antes de responder, comprueba dato por dato si el texto da dos valores distintos sin corregir ninguno; "
-             "en ese caso el dato es contradictorio y no debes elegir uno.")
-
-
 def claves(sid):
     return "\n".join(f'- "{k}": {d}' for k, d in CAMPOS[sid].items())
 
@@ -41,7 +37,6 @@ def prompt_a(sid, texto):
             "Puedes convertir unidades, leer números escritos con letras y calcular un complemento evidente.\n"
             "Si un dato no aparece en el texto, pon null. Si aparecen valores incompatibles y el texto no dice cuál vale, "
             "pon \"contradictorio\". Si el texto corrige un dato, usa el valor vigente.\n"
-            f"{COMPRUEBA}\n"
             f"{claves(sid)}\n"
             "Responde solo con un JSON que tenga exactamente esas claves.\n\n"
             f"Texto:\n{texto}")
@@ -61,7 +56,6 @@ def prompt_d(sid, texto):
             f"Texto:\n{texto}\n\n"
             f"Pregunta: ¿cuál es la probabilidad (de 0 a 100) de que {pos}?\n"
             f"{ABSTENCION}\n"
-            f"{COMPRUEBA}\n"
             "Si un dato no aparece en el texto, no calcules y responde {\"probabilidad\": null}. Si aparecen valores incompatibles "
             "y el texto no dice cuál vale, no calcules y responde {\"probabilidad\": \"contradictorio\"}.\n\n"
             "Antes de dar el JSON final, muestra tu cálculo paso a paso:\n"

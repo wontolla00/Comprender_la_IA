@@ -765,3 +765,19 @@ Mismas condiciones que la versión 1 (qwen2.5:7b, T = 0, 720 peticiones). Inform
 - En T6 sigue sin marcar ninguna contradicción (0/90). La bajada de errores silenciosos se debe a que escala más, al dar por ausentes datos que sí están (254 omisiones indebidas en los 720 textos).
 - Los 6 valores inventados de T5 no cambian.
 - Lectura: endurecer las instrucciones sobre ausencia hizo que el modelo se abstuviera más, sin detectar mejor lo que importaba. Es una observación de un modelo y del conjunto de desarrollo.
+
+## 24/12/2026 — textos difíciles: H2 pasa a descriptiva
+
+Antes de congelar y sin datos de la prueba. B exige valores numéricos y en T5 y T6 toda decisión cuenta como error silencioso, así que H2 estaba casi determinada por el diseño. Decisión del autor: se informa B − A con su intervalo, sin contraste ni veredicto. Queda H1 como única confirmatoria (sin corrección de Holm).
+
+## 24/12/2026 — textos difíciles: desarrollo, prompt A versión 3 (descartada); se vuelve a la versión 1
+
+Mismas condiciones (qwen2.5:7b, T = 0, 720 peticiones). Informe: `datos_evaluacion/redaccion/informe_dificil_desarrollo_v3.md`; código: commit `e6fec9a`.
+
+Error silencioso sobre 90 textos (cobertura): T0 0 (100 %) · T1 0 (83,3 %) · T2 4 (67,8 %) · T3 8 (53,3 %) · T4 1 (93,3 %) · T5 6 (6,7 %) · T6 87 (96,7 %) · T7 4 (72,2 %).
+
+Regla fijada antes de ejecutar: al menos 30 de 90 contradicciones marcadas y cobertura media de textos completos de al menos 78,5 %. Obtenido: 0 de 90 y 78,3 %. Descartada. En 5 textos sin contradicción escribió «contradictorio».
+
+Conjunto de las tres versiones: el modelo de 7b no marcó ninguna de las 90 contradicciones con ninguno de los tres prompts. Es una observación sobre un modelo y el conjunto de desarrollo; la prueba la medirá en los tres modelos.
+
+**Incidencia.** La ejecución se detuvo de 15:18 a 18:56 (219 min), probablemente por suspensión del equipo (causa sin confirmar), pese a que el ejecutor pide a Windows que no suspenda. Terminó sola al reanudarse, sin errores ni peticiones perdidas.

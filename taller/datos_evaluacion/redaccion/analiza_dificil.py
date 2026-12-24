@@ -172,7 +172,7 @@ def diferencia(regs, casos, modelos, ids, tipos, cond1, cond2, f):
 
 
 def confirmatorias(regs, casos, modelos):
-    print("\n## Hipótesis confirmatorias (umbral 50)\n")
+    print("\n## H1 (confirmatoria) y H2 (descriptiva), umbral 50\n")
     ids_d = [c["id"] for c in casos.values() if c["indice"] < 30]
     res = []
     for nom, ids, tipos, c1, c2, f, txt in (
@@ -185,18 +185,17 @@ def confirmatorias(regs, casos, modelos):
         por_modelo = {m: bootstrap(diferencia(regs, casos, [m], ids, tipos, c1, c2, f)[0])
                       for m in modelos if diferencia(regs, casos, [m], ids, tipos, c1, c2, f)[0]}
         res.append((nom, txt, bootstrap(difs), por_modelo, faltan, len(difs)))
-    orden = sorted(res, key=lambda x: x[2][3])
-    ajust, previo = {}, 0.0
-    for i, x in enumerate(orden):
-        previo = max(previo, min(1.0, (len(res) - i) * x[2][3]))
-        ajust[x[0]] = previo
     for nom, txt, (med, lo, hi, p), por_modelo, faltan, n in res:
-        pos = sum(v[1] > 0 for v in por_modelo.values())
-        apoyada = ajust[nom] < 0.05 and med > 0 and pos >= 2 and len(por_modelo) == 3 and not faltan
-        print(f"**{nom}** — {txt}: {100*med:+.1f} [{100*lo:+.1f}, {100*hi:+.1f}], p Holm = {ajust[nom]:.4f}, {n} casos.")
+        confirma = nom == "H1"
+        print(f"**{nom}** ({'confirmatoria' if confirma else 'descriptiva, sin veredicto'}) — {txt}: "
+              f"{100*med:+.1f} [{100*lo:+.1f}, {100*hi:+.1f}]" + (f", p = {p:.4f}" if confirma else "") + f", {n} casos.")
         for m, v in por_modelo.items():
             print(f"  - {m}: {100*v[0]:+.1f} [{100*v[1]:+.1f}, {100*v[2]:+.1f}]")
-        print(f"  - Veredicto: {'APOYADA' if apoyada else 'NO APOYADA'}" + (f" (faltan {faltan} pares: resultado incompleto)" if faltan else "") + "\n")
+        if confirma:
+            pos = sum(v[1] > 0 for v in por_modelo.values())
+            apoyada = p < 0.05 and med > 0 and pos >= 2 and len(por_modelo) == 3 and not faltan
+            print(f"  - Veredicto: {'APOYADA' if apoyada else 'NO APOYADA'}")
+        print((f"  - Faltan {faltan} pares: resultado incompleto." if faltan else "") + "\n")
 
 
 def tabla_metricas(regs, casos):
