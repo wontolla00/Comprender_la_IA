@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v259** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v260** (diciembre 2026)
 
 ---
 
@@ -144,6 +144,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v260** | Aviso sobre `temperature` (§0.3.3), compra de Helicone por Experiential Labs (§15.6) y fecha de revisión del Cap. 15. |
 | **v259** | Condición del art. 63 para pymes (§4.5), norma EN 18286:2026 (§16.3) y llm-d v1.0 (§15.4c). |
 | **v258** | Precios y modelos: tabla A.2 (Gemini 4, Claude 5.6, caché), ejemplos de A.1 y §9.5 y clasificación ARC-AGI-3 de §9.1. |
 | **v257** | Contenidos volátiles: caché de Gemini (§15.4b), modelo del ejercicio RT-4, vídeo de Google (§22.6), herramientas retiradas o en mantenimiento (§15.6) y Gemini Robotics-ER 2 (§22.10). |

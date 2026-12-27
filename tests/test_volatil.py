@@ -211,6 +211,8 @@ EDITADOS = EDITADOS + ('Selecciona un modelo de razonamiento (o3-mini, DeepSeek-
 EDITADOS = EDITADOS + ('Caché 0,05×; Opus 4.1 y anteriores siguen listados a 15 / 75',)
 # v259 (27/12/2026): notas sobre la cifra 13.9× de llm-d (§15.4c)
 EDITADOS = EDITADOS + ('Cifras citadas con su nivel de verificación real: la mejora de throughput/TTFT por disagre', 'Cifras citadas textualmente del texto del blog (no de un gráfico')
+# v260 (28/12/2026): fecha parcial de revisión en el recuadro del Cap. 15
+EDITADOS = EDITADOS + ('Última verificación: junio 2026.',)
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

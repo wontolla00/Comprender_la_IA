@@ -9,7 +9,7 @@
 <meta property="og:title" content="Comprender la Inteligencia Artificial — Edición 2026"/>
 <meta property="og:description" content="Manual de formación técnica y conceptual sobre la arquitectura, los límites y la gobernanza de los sistemas generativos y agénticos. Edición 2026."/>
 <meta property="og:locale" content="es_ES"/>
-<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v259</title>
+<title>Comprender la IA — Edición 2026 · rev. diciembre 2026 · v260</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
 
@@ -1167,7 +1167,7 @@ body.dark .topbar-title a:visited { color: #c4b5fd; }
   if (get('tema', 'claro') === 'oscuro') document.body.classList.add('dark');
 })();
 </script><div class="topbar">
-<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v259 · dic 2026</span></span>
+<span class="topbar-title">Comprender la IA · Edición 2026 <span style="font-size:.72rem;background:rgba(37,99,235,.15);color:var(--accent);padding:1px 6px;border-radius:4px;margin-left:4px;">v260 · dic 2026</span></span>
 <nav class="topbar-nav">
 <a href="#indice">Índice</a>
 <a href="#parte1">Módulo 1</a>
@@ -5892,6 +5892,7 @@ de referencia y de distancia.</p>
 <tr><td>0.8 – 1.2</td><td>Alta creatividad</td><td>Generación creativa, brainstorming</td><td>Más alucinaciones</td></tr>
 <tr><td>&gt; 1.2</td><td>Comportamiento errático</td><td>Experimentación únicamente</td><td>Incoherencias frecuentes</td></tr>
 </table>
+<p><strong>No todas las API dejan ajustarlo.</strong> En la versión 2026-10-21 de la API de Anthropic, enviar <code>temperature</code>, <code>top_p</code> o <code>top_k</code> devuelve un error 400, sea cual sea el valor (<a href="https://platform.claude.com/docs/en/api/versioning" target="_blank" rel="noopener">documentación oficial</a>, comprobado el 28/12/2026). El concepto sigue siendo válido, pero antes de fijar estos parámetros comprueba que el modelo y la versión de la API que uses los admitan.</p>
 <h3 id="s034">0.3.4 Top-k, top-p y métodos de muestreo</h3>
 <ul>
 <li><strong><span class="gt">Top-k sampling<span class="tt">Métodos de muestreo que limitan la selección de tokens al subconjunto de mayor probabilidad. Top-k limita a los k tokens más probables; top-p selecciona el conjunto cuya probabilidad acumulada alcanza el umbral p.</span></span>:</strong> Solo se consideran los k <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> con mayor probabilidad. El resto se descarta y las probabilidades se re-normalizan.</li>
@@ -29763,7 +29764,7 @@ Y una distinción que complementa la consistencia de arriba: <em>pass@k</em> es 
 </div>
 <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:8px;padding:10px 16px;margin:16px 0 24px;font-size:.78rem;display:flex;align-items:center;gap:10px;">
 <span style="font-size:1rem;">⚡</span>
-<span><strong>Contenido de alta caducidad</strong> — Este capítulo cubre MLOps para sistemas RAG que evoluciona rápidamente. <strong>Última verificación: junio 2026.</strong> Comprueba el <a href="https://github.com/wontolla00/Comprender_la_IA/blob/main/CHANGELOG.md" style="color:inherit;text-decoration:underline;">changelog del manual</a> antes de usar en producción.</span>
+<span><strong>Contenido de alta caducidad</strong> — Este capítulo cubre MLOps para sistemas RAG que evoluciona rápidamente. <strong>Última verificación: junio 2026; precios, caché, herramientas y llm-d revisados el 27/12/2026.</strong> Comprueba el <a href="https://github.com/wontolla00/Comprender_la_IA/blob/main/CHANGELOG.md" style="color:inherit;text-decoration:underline;">changelog del manual</a> antes de usar en producción.</span>
 </div>
 <div class="callout">
 <strong>🧵 Para qué te sirve esto</strong>
@@ -30110,7 +30111,7 @@ jobs:
 <tr><td>Proxy de caching/optimización de tokens (capa cliente, agnóstico de proveedor)</td><td>Categoría emergente tipo "tokensave" (p. ej. Headroom)</td><td>Variable / verificar</td><td>Sesiones de desarrollo asistido por IA (Claude Code y similares) que quieren cachear y observar consumo sin depender solo del caching nativo del proveedor</td></tr>
 </tbody>
 </table>
-<p style="font-size:.8rem;color:var(--muted);font-style:italic;">Salen de la primera fila dos herramientas que figuraban antes: Helicone está en modo mantenimiento desde que la compró Mintlify (<a href="https://www.mintlify.com/blog/mintlify-acquires-helicone" target="_blank" rel="noopener">anuncio</a>, 3/03/2026), y Prompt flow de Microsoft se retira el 20/04/2027, con Microsoft Agent Framework como sustituto recomendado (<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/prompt-flow-is-being-retired/4513587" target="_blank" rel="noopener">anuncio</a>, 30/04/2026). Comprobado el 27/12/2026.</p>
+<p style="font-size:.8rem;color:var(--muted);font-style:italic;">Salen de la primera fila dos herramientas que figuraban antes: Helicone quedó en modo mantenimiento cuando la compró Mintlify (<a href="https://www.mintlify.com/blog/mintlify-acquires-helicone" target="_blank" rel="noopener">anuncio</a>, 3/03/2026), y el 4/12/2026 Experiential Labs anunció que la había adquirido, que la mantiene para los clientes actuales y que la está migrando a su plataforma (<a href="https://www.experientiallabs.ai/blog/observability-and-helicone" target="_blank" rel="noopener">anuncio</a>). Prompt flow de Microsoft se retira el 20/04/2027, con Microsoft Agent Framework como sustituto recomendado (<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/prompt-flow-is-being-retired/4513587" target="_blank" rel="noopener">anuncio</a>, 30/04/2026). Comprobado el 28/12/2026.</p>
 <p style="font-size:.8rem;color:var(--muted);font-style:italic;">La última fila es una categoría de herramientas reciente y menos consolidada que el resto de la tabla — trátala como ejemplo de un patrón (proxy de caché para asistentes de código), no como recomendación de producto verificado.</p>
 <hr class="sep"/>
 <div class="quiz-cp" id="quiz-cap15">

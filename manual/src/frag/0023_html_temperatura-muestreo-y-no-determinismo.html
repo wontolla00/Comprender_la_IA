@@ -15,6 +15,7 @@
 <tr><td>0.8 – 1.2</td><td>Alta creatividad</td><td>Generación creativa, brainstorming</td><td>Más alucinaciones</td></tr>
 <tr><td>&gt; 1.2</td><td>Comportamiento errático</td><td>Experimentación únicamente</td><td>Incoherencias frecuentes</td></tr>
 </table>
+<p><strong>No todas las API dejan ajustarlo.</strong> En la versión 2026-10-21 de la API de Anthropic, enviar <code>temperature</code>, <code>top_p</code> o <code>top_k</code> devuelve un error 400, sea cual sea el valor (<a href="https://platform.claude.com/docs/en/api/versioning" target="_blank" rel="noopener">documentación oficial</a>, comprobado el 28/12/2026). El concepto sigue siendo válido, pero antes de fijar estos parámetros comprueba que el modelo y la versión de la API que uses los admitan.</p>
 <h3 id="s034">0.3.4 Top-k, top-p y métodos de muestreo</h3>
 <ul>
 <li><strong><span class="gt">Top-k sampling<span class="tt">Métodos de muestreo que limitan la selección de tokens al subconjunto de mayor probabilidad. Top-k limita a los k tokens más probables; top-p selecciona el conjunto cuya probabilidad acumulada alcanza el umbral p.</span></span>:</strong> Solo se consideran los k <span class="gt">tokens<span class="tt">Unidad básica de texto para un modelo de lenguaje. Puede ser una palabra completa, una subpalabra, un carácter o un signo de puntuación.</span></span> con mayor probabilidad. El resto se descarta y las probabilidades se re-normalizan.</li>

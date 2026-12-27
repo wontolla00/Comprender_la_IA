@@ -2,6 +2,16 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v260 (28/12/2026) — Aviso sobre temperatura, Helicone y fecha del Cap. 15
+
+**§0.3.3.** Aviso: la versión 2026-10-21 de la API de Anthropic rechaza `temperature`, `top_p` y `top_k` (documentación oficial, comprobado el 28/12/2026).
+
+**§15.6.** Se añade que Experiential Labs anunció el 4/12/2026 la compra de Helicone (blog del comprador).
+
+**Cap. 15.** El recuadro indica que precios, caché, herramientas y llm-d se revisaron el 27/12/2026; el resto conserva la fecha de junio.
+
+**Tests.** Un texto de v189 declarado como editado en `test_volatil.py` y nueva huella en `tests/baseline/index.f5.sha256`. No se han ejecutado las pruebas de navegador.
+
 ## v259 (27/12/2026) — AI Act: pymes y norma armonizada; llm-d v1.0
 
 **§4.5.** El régimen simplificado del art. 63 para pymes exige no tener empresas asociadas ni vinculadas (Reglamento (UE) 2026/1744).
