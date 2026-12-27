@@ -5,12 +5,12 @@
 <table>
 <thead><tr><th scope="col">Proveedor</th><th scope="col">Descuento en tokens cacheados</th><th scope="col">Condición</th></tr></thead>
 <tbody>
-<tr><td>Anthropic (Claude)</td><td>Lectura a 0,1× del precio de entrada (0,05× en Opus 5.5 y Sonnet 5.5); escritura a 1,25× (5 min) o 2× (1 h)</td><td>Prefijo mínimo de 512 tokens en los modelos 5.5; la caché se renueva con cada uso</td></tr>
+<tr><td>Anthropic (Claude)</td><td>Lectura a 0,1× del precio de entrada (0,05× en Opus y Sonnet 5.5 y 5.6; 0,025× en Fable 5.2 y Mythos 5.2); escritura a 1,25× (5 min) o 2× (1 h)</td><td>Prefijo mínimo de 512 tokens en los modelos 5.5 y 5.6, Fable y Mythos 5.x incluidos; la caché se renueva con cada uso</td></tr>
 <tr><td>OpenAI (GPT-5.6 y posteriores)</td><td>Lectura a 0,1×; escritura a 1,25× (30 min) o 2,5× (12 h). Los modelos anteriores (GPT-4o…) no cobran escritura; su descuento (~50 %) no se ha reverificado</td><td>Prefijo mínimo de 1.024 tokens</td></tr>
-<tr><td>Google (Gemini)</td><td>90 % en Gemini 2.5 y posteriores; 75 % en 2.0 y anteriores (documentación de Google Cloud; la tarifa de la Gemini API no se comprobó)</td><td>Caché implícita por defecto desde Gemini 2.5, sin coste de almacenamiento; la explícita sí cobra almacenamiento</td></tr>
+<tr><td>Google (Gemini)</td><td>95 % en Gemini 4 y Gemini Helium (lectura a 0,05×); 90 % en 2.5 y 3.x; 75 % en 2.0 y anteriores (documentación y tarifa de Google Cloud; la tarifa de la Gemini API no se comprobó)</td><td>Caché implícita por defecto desde Gemini 2.5, sin coste de almacenamiento; la explícita sí cobra almacenamiento. En Gemini 4 Neon, Gemini 4 Hydrogen y Helium, escritura a 1,25× desde el 12/01/2027</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Fuente: documentación de caching de Anthropic y OpenAI, consultada el 19/12/2026, y de <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview" target="_blank" rel="noopener">Google Cloud</a>, el 23/12/2026. Los precios y las condiciones cambian: compruébalos antes de calcular el ROI.</p>
+<p style="font-size:.85rem;color:var(--muted);font-style:italic;">Fuente: documentación de caching de Anthropic y OpenAI, consultada el 19/12/2026, y de <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview" target="_blank" rel="noopener">Google Cloud</a>, el 23/12/2026; multiplicadores de Claude 5.x y de Gemini 4, comprobados el 27/12/2026 en <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic</a> y en la <a href="https://cloud.google.com/model-garden/pricing" target="_blank" rel="noopener">tarifa de Google Cloud</a>. Los precios y las condiciones cambian: compruébalos antes de calcular el ROI.</p>
 <div class="callout">
 <strong>💡 Cuándo el caching tiene impacto real</strong>
     El caching es efectivo cuando el prompt de sistema y las instrucciones de grounding son iguales en todas las consultas — lo que ocurre en prácticamente todos los sistemas RAG de producción. Si tu sistema prompt tiene 500 tokens y recibes 10.000 consultas al mes, el caching puede reducir el coste de esos tokens en un 50-90% según el proveedor.<br/><br/>
@@ -24,15 +24,17 @@
 <p>La implementación más sencilla: coloca el prompt de sistema y las instrucciones de grounding al inicio del prompt, antes de los fragmentos recuperados. Los proveedores detectan automáticamente el prefijo repetido (OpenAI) o permiten marcarlo explícitamente (Anthropic con <code>cache_control</code>). La regla de diseño es simple: <strong>lo que no cambia entre consultas va primero; lo que cambia (fragmentos, pregunta del usuario) va al final.</strong></p>
 <div class="warning">
 <strong>⚠️ La tabla de arriba solo cuenta la mitad de la economía</strong>
-<p>El "descuento en tokens cacheados" es el precio de <em>leer</em> de la caché. Escribir en ella —la primera vez que se procesa un prefijo, o cada vez que caduca y hay que regenerarlo— no es gratis: lleva una prima sobre el precio normal de entrada. Verificado contra la API de precios de OpenRouter el 19/12/2026 (a nivel de resumen de la respuesta), y el hallazgo importante no es la cifra sino que <strong>el ratio lectura/escritura no es el mismo entre proveedores</strong> — no existe un multiplicador universal que se pueda asumir para calcular coste sin mirar el modelo concreto:</p>
+<p>El "descuento en tokens cacheados" es el precio de <em>leer</em> de la caché. Escribir en ella —la primera vez que se procesa un prefijo, o cada vez que caduca y hay que regenerarlo— suele llevar una prima sobre el precio normal de entrada, pero no siempre. Lo importante no es la cifra sino que <strong>los ratios de lectura y escritura cambian según el proveedor y el modelo</strong>: no existe un multiplicador universal que se pueda asumir para calcular coste sin mirar el modelo concreto (tarifas oficiales de <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic</a>, <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI</a> y <a href="https://cloud.google.com/model-garden/pricing" target="_blank" rel="noopener">Google Cloud</a>, consultadas el 27/12/2026):</p>
 <table>
 <thead><tr><th scope="col">Modelo</th><th scope="col">Entrada normal (USD/1M tok)</th><th scope="col">Lectura de caché</th><th scope="col">Escritura de caché</th></tr></thead>
 <tbody>
-<tr><td>Claude Sonnet 5.5</td><td>$2.00</td><td>$0.10 (0.05×)</td><td>$2.50 (1.25×)</td></tr>
-<tr><td>Gemini 3.7 Flash</td><td>$0.75</td><td>$0.075 (0.1×)</td><td>$0.042 (0.056× — <strong>más barato que la entrada normal</strong>)</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>$2.00</td><td>$0.10 (0.05×)</td><td>$2.50 (1.25×, 5 min)</td></tr>
+<tr><td>Claude Fable 5.2</td><td>$8.00</td><td>$0.20 (0.025×)</td><td>$10.00 (1.25×, 5 min)</td></tr>
+<tr><td>OpenAI gpt-6-luna</td><td>$0.10</td><td>$0.01 (0.1×)</td><td>$0.125 (1.25×, 30 min)</td></tr>
+<tr><td>Gemini Helium (Google Cloud)</td><td>$1.50</td><td>$0.075 (0.05×)</td><td>$1.875 (1.25×) desde el 12/01/2027</td></tr>
 </tbody>
 </table>
-<p>Anthropic y OpenAI (GPT-5.6 y posteriores) cobran la escritura por encima del precio de entrada (prima que se amortiza solo si el prefijo se reutiliza suficientes veces antes de expirar). Gemini factura la escritura <em>por debajo</em> del precio de entrada — la economía es la contraria, y un cálculo de ROI que asuma el patrón de Anthropic para un despliegue en Gemini se equivoca en el sentido opuesto al esperado, no solo en la magnitud.</p>
+<p>Ojo con las excepciones: en la misma tarifa de Google Cloud, Gemini 4 Carbon figura sin precio de escritura, y Gemini 3.8 Flash no muestra ninguno. La prima de escritura solo se amortiza si el prefijo se reutiliza suficientes veces antes de expirar, así que calcula el ROI con las dos tarifas del modelo que vayas a usar y en la plataforma donde lo vayas a desplegar.</p>
 </div>
 <div class="callout concept">
 <strong>🔍 Caso real: Empreinte</strong>

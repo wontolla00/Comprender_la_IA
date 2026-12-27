@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v257 (27/12/2026) — Contenidos volátiles: caché de Gemini, modelos y herramientas retirados
+
+**Caché (§15.4b).** Gemini 4 y Helium descuentan un 95 % en lectura, no un 90 %. La tabla de lectura y escritura pasa a tarifas oficiales (Claude Sonnet 5.6 y Fable 5.2, gpt-6-luna, Gemini Helium); desaparece la idea de que Gemini cobra la escritura por debajo de la entrada: Google Cloud la cobrará a 1,25× en Neon, Hydrogen y Helium desde el 12/01/2027. **Ejercicio RT-4.** `o3-mini` (apagado el 23/10/2026) se sustituye por DeepSeek-R1 en local o `gpt-6.2-sol`. **Vídeo (§22.6).** Veo 3.1 preview está apagado en la Gemini API; entra Gemini Omni 1.2 Flash. **Herramientas (§15.6).** Salen Helicone (en mantenimiento) y Prompt flow (retirada el 20/04/2027), con nota. **Robótica (§22.10).** Gemini Robotics-ER 1.6 pasa a ER 2. Detalle y lo no verificado en `taller/Registro_manual_v256_a_v257.md`.
+
 ## v256 (23/12/2026) — Retiradas de modelos de OpenAI de enero y febrero de 2027
 
 **Voz (§22.3).** `tts-1`, `tts-1-hd` y `gpt-4o-mini-tts` se apagan el 6/01/2027; se recomienda `gpt-realtime-2.1-mini` (Realtime API) con sus límites. **Transcripción (§22.5).** Se quitan los precios de `gpt-4o-transcribe` y `gpt-4o-mini-transcribe` (retirada el 26/02/2027). **Código y texto (§6.10, §7.2, §8.2, §8.5, §8.6, §8.9, §9.7, §22 y ejercicio 15).** `gpt-4o` y `gpt-4o-mini` (retirada el 14/01/2027) pasan a `gpt-6-luna`, con `reasoning_effort="none"` en los ejemplos con límite de tokens o temperatura. Fuentes: página de retiradas y de precios de OpenAI, consultadas el 23/12/2026. Detalle y lo no verificado en `taller/Registro_manual_v255_a_v256.md`.

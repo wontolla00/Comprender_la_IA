@@ -205,6 +205,8 @@ EDITADOS = EDITADOS + ('Cap. 13 — Validación y QA en producción', '13.13 Red
 # v255 (23/12/2026): licencias de Gemma 4 contrastadas con la model card oficial (CHANGELOG, «Pendientes menores»)
 EDITADOS = EDITADOS + ("Apache 2.0 (según prensa especializada; confirma en la ficha oficial)", "consúltalas en la ficha oficial", "La generación de vídeo es una de las fronteras más activas de la multimodalidad. La lista")
 EDITADOS = EDITADOS + ("modelo cloud (GPT-4o mini, Claude Haiku) solo para la fase de indexación", "Infraestructura fiable, streaming nativo", "Llamadas a API TTS por caracter", "Minutos de transcripción (según la página de precios de OpenAI, 23/10/2026")  # v256 (retiradas de modelos de OpenAI)
+# v257 (27/12/2026): contenidos volátiles 1-5 (modelo retirado, caché de Gemini, herramientas, Robotics-ER)
+EDITADOS = EDITADOS + ('Selecciona un modelo de razonamiento (o3-mini, DeepSeek-R1)', '$0.042 (0.056×', 'LangSmith, Helicone, Prompt flow', 'Modelo de "razonamiento embebido" (Embodied Reasoning) que conecta percepción')
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))
