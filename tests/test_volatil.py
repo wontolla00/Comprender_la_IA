@@ -209,6 +209,8 @@ EDITADOS = EDITADOS + ("modelo cloud (GPT-4o mini, Claude Haiku) solo para la fa
 EDITADOS = EDITADOS + ('Selecciona un modelo de razonamiento (o3-mini, DeepSeek-R1)', '$0.042 (0.056×', 'LangSmith, Helicone, Prompt flow', 'Modelo de "razonamiento embebido" (Embodied Reasoning) que conecta percepción')
 # v258 (27/12/2026): A.2 (Opus 4.1 retirado)
 EDITADOS = EDITADOS + ('Caché 0,05×; Opus 4.1 y anteriores siguen listados a 15 / 75',)
+# v259 (27/12/2026): notas sobre la cifra 13.9× de llm-d (§15.4c)
+EDITADOS = EDITADOS + ('Cifras citadas con su nivel de verificación real: la mejora de throughput/TTFT por disagre', 'Cifras citadas textualmente del texto del blog (no de un gráfico')
 perdidos = [u for u in unidades(orig) if u not in union and not u.startswith(EDITADOS)]
 for u in perdidos[:10]: err.append("texto de v189 perdido: " + u[:90])
 if len(perdidos) > 10: err.append("… y %d más" % (len(perdidos) - 10))

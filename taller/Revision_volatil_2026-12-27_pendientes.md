@@ -1,11 +1,6 @@
 # Revisión mensual de contenidos volátiles (27/12/2026): pendientes
 
-Puntos 1 a 5 aplicados en v257 y 6 a 10 en v258. Sustituye a la lista del 23/12. Volver a comprobar las fuentes antes de aplicar.
-
-## Verificado, sin aplicar
-11. §4.5, art. 63: falta la condición de no tener empresas asociadas ni vinculadas. https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744
-12. §16.3: añadir EN 18286:2026 (art. 17, Decisión (UE) 2026/2274). https://digital-strategy.ec.europa.eu/en/library/first-harmonised-standard-supporting-ai-act-published-official-journal
-13. §15.4c: llm-d v1.0 (20/10/2026); la cifra 13,9x ya figura en el README oficial. https://llm-d.ai/blog/llm-d-v1.0-state-of-the-art-inference-ready-for-day-2 · https://github.com/llm-d/llm-d
+Puntos 1 a 5 aplicados en v257 y 6 a 10 en v258 y 11 a 13 en v259. Sustituye a la lista del 23/12. Volver a comprobar las fuentes antes de aplicar.
 
 ## Dudoso o sin verificar
 - Directrices de alto riesgo: anunciadas para antes de fin de 2026; no se halló adopción.

@@ -2,6 +2,16 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v259 (27/12/2026) — AI Act: pymes y norma armonizada; llm-d v1.0
+
+**§4.5.** El régimen simplificado del art. 63 para pymes exige no tener empresas asociadas ni vinculadas (Reglamento (UE) 2026/1744).
+
+**§16.3.** Se añade EN 18286:2026, primera norma armonizada del AI Act (art. 17). Fuente: nota de la Comisión; el texto de la Decisión (UE) 2026/2274 no se ha leído.
+
+**§15.4c.** llm-d v1.0 (20/10/2026). La cifra de 13,9× consta en el README oficial como «offloading jerárquico de KV frente a solo GPU»: se corrigen la redacción «a disco» y las dos notas que la daban por no confirmada.
+
+**Tests.** Dos textos de v189 declarados como editados en `test_volatil.py` y nueva huella en `tests/baseline/index.f5.sha256`. No se han ejecutado las pruebas de navegador.
+
 ## v258 (27/12/2026) — Precios, modelos y ARC-AGI-3
 
 **Apéndice A.2.** Se añaden Gemini 4 Neon y Gemini Helium; el precio de Gemini 4 Carbon y los de Claude Opus y Sonnet 5.6 pasan a fuente oficial (se quita «según prensa»); Opus 4.1 figura como retirado; el rango de lectura de caché pasa a 2 %–10 %. **A.1 y §9.5.** Nombres de modelos vigentes. **§9.1, ARC-AGI-3.** Clasificación consultada el 27/12/2026: encabeza Claude Opus 5.6 (86,6 %) y entra Claude Sonnet 5.6 (70,7 %). Detalle en `taller/Registro_manual_v257_a_v258.md`.
