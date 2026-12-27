@@ -1,7 +1,7 @@
 # Comprender la Inteligencia Artificial — Edición 2026
 
 **Arquitectura, Límites y Gobernanza de los Sistemas Generativos**
-Manual de formación técnica y conceptual · versión actual: **v257** (diciembre 2026)
+Manual de formación técnica y conceptual · versión actual: **v258** (diciembre 2026)
 
 ---
 
@@ -144,6 +144,7 @@ Perfiles de lectura, rutas MVP, leyenda de marcas, hilo conductor del caso Merid
 | **v208** | Cap. 3: nota de umbrales ampliada con la segunda medición (corpus B) |
 | **v209** | §1.5: cifras del recuadro de troceo verificadas contra el registro |
 | **v210** | §1.5: distancias medidas con Chroma real |
+| **v258** | Precios y modelos: tabla A.2 (Gemini 4, Claude 5.6, caché), ejemplos de A.1 y §9.5 y clasificación ARC-AGI-3 de §9.1. |
 | **v257** | Contenidos volátiles: caché de Gemini (§15.4b), modelo del ejercicio RT-4, vídeo de Google (§22.6), herramientas retiradas o en mantenimiento (§15.6) y Gemini Robotics-ER 2 (§22.10). |
 | **v256** | Modelos de OpenAI con retirada anunciada: la voz (§22.3) y la transcripción (§22.5) se actualizan, y los ejemplos de código pasan a `gpt-6-luna`. |
 | **v255** | El Cap. 5 se divide en 5A (cómo funciona el modelo, §5.0–5.6) y 5B (entrenar, comprimir y servir, §5.7–5.7g) sin renumerar secciones. El Cap. 6 se divide en 6A (recuperación), 6B (grafos e indexación) y 6C (memoria y documentos). El Cap. 13 se divide en 13A y 13B, y el red teaming pasa al Cap. 21 (§21.9b). |

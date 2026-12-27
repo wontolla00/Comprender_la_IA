@@ -2,6 +2,10 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v258 (27/12/2026) — Precios, modelos y ARC-AGI-3
+
+**Apéndice A.2.** Se añaden Gemini 4 Neon y Gemini Helium; el precio de Gemini 4 Carbon y los de Claude Opus y Sonnet 5.6 pasan a fuente oficial (se quita «según prensa»); Opus 4.1 figura como retirado; el rango de lectura de caché pasa a 2 %–10 %. **A.1 y §9.5.** Nombres de modelos vigentes. **§9.1, ARC-AGI-3.** Clasificación consultada el 27/12/2026: encabeza Claude Opus 5.6 (86,6 %) y entra Claude Sonnet 5.6 (70,7 %). Detalle en `taller/Registro_manual_v257_a_v258.md`.
+
 ## v257 (27/12/2026) — Contenidos volátiles: caché de Gemini, modelos y herramientas retirados
 
 **Caché (§15.4b).** Gemini 4 y Helium descuentan un 95 % en lectura, no un 90 %. La tabla de lectura y escritura pasa a tarifas oficiales (Claude Sonnet 5.6 y Fable 5.2, gpt-6-luna, Gemini Helium); desaparece la idea de que Gemini cobra la escritura por debajo de la entrada: Google Cloud la cobrará a 1,25× en Neon, Hydrogen y Helium desde el 12/01/2027. **Ejercicio RT-4.** `o3-mini` (apagado el 23/10/2026) se sustituye por DeepSeek-R1 en local o `gpt-6.2-sol`. **Vídeo (§22.6).** Veo 3.1 preview está apagado en la Gemini API; entra Gemini Omni 1.2 Flash. **Herramientas (§15.6).** Salen Helicone (en mantenimiento) y Prompt flow (retirada el 20/04/2027), con nota. **Robótica (§22.10).** Gemini Robotics-ER 1.6 pasa a ER 2. Detalle y lo no verificado en `taller/Registro_manual_v256_a_v257.md`.
