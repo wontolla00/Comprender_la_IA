@@ -2,6 +2,20 @@
 
 Historial editorial del manual. Las notas de proceso ("se movió aquí en v91", "añadido en v98"…) viven en este fichero y no en el texto que lee el alumno.
 
+## v261 (31/12/2026) — Cinco notas de la revisión de fuentes
+
+Solo texto añadido; ninguna frase anterior se modifica.
+
+**§5.7g.** Leer expertos del disco como excepción a tenerlos todos en memoria (CI-SD-1) y reparto por etapas y por contexto, con vLLM y Llama 3 405B (CI-PP-1).
+
+**§10.9.8.** Comprobar que el grupo «sin skill» lo está de verdad: caso del benchmark de Ponytail (CI-SK-1).
+
+**§14.7.** Agentes que una extensión de navegador no ve: detección en la red y en el equipo, con su coste de privacidad (CI-SH-1).
+
+**§20.3.** Ilusión de profundidad explicativa con un chat de IA (Aslanov et al., 2026) y ejercicio (CI-EX-1).
+
+**Tests.** Nueva huella en `tests/baseline/index.f5.sha256`. Las cinco notas se abrieron en Chromium (1.200 y 390 px); no se ejecutaron las pruebas de navegador del repo. Detalle en `taller/Registro_manual_v260_a_v261.md`.
+
 ## v260 (28/12/2026) — Aviso sobre temperatura, Helicone y fecha del Cap. 15
 
 **§0.3.3.** Aviso: la versión 2026-10-21 de la API de Anthropic rechaza `temperature`, `top_p` y `top_k` (documentación oficial, comprobado el 28/12/2026).

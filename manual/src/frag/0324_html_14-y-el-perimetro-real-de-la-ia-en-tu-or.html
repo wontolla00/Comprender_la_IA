@@ -17,6 +17,15 @@
 <strong>🧵 Implementación y privacidad</strong>
     En Francia, la extensión no puede ser silenciosa: exige información individual previa a cada persona, consulta previa al comité social y económico (CSE) si la empresa tiene 50 o más personas (Código del trabajo, L2312-38 y L1222-4) y proporcionalidad (L1121-1). El consentimiento del empleado rara vez es una base jurídica válida por el desequilibrio de poder (WP29, Dictamen 2/2017). La política de privacidad debe especificar qué se captura (metadatos de uso + prompts con la PII enmascarada) y qué no (contenido de conversaciones personales fuera del horario laboral, si se detectan). El modo "solo metadatos" (sin captura de contenido) permite monitorizar coste y proveedor sin acceder al contenido de los prompts, lo que puede ser suficiente para los casos de uso de gobernanza básica con el menor impacto en privacidad del usuario.
   </div>
+<div class="nota" id="s147-agentes-2026-12">
+<strong>🔎 Matiz (2026-12) · Lo que la extensión no ve: agentes fuera del navegador</strong>
+<p>Un agente de terminal, un asistente del editor de código o una automatización en un servidor llaman al modelo sin pasar por el navegador. Para encontrarlos hay otras dos vías:</p>
+<ul>
+<li><b>La red.</b> Los registros de salida del proxy o del cortafuegos muestran qué equipos contactan con proveedores de modelos conocidos. Indican que algo existe, no qué hace, y solo cubren el tráfico que pasa por ahí. Los modelos servidos desde una nube (Azure, AWS, Google Cloud) usan dominios propios de esa nube: hay que incluirlos en la búsqueda.</li>
+<li><b>El equipo.</b> Algunas herramientas de seguridad del puesto de trabajo reconocen agentes instalados en él.</li>
+</ul>
+<p><b>Un ejemplo y su coste.</b> Microsoft combina las dos: Defender en el equipo y Global Secure Access en la red, cuyo <a href="https://learn.microsoft.com/en-us/entra/global-secure-access/concept-ai-agent-discovery" target="_blank" rel="noopener">descubrimiento de agentes</a> seguía en versión preliminar el 16/12/2026. Para los agentes locales exige un cliente instalado e inspección TLS, es decir, descifrar tráfico de los empleados. Es más intrusivo que un registro de dominios, así que las cautelas del recuadro anterior (información, consulta, proporcionalidad) hay que revisarlas antes de activarlo.</p>
+</div>
 <hr class="sep"/>
 <div class="quiz-cp" id="quiz-cap14">
 <div class="quiz-cp-header"><span class="quiz-cp-icon">🧠</span><span class="quiz-cp-title">Checkpoint de comprensión</span><span class="quiz-cp-score">0/5 correctas</span></div>
